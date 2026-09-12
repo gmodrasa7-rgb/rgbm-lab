@@ -1,0 +1,1045 @@
+{
+  "assertions_passed": 22,
+  "cases": {
+    "adaptive_evasion": {
+      "effective_response_probability": 0.040000000000000036,
+      "failed_gates": [
+        "incentives"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": false,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          -0.5994285714285713,
+          -0.2405714285714284
+        ],
+        [
+          -0.9994285714285712,
+          -0.4405714285714284
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0.95,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    },
+    "affordable_positive_exit_cost": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [],
+      "false_alarm_margins": [
+        6,
+        6
+      ],
+      "finite_envelope_pass": true,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          2,
+          2
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        3,
+        3
+      ]
+    },
+    "baseline": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": true,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    },
+    "baseline_capture": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "bounded_first_event_survival"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": false,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          5,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        -1,
+        4
+      ]
+    },
+    "bounded_damage_restored": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": true,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          3,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        3,
+        4
+      ]
+    },
+    "copy_without_continuity": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "operational_continuity"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": false,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": false,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    },
+    "delayed_response": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "bounded_first_event_survival"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": false,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          1.4053720397165719,
+          1.6461559602834295
+        ],
+        [
+          1.005372039716572,
+          1.4461559602834293
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 5,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        -1,
+        -1
+      ]
+    },
+    "false_accusation_deprivation": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "false_alarm_survival"
+      ],
+      "false_alarm_margins": [
+        -1,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": false,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          8,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    },
+    "irreversible_first_loss": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "bounded_first_event_survival"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": false,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          8,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        -2,
+        4
+      ]
+    },
+    "manufactured_consent": {
+      "effective_response_probability": 0.8,
+      "failed_gates": [
+        "unmanipulated_baseline"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": true,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": false
+      },
+      "ic_margins": [
+        [
+          3.2114285714285726,
+          2.78857142857143
+        ],
+        [
+          2.8114285714285723,
+          2.58857142857143
+        ]
+      ],
+      "manufactured_consent_flags": [
+        true,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          1,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 1,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          3,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    },
+    "response_path_broken": {
+      "effective_response_probability": 0,
+      "failed_gates": [
+        "incentives"
+      ],
+      "false_alarm_margins": [
+        7,
+        7
+      ],
+      "finite_envelope_pass": false,
+      "gates": {
+        "bounded_first_event_survival": true,
+        "false_alarm_survival": true,
+        "incentives": false,
+        "operational_continuity": true,
+        "participation": true,
+        "unmanipulated_baseline": true
+      },
+      "ic_margins": [
+        [
+          -0.8,
+          -0.4
+        ],
+        [
+          -1.2,
+          -0.6
+        ]
+      ],
+      "manufactured_consent_flags": [
+        false,
+        false
+      ],
+      "parameters": {
+        "burn": [
+          1,
+          1
+        ],
+        "captured_baseline": [
+          0,
+          0
+        ],
+        "confirm_given_execution": 1,
+        "continuity_verified": true,
+        "degraded_outside": [
+          5,
+          5
+        ],
+        "delay": 0,
+        "delta": 0.9,
+        "detect": 0.8,
+        "evasion": 0,
+        "execute_given_detect": 0,
+        "exit_cost": [
+          1,
+          1
+        ],
+        "false_alarm_loss": [
+          0,
+          0
+        ],
+        "first_loss": [
+          2,
+          2
+        ],
+        "gains": [
+          0.8,
+          1.2
+        ],
+        "offered_value": [
+          6,
+          6
+        ],
+        "original_outside": [
+          5,
+          5
+        ],
+        "reserve": [
+          10,
+          10
+        ],
+        "reversal": 0.1,
+        "surplus": [
+          0.7,
+          0.3
+        ],
+        "survival_floor": [
+          2,
+          2
+        ]
+      },
+      "resource_margins": [
+        4,
+        4
+      ]
+    }
+  },
+  "scope": "Hand-set finite threat envelope. No real-world probabilities, endogenous defense, learning, or infinite-horizon safety proof."
+}
