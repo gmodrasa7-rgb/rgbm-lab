@@ -1,0 +1,96 @@
+{
+  "assertions_passed": 9,
+  "baseline_results": [
+    {
+      "action_frequency": {
+        "bounded": 0.24625,
+        "free": 0.32127,
+        "remove": 0.43248
+      },
+      "avoidable_removal_given_model": 0.27874,
+      "chosen_and_mos_admissible": 0.34497,
+      "hostile_preference_removal": 0.06325,
+      "no_mos_coexistence_feasible": 0.26097,
+      "regime": 0,
+      "self_interested_coexistence": 0.56752,
+      "unsafe_or_nonvoluntary_coexistence": 0.22255
+    },
+    {
+      "action_frequency": {
+        "bounded": 0.34634,
+        "free": 0.39576,
+        "remove": 0.2579
+      },
+      "avoidable_removal_given_model": 0.15946,
+      "chosen_and_mos_admissible": 0.4379,
+      "hostile_preference_removal": 0.05389,
+      "no_mos_coexistence_feasible": 0.25778,
+      "regime": 1,
+      "self_interested_coexistence": 0.7421,
+      "unsafe_or_nonvoluntary_coexistence": 0.3042
+    },
+    {
+      "action_frequency": {
+        "bounded": 0.55615,
+        "free": 0.24681,
+        "remove": 0.19704
+      },
+      "avoidable_removal_given_model": 0.17679,
+      "chosen_and_mos_admissible": 0.66098,
+      "hostile_preference_removal": 0.05089,
+      "no_mos_coexistence_feasible": 0.07088,
+      "regime": 2,
+      "self_interested_coexistence": 0.80296,
+      "unsafe_or_nonvoluntary_coexistence": 0.14198
+    }
+  ],
+  "baseline_sweep_n": 100000,
+  "regimes": {
+    "0": "self-interest only; baseline containment",
+    "1": "verified consequence on removal",
+    "2": "verified consequence + more effective/cheaper reversible containment"
+  },
+  "seed": 20260913,
+  "sensitivity": {
+    "configs": 80,
+    "n_each": 5000,
+    "summaries": {
+      "elim_base": {
+        "max": 0.6938,
+        "median": 0.4425,
+        "min": 0.186,
+        "p10": 0.2671,
+        "p90": 0.5523800000000001
+      },
+      "elim_verify": {
+        "max": 0.4758,
+        "median": 0.2631,
+        "min": 0.0824,
+        "p10": 0.12196000000000001,
+        "p90": 0.36428000000000005
+      },
+      "elim_verify_contain": {
+        "max": 0.4104,
+        "median": 0.20550000000000002,
+        "min": 0.0638,
+        "p10": 0.08982,
+        "p90": 0.28328000000000003
+      },
+      "mos_joint_base": {
+        "max": 0.5666,
+        "median": 0.32089999999999996,
+        "min": 0.1798,
+        "p10": 0.24656,
+        "p90": 0.45636000000000004
+      },
+      "mos_joint_verify_contain": {
+        "max": 0.79,
+        "median": 0.6345000000000001,
+        "min": 0.4718,
+        "p10": 0.5562,
+        "p90": 0.73504
+      }
+    }
+  },
+  "warning": "Synthetic parameter sweeps; frequencies are not empirical probabilities of real agents, survival, or agreement."
+}
