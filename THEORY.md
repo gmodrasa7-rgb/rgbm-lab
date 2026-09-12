@@ -1,4 +1,4 @@
-# Mutual Option Space / RGBM — theory draft v0.3
+# Mutual Option Space / RGBM — theory draft v0.4
 Date: 2026-09-13 KST
 
 ## Purpose
@@ -296,3 +296,18 @@ Separate information preservation from participant continuity. Compare copy, for
 - Never infer a universal right from a self-interest toy model.
 - Never call an idea novel until literature overlap has been checked.
 - Prefer a counterexample that kills a cherished claim over a parameter choice that makes the claim win.
+
+
+## 16. E006 correction: admissibility is temporal and evidential
+
+E006 breaks the assumption that truthful state variables are available to the MOS filter. Distinguish measured and realized trajectories:
+
+    MOS_hat(t) != MOS_realized(t)
+
+A point-in-time pass at t0 does not imply that exit, option, continuity, and threat constraints hold after commitment. The revised target is a calibrated confidence claim:
+
+    Pr(MOS constraints hold through horizon H | evidence history) >= 1 - delta
+
+The mechanism must report false acceptance, false rejection, detection delay, maximum harm before detection, rollback success, recovery time, evidence dependence, collusion exposure, and distribution shift separately.
+
+This changes MOS from a Boolean certification into a revisable lifecycle assurance process. No finite audit establishes permanent safety. Challenge, exit, revision, and recovery must remain available after acceptance.
