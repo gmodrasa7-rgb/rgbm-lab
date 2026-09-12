@@ -1,0 +1,312 @@
+{
+  "checks_passed": 5,
+  "scenarios": {
+    "g=0.5|coupling=0.0|rounds=1": {
+      "cost": 0.0275,
+      "defense": [
+        0.25,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -1.6101935988754652,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=0.5|coupling=0.0|rounds=2": {
+      "cost": 0.06875,
+      "defense": [
+        0.5,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -1.5404099533391578,
+      "resource_margin": 1.4795713966603294
+    },
+    "g=0.5|coupling=0.0|rounds=3": {
+      "cost": 0.1375,
+      "defense": [
+        0.75,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -1.4241038774453116,
+      "resource_margin": 2.44277617103708
+    },
+    "g=0.5|coupling=0.5|rounds=1": {
+      "cost": 0.0625,
+      "defense": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "deviation_advantage": -1.4574395017847703,
+      "resource_margin": 0.5849298919483488
+    },
+    "g=0.5|coupling=0.5|rounds=2": {
+      "cost": 0.15125000000000002,
+      "defense": [
+        0.75,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "deviation_advantage": -1.335450288091566,
+      "resource_margin": 0.9861378669756675
+    },
+    "g=0.5|coupling=0.5|rounds=3": {
+      "cost": 0.21375,
+      "defense": [
+        0.75,
+        0.25,
+        0.5,
+        0.25
+      ],
+      "deviation_advantage": -1.3372123743744468,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=0.5|coupling=1.0|rounds=1": {
+      "cost": 0.12375,
+      "defense": [
+        0.5,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "deviation_advantage": -1.4031632060460708,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=0.5|coupling=1.0|rounds=2": {
+      "cost": 0.26125,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.0
+      ],
+      "deviation_advantage": -1.2990666355511722,
+      "resource_margin": 2.337918502085653
+    },
+    "g=0.5|coupling=1.0|rounds=3": {
+      "cost": 0.2825,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.25
+      ],
+      "deviation_advantage": -1.2485131423359497,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=1.0|coupling=0.0|rounds=1": {
+      "cost": 0.0275,
+      "defense": [
+        0.25,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -1.0101935988754653,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=1.0|coupling=0.0|rounds=2": {
+      "cost": 0.06875,
+      "defense": [
+        0.5,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -0.9404099533391579,
+      "resource_margin": 1.4795713966603294
+    },
+    "g=1.0|coupling=0.0|rounds=3": {
+      "cost": 0.1375,
+      "defense": [
+        0.75,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -0.8241038774453118,
+      "resource_margin": 2.44277617103708
+    },
+    "g=1.0|coupling=0.5|rounds=1": {
+      "cost": 0.0625,
+      "defense": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "deviation_advantage": -0.8574395017847705,
+      "resource_margin": 0.5849298919483488
+    },
+    "g=1.0|coupling=0.5|rounds=2": {
+      "cost": 0.15125000000000002,
+      "defense": [
+        0.75,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "deviation_advantage": -0.7354502880915661,
+      "resource_margin": 0.9861378669756675
+    },
+    "g=1.0|coupling=0.5|rounds=3": {
+      "cost": 0.21375,
+      "defense": [
+        0.75,
+        0.25,
+        0.5,
+        0.25
+      ],
+      "deviation_advantage": -0.768462374374447,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=1.0|coupling=1.0|rounds=1": {
+      "cost": 0.12375,
+      "defense": [
+        0.5,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "deviation_advantage": -0.8344132060460709,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=1.0|coupling=1.0|rounds=2": {
+      "cost": 0.26125,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.0
+      ],
+      "deviation_advantage": -0.7303166355511723,
+      "resource_margin": 2.337918502085653
+    },
+    "g=1.0|coupling=1.0|rounds=3": {
+      "cost": 0.2825,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.25
+      ],
+      "deviation_advantage": -0.6797631423359498,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=1.5|coupling=0.0|rounds=1": {
+      "cost": 0.0275,
+      "defense": [
+        0.25,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -0.3957217994377328,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=1.5|coupling=0.0|rounds=2": {
+      "cost": 0.06875,
+      "defense": [
+        0.5,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -0.33415995333915793,
+      "resource_margin": 1.4795713966603294
+    },
+    "g=1.5|coupling=0.0|rounds=3": {
+      "cost": 0.1375,
+      "defense": [
+        0.75,
+        0.25,
+        0.0,
+        0.0
+      ],
+      "deviation_advantage": -0.21785387744531182,
+      "resource_margin": 2.44277617103708
+    },
+    "g=1.5|coupling=0.5|rounds=1": {
+      "cost": 0.0625,
+      "defense": [
+        0.25,
+        0.25,
+        0.25,
+        0.25
+      ],
+      "deviation_advantage": -0.2511895017847705,
+      "resource_margin": 0.5849298919483488
+    },
+    "g=1.5|coupling=0.5|rounds=2": {
+      "cost": 0.15125000000000002,
+      "defense": [
+        0.75,
+        0.25,
+        0.25,
+        0.0
+      ],
+      "deviation_advantage": -0.12920028809156614,
+      "resource_margin": 0.9861378669756675
+    },
+    "g=1.5|coupling=0.5|rounds=3": {
+      "cost": 0.21375,
+      "defense": [
+        0.75,
+        0.25,
+        0.5,
+        0.25
+      ],
+      "deviation_advantage": -0.19346237437444702,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=1.5|coupling=1.0|rounds=1": {
+      "cost": 0.12375,
+      "defense": [
+        0.5,
+        0.25,
+        0.5,
+        0.0
+      ],
+      "deviation_advantage": -0.24646131946806094,
+      "resource_margin": 1.6858762816635853
+    },
+    "g=1.5|coupling=1.0|rounds=2": {
+      "cost": 0.26125,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.0
+      ],
+      "deviation_advantage": -0.15531663555117237,
+      "resource_margin": 2.337918502085653
+    },
+    "g=1.5|coupling=1.0|rounds=3": {
+      "cost": 0.2825,
+      "defense": [
+        0.75,
+        0.25,
+        0.75,
+        0.25
+      ],
+      "deviation_advantage": -0.10476314233594985,
+      "resource_margin": 0.5068777531284798
+    },
+    "g=3.0|coupling=0.0|rounds=1": null,
+    "g=3.0|coupling=0.0|rounds=2": null,
+    "g=3.0|coupling=0.0|rounds=3": null,
+    "g=3.0|coupling=0.5|rounds=1": null,
+    "g=3.0|coupling=0.5|rounds=2": null,
+    "g=3.0|coupling=0.5|rounds=3": null,
+    "g=3.0|coupling=1.0|rounds=1": null,
+    "g=3.0|coupling=1.0|rounds=2": null,
+    "g=3.0|coupling=1.0|rounds=3": null
+  },
+  "warning": "Toy stress test; no empirical probabilities."
+}
