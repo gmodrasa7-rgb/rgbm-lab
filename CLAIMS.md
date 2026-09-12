@@ -78,3 +78,23 @@ Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
 - The effect persists under false accusations, collusion, Sybils, mechanism capture and strategic metric gaming.
 
 Status: **open / synthetic E005 counterexample instantiated; mechanism not validated**.
+
+
+## C004 — MOS requires adversarially robust evidence over time
+
+**Claim.** When participants can strategically influence an option-space audit, self-report or predictable point-in-time inspection cannot establish MOS admissibility. A useful mechanism requires independently generated evidence, unpredictable action-based challenges, continued post-commit verification, and an executable recovery path; it must publish false-accept, false-reject, detection-delay, and recovery-failure bounds.
+
+**Competing hypothesis.** A sufficiently detailed static checklist of option, exit, threat, consent, and rollback fields reliably distinguishes voluntary safe coexistence even when evaluated actors know the metric.
+
+**Operationalization in E006.** The experiment separates measured state from realized state and lets deceptive providers inflate observed exit/options, suppress observed threat, and delay degradation until after acceptance. Declaration, announced audit, random challenge, and lifecycle guard regimes are compared.
+
+**Baseline counterexample.** Provider declarations and predictable audits retained high false-accept and durable-lock-in rates in the hostile synthetic distribution. Random challenges helped; post-commit monitoring plus executable rollback helped further, but increased false rejection. These are model frequencies, not empirical probabilities.
+
+**What would weaken C004.**
+
+- Static audits stay calibrated against adaptive adversaries with equal evidence budgets.
+- Lifecycle monitoring adds no benefit after controlling for evidence independence.
+- Recovery paths cause more irreversible harm than the lock-in they prevent.
+- Independent replications do not reproduce the qualitative ordering.
+
+Status: **open / synthetic E006 counterexample instantiated; real evidence system not validated**.
