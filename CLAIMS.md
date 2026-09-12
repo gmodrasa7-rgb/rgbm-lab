@@ -26,3 +26,28 @@ This file tracks claims that RGBM Lab is willing to lose.
 - The effect persists when B can defect, deceive, or strategically withhold information.
 
 Status: **open / minimally instantiated**.
+
+## C002 — Voluntary coexistence is conjunctive, not aggregate
+
+**Claim.** Coexistence between heterogeneous agents is voluntary only when every participating agent (1) survives, (2) retains meaningful autonomy and practical exit, and (3) receives at least its outside-option value. Increased aggregate utility or joint physical survival is insufficient.
+
+**Competing hypothesis.** Aggregate welfare plus continued existence is an adequate proxy; separate autonomy, exit, and individual-rationality constraints add no decision-relevant information.
+
+**Operationalization in E002.** Power reverses stochastically between A and B. B may be cooperative, selfish, indifferent, hostile, or deceptive. Coexistence, domination, and elimination policies are compared with paired seeds. A separate label detects high-aggregate outcomes that fail an individual constraint.
+
+**Baseline reversal.** Cooperative and selfish types admit broad voluntary-coexistence regions. Indifferent types sit near the outside-option boundary. Persistent hostile and deceptive types fail under the baseline safeguard policy. Domination can keep both alive with positive aggregate utility while destroying autonomy and exit, so it is rejected as fake coexistence.
+
+**What would weaken C002.**
+
+- Autonomy and exit constraints never change a policy ranking outside hand-picked payoffs.
+- Reasonable operational definitions of coercion and outside options yield incompatible classifications.
+- Learned agents consistently abandon safeguards without increasing long-run ruin or lock-in.
+- Symmetric or adversarial replications erase all feasible coexistence regions.
+
+**What would strengthen C002.**
+
+- The classification remains informative under payoff sweeps and alternative rights measures.
+- Independent learning agents discover reversible safeguards without being rewarded for the label.
+- The same distinction predicts real cases where aggregate gains conceal lock-in or functional disappearance.
+
+Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
