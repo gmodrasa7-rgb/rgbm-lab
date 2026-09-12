@@ -1,5 +1,7 @@
 # RGBM Lab
 
+> **Interpretation correction (2026-09-12):** E002 reports fixed-policy classifier pass rates, NOT probabilities of voluntary agreement or survival. Survival/exit under its coexist policy are assumed, and agents do not choose or learn. C002 is a proposed classification, not an empirically established universal law. See [audit](experiments/003_rank_robust_incentives/E002_AUDIT.md). [E003](experiments/003_rank_robust_incentives/README.md) now tests conditional participation and deviation incentives in both ranks; safe separation remains an explicit unproved assumption.
+
 RGBM Lab is a falsification-first research repository for testing claims about long-horizon coexistence, independent intelligence, option value, irreversible action, and adaptive cooperation.
 
 The goal is **not** to prove that compassion or coexistence is morally correct. The goal is to identify conditions under which preserving and interacting with independent agents is instrumentally rational — or not — for agents with different objectives under uncertainty.
