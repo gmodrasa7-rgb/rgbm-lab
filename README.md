@@ -67,3 +67,8 @@ This is the basis for candidate claim C003: **deterrence needs a credible revers
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
 See [CLAIMS.md](CLAIMS.md) for the claims register and [THEORY.md](THEORY.md) for the current formal draft and adversarial roadmap.
+
+
+### E006 — Goodhart attacks on MOS
+
+Separates reported/audited option-space variables from realized post-commit conditions. In a deliberately hostile synthetic distribution, self-report and predictable audits were heavily gameable. Unannounced action challenges reduced false acceptance; lifecycle monitoring plus executable rollback reduced durable lock-in further while increasing false rejection. This motivates candidate C004: MOS must be a calibrated, time-indexed evidence process rather than a static Boolean certificate.
