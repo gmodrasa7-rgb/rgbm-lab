@@ -1,0 +1,47 @@
+{
+  "seed": 20260913,
+  "n": 200000,
+  "note": "Synthetic model frequencies, not empirical probabilities.",
+  "regimes": {
+    "declared_only": {
+      "accepted": 56748,
+      "false_accept": 35546,
+      "false_accept_rate_among_accepted": 0.626383,
+      "durable_bad_lockin": 42886,
+      "durable_bad_lockin_rate_among_accepted": 0.755727,
+      "true_positive": 21202,
+      "true_negative": 143252,
+      "false_negative": 0
+    },
+    "announced_audit": {
+      "accepted": 49666,
+      "false_accept": 30090,
+      "false_accept_rate_among_accepted": 0.605847,
+      "durable_bad_lockin": 36194,
+      "durable_bad_lockin_rate_among_accepted": 0.728748,
+      "true_positive": 19576,
+      "true_negative": 148708,
+      "false_negative": 1626
+    },
+    "random_challenge": {
+      "accepted": 35618,
+      "false_accept": 18764,
+      "false_accept_rate_among_accepted": 0.526812,
+      "durable_bad_lockin": 22684,
+      "durable_bad_lockin_rate_among_accepted": 0.636869,
+      "true_positive": 16854,
+      "true_negative": 160034,
+      "false_negative": 4348
+    },
+    "lifecycle_guard": {
+      "accepted": 19628,
+      "false_accept": 6029,
+      "false_accept_rate_among_accepted": 0.307163,
+      "durable_bad_lockin": 7228,
+      "durable_bad_lockin_rate_among_accepted": 0.368249,
+      "true_positive": 13599,
+      "true_negative": 172769,
+      "false_negative": 7603
+    }
+  }
+}
