@@ -4,7 +4,23 @@ This register is for opportunities that can plausibly extend RGBM research runwa
 
 ## Tier A — act now
 
-### 1. EA Funds — Transformative AI Fund
+### 1. Arcadia Impact — Alignment Fellow
+
+Official: https://www.arcadiaimpact.org/alignment-fellowship
+
+- Deadline: **20 September 2026**; applications assessed rolling.
+- Structure: 3-month technical research fellowship with Arcadia's Alignment Team in London.
+- Compensation: equivalent of a **GBP 100,000 annual salary** during the fellowship.
+- Selection: application -> ~4-hour paid work test (**GBP 200**, plus up to **GBP 200 compute reimbursement**) -> interview(s) -> fellowship.
+- Location: in-person at LISA, London; visa sponsorship available.
+- Team focus: empirical frontier alignment, scalable oversight, model motivations, and automated alignment research.
+- Formal qualification signal: their direct Researcher posting says a PhD is common but not required and emphasizes owning an impactful research agenda, fast iteration with agents, and experimental rigor.
+- RGBM fit: **high but not automatic**. The strongest evidence is the falsification-first repo, E006 self-audit, and E007 correction cycle—not the broad philosophical claims.
+- Main barriers: English communication, London relocation, and competing applicants with stronger conventional ML credentials.
+- Best application angle: show that the applicant independently identified an overclaim, wrote an audit that weakened his own result, then built E007 to repair explicit exit, separate utilities, outside-option integrity, and first-strike timing.
+- Immediate action: prepare the application around one technical story and the E007 repo; do **not** submit broad RGBM/Data Theory claims as the lead.
+
+### 2. EA Funds — Transformative AI Fund
 
 Official: https://funds.effectivealtruism.org/funds/transformative-ai
 
@@ -16,7 +32,7 @@ Official: https://funds.effectivealtruism.org/funds/transformative-ai
 - Main weakness to fix before submission: stronger empirical artifact and clearer comparison with existing multi-agent safety evals.
 - Proposed ask: enough runway for a bounded 3–6 month technical milestone rather than a large speculative program.
 
-### 2. Manifund — public proposal
+### 3. Manifund — public proposal
 
 Official: https://manifund.org/about/open-call
 
@@ -31,7 +47,7 @@ Official: https://manifund.org/about/open-call
 - Best differentiation: power reversal + original outside-option integrity + first-strike survivability + common-cause mechanism capture.
 - Proposed first target: a small minimum viable grant with milestone-gated outputs instead of a large initial ask.
 
-### 3. Foresight Institute — AI for Science & Safety Nodes / Coordination & Accountability
+### 4. Foresight Institute — AI for Science & Safety Nodes / Coordination & Accountability
 
 Official:
 - https://foresight.org/grants/ai-science-safety-nodes-rfp/
@@ -45,7 +61,7 @@ Official:
 - RGBM fit: **exceptionally high topic fit**; geographic/in-person commitment is the main constraint.
 - Proposed pitch: an open, falsifiable multi-agent safety benchmark for power asymmetry, credible exit, mechanism capture and adversarial best response.
 
-### 4. MATS Residency — 2027 Winter intake
+### 5. MATS Residency — 2027 Winter intake
 
 Official:
 - https://www.matsprogram.org/residency
@@ -91,45 +107,71 @@ Program: 공존가능한 신뢰 AI를 위한 AI Safety 기술개발
 - The program's framing explicitly overlaps alignment, resilience and coexistable trustworthy AI.
 - RGBM fit: conceptually strong, but access may require a qualifying institution/consortium and a specific open call. Treat as a partnership route rather than assumed direct individual funding.
 
-## Capital-market observations from current adjacent projects
+## Closed but strategically important market evidence
+
+### Google DeepMind + Schmidt Sciences + Cooperative AI Foundation + ARIA + Google.org — Scaling AI Safety for a Multi-Agent World
+
+Official announcement / application archive:
+- https://deepmind.google/blog/investing-in-multi-agent-ai-safety-research/
+- https://schmidtsciences.smapply.io/prog/scaling_ai_safety_for_a_multi_agent_world/
+
+- Announced up to **USD 10 million** for worldwide multi-agent AI safety research.
+- Funding tiers were up to **USD 300,000** and **USD 300,000–1,000,000**.
+- Research agenda explicitly included sandboxes/testbeds, science of agent networks, agent infrastructure, and multi-agent oversight/control.
+- Deadline was August 2026, so this is **not actionable now**.
+- Capital-engine meaning: the precise field E007 is moving into has already attracted a major dedicated funding call. Use the archived RFP as a benchmark for research quality and terminology, not as a current opportunity.
+
+### UK AISI 2024 eval bounty
+
+Official archive: https://www.aisi.gov.uk/blog/evals-bounty
+
+- Historical, **not open in 2026**.
+- AISI paid successful eval developers and described a rough successful-task payout range of GBP 3,000–15,000, with GBP 2,000 compute support at stage 2.
+- Relevance: demonstrates a real buyer model for third-party evaluations and points to Inspect AI as an ecosystem-compatible implementation target.
+- Do not report this old bounty as a current funding opportunity.
+
+## Capital-market observations from adjacent work
 
 The existence of funded multi-agent and eval projects is evidence of a real funding market, not evidence that RGBM will be funded.
 
-Useful comparisons:
-
-| Project type | Observed signal | Lesson for RGBM |
+| Project / market signal | Observed signal | Lesson for RGBM |
 |---|---:|---|
 | Shutdown evals | USD 80k fully funded | narrow measurable evals can raise serious money |
 | Open-ended alignment auditor | USD 245k funded | eval discovery infrastructure has high capital value |
 | Separatrix | USD 205k+ raised | AI cooperation/adversarial-strategy research can attract large funding |
 | Agent Island | USD 5k raised toward USD 15k | multi-agent simulation has a market even at small scale |
+| DeepMind/Schmidt multi-agent call | up to USD 10M program | multi-agent safety is an explicit institutional funding category |
+| Historical AISI eval bounty | paid third-party eval development | eval construction can be a direct paid service/product |
 | Several technically adjacent proposals | USD 0 | topic fit alone is insufficient; execution and credibility dominate |
 
-## Submission order
+## Submission / preparation order
 
-1. Produce one clean empirical RGBM artifact from E005/E006.
-2. Prepare a 1-page technical abstract and a reproducibility link.
-3. EA Transformative AI Fund — rolling, low deadline pressure.
-4. Manifund — use a small milestone-gated minimum ask and public feedback as data.
-5. Foresight — complete before 31 October 2026.
-6. MATS Residency Incubation — complete before 31 October 2026, using the applicant's own reasoning and disclosed AI assistance.
-7. Build Korean institutional partners only after a compact technical artifact exists.
+1. **Arcadia application prep immediately** because the 20 September deadline is the nearest real deadline.
+2. Keep E007 PR in draft while fixing the outside-option baseline and equilibrium/timing robustness.
+3. Convert E007 into one clean figure/table + one-command reproduction + a one-page technical abstract.
+4. EA Transformative AI Fund — rolling; submit after the artifact is defensible.
+5. Manifund — use a small milestone-gated minimum ask and public feedback as data.
+6. Foresight — complete before 31 October 2026.
+7. MATS Residency Incubation — complete before 31 October 2026, using the applicant's own reasoning and disclosed AI assistance.
+8. Build Korean institutional partners after the compact technical artifact exists.
+9. Once E007 is stable, test an Inspect-compatible eval implementation as a bridge to paid third-party evaluation work.
 
 ## Application falsification checklist
 
 Before any submission, the proposal must answer:
 
 - What exact claim can fail?
-- What does RGBM measure that existing evals do not?
+- What does the eval measure that existing evals do not?
 - What is the smallest 3-month deliverable?
 - What artifact already exists proving execution ability?
 - What result would cause us to abandon or narrow the claim?
-- Why is the applicant/team unusually well positioned to run this test?
+- Why is the applicant unusually well positioned to run this test?
 - What is the minimum funding that creates a real step-function increase in output?
 - What information remains private and why?
+- Does the pitch accurately expose the experiment's current limitations?
 
 ## Current priority
 
 Highest expected-value near-term path:
 
-**E005/E006 -> reproducible multi-agent safety artifact -> EA/Manifund/Foresight/MATS applications -> reviewer feedback -> capital-engine update -> paid-eval pilot.**
+**E006 audit -> E007 explicit exit/consent game -> timing/outside-option/equilibrium robustness -> Arcadia application evidence -> one clean eval artifact -> EA/Manifund/Foresight/MATS -> reviewer feedback -> paid-eval pilot.**
