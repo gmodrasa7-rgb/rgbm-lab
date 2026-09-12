@@ -17,29 +17,34 @@ Every important claim should be paired with:
 
 A result that says **“RGBM fails here” is useful data**.
 
+## Success criterion
+
+RGBM does not count aggregate welfare, physical survival, or preservation by confinement as coexistence. A candidate intersection must preserve each affected agent's survival, meaningful autonomy, practical exit, and individual incentive to participate. Silence and inability to leave are not consent.
+
 ## Research tracks
 
 - **Independent-node option value** — when does another autonomous agent create future value that exceeds the value of absorbing its resources?
+- **Power reversal and voluntary coexistence** — can strong, weak, selfish, indifferent, hostile, and deceptive agents retain a voluntary intersection when power changes hands?
 - **Irreversibility under uncertainty** — when is delaying an irreversible action rational because information or capabilities may arrive later?
 - **Diversity vs convergence** — distinguish useful non-redundancy from diversity that only adds noise, conflict, or danger.
 - **Depth vs short-term reward** — test when shallow reward optimization increases long-horizon regret or ruin risk.
 - **Data fixation** — test whether closed or highly correlated systems lose adaptive performance because their search trajectories become redundant.
 - **Substrate convergence** — long-horizon speculative work on biological/synthetic embodiment, kept separate from claims that can currently be tested.
 
-## First experiment: E001
+## Experiments
 
-`experiments/001_independent_node_option_value/`
+### E001 — Independent-node option value
 
-Question: **Can a purely self-interested focal agent rationally retain an independent node because the node provides option value under uncertainty?**
+Can a purely self-interested focal agent rationally retain an independent node because the node provides option value under uncertainty?
 
-The baseline deliberately gives removal a real benefit: captured resources make the surviving agent's signal more precise. Retention must overcome maintenance cost, imperfect cooperation, and that capture advantage.
+At baseline, `ΔU = U(retain) - U(remove) = 0.23 - 0.45ρ`, giving a predicted break-even correlation near `ρ = 0.5111`.
 
-At baseline parameters, the analytic utility difference is:
+### E002 — Voluntary coexistence under power reversal
 
-`ΔU = U(retain) - U(remove) = 0.23 - 0.45ρ`
+Can heterogeneous agents coexist when power changes hands, without mislabeling subordination, lost exit, or elimination as coexistence?
 
-so the predicted break-even correlation is approximately `ρ = 0.5111`. Low correlation means B contributes non-redundant information; high correlation means B is increasingly redundant.
+The baseline separates voluntary coexistence from aggregate utility and exposes current failure regions for persistent hostile and deceptive agents. See `experiments/002_power_reversal_voluntary_coexistence/`.
 
-This is a model test, not evidence that real AI systems or humans will behave the same way. Its purpose is to expose boundary conditions that later experiments can attack.
+These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
 See `CLAIMS.md` for the claims register.
