@@ -53,3 +53,28 @@ Status: **open / minimally instantiated**.
 - The same distinction predicts real cases where aggregate gains conceal lock-in or functional disappearance.
 
 Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
+
+## C003 — Deterrence requires a reversible safe path
+
+**Claim.** In mixed-motive interactions, increasing the cost of irreversible removal can reduce removal while simultaneously increasing unsafe/coercive coexistence unless participants also have a credible, sufficiently low-cost reversible method for reducing threat while preserving meaningful outside options.
+
+**Competing hypothesis.** Making irreversible removal sufficiently costly monotonically improves relevant coexistence outcomes; a separate reversible containment/separation path adds little or no value.
+
+**Operationalization in E005.** The focal actor chooses `free`, `bounded`, or `remove` using self-interested utility with no rights bonus. A separate Mutual Option Space (MOS) audit classifies free/bounded outcomes by toy threat and autonomy floors. Three regimes compare baseline incentives, an ex-post verifiable consequence on removal, and the same consequence plus cheaper/more effective reversible containment.
+
+**Baseline counterexample.** In the deterministic synthetic sweep, adding the verified consequence reduced removal but increased chosen coexistence states rejected by the separate MOS audit. Pairing verification with improved reversible containment increased MOS-admissible chosen coexistence and reduced the bad-lock-in classification. These sweep fractions are model frequencies, not real-world probabilities.
+
+**What would weaken C003.**
+
+- Under learned strategic agents, removal deterrence alone consistently improves survival, autonomy, exit and risk measures without increasing lock-in.
+- The E005 effect disappears under broad alternative threat/autonomy definitions rather than merely moving its boundary.
+- Reversible containment mainly creates new abuse/capture channels whose expected harm exceeds the benefit of avoiding irreversible removal.
+- Credible free exit alone dominates containment in the same environments.
+
+**What would strengthen C003.**
+
+- The same qualitative counterexample appears in repeated games, MARL, bargaining simulations and real institutional analogues.
+- Endogenous investment produces stable demand for verifiable low-cost separation/containment rather than escalating punishment.
+- The effect persists under false accusations, collusion, Sybils, mechanism capture and strategic metric gaming.
+
+Status: **open / synthetic E005 counterexample instantiated; mechanism not validated**.
