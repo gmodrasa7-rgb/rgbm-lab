@@ -1,0 +1,347 @@
+{
+  "scope": "Synthetic four-state stationary policy search; no empirical acceptance, learned intelligence, identity continuity or survival theorem.",
+  "checks": {
+    "value_iteration_comparisons": 8,
+    "rescale_and_relabel_pairs": 972
+  },
+  "development_seed": 913005,
+  "validation_seed": 913006,
+  "development": {
+    "counts": {
+      "cases": 240,
+      "fixed_simultaneous": 4,
+      "constant_mode_menu": 7,
+      "state_aware_menu": 7,
+      "contingent_only": 0,
+      "rank_only_menu": 7,
+      "burden_only_menu": 7,
+      "beyond_rank_only": 0,
+      "beyond_rank_only_with_positive_burden": 0,
+      "expanded_only": 3,
+      "state_blind_false_positive": 14,
+      "menu_ir_ic_but_no_physical_plan": 17,
+      "permanent_rank_cases": 121,
+      "permanent_rank_menu": 4
+    },
+    "examples": {
+      "no_feasible_plan": {
+        "case": 0,
+        "parameters": {
+          "benefit": [
+            0.6,
+            0.2
+          ],
+          "burden": 1.0,
+          "overhead": 0.05,
+          "rank_bonus": 0.3,
+          "delta": 0.5,
+          "reversal": 0.1,
+          "burden_switch": 0.5,
+          "detection": 0.0,
+          "temptation": [
+            1.2,
+            0.0
+          ],
+          "weak_reserve": 5.0,
+          "first_loss": 3.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": false,
+          "incentives": false,
+          "physical": false,
+          "eligible": false,
+          "values": [
+            [
+              -0.40000000000000013,
+              0.5999999999999999,
+              -1.4000000000000001,
+              -0.4000000000000001
+            ],
+            [
+              -1.2,
+              -2.2,
+              -0.19999999999999998,
+              -1.2000000000000002
+            ]
+          ],
+          "min_margin": -1.2
+        },
+        "first_witness": null
+      },
+      "state_blind_failure": {
+        "case": 1,
+        "parameters": {
+          "benefit": [
+            1.0,
+            1.0
+          ],
+          "burden": 0.4,
+          "overhead": 0.05,
+          "rank_bonus": 0.3,
+          "delta": 0.5,
+          "reversal": 0.0,
+          "burden_switch": 0.5,
+          "detection": 0.8,
+          "temptation": [
+            0.4,
+            0.4
+          ],
+          "weak_reserve": 7.0,
+          "first_loss": 3.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": true,
+          "incentives": false,
+          "physical": true,
+          "eligible": false,
+          "values": [
+            [
+              1.4000000000000001,
+              1.8,
+              0.20000000000000007,
+              0.6
+            ],
+            [
+              0.6,
+              0.20000000000000007,
+              1.8,
+              1.4000000000000001
+            ]
+          ],
+          "min_margin": -0.03999999999999998
+        },
+        "first_witness": null
+      },
+      "rescued_by_schedule": {
+        "case": 85,
+        "parameters": {
+          "benefit": [
+            1.0,
+            0.6
+          ],
+          "burden": 1.0,
+          "overhead": 0.05,
+          "rank_bonus": 0.0,
+          "delta": 0.9,
+          "reversal": 0.0,
+          "burden_switch": 0.1,
+          "detection": 0.8,
+          "temptation": [
+            0.0,
+            0.4
+          ],
+          "weak_reserve": 7.0,
+          "first_loss": 1.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": false,
+          "incentives": false,
+          "physical": true,
+          "eligible": false,
+          "values": [
+            [
+              0.21428571428571486,
+              3.7857142857142865,
+              0.21428571428571486,
+              3.7857142857142865
+            ],
+            [
+              -0.21428571428571574,
+              -3.7857142857142874,
+              -0.21428571428571574,
+              -3.7857142857142874
+            ]
+          ],
+          "min_margin": -2.86857142857143
+        },
+        "first_witness": [
+          "simultaneous",
+          "B_first",
+          "simultaneous",
+          "B_first"
+        ]
+      }
+    }
+  },
+  "validation": {
+    "counts": {
+      "cases": 360,
+      "fixed_simultaneous": 19,
+      "constant_mode_menu": 23,
+      "state_aware_menu": 27,
+      "contingent_only": 4,
+      "rank_only_menu": 24,
+      "burden_only_menu": 26,
+      "beyond_rank_only": 3,
+      "beyond_rank_only_with_positive_burden": 3,
+      "expanded_only": 8,
+      "state_blind_false_positive": 11,
+      "menu_ir_ic_but_no_physical_plan": 14,
+      "permanent_rank_cases": 183,
+      "permanent_rank_menu": 16
+    },
+    "examples": {
+      "no_feasible_plan": {
+        "case": 0,
+        "parameters": {
+          "benefit": [
+            0.2,
+            -0.2
+          ],
+          "burden": 1.0,
+          "overhead": 0.05,
+          "rank_bonus": 0.0,
+          "delta": 0.5,
+          "reversal": 0.0,
+          "burden_switch": 0.1,
+          "detection": 0.0,
+          "temptation": [
+            0.4,
+            0.4
+          ],
+          "weak_reserve": 7.0,
+          "first_loss": 1.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": false,
+          "incentives": false,
+          "physical": true,
+          "eligible": false,
+          "values": [
+            [
+              -2.033333333333333,
+              -0.3666666666666666,
+              -2.033333333333333,
+              -0.3666666666666666
+            ],
+            [
+              -1.1666666666666665,
+              -2.833333333333333,
+              -1.1666666666666665,
+              -2.833333333333333
+            ]
+          ],
+          "min_margin": -0.4
+        },
+        "first_witness": null
+      },
+      "state_blind_failure": {
+        "case": 14,
+        "parameters": {
+          "benefit": [
+            0.6,
+            1.0
+          ],
+          "burden": 1.0,
+          "overhead": 0.5,
+          "rank_bonus": 0.0,
+          "delta": 0.9,
+          "reversal": 0.0,
+          "burden_switch": 0.1,
+          "detection": 0.8,
+          "temptation": [
+            0.0,
+            1.2
+          ],
+          "weak_reserve": 7.0,
+          "first_loss": 3.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": false,
+          "incentives": false,
+          "physical": true,
+          "eligible": false,
+          "values": [
+            [
+              -3.7857142857142874,
+              -0.21428571428571574,
+              -3.7857142857142874,
+              -0.21428571428571574
+            ],
+            [
+              3.7857142857142865,
+              0.21428571428571486,
+              3.7857142857142865,
+              0.21428571428571486
+            ]
+          ],
+          "min_margin": -2.46857142857143
+        },
+        "first_witness": null
+      },
+      "rescued_by_schedule": {
+        "case": 50,
+        "parameters": {
+          "benefit": [
+            0.6,
+            1.0
+          ],
+          "burden": 0.0,
+          "overhead": 0.05,
+          "rank_bonus": 0.3,
+          "delta": 0.9,
+          "reversal": 0.0,
+          "burden_switch": 0.1,
+          "detection": 0.8,
+          "temptation": [
+            0.4,
+            0.4
+          ],
+          "weak_reserve": 7.0,
+          "first_loss": 1.0,
+          "utility_scale": [
+            1.0,
+            1.0
+          ]
+        },
+        "fixed": {
+          "participation": true,
+          "incentives": false,
+          "physical": true,
+          "eligible": false,
+          "values": [
+            [
+              6.0000000000000036,
+              6.0000000000000036,
+              0.0,
+              0.0
+            ],
+            [
+              4.000000000000002,
+              4.000000000000002,
+              10.000000000000007,
+              10.000000000000007
+            ]
+          ],
+          "min_margin": -0.2
+        },
+        "first_witness": [
+          "simultaneous",
+          "simultaneous",
+          "simultaneous",
+          "A_first"
+        ]
+      }
+    }
+  }
+}

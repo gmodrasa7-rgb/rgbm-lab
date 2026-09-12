@@ -50,3 +50,17 @@ The baseline separates voluntary coexistence from aggregate utility and exposes 
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
 See `CLAIMS.md` for the claims register.
+
+## Integrated research and new experiment
+
+- [Research integration draft 0.3](research/INTEGRATION.md) connects E001–E004
+  with the archived conversation experiments, joint-revision procedure, and
+  five-lens idea search. Source documents are preserved without treating their
+  separate models as replications of E001 or E003.
+- [E004 — Execution and survival audit](experiments/004_execution_and_survival_audit/README.md)
+  separates incentive conditions from finite resource and response-path assumptions.
+- [E005 — State and schedule](experiments/005_state_and_schedule/README.md)
+  searches optional schedules across both ranks and changing burden states,
+  compares fixed and contingent menus, and reuses E004 resource gates.
+  These are fully informed stationary-policy calculations, not real consent,
+  learning, or a survival guarantee. Human and AI co-revision remains a research goal.

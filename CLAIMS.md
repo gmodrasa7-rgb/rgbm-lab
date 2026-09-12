@@ -53,3 +53,32 @@ Status: **open / minimally instantiated**.
 - The same distinction predicts real cases where aggregate gains conceal lock-in or functional disappearance.
 
 Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
+
+## C003 — State and schedule can change conditional participation
+
+**Claim.** Within a specified task and response model, allowing participants to
+change task order as burden and rank change can yield a feasible optional
+agreement where a fixed simultaneous plan fails. This is an existential model
+claim, not a universal persuasion or survival claim.
+
+**Competing hypotheses.** Gains come entirely from giving the search a larger
+menu; any one sequential order suffices; rank alone explains the effect; waiting
+costs and delayed protection erase the apparent benefit.
+
+**Operationalization in E005.** Four states encode who is strong and who is
+currently burdened. Independent benefit and temptation parameters replace fixed
+personality labels. Compare simultaneous-only, constant-mode, rank-only,
+burden-only, and fully contingent policies. Check each participant in all states.
+Use individual utility rescaling and relabeling tests; do not rank candidates by
+interpersonal sums. Reuse E004's finite resource gates separately from utility.
+
+**Failure conditions.** No incremental feasible cases beyond restricted menus;
+effect vanishes under resource/delay costs; benefit requires inaccessible state
+information or an unverified protected baseline; feasible proposals are never
+adopted by independent actors. Infeasibility in the limited menu is not proof
+that no other agreement exists.
+
+**Status.** Open / synthetic stationary-policy implementation. The design goal
+of autonomy and survival is not derived from the payoff equations. See E005 for
+counts, counterexamples and limitations. Joint discovery and embodied continuity
+remain separate unimplemented hypotheses in the integration draft.

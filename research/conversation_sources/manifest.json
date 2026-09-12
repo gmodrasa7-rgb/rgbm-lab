@@ -1,0 +1,17 @@
+{
+  "base_commit": "a23f229793c786481df772658ca650071517c34c",
+  "files": [
+    {
+      "path": "research/conversation_sources/RGBM_experiment_01.md",
+      "sha256": "c391cd0bfd85f4f7ea091cd3bf7b0fb92131a7f0c6b44f470a480662a340bd86"
+    },
+    {
+      "path": "research/conversation_sources/RGBM_five_lens_ideas.md",
+      "sha256": "2248eac0b2ab301b6a5b2ac40ec3d4f4b75fac2907743ab294845eda91577135"
+    },
+    {
+      "path": "research/conversation_sources/RGBM_joint_revision_draft_02.md",
+      "sha256": "bc74697103d782ca7cac8f4b4287611386cd1505cecc7af4398e5bd61fa6412f"
+    }
+  ]
+}
