@@ -1,0 +1,32 @@
+{
+  "checks_passed": 7,
+  "frontier_summary": {
+    "0.5": {
+      "cheapest_defense": {"protection": 0.2, "monitoring": 0.2, "decentralization": 0.0, "cost": 0.020000000000000004},
+      "max_deviation_advantage": -1.328365699583352,
+      "worst_first_strike_margin": 0.5142603668716839,
+      "attacker_best_response": {"evasion": 0.25, "capture": 0.5, "sabotage": 0.0}
+    },
+    "1.0": {
+      "cheapest_defense": {"protection": 0.2, "monitoring": 0.2, "decentralization": 0.0, "cost": 0.020000000000000004},
+      "max_deviation_advantage": -0.703365699583352,
+      "worst_first_strike_margin": 0.5142603668716839,
+      "attacker_best_response": {"evasion": 0.25, "capture": 0.5, "sabotage": 0.25}
+    },
+    "1.5": {
+      "cheapest_defense": {"protection": 0.2, "monitoring": 0.2, "decentralization": 0.0, "cost": 0.020000000000000004},
+      "max_deviation_advantage": -0.07836569958335216,
+      "worst_first_strike_margin": 0.5142603668716839,
+      "attacker_best_response": {"evasion": 0.25, "capture": 0.5, "sabotage": 0.25}
+    },
+    "2.0": {
+      "cheapest_defense": {"protection": 0.2, "monitoring": 0.4, "decentralization": 0.2, "cost": 0.05800000000000001},
+      "max_deviation_advantage": -0.043742587538962874,
+      "worst_first_strike_margin": 0.5142603668716839,
+      "attacker_best_response": {"evasion": 0.25, "capture": 0.75, "sabotage": 0.5}
+    },
+    "3.0": null,
+    "4.0": null
+  },
+  "warning": "Finite hand-set toy model. These thresholds are properties of the specified grid and payoff functions, not empirical probabilities or real-world safety guarantees."
+}
