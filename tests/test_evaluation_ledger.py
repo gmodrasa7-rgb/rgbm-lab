@@ -79,3 +79,82 @@ def test_killed_claim_cannot_be_repromoted():
     ledger["records"].append(killed)
     with pytest.raises(LedgerValidationError):
         validate_ledger(ledger)
+
+
+def test_unknown_evidence_class_is_rejected():
+    ledger = _ledger()
+    candidate = deepcopy(ledger["records"][-1])
+    candidate["id"] = "unknown-evidence-class"
+    candidate["evidence_class"] = ["synthetic", "model_says_so"]
+    ledger["records"].append(candidate)
+    with pytest.raises(LedgerValidationError, match="unknown evidence"):
+        validate_ledger(ledger)
+
+
+def test_independent_external_flag_requires_external_replication_evidence():
+    ledger = _ledger()
+    candidate = deepcopy(ledger["records"][-1])
+    candidate.update(
+        {
+            "id": "spoofed-independent-external",
+            "independent_external": True,
+            "cross_environment": False,
+            "synthetic_only": True,
+            "evidence_class": ["synthetic", "internal_code"],
+        }
+    )
+    ledger["records"].append(candidate)
+    with pytest.raises(LedgerValidationError, match="external_replication"):
+        validate_ledger(ledger)
+
+
+def test_cross_environment_flag_requires_transfer_or_real_world_evidence():
+    ledger = _ledger()
+    candidate = deepcopy(ledger["records"][-1])
+    candidate.update(
+        {
+            "id": "spoofed-cross-environment",
+            "cross_environment": True,
+            "synthetic_only": True,
+            "evidence_class": ["synthetic", "internal_code"],
+        }
+    )
+    ledger["records"].append(candidate)
+    with pytest.raises(LedgerValidationError, match="historical_transfer or empirical_real_world"):
+        validate_ledger(ledger)
+
+
+def test_synthetic_only_flag_must_match_evidence_classes():
+    ledger = _ledger()
+    candidate = deepcopy(ledger["records"][-1])
+    candidate.update(
+        {
+            "id": "synthetic-flag-mismatch",
+            "independent_external": True,
+            "cross_environment": True,
+            "synthetic_only": True,
+            "evidence_class": ["external_replication", "historical_transfer"],
+        }
+    )
+    ledger["records"].append(candidate)
+    with pytest.raises(LedgerValidationError, match="synthetic_only"):
+        validate_ledger(ledger)
+
+
+def test_general_promotion_requires_distinct_external_and_cross_environment_evidence():
+    ledger = _ledger()
+    candidate = deepcopy(ledger["records"][-1])
+    candidate.update(
+        {
+            "id": "valid-promotion-shape",
+            "decision": "KEEP",
+            "independent_external": True,
+            "cross_environment": True,
+            "synthetic_only": False,
+            "general_promotion_allowed": True,
+            "evidence_class": ["external_replication", "historical_transfer"],
+        }
+    )
+    ledger["records"].append(candidate)
+    count, _ = validate_ledger(ledger)
+    assert count == len(ledger["records"])
