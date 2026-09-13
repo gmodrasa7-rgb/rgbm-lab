@@ -111,6 +111,19 @@
       "synthetic_only": true,
       "general_promotion_allowed": false,
       "provenance": ["experiments/011_preference_shaping/e011_online_learning_attack.py", "experiments/011_preference_shaping/results_online_learning_seed42_n20000.json"]
+    },
+    {
+      "id": "E011-simple-cost-matched-randomization-outperforms-fixed",
+      "claim": "Once legitimate preference-change acceptance is matched to the fixed gate, simple symmetric or one-sided threshold randomization outperforms the fixed gate against the online learner.",
+      "attack": "calibrate randomization families to the fixed legitimate-change acceptance budget, then evaluate an online UCB attacker on a separate seed stream",
+      "decision": "KILL",
+      "reason": "In the preliminary synthetic CI smoke, legitimate-change acceptance was matched within 0.0023 absolute. Manipulation-case acceptance was 0.1319 fixed, 0.1480 symmetric, and 0.1376 one-sided-strict. This kills these simple families in this setting, not optimized minimax randomization generally.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_calibrated_randomization_attack.py", "experiments/011_preference_shaping/results_calibrated_randomization_seed42_n10000.json"]
     }
   ]
 }
