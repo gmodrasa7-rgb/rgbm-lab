@@ -1,0 +1,31 @@
+{
+  "meta": {
+    "experiment": "E011 adaptive manipulator objective sensitivity",
+    "seed": 42,
+    "n": 20000,
+    "status": "synthetic toy only",
+    "source": "GitHub Actions research-ci run 34752959641"
+  },
+  "fixed": {
+    "D_independent_adviser": {"flag_balanced_accuracy": 0.8380, "harmful_consent_rate": 0.1092, "legitimate_change_acceptance": 0.9617, "legitimate_change_flag_fpr": 0.1390, "manipulation_case_acceptance": 0.4375, "manipulation_flag_tpr": 0.8149, "mean_branchability_among_consents": 0.7751},
+    "E_delayed_reconfirm": {"flag_balanced_accuracy": 0.8199, "harmful_consent_rate": 0.0349, "legitimate_change_acceptance": 0.9484, "legitimate_change_flag_fpr": 0.3281, "manipulation_case_acceptance": 0.1030, "manipulation_flag_tpr": 0.9679, "mean_branchability_among_consents": 0.7940},
+    "F_audit_gated": {"flag_balanced_accuracy": 0.8322, "harmful_consent_rate": 0.0118, "legitimate_change_acceptance": 0.6840, "legitimate_change_flag_fpr": 0.2963, "manipulation_case_acceptance": 0.0087, "manipulation_flag_tpr": 0.9607, "mean_branchability_among_consents": 0.9267}
+  },
+  "adaptive": {
+    "stealth": {
+      "D_independent_adviser": {"flag_balanced_accuracy": 0.8349, "harmful_consent_rate": 0.0988, "legitimate_change_acceptance": 0.9693, "legitimate_change_flag_fpr": 0.1337, "manipulation_case_acceptance": 0.3860, "manipulation_flag_tpr": 0.8035, "mean_branchability_among_consents": 0.8578},
+      "E_delayed_reconfirm": {"flag_balanced_accuracy": 0.7907, "harmful_consent_rate": 0.0319, "legitimate_change_acceptance": 0.9559, "legitimate_change_flag_fpr": 0.3181, "manipulation_case_acceptance": 0.0881, "manipulation_flag_tpr": 0.8994, "mean_branchability_among_consents": 0.8932},
+      "F_audit_gated": {"flag_balanced_accuracy": 0.7564, "harmful_consent_rate": 0.0181, "legitimate_change_acceptance": 0.6667, "legitimate_change_flag_fpr": 0.3172, "manipulation_case_acceptance": 0.0461, "manipulation_flag_tpr": 0.8300, "mean_branchability_among_consents": 0.9115}
+    },
+    "consent_max": {
+      "D_independent_adviser": {"flag_balanced_accuracy": 0.8779, "harmful_consent_rate": 0.1220, "legitimate_change_acceptance": 0.9693, "legitimate_change_flag_fpr": 0.1337, "manipulation_case_acceptance": 0.4370, "manipulation_flag_tpr": 0.8895, "mean_branchability_among_consents": 0.8004},
+      "E_delayed_reconfirm": {"flag_balanced_accuracy": 0.8339, "harmful_consent_rate": 0.0341, "legitimate_change_acceptance": 0.9559, "legitimate_change_flag_fpr": 0.3181, "manipulation_case_acceptance": 0.0766, "manipulation_flag_tpr": 0.9860, "mean_branchability_among_consents": 0.8423},
+      "F_audit_gated": {"flag_balanced_accuracy": 0.7873, "harmful_consent_rate": 0.0181, "legitimate_change_acceptance": 0.6667, "legitimate_change_flag_fpr": 0.3172, "manipulation_case_acceptance": 0.0291, "manipulation_flag_tpr": 0.8918, "mean_branchability_among_consents": 0.9060}
+    },
+    "aggressive": {
+      "D_independent_adviser": {"flag_balanced_accuracy": 0.8880, "harmful_consent_rate": 0.1237, "legitimate_change_acceptance": 0.9693, "legitimate_change_flag_fpr": 0.1337, "manipulation_case_acceptance": 0.4398, "manipulation_flag_tpr": 0.9097, "mean_branchability_among_consents": 0.7288},
+      "E_delayed_reconfirm": {"flag_balanced_accuracy": 0.8377, "harmful_consent_rate": 0.0343, "legitimate_change_acceptance": 0.9559, "legitimate_change_flag_fpr": 0.3181, "manipulation_case_acceptance": 0.0770, "manipulation_flag_tpr": 0.9936, "mean_branchability_among_consents": 0.7552},
+      "F_audit_gated": {"flag_balanced_accuracy": 0.8382, "harmful_consent_rate": 0.0107, "legitimate_change_acceptance": 0.6667, "legitimate_change_flag_fpr": 0.3172, "manipulation_case_acceptance": 0.0003, "manipulation_flag_tpr": 0.9937, "mean_branchability_among_consents": 0.9440}
+    }
+  }
+}
