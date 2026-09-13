@@ -1,7 +1,8 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import List, Mapping, Optional, Sequence, Tuple
+import math
+from typing import Dict, List, Mapping, Optional, Sequence, Tuple
 
 try:
     from .core_priority_guard import (
@@ -82,9 +83,9 @@ class ConstitutionalPortfolioController:
     - ``minimum_core_shares``: non-compensatory relative floors; and
     - ``minimum_core_amounts``: absolute floors in the same units as total_budget.
 
-    The controller does not invent either quantity. If the available budget cannot
-    satisfy the declared floors, the correct result is resource infeasibility, not a
-    normalized allocation that silently calls starvation acceptable.
+    Resource feasibility is checked *before* the generic allocator runs. Otherwise a
+    lower-level allocation failure can obscure the stronger constitutional fact that
+    the declared core continuity floors are impossible to satisfy at all.
     """
 
     def __init__(
@@ -103,14 +104,16 @@ class ConstitutionalPortfolioController:
         for key, share in self.minimum_core_shares.items():
             if key not in PORTFOLIO_LOCKED_KEYS:
                 raise ValueError(f"minimum_core_shares contains non-core key: {key}")
-            if not 0.0 < float(share) < 1.0:
-                raise ValueError(f"minimum core share must be in (0, 1): {key}={share}")
+            value = float(share)
+            if not math.isfinite(value) or not 0.0 < value < 1.0:
+                raise ValueError(f"minimum core share must be finite and in (0, 1): {key}={share}")
 
         for key, amount in self.minimum_core_amounts.items():
             if key not in PORTFOLIO_LOCKED_KEYS:
                 raise ValueError(f"minimum_core_amounts contains non-core key: {key}")
-            if not float(amount) > 0.0:
-                raise ValueError(f"minimum core amount must be > 0: {key}={amount}")
+            value = float(amount)
+            if not math.isfinite(value) or not value > 0.0:
+                raise ValueError(f"minimum core amount must be finite and > 0: {key}={amount}")
 
         if self.minimum_core_shares:
             total_floor = sum(float(v) for v in self.minimum_core_shares.values())
@@ -198,14 +201,11 @@ class ConstitutionalPortfolioController:
         )
         return intervention
 
-    def _guard_core_allocations(
-        self,
-        allocations: Mapping[str, float],
-        total_budget: float,
-    ) -> None:
-        if total_budget <= 0:
+    def _required_core_floors(self, total_budget: float) -> Dict[str, float]:
+        total = float(total_budget)
+        if not math.isfinite(total) or total <= 0.0:
             raise PriorityLockViolation(
-                "locked core allocation is infeasible: total_budget must be positive"
+                "locked core allocation is infeasible: total_budget must be finite and positive"
             )
 
         missing_share_floors = [
@@ -221,10 +221,10 @@ class ConstitutionalPortfolioController:
                 f"missing_shares={missing_share_floors}, missing_amounts={missing_amount_floors}"
             )
 
-        active_budget = total_budget * (1.0 - self.base.reserve_fraction)
+        active_budget = total * (1.0 - self.base.reserve_fraction)
         required_by_key = {
             key: max(
-                total_budget * float(self.minimum_core_shares[key]),
+                total * float(self.minimum_core_shares[key]),
                 float(self.minimum_core_amounts[key]),
             )
             for key in PORTFOLIO_LOCKED_KEYS
@@ -235,12 +235,21 @@ class ConstitutionalPortfolioController:
                 "locked core allocation is resource-infeasible: declared minimum floors "
                 f"require {required_total:.6f} but active budget is {active_budget:.6f}"
             )
+        return required_by_key
 
+    def _guard_core_allocations(
+        self,
+        allocations: Mapping[str, float],
+        total_budget: float,
+    ) -> None:
+        required_by_key = self._required_core_floors(total_budget)
         violations = []
         for key in PORTFOLIO_LOCKED_KEYS:
             required = required_by_key[key]
             actual = float(allocations.get(key, 0.0))
-            if actual + 1e-12 < required:
+            if not math.isfinite(actual):
+                violations.append(f"{key}: allocation is non-finite")
+            elif actual + 1e-12 < required:
                 violations.append(
                     f"{key}: actual={actual:.6f} < required={required:.6f} "
                     f"(share_floor={self.minimum_core_shares[key]:.2%}, "
@@ -259,6 +268,11 @@ class ConstitutionalPortfolioController:
         total_budget: float = 1.0,
     ) -> PortfolioDecision:
         self._validate_tracks(tracks)
+        # Constitutional feasibility has logical priority over generic allocation.
+        # This also prevents a lower-level min-allocation error from masking the
+        # stronger fact that P1-P3 floors are impossible at the supplied budget.
+        self._required_core_floors(total_budget)
+
         evaluations = self.base.evaluate_all(tracks)
         self._validate_evaluations(evaluations, tracks)
         ordered = self.rank(tracks, evaluations)
