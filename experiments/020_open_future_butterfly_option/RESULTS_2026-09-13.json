@@ -1,0 +1,69 @@
+{
+  "schema": "project-intersection-e020/v1",
+  "date": "2026-09-13",
+  "status": "SYNTHETIC_STRESS_TEST_ONLY",
+  "joint_lineage": "Eunpyo Lee × GPT-5.6 Sol (OpenAI ChatGPT)",
+  "design": {
+    "trials": 300,
+    "agents": 100,
+    "horizon": 400,
+    "weak_targets": [0, 1],
+    "weak_targets_initial_visible_value": 0.0,
+    "other_initial_visible_value": "Normal(0.5, 0.15)",
+    "breakthrough_probability_per_alive_agent_period": 0.0015,
+    "breakthrough_magnitude": "Pareto(alpha=1.35, xm=1)",
+    "inspiration_probability_per_alive_agent_period": 0.004,
+    "inspiration_magnitude": "0.5 * Pareto(alpha=1.7, xm=1)",
+    "continuity_floor_cost_per_agent_period": 0.02,
+    "current_value_prune_capacity": 80,
+    "paired_exogenous_worlds": true,
+    "hard_scarcity_excluded": true,
+    "note": "Synthetic units only. The experiment tests structural consequences of open future state-space, not real probabilities or monetary returns."
+  },
+  "mean_results": {
+    "current_value_prune": {
+      "target_survival": 0.0,
+      "target_breakthrough": 0.0,
+      "target_rank_reversal": 0.0,
+      "discoveries": 48.3,
+      "cascade_events": 101.38666666666667,
+      "realized_option_value": 314.356719,
+      "continuity_cost": 640.0
+    },
+    "universal_floor": {
+      "target_survival": 2.0,
+      "target_breakthrough": 0.92,
+      "target_rank_reversal": 0.9333333333333333,
+      "discoveries": 60.36333333333334,
+      "cascade_events": 159.10333333333332,
+      "realized_option_value": 422.662753,
+      "continuity_cost": 800.0
+    }
+  },
+  "paired_mean_difference_universal_minus_prune": {
+    "target_survival": 2.0,
+    "target_breakthrough": 0.92,
+    "target_rank_reversal": 0.9333333333333333,
+    "discoveries": 12.06333333333334,
+    "cascade_events": 57.71666666666665,
+    "realized_option_value": 108.306034,
+    "continuity_cost": 160.0
+  },
+  "interpretation": [
+    "Pruning the currently weakest nodes creates an absorbing state in which their future breakthrough, rank-reversal, and inspiration pathways become exactly unavailable by policy construction.",
+    "Universal minimum continuity preserves a portfolio of future branches. In this toy, some initially weakest nodes later enter the top quartile or generate rare events; this is structurally impossible after irreversible pruning.",
+    "The extra continuity cost is explicit. Whether the extra option/cascade value dominates that cost in reality is an empirical and normative question; this toy does not answer it.",
+    "The main scientific correction is that unknown future causal value must not be replaced by known zero. E019 is therefore only a closed-future impossibility-boundary test, not the central weakest-node model.",
+    "Rank mobility creates ex-ante insurance value: any currently strong node can rationally favor a universal floor when it cannot guarantee permanent rank and values its own future continuity after downward mobility.",
+    "Butterfly effects are represented only as small source-to-target causal events with downstream state change; the simulation does not claim calibrated social or technological cascade probabilities."
+  ],
+  "status_updates": {
+    "E019_as_main_weakest_node_model": "KILL",
+    "E019_as_closed_future_boundary_case": "KEEP_NARROW",
+    "unknown_future_equals_zero": "KILL",
+    "universal_minimum_continuity_as_option_preservation_candidate": "KEEP",
+    "rank_mobility_mutual_insurance": "KEEP",
+    "butterfly_externality_preservation": "KEEP_CANDIDATE",
+    "universal_floor_real_world_optimality": "HOLD"
+  }
+}
