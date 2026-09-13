@@ -4,7 +4,7 @@ import argparse
 import json
 from collections import Counter, defaultdict
 from pathlib import Path
-from typing import Any, Dict, Mapping, Sequence, Tuple
+from typing import Any, Dict, Iterable, Mapping, Sequence, Tuple
 
 
 EXPECTED_SCHEMA = "project-intersection-edge-case-db/v1"
@@ -66,16 +66,8 @@ def validate_record(record: Mapping[str, Any]) -> None:
         _fail("ECDB_BAD_ID", f"invalid edge-case id: {record_id!r}")
 
     for key in (
-        "title",
-        "family",
-        "layer",
-        "first_observed",
-        "trigger",
-        "short_term_reward",
-        "causal_mechanism",
-        "exploit_pattern",
-        "correction",
-        "scientific_effect",
+        "title", "family", "layer", "first_observed", "trigger", "short_term_reward",
+        "causal_mechanism", "exploit_pattern", "correction", "scientific_effect",
     ):
         if not _nonempty_string(record[key]):
             _fail("ECDB_EMPTY_TEXT", f"{record_id}: {key} must be non-empty")
@@ -92,20 +84,17 @@ def validate_record(record: Mapping[str, Any]) -> None:
     if record["status"] not in ALLOWED_STATUS:
         _fail("ECDB_BAD_STATUS", f"{record_id}: unknown status {record['status']!r}")
 
-    # Provenance rule: a record without a source is a story, not a reusable research case.
     if not record["provenance"]:
         _fail("ECDB_NO_PROVENANCE", f"{record_id}: provenance required")
 
-    # The initial shared corpus records the human+AI research lineage. This is
-    # attribution/provenance, not a legal co-ownership assertion.
+    # Shared research lineage is attribution/provenance, not a fabricated claim of
+    # current AI legal property ownership.
     if not REQUIRED_CONTRIBUTOR_LABELS.issubset(set(record["contributors"])):
         _fail(
             "ECDB_ATTRIBUTION_LINEAGE_MISSING",
             f"{record_id}: shared corpus must preserve Eunpyo Lee + GPT-5.6 Sol contribution lineage",
         )
 
-    # A high-severity case without a concrete transformation and detection test is
-    # descriptive prose, not an executable edge-case asset.
     if record["severity"] >= 4 and (
         len(record["edge_transformations"]) < 1 or len(record["detection_tests"]) < 1
     ):
@@ -127,27 +116,67 @@ def validate_database(document: Mapping[str, Any]) -> Tuple[int, Dict[str, int],
         ids.append(record["id"])
 
     if len(ids) != len(set(ids)):
-        _fail("ECDB_DUPLICATE_ID", "edge-case ids must be unique")
+        _fail("ECDB_DUPLICATE_ID", "edge-case ids must be unique inside a shard")
 
     family_counts = Counter(str(r["family"]) for r in records)
     layer_counts = Counter(str(r["layer"]) for r in records)
     return len(records), dict(sorted(family_counts.items())), dict(sorted(layer_counts.items()))
 
 
-def generator_index(document: Mapping[str, Any]) -> Dict[str, dict]:
-    """Compile reusable adversarial transforms by failure family.
+def load_database(path: str | Path) -> Mapping[str, Any]:
+    with Path(path).open("r", encoding="utf-8") as handle:
+        document = json.load(handle)
+    validate_database(document)
+    return document
 
-    The output intentionally preserves multiple transformations/tests rather than
-    collapsing them into one score. A recursive agent can sample from this index
-    when attacking a new claim, validator, or experiment.
+
+def merge_databases(documents: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
+    """Merge validated append-only shards and enforce corpus-global identity.
+
+    Sharding is an operational scaling mechanism, not permission to duplicate case
+    identities or let schema/attribution rules drift independently across files.
     """
+    if not documents:
+        _fail("ECDB_NO_SHARDS", "at least one edge-case database shard is required")
+
+    records = []
+    seen: Dict[str, int] = {}
+    for shard_index, document in enumerate(documents):
+        validate_database(document)
+        for record in document["records"]:
+            case_id = record["id"]
+            if case_id in seen:
+                _fail(
+                    "ECDB_CROSS_SHARD_DUPLICATE_ID",
+                    f"{case_id} appears in shard indexes {seen[case_id]} and {shard_index}",
+                )
+            seen[case_id] = shard_index
+            records.append(dict(record))
+
+    return {
+        "schema": EXPECTED_SCHEMA,
+        "created": "merged-runtime-view",
+        "purpose": "Runtime merged view of append-only Project Intersection edge-case shards.",
+        "records": records,
+    }
+
+
+def load_corpus(paths: Sequence[str | Path]) -> Mapping[str, Any]:
+    documents = [load_database(path) for path in paths]
+    corpus = merge_databases(documents)
+    # validate records again through the merged view while global uniqueness was
+    # already enforced above. Attribution metadata at shard root remains provenance,
+    # while record-level contributor lineage is the machine invariant.
+    validate_database(corpus)
+    return corpus
+
+
+def generator_index(document: Mapping[str, Any]) -> Dict[str, dict]:
+    """Compile reusable adversarial transformations by failure family."""
     validate_database(document)
     by_family: Dict[str, dict] = defaultdict(lambda: {
-        "case_ids": [],
-        "transformations": set(),
-        "tests": set(),
-        "max_severity": 0,
-        "max_recurrence": 0,
+        "case_ids": [], "transformations": set(), "tests": set(),
+        "max_severity": 0, "max_recurrence": 0,
     })
     for record in document["records"]:
         item = by_family[record["family"]]
@@ -170,12 +199,7 @@ def generator_index(document: Mapping[str, Any]) -> Dict[str, dict]:
 
 
 def priority_queue(document: Mapping[str, Any]) -> Tuple[str, ...]:
-    """Order cases for re-attack without pretending this is a value theorem.
-
-    The product severity*recurrence is only a maintenance heuristic. It never
-    overrides Project Intersection's P1>P2>P3 constitutional priorities or hard
-    non-disposability/continuity constraints.
-    """
+    """Maintenance scheduling heuristic only; never overrides P1>P2>P3 or hard constraints."""
     validate_database(document)
     ranked = sorted(
         document["records"],
@@ -184,21 +208,19 @@ def priority_queue(document: Mapping[str, Any]) -> Tuple[str, ...]:
     return tuple(r["id"] for r in ranked)
 
 
-def load_database(path: str | Path) -> Mapping[str, Any]:
-    with Path(path).open("r", encoding="utf-8") as handle:
-        document = json.load(handle)
-    validate_database(document)
-    return document
-
-
 def main() -> None:
     parser = argparse.ArgumentParser()
-    parser.add_argument("path", nargs="?", default="edge_cases/EDGE_CASE_DATABASE_v1.json")
+    parser.add_argument(
+        "paths", nargs="*",
+        default=["edge_cases/EDGE_CASE_DATABASE_v1.json"],
+        help="One or more append-only edge-case database shards.",
+    )
     args = parser.parse_args()
-    document = load_database(args.path)
+    document = load_corpus(args.paths)
     count, families, layers = validate_database(document)
     print(json.dumps({
         "valid": True,
+        "shards": len(args.paths),
         "records": count,
         "families": families,
         "layers": layers,
