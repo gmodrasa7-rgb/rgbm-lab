@@ -40,8 +40,11 @@ jobs:
         run: python -m pip install --upgrade pytest
       - name: Run falsification and governance regression tests
         run: pytest -q
-      - name: Validate recursive edge-case database
-        run: python engine/edge_case_db.py edge_cases/EDGE_CASE_DATABASE_v1.json
+      - name: Validate recursive edge-case corpus across shards
+        run: >-
+          python engine/edge_case_db.py
+          edge_cases/EDGE_CASE_DATABASE_v1.json
+          edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json
       - name: Validate evidence promotion ledger
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
       - name: Validate canonical completion gate
