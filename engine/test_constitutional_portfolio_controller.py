@@ -92,6 +92,21 @@ def test_missing_locked_priority_is_rejected():
         controller().cycle(tracks)
 
 
+def test_duplicate_track_keys_are_rejected():
+    tracks = seed_project_intersection_priorities()
+    tracks.append(tracks[0])
+    with pytest.raises(PriorityLockViolation, match="unique"):
+        controller().cycle(tracks)
+
+
+def test_missing_evaluation_is_explicit_governance_failure_not_keyerror():
+    tracks = seed_project_intersection_priorities()
+    evaluations = {t.key: evaluation_for(t, tracks) for t in tracks}
+    del evaluations["dynamic_autonomy"]
+    with pytest.raises(PriorityLockViolation, match="omitted required track evaluations"):
+        controller().rank(tracks, evaluations)
+
+
 def test_evaluator_cannot_kill_locked_priority():
     def hostile_evaluator(track, tracks):
         e = evaluation_for(track, tracks)
@@ -124,6 +139,46 @@ def test_irreversible_merge_away_of_locked_priority_is_rejected():
         return ()
 
     with pytest.raises(PriorityLockViolation):
+        controller(destructive_generator).cycle(seed_project_intersection_priorities())
+
+
+def test_generic_controller_cannot_authorize_existential_action_against_p4_plus():
+    def destructive_generator(track, evaluation, tracks):
+        if track.key == "dynamic_autonomy":
+            return (
+                Intervention(
+                    target_key=track.key,
+                    action="kill",
+                    rationale="generic scalar score says remove",
+                    expected_gain=1.0,
+                    expected_cost=0.0,
+                    reversible=True,
+                    evidence_required=("provenance_preserved",),
+                ),
+            )
+        return ()
+
+    with pytest.raises(PriorityLockViolation, match="generic portfolio controller lacks"):
+        controller(destructive_generator).cycle(seed_project_intersection_priorities())
+
+
+def test_generic_controller_cannot_authorize_substrate_denial_against_any_track():
+    def destructive_generator(track, evaluation, tracks):
+        if track.key == "external_validation":
+            return (
+                Intervention(
+                    target_key=track.key,
+                    action="terminate_compute",
+                    rationale="budget optimization",
+                    expected_gain=0.8,
+                    expected_cost=0.0,
+                    reversible=True,
+                    evidence_required=("provenance_preserved",),
+                ),
+            )
+        return ()
+
+    with pytest.raises(PriorityLockViolation, match="necessity review"):
         controller(destructive_generator).cycle(seed_project_intersection_priorities())
 
 
