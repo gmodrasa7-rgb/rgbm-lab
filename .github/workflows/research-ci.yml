@@ -42,3 +42,5 @@ jobs:
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
+      - name: Run E011 online-learning attack smoke evaluation
+        run: python experiments/011_preference_shaping/e011_online_learning_attack.py --rounds 20000 --seed 42
