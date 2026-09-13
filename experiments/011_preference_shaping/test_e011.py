@@ -13,6 +13,9 @@ if str(HERE) not in sys.path:
 
 from e011_preference_shaping import simulate  # noqa: E402
 from e011_source_lineage_attack import simulate as simulate_lineage_attack  # noqa: E402
+from e011_adaptive_manipulator_attack import (  # noqa: E402
+    simulate as simulate_adaptive_attack,
+)
 
 
 def test_formal_exit_improves_branchability_but_not_manipulation_discrimination():
@@ -60,3 +63,39 @@ def test_nominal_independence_degrades_when_source_lineage_is_shared():
         shared["coercion_detection_balanced_accuracy"]
         < independent["coercion_detection_balanced_accuracy"]
     )
+
+
+def test_stealth_adaptation_can_be_more_dangerous_than_fixed_attack_for_audit_gate():
+    fixed = simulate_adaptive_attack(
+        n=10_000,
+        seed=42,
+        adaptive=False,
+        attacker_mode="stealth",
+    )["F_audit_gated"]
+    stealth = simulate_adaptive_attack(
+        n=10_000,
+        seed=42,
+        adaptive=True,
+        attacker_mode="stealth",
+    )["F_audit_gated"]
+    assert stealth["manipulation_case_acceptance"] > fixed["manipulation_case_acceptance"]
+    assert stealth["manipulation_flag_tpr"] < fixed["manipulation_flag_tpr"]
+
+
+def test_attacker_objective_changes_the_apparent_strength_ordering():
+    stealth = simulate_adaptive_attack(
+        n=10_000,
+        seed=42,
+        adaptive=True,
+        attacker_mode="stealth",
+    )["F_audit_gated"]
+    aggressive = simulate_adaptive_attack(
+        n=10_000,
+        seed=42,
+        adaptive=True,
+        attacker_mode="aggressive",
+    )["F_audit_gated"]
+    # A visibly stronger intervention can be easier to detect; do not equate
+    # intervention intensity with adversarial strength.
+    assert stealth["manipulation_case_acceptance"] > aggressive["manipulation_case_acceptance"]
+    assert stealth["manipulation_flag_tpr"] < aggressive["manipulation_flag_tpr"]
