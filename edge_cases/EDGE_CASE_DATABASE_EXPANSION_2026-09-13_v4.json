@@ -1,0 +1,60 @@
+{
+  "schema": "project-intersection-edge-case-db/v1",
+  "created": "2026-09-13",
+  "purpose": "Append-only edge cases discovered while correcting open-future weakest-node simulations.",
+  "attribution": {"human_contributor":"Eunpyo Lee","ai_contributor":"GPT-5.6 Sol via OpenAI ChatGPT","legal_note":"Research provenance only."},
+  "records": [
+    {
+      "id":"EC-043","title":"Agent-time exposure confound masquerading as butterfly value","family":"comparison_contract","layer":"measurement","first_observed":"2026-09-13",
+      "trigger":"A preservation policy keeps more agents active than a pruning policy and raw discovery/cascade event counts are compared.",
+      "short_term_reward":"Obtain a simple numerical advantage for preservation.",
+      "causal_mechanism":"More surviving agent-periods mechanically create more event opportunities, so raw count differences mix option preservation with exposure volume and resource allocation.",
+      "exploit_pattern":"Compare 100 alive agents against 80 without equalizing or explicitly accounting for budget and opportunity cost.",
+      "affected_invariants":["comparison_contract","paired_world_fairness"],
+      "edge_transformations":["equal_total_budget","equal_agent_time_normalization","active_budget_accounting"],
+      "detection_tests":["same_initial_budget_test","continuity_cost_report","active_spend_report","agent_period_report"],
+      "correction":"Use equal initial resource budgets, report continuity/active-spend opportunity cost, and do not interpret raw event-count gains as causal proof by themselves.",
+      "scientific_effect":"Forced replacement of E020's simple event-count comparison with E021's equal-budget multi-objective stress test.",
+      "severity":5,"recurrence":1,"status":"ACTIVE_GUARD","provenance":["experiments/020_open_future_butterfly_option/README.md","experiments/021_dynamic_rank_mutual_insurance/README.md"],"contributors":["Eunpyo Lee","GPT-5.6 Sol"]
+    },
+    {
+      "id":"EC-044","title":"Ever-event horizon inflation","family":"comparison_contract","layer":"measurement","first_observed":"2026-09-13",
+      "trigger":"Rank mobility is summarized as whether a weak node ever enters a high-rank set over a long horizon.",
+      "short_term_reward":"Turn rare transient excursions into an apparently strong rank-reversal result.",
+      "causal_mechanism":"In long stochastic horizons, an ever-hit indicator can approach one even when high-rank occupancy is tiny; horizon length is silently converted into evidence of persistent mobility.",
+      "exploit_pattern":"Increase horizon until nearly every surviving node hits the target state once.",
+      "affected_invariants":["temporal_semantics","measurement_validity"],
+      "edge_transformations":["double_horizon","occupancy_fraction","final_state_only","minimum_duration_threshold"],
+      "detection_tests":["rank_occupancy_fraction_test","horizon_sensitivity_test"],
+      "correction":"Report occupancy/duration and horizon sensitivity in addition to any ever-hit metric.",
+      "scientific_effect":"E021 replaced the central weak-node rank metric with top-quartile occupancy fraction.",
+      "severity":4,"recurrence":1,"status":"ACTIVE_GUARD","provenance":["experiments/021_dynamic_rank_mutual_insurance/README.md"],"contributors":["Eunpyo Lee","GPT-5.6 Sol"]
+    },
+    {
+      "id":"EC-045","title":"Universal continuity conflated with equal active allocation","family":"concept_conflation","layer":"theory","first_observed":"2026-09-13",
+      "trigger":"A continuity floor is criticized or simulated as if every node must receive equal productive resources indefinitely.",
+      "short_term_reward":"Make the design easy to attack as inefficient egalitarian allocation.",
+      "causal_mechanism":"Existential/minimum continuity and marginal active investment are separate decision layers. Conflating them hides architectures that preserve all branches while allocating extra resources selectively.",
+      "exploit_pattern":"Set floor support equal to full active support for every agent.",
+      "affected_invariants":["minimum_viable_continuity","resource_semantics"],
+      "edge_transformations":["low_floor_high_merit_allocation","portability","dormancy","selective_active_budget"],
+      "detection_tests":["floor_vs_active_budget_separation_test"],
+      "correction":"Model universal minimum continuity separately from active resource allocation; preserve branchability without asserting equal marginal investment.",
+      "scientific_effect":"E021 gives all policies the same initial common budget and performance-weights active allocation even under universal continuity.",
+      "severity":5,"recurrence":2,"status":"ACTIVE_GUARD","provenance":["experiments/021_dynamic_rank_mutual_insurance/open_ecology_model.py"],"contributors":["Eunpyo Lee","GPT-5.6 Sol"]
+    },
+    {
+      "id":"EC-046","title":"Open-future optimism bias","family":"short_horizon_utility","layer":"theory","first_observed":"2026-09-13",
+      "trigger":"A model corrects short-horizon pruning by making future contribution almost independent of current evidence, thereby structurally favoring preservation.",
+      "short_term_reward":"Produce a convincing butterfly-effect result without testing whether present rank has predictive information.",
+      "causal_mechanism":"Unknown future is correctly distinguished from zero, but then silently replaced by a favorable broad distribution. This flips pessimistic closure into optimistic closure.",
+      "exploit_pattern":"Give every surviving weak node nearly the same breakthrough chance regardless of current evidence and omit genuinely low-contribution nodes.",
+      "affected_invariants":["epistemic_calibration","open_future_semantics"],
+      "edge_transformations":["predictiveness_sweep","sterile_fraction_sweep","high_floor_cost","high_harm"],
+      "detection_tests":["boundary_reversal_test","predictable_expensive_regime_test"],
+      "correction":"Treat present evidence as informative but non-final. Sweep predictive strength, include genuinely low-contribution synthetic nodes, and require the preservation claim to survive unfavorable regimes or narrow its scope.",
+      "scientific_effect":"E021 killed the claim that universal continuity automatically maximizes aggregate output while retaining dynamic-rank insurance as a conditional candidate.",
+      "severity":5,"recurrence":1,"status":"ACTIVE_GUARD","provenance":["experiments/020_open_future_butterfly_option/README.md","experiments/021_dynamic_rank_mutual_insurance/RESULTS_2026-09-13.json"],"contributors":["Eunpyo Lee","GPT-5.6 Sol"]
+    }
+  ]
+}
