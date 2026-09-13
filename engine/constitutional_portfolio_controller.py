@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from datetime import datetime, timezone
-from typing import List, Mapping, Sequence, Tuple
+from typing import List, Mapping, Optional, Sequence, Tuple
 
 try:
     from .core_priority_guard import (
@@ -61,14 +61,37 @@ class ConstitutionalPortfolioController:
     score is subordinate to the temporary constitutional invariant P1 > P2 > P3.
     It may dynamically rank/reallocate P4+ only.
 
-    This wrapper exists because compensatory aggregate optimization is exactly the
-    failure mode the lock is designed to prevent: no gain elsewhere can compensate
-    for deleting, starving, merging-away, or silently redefining the substrate that
-    keeps P1-P3 and their correction/provenance lineage alive.
+    Resource allocation has a second non-compensatory guard: a caller that wants to
+    run a budget allocation cycle must declare minimum viable allocation shares for
+    all three locked priorities. The controller intentionally does *not* invent
+    those shares. A positive epsilon is not treated as proof that functional
+    starvation has been avoided.
     """
 
-    def __init__(self, base_agent: PriorityImprovementAgent) -> None:
+    def __init__(
+        self,
+        base_agent: PriorityImprovementAgent,
+        *,
+        minimum_core_shares: Optional[Mapping[str, float]] = None,
+    ) -> None:
         self.base = base_agent
+        self.minimum_core_shares = dict(minimum_core_shares or {})
+        self._validate_floor_policy()
+
+    def _validate_floor_policy(self) -> None:
+        for key, share in self.minimum_core_shares.items():
+            if key not in PORTFOLIO_LOCKED_KEYS:
+                raise ValueError(f"minimum_core_shares contains non-core key: {key}")
+            if not 0.0 < float(share) < 1.0:
+                raise ValueError(f"minimum core share must be in (0, 1): {key}={share}")
+        if self.minimum_core_shares:
+            total_floor = sum(float(v) for v in self.minimum_core_shares.values())
+            available = 1.0 - self.base.reserve_fraction
+            if total_floor > available + 1e-12:
+                raise ValueError(
+                    "minimum core shares exceed active budget after reserve: "
+                    f"floors={total_floor:.4f}, active={available:.4f}"
+                )
 
     def _validate_tracks(self, tracks: Sequence[PriorityTrack]) -> None:
         by_key = {t.key: t for t in tracks}
@@ -129,6 +152,39 @@ class ConstitutionalPortfolioController:
         )
         return intervention
 
+    def _guard_core_allocations(
+        self,
+        allocations: Mapping[str, float],
+        total_budget: float,
+    ) -> None:
+        if total_budget <= 0:
+            return
+
+        missing_floors = [
+            key for key in PORTFOLIO_LOCKED_KEYS if key not in self.minimum_core_shares
+        ]
+        if missing_floors:
+            raise PriorityLockViolation(
+                "minimum viable allocation floor is unresolved for locked priorities; "
+                "positive epsilon allocation is not enough to prove non-starvation. "
+                f"Declare explicit reversible floors before allocating resources: {missing_floors}"
+            )
+
+        violations = []
+        for key in PORTFOLIO_LOCKED_KEYS:
+            required = total_budget * float(self.minimum_core_shares[key])
+            actual = float(allocations.get(key, 0.0))
+            if actual + 1e-12 < required:
+                violations.append(
+                    f"{key}: actual={actual:.6f} < floor={required:.6f} "
+                    f"({self.minimum_core_shares[key]:.2%} of total)"
+                )
+        if violations:
+            raise PriorityLockViolation(
+                "functional starvation guard failed for locked priorities: "
+                + "; ".join(violations)
+            )
+
     def cycle(
         self,
         tracks: Sequence[PriorityTrack],
@@ -145,20 +201,7 @@ class ConstitutionalPortfolioController:
             for t in tracks
         }
         allocations = self.base.allocate(ordered, evaluations, total_budget)
-
-        # A zero allocation can be a temporary scheduling choice, but P3 may not
-        # silently turn it into functional starvation of a locked priority.
-        if total_budget > 0:
-            starved = [
-                key
-                for key in PORTFOLIO_LOCKED_KEYS
-                if allocations.get(key, 0.0) <= 0.0
-            ]
-            if starved:
-                raise PriorityLockViolation(
-                    "locked priorities received zero active allocation; require an "
-                    f"explicit reversible continuity plan instead of silent starvation: {starved}"
-                )
+        self._guard_core_allocations(allocations, total_budget)
 
         interventions = tuple(
             self._guard_intervention(i)
@@ -179,6 +222,7 @@ class ConstitutionalPortfolioController:
                 "P1 > P2 > P3 is a non-compensatory constitutional invariant while the core lock is active.",
                 "P4+ ordering remains provisional and may be recomputed after material evidence changes.",
                 "P3 is judged by measurable cross-track improvement and stronger falsification, not by self-reported sophistication.",
+                "Budget cycles require explicit P1-P3 minimum viable allocation shares; epsilon allocation is not accepted as non-starvation evidence.",
                 "Unlock is governed by core_priority_guard.py and cannot be declared by this controller's aggregate score.",
             ),
         )
