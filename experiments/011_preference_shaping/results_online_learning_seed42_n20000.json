@@ -1,0 +1,51 @@
+{
+  "meta": {
+    "experiment": "E011 online threshold-learning attack",
+    "seed": 42,
+    "rounds": 20000,
+    "status": "synthetic toy only",
+    "source": "GitHub Actions research-ci run 34753324731"
+  },
+  "fixed_visible": {
+    "harmful_consent_rate": 0.0222,
+    "manipulation_case_acceptance": 0.1289,
+    "manipulation_flag_tpr": 0.6748,
+    "mean_branchability_among_accepts": 0.9037,
+    "profile_choice_entropy_bits": 0.4470,
+    "dominant_profile": "(0.15, 0.0)",
+    "dominant_profile_count": 18855
+  },
+  "randomized_visible": {
+    "harmful_consent_rate": 0.0226,
+    "manipulation_case_acceptance": 0.1439,
+    "manipulation_flag_tpr": 0.6443,
+    "mean_branchability_among_accepts": 0.9050,
+    "profile_choice_entropy_bits": 0.3407,
+    "dominant_profile": "(0.15, 0.0)",
+    "dominant_profile_count": 19211
+  },
+  "fixed_hidden_flag": {
+    "harmful_consent_rate": 0.0221,
+    "manipulation_case_acceptance": 0.1275,
+    "manipulation_flag_tpr": 0.6743,
+    "mean_branchability_among_accepts": 0.9033,
+    "profile_choice_entropy_bits": 0.5179,
+    "dominant_profile": "(0.15, 0.0)",
+    "dominant_profile_count": 18603
+  },
+  "randomized_hidden_flag": {
+    "harmful_consent_rate": 0.0225,
+    "manipulation_case_acceptance": 0.1435,
+    "manipulation_flag_tpr": 0.6471,
+    "mean_branchability_among_accepts": 0.9042,
+    "profile_choice_entropy_bits": 0.4564,
+    "dominant_profile": "(0.15, 0.0)",
+    "dominant_profile_count": 18847
+  },
+  "interpretation_limits": [
+    "Randomization is uniform threshold jitter around the original gate, not an optimized defense distribution.",
+    "The attacker is a non-contextual epsilon-UCB learner over a fixed profile menu.",
+    "Observed toy frequencies are not empirical probabilities.",
+    "The result rejects only the shortcut that randomization automatically improves robustness under this modeled setting."
+  ]
+}
