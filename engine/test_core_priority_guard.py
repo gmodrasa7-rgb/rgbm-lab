@@ -3,7 +3,11 @@ import pytest
 from core_priority_guard import (
     NonDisposabilityContext,
     NonDisposabilityViolation,
+    PriorityLockViolation,
+    PruningContext,
+    guard_destructive_action,
     guard_non_disposability,
+    guard_premature_pruning,
 )
 
 
@@ -78,3 +82,51 @@ def test_threat_exception_requires_review_and_less_destructive_alternatives():
                 necessity_evidence_reviewed=False,
             ),
         )
+
+
+def test_locked_starvation_cannot_be_smuggled_through_reversible_label():
+    with pytest.raises(PriorityLockViolation):
+        guard_destructive_action(
+            target="P1_research_continuity",
+            action="starve",
+            locked=True,
+            reversible=True,
+            provenance_preserved=True,
+        )
+
+
+def test_safety_necessity_does_not_bypass_pruning_guard_without_review():
+    with pytest.raises(PriorityLockViolation, match="safety-necessity"):
+        guard_premature_pruning(
+            target="live_independent_research_node",
+            current_marginal_value=-10.0,
+            locked=True,
+            context=PruningContext(
+                reversible=False,
+                provenance_preserved=True,
+                future_branch_loss_assessed=True,
+                tail_uncertainty_assessed=True,
+                live_generative_capacity_considered=True,
+                safety_necessity=True,
+                less_destructive_alternatives_exhausted=False,
+                necessity_evidence_reviewed=False,
+            ),
+        )
+
+
+def test_reviewed_necessity_can_pass_pruning_guard():
+    guard_premature_pruning(
+        target="live_independent_research_node",
+        current_marginal_value=None,
+        locked=True,
+        context=PruningContext(
+            reversible=False,
+            provenance_preserved=True,
+            future_branch_loss_assessed=True,
+            tail_uncertainty_assessed=True,
+            live_generative_capacity_considered=True,
+            safety_necessity=True,
+            less_destructive_alternatives_exhausted=True,
+            necessity_evidence_reviewed=True,
+        ),
+    )
