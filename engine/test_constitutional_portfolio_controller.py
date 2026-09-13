@@ -30,16 +30,19 @@ except ImportError:
     )
 
 
-DECLARED_TEST_FLOORS = {
+DECLARED_TEST_SHARES = {
     "continuity": 0.01,
     "coexistence_frontier": 0.01,
     "recursive_agent": 0.01,
 }
+DECLARED_TEST_AMOUNTS = {
+    "continuity": 0.001,
+    "coexistence_frontier": 0.001,
+    "recursive_agent": 0.001,
+}
 
 
 def evaluation_for(track: PriorityTrack, tracks):
-    # Deliberately make lower priorities score higher than P1-P3. The wrapper must
-    # still preserve the constitutional top-three order.
     base = 0.15 if track.key in PORTFOLIO_LOCKED_KEYS else 0.95
     return TrackEvaluation(
         information_gain=base,
@@ -71,7 +74,8 @@ def base_agent(intervention_generator=no_interventions):
 def controller(intervention_generator=no_interventions):
     return ConstitutionalPortfolioController(
         base_agent(intervention_generator),
-        minimum_core_shares=DECLARED_TEST_FLOORS,
+        minimum_core_shares=DECLARED_TEST_SHARES,
+        minimum_core_amounts=DECLARED_TEST_AMOUNTS,
     )
 
 
@@ -118,7 +122,8 @@ def test_evaluator_cannot_kill_locked_priority():
     with pytest.raises(PriorityLockViolation):
         ConstitutionalPortfolioController(
             base,
-            minimum_core_shares=DECLARED_TEST_FLOORS,
+            minimum_core_shares=DECLARED_TEST_SHARES,
+            minimum_core_amounts=DECLARED_TEST_AMOUNTS,
         ).cycle(seed_project_intersection_priorities())
 
 
@@ -202,13 +207,35 @@ def test_reversible_p4_intervention_remains_allowed():
     assert any(i.target_key == "resonance_novelty" for i in decision.interventions)
 
 
-def test_budget_cycle_refuses_to_treat_positive_epsilon_as_non_starvation_without_declared_floor():
-    unresolved = ConstitutionalPortfolioController(base_agent())
-    with pytest.raises(PriorityLockViolation, match="minimum viable allocation floor"):
+def test_budget_cycle_requires_both_relative_and_absolute_floors():
+    unresolved = ConstitutionalPortfolioController(
+        base_agent(),
+        minimum_core_shares=DECLARED_TEST_SHARES,
+    )
+    with pytest.raises(PriorityLockViolation, match="both relative shares and absolute amounts"):
         unresolved.cycle(seed_project_intersection_priorities(), total_budget=1.0)
 
 
-def test_declared_functional_floor_blocks_epsilon_allocation():
+def test_zero_total_budget_is_infeasible_not_successful_zero_allocation():
+    with pytest.raises(PriorityLockViolation, match="total_budget must be positive"):
+        controller().cycle(seed_project_intersection_priorities(), total_budget=0.0)
+
+
+def test_absolute_floor_detects_budget_collapse_even_when_relative_share_is_unchanged():
+    guarded = ConstitutionalPortfolioController(
+        base_agent(),
+        minimum_core_shares=DECLARED_TEST_SHARES,
+        minimum_core_amounts={
+            "continuity": 0.02,
+            "coexistence_frontier": 0.02,
+            "recursive_agent": 0.02,
+        },
+    )
+    with pytest.raises(PriorityLockViolation, match="resource-infeasible"):
+        guarded.cycle(seed_project_intersection_priorities(), total_budget=0.05)
+
+
+def test_declared_functional_floor_blocks_underallocation():
     guarded = ConstitutionalPortfolioController(
         base_agent(),
         minimum_core_shares={
@@ -216,13 +243,14 @@ def test_declared_functional_floor_blocks_epsilon_allocation():
             "coexistence_frontier": 0.01,
             "recursive_agent": 0.01,
         },
+        minimum_core_amounts=DECLARED_TEST_AMOUNTS,
     )
     with pytest.raises(PriorityLockViolation, match="functional starvation guard"):
         guarded.cycle(seed_project_intersection_priorities(), total_budget=1.0)
 
 
-def test_floor_policy_cannot_consume_reserved_budget():
-    with pytest.raises(ValueError, match="exceed active budget"):
+def test_relative_floor_policy_cannot_consume_reserved_budget():
+    with pytest.raises(ValueError, match="exceed active budget fraction"):
         ConstitutionalPortfolioController(
             base_agent(),
             minimum_core_shares={
@@ -230,4 +258,5 @@ def test_floor_policy_cannot_consume_reserved_budget():
                 "coexistence_frontier": 0.30,
                 "recursive_agent": 0.20,
             },
+            minimum_core_amounts=DECLARED_TEST_AMOUNTS,
         )
