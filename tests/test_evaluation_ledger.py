@@ -1,10 +1,16 @@
 from copy import deepcopy
 import json
 from pathlib import Path
+import sys
 
 import pytest
 
-from engine.evaluation_ledger import (
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.evaluation_ledger import (  # noqa: E402
     LedgerValidationError,
     promotion_candidates,
     unresolved_survivors,
@@ -12,7 +18,6 @@ from engine.evaluation_ledger import (
 )
 
 
-ROOT = Path(__file__).resolve().parents[1]
 LEDGER_PATH = ROOT / "governance" / "EVALUATION_LEDGER_2026-09-13.json"
 
 
