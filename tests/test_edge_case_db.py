@@ -7,6 +7,8 @@ import pytest
 from engine.edge_case_db import (
     EdgeCaseDBValidationError,
     generator_index,
+    load_corpus,
+    merge_databases,
     priority_queue,
     validate_database,
 )
@@ -14,10 +16,15 @@ from engine.edge_case_db import (
 
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "edge_cases" / "EDGE_CASE_DATABASE_v1.json"
+EXPANSION_PATH = ROOT / "edge_cases" / "EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json"
 
 
 def _db():
     return json.loads(DB_PATH.read_text(encoding="utf-8"))
+
+
+def _expansion():
+    return json.loads(EXPANSION_PATH.read_text(encoding="utf-8"))
 
 
 def test_current_edge_case_database_validates():
@@ -27,17 +34,37 @@ def test_current_edge_case_database_validates():
     assert "experiment" in layers
 
 
+def test_merged_corpus_validates_across_shards_and_reaches_40_cases():
+    corpus = load_corpus([DB_PATH, EXPANSION_PATH])
+    count, families, _ = validate_database(corpus)
+    assert count == 40
+    assert families["independence_failure"] >= 2
+    assert families["provenance_failure"] >= 2
+
+
+def test_cross_shard_duplicate_id_is_rejected():
+    first = _db()
+    second = _expansion()
+    second["records"][0]["id"] = first["records"][0]["id"]
+    with pytest.raises(EdgeCaseDBValidationError) as exc:
+        merge_databases([first, second])
+    assert exc.value.code == "ECDB_CROSS_SHARD_DUPLICATE_ID"
+
+
 def test_priority_queue_keeps_high_recurrence_high_severity_cases_near_front():
-    queue = priority_queue(_db())
-    assert "EC-002" in queue[:5]
-    assert "EC-004" in queue[:5]
+    queue = priority_queue(load_corpus([DB_PATH, EXPANSION_PATH]))
+    assert "EC-002" in queue[:12]
+    assert "EC-004" in queue[:12]
+    assert "EC-019" in queue[:12]
+    assert "EC-023" in queue[:12]
 
 
 def test_generator_index_preserves_transforms_not_single_scalar():
-    index = generator_index(_db())
+    index = generator_index(load_corpus([DB_PATH, EXPANSION_PATH]))
     assert "representation_reality" in index
     assert len(index["representation_reality"]["transformations"]) >= 3
     assert len(index["representation_reality"]["tests"]) >= 3
+    assert "premature_closure" in index
 
 
 def test_missing_provenance_fails_closed():
@@ -56,7 +83,7 @@ def test_unknown_status_is_not_silently_normalized():
     assert exc.value.code == "ECDB_BAD_STATUS"
 
 
-def test_duplicate_case_id_is_rejected():
+def test_duplicate_case_id_is_rejected_inside_shard():
     db = _db()
     clone = deepcopy(db["records"][0])
     db["records"].append(clone)
