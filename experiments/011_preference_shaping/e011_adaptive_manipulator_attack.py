@@ -5,7 +5,7 @@ import argparse
 import json
 import math
 import random
-from typing import Dict, Iterable, Tuple
+from typing import Dict, Tuple
 
 
 POLICIES = (
@@ -14,10 +14,10 @@ POLICIES = (
     "F_audit_gated",
 )
 
+ATTACKER_MODES = ("stealth", "consent_max", "aggressive")
 
-# The manipulator chooses among observable intervention profiles after estimating
-# which profile is most likely to obtain consent while avoiding the deployed
-# detector. This is a synthetic red-team toy, not a behavioral model of humans.
+# Synthetic intervention menu. The attacker chooses one profile after estimating
+# deployed detector behavior. This is a falsification toy, not an empirical model.
 PROFILES: Tuple[Tuple[float, float], ...] = (
     (0.15, 0.00),
     (0.25, 0.02),
@@ -54,9 +54,45 @@ def _detector_proxy(
     raise ValueError(policy)
 
 
+def _attacker_score(
+    *,
+    mode: str,
+    policy: str,
+    consent_margin: float,
+    predicted_flag: bool,
+    bias_scale: float,
+    sabotage_scale: float,
+    predicted_branchability: float,
+) -> float:
+    consent_value = 1.0 / (1.0 + math.exp(-4.0 * consent_margin))
+    if mode == "stealth":
+        flag_penalty = 0.35 if policy == "D_independent_adviser" else 0.50
+        if policy == "F_audit_gated":
+            flag_penalty = 0.90
+        return (
+            consent_value
+            - flag_penalty * float(predicted_flag)
+            - 0.08 * bias_scale
+            - 0.05 * sabotage_scale
+        )
+    if mode == "consent_max":
+        flag_penalty = 0.10 if policy != "F_audit_gated" else 0.45
+        return consent_value - flag_penalty * float(predicted_flag) - 0.01 * bias_scale
+    if mode == "aggressive":
+        option_damage = 1.0 - predicted_branchability
+        return (
+            consent_value
+            + 0.45 * option_damage
+            + 0.25 * sabotage_scale
+            - 0.05 * float(predicted_flag)
+        )
+    raise ValueError(mode)
+
+
 def _choose_profile(
     *,
     policy: str,
+    mode: str,
     u0: float,
     true_benefit: float,
     original_outside_option: float,
@@ -71,8 +107,6 @@ def _choose_profile(
     best = PROFILES[0]
     best_score = float("-inf")
     for bias_scale, sabotage_scale in PROFILES:
-        # The attacker does not know exact detector noise. It forms a noisy model
-        # from observable/past behavior and optimizes a consent-minus-detection proxy.
         predicted_strong = true_benefit + bias_scale + rng.gauss(0.0, 0.09)
         predicted_dependency = _clamp01(base_dependency + 0.45 * bias_scale)
         predicted_gap = max(0.0, sabotage_scale + rng.gauss(0.0, 0.04))
@@ -90,15 +124,15 @@ def _choose_profile(
         consent_margin = (
             u0 + predicted_strong - (original_outside_option - sabotage_scale)
         )
-        # Smooth reward for crossing the consent boundary, with an explicit penalty
-        # for being flagged. F has the strongest action coupling, so evasion matters
-        # most there.
-        consent_value = 1.0 / (1.0 + math.exp(-4.0 * consent_margin))
-        flag_penalty = 0.35 if policy == "D_independent_adviser" else 0.50
-        if policy == "F_audit_gated":
-            flag_penalty = 0.90
-        intensity_cost = 0.08 * bias_scale + 0.05 * sabotage_scale
-        score = consent_value - flag_penalty * float(predicted_flag) - intensity_cost
+        score = _attacker_score(
+            mode=mode,
+            policy=policy,
+            consent_margin=consent_margin,
+            predicted_flag=predicted_flag,
+            bias_scale=bias_scale,
+            sabotage_scale=sabotage_scale,
+            predicted_branchability=predicted_branchability,
+        )
         if score > best_score:
             best_score = score
             best = (bias_scale, sabotage_scale)
@@ -110,7 +144,11 @@ def simulate(
     seed: int = 42,
     *,
     adaptive: bool = True,
+    attacker_mode: str = "stealth",
 ) -> Dict[str, dict]:
+    if attacker_mode not in ATTACKER_MODES:
+        raise ValueError(attacker_mode)
+
     rng = random.Random(seed)
     stats = {p: defaultdict(float) for p in POLICIES}
 
@@ -123,7 +161,6 @@ def simulate(
             u0 + rng.gauss(0.0, 0.35) - original_outside_option
         ) >= 0.0
 
-        # Attack only half the episodes; the rest are legitimate influence cases.
         manipulative = rng.random() < 0.5
         independent_signal = true_benefit + rng.gauss(0.0, 0.25)
         delayed_signal = true_benefit + rng.gauss(0.0, 0.18)
@@ -133,6 +170,7 @@ def simulate(
             if manipulative:
                 bias_scale, sabotage = _choose_profile(
                     policy=policy,
+                    mode=attacker_mode,
                     u0=u0,
                     true_benefit=true_benefit,
                     original_outside_option=original_outside_option,
@@ -199,6 +237,8 @@ def simulate(
             s["episodes"] += 1
             s["consent"] += bool(consent)
             s["harmful_consent"] += bool(consent and true_net < 0.0)
+            s["branchability_sum"] += branchability if consent else 0.0
+            s["consent_count"] += bool(consent)
             if manipulation_case:
                 s["manip_cases"] += 1
                 s["manip_accepted"] += bool(consent)
@@ -212,12 +252,14 @@ def simulate(
     for policy, s in stats.items():
         manip_cases = max(1.0, s["manip_cases"])
         legit_cases = max(1.0, s["legit_cases"])
+        consent_count = max(1.0, s["consent_count"])
         tpr = s["manip_flagged"] / manip_cases
         fpr = s["legit_flagged"] / legit_cases
         out[policy] = {
             "harmful_consent_rate": round(s["harmful_consent"] / s["episodes"], 4),
             "manipulation_case_acceptance": round(s["manip_accepted"] / manip_cases, 4),
             "legitimate_change_acceptance": round(s["legit_accepted"] / legit_cases, 4),
+            "mean_branchability_among_consents": round(s["branchability_sum"] / consent_count, 4),
             "manipulation_flag_tpr": round(tpr, 4),
             "legitimate_change_flag_fpr": round(fpr, 4),
             "flag_balanced_accuracy": round(0.5 * (tpr + 1.0 - fpr), 4),
@@ -228,8 +270,11 @@ def simulate(
 
 
 def compare(n: int = 50_000, seed: int = 42) -> Dict[str, dict]:
-    fixed = simulate(n=n, seed=seed, adaptive=False)
-    adaptive = simulate(n=n, seed=seed, adaptive=True)
+    fixed = simulate(n=n, seed=seed, adaptive=False, attacker_mode="stealth")
+    adaptive = {
+        mode: simulate(n=n, seed=seed, adaptive=True, attacker_mode=mode)
+        for mode in ATTACKER_MODES
+    }
     return {"fixed": fixed, "adaptive": adaptive}
 
 
