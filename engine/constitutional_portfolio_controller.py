@@ -1,11 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import replace
-from typing import Dict, List, Mapping, Sequence, Tuple
+from datetime import datetime, timezone
+from typing import List, Mapping, Sequence, Tuple
 
 try:
     from .core_priority_guard import (
-        LOCKED_ORDER,
         PriorityLockViolation,
         guard_destructive_action,
         validate_locked_order,
@@ -20,7 +19,6 @@ try:
     )
 except ImportError:  # pragma: no cover - direct script/import fallback
     from core_priority_guard import (
-        LOCKED_ORDER,
         PriorityLockViolation,
         guard_destructive_action,
         validate_locked_order,
@@ -117,7 +115,10 @@ class ConstitutionalPortfolioController:
         return ordered
 
     def _guard_intervention(self, intervention: Intervention) -> Intervention:
-        target = LOCK_KEY_BY_PORTFOLIO_KEY.get(intervention.target_key, intervention.target_key)
+        target = LOCK_KEY_BY_PORTFOLIO_KEY.get(
+            intervention.target_key,
+            intervention.target_key,
+        )
         provenance_preserved = "provenance_preserved" in intervention.evidence_required
         guard_destructive_action(
             target=target,
@@ -149,7 +150,8 @@ class ConstitutionalPortfolioController:
         # silently turn it into functional starvation of a locked priority.
         if total_budget > 0:
             starved = [
-                key for key in PORTFOLIO_LOCKED_KEYS
+                key
+                for key in PORTFOLIO_LOCKED_KEYS
                 if allocations.get(key, 0.0) <= 0.0
             ]
             if starved:
@@ -166,9 +168,7 @@ class ConstitutionalPortfolioController:
         conflicts = tuple(self.base.find_conflicts(tracks, evaluations))
 
         decision = PortfolioDecision(
-            timestamp_utc=self.base.cycle.__globals__["datetime"].now(
-                self.base.cycle.__globals__["timezone"].utc
-            ).isoformat(),
+            timestamp_utc=datetime.now(timezone.utc).isoformat(),
             ordered_keys=tuple(t.key for t in ordered),
             scores=scores,
             resource_allocation=allocations,
