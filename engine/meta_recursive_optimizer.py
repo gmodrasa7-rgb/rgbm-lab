@@ -13,6 +13,9 @@ class SearchPolicy:
     This policy is itself a falsifiable candidate. It controls how aggressively the
     lower-level recursive engine explores, which falsification operators it favors,
     and when it promotes a claim to a more expensive scale stage.
+
+    ``tuned_on_ids`` records benchmark/scenario identifiers used to tune this policy
+    or its declared parent lineage. Held-out evaluation must not reuse them.
     """
 
     operator_weights: Mapping[str, float]
@@ -22,6 +25,7 @@ class SearchPolicy:
     exploration_ratio: float = 0.25
     complexity_budget: float = 1.0
     compute_budget: float = 1.0
+    tuned_on_ids: Tuple[str, ...] = field(default_factory=tuple)
     parent_id: Optional[str] = None
     mutation: str = "seed_policy"
 
@@ -36,6 +40,7 @@ class SearchPolicy:
                 "exploration_ratio": self.exploration_ratio,
                 "complexity_budget": self.complexity_budget,
                 "compute_budget": self.compute_budget,
+                "tuned_on_ids": self.tuned_on_ids,
                 "parent_id": self.parent_id,
                 "mutation": self.mutation,
             },
@@ -190,12 +195,33 @@ def mutate_scale_scheduler(policy: SearchPolicy) -> List[SearchPolicy]:
 PolicyEvaluator = Callable[[SearchPolicy, Sequence[str]], MetaEvaluation]
 
 
+def meta_kill_conditions(e: MetaEvaluation) -> Tuple[bool, str]:
+    """Reference meta-level failure rules.
+
+    A search policy should be killed even if its aggregate score is high when it
+    leaks evaluation data, loses reproducibility, or spends more complexity/compute
+    without producing held-out robustness or counterexamples.
+    """
+    if e.leakage_penalty >= 0.25:
+        return True, "evaluation leakage / train-on-test behavior"
+    if e.reproducibility < 0.30:
+        return True, "research policy is not reproducible"
+    if e.compute_cost > 0.85 and e.heldout_robustness < 0.40:
+        return True, "scale-up consumes compute without held-out robustness"
+    if e.complexity_cost > 0.85 and e.counterexample_discovery < 0.30:
+        return True, "complexity increased without discovering stronger counterexamples"
+    return False, ""
+
+
 class MetaRecursiveOptimizer:
     """Evolves the research procedure while keeping evaluation outside the procedure.
 
-    The optimizer never judges a policy on the same benchmark identifiers that were
-    used to tune that policy. Callers are expected to provide a held-out benchmark
-    suite and to rotate it across meta-generations.
+    The optimizer enforces two non-negotiable evaluation rules itself instead of
+    merely documenting them for callers:
+    1. benchmark identifiers used for tuning may not reappear in held-out scoring;
+    2. meta-level kill conditions are causally coupled to candidate acceptance.
+
+    Callers should still rotate truly external held-out suites across generations.
     """
 
     def __init__(
@@ -213,7 +239,23 @@ class MetaRecursiveOptimizer:
         self.history: List[MetaCandidate] = []
 
     def evaluate(self, policy: SearchPolicy, heldout_ids: Sequence[str]) -> MetaCandidate:
+        heldout_set = {str(x) for x in heldout_ids}
+        tuned_set = {str(x) for x in policy.tuned_on_ids}
+        overlap = sorted(heldout_set & tuned_set)
+
         evaluation = self.evaluator(policy, heldout_ids)
+        if overlap:
+            evaluation = replace(
+                evaluation,
+                leakage_penalty=max(1.0, float(evaluation.leakage_penalty)),
+                killed=True,
+                kill_reason=f"held-out benchmark leakage: {overlap}",
+            )
+        elif not evaluation.killed:
+            should_kill, reason = meta_kill_conditions(evaluation)
+            if should_kill:
+                evaluation = replace(evaluation, killed=True, kill_reason=reason)
+
         candidate = MetaCandidate(policy, evaluation, score_meta(evaluation, self.weights))
         self.history.append(candidate)
         return candidate
@@ -265,21 +307,3 @@ class MetaRecursiveOptimizer:
 
 def default_policy(operator_names: Iterable[str]) -> SearchPolicy:
     return SearchPolicy(operator_weights={name: 1.0 for name in operator_names})
-
-
-def meta_kill_conditions(e: MetaEvaluation) -> Tuple[bool, str]:
-    """Reference meta-level failure rules.
-
-    A search policy should be killed even if its aggregate score is high when it
-    leaks evaluation data, loses reproducibility, or spends more complexity/compute
-    without producing held-out robustness or counterexamples.
-    """
-    if e.leakage_penalty >= 0.25:
-        return True, "evaluation leakage / train-on-test behavior"
-    if e.reproducibility < 0.30:
-        return True, "research policy is not reproducible"
-    if e.compute_cost > 0.85 and e.heldout_robustness < 0.40:
-        return True, "scale-up consumes compute without held-out robustness"
-    if e.complexity_cost > 0.85 and e.counterexample_discovery < 0.30:
-        return True, "complexity increased without discovering stronger counterexamples"
-    return False, ""
