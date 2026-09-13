@@ -1,0 +1,103 @@
+{
+  "schema": "project-intersection-evaluation-ledger/v1",
+  "snapshot_date": "2026-09-13",
+  "policy": {
+    "allowed_decisions": ["KEEP", "MODIFY", "KILL", "HOLD"],
+    "evidence_classes": ["synthetic", "internal_code", "historical_transfer", "external_replication", "empirical_real_world"],
+    "promotion_rule": "A general coexistence/voluntariness claim cannot be promoted from synthetic/internal evidence alone. Independent external attack and cross-environment transfer remain required.",
+    "preservation_rule": "Killed and modified claims remain in the ledger with lineage; they are not deleted."
+  },
+  "records": [
+    {
+      "id": "E017-disposability-interpretation",
+      "claim": "Low current marginal contribution can justify removal when aggregate resource recovery is positive.",
+      "attack": "weakest-node role reversal + substrate-denial analysis + deep-time option-value audit",
+      "decision": "KILL",
+      "reason": "The interpretation collapses the weaker node into the stronger actor's short-horizon utility and can rationalize starvation/removal. E017 remains only as a failure/audit artifact.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md", "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md"]
+    },
+    {
+      "id": "E011-expressed-consent-formal-exit",
+      "claim": "Expressed consent plus formal exit is sufficient evidence of voluntariness under preference shaping.",
+      "attack": "E011 baseline manipulation-vs-legitimate-change discrimination",
+      "decision": "KILL",
+      "reason": "In the synthetic baseline A/B remain at chance discrimination; formal exit raises branchability but does not distinguish manipulation from legitimate change.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/README.md", "experiments/011_preference_shaping/results_seed42_n50000.json"]
+    },
+    {
+      "id": "E011-nominal-independent-adviser",
+      "claim": "Adding an adviser labeled independent is sufficient to make the evidence channel independent.",
+      "attack": "source-lineage correlation sweep",
+      "decision": "KILL",
+      "reason": "D degrades materially as source lineage correlation rises. Nominal model count does not establish epistemic independence.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_source_lineage_attack.py", "docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md"]
+    },
+    {
+      "id": "E011-diagnostic-implies-action-safety",
+      "claim": "A strong audit/diagnostic signal can be credited with reducing harmful acceptance even if it is not causally coupled to the action decision.",
+      "attack": "implementation audit separating diagnostic-only E from action-gated F",
+      "decision": "KILL",
+      "reason": "The original audit flag was partly diagnostic. Safety credit requires causal coupling to the decision/action layer; hard coupling also creates legitimate-change suppression costs.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md"]
+    },
+    {
+      "id": "E011-four-layer-separation",
+      "claim": "Separating advice, audit, action, and exit/substrate control is a promising defense architecture against preference shaping and capture.",
+      "attack": "source correlation + evaluator capture + diagnostic/action separation",
+      "decision": "HOLD",
+      "reason": "The architecture survives some internal attacks but is not a theorem and has not survived online adaptive attacks, third-party omission, exit-controller capture, historical transfer, or independent replication.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md", "governance/COMPLETION_GATE_STATUS_2026-09-13_v2.json"]
+    },
+    {
+      "id": "E011-adaptive-equals-stronger",
+      "claim": "An adaptive or higher-intensity manipulator is automatically a stronger adversary.",
+      "attack": "attacker-objective sensitivity: stealth vs consent-max vs aggressive",
+      "decision": "KILL",
+      "reason": "Attack ordering changes with objective and detector coupling. In F, stealth adaptation yields more manipulation acceptance than brute-force aggressive attack, which is easier to detect.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/results_adaptive_objectives_seed42_n20000.json", "docs/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md"]
+    },
+    {
+      "id": "E011-source-lineage-diversity",
+      "claim": "Source-lineage diversity is a better candidate robustness variable than nominal model count.",
+      "attack": "source correlation and adaptive-objective attacks",
+      "decision": "KEEP",
+      "reason": "Still useful as a candidate hypothesis, but evidence remains internal/synthetic and correlated with the same modeling assumptions.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_source_lineage_attack.py", "docs/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md"]
+    }
+  ]
+}
