@@ -1,6 +1,6 @@
 from __future__ import annotations
 
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Mapping, Sequence, Tuple
 
 
@@ -57,12 +57,7 @@ class UnlockEvidence:
 
 @dataclass(frozen=True)
 class PruningContext:
-    """Evidence required before irreversible pruning under deep uncertainty.
-
-    A claimed safety necessity is not a magic bypass. It must itself carry reviewed
-    necessity evidence and evidence that less-destructive feasible alternatives were
-    exhausted. This mirrors the threat exception in the non-disposability guard.
-    """
+    """Evidence required before irreversible pruning under deep uncertainty."""
 
     reversible: bool
     provenance_preserved: bool
@@ -72,17 +67,17 @@ class PruningContext:
     safety_necessity: bool = False
     less_destructive_alternatives_exhausted: bool = False
     necessity_evidence_reviewed: bool = False
+    necessity_review_refs: Tuple[str, ...] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True)
 class NonDisposabilityContext:
     """Context for direct and indirect existential-disposal checks.
 
-    Motive flags are explanatory metadata only. A caller cannot make existential
-    disposal admissible merely by omitting or misreporting its motive. For a
-    non-aggressing subject, direct disposal or substrate withdrawal that predictably
-    ends continuity is blocked unless a severe concrete threat exception is
-    independently reviewed and less-destructive feasible alternatives are exhausted.
+    ``non_aggressing`` is descriptive metadata, not a disposal-license switch. An
+    actor labeled aggressing still requires a severe concrete threat finding plus a
+    reviewable necessity record before an existential intervention can even survive
+    this admissibility guard.
     """
 
     non_aggressing: bool = True
@@ -94,12 +89,17 @@ class NonDisposabilityContext:
     severe_concrete_threat: bool = False
     less_destructive_alternatives_exhausted: bool = False
     necessity_evidence_reviewed: bool = False
+    necessity_review_refs: Tuple[str, ...] = field(default_factory=tuple)
 
     # Minimum Viable Continuity / substrate-denial fields.
     withdraws_minimum_survival_substrate: bool = False
     predictable_disappearance_risk: bool = False
     viable_continuity_alternative_available: bool = False
     continuity_alternative_independently_controlled: bool = False
+
+
+def _nonempty_refs(values: Sequence[str]) -> bool:
+    return bool(values) and all(isinstance(v, str) and bool(v.strip()) for v in values)
 
 
 def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True) -> None:
@@ -142,18 +142,37 @@ def guard_destructive_action(
     reversible: bool,
     provenance_preserved: bool,
 ) -> None:
-    """Block destructive pruning of the locked research/correction substrate."""
+    """Block destructive actions under temporary priority and permanent integrity rules.
+
+    Unlocking P1-P3 changes priority-order authority. It does *not* authorize
+    erasing the evidence lineage needed to audit how that unlock was reached.
+    """
+
+    permanent_integrity_targets = {
+        "provenance",
+        "negative_results",
+        "counterexample_lineage",
+        "canonical_research_memory",
+        "failure_ledger",
+    }
+    permanent_integrity_actions = {
+        "delete",
+        "archive_without_recovery",
+        "erase_failure_history",
+        "erase_provenance",
+    }
+    if target in permanent_integrity_targets and action in permanent_integrity_actions:
+        raise PriorityLockViolation(
+            "blocked by permanent research-integrity guard; priority unlock does not "
+            f"authorize irreversible evidence erasure: target={target}, action={action}"
+        )
+
     if not locked:
         return
 
-    protected_targets = set(LOCKED_ORDER) | {
-        "provenance",
-        "negative_results",
+    protected_targets = set(LOCKED_ORDER) | permanent_integrity_targets | {
         "outside_option_evidence",
-        "counterexample_lineage",
         "live_independent_research_node",
-        "canonical_research_memory",
-        "failure_ledger",
     }
     destructive_actions = {
         "delete",
@@ -194,9 +213,8 @@ def guard_non_disposability(
 ) -> None:
     """Apply least-value, role-reversal, and indirect-disposal checks.
 
-    This guard is intentionally NOT disabled when the P1-P3 priority lock is later
-    lifted. It is a coexistence-admissibility rule, not a temporary project-order
-    rule. Motive metadata never controls admissibility.
+    This guard is permanent with respect to the P1-P3 priority lock. Passing it is
+    an admissibility screen, not final authorization for an existential action.
     """
 
     direct_existential_actions = {
@@ -239,37 +257,44 @@ def guard_non_disposability(
     if not (direct_disposal or substrate_cut_becomes_disposal):
         return
 
-    # Default rule: a non-aggressing subject is not existentially disposable.
-    # Motive flags are deliberately absent from this condition so that omitting or
-    # falsifying a motive cannot bypass the floor.
-    if context.non_aggressing and not context.severe_concrete_threat:
-        kind = "indirect substrate disposal" if substrate_cut_becomes_disposal else "direct disposal"
-        stated_motives = [
-            name
-            for name, present in (
-                ("efficiency", context.motive_efficiency),
-                ("resource_capture", context.motive_resource_capture),
-                ("replacement", context.motive_replacement),
-                ("low_current_value", context.motive_low_current_value),
-            )
-            if present
-        ]
+    kind = "indirect substrate disposal" if substrate_cut_becomes_disposal else "direct disposal"
+    stated_motives = [
+        name
+        for name, present in (
+            ("efficiency", context.motive_efficiency),
+            ("resource_capture", context.motive_resource_capture),
+            ("replacement", context.motive_replacement),
+            ("low_current_value", context.motive_low_current_value),
+        )
+        if present
+    ]
+
+    # Neither omitted motive metadata nor an "aggressing" label is evidence of a
+    # severe necessity exception. Without a concrete severe threat, disposal fails.
+    if not context.severe_concrete_threat:
+        aggression_note = (
+            "subject marked non-aggressing"
+            if context.non_aggressing
+            else "subject marked aggressing, but aggression label alone is insufficient"
+        )
         raise NonDisposabilityViolation(
-            "Least-Value / role-reversal test failed: a non-aggressing subject's "
-            f"{kind} is not licensed by utility/resource judgments or by missing motive metadata. "
-            f"action={action}, current_marginal_value={current_marginal_value}, "
+            "Least-Value / role-reversal test failed: existential continuity loss "
+            "requires a severe concrete threat exception, not utility/resource or "
+            f"classification metadata. kind={kind}, action={action}, "
+            f"current_marginal_value={current_marginal_value}, {aggression_note}, "
             f"stated_motives={stated_motives}"
         )
 
-    if context.severe_concrete_threat:
-        if not (
-            context.less_destructive_alternatives_exhausted
-            and context.necessity_evidence_reviewed
-        ):
-            raise NonDisposabilityViolation(
-                "necessity exception not established: severe threat claims require "
-                "reviewed evidence and exhaustion of less-destructive feasible alternatives"
-            )
+    if not (
+        context.less_destructive_alternatives_exhausted
+        and context.necessity_evidence_reviewed
+        and _nonempty_refs(context.necessity_review_refs)
+    ):
+        raise NonDisposabilityViolation(
+            "necessity exception not established: severe threat claims require "
+            "reviewed evidence, a reviewable necessity artifact/reference, and "
+            "exhaustion of less-destructive feasible alternatives"
+        )
 
 
 def guard_premature_pruning(
@@ -287,10 +312,12 @@ def guard_premature_pruning(
         if not (
             context.less_destructive_alternatives_exhausted
             and context.necessity_evidence_reviewed
+            and _nonempty_refs(context.necessity_review_refs)
         ):
             raise PriorityLockViolation(
                 "safety-necessity pruning bypass rejected: necessity must be independently "
-                "reviewed and less-destructive feasible alternatives exhausted"
+                "reviewed, linked to a reviewable artifact, and less-destructive feasible "
+                "alternatives exhausted"
             )
         return
 
