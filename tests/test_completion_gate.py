@@ -14,27 +14,49 @@ from engine.completion_gate import (  # noqa: E402
     CompletionGateValidationError,
     validate_completion_gate,
 )
-from engine.core_priority_guard import REQUIRED_UNLOCK_GATES  # noqa: E402
+from engine.core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock  # noqa: E402
 
 
-GATE_PATH = ROOT / "governance" / "COMPLETION_GATE_STATUS_2026-09-13_v3.json"
+GATE_PATH = ROOT / "governance" / "COMPLETION_GATE_STATUS_2026-09-13_v4.json"
 
 
 def _gate():
     return json.loads(GATE_PATH.read_text(encoding="utf-8"))
 
 
-def test_v3_gate_uses_exact_canonical_unlock_keys():
+def _make_complete(gate):
+    gate["gates"] = {key: True for key in REQUIRED_UNLOCK_GATES}
+    gate["gate_evidence_refs"] = {
+        key: [f"evidence://{key}"] for key in REQUIRED_UNLOCK_GATES
+    }
+    gate["independent_reviewer_ids"] = ["reviewer://one"]
+    gate["independent_reviewer_lineage_ids"] = ["lineage://external-one"]
+    gate["independent_review_refs"] = ["review://external-one"]
+    gate["completion_review_refs"] = ["review://completion-with-unknowns"]
+    return gate
+
+
+def test_v4_gate_uses_exact_canonical_unlock_keys():
     gate = _gate()
     unlock_ready, missing = validate_completion_gate(gate)
     assert not unlock_ready
     assert set(gate["gates"]) == set(REQUIRED_UNLOCK_GATES)
+    assert set(gate["gate_evidence_refs"]) == set(REQUIRED_UNLOCK_GATES)
     assert set(missing) == set(REQUIRED_UNLOCK_GATES)
 
 
 def test_gate_name_drift_is_rejected():
     gate = _gate()
     gate["gates"]["minimum_viable_continuity"] = gate["gates"].pop(
+        "minimum_viable_continuity_test"
+    )
+    with pytest.raises(CompletionGateValidationError):
+        validate_completion_gate(gate)
+
+
+def test_gate_evidence_name_drift_is_rejected():
+    gate = _gate()
+    gate["gate_evidence_refs"]["minimum_viable_continuity"] = gate["gate_evidence_refs"].pop(
         "minimum_viable_continuity_test"
     )
     with pytest.raises(CompletionGateValidationError):
@@ -48,18 +70,39 @@ def test_unknown_partial_evidence_key_is_rejected():
         validate_completion_gate(gate)
 
 
-def test_unlock_candidate_requires_all_gates_reviewers_and_completion_review():
+def test_true_gate_without_artifact_is_rejected():
+    gate = _gate()
+    gate["gates"]["operational_definitions"] = True
+    with pytest.raises(CompletionGateValidationError, match="reviewable evidence reference"):
+        validate_completion_gate(gate)
+
+
+def test_legacy_reviewer_count_and_boolean_are_forbidden_in_v4():
+    gate = _gate()
+    gate["independent_reviewers"] = 99
+    gate["completion_review_exists"] = True
+    with pytest.raises(CompletionGateValidationError, match="legacy reviewer-count"):
+        validate_completion_gate(gate)
+
+
+def test_duplicate_reviewer_lineage_is_rejected():
+    gate = _make_complete(_gate())
+    gate["independent_reviewer_ids"] = ["reviewer://one", "reviewer://two"]
+    gate["independent_reviewer_lineage_ids"] = ["lineage://same", "lineage://same"]
+    gate["independent_review_refs"] = ["review://one", "review://two"]
+    with pytest.raises(CompletionGateValidationError, match="lineage ids must be distinct"):
+        validate_completion_gate(gate)
+
+
+def test_unlock_candidate_requires_artifact_backed_complete_evidence():
     gate = _gate()
     gate["lock_state"] = "UNLOCK_CANDIDATE"
     with pytest.raises(CompletionGateValidationError):
         validate_completion_gate(gate)
 
 
-def test_complete_evidence_can_be_unlock_candidate():
-    gate = _gate()
-    gate["gates"] = {key: True for key in REQUIRED_UNLOCK_GATES}
-    gate["independent_reviewers"] = 1
-    gate["completion_review_exists"] = True
+def test_complete_artifact_backed_evidence_can_be_unlock_candidate():
+    gate = _make_complete(_gate())
     gate["lock_state"] = "UNLOCK_CANDIDATE"
     unlock_ready, missing = validate_completion_gate(gate)
     assert unlock_ready
@@ -67,9 +110,27 @@ def test_complete_evidence_can_be_unlock_candidate():
 
 
 def test_complete_evidence_cannot_silently_remain_locked():
-    gate = _gate()
-    gate["gates"] = {key: True for key in REQUIRED_UNLOCK_GATES}
-    gate["independent_reviewers"] = 1
-    gate["completion_review_exists"] = True
+    gate = _make_complete(_gate())
     with pytest.raises(CompletionGateValidationError, match="deliberate_hold_reason"):
         validate_completion_gate(gate)
+
+
+def test_legacy_count_and_boolean_cannot_unlock_core_guard_directly():
+    evidence = UnlockEvidence(
+        gates={key: True for key in REQUIRED_UNLOCK_GATES},
+        independent_reviewers=999,
+        completion_review_exists=True,
+    )
+    assert not can_unlock(evidence)
+
+
+def test_core_guard_requires_artifact_backed_gate_and_reviewer_lineage():
+    evidence = UnlockEvidence(
+        gates={key: True for key in REQUIRED_UNLOCK_GATES},
+        gate_evidence_refs={key: (f"evidence://{key}",) for key in REQUIRED_UNLOCK_GATES},
+        independent_reviewer_ids=("reviewer://one",),
+        independent_reviewer_lineage_ids=("lineage://external-one",),
+        independent_review_refs=("review://external-one",),
+        completion_review_refs=("review://completion",),
+    )
+    assert can_unlock(evidence)
