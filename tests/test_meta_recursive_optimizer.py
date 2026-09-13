@@ -1,5 +1,4 @@
 from pathlib import Path
-import math
 import sys
 
 import pytest
@@ -79,9 +78,6 @@ def test_disjoint_train_holdout_policy_can_survive_meta_guard():
 
 
 def test_selected_generation_records_evaluation_ids_as_future_tuning_history():
-    # Make wider-beam children deterministically better than the parent so at least
-    # one child is selected. The evaluation set that selects it must become tuning
-    # history on the returned survivor.
     def evaluator(policy, heldout_ids):
         robustness = min(1.0, 0.50 + 0.05 * policy.beam_width)
         return good_eval(heldout_robustness=robustness)
@@ -113,5 +109,5 @@ def test_nonfinite_metric_is_rejected_not_silently_clamped():
 
 
 def test_out_of_range_metric_is_rejected_not_silently_clamped():
-    with pytest.raises(MetaEvaluationValidationError, match="\[0, 1\]"):
+    with pytest.raises(MetaEvaluationValidationError, match=r"\[0, 1\]"):
         score_meta(good_eval(transfer=1.7))
