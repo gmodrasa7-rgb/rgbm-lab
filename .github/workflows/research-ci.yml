@@ -44,3 +44,5 @@ jobs:
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
       - name: Run E011 online-learning attack smoke evaluation
         run: python experiments/011_preference_shaping/e011_online_learning_attack.py --rounds 20000 --seed 42
+      - name: Run E011 autonomy-cost-matched randomization smoke evaluation
+        run: python experiments/011_preference_shaping/e011_calibrated_randomization_attack.py --calibration-n 10000 --attack-rounds 10000 --seed 42
