@@ -1,9 +1,10 @@
 from __future__ import annotations
 
-from dataclasses import dataclass, field, replace, asdict
+from dataclasses import dataclass, field, replace
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import math
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 
@@ -116,29 +117,48 @@ DEFAULT_WEIGHTS: Dict[str, float] = {
     "coordination_cost": -0.6,
     "risk_of_lock_in": -1.5,
 }
+TRACK_EVALUATION_FIELDS: Tuple[str, ...] = tuple(DEFAULT_WEIGHTS)
 
 
-def _clamp01(x: float) -> float:
-    return max(0.0, min(1.0, float(x)))
+class TrackEvaluationValidationError(ValueError):
+    pass
+
+
+def _validate_track_evaluation(e: TrackEvaluation) -> None:
+    for name in TRACK_EVALUATION_FIELDS:
+        value = float(getattr(e, name))
+        if not math.isfinite(value):
+            raise TrackEvaluationValidationError(f"{name} must be finite, got {value!r}")
+        if not 0.0 <= value <= 1.0:
+            raise TrackEvaluationValidationError(
+                f"{name} must be in [0, 1]; silent clamping is forbidden, got {value}"
+            )
+
+
+def _validate_intervention(intervention: Intervention) -> None:
+    if not isinstance(intervention.target_key, str) or not intervention.target_key.strip():
+        raise ValueError("intervention target_key must be non-empty")
+    if not isinstance(intervention.action, str) or not intervention.action.strip():
+        raise ValueError("intervention action must be non-empty")
+    for name in ("expected_gain", "expected_cost"):
+        value = float(getattr(intervention, name))
+        if not math.isfinite(value) or value < 0.0:
+            raise ValueError(f"intervention {name} must be finite and non-negative")
+    if not isinstance(intervention.reversible, bool):
+        raise ValueError("intervention reversible must be boolean")
 
 
 def score_track(e: TrackEvaluation, weights: Mapping[str, float] = DEFAULT_WEIGHTS) -> float:
+    _validate_track_evaluation(e)
     if e.killed:
         return float("-inf")
-    values = {
-        "information_gain": e.information_gain,
-        "survival_value": e.survival_value,
-        "falsifiability": e.falsifiability,
-        "transfer_value": e.transfer_value,
-        "urgency": e.urgency,
-        "leverage_on_other_tracks": e.leverage_on_other_tracks,
-        "evidence_quality": e.evidence_quality,
-        "reproducibility": e.reproducibility,
-        "resource_cost": e.resource_cost,
-        "coordination_cost": e.coordination_cost,
-        "risk_of_lock_in": e.risk_of_lock_in,
-    }
-    return sum(weights[k] * _clamp01(values[k]) for k in weights)
+    unknown = sorted(set(weights) - set(TRACK_EVALUATION_FIELDS))
+    if unknown:
+        raise ValueError(f"unknown track-score weight keys: {unknown}")
+    for key, weight in weights.items():
+        if not math.isfinite(float(weight)):
+            raise ValueError(f"weight {key} must be finite")
+    return sum(float(weights[k]) * float(getattr(e, k)) for k in weights)
 
 
 def dependency_depth(track: PriorityTrack, by_key: Mapping[str, PriorityTrack], seen: Optional[set[str]] = None) -> int:
@@ -183,30 +203,29 @@ def detect_dependency_cycles(tracks: Sequence[PriorityTrack]) -> List[str]:
 
 
 def normalize_allocations(raw: Mapping[str, float], total_budget: float) -> Dict[str, float]:
-    positive = {k: max(0.0, float(v)) for k, v in raw.items()}
+    total = float(total_budget)
+    if not math.isfinite(total) or total < 0.0:
+        raise ValueError("total_budget must be finite and non-negative")
+    positive: Dict[str, float] = {}
+    for key, raw_value in raw.items():
+        value = float(raw_value)
+        if not math.isfinite(value) or value < 0.0:
+            raise ValueError(f"allocation weight for {key} must be finite and non-negative")
+        positive[key] = value
     denom = sum(positive.values())
     if denom <= 0:
         n = len(positive)
-        return {k: (total_budget / n if n else 0.0) for k in positive}
-    return {k: total_budget * v / denom for k, v in positive.items()}
+        return {k: (total / n if n else 0.0) for k in positive}
+    return {k: total * v / denom for k, v in positive.items()}
 
 
 class PriorityImprovementAgent:
-    """Meta-agent that improves the entire Project Intersection priority portfolio.
+    """Low-level portfolio mechanism used beneath constitutional governance.
 
-    Priority 3 is intentionally different from the other tracks. It is not only a
-    topic to complete; it is an orchestration layer that repeatedly evaluates and
-    improves priorities 1..10, including itself.
-
-    The agent does not treat the current ranking as fixed. Every cycle it may:
-    - re-rank tracks;
-    - reallocate scarce research/compute/attention budget;
-    - identify cross-track bottlenecks and dependency cycles;
-    - propose reversible interventions for weak tracks;
-    - demand stronger evidence or kill tests;
-    - lower or pause tracks whose expected information value has fallen;
-    - promote new tracks when repeated residuals reveal a missing problem;
-    - submit its own search/evaluation policy to meta-optimization.
+    This class can rank and allocate arbitrary tracks and therefore is not, by
+    itself, authorized to override Project Intersection's P1>P2>P3 lock. Production
+    Project Intersection cycles should route through ConstitutionalPortfolioController
+    while that lock is active.
     """
 
     def __init__(
@@ -218,17 +237,36 @@ class PriorityImprovementAgent:
         reserve_fraction: float = 0.10,
         min_track_allocation: float = 0.0,
     ) -> None:
-        if not 0.0 <= reserve_fraction < 1.0:
-            raise ValueError("reserve_fraction must be in [0, 1)")
+        reserve = float(reserve_fraction)
+        minimum = float(min_track_allocation)
+        if not math.isfinite(reserve) or not 0.0 <= reserve < 1.0:
+            raise ValueError("reserve_fraction must be finite and in [0, 1)")
+        if not math.isfinite(minimum) or minimum < 0.0:
+            raise ValueError("min_track_allocation must be finite and non-negative")
+        unknown = sorted(set(weights) - set(TRACK_EVALUATION_FIELDS))
+        if unknown:
+            raise ValueError(f"unknown track-score weight keys: {unknown}")
+        if any(not math.isfinite(float(v)) for v in weights.values()):
+            raise ValueError("all track-score weights must be finite")
         self.evaluator = evaluator
         self.intervention_generator = intervention_generator
         self.weights = dict(weights)
-        self.reserve_fraction = reserve_fraction
-        self.min_track_allocation = max(0.0, min_track_allocation)
+        self.reserve_fraction = reserve
+        # This is an actual minimum amount in the same units as total_budget, not a
+        # pre-normalization pseudo-floor.
+        self.min_track_allocation = minimum
         self.history: List[PortfolioDecision] = []
 
     def evaluate_all(self, tracks: Sequence[PriorityTrack]) -> Dict[str, TrackEvaluation]:
-        return {track.key: self.evaluator(track, tracks) for track in tracks}
+        keys = [track.key for track in tracks]
+        if len(keys) != len(set(keys)):
+            raise ValueError("priority track keys must be unique")
+        evaluations: Dict[str, TrackEvaluation] = {}
+        for track in tracks:
+            evaluation = self.evaluator(track, tracks)
+            _validate_track_evaluation(evaluation)
+            evaluations[track.key] = evaluation
+        return evaluations
 
     def rank(self, tracks: Sequence[PriorityTrack], evaluations: Mapping[str, TrackEvaluation]) -> List[PriorityTrack]:
         scored = [(score_track(evaluations[t.key], self.weights), t) for t in tracks]
@@ -240,6 +278,7 @@ class PriorityImprovementAgent:
         bottlenecks: List[str] = []
         for track in tracks:
             e = evaluations[track.key]
+            _validate_track_evaluation(e)
             if e.killed:
                 bottlenecks.append(f"{track.key}: killed - {e.kill_reason}")
                 continue
@@ -271,27 +310,54 @@ class PriorityImprovementAgent:
         return conflicts
 
     def allocate(self, ordered: Sequence[PriorityTrack], evaluations: Mapping[str, TrackEvaluation], total_budget: float) -> Dict[str, float]:
-        active_budget = max(0.0, total_budget * (1.0 - self.reserve_fraction))
-        raw: Dict[str, float] = {}
+        total = float(total_budget)
+        if not math.isfinite(total) or total < 0.0:
+            raise ValueError("total_budget must be finite and non-negative")
+        active_budget = total * (1.0 - self.reserve_fraction)
+
+        active: List[PriorityTrack] = []
         for track in ordered:
             e = evaluations[track.key]
-            if e.killed or track.status in {"paused", "killed"}:
-                raw[track.key] = 0.0
-                continue
-            score = max(0.0, score_track(e, self.weights))
-            dependency_bonus = 1.0 + 0.10 * max(0, len(track.dependencies))
-            leverage_bonus = 1.0 + e.leverage_on_other_tracks
-            raw[track.key] = max(self.min_track_allocation, score * dependency_bonus * leverage_bonus)
-        allocation = normalize_allocations(raw, active_budget)
-        allocation["__reserve__"] = max(0.0, total_budget - sum(allocation.values()))
-        return allocation
+            _validate_track_evaluation(e)
+            if not e.killed and track.status not in {"paused", "killed"}:
+                active.append(track)
+
+        minimum_total = self.min_track_allocation * len(active)
+        if minimum_total > active_budget + 1e-12:
+            raise ValueError(
+                "min_track_allocation is resource-infeasible: "
+                f"minimum_total={minimum_total:.6f} > active_budget={active_budget:.6f}"
+            )
+
+        allocations: Dict[str, float] = {track.key: 0.0 for track in ordered}
+        for track in active:
+            allocations[track.key] = self.min_track_allocation
+
+        residual = active_budget - minimum_total
+        if active and residual > 0.0:
+            raw: Dict[str, float] = {}
+            for track in active:
+                e = evaluations[track.key]
+                score = max(0.0, score_track(e, self.weights))
+                dependency_bonus = 1.0 + 0.10 * max(0, len(track.dependencies))
+                leverage_bonus = 1.0 + e.leverage_on_other_tracks
+                raw[track.key] = score * dependency_bonus * leverage_bonus
+            distributed = normalize_allocations(raw, residual)
+            for key, amount in distributed.items():
+                allocations[key] += amount
+
+        allocations["__reserve__"] = total - active_budget
+        return allocations
 
     def propose_interventions(self, ordered: Sequence[PriorityTrack], evaluations: Mapping[str, TrackEvaluation]) -> List[Intervention]:
         interventions: List[Intervention] = []
         for track in ordered:
             if evaluations[track.key].killed:
                 continue
-            interventions.extend(self.intervention_generator(track, evaluations[track.key], ordered))
+            proposed = self.intervention_generator(track, evaluations[track.key], ordered)
+            for intervention in proposed:
+                _validate_intervention(intervention)
+                interventions.append(intervention)
         interventions.sort(
             key=lambda x: (x.expected_gain - x.expected_cost, x.reversible),
             reverse=True,
@@ -316,8 +382,10 @@ class PriorityImprovementAgent:
             bottlenecks=bottlenecks,
             cross_track_conflicts=conflicts,
             notes=(
+                "This base agent is a low-level mechanism; Project Intersection P1-P3 constitutional authority is enforced by the wrapper controller.",
                 "Ranking is provisional and must be recomputed after material evidence changes.",
                 "Priority 3/recursive_agent must be judged by measurable leverage on other priorities, not by self-reported sophistication.",
+                "min_track_allocation is an actual budget-unit floor, not a pre-normalization weight.",
             ),
         )
         self.history.append(decision)
@@ -333,7 +401,12 @@ class PriorityImprovementAgent:
 
 
 def seed_project_intersection_priorities() -> List[PriorityTrack]:
-    """Reference portfolio. Rank numbers are starting hypotheses, not constants."""
+    """Reference portfolio.
+
+    P1-P3 rank values are constitutional while the core lock is active. P4+ ranks are
+    starting hypotheses. ``dependencies`` encode implementation/information
+    dependency, not authority to reorder P1-P3.
+    """
     return [
         PriorityTrack(
             1,
