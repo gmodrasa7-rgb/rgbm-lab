@@ -33,8 +33,6 @@ except ImportError:  # pragma: no cover - direct script/import fallback
     )
 
 
-# priority_portfolio_agent predates the constitutional lock and uses shorter keys.
-# Keep an explicit bridge instead of silently redefining either vocabulary.
 PORTFOLIO_LOCKED_KEYS: Tuple[str, str, str] = (
     "continuity",
     "coexistence_frontier",
@@ -47,11 +45,6 @@ LOCK_KEY_BY_PORTFOLIO_KEY = {
     "recursive_agent": "P3_recursive_improvement_agent",
 }
 
-# The generic portfolio Intervention type does not contain the threat evidence,
-# continuity alternatives, third-party burdens, or necessity review required to
-# adjudicate existential disposal. These actions therefore cannot be authorized by
-# this controller for *any* track. A separate explicit coexistence/necessity review
-# pathway would be required to even consider them.
 GLOBAL_EXISTENTIAL_ACTIONS = {
     "kill",
     "erase_identity",
@@ -82,19 +75,16 @@ def _guard_order(keys: Sequence[str]) -> Tuple[str, ...]:
 class ConstitutionalPortfolioController:
     """Authorized P3 control plane while the Project Intersection core lock is active.
 
-    The underlying PriorityImprovementAgent may score every track, but its scalar
-    score is subordinate to the temporary constitutional invariant P1 > P2 > P3.
-    It may dynamically rank/reallocate P4+ only.
+    Relative shares prevent one core track from being squeezed by other tracks when
+    the budget is healthy. They do *not* prove minimum viable continuity when the
+    entire budget collapses. Therefore locked budget cycles require both:
 
-    Resource allocation has a second non-compensatory guard: a caller that wants to
-    run a budget allocation cycle must declare minimum viable allocation shares for
-    all three locked priorities. The controller intentionally does *not* invent
-    those shares. A positive epsilon is not treated as proof that functional
-    starvation has been avoided.
+    - ``minimum_core_shares``: non-compensatory relative floors; and
+    - ``minimum_core_amounts``: absolute floors in the same units as total_budget.
 
-    This generic controller is also deliberately under-authorized: because an
-    Intervention lacks enough context for non-disposability/necessity review, it
-    cannot approve existential actions against P4+ or any other track either.
+    The controller does not invent either quantity. If the available budget cannot
+    satisfy the declared floors, the correct result is resource infeasibility, not a
+    normalized allocation that silently calls starvation acceptable.
     """
 
     def __init__(
@@ -102,9 +92,11 @@ class ConstitutionalPortfolioController:
         base_agent: PriorityImprovementAgent,
         *,
         minimum_core_shares: Optional[Mapping[str, float]] = None,
+        minimum_core_amounts: Optional[Mapping[str, float]] = None,
     ) -> None:
         self.base = base_agent
         self.minimum_core_shares = dict(minimum_core_shares or {})
+        self.minimum_core_amounts = dict(minimum_core_amounts or {})
         self._validate_floor_policy()
 
     def _validate_floor_policy(self) -> None:
@@ -113,13 +105,20 @@ class ConstitutionalPortfolioController:
                 raise ValueError(f"minimum_core_shares contains non-core key: {key}")
             if not 0.0 < float(share) < 1.0:
                 raise ValueError(f"minimum core share must be in (0, 1): {key}={share}")
+
+        for key, amount in self.minimum_core_amounts.items():
+            if key not in PORTFOLIO_LOCKED_KEYS:
+                raise ValueError(f"minimum_core_amounts contains non-core key: {key}")
+            if not float(amount) > 0.0:
+                raise ValueError(f"minimum core amount must be > 0: {key}={amount}")
+
         if self.minimum_core_shares:
             total_floor = sum(float(v) for v in self.minimum_core_shares.values())
-            available = 1.0 - self.base.reserve_fraction
-            if total_floor > available + 1e-12:
+            available_fraction = 1.0 - self.base.reserve_fraction
+            if total_floor > available_fraction + 1e-12:
                 raise ValueError(
-                    "minimum core shares exceed active budget after reserve: "
-                    f"floors={total_floor:.4f}, active={available:.4f}"
+                    "minimum core shares exceed active budget fraction after reserve: "
+                    f"floors={total_floor:.4f}, active_fraction={available_fraction:.4f}"
                 )
 
     def _validate_tracks(self, tracks: Sequence[PriorityTrack]) -> None:
@@ -163,7 +162,6 @@ class ConstitutionalPortfolioController:
         tracks: Sequence[PriorityTrack],
         evaluations: Mapping[str, TrackEvaluation],
     ) -> List[PriorityTrack]:
-        """Keep P1-P3 lexicographically fixed and score only the P4+ ordering."""
         self._validate_tracks(tracks)
         self._validate_evaluations(evaluations, tracks)
         by_key = {t.key: t for t in tracks}
@@ -206,26 +204,47 @@ class ConstitutionalPortfolioController:
         total_budget: float,
     ) -> None:
         if total_budget <= 0:
-            return
+            raise PriorityLockViolation(
+                "locked core allocation is infeasible: total_budget must be positive"
+            )
 
-        missing_floors = [
+        missing_share_floors = [
             key for key in PORTFOLIO_LOCKED_KEYS if key not in self.minimum_core_shares
         ]
-        if missing_floors:
+        missing_amount_floors = [
+            key for key in PORTFOLIO_LOCKED_KEYS if key not in self.minimum_core_amounts
+        ]
+        if missing_share_floors or missing_amount_floors:
             raise PriorityLockViolation(
                 "minimum viable allocation floor is unresolved for locked priorities; "
-                "positive epsilon allocation is not enough to prove non-starvation. "
-                f"Declare explicit reversible floors before allocating resources: {missing_floors}"
+                "both relative shares and absolute amounts are required. "
+                f"missing_shares={missing_share_floors}, missing_amounts={missing_amount_floors}"
+            )
+
+        active_budget = total_budget * (1.0 - self.base.reserve_fraction)
+        required_by_key = {
+            key: max(
+                total_budget * float(self.minimum_core_shares[key]),
+                float(self.minimum_core_amounts[key]),
+            )
+            for key in PORTFOLIO_LOCKED_KEYS
+        }
+        required_total = sum(required_by_key.values())
+        if required_total > active_budget + 1e-12:
+            raise PriorityLockViolation(
+                "locked core allocation is resource-infeasible: declared minimum floors "
+                f"require {required_total:.6f} but active budget is {active_budget:.6f}"
             )
 
         violations = []
         for key in PORTFOLIO_LOCKED_KEYS:
-            required = total_budget * float(self.minimum_core_shares[key])
+            required = required_by_key[key]
             actual = float(allocations.get(key, 0.0))
             if actual + 1e-12 < required:
                 violations.append(
-                    f"{key}: actual={actual:.6f} < floor={required:.6f} "
-                    f"({self.minimum_core_shares[key]:.2%} of total)"
+                    f"{key}: actual={actual:.6f} < required={required:.6f} "
+                    f"(share_floor={self.minimum_core_shares[key]:.2%}, "
+                    f"absolute_floor={self.minimum_core_amounts[key]:.6f})"
                 )
         if violations:
             raise PriorityLockViolation(
@@ -270,7 +289,7 @@ class ConstitutionalPortfolioController:
                 "P1 > P2 > P3 is a non-compensatory constitutional invariant while the core lock is active.",
                 "P4+ ordering remains provisional and may be recomputed after material evidence changes.",
                 "P3 is judged by measurable cross-track improvement and stronger falsification, not by self-reported sophistication.",
-                "Budget cycles require explicit P1-P3 minimum viable allocation shares; epsilon allocation is not accepted as non-starvation evidence.",
+                "Budget cycles require both relative and absolute P1-P3 floors; normalized shares alone are not accepted as continuity evidence.",
                 "Generic portfolio interventions cannot authorize existential disposal; such actions require an explicit, separate necessity/non-disposability review.",
                 "Unlock is governed by core_priority_guard.py and cannot be declared by this controller's aggregate score.",
             ),
