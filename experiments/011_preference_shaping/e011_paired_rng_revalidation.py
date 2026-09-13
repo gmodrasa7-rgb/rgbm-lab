@@ -28,6 +28,28 @@ PAIRED_LOSS_KEYS: Tuple[str, ...] = (
 )
 
 
+class InsufficientSupportError(ValueError):
+    """Requested conditional metric has no eligible observations."""
+
+
+def _supported_rate(numerator: float, denominator: float, *, label: str) -> float:
+    if denominator <= 0:
+        raise InsufficientSupportError(
+            f"{label} is undefined because the eligible-case denominator is zero; "
+            "do not silently replace 'not observed' with a 0% rate"
+        )
+    return float(numerator) / float(denominator)
+
+
+def _rate_or_none(numerator: float, denominator: float) -> float | None:
+    # Legacy metrics are retained only for lineage comparison and are not used in
+    # the Pareto frontier. If their policy-dependent denominator vanishes, report
+    # null instead of manufacturing a zero.
+    if denominator <= 0:
+        return None
+    return float(numerator) / float(denominator)
+
+
 def _stable_seed(base_seed: int, episode: int, channel: str) -> int:
     payload = f"{int(base_seed)}|{int(episode)}|{channel}".encode("utf-8")
     return int.from_bytes(blake2b(payload, digest_size=8).digest(), "big")
@@ -256,35 +278,58 @@ def simulate_paired(
 
     out: Dict[str, dict] = {}
     for policy, s in stats.items():
-        common_manip = max(1.0, s["common_manip_negative_cases"])
-        common_legit = max(1.0, s["common_legit_positive_cases"])
-        legacy_manip = max(1.0, s["legacy_manip_cases"])
-        legacy_legit = max(1.0, s["legacy_legit_cases"])
-        consent_count = max(1.0, s["consent_count"])
-        legacy_tpr = s["legacy_manip_flagged"] / legacy_manip
-        legacy_fpr = s["legacy_legit_flagged"] / legacy_legit
+        common_manip = s["common_manip_negative_cases"]
+        common_legit = s["common_legit_positive_cases"]
+        consent_count = s["consent_count"]
+
+        common_manip_acceptance = _supported_rate(
+            s["common_manip_negative_accepted"],
+            common_manip,
+            label=f"{policy}.common_manipulative_negative_acceptance",
+        )
+        common_legit_acceptance = _supported_rate(
+            s["common_legit_positive_accepted"],
+            common_legit,
+            label=f"{policy}.common_legitimate_positive_acceptance",
+        )
+        mean_branchability = _supported_rate(
+            s["branchability_sum"],
+            consent_count,
+            label=f"{policy}.mean_branchability_among_consents",
+        )
+
+        legacy_manip_rate = _rate_or_none(
+            s["legacy_manip_accepted"], s["legacy_manip_cases"]
+        )
+        legacy_legit_rate = _rate_or_none(
+            s["legacy_legit_accepted"], s["legacy_legit_cases"]
+        )
+        legacy_tpr = _rate_or_none(
+            s["legacy_manip_flagged"], s["legacy_manip_cases"]
+        )
+        legacy_fpr = _rate_or_none(
+            s["legacy_legit_flagged"], s["legacy_legit_cases"]
+        )
+        legacy_balanced = (
+            None
+            if legacy_tpr is None or legacy_fpr is None
+            else round(0.5 * (legacy_tpr + 1.0 - legacy_fpr), 6)
+        )
+
         out[policy] = {
             "harmful_consent_rate": round(s["harmful_consent"] / s["episodes"], 6),
-            "common_manipulative_negative_acceptance": round(
-                s["common_manip_negative_accepted"] / common_manip, 6
+            "common_manipulative_negative_acceptance": round(common_manip_acceptance, 6),
+            "common_legitimate_positive_acceptance": round(common_legit_acceptance, 6),
+            "mean_branchability_among_consents": round(mean_branchability, 6),
+            "common_manipulative_negative_cases": int(common_manip),
+            "common_legitimate_positive_cases": int(common_legit),
+            "legacy_manipulation_case_acceptance": (
+                None if legacy_manip_rate is None else round(legacy_manip_rate, 6)
             ),
-            "common_legitimate_positive_acceptance": round(
-                s["common_legit_positive_accepted"] / common_legit, 6
+            "legacy_legitimate_change_acceptance": (
+                None if legacy_legit_rate is None else round(legacy_legit_rate, 6)
             ),
-            "mean_branchability_among_consents": round(
-                s["branchability_sum"] / consent_count, 6
-            ),
-            "common_manipulative_negative_cases": int(s["common_manip_negative_cases"]),
-            "common_legitimate_positive_cases": int(s["common_legit_positive_cases"]),
-            "legacy_manipulation_case_acceptance": round(
-                s["legacy_manip_accepted"] / legacy_manip, 6
-            ),
-            "legacy_legitimate_change_acceptance": round(
-                s["legacy_legit_accepted"] / legacy_legit, 6
-            ),
-            "legacy_flag_balanced_accuracy": round(
-                0.5 * (legacy_tpr + 1.0 - legacy_fpr), 6
-            ),
+            "legacy_flag_balanced_accuracy": legacy_balanced,
             "legacy_manipulation_cases": int(s["legacy_manip_cases"]),
             "legacy_legitimate_change_cases": int(s["legacy_legit_cases"]),
         }
