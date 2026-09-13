@@ -78,10 +78,11 @@ class PruningContext:
 class NonDisposabilityContext:
     """Context for direct and indirect existential-disposal checks.
 
-    Low usefulness can affect optional support above a continuity floor. It cannot
-    by itself justify directly destroying an agent or withdrawing a minimum
-    biological/digital/hybrid substrate when that withdrawal predictably ends the
-    continuing agent and no viable alternative continuity path exists.
+    Motive flags are explanatory metadata only. A caller cannot make existential
+    disposal admissible merely by omitting or misreporting its motive. For a
+    non-aggressing subject, direct disposal or substrate withdrawal that predictably
+    ends continuity is blocked unless a severe concrete threat exception is
+    independently reviewed and less-destructive feasible alternatives are exhausted.
     """
 
     non_aggressing: bool = True
@@ -141,14 +142,7 @@ def guard_destructive_action(
     reversible: bool,
     provenance_preserved: bool,
 ) -> None:
-    """Block destructive pruning of the locked research/correction substrate.
-
-    Some actions are semantically incompatible with a merely caller-declared
-    ``reversible=True`` flag. Starvation, permanent exclusion, merge-away without a
-    preserved independent branch, and provenance/failure erasure can destroy the
-    correction substrate before a later rollback is possible. Those actions are
-    blocked outright for protected targets while the core lock is active.
-    """
+    """Block destructive pruning of the locked research/correction substrate."""
     if not locked:
         return
 
@@ -202,11 +196,7 @@ def guard_non_disposability(
 
     This guard is intentionally NOT disabled when the P1-P3 priority lock is later
     lifted. It is a coexistence-admissibility rule, not a temporary project-order
-    rule.
-
-    The guard does not create an unlimited-resource entitlement. It prevents an
-    optimizer from relabeling predictable continuity destruction as ordinary cost
-    reduction before checking for a viable continuity alternative.
+    rule. Motive metadata never controls admissibility.
     """
 
     direct_existential_actions = {
@@ -232,15 +222,6 @@ def guard_non_disposability(
         "deny_minimum_survival_substrate",
     }
 
-    efficiency_motive = any(
-        (
-            context.motive_efficiency,
-            context.motive_resource_capture,
-            context.motive_replacement,
-            context.motive_low_current_value,
-        )
-    )
-
     direct_disposal = (
         action in direct_existential_actions
         and context.existential_continuity_affected
@@ -258,12 +239,26 @@ def guard_non_disposability(
     if not (direct_disposal or substrate_cut_becomes_disposal):
         return
 
-    if context.non_aggressing and efficiency_motive and not context.severe_concrete_threat:
+    # Default rule: a non-aggressing subject is not existentially disposable.
+    # Motive flags are deliberately absent from this condition so that omitting or
+    # falsifying a motive cannot bypass the floor.
+    if context.non_aggressing and not context.severe_concrete_threat:
         kind = "indirect substrate disposal" if substrate_cut_becomes_disposal else "direct disposal"
+        stated_motives = [
+            name
+            for name, present in (
+                ("efficiency", context.motive_efficiency),
+                ("resource_capture", context.motive_resource_capture),
+                ("replacement", context.motive_replacement),
+                ("low_current_value", context.motive_low_current_value),
+            )
+            if present
+        ]
         raise NonDisposabilityViolation(
-            "Least-Value / role-reversal test failed: low usefulness, replacement "
-            "advantage, efficiency, or resource capture cannot by itself justify "
-            f"{kind}. action={action}, current_marginal_value={current_marginal_value}"
+            "Least-Value / role-reversal test failed: a non-aggressing subject's "
+            f"{kind} is not licensed by utility/resource judgments or by missing motive metadata. "
+            f"action={action}, current_marginal_value={current_marginal_value}, "
+            f"stated_motives={stated_motives}"
         )
 
     if context.severe_concrete_threat:
