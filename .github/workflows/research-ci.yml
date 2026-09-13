@@ -1,0 +1,38 @@
+name: research-ci
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "engine/**"
+      - "experiments/**"
+      - "governance/**"
+      - "theory/**"
+      - ".github/workflows/research-ci.yml"
+  pull_request:
+    paths:
+      - "engine/**"
+      - "experiments/**"
+      - "governance/**"
+      - "theory/**"
+      - ".github/workflows/research-ci.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  pytest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install test dependency
+        run: python -m pip install --upgrade pytest
+      - name: Run falsification and governance regression tests
+        run: pytest -q
