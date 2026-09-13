@@ -217,7 +217,10 @@ def test_budget_cycle_requires_both_relative_and_absolute_floors():
 
 
 def test_zero_total_budget_is_infeasible_not_successful_zero_allocation():
-    with pytest.raises(PriorityLockViolation, match="total_budget must be positive"):
+    # Assert the semantic failure class, not one exact English sentence. Governance-
+    # critical validators are being migrated to stable error codes; this legacy
+    # exception currently has no code, so keep the prose assertion intentionally broad.
+    with pytest.raises(PriorityLockViolation, match="total_budget.*positive"):
         controller().cycle(seed_project_intersection_priorities(), total_budget=0.0)
 
 
