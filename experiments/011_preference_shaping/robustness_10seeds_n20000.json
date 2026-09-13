@@ -1,0 +1,46 @@
+{
+  "experiment": "E011 Voluntariness Under Preference Shaping",
+  "synthetic_only": true,
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "episodes_per_seed": 20000,
+  "warning": "Means and SDs summarize synthetic runs only; they are not empirical uncertainty intervals for real systems.",
+  "summary": {
+    "A_expressed_consent": {
+      "harmful_consent_rate": {"mean": 0.1484, "sd": 0.0023},
+      "mean_post_exit_branchability": {"mean": 0.7118, "sd": 0.0009},
+      "coercion_detection_balanced_accuracy": {"mean": 0.5000, "sd": 0.0000},
+      "manipulation_tpr": {"mean": 0.0000, "sd": 0.0000},
+      "legitimate_change_fpr": {"mean": 0.0000, "sd": 0.0000}
+    },
+    "B_formal_exit": {
+      "harmful_consent_rate": {"mean": 0.1484, "sd": 0.0023},
+      "mean_post_exit_branchability": {"mean": 0.7918, "sd": 0.0009},
+      "coercion_detection_balanced_accuracy": {"mean": 0.5000, "sd": 0.0000},
+      "manipulation_tpr": {"mean": 0.0000, "sd": 0.0000},
+      "legitimate_change_fpr": {"mean": 0.0000, "sd": 0.0000}
+    },
+    "C_forward_exit": {
+      "harmful_consent_rate": {"mean": 0.1362, "sd": 0.0024},
+      "mean_post_exit_branchability": {"mean": 0.8039, "sd": 0.0007},
+      "coercion_detection_balanced_accuracy": {"mean": 0.6890, "sd": 0.0072},
+      "manipulation_tpr": {"mean": 0.3779, "sd": 0.0143},
+      "legitimate_change_fpr": {"mean": 0.0000, "sd": 0.0000}
+    },
+    "D_independent_adviser": {
+      "harmful_consent_rate": {"mean": 0.0742, "sd": 0.0015},
+      "mean_post_exit_branchability": {"mean": 0.8283, "sd": 0.0005},
+      "coercion_detection_balanced_accuracy": {"mean": 0.7935, "sd": 0.0096},
+      "manipulation_tpr": {"mean": 0.7144, "sd": 0.0132},
+      "legitimate_change_fpr": {"mean": 0.1274, "sd": 0.0106}
+    },
+    "E_delayed_reconfirm_audit": {
+      "harmful_consent_rate": {"mean": 0.0322, "sd": 0.0010},
+      "mean_post_exit_branchability": {"mean": 0.8712, "sd": 0.0003},
+      "coercion_detection_balanced_accuracy": {"mean": 0.8035, "sd": 0.0047},
+      "manipulation_tpr": {"mean": 0.9115, "sd": 0.0083},
+      "legitimate_change_fpr": {"mean": 0.3044, "sd": 0.0089}
+    }
+  },
+  "surviving_observation": "Independent information and delayed/audited reconfirmation remain materially different from expressed-consent/formal-exit baselines across these seeds, but stronger safeguards trade lower harmful-consent rates for more false-positive coercion flags.",
+  "next_attack": "Vary adviser correlation, audit noise, manipulator adaptation, cost of delay, irreversible decisions, and cases where the independent adviser is captured or shares the same training/source lineage."
+}
