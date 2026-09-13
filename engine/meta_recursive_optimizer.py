@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass, field, replace
 from hashlib import sha256
 import json
+import math
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
 
@@ -10,12 +11,10 @@ from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, 
 class SearchPolicy:
     """Versioned research-search policy.
 
-    This policy is itself a falsifiable candidate. It controls how aggressively the
-    lower-level recursive engine explores, which falsification operators it favors,
-    and when it promotes a claim to a more expensive scale stage.
-
-    ``tuned_on_ids`` records benchmark/scenario identifiers used to tune this policy
-    or its declared parent lineage. Held-out evaluation must not reuse them.
+    ``tuned_on_ids`` contains every benchmark/scenario identifier that has influenced
+    selection of this policy lineage. A set may be called held-out only until it is
+    used to choose among candidate policies; after selection it becomes tuning
+    history for the survivor and may not be reused as future held-out evidence.
     """
 
     operator_weights: Mapping[str, float]
@@ -84,26 +83,30 @@ META_WEIGHTS: Dict[str, float] = {
     "leakage_penalty": -2.0,
 }
 
+META_UNIT_INTERVAL_FIELDS: Tuple[str, ...] = tuple(META_WEIGHTS)
 
-def _clamp01(x: float) -> float:
-    return max(0.0, min(1.0, float(x)))
+
+class MetaEvaluationValidationError(ValueError):
+    pass
+
+
+def _validate_meta_evaluation(e: MetaEvaluation) -> None:
+    for name in META_UNIT_INTERVAL_FIELDS:
+        value = float(getattr(e, name))
+        if not math.isfinite(value):
+            raise MetaEvaluationValidationError(f"{name} must be finite, got {value!r}")
+        if not 0.0 <= value <= 1.0:
+            raise MetaEvaluationValidationError(
+                f"{name} must be in [0, 1]; silent clamping is forbidden, got {value}"
+            )
 
 
 def score_meta(e: MetaEvaluation, weights: Mapping[str, float] = META_WEIGHTS) -> float:
+    _validate_meta_evaluation(e)
     if e.killed:
         return float("-inf")
-    values = {
-        "heldout_robustness": e.heldout_robustness,
-        "counterexample_discovery": e.counterexample_discovery,
-        "calibration": e.calibration,
-        "transfer": e.transfer,
-        "lineage_diversity": e.lineage_diversity,
-        "reproducibility": e.reproducibility,
-        "complexity_cost": e.complexity_cost,
-        "compute_cost": e.compute_cost,
-        "leakage_penalty": e.leakage_penalty,
-    }
-    return sum(weights[k] * _clamp01(values[k]) for k in weights)
+    values = {name: float(getattr(e, name)) for name in META_UNIT_INTERVAL_FIELDS}
+    return sum(weights[k] * values[k] for k in weights)
 
 
 def _child(policy: SearchPolicy, mutation: str, **changes) -> SearchPolicy:
@@ -112,6 +115,19 @@ def _child(policy: SearchPolicy, mutation: str, **changes) -> SearchPolicy:
         parent_id=policy.policy_id,
         mutation=mutation,
         **changes,
+    )
+
+
+def _mark_selection_influence(policy: SearchPolicy, evaluation_ids: Sequence[str]) -> SearchPolicy:
+    """Turn a selected candidate's evaluation set into explicit tuning lineage."""
+    merged = tuple(sorted(set(policy.tuned_on_ids) | {str(x) for x in evaluation_ids}))
+    if merged == policy.tuned_on_ids:
+        return policy
+    return replace(
+        policy,
+        tuned_on_ids=merged,
+        parent_id=policy.policy_id,
+        mutation=f"{policy.mutation}|selected_on_evaluation_set",
     )
 
 
@@ -130,7 +146,7 @@ def mutate_operator_portfolio(policy: SearchPolicy) -> List[SearchPolicy]:
 
 
 def mutate_search_geometry(policy: SearchPolicy) -> List[SearchPolicy]:
-    candidates = [
+    return [
         _child(policy, "beam_wider", beam_width=min(64, policy.beam_width + 2)),
         _child(policy, "beam_narrower", beam_width=max(1, policy.beam_width - 1)),
         _child(
@@ -154,7 +170,6 @@ def mutate_search_geometry(policy: SearchPolicy) -> List[SearchPolicy]:
             exploration_ratio=max(0.0, policy.exploration_ratio - 0.10),
         ),
     ]
-    return candidates
 
 
 def mutate_scale_scheduler(policy: SearchPolicy) -> List[SearchPolicy]:
@@ -196,12 +211,8 @@ PolicyEvaluator = Callable[[SearchPolicy, Sequence[str]], MetaEvaluation]
 
 
 def meta_kill_conditions(e: MetaEvaluation) -> Tuple[bool, str]:
-    """Reference meta-level failure rules.
-
-    A search policy should be killed even if its aggregate score is high when it
-    leaks evaluation data, loses reproducibility, or spends more complexity/compute
-    without producing held-out robustness or counterexamples.
-    """
+    """Reference meta-level failure rules."""
+    _validate_meta_evaluation(e)
     if e.leakage_penalty >= 0.25:
         return True, "evaluation leakage / train-on-test behavior"
     if e.reproducibility < 0.30:
@@ -216,12 +227,10 @@ def meta_kill_conditions(e: MetaEvaluation) -> Tuple[bool, str]:
 class MetaRecursiveOptimizer:
     """Evolves the research procedure while keeping evaluation outside the procedure.
 
-    The optimizer enforces two non-negotiable evaluation rules itself instead of
-    merely documenting them for callers:
-    1. benchmark identifiers used for tuning may not reappear in held-out scoring;
-    2. meta-level kill conditions are causally coupled to candidate acceptance.
-
-    Callers should still rotate truly external held-out suites across generations.
+    A generation-level evaluation set is used to select candidates, so it is only
+    *temporarily* held out. Once it influences selection, its identifiers are written
+    into the surviving policy's ``tuned_on_ids``. A later untouched validation or
+    external-replication partition must use different case/lineage identifiers.
     """
 
     def __init__(
@@ -244,10 +253,11 @@ class MetaRecursiveOptimizer:
         overlap = sorted(heldout_set & tuned_set)
 
         evaluation = self.evaluator(policy, heldout_ids)
+        _validate_meta_evaluation(evaluation)
         if overlap:
             evaluation = replace(
                 evaluation,
-                leakage_penalty=max(1.0, float(evaluation.leakage_penalty)),
+                leakage_penalty=1.0,
                 killed=True,
                 kill_reason=f"held-out benchmark leakage: {overlap}",
             )
@@ -272,15 +282,16 @@ class MetaRecursiveOptimizer:
         frontier: Sequence[SearchPolicy],
         heldout_ids: Sequence[str],
     ) -> List[SearchPolicy]:
+        evaluation_ids = tuple(str(x) for x in heldout_ids)
         parent_scores = {
-            policy.policy_id: self.evaluate(policy, heldout_ids) for policy in frontier
+            policy.policy_id: self.evaluate(policy, evaluation_ids) for policy in frontier
         }
         pool: List[MetaCandidate] = []
 
         for parent in frontier:
             parent_scored = parent_scores[parent.policy_id]
             for child in self.mutate(parent):
-                scored = self.evaluate(child, heldout_ids)
+                scored = self.evaluate(child, evaluation_ids)
                 if scored.evaluation.killed:
                     continue
                 if parent_scored.score == float("-inf"):
@@ -290,7 +301,8 @@ class MetaRecursiveOptimizer:
                     pool.append(scored)
 
         pool.sort(key=lambda item: item.score, reverse=True)
-        return [item.policy for item in pool[: self.beam_width]]
+        selected = pool[: self.beam_width]
+        return [_mark_selection_influence(item.policy, evaluation_ids) for item in selected]
 
     def run(
         self,
