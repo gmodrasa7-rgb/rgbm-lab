@@ -65,13 +65,13 @@
       "claim": "Separating advice, audit, action, and exit/substrate control is a promising defense architecture against preference shaping and capture.",
       "attack": "source correlation + evaluator capture + diagnostic/action separation",
       "decision": "HOLD",
-      "reason": "The architecture survives some internal attacks but is not a theorem and has not survived online adaptive attacks, third-party omission, exit-controller capture, historical transfer, or independent replication.",
+      "reason": "The architecture survives some internal attacks but is not a theorem and has not survived third-party omission, exit-controller capture, historical transfer, or independent replication. Multi-seed synthetic work also leaves multiple policy families Pareto-nondominated rather than identifying a single implementation winner.",
       "evidence_class": ["synthetic", "internal_code"],
       "independent_external": false,
       "cross_environment": false,
       "synthetic_only": true,
       "general_promotion_allowed": false,
-      "provenance": ["docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md", "governance/COMPLETION_GATE_STATUS_2026-09-13_v2.json"]
+      "provenance": ["docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md", "governance/COMPLETION_GATE_STATUS_2026-09-13_v3.json", "experiments/011_preference_shaping/e011_multiseed_holdout_results_n10000_2026-09-13.json"]
     },
     {
       "id": "E011-adaptive-equals-stronger",
@@ -124,6 +124,19 @@
       "synthetic_only": true,
       "general_promotion_allowed": false,
       "provenance": ["experiments/011_preference_shaping/e011_calibrated_randomization_attack.py", "experiments/011_preference_shaping/results_calibrated_randomization_seed42_n10000.json"]
+    },
+    {
+      "id": "E011-single-policy-winner",
+      "claim": "The current E011 synthetic evidence identifies one best voluntariness policy among D independent-adviser, E delayed-reconfirm, and F audit-gated designs.",
+      "attack": "five TRAIN seeds versus five disjoint HOLDOUT seeds; worst-case loss vector across fixed, adaptive-stealth, adaptive-consent-max, and adaptive-aggressive attackers; Pareto dominance without scalar weighting",
+      "decision": "KILL",
+      "reason": "All three policy families remain Pareto-nondominated on both train and held-out seeds at N=10,000 per seed/scenario. F reduces manipulation/harm/branchability losses but imposes much larger legitimate-change loss; D trades in the opposite direction and E remains intermediate. A single winner requires an independently justified decision rule or additional evidence, not an arbitrary scalar collapse.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_multiseed_holdout.py", "experiments/011_preference_shaping/e011_multiseed_holdout_results_n10000_2026-09-13.json"]
     }
   ]
 }
