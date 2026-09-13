@@ -39,6 +39,36 @@ def _nonempty(value: str) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _detect_derivation_cycle(by_id: Mapping[str, BenchmarkCase]) -> Tuple[str, ...] | None:
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def dfs(case_id: str, path: Tuple[str, ...]) -> Tuple[str, ...] | None:
+        if case_id in visiting:
+            try:
+                start = path.index(case_id)
+            except ValueError:
+                start = 0
+            return path[start:] + (case_id,)
+        if case_id in visited:
+            return None
+        visiting.add(case_id)
+        current_path = path + (case_id,)
+        for parent in by_id[case_id].derived_from:
+            cycle = dfs(parent, current_path)
+            if cycle is not None:
+                return cycle
+        visiting.remove(case_id)
+        visited.add(case_id)
+        return None
+
+    for case_id in by_id:
+        cycle = dfs(case_id, ())
+        if cycle is not None:
+            return cycle
+    return None
+
+
 def validate_registry(registry: BenchmarkRegistry) -> None:
     if not registry.cases:
         raise BenchmarkRegistryError("benchmark registry must not be empty")
@@ -72,30 +102,48 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
             if parent == case.case_id:
                 raise BenchmarkRegistryError(f"{case.case_id}: cannot derive from itself")
 
-    # Exact ID separation is necessary but not sufficient. A renamed clone from the
-    # same lineage must not be split between TUNING and VALIDATION and then counted
-    # as held-out evidence.
+    cycle = _detect_derivation_cycle(by_id)
+    if cycle is not None:
+        raise BenchmarkRegistryError(
+            "benchmark derivation graph contains a cycle: " + " -> ".join(cycle)
+        )
+
+    # Proposal and tuning are both design-side partitions. Validation must be
+    # lineage-disjoint from both, and external replication must be lineage-disjoint
+    # from *every* internal partition. Otherwise a renamed/derived case can be
+    # advertised as held-out or external evidence despite sharing the causal source.
     lineage_partitions: Dict[str, set[BenchmarkPartition]] = {}
     for case in registry.cases:
         lineage_partitions.setdefault(case.lineage_id, set()).add(case.partition)
 
-    forbidden_pairs = (
-        {BenchmarkPartition.TUNING, BenchmarkPartition.VALIDATION},
-        {BenchmarkPartition.TUNING, BenchmarkPartition.EXTERNAL_REPLICATION},
-        {BenchmarkPartition.PROPOSAL, BenchmarkPartition.EXTERNAL_REPLICATION},
-    )
+    design_side = {BenchmarkPartition.PROPOSAL, BenchmarkPartition.TUNING}
+    internal_side = design_side | {BenchmarkPartition.VALIDATION}
     for lineage, partitions in lineage_partitions.items():
-        for forbidden in forbidden_pairs:
-            if forbidden.issubset(partitions):
-                raise BenchmarkRegistryError(
-                    "benchmark lineage leakage across partitions: "
-                    f"lineage={lineage}, partitions={sorted(p.value for p in partitions)}"
-                )
+        if BenchmarkPartition.VALIDATION in partitions and partitions & design_side:
+            raise BenchmarkRegistryError(
+                "benchmark lineage leakage into validation: "
+                f"lineage={lineage}, partitions={sorted(p.value for p in partitions)}"
+            )
+        if BenchmarkPartition.EXTERNAL_REPLICATION in partitions and partitions & internal_side:
+            raise BenchmarkRegistryError(
+                "benchmark lineage leakage into external replication: "
+                f"lineage={lineage}, partitions={sorted(p.value for p in partitions)}"
+            )
 
     # External replication must be independently sourced, not merely relabeled from
-    # an internal proposal/tuning/validation case.
+    # an internal proposal/tuning/validation case. Direct derivation is forbidden,
+    # and an external case must include at least one provenance ref not already used
+    # by internal cases so a pure metadata relabel cannot satisfy the registry.
+    internal_source_refs = {
+        ref
+        for case in registry.cases
+        if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION
+        for ref in case.source_refs
+    }
     for case in registry.cases:
-        if case.partition == BenchmarkPartition.EXTERNAL_REPLICATION and case.derived_from:
+        if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION:
+            continue
+        if case.derived_from:
             internal_parents = [
                 parent
                 for parent in case.derived_from
@@ -105,6 +153,10 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
                 raise BenchmarkRegistryError(
                     f"{case.case_id}: external replication cannot be derived from internal cases {internal_parents}"
                 )
+        if not any(ref not in internal_source_refs for ref in case.source_refs):
+            raise BenchmarkRegistryError(
+                f"{case.case_id}: external replication requires at least one independently sourced provenance ref"
+            )
 
 
 def ids_for_partition(
