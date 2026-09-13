@@ -4,6 +4,25 @@ This engine makes Priority 3 of Project Intersection a **recursive research syst
 
 The target is not autonomous self-approval. A candidate logic/model revision counts as an improvement only when it survives stronger falsification than its parent while preserving calibration, reproducibility, and explicit failure records.
 
+## Constitutional execution boundary
+
+`priority_portfolio_agent.py` is a **low-level scoring/allocation mechanism**, not the current governance authority. Its unconstrained `rank()`/`cycle()` behavior predates the Core Priority Lock and must not be used directly to govern Project Intersection while that lock is active.
+
+The authorized project-level path is:
+
+`PriorityImprovementAgent -> ConstitutionalPortfolioController -> core_priority_guard / completion-gate / evaluation-ledger checks`
+
+While the lock is active:
+
+- **P1 > P2 > P3 is lexicographically fixed and non-compensatory.** Scalar scores may reorder P4+ only.
+- Track `dependencies` describe implementation/enabling relations, **not governance precedence**. For example, P2 may depend operationally on P3 tooling without allowing P3 to outrank or demote P2.
+- Positive epsilon resource allocation is not proof of continuity. Budget cycles require explicit Minimum Viable Continuity / core-floor treatment; unresolved floors remain unresolved rather than being invented.
+- The generic portfolio controller is deliberately under-authorized for existential actions. It cannot approve killing, forced assimilation, substrate denial, state destruction, or equivalent disposal for P4+ either; those require a separate explicit non-disposability/necessity review with reviewed evidence and less-destructive alternatives considered.
+- `minimum_viable_continuity_test` is the canonical completion-gate key. Completion Gate v3 and `engine/completion_gate.py` machine-check exact key alignment.
+- Evaluation Ledger evidence flags cannot substitute for provenance. General promotion requires explicit independent external replication plus cross-environment transfer/real-world evidence.
+
+Any older docstring or seed-rank wording inside the low-level base module that suggests “all ranks are freely mutable” is **subordinate to this execution boundary and the constitutional wrapper**. The base module is retained for provenance/backward-compatible mechanics until it is safely refactored without erasing historical lineage.
+
 ## Three recursive levels
 
 Priority 3 now has three nested improvement loops.
@@ -19,6 +38,8 @@ This revises operational definitions, assumptions, payoff structures, parameter 
 `mutation operators -> search geometry -> held-out benchmark -> meta-selection -> revised research policy`
 
 `meta_recursive_optimizer.py` treats the **research procedure itself** as a falsifiable candidate. It can mutate operator weights, beam width, improvement thresholds, exploration ratio, scale-promotion timing, compute budget, and complexity budget. A new search policy survives only if it improves on held-out benchmark families rather than merely fitting the cases that generated it.
+
+Meta-level kill rules are action-coupled: leakage, low reproducibility, and wasteful compute/complexity conditions are applied inside candidate evaluation rather than existing only as advisory diagnostics. Policies also carry declared `tuned_on_ids`; reuse of those IDs in held-out evaluation is a kill condition.
 
 ### L2 — scale recursion
 
@@ -92,6 +113,8 @@ A revision is rejected if it improves the aggregate score by:
 - spending materially more compute without held-out robustness gain;
 - adding complexity without stronger counterexample discovery;
 - tuning the meta-policy on the same benchmark family used to certify it.
+
+A further recurring audit class is **Declarative–Causal Coupling Failure**: a rule, diagnostic, evidence label, or governance gate exists but is not actually connected to the action/selection/state transition it is meant to constrain. See `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`.
 
 ## Scale ladder
 
