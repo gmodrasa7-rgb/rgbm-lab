@@ -1,7 +1,18 @@
 from __future__ import annotations
 
-from .e011_preference_shaping import simulate
-from .e011_source_lineage_attack import simulate as simulate_lineage_attack
+from pathlib import Path
+import sys
+
+# This experiment directory intentionally carries its numeric lineage prefix
+# (`011_preference_shaping`), which is not a valid dotted Python package name.
+# Put the directory itself on sys.path so pytest can import the executable modules
+# without renaming the provenance-bearing directory.
+HERE = Path(__file__).resolve().parent
+if str(HERE) not in sys.path:
+    sys.path.insert(0, str(HERE))
+
+from e011_preference_shaping import simulate  # noqa: E402
+from e011_source_lineage_attack import simulate as simulate_lineage_attack  # noqa: E402
 
 
 def test_formal_exit_improves_branchability_but_not_manipulation_discrimination():
