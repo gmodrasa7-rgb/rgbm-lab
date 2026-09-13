@@ -53,3 +53,29 @@ Status: **open / minimally instantiated**.
 - The same distinction predicts real cases where aggregate gains conceal lock-in or functional disappearance.
 
 Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
+
+## C003 — Reactivatable continuity can dominate premature removal
+
+**Claim.** When future environment states can reveal node-specific non-redundant value that is not visible in a short evaluation window, a low-cost reactivatable dormant state can occupy a non-empty region in which it dominates both full active maintenance and irreversible removal.
+
+**Competing hypothesis.** If current contribution is low and archived outputs preserve nearly all relevant future value, then maintaining reactivation capacity adds unnecessary cost; removal or static archival should dominate across relevant parameter ranges.
+
+**Operationalization in E017.** `live`, `dormant`, `archive`, and `remove` policies face repeated low-probability novelty/regime-shift opportunities. The policies differ in maintenance cost and the fraction of live node-specific capability recoverable when a future shock occurs. The experiment sweeps shock probability, time horizon, and temporal discounting.
+
+**Baseline observation.** The synthetic baseline produces a policy reversal rather than a universal preservation result: removal dominates at sufficiently low shock rates and short horizons; dormancy dominates an intermediate region; full live maintenance dominates when future node-specific value is frequent enough. With baseline `p=0.002`, a 30-period observation window contains no novelty event with probability about `0.9417`, illustrating that short-window non-observation can be weak evidence about long-horizon option value.
+
+**What would weaken C003.**
+
+- The dormant-dominant region disappears under broad, defensible cost and reactivation sweeps.
+- Static archives reproduce nearly all live-node future performance in external task families.
+- Calibrated upper bounds on future node-specific novelty remain below preservation/reactivation costs across relevant horizons.
+- Realistic discounting, security risk, or third-party harm makes reactivation capacity net-negative.
+- Adaptive policies achieve equal or better option preservation without maintaining node continuity.
+
+**What would strengthen C003.**
+
+- Dormant/reactivatable policies retain an advantage across multiple non-stationary task families and model classes.
+- Live heterogeneous partners discover future-relevant problems or solutions that archives of their past outputs systematically miss.
+- Independent replications recover similar policy-frontier topology without relying on the baseline parameter choices.
+
+Status: **open / E017 analytic baseline instantiated; external validity untested**.
