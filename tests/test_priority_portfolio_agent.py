@@ -62,7 +62,7 @@ def test_track_metric_nan_is_rejected_not_clamped():
 
 
 def test_track_metric_outside_unit_interval_is_rejected_not_clamped():
-    with pytest.raises(TrackEvaluationValidationError, match="\[0, 1\]"):
+    with pytest.raises(TrackEvaluationValidationError, match=r"\[0, 1\]"):
         score_track(evaluation(resource_cost=1.2))
 
 
