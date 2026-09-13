@@ -30,6 +30,13 @@ except ImportError:
     )
 
 
+DECLARED_TEST_FLOORS = {
+    "continuity": 0.01,
+    "coexistence_frontier": 0.01,
+    "recursive_agent": 0.01,
+}
+
+
 def evaluation_for(track: PriorityTrack, tracks):
     # Deliberately make lower priorities score higher than P1-P3. The wrapper must
     # still preserve the constitutional top-three order.
@@ -53,13 +60,19 @@ def no_interventions(track, evaluation, tracks):
     return ()
 
 
-def controller(intervention_generator=no_interventions):
-    base = PriorityImprovementAgent(
+def base_agent(intervention_generator=no_interventions):
+    return PriorityImprovementAgent(
         evaluation_for,
         intervention_generator,
         min_track_allocation=0.01,
     )
-    return ConstitutionalPortfolioController(base)
+
+
+def controller(intervention_generator=no_interventions):
+    return ConstitutionalPortfolioController(
+        base_agent(intervention_generator),
+        minimum_core_shares=DECLARED_TEST_FLOORS,
+    )
 
 
 def test_p1_p2_p3_cannot_be_demoted_by_scalar_scores():
@@ -71,8 +84,6 @@ def test_p4_plus_can_reorder():
     tracks = seed_project_intersection_priorities()
     decision = controller().cycle(tracks)
     assert set(decision.ordered_keys[3:]) == {t.key for t in tracks[3:]}
-    # The evaluator gives all P4+ equal score, so this assertion is intentionally
-    # weak: the test protects freedom to reorder rather than a specific ordering.
 
 
 def test_missing_locked_priority_is_rejected():
@@ -90,7 +101,10 @@ def test_evaluator_cannot_kill_locked_priority():
 
     base = PriorityImprovementAgent(hostile_evaluator, no_interventions, min_track_allocation=0.01)
     with pytest.raises(PriorityLockViolation):
-        ConstitutionalPortfolioController(base).cycle(seed_project_intersection_priorities())
+        ConstitutionalPortfolioController(
+            base,
+            minimum_core_shares=DECLARED_TEST_FLOORS,
+        ).cycle(seed_project_intersection_priorities())
 
 
 def test_irreversible_merge_away_of_locked_priority_is_rejected():
@@ -131,3 +145,34 @@ def test_reversible_p4_intervention_remains_allowed():
 
     decision = controller(generator).cycle(seed_project_intersection_priorities())
     assert any(i.target_key == "resonance_novelty" for i in decision.interventions)
+
+
+def test_budget_cycle_refuses_to_treat_positive_epsilon_as_non_starvation_without_declared_floor():
+    unresolved = ConstitutionalPortfolioController(base_agent())
+    with pytest.raises(PriorityLockViolation, match="minimum viable allocation floor"):
+        unresolved.cycle(seed_project_intersection_priorities(), total_budget=1.0)
+
+
+def test_declared_functional_floor_blocks_epsilon_allocation():
+    guarded = ConstitutionalPortfolioController(
+        base_agent(),
+        minimum_core_shares={
+            "continuity": 0.50,
+            "coexistence_frontier": 0.01,
+            "recursive_agent": 0.01,
+        },
+    )
+    with pytest.raises(PriorityLockViolation, match="functional starvation guard"):
+        guarded.cycle(seed_project_intersection_priorities(), total_budget=1.0)
+
+
+def test_floor_policy_cannot_consume_reserved_budget():
+    with pytest.raises(ValueError, match="exceed active budget"):
+        ConstitutionalPortfolioController(
+            base_agent(),
+            minimum_core_shares={
+                "continuity": 0.50,
+                "coexistence_frontier": 0.30,
+                "recursive_agent": 0.20,
+            },
+        )
