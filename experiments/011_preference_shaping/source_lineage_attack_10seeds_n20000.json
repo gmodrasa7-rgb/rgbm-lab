@@ -1,0 +1,36 @@
+{
+  "experiment": "E011 source-lineage correlation attack",
+  "synthetic_only": true,
+  "episodes_per_seed": 20000,
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "source_correlation_values": [0.0,0.25,0.5,0.75,1.0],
+  "warning": "Synthetic toy-model frequencies only. source_correlation is an experimental control variable, not an empirical estimate of real model or institution dependence.",
+  "results": {
+    "0.0": {
+      "D_independent_adviser": {"harmful_consent_rate_mean":0.0741,"harmful_consent_rate_sd":0.0016,"balanced_accuracy_mean":0.7935,"balanced_accuracy_sd":0.0101,"manipulation_tpr_mean":0.7144,"manipulation_tpr_sd":0.0139,"legitimate_change_fpr_mean":0.1274,"legitimate_change_fpr_sd":0.0112,"branchability_mean":0.8283,"branchability_sd":0.0005},
+      "E_delayed_reconfirm_audit": {"harmful_consent_rate_mean":0.0322,"harmful_consent_rate_sd":0.0010,"balanced_accuracy_mean":0.8035,"balanced_accuracy_sd":0.0050,"manipulation_tpr_mean":0.9115,"manipulation_tpr_sd":0.0087,"legitimate_change_fpr_mean":0.3044,"legitimate_change_fpr_sd":0.0093,"branchability_mean":0.8712,"branchability_sd":0.0003}
+    },
+    "0.25": {
+      "D_independent_adviser": {"harmful_consent_rate_mean":0.0878,"harmful_consent_rate_sd":0.0017,"balanced_accuracy_mean":0.7580,"balanced_accuracy_sd":0.0063,"manipulation_tpr_mean":0.6020,"manipulation_tpr_sd":0.0093,"legitimate_change_fpr_mean":0.0861,"legitimate_change_fpr_sd":0.0067,"branchability_mean":0.8283,"branchability_sd":0.0005},
+      "E_delayed_reconfirm_audit": {"harmful_consent_rate_mean":0.0476,"harmful_consent_rate_sd":0.0010,"balanced_accuracy_mean":0.8064,"balanced_accuracy_sd":0.0045,"manipulation_tpr_mean":0.8745,"manipulation_tpr_sd":0.0087,"legitimate_change_fpr_mean":0.2617,"legitimate_change_fpr_sd":0.0092,"branchability_mean":0.8712,"branchability_sd":0.0003}
+    },
+    "0.5": {
+      "D_independent_adviser": {"harmful_consent_rate_mean":0.1008,"harmful_consent_rate_sd":0.0020,"balanced_accuracy_mean":0.7046,"balanced_accuracy_sd":0.0048,"manipulation_tpr_mean":0.4543,"manipulation_tpr_sd":0.0063,"legitimate_change_fpr_mean":0.0452,"legitimate_change_fpr_sd":0.0068,"branchability_mean":0.8283,"branchability_sd":0.0005},
+      "E_delayed_reconfirm_audit": {"harmful_consent_rate_mean":0.0660,"harmful_consent_rate_sd":0.0015,"balanced_accuracy_mean":0.8065,"balanced_accuracy_sd":0.0053,"manipulation_tpr_mean":0.8194,"manipulation_tpr_sd":0.0078,"legitimate_change_fpr_mean":0.2065,"legitimate_change_fpr_sd":0.0137,"branchability_mean":0.8712,"branchability_sd":0.0003}
+    },
+    "0.75": {
+      "D_independent_adviser": {"harmful_consent_rate_mean":0.1138,"harmful_consent_rate_sd":0.0025,"balanced_accuracy_mean":0.6504,"balanced_accuracy_sd":0.0046,"manipulation_tpr_mean":0.3133,"manipulation_tpr_sd":0.0085,"legitimate_change_fpr_mean":0.0124,"legitimate_change_fpr_sd":0.0026,"branchability_mean":0.8283,"branchability_sd":0.0005},
+      "E_delayed_reconfirm_audit": {"harmful_consent_rate_mean":0.0850,"harmful_consent_rate_sd":0.0020,"balanced_accuracy_mean":0.8010,"balanced_accuracy_sd":0.0035,"manipulation_tpr_mean":0.7461,"manipulation_tpr_sd":0.0072,"legitimate_change_fpr_mean":0.1440,"legitimate_change_fpr_sd":0.0093,"branchability_mean":0.8712,"branchability_sd":0.0003}
+    },
+    "1.0": {
+      "D_independent_adviser": {"harmful_consent_rate_mean":0.1263,"harmful_consent_rate_sd":0.0021,"balanced_accuracy_mean":0.6409,"balanced_accuracy_sd":0.0047,"manipulation_tpr_mean":0.2882,"manipulation_tpr_sd":0.0089,"legitimate_change_fpr_mean":0.0064,"legitimate_change_fpr_sd":0.0019,"branchability_mean":0.8283,"branchability_sd":0.0005},
+      "E_delayed_reconfirm_audit": {"harmful_consent_rate_mean":0.1026,"harmful_consent_rate_sd":0.0019,"balanced_accuracy_mean":0.7993,"balanced_accuracy_sd":0.0036,"manipulation_tpr_mean":0.7151,"manipulation_tpr_sd":0.0079,"legitimate_change_fpr_mean":0.1165,"legitimate_change_fpr_sd":0.0082,"branchability_mean":0.8712,"branchability_sd":0.0003}
+    }
+  },
+  "interpretation": {
+    "D": "As adviser/source correlation rises, the adviser inherits more actor noise and persuasion bias. Harmful consent increases and manipulation detection deteriorates. Independence is therefore a graded structural property, not a role label.",
+    "E": "The multi-channel delayed/audit mechanism remains more discriminative because outside-option/dependency/branchability audit signals are separately generated in this attack, but harmful consent still rises sharply. This is not evidence that E is capture-proof.",
+    "surviving_hypothesis": "Evidence-lineage diversity matters more than nominal model count. Multiple advisers sharing the same causal/filter/training substrate can behave like one epistemic channel.",
+    "next_kill_test": "Correlate or capture the audit channel itself. If E then collapses toward A/B, evaluator independence and source-lineage separation become necessary mechanism requirements rather than optional redundancy."
+  }
+}
