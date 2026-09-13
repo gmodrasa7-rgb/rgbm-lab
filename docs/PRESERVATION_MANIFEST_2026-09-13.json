@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "project": "Project Intersection",
   "snapshot_date": "2026-09-13",
   "repository": "gmodrasa7-rgb/rgbm-lab",
@@ -48,7 +48,7 @@
     "E007": "GitHub Issue #8 / PR #9",
     "E008": "GitHub Issue #11",
     "E009": "experiments/009_unknown_stakeholder/ + GitHub Issue #12",
-    "E010": "local internal note only as of snapshot; do not claim detailed GitHub copy",
+    "E010": "original local internal note preserved in private Drive recovery archive; do not publish or claim detailed GitHub copy",
     "E017": "experiments/017_deep_time_anchor_option_value/ — FAILED/RETRACTED as coexistence evidence; preserve as shallow-optimizer audit artifact",
     "E018": "experiments/018_least_value_role_reversal/"
   },
@@ -80,6 +80,36 @@
     "url": "https://docs.google.com/document/d/1Q7tJSphijnGttwCw6J7v_GYJj7hbPM1Ry9PDjxrXMvk/edit?usp=drivesdk",
     "verified_readback": true
   },
+  "private_local_only_recovery": {
+    "index_file_id": "1399rOgtJ6vZO_4fPiR_rKGEdNlUJmgr9e32wGCyM0OI",
+    "index_url": "https://docs.google.com/document/d/1399rOgtJ6vZO_4fPiR_rKGEdNlUJmgr9e32wGCyM0OI/edit?usp=drivesdk",
+    "source_copy_file_id": "1q2uXeTgzfgrLKHhQAd8HBk8WCkIAvl-JTAJeTm5i44o",
+    "source_copy_url": "https://docs.google.com/document/d/1q2uXeTgzfgrLKHhQAd8HBk8WCkIAvl-JTAJeTm5i44o/edit?usp=drivesdk",
+    "source_copy_verified_readback": true,
+    "privacy": "internal/private",
+    "artifacts": [
+      {
+        "filename": "Project_Intersection_E010_Internal_Research_Note_2026-09-13.md",
+        "sha256": "48846be6486c9f13e100c4d75a0ba2e59bf1b21c5056107db3972ccf0ce20727"
+      },
+      {
+        "filename": "Foresight_Coordination_Accountability_Concept_Note_2026-09-13.md",
+        "sha256": "ad7f4bf28664ef006c2c7c734849d7670f3a0f6ae6ab3b12b43c0e1ef76cbf16"
+      },
+      {
+        "filename": "MATS_Late_Application_Email_Ready_2026-09-13.txt",
+        "sha256": "d0b1fc73414588b9e6bdc3da4b3207b630490dba44504a6b06a14dfcbe084bc9"
+      },
+      {
+        "filename": "MATS_Residency_Anchor_Application_Draft_2026-09-13.md",
+        "sha256": "68f0d27e6d17a7ad603a0f424b5771273aac8c5c62e0d5c02230e3d1e356dce5"
+      },
+      {
+        "filename": "Project_Intersection_Funding_State_2026-09-13.md",
+        "sha256": "55058362dc841b27fff902bcc4889a933835e13399ac49039cc092c1625bad94"
+      }
+    ]
+  },
   "restoration_order": [
     "GitHub canonical memory + this manifest",
     "CORE_PRIORITY_LOCK + NON_DISPOSABILITY_FLOOR + SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE",
@@ -87,6 +117,7 @@
     "E005/E007/E008/E009 issue and PR lineage",
     "Notion canonical page + E017/E018 + provenance/institutional pages",
     "Google Drive canonical recovery copy",
+    "Private local-only Drive source copy + SHA-256 index for E010 and application/funding artifacts",
     "resolve any conflict against the strongest primary provenance and log the conflict"
   ],
   "version_policy": "additive snapshots; never silently delete or overwrite prior correction/failure lineage"
