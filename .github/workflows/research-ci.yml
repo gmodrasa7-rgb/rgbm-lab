@@ -40,6 +40,8 @@ jobs:
         run: pytest -q
       - name: Validate evidence promotion ledger
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
+      - name: Validate canonical completion gate
+        run: python engine/completion_gate.py governance/COMPLETION_GATE_STATUS_2026-09-13_v3.json
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
       - name: Run E011 online-learning attack smoke evaluation
