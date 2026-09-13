@@ -25,7 +25,9 @@ Observed subtypes in this audit:
 5. `meta_kill_conditions()` defined but not applied inside candidate evaluation;
 6. option-preservation metrics silently imputing an unevaluated `remove` branch;
 7. non-disposability depending on self-reported motive flags;
-8. generic portfolio control lacking enough context to adjudicate existential interventions.
+8. generic portfolio control lacking enough context to adjudicate existential interventions;
+9. low-level base-agent documentation preserving pre-lock authority assumptions after governance changed;
+10. “separate review required” existing only as prose rather than an executable typed screening path.
 
 This is related to, but broader than, the previously identified Diagnostic–Action Layer Confusion in E011.
 
@@ -97,6 +99,22 @@ This is related to, but broader than, the previously identified Diagnostic–Act
 
 **Correction:** `ConstitutionalPortfolioController` is now explicitly under-authorized. It globally refuses existential-disposal/substrate-denial actions and requires a separate explicit non-disposability/necessity pathway. It also rejects duplicate track keys and missing track evaluations explicitly.
 
+## Finding 9 — Base-agent documentation drifted behind governance
+
+**Before:** `priority_portfolio_agent.py` still describes every rank as freely mutable and its seed ranks as mere starting hypotheses, even though P1>P2>P3 is now constitutionally locked. P2 also lists P3 as a dependency, which can be misread as priority precedence.
+
+**Risk:** a future model or maintainer could bypass the wrapper and treat the historical low-level base agent as the current governance authority.
+
+**Correction:** `engine/README.md` now states the execution boundary explicitly: the base agent is a low-level mechanism, P1>P2>P3 is non-compensatory under the current lock, P4+ alone is freely re-rankable, and dependency edges represent enabling/implementation relations rather than governance precedence. The historical base module is retained for provenance/backward-compatible mechanics instead of being silently rewritten as if the earlier design never existed.
+
+## Finding 10 — Necessity review existed as a requirement but not a typed path
+
+**Before:** after forbidding existential actions in the generic controller, the design said “route through a separate necessity/non-disposability review” without implementing the minimum screen.
+
+**Risk:** ad hoc manual exceptions could recreate the same bypass under a different name.
+
+**Correction:** `engine/necessity_review.py` + `tests/test_necessity_review.py` implement an explicit screening bundle. It requires concrete threat evidence, independent review, enumeration and exhaustion of less-destructive alternatives, continuity/third-party/false-positive assessment, reversible-containment consideration, continuity-alternative assessment, and provenance preservation. Its strongest result is only `ESCALATE_FOR_SEPARATE_DECISION` — **never existential-action authorization**. The independent-review count remains an explicit policy parameter rather than a claimed scientific constant.
+
 ## Regression coverage added
 
 - completion-gate exact schema alignment and unlock consistency;
@@ -108,24 +126,37 @@ This is related to, but broader than, the previously identified Diagnostic–Act
 - missing option branch/reactivation input rejection;
 - motive omission cannot bypass non-disposability;
 - generic controller cannot authorize existential intervention against P4+;
-- duplicate track and missing evaluation detection.
+- duplicate track and missing evaluation detection;
+- necessity screening without threat evidence is REJECT;
+- missing independent/third-party/less-destructive review is HOLD;
+- complete necessity screen only escalates to a separate decision, never authorizes disposal.
 
 ## CI state
 
-The research CI workflow was updated to run pytest, validate the Evaluation Ledger, validate Completion Gate v3, and run current E011 smoke attacks. At the time of writing this audit, the connector did not expose a completed workflow run for the newest commit chain. Therefore **current-post-correction CI status is not yet claimed as green**. Earlier green runs predate some of these corrections and are not sufficient evidence for the current state.
+The research CI workflow was updated to run pytest, validate the Evaluation Ledger, validate Completion Gate v3, and run current E011 smoke attacks. At the time of this revision, the connector still had not exposed a completed workflow run for the newest commit chain. Therefore **current-post-correction CI status is not yet claimed as green**. Earlier green runs predate some of these corrections and are not sufficient evidence for the current state.
+
+## Cross-platform preservation
+
+The high-value findings in this audit are also appended to:
+
+- Notion canonical page `Project Intersection — Canonical Research Memory & Preservation Manifest v1.0`;
+- Google Drive `Project Intersection — Canonical Research Memory & Recovery Map — 2026-09-13`.
+
+Read-back was performed after both writes. Platform copies are recovery layers; GitHub code/commit chronology remains the strongest source for these software corrections.
 
 ## Current judgment
 
 - Governance maturity: **MODIFY / improving, not complete**.
 - P3 self-improvement: **KEEP as research infrastructure, HOLD for trustworthiness claims**.
 - Non-disposability code: **KEEP as a candidate guard, not a proven coexistence theorem**.
+- Necessity-review screen: **KEEP as process infrastructure, not an authorization theorem**.
 - Completion state: **LOCKED**.
 - General coexistence/voluntariness promotion: **not allowed from current internal/synthetic evidence**.
 
 ## Next revalidation targets
 
-1. Ensure base `priority_portfolio_agent.py` documentation and dependency semantics cannot be mistaken for authority to reorder P1-P3.
-2. Add an explicit typed pathway for necessity/containment review rather than only forbidding existential actions in the generic controller.
-3. Revalidate all E011 metrics across train/holdout seeds and check for hidden parameter leakage.
-4. Audit historical-transfer and external-replication provenance before any Evidence Ledger promotion.
+1. Revalidate all E011 metrics across separated TRAIN/HOLDOUT seeds and check for hidden parameter leakage.
+2. Audit historical-transfer and external-replication provenance before any Evaluation Ledger promotion.
+3. Stress-test the necessity pathway under false accusation, correlated reviewers, captured evidence channels, and urgent real threats.
+4. Test whether the new global existential-action block creates a different failure: preventing proportionate reversible containment when genuine threats exist.
 5. Verify latest CI run before treating these code corrections as operationally stable.
