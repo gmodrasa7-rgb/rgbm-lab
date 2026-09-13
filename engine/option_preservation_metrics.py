@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass
+import math
 from typing import Mapping
 
 
@@ -24,6 +25,13 @@ class OptionPreservationMetrics:
         }
 
 
+def _require_unit_interval(name: str, value: float) -> float:
+    value = float(value)
+    if not math.isfinite(value) or not 0.0 <= value <= 1.0:
+        raise ValueError(f"{name} must be finite and in [0, 1], got {value}")
+    return value
+
+
 def evaluate_option_preservation(
     *,
     policy_values: Mapping[str, float],
@@ -36,23 +44,46 @@ def evaluate_option_preservation(
     The function intentionally keeps these metrics outside the aggregate research
     score. They should first be observed separately so Priority 3 cannot hide a
     large irreversible option loss inside a high scalar score.
+
+    Missing data is not silently imputed. In particular, ``removal_regret`` is not
+    defined unless an explicit ``remove`` policy value was evaluated, and the
+    chosen policy's reactivation capacity must be supplied rather than defaulted to
+    zero. This prevents an unevaluated branch from acquiring a fabricated metric.
     """
-    if chosen_policy not in policy_values:
-        raise KeyError(f"unknown chosen policy: {chosen_policy}")
     if not policy_values:
         raise ValueError("policy_values must not be empty")
+    if chosen_policy not in policy_values:
+        raise KeyError(f"unknown chosen policy: {chosen_policy}")
+    if "remove" not in policy_values:
+        raise KeyError("policy_values must include explicit 'remove' value to compute removal_regret")
+    if chosen_policy not in reactivation_fraction:
+        raise KeyError(
+            f"reactivation_fraction must include chosen policy: {chosen_policy}"
+        )
 
-    optimal_policy = max(policy_values, key=policy_values.get)
-    optimal_value = float(policy_values[optimal_policy])
-    chosen_value = float(policy_values[chosen_policy])
+    normalized_values = {}
+    for key, value in policy_values.items():
+        number = float(value)
+        if not math.isfinite(number):
+            raise ValueError(f"policy value must be finite: {key}={value}")
+        normalized_values[key] = number
+
+    optimal_policy = max(normalized_values, key=normalized_values.get)
+    optimal_value = normalized_values[optimal_policy]
+    chosen_value = normalized_values[chosen_policy]
     future_option_loss = max(0.0, optimal_value - chosen_value)
 
-    removal_value = float(policy_values.get("remove", chosen_value))
+    removal_value = normalized_values["remove"]
     removal_regret = max(0.0, optimal_value - removal_value)
 
-    capacity = float(reactivation_fraction.get(chosen_policy, 0.0))
-    capacity = max(0.0, min(1.0, capacity))
-    no_signal = max(0.0, min(1.0, float(prob_no_signal_in_eval_window)))
+    capacity = _require_unit_interval(
+        f"reactivation_fraction[{chosen_policy!r}]",
+        reactivation_fraction[chosen_policy],
+    )
+    no_signal = _require_unit_interval(
+        "prob_no_signal_in_eval_window",
+        prob_no_signal_in_eval_window,
+    )
 
     # High when a short evaluator is likely to see no signal while removal would
     # forgo material value in the longer model. This is a diagnostic, not a
