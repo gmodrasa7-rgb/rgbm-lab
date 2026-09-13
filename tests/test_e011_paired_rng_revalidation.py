@@ -10,7 +10,10 @@ if str(E011) not in sys.path:
     sys.path.insert(0, str(E011))
 
 from e011_paired_rng_revalidation import (  # noqa: E402
+    InsufficientSupportError,
     POLICIES,
+    _rate_or_none,
+    _supported_rate,
     pareto_front,
     run,
     simulate_paired,
@@ -65,3 +68,19 @@ def test_pareto_front_keeps_tradeoff_and_removes_strictly_worse_policy():
         },
     }
     assert set(pareto_front(vectors)) == {"a", "b"}
+
+
+def test_zero_support_for_primary_conditional_metric_is_not_silently_reported_as_zero_percent():
+    with pytest.raises(InsufficientSupportError, match="denominator is zero"):
+        _supported_rate(0.0, 0.0, label="test.primary_metric")
+
+
+def test_legacy_zero_support_is_explicit_null_not_fake_zero_rate():
+    assert _rate_or_none(0.0, 0.0) is None
+
+
+def test_tiny_simulation_fails_closed_when_common_comparison_population_is_absent():
+    # One episode cannot populate both mutually exclusive common comparison groups.
+    # The correct state is insufficient support, not a manufactured 0% result.
+    with pytest.raises(InsufficientSupportError):
+        simulate_paired(n=1, seed=1, adaptive=True, attacker_mode="stealth")
