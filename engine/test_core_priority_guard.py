@@ -24,6 +24,18 @@ def test_low_value_cannot_justify_direct_kill():
         )
 
 
+def test_omitting_motive_metadata_cannot_make_nonaggressor_disposable():
+    with pytest.raises(NonDisposabilityViolation, match="missing motive metadata"):
+        guard_non_disposability(
+            action="kill",
+            current_marginal_value=None,
+            context=NonDisposabilityContext(
+                non_aggressing=True,
+                existential_continuity_affected=True,
+            ),
+        )
+
+
 def test_resource_cut_that_predictably_ends_human_continuity_is_indirect_disposal():
     with pytest.raises(NonDisposabilityViolation):
         guard_non_disposability(
