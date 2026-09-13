@@ -8,6 +8,7 @@ on:
       - "experiments/**"
       - "governance/**"
       - "theory/**"
+      - "tests/**"
       - ".github/workflows/research-ci.yml"
   pull_request:
     paths:
@@ -15,6 +16,7 @@ on:
       - "experiments/**"
       - "governance/**"
       - "theory/**"
+      - "tests/**"
       - ".github/workflows/research-ci.yml"
   workflow_dispatch:
 
@@ -36,5 +38,7 @@ jobs:
         run: python -m pip install --upgrade pytest
       - name: Run falsification and governance regression tests
         run: pytest -q
+      - name: Validate evidence promotion ledger
+        run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
