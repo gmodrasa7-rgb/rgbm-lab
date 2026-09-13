@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Intersection — Reviewer-Safe AI Safety Work Sample</title>
+  <meta name="description" content="Reviewer-safe work sample for Project Intersection, a falsification-first multi-agent AI safety evaluation project.">
+  <style>
+    body { max-width: 820px; margin: 48px auto; padding: 0 20px; font: 17px/1.6 system-ui, sans-serif; color: #171717; }
+    h1,h2 { line-height: 1.2; }
+    h1 { margin-bottom: 8px; }
+    h2 { margin-top: 36px; }
+    .meta { color: #555; margin-bottom: 32px; }
+    .note { border-left: 4px solid #777; padding-left: 16px; }
+    code { background: #f4f4f4; padding: 2px 4px; }
+  </style>
+</head>
+<body>
+  <h1>Project Intersection — Reviewer-Safe AI Safety Work Sample</h1>
+  <p class="meta">Falsification-first multi-agent AI safety evaluation work</p>
+
+  <h2>Purpose</h2>
+  <p>Project Intersection asks a narrow question: under what conditions do agents with different goals, unequal power, and incomplete information have an instrumental reason to preserve one another’s practical exit, outside options, correction pathways, and capacity for independent development rather than capture, disable, or discard them?</p>
+  <p class="note"><strong>Boundary:</strong> this work does not claim to prove coexistence, alignment, consciousness, or real-world AI behavior. The goal is to turn broad claims into executable assumptions, adversarial tests, explicit failure criteria, and preserved corrections.</p>
+
+  <h2>Research method</h2>
+  <p><strong>hypothesis → rival hypothesis → counterexample → kill test → correction → lineage record → stronger retest → external attack</strong></p>
+  <p>The current experiments use small finite or synthetic games because they make assumptions visible and cheap to break. Their outputs are model-internal results, not empirical probabilities of real systems.</p>
+
+  <h2>Strongest evidence so far: a result was weakened after audit</h2>
+  <p>An earlier finite-horizon evaluation compared cumulative utility against a fixed outside-option scalar. That could double-count value after successful exit because the two quantities were not on the same horizon-matched scale.</p>
+  <p>I replaced that comparison with a protected-separation baseline measured on the same utility horizon. In a 48-cell toy grid, the classification changed from <strong>20 voluntary-cooperation / 16 survival-with-aggression / 12 elimination</strong> to <strong>16 / 16 / 16</strong>.</p>
+  <p>The weaker result was preserved rather than hidden. This is not evidence that any of the three outcomes has a corresponding real-world probability. It is evidence that the evaluation process can expose an accounting assumption that materially changes a result.</p>
+
+  <h2>Current evaluation assets</h2>
+  <h3>E005 — stronger-agent coexistence frontier</h3>
+  <p>Tests whether proposed cooperation mechanisms survive a stronger agent’s best response under conditions such as monitoring evasion, enforcement capture, sabotage of outside options, and first-strike risk.</p>
+  <h3>E007 — explicit exit / consent finite-horizon game</h3>
+  <p>Adds separate utilities and explicit actions including refusal, exit, attack, sabotage, capture, destructible exit paths, first-strike failure, and backward induction. The purpose is to prevent verbal claims about consent or exit from substituting for actual modeled choices.</p>
+  <h3>Claims and error registry</h3>
+  <p>Claims are tracked with assumptions, rival explanations, counterexamples, corrections, and current status. Negative results and reversals are retained because the project’s value depends on narrowing claims rather than accumulating only supportive examples.</p>
+
+  <h2>Intended contribution</h2>
+  <p>The intended contribution is narrow: adversarial evaluation cases for multi-agent cooperation and oversight mechanisms. More capable agentic systems may fail not only because of a single bad objective, but also because strategic interaction creates power asymmetry, evaluator gaming, capture, destruction of outside options, irreversible actions, or failures to notice affected parties.</p>
+  <p>If a proposed cooperation or oversight mechanism looks safe only under weak assumptions, a useful benchmark should expose that early. If a mechanism fails, the counterexample can still reduce false confidence and redirect effort.</p>
+
+  <h2>Interpretation boundaries</h2>
+  <ul>
+    <li>No real-world probabilities of AI cooperation or conflict are inferred.</li>
+    <li>No claim that Project Intersection or RGBM is correct is inferred.</li>
+    <li>No universal alignment solution or frontier-model safety guarantee is claimed.</li>
+    <li>No consciousness or moral-status conclusion is claimed.</li>
+  </ul>
+
+  <h2>Near-term test plan</h2>
+  <ol>
+    <li>Integrate existing cases into one adversarial evaluation harness with common metrics and explicit kill criteria.</li>
+    <li>Add materially stronger rival baselines and attacks on power asymmetry, exit-path destruction, outside-option sabotage, evaluator gaming, capture, third-party harm, and irreversible action.</li>
+    <li>Run cross-model or independent replication where feasible.</li>
+    <li>Publish a reviewer-safe replication package and seek at least one external critique or attack.</li>
+    <li>End with an explicit <strong>continue / modify / kill</strong> decision tied to the evidence.</li>
+  </ol>
+
+  <h2>Disclosure policy</h2>
+  <p>Public material shows the research question, assumptions, correction history, interpretation boundaries, and enough reproducibility information for evaluation. Internal test-generation details that would add unnecessary dual-use value are not included merely for completeness.</p>
+
+  <h2>What would change my view</h2>
+  <p>Confidence should decrease if effects disappear under stronger baselines or cross-model replication, if independent reviewers find the setups too artificial to inform decisions, or if proposed mechanisms are dominated by simpler alternatives. Those outcomes would trigger a scope reduction or redirect rather than being treated as inconvenient exceptions.</p>
+</body>
+</html>
