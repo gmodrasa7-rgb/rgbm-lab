@@ -1,5 +1,8 @@
 from pathlib import Path
+import math
 import sys
+
+import pytest
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -8,8 +11,10 @@ if str(ROOT) not in sys.path:
 
 from engine.meta_recursive_optimizer import (  # noqa: E402
     MetaEvaluation,
+    MetaEvaluationValidationError,
     MetaRecursiveOptimizer,
     SearchPolicy,
+    score_meta,
 )
 
 
@@ -71,3 +76,42 @@ def test_disjoint_train_holdout_policy_can_survive_meta_guard():
     candidate = optimizer.evaluate(policy, ["holdout-B"])
     assert not candidate.evaluation.killed
     assert candidate.score != float("-inf")
+
+
+def test_selected_generation_records_evaluation_ids_as_future_tuning_history():
+    # Make wider-beam children deterministically better than the parent so at least
+    # one child is selected. The evaluation set that selects it must become tuning
+    # history on the returned survivor.
+    def evaluator(policy, heldout_ids):
+        robustness = min(1.0, 0.50 + 0.05 * policy.beam_width)
+        return good_eval(heldout_robustness=robustness)
+
+    optimizer = MetaRecursiveOptimizer(evaluator, beam_width=2, min_meta_improvement=0.01)
+    seed = SearchPolicy({"x": 1.0}, beam_width=2, tuned_on_ids=("design-A",))
+    survivors = optimizer.run_generation([seed], ["selection-B", "selection-C"])
+    assert survivors
+    for policy in survivors:
+        assert {"design-A", "selection-B", "selection-C"}.issubset(set(policy.tuned_on_ids))
+        assert "selected_on_evaluation_set" in policy.mutation
+
+
+def test_reusing_a_previous_selection_set_in_next_generation_yields_no_survivor():
+    def evaluator(policy, heldout_ids):
+        robustness = min(1.0, 0.50 + 0.05 * policy.beam_width)
+        return good_eval(heldout_robustness=robustness)
+
+    optimizer = MetaRecursiveOptimizer(evaluator, beam_width=2, min_meta_improvement=0.01)
+    first = optimizer.run_generation([SearchPolicy({"x": 1.0}, beam_width=2)], ["reuse-X"])
+    assert first
+    second = optimizer.run_generation(first, ["reuse-X"])
+    assert second == []
+
+
+def test_nonfinite_metric_is_rejected_not_silently_clamped():
+    with pytest.raises(MetaEvaluationValidationError, match="finite"):
+        score_meta(good_eval(calibration=float("nan")))
+
+
+def test_out_of_range_metric_is_rejected_not_silently_clamped():
+    with pytest.raises(MetaEvaluationValidationError, match="\[0, 1\]"):
+        score_meta(good_eval(transfer=1.7))
