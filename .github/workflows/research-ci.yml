@@ -48,5 +48,7 @@ jobs:
         run: python experiments/011_preference_shaping/e011_online_learning_attack.py --rounds 20000 --seed 42
       - name: Run E011 autonomy-cost-matched randomization smoke evaluation
         run: python experiments/011_preference_shaping/e011_calibrated_randomization_attack.py --calibration-n 10000 --attack-rounds 10000 --seed 42
-      - name: Run E011 train-holdout Pareto smoke evaluation
+      - name: Run E011 legacy train-holdout Pareto smoke evaluation
         run: python experiments/011_preference_shaping/e011_multiseed_holdout.py --n 1000 --train-seeds 11,23 --holdout-seeds 101,131
+      - name: Run E011 paired-RNG common-denominator smoke revalidation
+        run: python experiments/011_preference_shaping/e011_paired_rng_revalidation.py --n 1000 --train-seeds 11,23 --holdout-seeds 101,131
