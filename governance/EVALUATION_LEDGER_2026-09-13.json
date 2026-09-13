@@ -137,6 +137,19 @@
       "synthetic_only": true,
       "general_promotion_allowed": false,
       "provenance": ["experiments/011_preference_shaping/e011_multiseed_holdout.py", "experiments/011_preference_shaping/e011_multiseed_holdout_results_n10000_2026-09-13.json"]
+    },
+    {
+      "id": "E011-three-way-pareto-robust-to-measurement-correction",
+      "claim": "The legacy E011 conclusion that D independent-adviser, E delayed-reconfirm, and F audit-gated all lie on the Pareto frontier is robust to common-world RNG pairing and policy-independent comparison denominators.",
+      "attack": "paired exogenous world/noise draws plus policy-independent ground-truth manipulation-negative and legitimate-positive denominators, evaluated on disjoint TRAIN/HOLDOUT seeds",
+      "decision": "KILL",
+      "reason": "The corrected smoke revalidation changes the Pareto set: D drops out on both train and holdout, while E and F remain nondominated. Therefore the earlier three-way frontier was sensitive to RNG/denominator construction. This does not validate E or F in the real world and does not identify a single winner.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_multiseed_holdout.py", "experiments/011_preference_shaping/e011_paired_rng_revalidation.py", ".github/workflows/research-ci.yml"]
     }
   ]
 }
