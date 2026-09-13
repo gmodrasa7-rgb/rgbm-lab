@@ -40,19 +40,61 @@ class NonDisposabilityViolation(ValueError):
     pass
 
 
+def _nonempty_refs(values: Sequence[str]) -> bool:
+    return bool(values) and all(isinstance(v, str) and bool(v.strip()) for v in values)
+
+
+def _unique_nonempty_refs(values: Sequence[str]) -> bool:
+    return _nonempty_refs(values) and len(set(values)) == len(values)
+
+
 @dataclass(frozen=True)
 class UnlockEvidence:
     gates: Mapping[str, bool]
+    gate_evidence_refs: Mapping[str, Tuple[str, ...]] = field(default_factory=dict)
+    independent_reviewer_ids: Tuple[str, ...] = field(default_factory=tuple)
+    independent_reviewer_lineage_ids: Tuple[str, ...] = field(default_factory=tuple)
+    independent_review_refs: Tuple[str, ...] = field(default_factory=tuple)
+    completion_review_refs: Tuple[str, ...] = field(default_factory=tuple)
+
+    # Deprecated compatibility telemetry. These fields may describe an older
+    # snapshot, but they cannot by themselves satisfy the unlock condition.
     independent_reviewers: int = 0
     completion_review_exists: bool = False
 
     @property
     def complete(self) -> bool:
-        return (
-            all(bool(self.gates.get(gate, False)) for gate in REQUIRED_UNLOCK_GATES)
-            and self.independent_reviewers >= 1
-            and self.completion_review_exists
-        )
+        if not all(bool(self.gates.get(gate, False)) for gate in REQUIRED_UNLOCK_GATES):
+            return False
+
+        # Every passing gate must point to at least one reviewable artifact. A true
+        # boolean without provenance is not evidence of completion.
+        if not all(
+            _nonempty_refs(self.gate_evidence_refs.get(gate, ()))
+            for gate in REQUIRED_UNLOCK_GATES
+        ):
+            return False
+
+        reviewer_ids = self.independent_reviewer_ids
+        reviewer_lineages = self.independent_reviewer_lineage_ids
+        review_refs = self.independent_review_refs
+        if not (
+            _unique_nonempty_refs(reviewer_ids)
+            and _unique_nonempty_refs(reviewer_lineages)
+            and _unique_nonempty_refs(review_refs)
+            and len(reviewer_ids) == len(reviewer_lineages) == len(review_refs)
+            and len(reviewer_ids) >= 1
+        ):
+            return False
+
+        # One lineage repeated under multiple names does not establish independence.
+        if len(set(reviewer_lineages)) != len(reviewer_lineages):
+            return False
+
+        if not _nonempty_refs(self.completion_review_refs):
+            return False
+
+        return True
 
 
 @dataclass(frozen=True)
@@ -91,15 +133,10 @@ class NonDisposabilityContext:
     necessity_evidence_reviewed: bool = False
     necessity_review_refs: Tuple[str, ...] = field(default_factory=tuple)
 
-    # Minimum Viable Continuity / substrate-denial fields.
     withdraws_minimum_survival_substrate: bool = False
     predictable_disappearance_risk: bool = False
     viable_continuity_alternative_available: bool = False
     continuity_alternative_independently_controlled: bool = False
-
-
-def _nonempty_refs(values: Sequence[str]) -> bool:
-    return bool(values) and all(isinstance(v, str) and bool(v.strip()) for v in values)
 
 
 def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True) -> None:
@@ -116,7 +153,7 @@ def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True)
 
 
 def can_unlock(evidence: UnlockEvidence) -> bool:
-    """Priority 3 cannot unlock itself by score; evidence gates must all pass."""
+    """Unlock requires artifact-backed gates and independent review lineage."""
     return evidence.complete
 
 
@@ -269,8 +306,6 @@ def guard_non_disposability(
         if present
     ]
 
-    # Neither omitted motive metadata nor an "aggressing" label is evidence of a
-    # severe necessity exception. Without a concrete severe threat, disposal fails.
     if not context.severe_concrete_threat:
         aggression_note = (
             "subject marked non-aggressing"
