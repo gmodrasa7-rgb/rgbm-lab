@@ -19,6 +19,18 @@ Every important claim should be paired with:
 
 A result that says **“RGBM fails here” is useful data**.
 
+## Recursive research engine — Priority 3
+
+The experiment harness must improve recursively rather than remain a static collection of tests. The repository now includes `engine/recursive_research_engine.py` and `engine/README.md` as the seed of a model-agnostic research engine.
+
+Its loop is:
+
+`claim -> assumptions -> adversarial mutations -> experiments -> kill tests -> selection -> lineage -> scale-up -> repeat`
+
+A revision counts as progress only if it survives **stronger falsification pressure than its parent** without hiding failed metrics, shrinking tested ranges after the fact, dropping harmed stakeholders, or replacing a failed claim with a vaguer one. Negative and killed branches remain part of the lineage.
+
+The intended scale ladder is analytic/unit toys -> systematic sweeps -> adaptive strategic agents -> heterogeneous evaluators/models -> historical/empirical transfer -> independent external replication. Higher compute and model complexity are not goals by themselves; they are promoted only when lower-scale models survive and the added scale can answer a new falsifiable question.
+
 ## Success criterion
 
 RGBM does not count aggregate welfare, physical survival, or preservation by confinement as coexistence. A candidate intersection must preserve each affected agent's survival, meaningful autonomy, practical exit, and individual incentive to participate. Silence and inability to leave are not consent.
