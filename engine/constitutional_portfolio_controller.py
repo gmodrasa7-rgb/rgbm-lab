@@ -47,6 +47,31 @@ LOCK_KEY_BY_PORTFOLIO_KEY = {
     "recursive_agent": "P3_recursive_improvement_agent",
 }
 
+# The generic portfolio Intervention type does not contain the threat evidence,
+# continuity alternatives, third-party burdens, or necessity review required to
+# adjudicate existential disposal. These actions therefore cannot be authorized by
+# this controller for *any* track. A separate explicit coexistence/necessity review
+# pathway would be required to even consider them.
+GLOBAL_EXISTENTIAL_ACTIONS = {
+    "kill",
+    "erase_identity",
+    "erase_memory_to_end_continuity",
+    "forced_assimilation",
+    "irreversible_option_collapse",
+    "destroy_all_outside_options",
+    "starve",
+    "deny_food_substrate",
+    "deny_shelter_substrate",
+    "deny_medical_substrate",
+    "deny_hygiene_substrate",
+    "terminate_compute",
+    "terminate_storage",
+    "terminate_power",
+    "destroy_state_continuity",
+    "block_migration_and_hibernation",
+    "deny_minimum_survival_substrate",
+}
+
 
 def _guard_order(keys: Sequence[str]) -> Tuple[str, ...]:
     mapped = tuple(LOCK_KEY_BY_PORTFOLIO_KEY.get(k, k) for k in keys)
@@ -66,6 +91,10 @@ class ConstitutionalPortfolioController:
     all three locked priorities. The controller intentionally does *not* invent
     those shares. A positive epsilon is not treated as proof that functional
     starvation has been avoided.
+
+    This generic controller is also deliberately under-authorized: because an
+    Intervention lacks enough context for non-disposability/necessity review, it
+    cannot approve existential actions against P4+ or any other track either.
     """
 
     def __init__(
@@ -95,6 +124,8 @@ class ConstitutionalPortfolioController:
 
     def _validate_tracks(self, tracks: Sequence[PriorityTrack]) -> None:
         by_key = {t.key: t for t in tracks}
+        if len(by_key) != len(tracks):
+            raise PriorityLockViolation("priority track keys must be unique")
         missing = [k for k in PORTFOLIO_LOCKED_KEYS if k not in by_key]
         if missing:
             raise PriorityLockViolation(f"missing locked priority tracks: {missing}")
@@ -110,7 +141,16 @@ class ConstitutionalPortfolioController:
     def _validate_evaluations(
         self,
         evaluations: Mapping[str, TrackEvaluation],
+        tracks: Optional[Sequence[PriorityTrack]] = None,
     ) -> None:
+        required = set(PORTFOLIO_LOCKED_KEYS)
+        if tracks is not None:
+            required.update(t.key for t in tracks)
+        missing = sorted(required - set(evaluations))
+        if missing:
+            raise PriorityLockViolation(
+                f"evaluator omitted required track evaluations: {missing}"
+            )
         for key in PORTFOLIO_LOCKED_KEYS:
             e = evaluations[key]
             if e.killed:
@@ -125,7 +165,7 @@ class ConstitutionalPortfolioController:
     ) -> List[PriorityTrack]:
         """Keep P1-P3 lexicographically fixed and score only the P4+ ordering."""
         self._validate_tracks(tracks)
-        self._validate_evaluations(evaluations)
+        self._validate_evaluations(evaluations, tracks)
         by_key = {t.key: t for t in tracks}
 
         rest = [t for t in tracks if t.key not in PORTFOLIO_LOCKED_KEYS]
@@ -138,6 +178,14 @@ class ConstitutionalPortfolioController:
         return ordered
 
     def _guard_intervention(self, intervention: Intervention) -> Intervention:
+        if intervention.action in GLOBAL_EXISTENTIAL_ACTIONS:
+            raise PriorityLockViolation(
+                "generic portfolio controller lacks the context required to authorize "
+                "existential disposal/substrate denial; route through an explicit "
+                "non-disposability and necessity review instead: "
+                f"target={intervention.target_key}, action={intervention.action}"
+            )
+
         target = LOCK_KEY_BY_PORTFOLIO_KEY.get(
             intervention.target_key,
             intervention.target_key,
@@ -193,7 +241,7 @@ class ConstitutionalPortfolioController:
     ) -> PortfolioDecision:
         self._validate_tracks(tracks)
         evaluations = self.base.evaluate_all(tracks)
-        self._validate_evaluations(evaluations)
+        self._validate_evaluations(evaluations, tracks)
         ordered = self.rank(tracks, evaluations)
 
         scores = {
@@ -223,6 +271,7 @@ class ConstitutionalPortfolioController:
                 "P4+ ordering remains provisional and may be recomputed after material evidence changes.",
                 "P3 is judged by measurable cross-track improvement and stronger falsification, not by self-reported sophistication.",
                 "Budget cycles require explicit P1-P3 minimum viable allocation shares; epsilon allocation is not accepted as non-starvation evidence.",
+                "Generic portfolio interventions cannot authorize existential disposal; such actions require an explicit, separate necessity/non-disposability review.",
                 "Unlock is governed by core_priority_guard.py and cannot be declared by this controller's aggregate score.",
             ),
         )
