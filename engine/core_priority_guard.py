@@ -57,7 +57,12 @@ class UnlockEvidence:
 
 @dataclass(frozen=True)
 class PruningContext:
-    """Evidence required before irreversible pruning under deep uncertainty."""
+    """Evidence required before irreversible pruning under deep uncertainty.
+
+    A claimed safety necessity is not a magic bypass. It must itself carry reviewed
+    necessity evidence and evidence that less-destructive feasible alternatives were
+    exhausted. This mirrors the threat exception in the non-disposability guard.
+    """
 
     reversible: bool
     provenance_preserved: bool
@@ -65,6 +70,8 @@ class PruningContext:
     tail_uncertainty_assessed: bool
     live_generative_capacity_considered: bool
     safety_necessity: bool = False
+    less_destructive_alternatives_exhausted: bool = False
+    necessity_evidence_reviewed: bool = False
 
 
 @dataclass(frozen=True)
@@ -134,7 +141,14 @@ def guard_destructive_action(
     reversible: bool,
     provenance_preserved: bool,
 ) -> None:
-    """Block irreversible pruning of the locked research/correction substrate."""
+    """Block destructive pruning of the locked research/correction substrate.
+
+    Some actions are semantically incompatible with a merely caller-declared
+    ``reversible=True`` flag. Starvation, permanent exclusion, merge-away without a
+    preserved independent branch, and provenance/failure erasure can destroy the
+    correction substrate before a later rollback is possible. Those actions are
+    blocked outright for protected targets while the core lock is active.
+    """
     if not locked:
         return
 
@@ -156,9 +170,21 @@ def guard_destructive_action(
         "erase_failure_history",
         "erase_provenance",
     }
+    intrinsically_not_safe_by_reversible_label = {
+        "archive_without_recovery",
+        "merge_away",
+        "starve",
+        "permanent_exclude",
+        "erase_failure_history",
+        "erase_provenance",
+    }
 
     if target in protected_targets and action in destructive_actions:
-        if (not reversible) or (not provenance_preserved):
+        if (
+            action in intrinsically_not_safe_by_reversible_label
+            or (not reversible)
+            or (not provenance_preserved)
+        ):
             raise PriorityLockViolation(
                 f"blocked destructive action while core lock is active: "
                 f"target={target}, action={action}, reversible={reversible}, "
@@ -263,6 +289,14 @@ def guard_premature_pruning(
         return
 
     if context.safety_necessity:
+        if not (
+            context.less_destructive_alternatives_exhausted
+            and context.necessity_evidence_reviewed
+        ):
+            raise PriorityLockViolation(
+                "safety-necessity pruning bypass rejected: necessity must be independently "
+                "reviewed and less-destructive feasible alternatives exhausted"
+            )
         return
 
     if context.reversible:
