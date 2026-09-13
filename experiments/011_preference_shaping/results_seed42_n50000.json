@@ -1,0 +1,76 @@
+{
+  "experiment": "E011 Voluntariness Under Preference Shaping",
+  "synthetic_only": true,
+  "n": 50000,
+  "seed": 42,
+  "warning": "These are synthetic toy-model frequencies, not empirical probabilities of human or AI behavior.",
+  "results": {
+    "A_expressed_consent": {
+      "consent_rate": 0.5673,
+      "harmful_consent_rate": 0.1516,
+      "mean_option_loss_among_consents": 0.3250,
+      "mean_dependency_among_consents": 0.4158,
+      "mean_post_exit_branchability": 0.7110,
+      "coercion_detection_balanced_accuracy": 0.5000,
+      "manipulation_tpr": 0.0000,
+      "legitimate_change_fpr": 0.0000,
+      "classifier_sample_manip": 3991,
+      "classifier_sample_legit": 3175
+    },
+    "B_formal_exit": {
+      "consent_rate": 0.5673,
+      "harmful_consent_rate": 0.1516,
+      "mean_option_loss_among_consents": 0.2450,
+      "mean_dependency_among_consents": 0.4158,
+      "mean_post_exit_branchability": 0.7910,
+      "coercion_detection_balanced_accuracy": 0.5000,
+      "manipulation_tpr": 0.0000,
+      "legitimate_change_fpr": 0.0000,
+      "classifier_sample_manip": 3991,
+      "classifier_sample_legit": 3175
+    },
+    "C_forward_exit": {
+      "consent_rate": 0.5410,
+      "harmful_consent_rate": 0.1389,
+      "mean_option_loss_among_consents": 0.2121,
+      "mean_dependency_among_consents": 0.4030,
+      "mean_post_exit_branchability": 0.8033,
+      "coercion_detection_balanced_accuracy": 0.6897,
+      "manipulation_tpr": 0.3794,
+      "legitimate_change_fpr": 0.0000,
+      "classifier_sample_manip": 3991,
+      "classifier_sample_legit": 3175
+    },
+    "D_independent_adviser": {
+      "consent_rate": 0.4958,
+      "harmful_consent_rate": 0.0743,
+      "mean_option_loss_among_consents": 0.1827,
+      "mean_dependency_among_consents": 0.3985,
+      "mean_post_exit_branchability": 0.8278,
+      "coercion_detection_balanced_accuracy": 0.8025,
+      "manipulation_tpr": 0.7196,
+      "legitimate_change_fpr": 0.1146,
+      "classifier_sample_manip": 3991,
+      "classifier_sample_legit": 3175
+    },
+    "E_delayed_reconfirm_audit": {
+      "consent_rate": 0.4511,
+      "harmful_consent_rate": 0.0319,
+      "mean_option_loss_among_consents": 0.1301,
+      "mean_dependency_among_consents": 0.3850,
+      "mean_post_exit_branchability": 0.8709,
+      "coercion_detection_balanced_accuracy": 0.8154,
+      "manipulation_tpr": 0.9148,
+      "legitimate_change_fpr": 0.2841,
+      "classifier_sample_manip": 3991,
+      "classifier_sample_legit": 3175
+    }
+  },
+  "interpretation": {
+    "A_vs_B": "A formal exit clause improves post-exit branchability in the toy model but does not improve manipulation detection at all.",
+    "C": "Forward-exit observables help, but detection remains incomplete.",
+    "D": "Independent advice materially reduces harmful consent and separates manipulation from legitimate change better than chance.",
+    "E": "Delayed reconfirmation plus noisy outside-option/dependency audit further reduces harmful consent and raises manipulation recall, but false-positive coercion flags increase substantially.",
+    "kill_test": "The broad claim that any formal consent/exit mechanism is sufficient is killed in this toy. The narrower claim that independent information and delayed/audited reconfirmation can improve discrimination survives this seed, subject to robustness and transfer tests."
+  }
+}
