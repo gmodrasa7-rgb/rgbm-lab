@@ -98,6 +98,19 @@
       "synthetic_only": true,
       "general_promotion_allowed": false,
       "provenance": ["experiments/011_preference_shaping/e011_source_lineage_attack.py", "docs/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md"]
+    },
+    {
+      "id": "E011-randomization-auto-robustness",
+      "claim": "Randomizing detector thresholds automatically makes the audit gate more robust to an online adaptive attacker.",
+      "attack": "epsilon-UCB online learner against fixed versus uniformly jittered detector thresholds",
+      "decision": "KILL",
+      "reason": "Under this synthetic parameterization, threshold jitter increased manipulation-case acceptance from 0.1289 to 0.1439 with visible flag feedback and from 0.1275 to 0.1435 with hidden flag feedback. The result rejects automatic robustness, not calibrated randomization in general.",
+      "evidence_class": ["synthetic", "internal_code"],
+      "independent_external": false,
+      "cross_environment": false,
+      "synthetic_only": true,
+      "general_promotion_allowed": false,
+      "provenance": ["experiments/011_preference_shaping/e011_online_learning_attack.py", "experiments/011_preference_shaping/results_online_learning_seed42_n20000.json"]
     }
   ]
 }
