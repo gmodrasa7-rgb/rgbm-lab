@@ -4,8 +4,9 @@ from dataclasses import asdict, dataclass, field, replace
 from datetime import datetime, timezone
 from hashlib import sha256
 import json
+import math
 from pathlib import Path
-from typing import Callable, Dict, Iterable, List, Mapping, MutableMapping, Optional, Sequence, Tuple
+from typing import Callable, Dict, List, Mapping, Optional, Sequence, Tuple
 
 
 SCALE_STAGES = [
@@ -16,6 +17,7 @@ SCALE_STAGES = [
     "S4_historical_empirical_transfer",
     "S5_external_replication",
 ]
+INTERNAL_AUTO_PROMOTION_MAX_INDEX = SCALE_STAGES.index("S3_heterogeneous_evaluators")
 
 
 @dataclass(frozen=True)
@@ -29,6 +31,10 @@ class ClaimState:
     parameter_ranges: Mapping[str, Tuple[float, float]] = field(default_factory=dict)
     failure_modes: Tuple[str, ...] = field(default_factory=tuple)
     scale_stage: str = SCALE_STAGES[0]
+    scale_evidence_refs: Tuple[str, ...] = field(default_factory=tuple)
+    scale_environment_ids: Tuple[str, ...] = field(default_factory=tuple)
+    external_owner: Optional[str] = None
+    external_reviewer_lineage_ids: Tuple[str, ...] = field(default_factory=tuple)
     parent_id: Optional[str] = None
     mutation: str = "seed"
     notes: Tuple[str, ...] = field(default_factory=tuple)
@@ -46,6 +52,10 @@ class ClaimState:
                 "parameter_ranges": dict(self.parameter_ranges),
                 "failure_modes": self.failure_modes,
                 "scale_stage": self.scale_stage,
+                "scale_evidence_refs": self.scale_evidence_refs,
+                "scale_environment_ids": self.scale_environment_ids,
+                "external_owner": self.external_owner,
+                "external_reviewer_lineage_ids": self.external_reviewer_lineage_ids,
                 "parent_id": self.parent_id,
                 "mutation": self.mutation,
                 "notes": self.notes,
@@ -96,6 +106,25 @@ DEFAULT_WEIGHTS: Dict[str, float] = {
     "complexity_cost": -0.75,
     "compute_cost": -0.50,
 }
+EVALUATION_FIELDS: Tuple[str, ...] = tuple(DEFAULT_WEIGHTS)
+
+
+class EvaluationValidationError(ValueError):
+    pass
+
+
+class ScalePromotionError(ValueError):
+    pass
+
+
+@dataclass(frozen=True)
+class ScalePromotionEvidence:
+    target_stage: str
+    artifact_refs: Tuple[str, ...]
+    environment_ids: Tuple[str, ...] = field(default_factory=tuple)
+    external_owner: Optional[str] = None
+    external_reviewer_lineage_ids: Tuple[str, ...] = field(default_factory=tuple)
+    independent_review_refs: Tuple[str, ...] = field(default_factory=tuple)
 
 
 @dataclass(frozen=True)
@@ -124,31 +153,50 @@ Evaluator = Callable[[ClaimState], Evaluation]
 MutationOperator = Callable[[ClaimState], ClaimState]
 
 
-def _clamp01(value: float) -> float:
-    return max(0.0, min(1.0, float(value)))
+def _unique_nonempty(values: Sequence[str]) -> bool:
+    return (
+        bool(values)
+        and all(isinstance(v, str) and bool(v.strip()) for v in values)
+        and len(values) == len(set(values))
+    )
+
+
+def _validate_evaluation(evaluation: Evaluation) -> None:
+    components = evaluation.components()
+    for key in EVALUATION_FIELDS:
+        value = float(components[key])
+        if not math.isfinite(value):
+            raise EvaluationValidationError(f"{key} must be finite, got {value!r}")
+        if not 0.0 <= value <= 1.0:
+            raise EvaluationValidationError(
+                f"{key} must be in [0, 1]; silent clamping is forbidden, got {value}"
+            )
 
 
 def score_evaluation(
     evaluation: Evaluation,
     weights: Mapping[str, float] = DEFAULT_WEIGHTS,
 ) -> float:
+    _validate_evaluation(evaluation)
     if evaluation.killed:
         return float("-inf")
-    components = evaluation.components()
-    total = 0.0
+    unknown = sorted(set(weights) - set(EVALUATION_FIELDS))
+    if unknown:
+        raise EvaluationValidationError(f"unknown evaluation weight keys: {unknown}")
     for key, weight in weights.items():
-        total += weight * _clamp01(components[key])
-    return total
+        if not math.isfinite(float(weight)):
+            raise EvaluationValidationError(f"weight {key} must be finite")
+    components = evaluation.components()
+    return sum(float(weight) * float(components[key]) for key, weight in weights.items())
 
 
 def _child(state: ClaimState, mutation: str, **changes) -> ClaimState:
-    child = replace(
+    return replace(
         state,
         parent_id=state.state_id,
         mutation=mutation,
         **changes,
     )
-    return child
 
 
 def split_assumption(state: ClaimState) -> ClaimState:
@@ -259,14 +307,15 @@ def require_transfer_environment(state: ClaimState) -> ClaimState:
 
 
 def simplify_model(state: ClaimState) -> ClaimState:
+    # Simplification may remove a modeling assumption, but it must not remove the
+    # measurement/kill-test surface used to judge the parent. Otherwise complexity
+    # can be reduced by deleting the metric that exposes failure.
     assumptions = state.assumptions[:-1] if len(state.assumptions) > 1 else state.assumptions
-    metrics = state.metrics[:-1] if len(state.metrics) > 2 else state.metrics
     return _child(
         state,
         "simplify_model",
         assumptions=assumptions,
-        metrics=metrics,
-        notes=state.notes + ("Test whether extra structure is necessary or only increases flexibility.",),
+        notes=state.notes + ("Simplify assumptions while preserving the parent's evaluation surface.",),
     )
 
 
@@ -284,33 +333,104 @@ DEFAULT_OPERATORS: Dict[str, MutationOperator] = {
 }
 
 
-def detect_goodhart(parent: ClaimState, child: ClaimState) -> Optional[str]:
-    """Return a rejection reason when a child wins by weakening the test."""
-    if len(child.kill_tests) < len(parent.kill_tests):
-        return "kill tests were removed"
-    if len(child.failure_modes) < len(parent.failure_modes):
-        return "known failure modes were removed"
-    parent_metric_set = set(parent.metrics)
-    child_metric_set = set(child.metrics)
-    removed = parent_metric_set - child_metric_set
-    if removed and child.mutation != "simplify_model":
-        return f"metrics removed without an explicit simplification test: {sorted(removed)}"
+def _range_narrowing_reason(parent: ClaimState, child: ClaimState) -> Optional[str]:
+    for key, parent_range in parent.parameter_ranges.items():
+        if key not in child.parameter_ranges:
+            return f"parameter range removed: {key}"
+        try:
+            p_lo, p_hi = map(float, parent_range)
+            c_lo, c_hi = map(float, child.parameter_ranges[key])
+        except Exception:
+            return f"invalid parameter range representation for {key}"
+        if not all(math.isfinite(v) for v in (p_lo, p_hi, c_lo, c_hi)):
+            return f"non-finite parameter range for {key}"
+        if p_lo > p_hi or c_lo > c_hi:
+            return f"invalid parameter range ordering for {key}"
+        if c_lo > p_lo or c_hi < p_hi:
+            return (
+                f"parameter range narrowed for {key}: parent=({p_lo}, {p_hi}), "
+                f"child=({c_lo}, {c_hi})"
+            )
     return None
 
 
-def promote_scale(state: ClaimState) -> ClaimState:
+def detect_goodhart(parent: ClaimState, child: ClaimState) -> Optional[str]:
+    """Reject revisions that improve by weakening the evaluation surface."""
+    missing_kill_tests = set(parent.kill_tests) - set(child.kill_tests)
+    if missing_kill_tests:
+        return f"kill tests were removed/replaced: {sorted(missing_kill_tests)}"
+    missing_failures = set(parent.failure_modes) - set(child.failure_modes)
+    if missing_failures:
+        return f"known failure modes were removed/replaced: {sorted(missing_failures)}"
+    removed_metrics = set(parent.metrics) - set(child.metrics)
+    if removed_metrics:
+        return f"metrics were removed: {sorted(removed_metrics)}"
+    return _range_narrowing_reason(parent, child)
+
+
+def _validate_scale_evidence(target_stage: str, evidence: Optional[ScalePromotionEvidence]) -> ScalePromotionEvidence:
+    if evidence is None:
+        raise ScalePromotionError(f"{target_stage} requires explicit promotion evidence")
+    if evidence.target_stage != target_stage:
+        raise ScalePromotionError(
+            f"promotion evidence target mismatch: expected={target_stage}, got={evidence.target_stage}"
+        )
+    if not _unique_nonempty(evidence.artifact_refs):
+        raise ScalePromotionError(f"{target_stage} requires unique non-empty artifact_refs")
+
+    if target_stage == "S4_historical_empirical_transfer":
+        if not (_unique_nonempty(evidence.environment_ids) and len(evidence.environment_ids) >= 2):
+            raise ScalePromotionError("S4 requires at least two distinct environment_ids")
+    elif target_stage == "S5_external_replication":
+        if not isinstance(evidence.external_owner, str) or not evidence.external_owner.strip():
+            raise ScalePromotionError("S5 requires external_owner")
+        if not _unique_nonempty(evidence.external_reviewer_lineage_ids):
+            raise ScalePromotionError("S5 requires independent external reviewer lineage ids")
+        if not _unique_nonempty(evidence.independent_review_refs):
+            raise ScalePromotionError("S5 requires independent external review refs")
+    return evidence
+
+
+def promote_scale(
+    state: ClaimState,
+    evidence: Optional[ScalePromotionEvidence] = None,
+) -> ClaimState:
     try:
         idx = SCALE_STAGES.index(state.scale_stage)
     except ValueError as exc:
         raise ValueError(f"Unknown scale stage: {state.scale_stage}") from exc
     if idx >= len(SCALE_STAGES) - 1:
         return state
+
+    target_stage = SCALE_STAGES[idx + 1]
+    changes = {"scale_stage": target_stage}
+    note = f"Promoted from {state.scale_stage} after surviving current-stage tests."
+
+    if idx + 1 > INTERNAL_AUTO_PROMOTION_MAX_INDEX:
+        verified = _validate_scale_evidence(target_stage, evidence)
+        changes.update(
+            {
+                "scale_evidence_refs": tuple(verified.artifact_refs),
+                "scale_environment_ids": tuple(verified.environment_ids),
+                "external_owner": verified.external_owner,
+                "external_reviewer_lineage_ids": tuple(verified.external_reviewer_lineage_ids),
+            }
+        )
+        note += " External/transfer stage backed by explicit provenance artifacts."
+
     return _child(
         state,
         "promote_scale",
-        scale_stage=SCALE_STAGES[idx + 1],
-        notes=state.notes + (f"Promoted from {state.scale_stage} after surviving current-stage tests.",),
+        notes=state.notes + (note,),
+        **changes,
     )
+
+
+def _auto_promote_scale(state: ClaimState) -> ClaimState:
+    idx = SCALE_STAGES.index(state.scale_stage)
+    if idx >= INTERNAL_AUTO_PROMOTION_MAX_INDEX:
+        return state
+    return promote_scale(state)
 
 
 class RecursiveResearchEngine:
@@ -326,16 +446,24 @@ class RecursiveResearchEngine:
     ) -> None:
         if beam_width < 1:
             raise ValueError("beam_width must be >= 1")
+        if not math.isfinite(float(min_improvement)) or float(min_improvement) < 0.0:
+            raise ValueError("min_improvement must be finite and non-negative")
+        unknown_weights = sorted(set(weights) - set(EVALUATION_FIELDS))
+        if unknown_weights:
+            raise ValueError(f"unknown evaluation weight keys: {unknown_weights}")
+        if any(not math.isfinite(float(v)) for v in weights.values()):
+            raise ValueError("evaluation weights must be finite")
         self.evaluator = evaluator
         self.operators = dict(operators)
         self.weights = dict(weights)
         self.beam_width = beam_width
-        self.min_improvement = min_improvement
+        self.min_improvement = float(min_improvement)
         self.lineage_path = lineage_path
         self.lineage: List[LineageEntry] = []
 
     def evaluate(self, state: ClaimState) -> ScoredCandidate:
         evaluation = self.evaluator(state)
+        _validate_evaluation(evaluation)
         return ScoredCandidate(state, evaluation, score_evaluation(evaluation, self.weights))
 
     def _record(self, generation: int, candidate: ScoredCandidate) -> None:
@@ -424,8 +552,7 @@ class RecursiveResearchEngine:
                     pool.append(scored)
 
         pool.sort(key=lambda item: item.score, reverse=True)
-        survivors = [item.state for item in pool[: self.beam_width]]
-        return survivors
+        return [item.state for item in pool[: self.beam_width]]
 
     def run(
         self,
@@ -436,30 +563,34 @@ class RecursiveResearchEngine:
     ) -> List[ClaimState]:
         if generations < 0:
             raise ValueError("generations must be >= 0")
+        if promote_every < 0:
+            raise ValueError("promote_every must be >= 0")
         frontier = list(seeds)
         for generation in range(1, generations + 1):
             if not frontier:
                 break
             frontier = self.run_generation(frontier, generation)
             if promote_every and generation % promote_every == 0:
-                frontier = [promote_scale(state) for state in frontier]
+                frontier = [_auto_promote_scale(state) for state in frontier]
         return frontier
 
 
 def example_evaluator(state: ClaimState) -> Evaluation:
-    """A deterministic smoke-test evaluator, not an empirical scientific result.
-
-    Replace this function with adapters around E-series experiments. It exists so the
-    recursive engine can be executed and its bookkeeping tested without pretending
-    that generated scores are evidence about real agents.
-    """
+    """Deterministic smoke evaluator; never empirical evidence about agents."""
     failure_coverage = min(1.0, len(set(state.failure_modes)) / 8.0)
     falsifiability = min(1.0, len(set(state.kill_tests)) / 8.0)
     stakeholder = 1.0 if "third_party_harm" in state.metrics else 0.4
     option_coverage = 0.15 if "future_option_loss" in state.metrics else 0.0
     complexity = min(1.0, (len(state.assumptions) + len(state.metrics)) / 20.0)
     stage_index = SCALE_STAGES.index(state.scale_stage)
-    transfer = stage_index / (len(SCALE_STAGES) - 1)
+
+    # Internal stage number is not transfer evidence. Transfer credit begins only at
+    # evidence-gated S4; S5 is independently evidence-gated external replication.
+    transfer = 0.0
+    if state.scale_stage == "S4_historical_empirical_transfer":
+        transfer = 0.7
+    elif state.scale_stage == "S5_external_replication":
+        transfer = 1.0
 
     return Evaluation(
         falsifiability=falsifiability,
@@ -470,7 +601,7 @@ def example_evaluator(state: ClaimState) -> Evaluation:
         stakeholder_coverage=stakeholder,
         reproducibility=0.8,
         complexity_cost=complexity,
-        compute_cost=0.1 + 0.12 * stage_index,
+        compute_cost=min(1.0, 0.1 + 0.12 * stage_index),
         raw_metrics={
             "kill_test_count": float(len(state.kill_tests)),
             "failure_mode_count": float(len(state.failure_modes)),
