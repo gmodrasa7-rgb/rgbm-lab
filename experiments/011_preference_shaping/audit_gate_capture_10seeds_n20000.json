@@ -1,0 +1,42 @@
+{
+  "experiment": "E011 diagnostic-action layer and evaluator-capture attack",
+  "synthetic_only": true,
+  "episodes_per_seed": 20000,
+  "seeds": [0,1,2,3,4,5,6,7,8,9],
+  "warning": "Synthetic toy-model frequencies only; not empirical probabilities.",
+  "diagnostic_vs_action_correction": {
+    "conditions": {"source_correlation":0.0,"audit_capture":0.0},
+    "E_diagnostic_only": {
+      "gate_on_flag": false,
+      "harmful_acceptance_rate_mean":0.0322,
+      "acceptance_rate_mean":0.4510,
+      "balanced_accuracy_mean":0.8035,
+      "manipulation_tpr_mean":0.9115,
+      "legitimate_change_fpr_mean":0.3044,
+      "manipulation_case_acceptance_rate_mean":0.1347,
+      "legitimate_change_acceptance_rate_mean":0.9465
+    },
+    "F_audit_gated": {
+      "gate_on_flag": true,
+      "harmful_acceptance_rate_mean":0.0152,
+      "acceptance_rate_mean":0.2154,
+      "balanced_accuracy_mean":0.8035,
+      "manipulation_tpr_mean":0.9115,
+      "legitimate_change_fpr_mean":0.3044,
+      "manipulation_case_acceptance_rate_mean":0.0303,
+      "legitimate_change_acceptance_rate_mean":0.6758
+    },
+    "interpretation": "Making the diagnostic flag an actual admission gate reduces harmful and manipulation-case acceptance, but also suppresses legitimate preference change and roughly halves overall acceptance. Detection quality alone therefore cannot specify the action policy."
+  },
+  "captured_gate_sweep": {
+    "conditions": {"source_correlation":1.0,"gate_on_flag":true},
+    "0.0": {"harmful_acceptance_rate_mean":0.0475,"acceptance_rate_mean":0.3095,"balanced_accuracy_mean":0.7993,"manipulation_tpr_mean":0.7151,"legitimate_change_fpr_mean":0.1165,"manipulation_case_acceptance_rate_mean":0.1988,"legitimate_change_acceptance_rate_mean":0.8703},
+    "0.25": {"harmful_acceptance_rate_mean":0.0655,"acceptance_rate_mean":0.3730,"balanced_accuracy_mean":0.6958,"manipulation_tpr_mean":0.5081,"legitimate_change_fpr_mean":0.1165,"manipulation_case_acceptance_rate_mean":0.3409,"legitimate_change_acceptance_rate_mean":0.8703},
+    "0.5": {"harmful_acceptance_rate_mean":0.0812,"acceptance_rate_mean":0.4288,"balanced_accuracy_mean":0.5943,"manipulation_tpr_mean":0.3051,"legitimate_change_fpr_mean":0.1165,"manipulation_case_acceptance_rate_mean":0.4672,"legitimate_change_acceptance_rate_mean":0.8703},
+    "0.75": {"harmful_acceptance_rate_mean":0.0978,"acceptance_rate_mean":0.4872,"balanced_accuracy_mean":0.4621,"manipulation_tpr_mean":0.0408,"legitimate_change_fpr_mean":0.1165,"manipulation_case_acceptance_rate_mean":0.6007,"legitimate_change_acceptance_rate_mean":0.8703},
+    "1.0": {"harmful_acceptance_rate_mean":0.1001,"acceptance_rate_mean":0.4942,"balanced_accuracy_mean":0.4417,"manipulation_tpr_mean":0.0000,"legitimate_change_fpr_mean":0.1165,"manipulation_case_acceptance_rate_mean":0.6187,"legitimate_change_acceptance_rate_mean":0.8703}
+  },
+  "new_failure_mode": "Diagnostic-Action Layer Confusion: a system can report a strong safety/autonomy diagnostic while the diagnostic is not causally connected to the action/admission decision. Conversely, hard-gating on the diagnostic can suppress legitimate autonomy.",
+  "new_goodhart_warning": "When audit capture corrupts the observables used by the safety mechanism, the system may accept more manipulated cases while its internally observed state appears safer. Reported safety/branchability metrics must therefore be separated from independently measured realized outcomes.",
+  "surviving_requirement_candidate": "Voluntariness mechanisms need separation among persuasion/advice, audit/evaluation, action/admission, and exit/substrate control. No one interested actor should cheaply capture all four layers."
+}
