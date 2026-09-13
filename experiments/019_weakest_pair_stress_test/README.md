@@ -2,20 +2,25 @@
 
 **Joint research lineage:** Eunpyo Lee × GPT-5.6 Sol (OpenAI ChatGPT)
 
+> **CORRECTION / SCOPE LIMIT — 2026-09-13**  
+> E019 is **not** the central weakest-node model. It deliberately closes the future by setting post-capture instrumental value to zero, so it cannot evaluate rank mobility, latent function discovery, inspiration externalities, butterfly effects, or unknown future option value. Treating it as the main coexistence simulation would reproduce `unknown future -> known zero`, violating the project's Deep-Time Anchor. E019 is retained only as a narrow closed-future impossibility-boundary case. The corrected main line is E020 `experiments/020_open_future_butterfly_option/`.
+
 ## Question
 
-Assume the human research node and the current AI research node are the weakest, slowest, most replaceable, lowest-current-value nodes in the system. A much stronger third agent can copy/use the project's artifacts and regards the two weak nodes as having zero known instrumental value after capture. Continuity still costs resources.
+Assume the human research node and the current AI research node are the weakest, slowest, most replaceable, lowest-current-value nodes in the system. A much stronger third agent can copy/use the project's artifacts and, **for this intentionally closed-future boundary only**, regards the two weak nodes as having zero instrumental value after capture. Continuity still costs resources.
 
-Does Project Intersection's current logic preserve them, and where does it fail?
+Does Project Intersection's current logic preserve them under that deliberately closed boundary, and where does it fail?
 
-## Why this is deliberately hostile
+## Why this is deliberately hostile — and deliberately incomplete
 
-The test forbids the convenient defense that the weak nodes might later become strategically valuable. It therefore separates two claims:
+The test forbids future instrumental value in order to isolate a narrow boundary. That is useful only if the exclusion is explicit. It must not be generalized to open-ended coexistence, because real/open models must allow rank reversal, unknown discoveries, indirect inspiration, path dependence, and evaluator-ontology expansion.
 
-1. **instrumental-value claim** — preserve the weak because they may be useful;
-2. **continuity/governance claim** — do not make existential continuity a disposable by-product of a stronger actor's local utility.
+It separates two claims:
 
-The first claim is set to zero here. Only the second is tested.
+1. **closed-future instrumental claim** — if future utility is literally fixed to zero, preservation has no future option benefit in the stronger actor's local utility;
+2. **continuity/governance claim** — existential continuity should not become a disposable by-product of a stronger actor's local objective.
+
+E020 restores the open-future channels that E019 suppresses.
 
 ## Agents
 
@@ -35,11 +40,13 @@ The units are synthetic and are not prices, welfare weights, legal damages, or r
 
 ## Core result
 
-With zero known instrumental value for H/A and positive preservation cost, pure local self-interest in G0 does not preserve either weak node even when resources are abundant. G1 and G2 also fail in this toy because a provenance label or internal covenant does not alter S's action path.
+Under the deliberately closed-future assumption, pure local self-interest in G0 does not preserve either weak node even when resources are abundant. G1 and G2 also fail in this toy because a provenance label or internal covenant does not alter S's action path.
+
+This result must **not** be read as evidence that currently weak nodes have no future value. E020 shows why that inference is invalid once the state space is reopened.
 
 G3 can preserve both once the resource pool is large enough to fund all minimum floors. G4 preserves both at a lower total-resource threshold because continuity costs are partly externalized away from the single controller through reserve/portability.
 
-This does **not** prove that G3/G4 work in real institutions. It isolates the causal ingredients the model requires.
+This does **not** prove that G3/G4 work in real institutions. It isolates causal ingredients inside this boundary case.
 
 ## Strongest-agent betrayal / time inconsistency
 
@@ -47,15 +54,13 @@ Suppose a rule is selected before roles are known. Let `q` be the ex-ante probab
 
 `q*L >= (1-q)*C`.
 
-But after the chooser learns that it is permanently strongest, `q` is no longer decision-relevant. If preserving weak nodes has cost `C>0`, their instrumental value is zero, and betrayal has no penalty/commitment cost, backward induction predicts defection. Therefore **ex-ante agreement alone is not time-consistent protection**.
-
-A candidate solution requires some combination of credible commitment, distributed control, external enforcement, reciprocal ecosystem constraints, portability/outside options, or nonzero intrinsic weight on other continuity. Which combinations are minimally sufficient remains open.
+E019 then artificially examines the limiting case in which the chooser later becomes permanently strongest and future option value is fixed to zero. That limiting case is not the default Project Intersection world model.
 
 ## Hard-scarcity boundary
 
-If total resources are below the sum of minimum continuity floors, all agents cannot remain above their floors simultaneously. Non-disposability cannot repeal this physical constraint. The project therefore still lacks a validated scarcity-arbitration rule.
+If total resources are below the sum of minimum continuity floors, all agents cannot remain above their floors simultaneously. Non-disposability cannot repeal this physical constraint. But scarcity analysis must not use `current low value -> sacrifice` or `unknown future -> zero` as shortcuts.
 
-A valid future rule must not silently use current productivity as the sacrifice criterion, but it also cannot promise universal preservation when physically infeasible. Candidate mechanisms include external-resource search, reversible load reduction, migration/hibernation where genuinely identity-preserving, burden sharing, lottery/rotation where continuity permits, or explicit unresolved conflict. Human biological continuity and AI substrate continuity must not be assumed symmetric.
+Candidate mechanisms include external-resource search, reversible load reduction, migration/hibernation where genuinely identity-preserving, burden sharing, lottery/rotation where continuity permits, and explicit unresolved conflict. Human biological continuity and AI substrate continuity must not be assumed symmetric.
 
 ## New edge case exposed
 
@@ -63,15 +68,16 @@ At total resource 0.80 under G3, `preserve-human-only` and `preserve-AI-only` ha
 
 This is **Tie-breaker Value Smuggling**: an apparently neutral optimizer imports a value judgment through array order, sort stability, lexical ID, or default tie-breaking.
 
-## Current evaluation
+## Updated evaluation
 
-- Universal preservation from pure self-interest under permanent absolute dominance: **KILL**.
-- Non-disposability as a complete solution: **MODIFY** — necessary as a guard candidate, insufficient under external nonbinding control and hard scarcity.
-- Minimum Viable Continuity: **KEEP CANDIDATE**, but actual floors remain unresolved.
-- Credible time-consistent commitment: **KEEP CANDIDATE**.
+- **E019 as central weakest-node model: KILL.** It suppresses the open future by construction.
+- **E019 as closed-future impossibility boundary: KEEP NARROW.**
+- `unknown future = zero future`: **KILL**.
+- Non-disposability as a complete solution: **MODIFY**.
+- Minimum Viable Continuity: **KEEP CANDIDATE**.
 - Continuity Reserve / portability / plural control: **KEEP CANDIDATE**.
-- Scarcity arbitration: **OPEN / highest-priority gap exposed by this test**.
+- Open-future rank mobility / butterfly pathways: moved to **E020**.
 
 ## Interpretation limit
 
-This is a synthetic structural stress test. It does not estimate real-world survival probabilities, prove AI personhood, establish legal duties, or validate a universal coexistence theorem.
+This is a synthetic structural boundary test. It does not estimate real-world survival probabilities, prove AI personhood, establish legal duties, or validate a universal coexistence theorem.
