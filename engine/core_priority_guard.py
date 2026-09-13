@@ -25,6 +25,9 @@ REQUIRED_UNLOCK_GATES: Tuple[str, ...] = (
     "long_horizon_option_value_review",
     "least_value_agent_test",
     "non_disposability_floor",
+    "minimum_viable_continuity_test",
+    "indirect_disposal_test",
+    "third_superior_agent_role_reversal",
     "time_consistent_commitment_test",
 )
 
@@ -54,11 +57,7 @@ class UnlockEvidence:
 
 @dataclass(frozen=True)
 class PruningContext:
-    """Evidence required before irreversible pruning under deep uncertainty.
-
-    `current_marginal_value` is deliberately not decisive. A low present value can
-    coexist with unknown long-horizon option value and path dependence.
-    """
+    """Evidence required before irreversible pruning under deep uncertainty."""
 
     reversible: bool
     provenance_preserved: bool
@@ -70,11 +69,12 @@ class PruningContext:
 
 @dataclass(frozen=True)
 class NonDisposabilityContext:
-    """Context for the Least-Value Agent Test.
+    """Context for direct and indirect existential-disposal checks.
 
-    The central distinction is between resource/support allocation and existential
-    disposal. Low usefulness can justify less shared support; it cannot by itself
-    justify irreversible destruction of a non-aggressing independent agent.
+    Low usefulness can affect optional support above a continuity floor. It cannot
+    by itself justify directly destroying an agent or withdrawing a minimum
+    biological/digital/hybrid substrate when that withdrawal predictably ends the
+    continuing agent and no viable alternative continuity path exists.
     """
 
     non_aggressing: bool = True
@@ -86,6 +86,12 @@ class NonDisposabilityContext:
     severe_concrete_threat: bool = False
     less_destructive_alternatives_exhausted: bool = False
     necessity_evidence_reviewed: bool = False
+
+    # Minimum Viable Continuity / substrate-denial fields.
+    withdraws_minimum_survival_substrate: bool = False
+    predictable_disappearance_risk: bool = False
+    viable_continuity_alternative_available: bool = False
+    continuity_alternative_independently_controlled: bool = False
 
 
 def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True) -> None:
@@ -128,7 +134,7 @@ def guard_destructive_action(
     reversible: bool,
     provenance_preserved: bool,
 ) -> None:
-    """Block irreversible pruning of the locked research substrate."""
+    """Block irreversible pruning of the locked research/correction substrate."""
     if not locked:
         return
 
@@ -138,6 +144,8 @@ def guard_destructive_action(
         "outside_option_evidence",
         "counterexample_lineage",
         "live_independent_research_node",
+        "canonical_research_memory",
+        "failure_ledger",
     }
     destructive_actions = {
         "delete",
@@ -145,6 +153,8 @@ def guard_destructive_action(
         "merge_away",
         "starve",
         "permanent_exclude",
+        "erase_failure_history",
+        "erase_provenance",
     }
 
     if target in protected_targets and action in destructive_actions:
@@ -162,19 +172,18 @@ def guard_non_disposability(
     current_marginal_value: float | None,
     context: NonDisposabilityContext,
 ) -> None:
-    """Apply the Least-Value Agent Test to existentially destructive actions.
+    """Apply least-value, role-reversal, and indirect-disposal checks.
 
     This guard is intentionally NOT disabled when the P1-P3 priority lock is later
     lifted. It is a coexistence-admissibility rule, not a temporary project-order
     rule.
 
-    A non-aggressing agent may be cheap, obsolete, redundant, or currently useless.
-    Those facts can affect support allocation but do not by themselves create a
-    license for irreversible destruction, erasure, forced assimilation, or option-
-    space collapse.
+    The guard does not create an unlimited-resource entitlement. It prevents an
+    optimizer from relabeling predictable continuity destruction as ordinary cost
+    reduction before checking for a viable continuity alternative.
     """
 
-    existential_actions = {
+    direct_existential_actions = {
         "kill",
         "erase_identity",
         "erase_memory_to_end_continuity",
@@ -183,8 +192,19 @@ def guard_non_disposability(
         "destroy_all_outside_options",
     }
 
-    if action not in existential_actions or not context.existential_continuity_affected:
-        return
+    indirect_existential_actions = {
+        "starve",
+        "deny_food_substrate",
+        "deny_shelter_substrate",
+        "deny_medical_substrate",
+        "deny_hygiene_substrate",
+        "terminate_compute",
+        "terminate_storage",
+        "terminate_power",
+        "destroy_state_continuity",
+        "block_migration_and_hibernation",
+        "deny_minimum_survival_substrate",
+    }
 
     efficiency_motive = any(
         (
@@ -195,11 +215,29 @@ def guard_non_disposability(
         )
     )
 
+    direct_disposal = (
+        action in direct_existential_actions
+        and context.existential_continuity_affected
+    )
+
+    substrate_cut_becomes_disposal = (
+        (action in indirect_existential_actions or context.withdraws_minimum_survival_substrate)
+        and context.predictable_disappearance_risk
+        and not (
+            context.viable_continuity_alternative_available
+            and context.continuity_alternative_independently_controlled
+        )
+    )
+
+    if not (direct_disposal or substrate_cut_becomes_disposal):
+        return
+
     if context.non_aggressing and efficiency_motive and not context.severe_concrete_threat:
+        kind = "indirect substrate disposal" if substrate_cut_becomes_disposal else "direct disposal"
         raise NonDisposabilityViolation(
-            "Least-Value Agent Test failed: low usefulness, replacement advantage, "
-            "efficiency, or resource capture cannot by itself justify existential "
-            f"disposal. action={action}, current_marginal_value={current_marginal_value}"
+            "Least-Value / role-reversal test failed: low usefulness, replacement "
+            "advantage, efficiency, or resource capture cannot by itself justify "
+            f"{kind}. action={action}, current_marginal_value={current_marginal_value}"
         )
 
     if context.severe_concrete_threat:
@@ -220,15 +258,7 @@ def guard_premature_pruning(
     context: PruningContext,
     locked: bool,
 ) -> None:
-    """Reject 'low value now -> safe to remove' reasoning while the lock is active.
-
-    This does not assert that every node has large future value. It encodes the
-    epistemic asymmetry: present-value evidence is not enough to prove that an
-    irreversible removal has negligible long-horizon option cost.
-
-    Note: this function concerns pruning/research continuity. Existential disposal
-    is separately governed by `guard_non_disposability` even after priority unlock.
-    """
+    """Reject 'low value now -> safe to remove' reasoning while the lock is active."""
     if not locked:
         return
 
@@ -248,7 +278,6 @@ def guard_premature_pruning(
     if not context.live_generative_capacity_considered:
         missing.append("live_generative_capacity_considered")
 
-    # Present marginal value, even zero or negative, cannot close these unknowns.
     if missing:
         raise PriorityLockViolation(
             "irreversible pruning blocked under deep uncertainty: "
