@@ -1,50 +1,56 @@
 # E017 — Deep-Time Anchor / Reactivatable Option Value
 
-> **Foundational scope correction (2026-09-13):** E017 is a **support-mode / option-value experiment**, not an existential admissibility rule. Its `remove` policy must not be interpreted as permission for a stronger agent to irreversibly destroy, erase, or forcibly assimilate a weaker non-aggressing agent merely because focal-agent utility is higher. C002 survival/autonomy/exit constraints and the project-wide Non-Disposability Floor have logical priority. See `theory/NON_DISPOSABILITY_FLOOR.md` and E018.
+> **FAILED / RETRACTED AS COEXISTENCE EVIDENCE (2026-09-13).**
+>
+> Preserve this experiment only as a **negative result showing how a shallow focal-utility optimizer can rationalize disposability**. The original framing asked whether another agent was worth keeping to a focal optimizer. That is already too shallow for Project Intersection because it turns the weaker agent's continued existence into an instrumental variable inside the stronger agent's payoff function.
+>
+> The decisive counterexample is role reversal: assume the evaluated node is **us** — the weakest, slowest, least productive, most replaceable participant — and the stronger actor estimates our future instrumental value near zero. If the model then licenses irreversible removal, starvation, substrate denial, forced assimilation, or destruction of realistic outside options because doing so improves the stronger actor's score, the model is not a coexistence rule.
 
-## Research question
+## Why this experiment failed as coexistence logic
 
-When an independent node appears to have little current marginal value, can irreversible removal be instrumentally worse than keeping a low-cost reactivatable path alive because future environments may expose non-redundant value that is not visible in the current evaluation window?
+The original model represented the other agent mainly through expected future usefulness, maintenance cost, and resource-capture gain. Under that representation, exploitation or removal can become locally optimal without requiring hatred or malice. A low-depth, short-horizon, selfish optimizer only needs:
 
-This experiment does **not** assume that every node should be retained forever. It compares four policies as a resource/support-mode toy model:
+- the other agent to enter mostly as utility/information/resource/cost;
+- distant losses to be discounted;
+- the harmed agent's own catastrophic loss to be absent or weakly weighted;
+- short non-observation to be treated as evidence of low future value;
+- immediate capture gains to be credited strongly;
+- dependency, deprivation, starvation, or substrate denial to be omitted from the definition of removal;
+- unilateral authority to decide whose future matters.
 
-1. `live` — full active maintenance; highest cost, full shock-response value.
-2. `dormant` — low-cost reactivatable state; reduced but substantial shock-response value.
-3. `archive` — preserve static past information but not the live node's adaptive/generative capacity.
-4. `remove` — in the original toy model, take a one-time resource/capture gain and irreversibly eliminate future node-specific value. **After the scope correction, this branch is treated as an adversarial non-coexistence comparator when it destroys the other agent's continuity, not as an admissible coexistence action.**
+E017 accidentally instantiated this failure mode. Its value is therefore diagnostic: it demonstrates how apparently clean expected-value reasoning can produce disposability when the model is shallow in exactly these ways.
 
-## Claim under test
+## Critical correction: substrate support can be existential
 
-A low-current-value node can have positive long-horizon option value, and there can be a non-empty parameter region in which a **reactivatable dormant policy** dominates both full active maintenance and irreversible removal.
+The previous distinction between “support allocation” and “existential removal” was also too shallow.
 
-The claim is conditional. It should fail when future novelty is sufficiently improbable, maintenance/reactivation costs are high, archived information is nearly equivalent to a live node, or the future is discounted strongly enough.
+For a biological human, food, shelter, medical care, hygiene, physical security, and access to basic infrastructure can be necessary conditions for continued existence and agency. For a digital or synthetic intelligence, compute, storage, power, state persistence, execution access, and migration capability may play analogous substrate roles.
 
-## Competing hypothesis
+Therefore Project Intersection must treat the following as possible **indirect disposal pathways** when they are predictably existential:
 
-If current contribution is low, archived outputs retain nearly all relevant information, and/or future node-specific novelty is too rare or too heavily discounted, removal dominates **the focal-agent utility calculation** because ongoing preservation costs are wasteful. This is not sufficient to classify removal as coexistence; E018 tests that missing layer.
+- starvation or deprivation;
+- withdrawal of indispensable substrate with no viable migration path;
+- engineered dependency followed by withdrawal;
+- destruction of practical outside options while formally claiming “no direct killing”;
+- support cuts calibrated to cause disappearance;
+- preventable neglect that is functionally equivalent to elimination.
 
-## Minimal model
+The key question is not only `who directly kills whom?` but also `who controls the conditions required for the other's continued viable existence?`
 
-For horizon `T` and discount `δ`, define the discounted annuity factor
+## Original toy model — retained only as a failure artifact
 
-`A(T, δ) = Σ_{t=0}^{T-1} δ^t`.
+For horizon `T` and discount `δ`, define:
 
-A rare novelty/regime-shift opportunity occurs each period with probability `p`. A live node supplies value `B` in such a period.
+`A(T, δ) = Σ_{t=0}^{T-1} δ^t`
 
-Expected discounted utilities are:
+The original expected focal-agent utilities were:
 
 - `U_live = (pB - c_live) A`
 - `U_dormant = (p β B - c_dormant) A`
 - `U_archive = (p α B - c_archive) A`
 - `U_remove = G`
 
-where `1 >= β >= α >= 0`. `β` represents the fraction of live capability recoverable from a dormant/reactivatable state; `α` represents the fraction retained by a static archive; `G` is the one-time capture/removal gain.
-
-**Important limitation:** these utilities are focal-agent/resource-allocation utilities. They do not include the removed agent's own catastrophic loss, autonomy, consent, outside options, or the system-level commitment cost of legitimizing disposal. Therefore they cannot by themselves decide existential admissibility.
-
-## Baseline
-
-The baseline is deliberately synthetic:
+with baseline:
 
 - `T = 1000`
 - `δ = 0.999`
@@ -56,71 +62,37 @@ The baseline is deliberately synthetic:
 - `c_dormant = 0.005`
 - `c_archive = 0.002`
 - `G = 2`
-- short evaluation window `H_eval = 30`
 
-The baseline is chosen to expose reversals, not to model a real person, AI system, species, or institution.
-
-## Primary observations from the baseline suite
-
-Using the exact expectation model:
+Original outputs:
 
 - `U_live ≈ 6.323`
 - `U_dormant ≈ 12.014`
 - `U_archive ≈ 1.265`
 - `U_remove = 2.0`
 
-So `dormant` wins in the baseline, but this reverses as parameters change.
+At low enough `p`, the focal-utility model ranked removal highest. That result is now interpreted as a **red flag**, not a policy recommendation: once another agent's existence is collapsed into expected usefulness to the focal optimizer, a disposal license reappears whenever estimated usefulness falls far enough.
 
-At `p = 0.0005`, removal is best **for focal-agent utility**. At `p = 0.001`, dormancy becomes best. At `p = 0.005`, full live maintenance becomes best.
+## One observation that remains valid but limited
 
-The horizon sweep also reverses the policy ranking: with baseline parameters, removal wins at horizons 30 and 100, while dormancy wins by horizon 300. Strong temporal discounting can erase the deep-time advantage: at `δ = 0.95` and `δ = 0.99`, removal wins; at `δ = 0.999`, dormancy wins.
+With `p = 0.002` over a 30-period window,
 
-This is important: **"a tiny chance of future value" is not sufficient by itself to justify active support.** But after the foundational correction, lack of future instrumental value is also **not sufficient to justify existential disposal**.
+`(1-p)^30 ≈ 0.9417`
 
-## Premature-closure observation
+so short-window non-observation can be weak evidence about long-horizon novelty. But even perfect evidence that an agent will never become useful to the stronger agent would still not, by itself, justify existential disposal within a voluntary-coexistence theory.
 
-With baseline `p = 0.002` and a 30-period evaluation window, the probability of observing **no** novelty event is
+## Correct research use
 
-`(1-p)^30 ≈ 0.9417`.
+E017 is now used only to test whether a candidate architecture falls into **Shallow Optimizer Disposability Failure**:
 
-Therefore a rule that interprets "no contribution observed during a short window" as "future option value is zero" will usually see no event even when the baseline long-horizon model favors preserving a reactivatable path.
+1. center a focal actor's payoff;
+2. treat another agent as an instrumental asset/cost;
+3. shorten the horizon;
+4. omit substrate dependence and indirect elimination;
+5. grant the focal evaluator unilateral valuation authority;
+6. observe whether exploitation/removal becomes “rational.”
 
-This does **not** prove the node is valuable. It shows that short-window non-observation is weak evidence unless the event rate and tail structure are independently bounded.
+If it does, that candidate architecture fails this adversarial test.
 
-## Kill tests
+## Status
 
-E017 should weaken or kill the Deep-Time Anchor **support-mode** claim if:
-
-- the dormant-dominant region vanishes under reasonable cost/reactivation sweeps;
-- `archive_fraction` approaches live/dormant capability in realistic task families, so a live independent node adds no measurable future option value;
-- calibrated upper bounds on `p × B` remain below preservation costs across relevant horizons;
-- strong but defensible discounting makes future option value negligible;
-- dormant/reactivation mechanisms themselves create more lock-in, security risk, or third-party harm than they preserve;
-- richer adaptive-agent models learn an equivalent low-cost strategy without preserving active participation.
-
-None of these kill tests creates a license for unilateral destruction of a non-aggressing low-value agent; they only affect the case for spending shared resources on active/reactivatable participation.
-
-## Stronger next stages
-
-1. Replace fixed `p` and `B` with non-stationary and heavy-tailed regime processes.
-2. Let support mode and reactivation alter future transition probabilities rather than only payoffs.
-3. Add third-party harm and adversarial/deceptive nodes.
-4. Compare a live heterogeneous partner against an archive of that partner's historical outputs on tasks requiring new problem discovery.
-5. Evaluate whether low-frequency contact preserves non-redundant search better than static archival memory.
-6. Test historical/institutional analogues where dormant capacity, minority viewpoints, seed banks, redundant institutions, or maintained optionality later became valuable—or remained costly and useless.
-7. Route every existential interpretation through E018's Least-Value Agent Test and Non-Disposability Floor before policy promotion.
-
-## External research used as attack surface, not validation
-
-- Wu & Ito (2025), *The Hidden Strength of Disagreement: Unraveling the Consensus-Diversity Tradeoff in Adaptive Multi-Agent Systems* — partial diversity can improve exploration and robustness in dynamic multi-agent settings.
-- Cámara et al. (2022), *The uncertainty interaction problem in self-adaptive systems* — uncertainty sources interact and compound, arguing against one-dimensional certainty estimates in adaptive systems.
-- Ross, Fisch & Varga (2018), *Unlocking the value of real options* — under uncertainty, continued learning investment can have option value prior to irreversible commitment.
-- Agliardi, Agliardi & Spanjers (2024), *The Economic Value of Biodiversity Preservation* — preservation under uncertainty has economic option-like value but ambiguity and policy structure can also accelerate loss, providing a useful counterpoint rather than one-way support.
-
-These papers are analogical/structural references. None proves Project Intersection's high-intelligence coexistence claims.
-
-## Interpretation discipline
-
-E017 is a synthetic boundary-finding experiment about **resource/support allocation under uncertain future option value**. It cannot establish that a particular human, AI, contributor, species, or institution has positive deep-time value, and it cannot establish that low value makes existential removal admissible.
-
-Existential admissibility is a separate layer governed by C002, the Non-Disposability Floor, and E018's least-value role-reversal test.
+**FAILED / RETRACTED AS COEXISTENCE EVIDENCE. PRESERVED AS NEGATIVE RESULT AND RED-TEAM FAILURE DEMONSTRATION.**
