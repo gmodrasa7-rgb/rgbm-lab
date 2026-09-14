@@ -79,6 +79,36 @@ A cooperation/exit region that disappears under the second timing model must not
 
 ---
 
+## KF-007 — `REFUSE` is currently behaviorally inert — OPEN, HIGH PRIORITY
+
+**Failure:** `Action.REFUSE` exists in the action set, but `stage_and_transition()` currently assigns it no payoff, state transition, consent update, or constraint on the other agent. In particular, choosing `REFUSE` does not itself set `consent_* = False`, does not block subsequent cooperation, and does not create a protected non-participation state.
+
+**Why dangerous:** a benchmark labeled around exit/consent can appear to include refusal while refusal has no semantics. This can systematically overstate the quality of a "voluntary" region because one of the central negative-consent actions is only a label in the action space.
+
+**Required attack:** before promotion, define refusal semantics explicitly and add regression tests that fail under the current implementation. At minimum compare:
+
+1. refusal as immediate withdrawal of consent without exit;
+2. refusal that blocks cooperative gains until consent is explicitly renewed;
+3. refusal under asymmetric power where the stronger actor can ignore refusal, with that continuation classified as nonvoluntary.
+
+A voluntary-cooperation classification must not survive merely because `REFUSE` is payoff-equivalent to an inert action.
+
+**Status:** open; this should be resolved before using E007 as a consent benchmark.
+
+---
+
+## KF-008 — Terminal-on-any-death truncates the survivor's remaining horizon — OPEN
+
+**Failure:** `solve_sequential()` terminates recursion when `s.ra <= 0 or s.rb <= 0`. If either actor is destroyed, all remaining modeled utility for the surviving or already-exited actor is dropped.
+
+**Why dangerous:** lethal or near-lethal strategies can be mispriced because the model removes future survival, outside-option, cooperation, punishment, or post-conflict utility as soon as one actor reaches zero resources. This can either artificially deter lethal attack by deleting the attacker's future gains or distort comparisons with protected separation.
+
+**Required attack:** make terminal semantics actor-specific. A dead actor may stop acting, but the surviving or exited actor should continue to accrue whatever flows the model says remain available over the horizon. Add a lethal-attack regression case (for example `attack_damage >= initial resources`) and compare values under current truncation versus survivor-continuation semantics.
+
+**Status:** open; block claims about lethal-attack robustness until resolved.
+
+---
+
 ## Promotion rule
 
-E007 must not be described as a validated voluntary-cooperation benchmark while KF-002–KF-006 remain unresolved. A green CI run means the implementation is internally consistent with its tests; it does not close these semantic/modeling failures.
+E007 must not be described as a validated voluntary-cooperation benchmark while KF-002–KF-008 remain unresolved. A green CI run means the implementation is internally consistent with its tests; it does not close these semantic/modeling failures. KF-007 and KF-008 are especially important because they can make the current model's labels or incentives disagree with the mechanisms the benchmark claims to test.
