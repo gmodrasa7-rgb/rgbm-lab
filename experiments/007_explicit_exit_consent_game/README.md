@@ -97,7 +97,7 @@ If changing incentives, exit integrity or timing assumptions cannot make the "vo
 
 ## Tests
 
-`test_e007_model.py` currently checks **13 conditions**:
+`test_e007_model.py` currently contains **14 regression tests**:
 
 - non-destructive baseline cooperation;
 - outside-option and exit-destination sabotage are state transitions;
@@ -113,8 +113,6 @@ If changing incentives, exit integrity or timing assumptions cannot make the "vo
 - announced hostile attack with intact exit can collapse to protected separation under the current exit-priority timing;
 - hostile attack can appear when target exit is destroyed and protection cannot block it;
 - both move orders are solved.
-
-The list above includes 14 bullets because the last item is an additional role-reversal coverage check in the same test file; the executable test count is authoritative if this README ever drifts again.
 
 ## Self-corrections recorded in this PR
 
