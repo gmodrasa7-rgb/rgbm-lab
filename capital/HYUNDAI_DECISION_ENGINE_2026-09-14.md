@@ -13,14 +13,31 @@ Purpose: convert Hyundai Motor (005380) analysis from retrospective narrative in
 ## Current public-state snapshot
 
 - 2026-09-11 close: KRW 382,500.
-- 2026-09-14 user live screens: roughly KRW 365,500 intraday low, KRW 370,000~370,500 late-session recovery.
-- 20-day flow from public aggregators: foreign and institutions large net sellers, individuals large net buyers.
-- User 1-month detailed screen: foreign -1,096,817 shares; individual +2,727,126; institutions -1,605,043.
-- Institutional detail over 1 month: pension -582,865; mutual funds -479,340; financial investment -257,182; private funds -209,383; insurance -70,638; other finance -4,894; banks -741.
-- Key inference: this is currently retail absorption of long-only/foreign supply, not proven institutional accumulation.
+- 2026-09-14 user screens: roughly KRW 365,500 intraday low and KRW 370,000~370,500 late-session/after-market area.
+- 1-month user screen after 09-14 update: foreign -1,058,298 shares; individual +2,775,194; institutions -1,637,755.
+- 09-14 final/late investor screen: foreign +38,519; individual +48,068; institutions -87,712.
+- 09-14 institutional detail: financial investment -14,094; mutual funds (general) -20,652; private funds -32,019; pension -21,061; insurance +219; other finance -31; banks -74. These sum to institution total -87,712.
+- Key inference: foreign supply turned positive on 09-14, but domestic institutional selling remained broad and long-only-heavy. This is not yet seller exhaustion.
+- 09-10~09-14 3-session foreign cumulative: +139,487 shares. Foreign flow is therefore an improving leading signal.
+- 09-10~09-14 3-session mutual-fund cumulative: -85,914 shares. Mutual funds remain a major residual seller despite 09-14 selling slowing versus 09-11.
+- 09-10~09-14 3-session pension cumulative: -62,806 shares. Pension selling is lower than the 09-10 spike but not yet neutral.
 - Securities lending balance fell from 8,509,344 (09-07) to 8,085,435 (09-11), including -320,705 on 09-11. This is evidence of reduced borrowing demand/positioning, not proof of short covering.
 - Latest confirmed short balance used in the working model: about 3.69m shares / 1.80% as of 09-08.
 - Credit balance user screen: 1,713,690 shares as of 09-09.
+
+## 2026-09-14 short-sale microstructure update
+
+User screen for 09-14:
+- short-sale volume: 117,730 shares;
+- short-sale share of trading volume: 16.99%;
+- average short-sale price: KRW 369,286.
+
+Displayed daily short-sale data 09-03~09-14 imply a volume-weighted average short-sale price of roughly KRW 382.5k across the shown 592,889 shares. This is not a current short-balance cost basis because daily short volume can include different actors and positions, but it gives a useful cohort reference.
+
+Interpretation:
+- 09-14 had the highest displayed short-sale ratio in the shown recent sequence and short selling intensified into weakness.
+- The 09-14 flow itself was initiated near the current price, so a move to 373.5/376/378k would pressure that day's marginal short cohort much faster than older shorts entered near the high-380s.
+- This still does not imply a squeeze unless long-only sell supply also falls. New short activity and seller exhaustion must be modeled separately.
 
 ## Calibration event: late-July washout
 
@@ -30,7 +47,7 @@ Use the late-July episode as a calibration example, not a template.
 - 07-29: 1,537,159 (-14.8% from 07-24).
 - 07-30: 1,466,142 (-18.7%).
 - 07-29 credit net change: -183,704 shares.
-- 07-30 credit net change: -70,538 shares.
+- 07-30: -70,538 shares.
 - Public flow around the turn showed individual selling and foreign/institution/program absorption.
 
 Working implication: a high-confidence washout signal now requires credit destruction plus seller rotation, not merely a low price.
@@ -46,6 +63,13 @@ Seller Exhaustion Leading Score (0–100):
 5. Lending balance + actual short balance both decline: 15.
 6. Long-only institutions excluding financial-investment dealers improve: 10.
 7. Price higher-low + recovery confirmation: 5.
+
+Current post-09-14 evidence score estimate: approximately 35/100.
+- Foreign 3-day flow is positive and earns full credit in that component.
+- Mutual and pension selling remain materially negative.
+- Long-only domestic selling worsened in aggregate on 09-14 versus 09-11.
+- No current credit washout evidence is available beyond 09-09.
+- Lending fell, but actual short balance has not yet been confirmed declining.
 
 Before the 2026-09 FOMC decision, total score is capped at 69 because a major exogenous repricing event remains unresolved.
 
@@ -86,6 +110,8 @@ A6 — Structural failure
 - Trigger: KRW 350k break + expanding volume + long-only selling persists + credit remains high/increases.
 - Action: downgrade washout thesis; prioritize financed-risk reduction.
 
+Current action state after 09-14 update: no A1–A6 market trigger has fired. A0 remains a separate cash constraint until actual withdrawable medical cash is confirmed.
+
 ## Forecast windows fixed on 2026-09-14
 
 These are precommitted and must be scored before being revised.
@@ -98,16 +124,20 @@ These are precommitted and must be scored before being revised.
 - Delayed window 09-25~10-02: 25%.
 - Structural selling into October: 10%.
 
+Do not rewrite these probabilities because of the final 09-14 flow. The final flow is the last state input before the ticket starts and is recorded above. Score the ticket against subsequent data first.
+
 ## Market-state hypotheses
 
 H1 Retail washout / accumulation: retail credit and cash buyers are gradually exhausted and stronger holders eventually absorb supply.
 H2 Structural distribution / derating: long-only institutions are reducing exposure for fundamental/valuation reasons and retail is taking the other side.
 H3 Macro/mechanical shock: oil, rates, index/derivative flows produce most of the weakness without a stock-specific strategic seller.
 
-Current prior weights (2026-09-14):
-- H1: 30–35%.
-- H2: 45–50%.
-- H3: 20–25%.
+Current posterior after final 09-14 flow:
+- H1: 30%.
+- H2: 50%.
+- H3: 20%.
+
+Why H2 stays highest: foreign buying improved, but every major domestic institutional bucket except insurance remained a net seller on 09-14, while credit washout has not yet been observed.
 
 H1 is not upgraded until credit falls meaningfully and long-only sell pressure weakens.
 
@@ -127,6 +157,7 @@ Important correction: retail buying is not direct 'exit liquidity' for a short c
 - 'Institutional buying' is decomposed into pension, mutual, insurance, private-fund, financial-investment/dealer.
 - Lending repayment != confirmed short cover.
 - Cumulative short volume != current short balance.
+- Daily short-sale volume != net new short position.
 - A large visible bid wall != support until it survives fills and price recovers.
 - Good news followed by weak price action is negative evidence for near-term repricing.
 - Conservative non-action can also be wrong: missed strong transitions are scored as opportunity-cost errors.
@@ -156,12 +187,11 @@ No capital-size increase based on this engine until at least 20 timestamped fore
 ## Current unresolved evidence requests
 
 Highest value next data:
-1. Final 09-14 investor detail after exchange update.
-2. 09-10~14 mutual-fund and pension 3-day totals.
-3. 09-09 onward actual short-balance updates when disclosure lag clears.
-4. 09-12 onward securities-lending new/return balances.
-5. 09-10 onward credit balance updates.
-6. Stock-futures OI/basis if reliable exchange data becomes available.
+1. 09-10 onward credit-balance updates: this is now the single highest-value missing state variable.
+2. 09-09 onward actual short-balance updates when disclosure lag clears.
+3. 09-12 onward securities-lending new/return balances.
+4. 09-15 onward mutual-fund and pension 3-day totals.
+5. Stock-futures OI/basis if reliable exchange data becomes available.
 
 ## Decision principle
 
