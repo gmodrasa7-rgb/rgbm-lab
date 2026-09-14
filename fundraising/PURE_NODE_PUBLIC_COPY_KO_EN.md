@@ -72,6 +72,10 @@ Pure Node가 나타내는 것은 하나뿐입니다.
 
 이 선순환이 실제 현실에서 가능한지를 숫자로 증명하려 합니다.
 
+### 현재 상태
+**Pure Node 결제는 아직 활성화하지 않았습니다.**
+한국의 법률·세무 분류, 실제 신청자 자격, Buy Me a Coffee/Stripe Express의 한국 개인 지급·KYC 경로를 문서로 확인한 뒤 공개 결제를 엽니다. 준비과정과 결정도 공개 기록합니다.
+
 ### 원칙
 **독립 연구노드를 지원하되, 그것을 소유하지 마십시오.**
 
@@ -147,6 +151,10 @@ Once fair compensation is paid under a public rule, the researcher's private hou
 Support → independent research → falsifiable evidence → useful products and systems → reinvestment in research and access → more independent nodes → stronger independence.
 
 We want to test whether this positive loop survives contact with real money, incentives, power, and competition.
+
+### Current status
+**Pure Node payments are not live yet.**
+Public payments will activate only after the Korean legal/tax classification, applicant eligibility, and actual Buy Me a Coffee/Stripe Express payout/KYC path are documented. Preparation and decisions remain part of the public record.
 
 ### Principle
 **Support an independent research node. Do not buy control over it.**
