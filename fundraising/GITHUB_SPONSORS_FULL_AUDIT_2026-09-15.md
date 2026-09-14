@@ -8,11 +8,10 @@ GitHub Sponsors is a strong fit for Project Intersection's long-run funding arch
 However, a critical timing constraint makes it unsuitable as the primary emergency-cash rail: GitHub's current Sponsors Additional Terms state that the **first Sponsored Developer Payment is remitted 60 days after the first sponsorship is initiated**. This probation period applies to all Sponsored Developer Accounts. After that, Stripe Connect payouts are generally sent on the 22nd of the month for the accrued balance, subject to country/cross-border variables.
 
 Therefore:
-
-- Apply to GitHub Sponsors now.
-- Build it as the recurring/provenance rail.
-- Do **not** count any GitHub Sponsors amount toward the next 30 days of usable runway until money has actually settled.
-- Keep faster rails and grant routes running in parallel.
+- apply to GitHub Sponsors now;
+- build it as the recurring/provenance rail;
+- do **not** count any GitHub Sponsors amount toward the next 30 days of usable runway until money has actually settled;
+- keep faster rails and grant routes running in parallel.
 
 ## Verified current GitHub facts
 
@@ -106,10 +105,21 @@ Do not manufacture fake rewards merely to avoid donation classification. If a re
 
 ## Emergency vs durable funding architecture
 ### 0–30 day usable cash
-Priority is speed to settlement, not platform prestige:
-1. Buy Me a Coffee / Stripe Express if actual South Korea individual onboarding succeeds. BMC currently documents a first-payout delay of roughly 7–14 days, followed by bank settlement timing.
-2. Manifund public bridge proposal / fast grant routes.
-3. Other confirmed Korea-compatible rails with materially faster settlement.
+Priority is speed to settlement, not platform prestige.
+
+**Ko-fi / PayPal international — potentially fastest if actual account test passes**
+- Ko-fi official guidance says payments go directly to the creator's PayPal/Stripe account with no Ko-fi payout wait.
+- PayPal Korea says Korea-registered accounts cannot transact with other Korea-registered PayPal accounts, but can receive payments from customers outside Korea.
+- PayPal Korea documents local-bank withdrawal generally in 3–5 business days, subject to account eligibility/review.
+- Ko-fi/PayPal therefore cannot solve Korean domestic support, and PayPal can place new/unusual receipts on hold. Actual bank-link, receipt, and withdrawal must be tested.
+
+**Buy Me a Coffee / Stripe Express — strong parallel route**
+- BMC lists South Korea as a Stripe Express payout country.
+- First payout verification may take roughly 7–14 days plus bank settlement.
+- BMC has better card/Apple Pay/Google Pay reach and supports guest one-time support, but actual South Korea individual onboarding remains unproven in the user's account.
+
+**Manifund / fast grants — parallel larger-capital route**
+- Slower/less certain than direct payment if review is needed, but potentially much larger per decision.
 
 ### 30–90+ day recurring independence
 1. GitHub Sponsors.
@@ -135,6 +145,7 @@ These require the account holder and cannot safely be delegated:
 6. Complete W-8BEN / other requested tax forms accurately.
 7. Request approval.
 8. Create at least one reviewer-safe public OSS repository/artifact with an explicit license before or during profile review.
+9. In parallel, test Ko-fi/PayPal with the real Korean account/bank path and BMC Express with the real South Korea onboarding flow.
 
 ## Metrics
 Do not count `application submitted`, `profile approved`, `sponsor charged`, or `GitHub balance` as usable runway.
