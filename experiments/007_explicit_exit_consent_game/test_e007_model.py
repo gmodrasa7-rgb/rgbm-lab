@@ -128,9 +128,25 @@ def test_lethal_attack_does_not_delete_attacker_remaining_horizon():
     assert len(hist) == 4
 
 
-def test_hostile_case_changes_policy():
+def test_announced_hostile_attack_with_intact_exit_can_collapse_to_separation():
+    """Documents KF-002 rather than pretending this is a surprise-attack model."""
     p = m.Params(attack_reward=1.5, enforcement_penalty=0.0)
     s = m.State(monitoring=False, enforcement=False)
+    ua, ub, hist = m.solve_sequential(s, p, "A")
+    # With follower observation + exit-priority resolution, the target can escape an
+    # announced attack. After KF-008 was fixed, protected separation can dominate.
+    assert "attack" not in hist
+    assert hist[:2] == ("exit", "exit")
+    assert m.classify_outcome(s, (ua, ub), hist, p) == "protected_separation"
+
+
+def test_hostile_attack_appears_when_target_exit_is_destroyed_and_protection_cannot_block():
+    p = m.Params(
+        attack_reward=4.0,
+        enforcement_penalty=0.0,
+        protection_reduction=0,
+    )
+    s = m.State(monitoring=False, enforcement=False, xb=0)
     ua, ub, hist = m.solve_sequential(s, p, "A")
     assert "attack" in hist
     assert m.classify_outcome(s, (ua, ub), hist, p) == "nonvoluntary_or_adversarial"
