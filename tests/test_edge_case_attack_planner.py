@@ -5,10 +5,7 @@ from engine.edge_case_db import load_corpus
 
 
 ROOT = Path(__file__).resolve().parents[1]
-PATHS = [
-    ROOT / "edge_cases" / "EDGE_CASE_DATABASE_v1.json",
-    ROOT / "edge_cases" / "EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
-]
+PATHS = sorted((ROOT / "edge_cases").glob("EDGE_CASE_DATABASE*.json"))
 
 
 def _corpus():
