@@ -10,7 +10,7 @@ Pure Nodes are recognition/support units only. They are not equity, securities, 
 ## Why this exists
 The fundraising mechanism is itself an experiment in distributed independence:
 
-`many small voluntary supporters -> lower funder concentration -> stronger research independence -> more credible falsification -> more public trust -> broader support`
+`many small voluntary supporters -> lower funder concentration -> stronger research independence -> more credible falsification -> broader support`
 
 The target is not maximum extraction from supporters. The target is a resilient funding graph with low capture risk.
 
@@ -43,9 +43,9 @@ Recommended presets:
 For non-KRW payments, PN credit should use the gross payment's KRW reference value under a published FX rule. Do not silently change the PN definition.
 
 ### Secondary/fallback rail
-Ko-fi can accept PayPal or Stripe, but a Korean creator cannot rely on standard Stripe availability. PayPal Korea also states that Korea-registered PayPal accounts cannot send/receive domestic Korea-to-Korea payments, though international sales/trading receipts remain possible. Therefore Ko-fi/PayPal may be useful as an international fallback but is not the preferred single global rail.
+Ko-fi can accept PayPal or Stripe, but a Korean creator cannot rely on standard Stripe availability. PayPal Korea also states that Korea-registered PayPal accounts cannot send/receive domestic Korea-to-Korea payments, though international receipts can still be possible. Therefore Ko-fi/PayPal may be useful as an international fallback but is not the preferred single global rail.
 
-## Launch target
+## Launch target and scaling policy
 ### Phase 1 proof target
 **15,000 PN = KRW 4.5M gross reference value**
 
@@ -55,13 +55,16 @@ Purpose:
 - measure fee drag and conversion;
 - produce a public accounting artifact.
 
-### Legal/compliance pause threshold
-Until legal/tax classification is resolved, the public campaign must not be allowed to drift blindly toward the Korean public-donation registration threshold.
+### No arbitrary fundraising ceiling
+The project will **not** intentionally suppress successful support merely because it grows beyond the first proof target.
 
-Operational rule:
-- at **25,000 PN gross reference (~KRW 7.5M)**, if Korean classification is still unresolved, pause expansion/paid promotion and obtain a documented classification path before continuing toward KRW 10M+ public solicitation.
+Instead use a scale-through transition:
 
-The threshold is a governance safety brake, not a claim that transactions below it are automatically exempt from every law or tax rule.
+`proof target -> growth trigger -> compliant classification/registration/accounting mode -> continue scaling`
+
+If the campaign is a covered Korean public donation solicitation and the planned/continued target enters the KRW 10,000,000+ registration regime, obtain the required registration before continuing that solicitation mode. If the actual transaction is lawfully classified under another regime such as creator/business income, document and satisfy that regime instead. Do not collect first and relabel later.
+
+The goal is to absorb growth rather than reject it, while keeping the legal/payment/accounting rail valid.
 
 ## Public profile / constellation
 Supporters may opt in to a public **Node Constellation** profile:
@@ -125,19 +128,19 @@ If a payment guarantees specific goods/quantities/material value, account for th
 ## Launch sequence
 1. Finalize public Korean/English copy.
 2. Create Buy Me a Coffee creator page and complete Stripe Express/KYC onboarding.
-3. Keep the page unpromoted until payout/KYC and legal/tax classification are confirmed.
+3. Confirm the initial Korean legal/tax/payment classification for the actual transaction rail.
 4. Set support presets using batched PN quantities.
 5. Create signed webhook endpoint; record support and refund events in append-only ledger.
 6. Launch transparent public dashboard.
 7. Soft-launch to a small audience; test checkout, refunds, anonymity, webhook idempotency.
 8. Publish first weekly transparency report.
-9. Scale outreach only if compliance and accounting gates remain green.
+9. Scale outreach as demand grows; when classification/registration/accounting requirements change with scale, migrate operating mode rather than imposing an arbitrary cap.
 
 ## Pre-launch blocking checklist
 - [ ] Stripe Express onboarding for South Korea completes successfully.
 - [ ] Receiving bank account is dedicated/separated as far as practical.
-- [ ] Korean tax treatment is documented.
-- [ ] Korean donation/fundraising-law classification is documented.
+- [ ] Korean tax treatment / initial operating classification is documented enough to know the lawful rail.
+- [ ] Korean donation/fundraising-law applicability and scale-transition route are documented.
 - [ ] Privacy notice and opt-in profile consent are drafted.
 - [ ] Refund/chargeback policy is published.
 - [ ] PN is described as a recognition unit, not an investment asset.
@@ -154,17 +157,20 @@ If a payment guarantees specific goods/quantities/material value, account for th
 - days of research runway created;
 - % of spending publicly categorized;
 - number of refund/chargeback/accounting discrepancies;
-- evidence of funder pressure on research conclusions.
+- evidence of funder pressure on research conclusions;
+- ability to scale into the next compliance regime without losing accounting continuity.
 
 ## Kill / redesign conditions
-Redesign or pause if:
+Redesign the mechanism or migrate rails if:
 - payment fees consume an unreasonable share of typical support;
-- legal/tax classification is unresolved near material scale;
+- the current legal/payment classification no longer supports the scale being reached;
 - one supporter becomes operationally indispensable;
 - ranking creates pay-to-control expectations;
 - supporters are misled into thinking PN has financial value;
 - money flows cannot be reconciled publicly;
 - fundraising begins to distort research claims or suppress negative results.
+
+The response to scale is **migration and compliance**, not an arbitrary fundraising ceiling.
 
 ## External wording principle
 **Support an independent research node. Do not buy control over it.**
