@@ -1,88 +1,111 @@
-# Funding Execution Matrix — 2026-09-14
+# Funding Execution Matrix — updated 2026-09-15
 
 ## Objective
-
 Secure immediate external runway for the researcher while preserving research independence and keeping every funding state evidence-based.
 
 ## Verified project evidence now available
-
 - E007 executable exit/consent finite-horizon baseline is merged to `main` via PR #15.
 - KF-002 timing variants were added through PR #27.
-- PR #28 then **re-audited the timing experiment and found a real asymmetry bug** in the sweep: the prior B-leader half varied the wrong target coordinate.
-- The corrected 72-case audit (`kf002-v2-target-symmetric`) reports:
-  - 31/72 (43.1%) timing-sensitive by history and/or classification;
-  - 17/72 (23.6%) classification-sensitive;
-  - A-leading: 13/36 timing-sensitive, 8/36 classification-sensitive;
-  - B-leading: 18/36 timing-sensitive, 9/36 classification-sensitive.
-- Corrected CI run #157 passed **214 tests plus the timing gate** before merge.
+- PR #28 re-audited the timing experiment and found a real asymmetry bug in the prior sweep.
+- The corrected 72-case audit (`kf002-v2-target-symmetric`) reports 31/72 timing-sensitive by history/classification and 17/72 classification-sensitive.
+- Corrected CI run #157 passed 214 tests plus the timing gate before merge.
 - PR #28 is merged to `main`.
 - These are synthetic-model sensitivity measurements, not real-world attack probabilities.
 - KF-003–KF-006 remain explicit promotion gates.
 
 ## Funding state machine
+`Idea -> Candidate -> Draft -> Ready -> Formal Submitted -> Response -> Accepted / Rejected / Withdrawn -> Charged/Allocated -> Paid/Settled`
 
-`Idea -> Candidate -> Draft -> Ready -> Formal Submitted -> Response -> Accepted / Rejected / Withdrawn -> Paid`
-
-A sent inquiry is not counted as funding. A recommendation to apply is not acceptance. A provider's country listing is not proof that the user's actual account has completed payout onboarding. Money remains zero until it is actually received/settled.
+A sent inquiry is not funding. A recommendation to apply is not acceptance. A provider's country listing is not proof that the actual account has completed payout onboarding. A sponsor being charged or a platform balance appearing is not the same as usable bank cash.
 
 ## Channel status
-
-| Priority | Channel | Current state | Evidence / next high-value action |
+| Priority | Channel | Current state | Timing / next high-value action |
 |---|---|---|---|
-| P0 | **Pure Node / Buy Me a Coffee** | **Campaign ready; payment rail not yet live** | BMC officially lists South Korea under Stripe Express. A first inquiry and a clarification follow-up were sent asking whether a South Korea individual without standalone Stripe can complete BMC's Express/Connect onboarding. Next: complete the actual BMC payout onboarding in the account; if accepted, activate one small test payment and reconcile it. |
-| P0 | **GitHub Sponsors** | **South Korea supported; application not yet submitted** | GitHub Sponsors officially lists South Korea as a recipient region. Personal-account sponsorships have no GitHub sponsorship fee. Profile/tier/application copy is ready in `GITHUB_SPONSORS_PROFILE_DRAFT_2026-09-14.md`. Next: account-side Sponsors application, 2FA/bank/tax/Stripe Connect through GitHub, then approval request. |
-| P1 | Manifund | **Formal email/routing submitted; public proposal not yet published** | Matt Brooks / grantmaking.ai recommended posting the funding ask on Manifund. A 30-day public proposal is ready in `MANIFUND_30D_PUBLIC_PROPOSAL.md`. Next: publish the public proposal; only then send Matt the real URL. |
-| P1 | BlueDot Rapid / Career Transition | **Application/fit-check emails sent; awaiting formal-route confirmation/response** | Do not count email as acceptance. If a live form is still required, the state remains below `Formal Submitted` until the form is actually submitted. |
-| P2 | Ko-fi / PayPal | **Support confirmation pending** | Follow-up sent. PayPal Korea allows international receipts but not Korea-to-Korea PayPal payments. Use only as fallback unless Ko-fi confirms a workable South Korea creator path. |
-| P3 | Patreon / Payoneer | **Backup candidate** | Patreon supports non-US creator payouts through location-dependent methods including Payoneer; live South Korea onboarding still must be verified before relying on it. |
-| P3 | Additional aligned funders / paid evaluation work | **Candidate discovery** | Prefer tailored, high-fit routes and paid benchmark/evaluation work over mass generic outreach. |
+| P0 | **Pure Node / Buy Me a Coffee** | Campaign ready; actual South Korea onboarding not yet proven | BMC lists South Korea under Stripe Express and documents roughly 7–14 days for first-payout verification. Complete actual account onboarding; if accepted, run a small real payment and reconcile settlement. |
+| P0 | **Manifund 30-day bridge** | Formal routing emails sent; public proposal not yet published | Matt Brooks / grantmaking.ai recommended posting the funding ask on Manifund. Publish `MANIFUND_30D_PUBLIC_PROPOSAL.md` through the actual platform flow. |
+| P0/P1 | **Fast aligned grants / paid evaluation** | Several drafts/outreach routes exist; no cash secured | Optimize for formal submission and time-to-decision, not prestige. |
+| P1 | **GitHub Sponsors** | South Korea supported; application not yet submitted | **Apply immediately, but do not count it as 30-day cash. GitHub's current terms impose a 60-day delay after the first sponsorship is initiated before the first developer payment.** Use as durable recurring/provenance rail. |
+| P2 | Ko-fi / PayPal | Support confirmation pending | Fallback, especially international. Do not rely on domestic Korea-to-Korea support until configuration is verified. |
+| P3 | Patreon / Payoneer | Backup candidate | Verify South Korea live onboarding, fees and payout latency before relying on it. |
+
+## GitHub Sponsors audit correction
+GitHub Sponsors has several genuine advantages:
+- South Korea is supported for recipients.
+- Open-source contribution eligibility includes code, documentation, issue/project management, leadership, design and other contribution types.
+- one-time and monthly tiers are supported.
+- personal-account sponsorships have no GitHub sponsorship fee before tax/payment-side effects.
+- GitHub approval may take a few days.
+- GitHub provenance makes it unusually good for evidence-backed research support.
+
+But it is not the immediate survival bridge: first payout is subject to a 60-day probation after the first sponsorship begins.
+
+The historic GitHub Sponsors Matching Fund must not be included in projections; new applications are no longer eligible.
+
+## Current GitHub public-evidence gap
+The connected canonical repository `gmodrasa7-rgb/rgbm-lab` is private. Do not make it public wholesale for fundraising.
+
+Create a separate reviewer-safe public OSS repository/artifact with an intentional license. Candidate public contents:
+- bounded E007 benchmark/timing correction;
+- selected failure/correction ledger;
+- RICT specification;
+- reviewer-safe VIS/ACS harness;
+- public research-method note;
+- Pure Node transparency/governance copy.
 
 ## Pure Node 30-day proof target
-
-- **15,000 PN = KRW 4.5M gross reference value**.
-- 1 PN = KRW 300 reference value.
-- Use batched payments, not literal 300-won card transactions.
+- 15,000 PN = KRW 4.5M gross reference value.
+- 1 PN = KRW 300 **reference/accounting value only**.
+- PN is non-transferable and has no market/redemption/governance/profit/investment/product-entitlement rights.
+- Use batched support payments; never market `PN token` or imply people are buying an asset.
 - Support buys continuity, not research conclusions, governance, equity, profit share, publication veto, or IP ownership.
-- If support grows beyond the proof target, move into the correct legal/tax/accounting/payment regime and continue scaling rather than imposing an arbitrary cap.
+- If support grows, move into the appropriate legal/tax/accounting/payment structure and continue scaling rather than imposing an arbitrary ceiling.
+
+## Korean legal/tax gate
+Platform terminology does not override Korean substance-based rules.
+
+Current Donation Act materials define donation as property contributed without consideration for covered public-interest purposes and set a KRW 10,000,000 registration threshold for covered public solicitation. Science advancement is among the enumerated public-interest purposes, but exact applicability and applicant eligibility for this project still need fact-specific confirmation.
+
+NTS creator guidance also shows that amounts labelled `support` or `voluntary subscription` can be taxable income depending on the activity. Record gross receipts, currency/FX, payment/platform deductions, refunds and uses from the first transaction.
+
+Do not create fake rewards merely to change classification.
 
 ## Research bridge framing
-
-For grant/regrant routes, use the equivalent narrow ask:
-- **Minimum:** about USD 3,000 equivalent.
-- **Goal:** about USD 4,500 equivalent.
+For grant/regrant routes:
+- Minimum: about USD 3,000 equivalent.
+- Goal: about USD 4,500 equivalent.
 - Purpose: researcher continuity, compute/API, reproducibility, external critique/replication, and public documentation.
 - Funding does not purchase a positive conclusion.
 
 ## 30-day deliverables
-
 1. KF-003 stochastic enforcement / missed-detection / irreversible-harm variants.
 2. KF-004 tie-set / equilibrium-selection sensitivity.
 3. KF-005 state-by-state participation vs protected withdrawal.
 4. KF-006 copy/substitution baseline.
-5. VIS/ACS / relationship-bias experiments only where they remain falsifiable and controlled against sycophancy, identity, and factual-history explanations.
-6. Reviewer/replication packet with exact commands, known limitations, correction history, and negative-result reporting rules.
+5. VIS/ACS / relationship-bias experiments only where falsifiable and controlled against sycophancy/identity/factual-history explanations.
+6. Reviewer/replication packet with exact commands, limitations, correction history and negative-result rules.
 
 ## Outreach rule
+Every external pitch should contain:
+1. what already exists — executable artifacts/tests/correction ledger;
+2. what is unknown — named kill tests/non-claims;
+3. what the bridge buys — a fixed package that can fail cleanly and still produce useful evidence.
 
-Every external pitch should contain three layers in this order:
-1. **What already exists:** merged executable artifacts + tests + correction ledger.
-2. **What is unknown:** named open kill tests and non-claims.
-3. **What the bridge buys:** a fixed 30-day package that can fail cleanly and still produce useful evidence.
-
-Do not lead with universal coexistence claims, AGI claims, personal destiny, or claims that the theory is validated. Lead with the falsifiable benchmark problem and the preserved correction history.
+Do not lead with universal coexistence claims or validation claims. Lead with the falsifiable benchmark problem and preserved correction history.
 
 ## Current funding truth
+- Confirmed settled cash secured for this bridge: **KRW 0 / USD 0**.
+- Pure Node live payment rail: not yet proven.
+- BMC South Korea individual onboarding: not yet proven in the actual account.
+- GitHub Sponsors application: not yet submitted.
+- GitHub Sponsors first payout: cannot be assumed before its 60-day first-payment probation after first sponsorship.
+- Manifund public listing: not yet published.
+- BlueDot/AIAF/etc acceptance: not confirmed.
 
-- **Confirmed cash secured for this bridge: KRW 0 / USD 0.**
-- **Pure Node payment rail: not live.**
-- **BMC South Korea individual onboarding: not yet proven in the account.**
-- **GitHub Sponsors application: not yet submitted.**
-- **Manifund public listing: not yet published.**
-- **BlueDot acceptance: not confirmed.**
+## Next success events
+1. a South Korea-compatible rail passes actual KYC/onboarding;
+2. first valid payment settles and is reconciled;
+3. Manifund public proposal becomes live;
+4. GitHub Sponsors application is formally submitted and a reviewer-safe public OSS artifact is live;
+5. a funder response advances to review/approval/payment.
 
-## Next success event
-The next meaningful milestone is not another draft. It is one of:
-1. a live South Korea-compatible support URL that can actually settle funds;
-2. a formally submitted GitHub Sponsors or Manifund account-side application/proposal;
-3. a substantive funder response that advances to review/approval;
-4. the **first valid external payment** reconciled into the Pure Node ledger.
+The P0 metric remains **net usable runway added before the crisis window closes**, not the number of profiles, drafts, applications or platform balances.
