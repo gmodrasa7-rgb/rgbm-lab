@@ -1,6 +1,6 @@
 # E007 Known Failures / Open Attack Surface
 
-This file is intentionally stricter than the README. It records mechanisms that can make the current executable baseline give a misleadingly favorable result.
+This file is intentionally stricter than the README. It records mechanisms that can make the current executable baseline give a misleadingly favorable result. Fixed failures remain here as provenance rather than being deleted.
 
 ## KF-001 — Horizon denominator mismatch — FIXED
 
@@ -10,7 +10,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Correction:** protected separation is now horizon-matched (`T × original outside-option flow - one-time exit cost`), exited agents receive outside-option flow over remaining periods, and a regression test was added.
 
-**Status:** fixed in draft PR #15; keep as provenance.
+**Status:** fixed in draft PR #15; retained as provenance.
 
 ---
 
@@ -47,23 +47,25 @@ A cooperation/exit region that disappears under the second timing model must not
 
 **Failure:** the sequential solver uses deterministic action-order tie-breaking.
 
-**Why dangerous:** near-indifferent strategies may be represented as a unique policy even when multiple best responses exist. A headline 'cooperation solution' may therefore be an arbitrary equilibrium-selection artifact.
+**Why dangerous:** near-indifferent strategies may be represented as a unique policy even when multiple best responses exist. A headline `cooperation solution` may therefore be an arbitrary equilibrium-selection artifact.
 
-**Required attack:** enumerate tied best-response sets within an explicit tolerance and classify a state as robust only if the relevant voluntary property holds across the full tie set (or report selection dependence).
+**Required attack:** enumerate tied best-response sets within an explicit tolerance and classify a state as robust only if the relevant voluntary property holds across the full tie set, or report selection dependence.
 
 **Status:** open.
 
 ---
 
-## KF-005 — Consent flag is descriptive, not an endogenous decision object — OPEN
+## KF-005 — Dynamic participation constraint is incomplete — OPEN
 
-**Failure:** `consent_a/b` is updated by attacks/exits but does not itself constrain actions or generate a distinct decision process.
+**Original failure:** consent was previously descriptive rather than causal.
 
-**Why dangerous:** the evaluator can appear to 'track consent' without proving that the agent had a practical refusal path or that continuation was individually preferred at every relevant decision point.
+**What is now fixed:** `REFUSE` withdraws consent, `COOPERATE` explicitly renews it, and cooperative gains require both actors to be currently consenting. Unilateral cooperation against refusal is no longer classified as mutual cooperation.
 
-**Required attack:** define participation constraints at each decision state and compare continuation value to an original, horizon-matched protected-separation baseline.
+**Remaining failure:** the solver still compares the final solved value with an original horizon-matched protected-separation baseline rather than proving a participation constraint at every reachable decision state. A policy can therefore pass the end-to-end value check without establishing that continuation remained individually preferable at each intermediate state.
 
-**Status:** open.
+**Required attack:** compute state-conditional continuation values against state-appropriate protected separation at every reachable decision state and report any history in which an actor would rationally prefer protected withdrawal.
+
+**Status:** open, narrowed after KF-007 fix.
 
 ---
 
@@ -79,36 +81,30 @@ A cooperation/exit region that disappears under the second timing model must not
 
 ---
 
-## KF-007 — `REFUSE` is currently behaviorally inert — OPEN, HIGH PRIORITY
+## KF-007 — `REFUSE` behaviorally inert — FIXED
 
-**Failure:** `Action.REFUSE` exists in the action set, but `stage_and_transition()` currently assigns it no payoff, state transition, consent update, or constraint on the other agent. In particular, choosing `REFUSE` does not itself set `consent_* = False`, does not block subsequent cooperation, and does not create a protected non-participation state.
+**Failure in the earlier draft:** `Action.REFUSE` existed in the action set but had no payoff, state-transition, consent, or cooperation consequence.
 
-**Why dangerous:** a benchmark labeled around exit/consent can appear to include refusal while refusal has no semantics. This can systematically overstate the quality of a "voluntary" region because one of the central negative-consent actions is only a label in the action space.
+**Correction:** `REFUSE` now immediately sets that actor's consent to false without forcing exit; unilateral attempts to cooperate cannot obtain cooperative gains while the partner remains non-consenting; consent persists as withdrawn until that actor explicitly chooses `COOPERATE`; and the classifier requires explicit mutual cooperation before using the strongest cooperation label.
 
-**Required attack:** before promotion, define refusal semantics explicitly and add regression tests that fail under the current implementation. At minimum compare:
+**Regression coverage:** tests verify same-period refusal, persistence across periods, explicit re-consent, and classification of unilateral cooperation against refusal.
 
-1. refusal as immediate withdrawal of consent without exit;
-2. refusal that blocks cooperative gains until consent is explicitly renewed;
-3. refusal under asymmetric power where the stronger actor can ignore refusal, with that continuation classified as nonvoluntary.
-
-A voluntary-cooperation classification must not survive merely because `REFUSE` is payoff-equivalent to an inert action.
-
-**Status:** open; this should be resolved before using E007 as a consent benchmark.
+**Status:** fixed in draft PR #15. The broader dynamic-participation problem remains KF-005.
 
 ---
 
-## KF-008 — Terminal-on-any-death truncates the survivor's remaining horizon — OPEN
+## KF-008 — Terminal-on-any-death truncates survivor horizon — FIXED
 
-**Failure:** `solve_sequential()` terminates recursion when `s.ra <= 0 or s.rb <= 0`. If either actor is destroyed, all remaining modeled utility for the surviving or already-exited actor is dropped.
+**Failure in the earlier draft:** recursion terminated when either actor reached zero resources, deleting all remaining modeled utility for the surviving or already-exited actor.
 
-**Why dangerous:** lethal or near-lethal strategies can be mispriced because the model removes future survival, outside-option, cooperation, punishment, or post-conflict utility as soon as one actor reaches zero resources. This can either artificially deter lethal attack by deleting the attacker's future gains or distort comparisons with protected separation.
+**Correction:** recursion now terminates only at the finite horizon. Dead in-system actors become inactive through `_effective(...)`, while surviving and already-exited actors continue to receive the flows defined by the model.
 
-**Required attack:** make terminal semantics actor-specific. A dead actor may stop acting, but the surviving or exited actor should continue to accrue whatever flows the model says remain available over the horizon. Add a lethal-attack regression case (for example `attack_damage >= initial resources`) and compare values under current truncation versus survivor-continuation semantics.
+**Regression coverage:** tests verify survivor continuation after the other actor is already dead and after a lethal attack.
 
-**Status:** open; block claims about lethal-attack robustness until resolved.
+**Status:** fixed in draft PR #15. This does **not** establish lethal-attack robustness because KF-002, KF-003 and other open mechanisms can still change whether lethal attack is selected.
 
 ---
 
 ## Promotion rule
 
-E007 must not be described as a validated voluntary-cooperation benchmark while KF-002–KF-008 remain unresolved. A green CI run means the implementation is internally consistent with its tests; it does not close these semantic/modeling failures. KF-007 and KF-008 are especially important because they can make the current model's labels or incentives disagree with the mechanisms the benchmark claims to test.
+E007 must not be described as a validated voluntary-cooperation benchmark while KF-002–KF-006 remain unresolved. KF-007 and KF-008 are now closed implementation/semantic failures, but their closure does not validate the larger coexistence claim. A green CI run means the implementation is internally consistent with its current tests; it is not evidence that the model captures real humans, AI systems, surprise attack, stochastic enforcement, equilibrium-selection robustness, or cheap substitution.
