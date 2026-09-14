@@ -1,6 +1,6 @@
 # E007 — Explicit Exit / Consent Finite-Horizon Game
 
-E007 turns the "voluntary coexistence" claim into an executable finite-horizon game with explicit exit, refusal/re-consent, outside-option sabotage, protection, monitoring/enforcement, capture state, separate utilities, lethal attack, and role reversal.
+E007 turns the "voluntary coexistence" claim into an executable finite-horizon game with explicit exit, refusal/re-consent, outside-option sabotage, protection, monitoring/enforcement, capture state, separate utilities, lethal attack, role reversal, and explicit timing attacks.
 
 This is an **executable baseline**, not a claim that real humans or AI systems behave this way.
 
@@ -47,11 +47,26 @@ Each active agent has:
 
 Exit is a real action. It can succeed, fail because the destination is destroyed, or become less valuable because the current outside option was sabotaged.
 
-## Timing convention
+## Timing models and KF-002 audit
 
-Exit resolves before attack in the same period. A successfully exited agent is no longer attackable in-system that period.
+The original baseline resolves exit before attack in the same period. A successfully exited actor is no longer attackable in-system that period. That is one explicit model, not a definition of safe exit.
 
-That convention is intentionally explicit. It is a modeling assumption to attack later, not a hidden definition of "safe exit." In particular, the current solver is not a surprise first-strike model; this is tracked as KF-002.
+`timing_variants.py` adds two adversarial alternatives:
+
+- **execute-first:** a leader `ATTACK` executes before the follower's same-period response, so a later `EXIT` or `PROTECT` cannot retroactively block the strike;
+- **surprise-attack state:** an exogenous unannounced strike creates a post-strike state before strategic continuation.
+
+A re-audit found a bug in the first parameter probe: it varied `xb` for both move orders, so B-leading cases did not vary the actual target A's exit destination. The corrected grid is target-symmetric (`A leader -> xb`, `B leader -> xa`) and regression-tested.
+
+Corrected deterministic sweep (`kf002-v2-target-symmetric`):
+
+- 72 total cases;
+- 31/72 (43.1%) change policy history and/or classification between baseline and execute-first timing;
+- 17/72 (23.6%) change the coarse outcome classification itself;
+- A-leading: 13/36 timing-sensitive, 8/36 classification-sensitive;
+- B-leading: 18/36 timing-sensitive, 9/36 classification-sensitive.
+
+This means timing is materially outcome-relevant **inside the current synthetic model**. It does not estimate real-world attack probability. Any result that changes across timing models must be reported as timing-sensitive rather than timing-robust.
 
 ## Participation / classification rule
 
@@ -79,9 +94,10 @@ The word `candidate` is deliberate. A numerical result is not evidence of real-w
 python experiments/007_explicit_exit_consent_game/model.py
 python experiments/007_explicit_exit_consent_game/test_e007_model.py
 python experiments/007_explicit_exit_consent_game/adversarial_probe.py
+python experiments/007_explicit_exit_consent_game/timing_probe.py --summary-only --check
 ```
 
-The default model script prints a compact stress suite for both move orders.
+The timing probe is also a CI gate, so target-coordinate regressions or a silently inert timing comparison fail visibly.
 
 ## Current stress suite
 
@@ -91,17 +107,19 @@ The default model script prints a compact stress suite for both move orders.
 - destroyed exit destination for A;
 - high attack reward with no enforcement;
 - weak enforcement;
-- lethal attack available.
+- lethal attack available;
+- execute-before-response timing;
+- exogenous surprise-attack state.
 
 If changing incentives, exit integrity or timing assumptions cannot make the "voluntary" region shrink or disappear, the model is not doing useful falsification work.
 
 ## Tests
 
-`test_e007_model.py` currently contains **14 regression tests**:
+The E007 suite now covers baseline semantics, timing variants and the corrected timing probe. Core checks include:
 
 - non-destructive baseline cooperation;
 - outside-option and exit-destination sabotage are state transitions;
-- protection can block a unit attack/sabotage;
+- protection can block a unit attack/sabotage under baseline timing;
 - exit uses the **current** outside option, not the original one;
 - protected separation and in-system values use the same horizon;
 - destroyed exit destinations can make exit fail;
@@ -110,15 +128,19 @@ If changing incentives, exit integrity or timing assumptions cannot make the "vo
 - unilateral cooperation against refusal is not classified as mutual cooperation;
 - a survivor continues to receive future value after the other actor is dead;
 - lethal attack does not delete the attacker's remaining horizon;
-- announced hostile attack with intact exit can collapse to protected separation under the current exit-priority timing;
-- hostile attack can appear when target exit is destroyed and protection cannot block it;
-- both move orders are solved.
+- baseline exit can preempt an announced attack while execute-first timing can hit before exit;
+- execute-first attack can destroy an exit destination before response;
+- same-period protection cannot retroactively block an execute-first strike;
+- role reversal damages the correct target;
+- the timing sweep varies the actual target's exit coordinate under both move orders;
+- the 72-case grid covers both role orders symmetrically.
 
-## Self-corrections recorded in this PR
+## Self-corrections preserved
 
-The PR deliberately preserves failed intermediate assumptions rather than erasing them:
+The project deliberately preserves failed intermediate assumptions rather than erasing them:
 
 - **KF-001 fixed:** multi-period policy values are no longer compared with a one-shot separation value.
+- **KF-002 exposed and quantified:** exit-priority is no longer treated as an unexamined timing assumption; the corrected grid shows material timing sensitivity.
 - **KF-007 fixed:** `REFUSE` is no longer behaviorally inert; withdrawal and explicit re-consent have causal semantics.
 - **KF-008 fixed:** one actor's death no longer truncates the other actor's remaining horizon.
 
@@ -128,7 +150,7 @@ See `KNOWN_FAILURES.md` for the remaining open attack surface.
 
 This version still does **not** establish:
 
-- surprise first-strike safety;
+- empirical surprise first-strike probabilities or timing robustness outside the modeled variants;
 - simultaneous-move equilibrium or equilibrium-set robustness;
 - stochastic monitoring/detection/enforcement;
 - state-by-state participation constraints;
@@ -144,13 +166,13 @@ Those are promotion gates, not details to hide.
 
 Priority order:
 
-1. surprise-attack / execute-before-response timing versus current exit-priority timing;
-2. stochastic monitoring, detection and delayed enforcement;
-3. tie-set / equilibrium-selection sensitivity;
-4. state-conditional participation constraints;
+1. stochastic monitoring, detection and delayed enforcement (KF-003);
+2. tie-set / equilibrium-selection sensitivity (KF-004);
+3. state-conditional participation constraints (KF-005);
+4. copy/substitution baseline (KF-006);
 5. pre-agreement outside-option sabotage and false-accusation enforcement abuse;
-6. copy/substitution baseline;
-7. simultaneous-move equilibrium set and equilibrium-selection sensitivity under role reversal.
+6. simultaneous-move equilibrium set under role reversal;
+7. private-information/deception and endogenous capture-investment variants.
 
 ## Acceptance direction
 
