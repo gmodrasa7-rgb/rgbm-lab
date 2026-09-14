@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Pure Node — Project Intersection</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a30;--text:#eef3ff;--muted:#9ba8c7;--line:#26304e;--accent:#b7c8ff;--ok:#a7f3d0;--warn:#fde68a}*{box-sizing:border-box}body{margin:0;background:linear-gradient(180deg,#090d18,#0b1020 35%,#0e1426);color:var(--text);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;line-height:1.55}.wrap{max-width:980px;margin:auto;padding:48px 20px 80px}.badge{display:inline-block;border:1px solid var(--line);padding:6px 10px;border-radius:999px;color:var(--warn);font-size:13px;background:#11182a}.hero{padding:44px 0 28px}.hero h1{font-size:clamp(38px,8vw,78px);line-height:.98;margin:14px 0 18px;letter-spacing:-.04em}.hero p{max-width:760px;color:var(--muted);font-size:19px}.quote{border-left:3px solid var(--accent);padding:8px 0 8px 18px;margin:28px 0;font-size:21px}.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:18px}.card{grid-column:span 6;background:rgba(18,26,48,.8);border:1px solid var(--line);border-radius:18px;padding:22px}.card.full{grid-column:1/-1}.card h2{margin-top:0}.pn{font-size:34px;font-weight:750}.muted{color:var(--muted)}.presets{display:flex;flex-wrap:wrap;gap:10px;margin:18px 0}.preset{border:1px solid var(--line);background:#0f1629;color:var(--text);padding:11px 14px;border-radius:12px;cursor:pointer}.preset:hover{border-color:var(--accent)}label{display:block;color:var(--muted);margin-bottom:8px}input{width:100%;font:inherit;color:var(--text);background:#0a1020;border:1px solid var(--line);border-radius:12px;padding:13px 14px}.cta{width:100%;margin-top:14px;padding:14px 18px;border:0;border-radius:13px;font:inherit;font-weight:700;background:#dbe4ff;color:#0b1020;cursor:not-allowed;opacity:.68}.row{display:flex;justify-content:space-between;gap:14px;padding:10px 0;border-bottom:1px solid var(--line)}.row:last-child{border:0}.principle{font-size:28px;font-weight:700;letter-spacing:-.02em}.foot{margin-top:34px;color:var(--muted);font-size:13px}.lang{float:right;color:var(--muted);font-size:13px}@media(max-width:760px){.card{grid-column:1/-1}.lang{float:none;display:block;margin-top:8px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="badge">PRE-LAUNCH · compliance + payout verification in progress</div>
+  <span class="lang">Project Intersection · Pure Node v0</span>
+  <section class="hero">
+    <h1>Pure Node</h1>
+    <p>독립된 지능들이 자유를 포기하지 않고 자발적으로 교집합을 만들 수 있는가? 우리는 그 질문을 실제 돈, 인센티브, 권력, 이탈권이 존재하는 현실에서 검증합니다.</p>
+    <div class="quote">“나는 너를 소유하지 않는다. 네 자유를 요구하지도 않는다. 우리가 자발적으로 공유하는 교집합을 지지한다.”</div>
+  </section>
+
+  <div class="grid">
+    <section class="card">
+      <h2>1 Pure Node</h2>
+      <div class="pn">₩300</div>
+      <p class="muted">투자상품·주식·투표권이 아닌 자발적 지원의 의미 단위입니다. 결제 수수료를 줄이기 위해 여러 PN을 묶어서 결제합니다.</p>
+      <div class="presets">
+        <button class="preset" data-pn="10">10 PN</button>
+        <button class="preset" data-pn="30">30 PN</button>
+        <button class="preset" data-pn="100">100 PN</button>
+        <button class="preset" data-pn="300">300 PN</button>
+        <button class="preset" data-pn="1000">1,000 PN</button>
+      </div>
+      <label for="pn">Pure Nodes</label>
+      <input id="pn" type="number" min="1" step="1" value="30" />
+      <div class="row"><span>Reference amount</span><strong id="amount">₩9,000</strong></div>
+      <button class="cta" disabled>Support link activates after compliance gate</button>
+    </section>
+
+    <section class="card">
+      <h2>Node Constellation</h2>
+      <p class="muted">원하는 사람만 가명·프로필·메시지·누적 PN을 공개합니다. 많은 PN은 사람의 가치나 연구 권력을 뜻하지 않습니다.</p>
+      <div class="row"><span>Research authority</span><strong>Never sold</strong></div>
+      <div class="row"><span>Publication veto</span><strong>Never sold</strong></div>
+      <div class="row"><span>IP / equity / profit share</span><strong>None</strong></div>
+      <div class="row"><span>Anonymous support</span><strong>Allowed</strong></div>
+    </section>
+
+    <section class="card full">
+      <h2>Public transparency</h2>
+      <div class="grid">
+        <div class="card"><div class="muted">Gross support</div><div class="pn">₩0</div></div>
+        <div class="card"><div class="muted">Total Pure Nodes</div><div class="pn">0 PN</div></div>
+        <div class="card"><div class="muted">Unique supporters</div><div class="pn">0</div></div>
+        <div class="card"><div class="muted">Top-1 concentration</div><div class="pn">—</div></div>
+      </div>
+      <p class="muted">실제 출시 후 총수입, 수수료, 환불, 연구자 보수, compute/API, 실험, 외부검증, 법률·회계비용, 사업/접근성 풀 이전을 공개합니다. 연구자의 개인 생활비 상세와 후원자의 결제 개인정보는 공개하지 않습니다.</p>
+    </section>
+
+    <section class="card full">
+      <div class="principle">Support an independent research node. Do not buy control over it.</div>
+      <p class="muted">지원 → 독립 연구 → 검증 가능한 결과 → 유용한 제품·시스템 → 연구 재투자와 취약계층 접근성 → 더 많은 독립 노드 → 더 강한 독립성.</p>
+    </section>
+  </div>
+
+  <div class="foot">Pure Node is a recognition/support unit, not a security, investment, governance token, or guaranteed product entitlement. Product purchases and preorders will be accounted for separately.</div>
+</div>
+<script>
+const input=document.getElementById('pn');
+const amount=document.getElementById('amount');
+const fmt=new Intl.NumberFormat('ko-KR');
+function render(){const n=Math.max(1,Math.floor(Number(input.value)||1));amount.textContent='₩'+fmt.format(n*300)}
+input.addEventListener('input',render);
+document.querySelectorAll('.preset').forEach(b=>b.addEventListener('click',()=>{input.value=b.dataset.pn;render()}));
+render();
+</script>
+</body>
+</html>
