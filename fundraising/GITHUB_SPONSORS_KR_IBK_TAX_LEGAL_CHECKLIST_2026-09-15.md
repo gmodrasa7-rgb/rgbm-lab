@@ -3,9 +3,18 @@
 Status: execution checklist for an individual South Korea-based sponsored developer.
 
 ## Bottom line
-A separate personal IBK demand-deposit account is operationally suitable as a **GitHub Sponsors receipt/ledger account** while the Sponsors profile is in the individual's name. It improves bookkeeping and later compliance, but opening a separate account does **not** itself make the funds tax-free or turn it into a statutory donation account.
+A separate personal IBK demand-deposit account is operationally suitable as a **GitHub Sponsors receipt/ledger account** while the Sponsors profile is in the individual's name. It improves bookkeeping and later compliance, but opening or designating a separate account does **not** itself make the funds tax-free or turn it into a statutory donation account.
 
-Do not publicly label the bank account as a Korean statutory `기부금품 전용계좌` unless/until the Korean Donation Act route is actually determined to apply and registration is completed. Internally call it `GitHub Sponsors 수취 전용계좌`.
+An existing low-activity personal IBK account may be reused instead of opening a new account, provided it is still transaction-enabled, is in the same individual's name, can receive the relevant payout type, and is kept operationally separate from ordinary household spending from the designation date forward.
+
+Do not publicly label the bank account as a Korean statutory `기부금품 전용계좌` unless/until the Korean Donation Act route is actually determined to apply and registration is completed. Internally call it `GitHub Sponsors 수취 전용계좌` or `연구 지원`.
+
+## Current account execution status
+- An existing personal IBK ordinary-deposit account has been designated in the banking app with the nickname `연구 지원` for this purpose.
+- The exact account number is intentionally **not stored in the repository**.
+- Historical inactivity by itself is not disqualifying.
+- Before submitting it to Stripe/GitHub, verify that it is not transaction-suspended and that both incoming and outgoing domestic transfers work.
+- Bank interest/settlement entries appearing in history do not by themselves prove that ordinary transfer restrictions are absent.
 
 ## GitHub / Stripe facts
 - South Korea is a supported GitHub Sponsors payout region.
@@ -72,18 +81,19 @@ If this legal characterization applies and intended/public solicitation reaches 
 Because the same cash flow could instead be classified as business sponsorship income depending on facts, get fact-specific guidance before publicly calling the campaign a statutory donation drive.
 
 ## Immediate user actions
-1. Open a new personal IBK demand-deposit account in i-ONE Bank solely for GitHub Sponsors / research-support receipts.
-2. In IBK, confirm the exact English account-holder name used for incoming international remittance and save it exactly.
-3. Confirm IBK SWIFT/BIC shown by IBK for the account; official IBK code is `IBKOKRSE`.
-4. Enter beneficiary name + SWIFT/BIC + account number in Stripe; do not submit a different bank's BIC.
-5. Finish Stripe identity/bank verification.
-6. Complete W-8BEN inside GitHub/Stripe. Do not share TIN/resident-registration/bank numbers in public chat or repository.
-7. Enable GitHub 2FA, complete Sponsors profile and tiers, then Request approval.
-8. Keep sponsor benefits non-controlling and non-commercial until Korean VAT classification is settled.
-9. Start a ledger from the first sponsorship even though first bank payout is delayed by the 60-day probation.
-10. Submit a fact-specific NTS inquiry covering: business-vs-other-income classification, business-registration timing and industry code, VAT treatment, and foreign-currency revenue recognition.
-11. Separately ask the relevant Gyeonggi-do/administrative authority whether this exact GitHub Sponsors structure is outside the Donation Act as business sponsorship income or, if treated as public donation solicitation, what registration path applies at KRW 10M+.
-12. If continuous sponsored research is confirmed as business activity, register a sole proprietorship within the required timing and then decide whether to keep the personal receipt account or move payouts to an IBK business account.
+1. Keep the designated existing IBK personal ordinary-deposit account as the provisional GitHub Sponsors / research-support receipt account; no need to open another account merely for separation.
+2. Run a small domestic transfer **into** the account and a small transfer **out** of it. If either direction fails, resolve any dormant/transaction-stop restriction before entering it in Stripe.
+3. In IBK, confirm the exact English account-holder name used for incoming international remittance and save it exactly.
+4. Confirm IBK SWIFT/BIC shown by IBK for the account; official IBK code is `IBKOKRSE`.
+5. Enter beneficiary name + SWIFT/BIC + account number in Stripe; do not submit a different bank's BIC.
+6. Finish Stripe identity/bank verification.
+7. Complete W-8BEN inside GitHub/Stripe. Do not share TIN/resident-registration/bank numbers in public chat or repository.
+8. Enable GitHub 2FA, complete Sponsors profile and tiers, then Request approval.
+9. Keep sponsor benefits non-controlling and non-commercial until Korean VAT classification is settled.
+10. Start a ledger from the first sponsorship even though first bank payout is delayed by the 60-day probation.
+11. Submit a fact-specific NTS inquiry covering: business-vs-other-income classification, business-registration timing and industry code, VAT treatment, and foreign-currency revenue recognition.
+12. Separately ask the relevant Gyeonggi-do/administrative authority whether this exact GitHub Sponsors structure is outside the Donation Act as business sponsorship income or, if treated as public donation solicitation, what registration path applies at KRW 10M+.
+13. If continuous sponsored research is confirmed as business activity, register a sole proprietorship within the required timing and then decide whether to keep the personal receipt account or move payouts to an IBK business account.
 
 ## Do not do
 - do not mix family/personal spending directly into the receipt account before recording transfers;
