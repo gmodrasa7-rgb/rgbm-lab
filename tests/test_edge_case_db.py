@@ -17,6 +17,7 @@ from engine.edge_case_db import (
 ROOT = Path(__file__).resolve().parents[1]
 DB_PATH = ROOT / "edge_cases" / "EDGE_CASE_DATABASE_v1.json"
 EXPANSION_PATH = ROOT / "edge_cases" / "EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json"
+ALL_SHARD_PATHS = sorted((ROOT / "edge_cases").glob("EDGE_CASE_DATABASE*.json"))
 
 
 def _db():
@@ -34,10 +35,12 @@ def test_current_edge_case_database_validates():
     assert "experiment" in layers
 
 
-def test_merged_corpus_validates_across_shards_and_reaches_40_cases():
-    corpus = load_corpus([DB_PATH, EXPANSION_PATH])
+def test_merged_corpus_validates_all_versioned_shards():
+    corpus = load_corpus(ALL_SHARD_PATHS)
     count, families, _ = validate_database(corpus)
-    assert count == 40
+    ids = [record["id"] for record in corpus["records"]]
+    assert count >= 46
+    assert count == len(set(ids))
     assert families["independence_failure"] >= 2
     assert families["provenance_failure"] >= 2
 
