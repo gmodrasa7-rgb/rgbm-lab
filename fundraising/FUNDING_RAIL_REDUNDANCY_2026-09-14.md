@@ -1,69 +1,104 @@
-# Pure Node Funding Rail Redundancy — 2026-09-14
+# Pure Node Funding Rail Redundancy — updated 2026-09-15
 
 ## Objective
 Pure Node must not depend on one payout provider. The fundraising concept, PN accounting, transparency ledger, and supporter semantics should survive payment-rail failure.
 
-## Rail A — Buy Me a Coffee / Stripe Express
-Status: **highest-priority onboarding test**.
+A second distinction is now mandatory: **platform accessibility is not the same as time-to-usable-cash.**
 
-Current official BMC documentation explicitly lists **South Korea** under Stripe Express payout countries. This is distinct from opening a normal standalone Stripe account in Korea.
+## Emergency layer — 0 to 30 days
 
-Required proof before launch:
-- South Korea individual creator onboarding completes;
-- Korean bank/debit payout destination is accepted;
-- first-payout verification path is understood;
-- support page terms are compatible with research support / Pure Node semantics.
+### Rail A — Buy Me a Coffee / Stripe Express
+Status: **highest-priority emergency onboarding test**.
 
-Important timing: BMC documents that first payouts can take 7–14 days because of verification; later transfers are generally faster.
+Current official BMC documentation lists South Korea under Stripe Express payout countries. This is distinct from opening a normal standalone Stripe merchant account in Korea.
 
-## Rail B — GitHub Sponsors
-Status: **parallel fallback / application candidate**.
+Required proof before relying on it:
+- South Korea individual creator onboarding completes in the actual account;
+- Korean payout destination is accepted;
+- research-support / Pure Node language is accepted;
+- first payout actually reaches the bank.
 
-GitHub's current Sponsors documentation lists **South Korea** as a supported region for receiving sponsorship funds. GitHub also states that sponsorships from personal accounts have no GitHub fee, so 100% of those sponsorship amounts go to the sponsored developer/organization before any taxes or payout-side obligations.
+Timing advantage: BMC currently documents that a first payout can take roughly 7–14 days because of verification, followed by bank transfer timing. This is materially faster than GitHub Sponsors' first-payment probation if actual Korean onboarding succeeds.
 
-Eligibility caveat: the sponsored developer route is intended for people contributing to open-source projects. Contributions can include code, documentation, project management, issue triage, design, mentoring, and related work, but approval is not automatic.
+### Rail B — Manifund / rapid grant bridge
+Status: **parallel emergency capital route**.
+
+The public 30-day proposal should be published as a distinct route. Grants are not a payment processor and can fail on review, but a funded bridge can move more capital than micro-support and does not require waiting for GitHub Sponsors' 60-day first-payment probation.
+
+## Durable layer — 30 to 90+ days
+
+### Rail C — GitHub Sponsors
+Status: **high-priority medium-term recurring/provenance rail; apply now**.
+
+Verified strengths:
+- South Korea is a supported recipient region.
+- GitHub Sponsors is explicitly for open-source contributors, with contribution defined broadly beyond code.
+- one-time and monthly support are available;
+- personal-account sponsorships have no GitHub sponsorship fee before taxes/withholding/payment-side effects;
+- GitHub identity, commits, PRs, CI and public artifacts create unusually strong provenance for research support.
+
+Critical weakness for current emergency:
+- GitHub Sponsors Additional Terms state that the **first Sponsored Developer Payment is remitted 60 days after the first sponsorship is initiated**.
+- Therefore GitHub Sponsors must not be counted toward the next 30 days of usable runway.
+
+Apply immediately anyway so review and the eventual first-sponsorship/60-day clock begin as early as possible.
+
+Current project gap:
+- the canonical `rgbm-lab` repository is private;
+- do not make it public merely for Sponsors eligibility;
+- create a separate reviewer-safe public OSS repository/artifact with an explicit license and preserve the private canonical source.
 
 Pure Node fit:
-- one-time or monthly tiers can map to batched PN reference values;
-- GitHub identity provides strong provenance for research artifacts;
-- sponsorship does not need to grant research control;
-- a public-facing open-source component may materially improve eligibility and supporter trust.
+- GitHub sponsorship amount is the actual payment unit;
+- PN is only a non-transferable recognition/accounting reference computed after payment;
+- never call PN a token, utility token, cryptocurrency, investment, or redeemable asset;
+- no research conclusion control, governance, equity, publication veto, IP ownership or investment return.
 
-Do not expose private repository contents merely to satisfy Sponsors. Publish only reviewer-safe/open-source components that are independently acceptable for public release.
+Matching Fund: do not forecast it. New applications are not eligible for the historic GitHub Sponsors Matching Fund.
 
-## Rail C — Ko-fi / PayPal
+Private repo rewards: GitHub's automated tier-linked private-repository feature requires an organization-owned private repo. Do not promise automatic access to the current personal-account private canonical repo.
+
+### Rail D — Ko-fi / PayPal
 Status: **fallback awaiting support confirmation**.
 
-PayPal Korea states that Korea-to-Korea PayPal payments are not processed, while Korean accounts can continue to receive international sales/transaction payments. Therefore Ko-fi/PayPal may work for international supporters but should not be the only rail for Korean supporters.
+PayPal Korea materials indicate constraints on domestic Korea-to-Korea PayPal payments while international receipts can be possible. Therefore Ko-fi/PayPal may be useful for international supporters but should not be the only rail until the actual South Korea creator configuration is confirmed.
 
-Need confirmation from Ko-fi on:
-- whether a South Korea individual creator can operate with PayPal-only payout;
-- whether one-time and recurring support are allowed under this configuration;
-- exact limitations for Korean supporters.
-
-## Rail D — Patreon / Payoneer
+### Rail E — Patreon / Payoneer
 Status: **backup candidate, not yet selected**.
 
-Patreon currently offers creators outside the US payout methods including bank transfer via Payoneer, with country-specific availability shown during payout setup. Use only after confirming South Korea is accepted in the live onboarding flow and after comparing platform/processing fees and withdrawal latency.
+Use only after confirming the live South Korea onboarding path, fees, withdrawal latency, and tax/accounting implications.
 
-## Operating rule
+## Pure Node invariant
 Do not redesign Pure Node every time a payment provider changes.
 
-Keep invariant:
-`supporter intent -> PN reference accounting -> fee/refund reconciliation -> public aggregate ledger -> no research-control rights`
+Keep:
+`supporter intent -> payment rail -> settled gross receipt -> FX/fee/refund reconciliation -> PN reference accounting -> public aggregate ledger -> no research-control rights`
 
-Payment providers are replaceable transport layers.
+The provider is transport. PN is recognition/accounting, not a financial asset.
+
+## Korean legal/tax overlay
+A payment provider's label (`sponsor`, `support`, `coffee`, `membership`) does not determine Korean legal/tax classification.
+
+Current Korean Donation Act materials define donation by substance and set a KRW 10,000,000 registration threshold for covered public donation solicitation. Exact applicability, applicant eligibility, and the correct treatment for this research-support model still require fact-specific confirmation.
+
+NTS guidance in the creator context also demonstrates that amounts labelled support can be taxable income depending on the underlying activity. Record gross receipts, FX, fees, refunds, and use of funds from day one.
+
+Do not create fake consideration/rewards merely to change legal labels. Genuine future product/service transactions should be separately accounted for as commercial transactions.
 
 ## Launch order
-1. Finish BMC South Korea Express onboarding test.
-2. In parallel, prepare GitHub Sponsors eligibility/application path using public reviewer-safe/open-source artifacts only.
-3. Keep Ko-fi/PayPal as international fallback if confirmed.
-4. Use Patreon/Payoneer only if A/B/C are unavailable or materially inferior.
-5. As soon as one rail is proven, activate first live Pure Node payments and keep other rails as redundancy.
+1. Complete BMC South Korea Express onboarding test because it has the best currently documented time-to-first-payout among the candidate micro-support rails.
+2. Submit GitHub Sponsors account-side application immediately in parallel; treat it as medium-term recurring runway.
+3. Publish the Manifund 30-day bridge proposal.
+4. Create a reviewer-safe public OSS repository/artifact for Sponsors eligibility/trust without exposing canonical private research.
+5. Keep Ko-fi/PayPal and Patreon/Payoneer as redundancy after live-account verification.
+6. As soon as any legal/compatible rail is proven, process a small real payment and reconcile gross -> fees/FX -> net -> PN -> ledger.
 
 ## Failure avoidance
 - no fake foreign address/company;
-- no relabeling investment/reward sales as donations;
-- no publication of private supporter/KYC data;
+- no standalone Korea Stripe assumption;
+- no `PN token` or investment language;
+- no counting approval/balance as settled cash;
+- no fake rewards to evade classification;
+- no publication of supporter/KYC/bank/tax data;
 - no single provider becoming a permanent point of failure;
-- no promise that a provider is available until onboarding succeeds in the actual account.
+- no provider treated as usable merely because a country appears on a support list.
