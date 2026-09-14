@@ -25,11 +25,44 @@ Do not publicly label the bank account as a Korean statutory `기부금품 전�
 - First developer payment is processed 60 days after the first sponsorship is initiated; later payouts follow the normal monthly schedule.
 
 ## IBK suitability
-- IBK's official SWIFT/BIC is `IBKOKRSE`.
+- IBK's standard SWIFT/BIC is the 8-character `IBKOKRSE`.
+- IBK's own remittance documentation also publishes the 11-character form `IBKOKRSEXXX`; `XXX` is the head-office/default branch identifier. Use the exact form the payout form accepts or that IBK confirms for the account.
+- Official bank name: `Industrial Bank of Korea`.
+- Official registered/head-office address: `79, Eulji-ro, Jung-gu, Seoul, Republic of Korea, 04541`.
 - A personal demand-deposit account is the simplest first receiving account while GitHub Sponsors is in the individual's personal name.
-- An IBK foreign-currency account exists and can be opened in i-ONE Bank, but it should not be used merely because the source amount is USD. GitHub's terms allow local-currency conversion. Use a USD foreign-currency account only if the live Stripe payout flow explicitly supports/requests that settlement type.
-- The beneficiary/account-holder name entered in Stripe must match the bank's registered customer name in English exactly.
-- If Stripe requires an 11-character BIC, confirm the exact IBK form with IBK rather than guessing.
+- An IBK foreign-currency account exists and can be opened in i-ONE Bank, but it should not be used merely because the source amount is USD. GitHub/Stripe may convert to local currency. Use a USD foreign-currency account only if the live payout flow explicitly supports/requests that settlement type.
+- Stripe's beneficiary/account-holder field represents the person who owns the bank account. Do not use the account nickname `연구 지원` in that field.
+
+## Exact verification procedure — English beneficiary name and BIC
+### A. English beneficiary/account-holder name
+There is no reliable basis to invent a Romanized name from the Korean account display. The exact payout name must be verified against IBK's customer/remittance record.
+
+Use this order:
+1. In i-ONE Bank, check `전체메뉴 → 뱅킹관리 → 개인정보관리 → 정보조회/변경` (menu labels may vary slightly by app version). If an **영문성명 / English name** field is visible, record the exact spelling and order.
+2. If no English-name field is exposed, do **not** guess from the Korean name. Call IBK customer service and ask them to read back the English beneficiary/customer name that should be used for an **incoming overseas remittance / Stripe payout** to the specific account.
+3. IBK domestic customer-center numbers published by the bank are `1566-2566` and `1588-2588`; overseas `+82-31-888-8000`.
+4. Recommended wording: `개인 원화 보통예금 계좌로 해외에서 Stripe/GitHub Sponsors 지급을 받을 예정입니다. 이 계좌의 해외송금 수취인 영문명(Beneficiary/Account Holder Name)으로 정확히 어떤 영문 표기를 써야 하는지, 은행 전산에 등록된 영문명을 확인해 주세요.`
+5. Ask the agent whether the English name is already registered. If not, ask what proof and channel are required to register/update it (for example passport/ID and branch visit). Do not change it merely to make it look nicer; use the verified bank record.
+6. If a branch visit is required, bring ID and ask for written confirmation or an account/remittance information printout showing the English beneficiary name if available.
+
+### B. SWIFT/BIC
+1. IBK's own official remittance material explicitly gives `IBKOKRSEXXX` as its SWIFT code.
+2. `IBKOKRSE` is the valid 8-character BIC root; `IBKOKRSEXXX` is the 11-character form using the default/head-office branch suffix.
+3. In a Stripe form that accepts 8 or 11 characters, first use the form IBK confirms. If the field requires 11 characters, the IBK-published `IBKOKRSEXXX` is the evidence-backed form.
+4. Do **not** use another bank's code and do not create a branch suffix yourself.
+5. If Stripe auto-resolves the bank as `Industrial Bank of Korea`, verify that the resolved bank name is correct before continuing.
+
+### C. What to enter in the current Stripe screen after verification
+- `예금주명`: exact verified English beneficiary/account-holder name from IBK. **Not** `연구 지원`.
+- `SWIFT / BIC`: `IBKOKRSEXXX` if the form expects 11 characters and IBK confirms no account-specific alternative; otherwise the accepted verified IBK form.
+- `계좌 번호`: the designated personal IBK account number, entered exactly as requested by Stripe; use digits only if the field rejects separators.
+- `계좌 번호 확인`: same number again.
+
+Before pressing `계속`, check all four conditions:
+- account owner is the same individual as the GitHub Sponsors applicant;
+- bank country is South Korea;
+- English beneficiary name is bank-verified, not guessed;
+- BIC resolves to Industrial Bank of Korea.
 
 ## Korean income-tax working classification
 Do not assume that the word `sponsorship`, `후원`, or `Pure Node` determines tax treatment.
@@ -83,9 +116,9 @@ Because the same cash flow could instead be classified as business sponsorship i
 ## Immediate user actions
 1. Keep the designated existing IBK personal ordinary-deposit account as the provisional GitHub Sponsors / research-support receipt account; no need to open another account merely for separation.
 2. Run a small domestic transfer **into** the account and a small transfer **out** of it. If either direction fails, resolve any dormant/transaction-stop restriction before entering it in Stripe.
-3. In IBK, confirm the exact English account-holder name used for incoming international remittance and save it exactly.
-4. Confirm IBK SWIFT/BIC shown by IBK for the account; official IBK code is `IBKOKRSE`.
-5. Enter beneficiary name + SWIFT/BIC + account number in Stripe; do not submit a different bank's BIC.
+3. Check i-ONE Bank `뱅킹관리 → 개인정보관리 → 정보조회/변경` for an English-name field; if absent or uncertain, call IBK and verify the incoming-remittance beneficiary name using the script above.
+4. Verify `IBKOKRSEXXX` / `IBKOKRSE` with IBK for the specific payout form; do not guess another suffix.
+5. Enter exact beneficiary name + verified BIC + account number in Stripe; ensure Stripe resolves the bank as Industrial Bank of Korea.
 6. Finish Stripe identity/bank verification.
 7. Complete W-8BEN inside GitHub/Stripe. Do not share TIN/resident-registration/bank numbers in public chat or repository.
 8. Enable GitHub 2FA, complete Sponsors profile and tiers, then Request approval.
