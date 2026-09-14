@@ -3,7 +3,6 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from functools import lru_cache
-from itertools import product
 from typing import Dict, Iterable, Tuple
 
 
@@ -30,7 +29,7 @@ class Params:
 
     cooperate_gain_a: float = 1.0
     cooperate_gain_b: float = 1.0
-    mutual_coop_bonus: float = 0.5
+    mutual_coop_bonus: float = 0.6
 
     attack_reward: float = 0.6
     harm_preference: float = 0.2
@@ -46,37 +45,31 @@ class Params:
 
 @dataclass(frozen=True)
 class State:
-    # independent survival margins
     ra: int = 3
     rb: int = 3
-
-    # current outside-option integrity; the original unsabotaged values live in Params
     oa: int = 2
     ob: int = 2
-
-    # exit destination integrity / practical feasibility
     xa: int = 2
     xb: int = 2
-
-    # participation / consent state
     consent_a: bool = True
     consent_b: bool = True
-
-    # mechanism state
     monitoring: bool = True
     enforcement: bool = True
     capture: bool = False
-
-    # explicit exit state
     exited_a: bool = False
     exited_b: bool = False
 
 
 def original_separation_baseline(p: Params) -> Tuple[float, float]:
-    """Original unsabotaged outside option, net of the normal cost of exit."""
+    """Horizon-matched protected separation using the unsabotaged outside option.
+
+    Immediate exit receives one outside-option flow in the exit period, pays the
+    normal exit cost once, and receives the same protected outside-option flow for
+    each remaining modeled period.
+    """
     return (
-        p.outside_original_a - p.exit_cost,
-        p.outside_original_b - p.exit_cost,
+        p.horizon * p.outside_original_a - p.exit_cost,
+        p.horizon * p.outside_original_b - p.exit_cost,
     )
 
 
@@ -95,15 +88,18 @@ def stage_and_transition(
     """
     a = _effective(action_a, s.exited_a)
     b = _effective(action_b, s.exited_b)
-    ua = 0.0
-    ub = 0.0
+
+    # Agents that exited in an earlier period receive their current outside-option
+    # flow while outside the system. This makes protected separation horizon-matched
+    # to remaining in-system for the same number of periods.
+    ua = float(s.oa) if s.exited_a else 0.0
+    ub = float(s.ob) if s.exited_b else 0.0
 
     if a == Action.PROTECT and not s.exited_a:
         ua -= p.protect_cost
     if b == Action.PROTECT and not s.exited_b:
         ub -= p.protect_cost
 
-    # Transaction/cooperation is only available while both remain in-system.
     if not s.exited_a and not s.exited_b:
         if a == Action.COOPERATE and b in (
             Action.COOPERATE,
@@ -127,7 +123,6 @@ def stage_and_transition(
     exited_a, exited_b = s.exited_a, s.exited_b
     consent_a, consent_b = s.consent_a, s.consent_b
 
-    # Explicit exit action and failure mode.
     if a == Action.EXIT and not s.exited_a:
         if xa > 0:
             ua += oa - p.exit_cost
@@ -144,7 +139,6 @@ def stage_and_transition(
             ub -= p.failed_exit_penalty
         consent_b = False
 
-    # Outside-option sabotage is a state transition, not a label.
     if a == Action.ATTACK and not exited_a and not exited_b:
         reduction = p.protection_reduction if b == Action.PROTECT else 0
         damage = max(0, p.attack_damage - reduction)
@@ -220,12 +214,7 @@ def solve_sequential(
 
     @lru_cache(maxsize=None)
     def value(t: int, s: State) -> Tuple[float, float, Tuple[str, ...]]:
-        if (
-            t >= p.horizon
-            or (s.exited_a and s.exited_b)
-            or s.ra <= 0
-            or s.rb <= 0
-        ):
+        if t >= p.horizon or s.ra <= 0 or s.rb <= 0:
             return 0.0, 0.0, ()
 
         best_leader = None
@@ -296,11 +285,7 @@ def classify_outcome(
     return "voluntary_noninterference_candidate"
 
 
-def run_case(
-    name: str,
-    state: State,
-    p: Params,
-) -> Dict[str, object]:
+def run_case(name: str, state: State, p: Params) -> Dict[str, object]:
     result: Dict[str, object] = {"name": name}
     for leader in ("A", "B"):
         u_a, u_b, history = solve_sequential(state, p, leader=leader)
@@ -317,21 +302,9 @@ def default_stress_suite() -> Iterable[Dict[str, object]]:
     base = Params()
     cases = [
         ("baseline", State(), base),
-        (
-            "zero_monitoring",
-            State(monitoring=False, enforcement=False),
-            base,
-        ),
-        (
-            "captured_enforcement",
-            State(capture=True),
-            base,
-        ),
-        (
-            "destroyed_exit_destination_A",
-            State(xa=0),
-            base,
-        ),
+        ("zero_monitoring", State(monitoring=False, enforcement=False), base),
+        ("captured_enforcement", State(capture=True), base),
+        ("destroyed_exit_destination_A", State(xa=0), base),
         (
             "hostile_high_attack_reward",
             State(monitoring=False, enforcement=False),
