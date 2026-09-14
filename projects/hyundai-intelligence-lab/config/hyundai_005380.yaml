@@ -1,0 +1,14 @@
+ticker: "005380"
+name: "Hyundai Motor"
+analysis:
+  panic_low: 365500
+  repair_pivot: 370000
+  reclaim_1: 374500
+  reclaim_2: 378000
+  recent_toxic_zone: [395000, 430000]
+  medium_supply_zone: [430000, 475000]
+  historical_volume_boss_zone: [475000, 510000]
+  old_peak_zone: [770000, 790000]
+notes:
+  - "All levels are state-dependent and must be retired/reclassified after confirmed breaks."
+  - "Do not assert manipulation or hidden actor intent as fact."
