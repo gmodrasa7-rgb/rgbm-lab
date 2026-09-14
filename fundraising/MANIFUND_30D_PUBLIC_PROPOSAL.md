@@ -26,10 +26,12 @@ Project Intersection / RGBM Lab now has an executable E007 finite-horizon baseli
 - monitoring, enforcement and capture state;
 - A-first / B-first role reversal;
 - lethal-attack coverage without deleting the survivor's remaining horizon;
-- 14 regression tests and CI;
+- 14 baseline regression tests;
 - a `KNOWN_FAILURES.md` ledger that preserves corrections and unresolved attack surfaces.
 
 Three earlier defects are preserved in the audit history rather than erased: a horizon-denominator mismatch, behaviorally inert refusal, and terminal truncation after one actor's death. They were corrected and regression-tested.
+
+The first KF-002 timing attack is also now merged. A separate execute-first solver lets a leader's attack/sabotage execute before the follower's same-period exit or protection response, and an explicit surprise-attack stress-state constructor applies damage before any response. Seven timing-specific tests verify that these semantics differ from the original exit-priority baseline. The full repository CI passed before this timing PR was merged.
 
 This is deliberately **not** presented as evidence that real humans or frontier AI systems behave like the toy model.
 
@@ -41,9 +43,9 @@ The aim is not to prove a universal cooperation theory. The aim is to build a be
 
 ## What the 30 days will buy
 
-### 1. Surprise-attack / timing falsification
+### 1. Quantify and strengthen surprise-attack / timing falsification
 
-The current sequential model lets the follower observe the leader and resolves successful exit before same-period attack. I will add execute-before-response / surprise-attack semantics and measure how much of the voluntary region disappears.
+The first execute-before-response implementation now exists. The next step is to quantify how much of the voluntary region changes across timing assumptions, extend the no-observation/surprise case beyond an exogenous stress state, and mark any favorable region that survives only under exit-priority timing as timing-dependent rather than robust.
 
 ### 2. Stochastic detection and enforcement
 
@@ -105,7 +107,7 @@ Platform fees, taxes, or legally required accounting should be tracked separatel
 
 ## Why fund a small bridge now
 
-The project has crossed the line from design-only writing into an executable artifact with tests and a visible correction history, but several of the most important adversarial mechanisms are still missing. A short bridge has a clear stopping condition: either the benchmark survives stronger attacks and becomes more useful, or the attacks expose where the current idea fails.
+The project has crossed the line from design-only writing into executable artifacts with tests, adversarial timing variants, and a visible correction history, but several of the most important mechanisms remain incomplete. A short bridge has a clear stopping condition: either the benchmark survives stronger attacks and becomes more useful, or the attacks expose where the current idea fails.
 
 The value of the grant is therefore not "30 days to prove a theory." It is **30 days to make a falsifiable claim harder to fool**.
 
@@ -116,7 +118,9 @@ Funding does not purchase a preferred conclusion. Negative findings, failed hypo
 ## Current status
 
 - E007 executable baseline: **merged / CI-verified before merge**
-- 14 regression tests: **implemented**
+- baseline regression tests: **14 implemented**
+- KF-002 execute-first/surprise timing package: **merged / 7 additional timing tests / CI-verified before merge**
+- KF-002 claim status: **still OPEN pending quantified timing-sensitivity and stronger no-observation modeling**
 - public Manifund proposal: **not yet confirmed published at the time this copy was prepared**
 - bridge funding secured: **USD 0 / KRW 0**
 
