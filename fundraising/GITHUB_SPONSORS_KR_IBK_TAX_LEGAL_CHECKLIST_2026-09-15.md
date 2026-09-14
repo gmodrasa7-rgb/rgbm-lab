@@ -13,27 +13,49 @@ Do not publicly label the bank account as a Korean statutory `기부금품 전�
 - An existing personal IBK ordinary-deposit account has been designated in the banking app with the nickname `연구 지원` for this purpose.
 - The exact account number is intentionally **not stored in the repository**.
 - Historical inactivity by itself is not disqualifying.
-- The IBK customer-information screen currently shows the English-name field as the short value `LEP`. This should **not** be assumed to be a valid international-remittance beneficiary name for Stripe/GitHub Sponsors.
-- Before submitting bank details to Stripe, replace or confirm the IBK English customer/account-holder name as the full legal Romanized name used for KYC/international remittance, ideally matching the passport or other bank-accepted identity document exactly.
-- If IBK does not permit app-side editing or if the meaning of the English-name field is unclear, obtain explicit confirmation from IBK customer service or the account-maintaining branch of the exact `Beneficiary / Account Holder Name` to use for incoming international remittance.
+- The IBK customer-information screen currently shows the English-name field as the short value `LEP`.
+- Fresh IBK i-ONE bot guidance confirms that changing/newly registering the **bank customer-information English name requires the account holder to visit a nearby IBK branch in person with ID**; phone/internet/smart banking cannot perform this change.
+- Fresh IBK i-ONE bot guidance also states for incoming international remittance:
+  - Bank name: `Industrial Bank of Korea`;
+  - SWIFT/BIC: `IBKOKRSE` and `IBKOKRSEXXX` if 11 characters are requested;
+  - bank address: `79 EULJI-RO, JUNG-GU, SEOUL, SOUTH KOREA`;
+  - KRW or foreign-currency IBK account may receive remittance;
+  - the beneficiary English name must correspond to the account holder/recipient name.
+- Therefore **do not submit the Stripe bank details with `LEP` merely because that short value appears in the app**. Resolve the bank English-name record first.
 - Before submitting the account to Stripe/GitHub, verify that it is not transaction-suspended and that both incoming and outgoing domestic transfers work.
-- Bank interest/settlement entries appearing in history do not by themselves prove that ordinary transfer restrictions are absent.
 
 ## GitHub / Stripe facts
 - South Korea is a supported GitHub Sponsors payout region.
 - For individual sponsored developers, residence region and bank-account region must match.
 - GitHub uses Stripe to process Sponsored Developer payments; for South Korea the Stripe Recipient Agreement route applies rather than a normal standalone Korean Stripe merchant account.
 - GitHub requires W-8BEN from non-US individual sponsored developers before the profile can go live.
-- GitHub says it does not generally withhold tax from GitHub Sponsors payments; the sponsored developer is responsible for evaluating and paying taxes.
+- GitHub warns that identity information such as name/date of birth is difficult to update after Stripe Connect submission, so the English-name correction should happen **before** final bank/KYC submission.
+- GitHub says it does not generally withhold all local tax obligations for the developer; the sponsored developer remains responsible for evaluating and paying applicable taxes.
 - First developer payment is processed 60 days after the first sponsorship is initiated; later payouts follow the normal monthly schedule.
 
 ## IBK suitability
-- IBK's official SWIFT/BIC is `IBKOKRSE`; IBK's own overseas-remittance guide gives the 11-character form `IBKOKRSEXXX`.
+- IBK's official SWIFT/BIC is `IBKOKRSE`; IBK's own overseas-remittance guide and i-ONE bot give the 11-character form `IBKOKRSEXXX`.
 - A personal demand-deposit account is the simplest first receiving account while GitHub Sponsors is in the individual's personal name.
 - An IBK foreign-currency account exists and can be opened in i-ONE Bank, but it should not be used merely because the source amount is USD. GitHub's terms allow local-currency conversion. Use a USD foreign-currency account only if the live Stripe payout flow explicitly supports/requests that settlement type.
 - The beneficiary/account-holder name entered in Stripe must match the bank's accepted English customer/account-holder name for that account.
 - The banking-app nickname (`연구 지원`) is only an internal label and must never be entered as the Stripe beneficiary name.
 - IBK internet banking exposes `받은송금조회` and `타발(해외로부터) 송금 자동입금서비스 신청/해지`. These can be useful after payout setup, but do not enable them blindly: first ask IBK whether Stripe/GitHub Sponsors settlements arrive through a route to which that service applies.
+
+## Branch visit — exact task
+Bring a valid ID. A passport is recommended if available because it gives an authoritative Romanized spelling for overseas KYC/remittance.
+
+Tell the teller, in substance:
+
+> I will receive overseas payouts to this personal IBK account through Stripe for GitHub Sponsors. My IBK customer-information English name currently appears as `LEP`. Please change/register the bank customer English name used for international remittance to my full legal Romanized name as shown on my passport/accepted ID, and confirm the exact Beneficiary/Account Holder Name I should enter in Stripe. Please also confirm that this account can receive an incoming international payout using SWIFT/BIC `IBKOKRSEXXX`.
+
+Before leaving, verify:
+1. exact English spelling and name order recorded by IBK;
+2. that the same spelling is valid as `Beneficiary / Account Holder Name` for incoming remittance;
+3. SWIFT/BIC to use (`IBKOKRSEXXX` for an 11-character field);
+4. whether any additional branch/automatic-credit setting is required for this account;
+5. whether the bank expects any remittance-purpose explanation when the first Stripe/GitHub Sponsors payout arrives.
+
+Do not guess the name order. Use the final spelling/order IBK records after checking the identity document.
 
 ## Korean income-tax working classification
 Do not assume that the word `sponsorship`, `후원`, or `Pure Node` determines tax treatment.
@@ -73,32 +95,29 @@ Record separately:
 6. refund/chargeback if any;
 7. research/business expenses paid from the dedicated account.
 
-NTS has ruled for foreign-platform income that foreign-currency gross receipts should be converted using the applicable basic/recalculated exchange rate when the gross revenue becomes fixed. Preserve both GitHub/Stripe payout records and IBK statements.
+Preserve both GitHub/Stripe payout records and IBK statements.
 
 ## Donation Act fork
 GitHub Sponsors is **not automatically** a Korean Donation Act donation merely because it is called a sponsorship.
 
-The current Donation Act defines donation around public-interest transfer without consideration. If the sponsorship is truly no-consideration public solicitation for scientific advancement, the Donation Act route may become relevant; science promotion is among eligible public purposes. The current enforcement decree sets KRW 10,000,000 as the registration threshold for covered fundraising.
-
-If this legal characterization applies and intended/public solicitation reaches that scale, registration should be treated as a scale-transition requirement, not something to fix after the fact. The statutory registered-donation route has dedicated-account, ledger, receipt, use and disclosure duties.
+If the sponsorship is truly no-consideration public solicitation for scientific advancement, the Donation Act route may become relevant. If that characterization applies at scale, registration/compliance should be treated as a scale-transition requirement, not something to fix after the fact.
 
 Because the same cash flow could instead be classified as business sponsorship income depending on facts, get fact-specific guidance before publicly calling the campaign a statutory donation drive.
 
 ## Immediate user actions
-1. Keep the designated existing IBK personal ordinary-deposit account as the provisional GitHub Sponsors / research-support receipt account; no need to open another account merely for separation.
-2. Run a small domestic transfer **into** the account and a small transfer **out** of it. If either direction fails, resolve any dormant/transaction-stop restriction before entering it in Stripe.
-3. **Resolve the English-name gate before submitting Stripe bank details:** the app currently shows `LEP`, which is too ambiguous to trust as an international beneficiary name. Tap the IBK customer-information edit flow and, if permitted, replace it with the full legal Romanized name exactly matching the bank-accepted KYC identity spelling. If editing is unavailable or ambiguous, ask IBK for the exact beneficiary/account-holder English name for incoming international remittance.
-4. Confirm the exact English spelling/order to be used in Stripe and keep a screenshot or bank confirmation privately; do not store identity documents or account numbers in the repository.
-5. Use IBK SWIFT/BIC `IBKOKRSEXXX` in the 11-character Stripe field.
-6. Enter the confirmed beneficiary name + SWIFT/BIC + account number in Stripe; do not enter the account nickname.
-7. Finish Stripe identity/bank verification.
-8. Complete W-8BEN inside GitHub/Stripe. Do not share TIN/resident-registration/bank numbers in public chat or repository.
-9. Enable GitHub 2FA, complete Sponsors profile and tiers, then Request approval.
-10. Keep sponsor benefits non-controlling and non-commercial until Korean VAT classification is settled.
-11. Start a ledger from the first sponsorship even though first bank payout is delayed by the 60-day probation.
-12. Submit a fact-specific NTS inquiry covering: business-vs-other-income classification, business-registration timing and industry code, VAT treatment, and foreign-currency revenue recognition.
-13. Separately ask the relevant Gyeonggi-do/administrative authority whether this exact GitHub Sponsors structure is outside the Donation Act as business sponsorship income or, if treated as public donation solicitation, what registration path applies at KRW 10M+.
-14. If continuous sponsored research is confirmed as business activity, register a sole proprietorship within the required timing and then decide whether to keep the personal receipt account or move payouts to an IBK business account.
+1. Keep the designated existing IBK personal ordinary-deposit account as the provisional GitHub Sponsors / research-support receipt account.
+2. Run a small domestic transfer into and out of the account if not already confirmed.
+3. **Pause the Stripe bank-detail submission at the current screen. Do not enter `LEP` as the beneficiary name.**
+4. Visit a nearby IBK branch in person with ID; passport recommended if available.
+5. Change/register the IBK customer English name to the full legal Romanized identity spelling accepted by the bank and obtain the exact Beneficiary/Account Holder Name spelling/order.
+6. Confirm `IBKOKRSEXXX`, incoming-remittance capability, and whether any automatic-credit or remittance-purpose step is needed.
+7. Return to Stripe and enter the exact IBK-confirmed beneficiary name + `IBKOKRSEXXX` + the designated account number.
+8. Finish Stripe identity/bank verification only after the name is corrected.
+9. Complete W-8BEN inside GitHub/Stripe. Do not share TIN/resident-registration/bank numbers in public chat or repository.
+10. Enable GitHub 2FA, complete Sponsors profile and tiers, then Request approval.
+11. Keep sponsor benefits non-controlling and non-commercial until Korean VAT classification is settled.
+12. Start a ledger from the first sponsorship even though first bank payout is delayed by the 60-day probation.
+13. Submit fact-specific NTS/administrative inquiries for Korean income-tax, VAT, business-registration, and donation-solicitation classification as the campaign moves toward launch/scale.
 
 ## Do not do
 - do not mix family/personal spending directly into the receipt account before recording transfers;
