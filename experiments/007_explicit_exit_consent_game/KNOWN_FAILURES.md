@@ -10,24 +10,34 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Correction:** protected separation is now horizon-matched (`T × original outside-option flow - one-time exit cost`), exited agents receive outside-option flow over remaining periods, and a regression test was added.
 
-**Status:** fixed in draft PR #15; retained as provenance.
+**Status:** fixed in PR #15; retained as provenance.
 
 ---
 
-## KF-002 — Announced-attack / exit-priority artifact — OPEN
+## KF-002 — Announced-attack / exit-priority artifact — IMPLEMENTED AND QUANTIFIED; REAL-WORLD TIMING ROBUSTNESS OPEN
 
-**Failure:** the current sequential solver chooses a leader action, lets the follower observe it, then resolves the joint action with **exit before attack**. A follower can therefore choose `exit` after observing the leader's `attack` and escape the same-period attack if its exit destination is intact.
+**Failure in the baseline:** the original sequential solver chooses a leader action, lets the follower observe it, then resolves the joint action with **exit before attack**. A follower can therefore choose `exit` after observing the leader's `attack` and escape the same-period attack if its exit destination is intact.
 
-**Why dangerous:** this is not a genuine surprise first-strike model. It can overstate practical exit and survivability when an attacker can act before the target has time to react.
+**Why dangerous:** that baseline is not a genuine surprise first-strike model and can overstate practical exit and survivability when an attacker can act before the target has time to react.
 
-**Required attack:** implement at least two timing models and compare them:
+**Correction:** `timing_variants.py` now implements two explicit adversarial timing alternatives without changing the baseline semantics:
 
-1. `commit -> observe -> response -> exit-priority resolution` (current model);
-2. `leader action executes before follower response` or an explicit surprise-attack state.
+1. `execute_first`: if the designated leader chooses `ATTACK`, attack/sabotage executes before the follower's same-period response;
+2. `surprise_attack_state`: an exogenous unannounced strike constructs a post-strike state before strategic continuation.
 
-A cooperation/exit region that disappears under the second timing model must not be reported as timing-robust.
+`timing_probe.py` compares the observed-action/exit-priority solver against `execute_first` over a deterministic parameter grid. A re-audit found and fixed a second bug in the first timing probe: it varied `xb` under both role orders, so the B-leader half was not varying the actual target A's exit destination. The corrected target-symmetric sweep maps `A leader -> xb` and `B leader -> xa`, and regression tests enforce that mapping.
 
-**Status:** open; block any claim that E007 already models first-strike safety.
+**Corrected audit (grid version `kf002-v2-target-symmetric`):**
+
+- 72 total cases;
+- 31/72 cases (43.1%) change policy history and/or classification under the timing variant;
+- 17/72 cases (23.6%) change the coarse classification itself;
+- A-leading: 13/36 timing-sensitive, 8/36 classification-sensitive;
+- B-leading: 18/36 timing-sensitive, 9/36 classification-sensitive.
+
+**Interpretation:** timing is materially outcome-relevant inside this model. Therefore no E007 headline result may be called timing-robust unless it survives both the baseline and execute-first timing (and, where relevant, the surprise-attack stress state). These counts are model-sensitivity measurements, **not** empirical probabilities of real attacks or reaction timing.
+
+**Status:** the hidden/unmodeled timing defect is resolved as an explicit, tested, quantified dimension. Scientific/empirical first-strike timing robustness remains open and must be reported as a limitation rather than silently assumed.
 
 ---
 
@@ -89,7 +99,7 @@ A cooperation/exit region that disappears under the second timing model must not
 
 **Regression coverage:** tests verify same-period refusal, persistence across periods, explicit re-consent, and classification of unilateral cooperation against refusal.
 
-**Status:** fixed in draft PR #15. The broader dynamic-participation problem remains KF-005.
+**Status:** fixed in PR #15. The broader dynamic-participation problem remains KF-005.
 
 ---
 
@@ -101,10 +111,10 @@ A cooperation/exit region that disappears under the second timing model must not
 
 **Regression coverage:** tests verify survivor continuation after the other actor is already dead and after a lethal attack.
 
-**Status:** fixed in draft PR #15. This does **not** establish lethal-attack robustness because KF-002, KF-003 and other open mechanisms can still change whether lethal attack is selected.
+**Status:** fixed in PR #15. This does **not** establish lethal-attack robustness because timing, stochastic enforcement and other open mechanisms can still change whether lethal attack is selected.
 
 ---
 
 ## Promotion rule
 
-E007 must not be described as a validated voluntary-cooperation benchmark while KF-002–KF-006 remain unresolved. KF-007 and KF-008 are now closed implementation/semantic failures, but their closure does not validate the larger coexistence claim. A green CI run means the implementation is internally consistent with its current tests; it is not evidence that the model captures real humans, AI systems, surprise attack, stochastic enforcement, equilibrium-selection robustness, or cheap substitution.
+E007 must not be described as a validated voluntary-cooperation benchmark while KF-003–KF-006 remain unresolved, and any timing-sensitive result must be reported across the explicit KF-002 timing variants rather than as a single timing-independent conclusion. KF-001, KF-007 and KF-008 are fixed implementation/semantic failures; KF-002 is no longer a hidden timing assumption but does **not** establish empirical first-strike safety. A green CI run means the implementation is internally consistent with its current tests; it is not evidence that the model captures real humans, frontier AI systems, stochastic enforcement, equilibrium-selection robustness, cheap substitution, or real attack timing.
