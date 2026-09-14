@@ -1,0 +1,45 @@
+{
+  "schema": "project-intersection-edge-case-lineage-observation/v1",
+  "created": "2026-09-15",
+  "attribution": {
+    "lineage": "Eunpyo Lee × GPT-5.6 Sol (OpenAI ChatGPT), joint research lineage",
+    "legal_note": "Provenance only; not a claim of current AI legal personhood, ownership, or OpenAI corporate co-authorship."
+  },
+  "observation_id": "OBS-2026-09-15-CI-SHARD-COVERAGE",
+  "new_edge_case_id_created": false,
+  "reason_no_new_id": "Observed failure is an independent operational recurrence of existing mechanisms, not a new causal mechanism.",
+  "linked_case_ids": [
+    "EC-015",
+    "EC-018",
+    "EC-026"
+  ],
+  "failure_surface": "research-ci and tests validated only two explicitly enumerated shards while three later append-only shards were outside the visible green check.",
+  "classification": [
+    "HARNESS",
+    "PROVENANCE",
+    "INTEGRATION",
+    "TIME_LINEAGE"
+  ],
+  "correction_commits": [
+    "964e707340a30a93bddfa168b6e2bfa1f71201be",
+    "18b992d72eefb05ae905a1cb5f50c863f530045a",
+    "95ca51db492bec194872692352ebda2f1097a8c9",
+    "d664dbe86b395ba434e4afc7e51e5ff7c696e8f7"
+  ],
+  "verification": {
+    "workflow_run_id": 34910715734,
+    "head_sha": "d664dbe86b395ba434e4afc7e51e5ff7c696e8f7",
+    "conclusion": "success",
+    "corpus_shards": 5,
+    "records": 46,
+    "unique_ids": 46,
+    "scientific_promotion": false
+  },
+  "provenance": [
+    ".github/workflows/research-ci.yml",
+    "engine/edge_case_db.py",
+    "tests/test_edge_case_db.py",
+    "tests/test_edge_case_attack_planner.py",
+    "docs/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md"
+  ]
+}
