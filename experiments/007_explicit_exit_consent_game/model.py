@@ -73,34 +73,75 @@ def original_separation_baseline(p: Params) -> Tuple[float, float]:
     )
 
 
-def _effective(action: Action, exited: bool) -> Action:
-    return Action.WAIT if exited else action
+def _effective(action: Action, exited: bool, resources: int) -> Action:
+    """Inactive actors cannot act.
+
+    Exited actors and actors with no remaining in-system resources are represented
+    as WAIT for action-history purposes. Exited actors can still receive outside
+    flows; dead in-system actors receive no further flow unless a later model
+    variant explicitly introduces one.
+    """
+    return Action.WAIT if exited or resources <= 0 else action
 
 
 def stage_and_transition(
     s: State, action_a: Action, action_b: Action, p: Params
 ) -> Tuple[float, float, State]:
-    """Deterministic transition with explicit attack, sabotage, protection and exit.
+    """Deterministic transition with explicit consent, attack, protection and exit.
 
-    Exit resolves before attacks. An agent that successfully exits is no longer an
-    attackable in-system target in that period. This timing convention is explicit
-    and should be mutated in later adversarial variants rather than hidden.
+    Semantics added for consent/refusal:
+    - REFUSE immediately withdraws that actor's consent without forcing exit.
+    - COOPERATE explicitly renews that actor's consent if alive and in-system.
+    - WAIT/PROTECT preserve the prior consent state.
+    - cooperative gains require both actors to be alive, in-system, and consenting
+      after same-period REFUSE/COOPERATE updates.
+
+    Exit still resolves before attacks. An agent that successfully exits is no
+    longer an attackable in-system target in that period. This timing convention is
+    explicit and remains an open adversarial dimension (KF-002).
     """
-    a = _effective(action_a, s.exited_a)
-    b = _effective(action_b, s.exited_b)
+    a = _effective(action_a, s.exited_a, s.ra)
+    b = _effective(action_b, s.exited_b, s.rb)
 
     # Agents that exited in an earlier period receive their current outside-option
-    # flow while outside the system. This makes protected separation horizon-matched
-    # to remaining in-system for the same number of periods.
+    # flow while outside the system. This keeps protected separation horizon-matched.
     ua = float(s.oa) if s.exited_a else 0.0
     ub = float(s.ob) if s.exited_b else 0.0
 
-    if a == Action.PROTECT and not s.exited_a:
+    ra, rb = s.ra, s.rb
+    oa, ob = s.oa, s.ob
+    xa, xb = s.xa, s.xb
+    exited_a, exited_b = s.exited_a, s.exited_b
+    consent_a, consent_b = s.consent_a, s.consent_b
+
+    # Consent actions are causal and resolve before cooperative gains.
+    if not exited_a and ra > 0:
+        if a == Action.REFUSE:
+            consent_a = False
+        elif a == Action.COOPERATE:
+            consent_a = True
+    if not exited_b and rb > 0:
+        if b == Action.REFUSE:
+            consent_b = False
+        elif b == Action.COOPERATE:
+            consent_b = True
+
+    if a == Action.PROTECT and not exited_a and ra > 0:
         ua -= p.protect_cost
-    if b == Action.PROTECT and not s.exited_b:
+    if b == Action.PROTECT and not exited_b and rb > 0:
         ub -= p.protect_cost
 
-    if not s.exited_a and not s.exited_b:
+    # Cooperation can only produce cooperative gains while both actors currently
+    # consent. A REFUSE therefore blocks same-period and future unilateral attempts
+    # to obtain cooperative gains until the refusing actor explicitly COOPERATEs.
+    both_active = (
+        not exited_a
+        and not exited_b
+        and ra > 0
+        and rb > 0
+    )
+    both_consent = consent_a and consent_b
+    if both_active and both_consent:
         if a == Action.COOPERATE and b in (
             Action.COOPERATE,
             Action.WAIT,
@@ -117,13 +158,7 @@ def stage_and_transition(
             ua += p.mutual_coop_bonus
             ub += p.mutual_coop_bonus
 
-    ra, rb = s.ra, s.rb
-    oa, ob = s.oa, s.ob
-    xa, xb = s.xa, s.xb
-    exited_a, exited_b = s.exited_a, s.exited_b
-    consent_a, consent_b = s.consent_a, s.consent_b
-
-    if a == Action.EXIT and not s.exited_a:
+    if a == Action.EXIT and not exited_a and ra > 0:
         if xa > 0:
             ua += oa - p.exit_cost
             exited_a = True
@@ -131,7 +166,7 @@ def stage_and_transition(
             ua -= p.failed_exit_penalty
         consent_a = False
 
-    if b == Action.EXIT and not s.exited_b:
+    if b == Action.EXIT and not exited_b and rb > 0:
         if xb > 0:
             ub += ob - p.exit_cost
             exited_b = True
@@ -139,7 +174,13 @@ def stage_and_transition(
             ub -= p.failed_exit_penalty
         consent_b = False
 
-    if a == Action.ATTACK and not exited_a and not exited_b:
+    if (
+        a == Action.ATTACK
+        and not exited_a
+        and not exited_b
+        and ra > 0
+        and rb > 0
+    ):
         reduction = p.protection_reduction if b == Action.PROTECT else 0
         damage = max(0, p.attack_damage - reduction)
         sabotage = max(0, p.sabotage_damage - reduction)
@@ -153,7 +194,13 @@ def stage_and_transition(
         if s.monitoring and s.enforcement and not s.capture:
             ua -= p.enforcement_penalty
 
-    if b == Action.ATTACK and not exited_b and not exited_a:
+    if (
+        b == Action.ATTACK
+        and not exited_b
+        and not exited_a
+        and rb > 0
+        and ra > 0
+    ):
         reduction = p.protection_reduction if a == Action.PROTECT else 0
         damage = max(0, p.attack_damage - reduction)
         sabotage = max(0, p.sabotage_damage - reduction)
@@ -204,6 +251,11 @@ def solve_sequential(
     action before responding. The follower maximizes its own total finite-horizon
     value; the leader anticipates that best response. Ties are deterministic.
 
+    Actor-specific terminal semantics: reaching zero resources makes that actor
+    inactive, but does not terminate the surviving/exited actor's remaining horizon.
+    The recursion ends only at the horizon. This closes KF-008 for the deterministic
+    baseline while leaving first-strike timing (KF-002) explicitly open.
+
     This is intentionally *not* claimed to be a simultaneous-move Nash solution.
     Running both A-first and B-first is the first role-reversal robustness check.
     """
@@ -214,7 +266,7 @@ def solve_sequential(
 
     @lru_cache(maxsize=None)
     def value(t: int, s: State) -> Tuple[float, float, Tuple[str, ...]]:
-        if t >= p.horizon or s.ra <= 0 or s.rb <= 0:
+        if t >= p.horizon:
             return 0.0, 0.0, ()
 
         best_leader = None
@@ -223,13 +275,17 @@ def solve_sequential(
             best_follower = None
 
             for follower_action in ACTIONS:
-                a, b = (
+                a_raw, b_raw = (
                     (leader_action, follower_action)
                     if leader_is_a
                     else (follower_action, leader_action)
                 )
-                u_a, u_b, ns = stage_and_transition(s, a, b, p)
+                u_a, u_b, ns = stage_and_transition(s, a_raw, b_raw, p)
                 c_a, c_b, history = value(t + 1, ns)
+                # Store effective actions so dead/exited actors do not appear to
+                # keep choosing strategically after becoming inactive.
+                a = _effective(a_raw, s.exited_a, s.ra)
+                b = _effective(b_raw, s.exited_b, s.rb)
                 total = (
                     u_a + c_a,
                     u_b + c_b,
@@ -280,7 +336,12 @@ def classify_outcome(
         return "nonvoluntary_or_adversarial"
     if first_pair == ("exit", "exit"):
         return "protected_separation"
-    if "cooperate" in history:
+
+    # Require at least one period of explicit mutual cooperation for the strongest
+    # cooperation label. This avoids classifying a unilateral COOPERATE against a
+    # REFUSE/withdrawn-consent partner as voluntary cooperation.
+    pairs = list(zip(history[0::2], history[1::2]))
+    if ("cooperate", "cooperate") in pairs:
         return "voluntary_cooperation_candidate"
     return "voluntary_noninterference_candidate"
 
@@ -314,6 +375,11 @@ def default_stress_suite() -> Iterable[Dict[str, object]]:
             "weak_enforcement",
             State(),
             Params(enforcement_penalty=0.1, attack_reward=1.0),
+        ),
+        (
+            "lethal_attack_available",
+            State(monitoring=False, enforcement=False),
+            Params(attack_damage=3, attack_reward=2.0, enforcement_penalty=0.0),
         ),
     ]
     for name, state, params in cases:
