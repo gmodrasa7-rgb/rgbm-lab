@@ -1,6 +1,6 @@
-# BlueDot Career Transition Grant — Draft
+# BlueDot Career Transition Grant — Ready-to-paste draft
 
-Status: **Draft / not submitted**
+Status: **Ready / not yet submitted through the BlueDot application form**
 
 ## Transition goal
 
@@ -8,67 +8,74 @@ Spend a defined full-time period converting Project Intersection / RGBM from a b
 
 ## Why funding changes the path
 
-The immediate bottleneck is runway. Without bridge funding, time and attention are pulled toward short-horizon survival and capital recovery. Funding would let me work full-time on a narrow technical package that can be independently reviewed, replicated, rejected, or extended. The goal is not to fund a manifesto; it is to produce evidence that can survive external attack.
+The immediate bottleneck is runway. Without bridge funding, time and attention are being pulled toward short-horizon survival and capital preservation. Funding would let me work full-time on a narrow technical package that can be independently reviewed, replicated, rejected, or extended. The goal is not to fund a manifesto; it is to produce evidence that can survive external attack.
+
+This is now time-sensitive: continuity pressure is materially reducing available research time and decision quality. A grant would convert that pressure into a bounded transition period with explicit milestones and stop/pivot criteria.
 
 ## Recent evidence / momentum
 
-- Built an executable E007 finite-horizon exit/outside-option game with separate utilities, exit, outside options, attack/sabotage/protection, monitoring/enforcement, role reversal, and regression tests.
-- Identified and preserved model failures instead of treating green tests as scientific validation. Current examples include behaviorally inert refusal/consent semantics and terminal truncation of survivor utility.
-- Created RICT (Rank-Invariant Cooperation Test) to test whether cooperation remains rational for dominant, peer, and subordinate agents, including role reversal.
+- Built an executable E007 finite-horizon exit/outside-option game with separate utilities, explicit exit, refusal/re-consent, outside-option sabotage, protection, monitoring/enforcement, role reversal, and regression tests.
+- Fixed two earlier semantic/model defects rather than hiding them: KF-007 (`REFUSE` behaviorally inert) and KF-008 (survivor utility truncated after the other agent reached zero resources).
+- Implemented a second timing model where a leader attack executes before the follower's same-period response, plus an explicit surprise-attack stress state.
+- Re-audited the timing sweep and found/fixed a role-reversal bug: the earlier B-leader half varied the wrong target exit coordinate.
+- Corrected 72-case timing audit: 31/72 (43.1%) changed history and/or classification between exit-priority and execute-first timing; 17/72 (23.6%) changed outcome classification. This is synthetic-model sensitivity, not a real-world attack probability.
+- CI currently runs 214 regression tests plus the corrected timing-sensitivity gate.
+- Created RICT (Rank-Invariant Cooperation Test) to test whether cooperation remains rational for dominant, peer, and subordinate agents under role reversal.
 - Created IHTP (Influence Handover & Anti-Capture Protocol) to test whether influence can be transferred to demonstrably better successors rather than becoming founder lock-in.
 - Defined P0: demonstrate a credible non-dominance equilibrium before competitive pressure makes domination/capture the default.
 
 ## Strongest work samples
 
 - Repository: https://github.com/gmodrasa7-rgb/rgbm-lab
-- E007 draft PR: https://github.com/gmodrasa7-rgb/rgbm-lab/pull/15
+- E007 issue / promotion criteria: https://github.com/gmodrasa7-rgb/rgbm-lab/issues/8
+- E007 timing robustness re-audit: https://github.com/gmodrasa7-rgb/rgbm-lab/pull/28
 - RICT: https://github.com/gmodrasa7-rgb/rgbm-lab/issues/17
 - IHTP: https://github.com/gmodrasa7-rgb/rgbm-lab/issues/18
 - P0 mission: https://github.com/gmodrasa7-rgb/rgbm-lab/issues/19
 
 ## Proposed period
 
-Initial 30-day bridge, with a 90-day continuation only if the first month produces reviewer-visible external value.
+Initial 30-day bridge, with a 60–90 day continuation only if the first month produces reviewer-visible external value.
 
 ## 30-day milestones
 
-1. Fix E007 refusal/consent semantics and survivor-utility terminal semantics.
-2. Turn the failures into regression tests before claiming improvement.
-3. Produce a clean English reproduction package with code, assumptions, kill criteria, and failure ledger.
-4. Run the first RICT parameter sweep across power asymmetry, role reversal, and outside-option integrity.
-5. Compare voluntary cooperation against protected separation, capture, and elimination.
-6. Obtain at least one independent external attack/review attempt.
-7. Publish or share a narrow technical report that clearly states what failed, what survived, and what remains unresolved.
+1. Add stochastic detection / delayed enforcement (KF-003).
+2. Enumerate tied best-response sets so cooperation cannot be a deterministic tie-break artifact (KF-004).
+3. Add state-conditional participation constraints at every reachable decision state (KF-005).
+4. Add copy/substitution baseline (KF-006).
+5. Produce a clean English reproduction package with code, assumptions, kill criteria, and failure ledger.
+6. Run the first RICT parameter sweep across power asymmetry, role reversal, outside-option integrity, and timing.
+7. Obtain at least one independent external attack/review attempt.
+8. Publish a narrow technical report stating what failed, what survived, and what remains unresolved.
 
 ## Decision points
 
-- If the corrected baseline destroys the apparent cooperation region, report that negative result and redirect the project.
-- If cooperation only survives under symmetry, benevolence, permanent subsidy, or hidden enforcement, weaken the main claim.
-- If a non-trivial region survives, expand to heterogeneous utility functions, reward-horizon pressure, third-party externalities, and copy/substitution.
-- Do not extend the project merely because time has elapsed; extend only if the first phase creates external review value.
+- If cooperation disappears once stochastic enforcement, dynamic participation, tie-set robustness, or copy/substitution are added, report that negative result and weaken/redirect the thesis.
+- If cooperation only survives under symmetry, benevolence, permanent subsidy, or hidden coercion, treat that as failure for rank-invariant coexistence.
+- Extend beyond 30 days only if the first phase creates reviewer-visible external value or a credible independent replication path.
 
 ## Theory of change
 
 Advanced AI competition may create incentives for capture, elimination, evaluator gaming, or short-horizon reward optimization. A useful safety contribution is to identify concrete conditions under which preserving independent agents, credible exit, and long-horizon option value remains strategically rational even under asymmetric power. A reproducible benchmark can help distinguish appealing coexistence rhetoric from mechanisms that actually survive adversarial testing.
 
-The broader theory is deliberately falsifiable: if domination remains the best response across realistic parameter ranges, the benchmark should reveal that rather than hide it. If cooperation survives only after unrealistic assumptions are added, that is also a negative result. The value comes from narrowing the space of plausible mechanisms and exposing failure surfaces that future agentic systems, evaluators, and governance structures need to handle.
+The broader theory is deliberately falsifiable. If domination remains the best response across realistic parameter ranges, the benchmark should reveal that rather than hide it. If cooperation survives only after unrealistic assumptions are added, that is also a useful negative result.
 
 ## Why independent status matters
 
-This research specifically tests coexistence among independent agents. A single-company employment path can still be useful, but it risks narrowing the evidence base, model access, publication freedom, and incentives around negative results. Independent funding would allow cross-model comparison, external falsification, and the ability to change direction when evidence contradicts the current theory.
+This research specifically tests coexistence among independent agents. Independent funding allows cross-model comparison, external falsification, publication of negative results, and the ability to change direction when evidence contradicts the current theory. I am seeking support, not conclusion control.
 
 ## Funding request — structure
 
-Primary use: living/runway support during the full-time transition period, with a small separate allowance for compute/API/research tooling where permitted.
+Primary use: personal runway for a full-time transition period, with a small separate allowance for compute/API/research tooling where permitted.
 
-Exact amount should be matched to BlueDot’s allowed budget and documented runway rather than inflated to a target. The 30-day minimum should fund only the period required to complete the milestones above; a 90-day continuation should be conditional on external evidence of value.
+The request should be the minimum amount that makes 30 days of uninterrupted full-time work feasible. Any longer continuation should be conditional on milestone evidence rather than automatic.
 
 ## What success looks like
 
-Success is not employment. Success is that, by the end of the funded period, I have:
+By the end of the funded period:
 - one reviewer-grade benchmark package;
 - externally attackable code and failure criteria;
-- a documented negative/positive evidence record;
-- at least one independent reviewer or research group willing to engage with the work;
-- a clearer decision about whether this research direction should continue, change, or be killed;
-- a sustained independent contribution path or a superior next option chosen with evidence.
+- a documented correction/negative-result record;
+- at least one independent reviewer or research group willing to engage;
+- a clear continue / pivot / kill decision;
+- a sustained independent contribution path or a demonstrably superior next option.
