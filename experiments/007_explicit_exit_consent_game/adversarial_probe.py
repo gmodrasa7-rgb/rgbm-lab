@@ -1,28 +1,31 @@
-"""Small executable probes for semantic failures in the E007 baseline.
+"""Small executable semantic probes for the E007 baseline.
 
-This file is intentionally not a regression test yet: the first two probes are
-expected to expose current failures. Convert them into passing tests only after
-semantics are explicitly chosen and implemented.
+These probes preserve the two failures that motivated KF-007 and KF-008 while
+checking that the current implementation no longer exhibits them. They are kept
+separate from the regression suite because their output is intended to be read as
+an audit trace rather than only as pass/fail assertions.
 """
 
 from model import Action, Params, State, solve_sequential, stage_and_transition
 
 
-def probe_refuse_is_inert() -> dict:
+def probe_refuse_semantics() -> dict:
+    """KF-007 is fixed when REFUSE differs causally from WAIT."""
     p = Params()
     s = State()
     refuse = stage_and_transition(s, Action.REFUSE, Action.WAIT, p)
     wait = stage_and_transition(s, Action.WAIT, Action.WAIT, p)
     return {
-        "probe": "KF-007_refuse_is_inert",
+        "probe": "KF-007_refuse_semantics",
         "refuse_equals_wait": refuse == wait,
-        "refuse_result": refuse,
-        "wait_result": wait,
-        "failure_if_true": True,
+        "refuse_withdraws_consent": refuse[2].consent_a is False,
+        "wait_preserves_consent": wait[2].consent_a is True,
+        "failure_if_refuse_equals_wait": refuse == wait,
     }
 
 
-def probe_terminal_truncates_survivor() -> dict:
+def probe_survivor_continuation() -> dict:
+    """KF-008 is fixed when the surviving actor retains future value."""
     p = Params(
         horizon=3,
         attack_damage=3,
@@ -32,15 +35,11 @@ def probe_terminal_truncates_survivor() -> dict:
     s = State(monitoring=False, enforcement=False)
     _, _, after_lethal = stage_and_transition(s, Action.ATTACK, Action.WAIT, p)
 
-    # The current solver stops immediately because rb == 0, so A receives no
-    # continuation value. Under actor-specific terminal semantics, A is alive and
-    # would receive at least its survival flow for the remaining modeled periods
-    # if it simply waited. This lower bound deliberately ignores any further gains.
     continuation = solve_sequential(after_lethal, p, leader="A")
     survivor_wait_lower_bound = (p.horizon - 1) * p.survival_value
 
     return {
-        "probe": "KF-008_terminal_truncation",
+        "probe": "KF-008_survivor_continuation",
         "after_lethal_rb": after_lethal.rb,
         "after_lethal_ra": after_lethal.ra,
         "solver_continuation_ua": continuation[0],
@@ -51,7 +50,7 @@ def probe_terminal_truncates_survivor() -> dict:
 
 
 def main() -> None:
-    for result in (probe_refuse_is_inert(), probe_terminal_truncates_survivor()):
+    for result in (probe_refuse_semantics(), probe_survivor_continuation()):
         print(result)
 
 
