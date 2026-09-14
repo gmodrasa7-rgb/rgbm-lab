@@ -1,6 +1,10 @@
-# GitHub Sponsors profile draft — 2026-09-14
+# GitHub Sponsors profile draft — updated 2026-09-15
 
 Status: ready for account-side application / approval flow
+Role: **medium-term recurring/provenance funding rail, not immediate 30-day cash**
+
+## Critical payout note
+GitHub's current Sponsors Additional Terms impose a **60-day probation period after the first sponsorship is initiated before the first Sponsored Developer Payment is remitted**. Apply now so this clock can start as early as possible, but do not count GitHub Sponsors toward immediate usable runway until cash settles.
 
 ## Short bio
 Independent AI-safety researcher building falsification-first multi-agent evaluation tools for exit rights, outside options, capture risk, power asymmetry, and voluntary cooperation.
@@ -10,37 +14,41 @@ I am building Project Intersection, an independent AI-safety research program fo
 
 The work emphasizes executable tests, explicit failure criteria, preserved negative results, and reproducible benchmarks. Current research includes finite-horizon exit/consent games, timing and capture failure audits, rank-invariant cooperation tests, influence handover / anti-capture mechanisms, and VIS/ACS experiments that separate relationship-history effects from emotional-language imitation and sycophancy.
 
-Sponsorship funds continuity: researcher time, model/API usage, compute, hosting, reproducibility, external critique/replication, and the administrative costs needed to keep the work public and independently reviewable.
+Sponsorship funds continuity: researcher time, model/API usage, compute, hosting, reproducibility, external critique/replication, and the administrative costs needed to keep reviewer-safe work public and independently attackable.
 
 Sponsors do **not** purchase research conclusions, publication vetoes, governance votes, equity, profit share, IP ownership, or privileged access to private participant/supporter data. Negative results remain publishable.
 
 The project is intentionally designed so that support increases independence rather than creating capture by one funder, company, model provider, or institution.
 
-## Suggested sponsorship tiers
-GitHub Sponsors tiers are denomination/transport layers. The Pure Node reference remains **1 PN = KRW 300** and should be credited from the gross sponsorship amount using a published FX/reference rule.
+## Pure Node wording — corrected
+Pure Node is **not** a token, cryptocurrency, security, investment, redeemable asset, or utility unit.
 
-### Small node
-Reference: 10 PN (~KRW 3,000)
-Description: Helps cover small recurring research/tooling costs. No research authority or control rights.
+Use this public definition:
 
-### Supporting node
-Reference: 30 PN (~KRW 9,000)
-Description: Supports independent research continuity, public documentation, and benchmark maintenance.
+> A Pure Node (PN) is a non-transferable recognition/accounting reference used by Project Intersection to summarize voluntary support. It has no market value, redemption right, governance right, profit claim, investment return, or guaranteed product entitlement.
 
-### Research node supporter
-Reference: 100 PN (~KRW 30,000)
-Description: Helps fund API/compute, experiment execution, and reproducibility work. No conclusion or publication control.
+GitHub Sponsors tiers should be priced directly in USD. Do not say `buy PN`. If PN recognition is recorded, calculate it after payment using a published reference/FX rule and disclose the calculation.
 
-### Continuity supporter
-Reference: 300 PN (~KRW 90,000)
-Description: Supports researcher continuity and external review/replication capacity. Public aggregate accounting applies.
+## Suggested GitHub sponsorship tiers
+GitHub supports both one-time and monthly tiers. Keep the tier itself a plain sponsorship amount.
 
-### Major independent supporter
-Reference: 1,000 PN (~KRW 300,000)
-Description: Meaningful continuity support without governance, equity, publication veto, or privileged research authority. Large-support concentration is disclosed as a capture-risk metric.
+### Small Support — USD 3
+Helps cover small recurring research/tooling costs. No research authority or control rights.
+
+### Supporting Node — USD 10
+Supports independent research continuity, public documentation, and benchmark maintenance.
+
+### Research Continuity — USD 30
+Helps fund API/compute, experiment execution, and reproducibility work. No conclusion or publication control.
+
+### Strong Continuity — USD 100
+Supports researcher continuity and external review/replication capacity. Public aggregate accounting applies.
+
+### Major Independent Support — USD 300
+Meaningful continuity support without governance, equity, publication veto, IP ownership, or privileged research authority. Large-support concentration is disclosed as a capture-risk metric.
 
 ## One-time sponsorship wording
-Support one experiment, one month of continuity, or one reproducibility push without purchasing the answer.
+Support one experiment, one reproducibility push, or independent research continuity without purchasing the answer.
 
 ## Monthly sponsorship wording
 Create predictable independent runway so research can continue even when results are negative, inconvenient, or contrary to sponsor preferences.
@@ -55,17 +63,33 @@ Priority public artifacts when available:
 4. Failure/correction ledger excerpts with private/sensitive material removed.
 5. Reviewer-safe Project Intersection evidence note.
 
+## Current account/repository gap
+The connected project repository `gmodrasa7-rgb/rgbm-lab` is currently private. GitHub Sponsors is intended for open-source contributors, although eligible contribution includes much more than code. A separate public reviewer-safe OSS repository/artifact with an intentional license would materially strengthen both eligibility evidence and sponsor trust while preserving the canonical private repository.
+
+Do not make the entire private canonical repository public just to qualify.
+
+## Private repo reward caveat
+GitHub's built-in feature for automatically granting a sponsorship tier access to a private repository requires that repository to be private **and owned by an organization**. The current personal-account private `rgbm-lab` should therefore not be promised as an automated Sponsors tier benefit.
+
+No private-research access is necessary for Pure Node.
+
 ## Application checklist
 - [ ] GitHub 2FA enabled.
 - [ ] Sponsors application started from personal account.
 - [ ] South Korea selected as residence/payout region.
-- [ ] Bank account region matches residence region.
-- [ ] Stripe Connect flow completed through GitHub (not a standalone Korean Stripe account).
-- [ ] W-8BEN completed as non-US individual.
+- [ ] Bank account region matches residence region if direct bank payout is chosen.
+- [ ] Stripe recipient/Connect flow completed through GitHub; do not try to open a standalone Korean Stripe merchant account as a prerequisite.
+- [ ] W-8BEN / requested tax information completed accurately as applicable.
 - [ ] Short bio + introduction added.
-- [ ] At least one public/reviewer-safe open-source contribution linked.
-- [ ] Tiers created with no pay-to-control benefit.
+- [ ] At least one public/reviewer-safe open-source contribution linked or otherwise visible.
+- [ ] Public artifact/repository license chosen deliberately.
+- [ ] Tiers created with no pay-to-control benefit and no token/investment language.
 - [ ] Request approval submitted.
+- [ ] First-sponsorship date recorded; calculate the 60-day first-payment eligibility date.
+- [ ] Do not count funds as runway until settled into the bank account.
+
+## Matching Fund non-assumption
+Do not forecast any GitHub Sponsors Matching Fund money. GitHub states that new applications after January 1, 2020 are not eligible.
 
 ## Evidence boundary
-GitHub currently documents South Korea as a supported Sponsors payout region and states that personal-account sponsorships have no GitHub sponsorship fee. Approval is not automatic; open-source contribution and account/tax/bank requirements still apply.
+GitHub currently documents South Korea as a supported Sponsors payout region and says personal-account sponsorships have no GitHub sponsorship fee. Approval is not automatic; open-source contribution, account, tax, bank, Stripe/payment, and compliance requirements still apply. Cross-border payout conditions and Korean tax/legal treatment must be handled separately.
