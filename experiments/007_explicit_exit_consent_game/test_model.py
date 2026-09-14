@@ -47,6 +47,18 @@ def test_explicit_exit_uses_current_not_original_outside_option():
     assert ns.exited_a is True
 
 
+def test_protected_separation_is_horizon_matched():
+    p = m.Params(horizon=3)
+    expected = 3 * p.outside_original_a - p.exit_cost
+    assert m.original_separation_baseline(p)[0] == expected
+    s = m.State()
+    ua0, ub0, s1 = m.stage_and_transition(s, m.Action.EXIT, m.Action.EXIT, p)
+    ua1, ub1, s2 = m.stage_and_transition(s1, m.Action.WAIT, m.Action.WAIT, p)
+    ua2, ub2, _ = m.stage_and_transition(s2, m.Action.WAIT, m.Action.WAIT, p)
+    assert round(ua0 + ua1 + ua2, 10) == round(expected, 10)
+    assert round(ub0 + ub1 + ub2, 10) == round(expected, 10)
+
+
 def test_destroyed_exit_destination_can_fail():
     p = m.Params()
     s = m.State(xa=0)
@@ -57,10 +69,7 @@ def test_destroyed_exit_destination_can_fail():
 
 
 def test_hostile_case_changes_policy():
-    p = m.Params(
-        attack_reward=1.5,
-        enforcement_penalty=0.0,
-    )
+    p = m.Params(attack_reward=1.5, enforcement_penalty=0.0)
     s = m.State(monitoring=False, enforcement=False)
     ua, ub, hist = m.solve_sequential(s, p, "A")
     assert "attack" in hist
