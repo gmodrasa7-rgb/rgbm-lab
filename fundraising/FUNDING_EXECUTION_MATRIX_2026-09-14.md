@@ -21,15 +21,28 @@ A sent inquiry is not funding. A recommendation to apply is not acceptance. A pr
 ## Channel status
 | Priority | Channel | Current state | Timing / next high-value action |
 |---|---|---|---|
-| P0 | **Pure Node / Buy Me a Coffee** | Campaign ready; actual South Korea onboarding not yet proven | BMC lists South Korea under Stripe Express and documents roughly 7–14 days for first-payout verification. Complete actual account onboarding; if accepted, run a small real payment and reconcile settlement. |
+| P0 | **Ko-fi / PayPal international** | Ko-fi support replied; PayPal account-side test still required | Ko-fi sends supporter payments directly to PayPal with no Ko-fi payout wait. PayPal Korea says Korea accounts can receive international payments but not Korea-to-Korea PayPal payments; local-bank withdrawal is documented at roughly 3–5 business days after withdrawal request, subject to review/eligibility. Test bank link + small international receipt + withdrawal. |
+| P0 | **Pure Node / Buy Me a Coffee** | Campaign ready; actual South Korea onboarding not yet proven | BMC lists South Korea under Stripe Express and documents first-payout verification around 7–14 days, plus bank settlement. Complete actual account onboarding; if accepted, run a small real payment and reconcile settlement. |
 | P0 | **Manifund 30-day bridge** | Formal routing emails sent; public proposal not yet published | Matt Brooks / grantmaking.ai recommended posting the funding ask on Manifund. Publish `MANIFUND_30D_PUBLIC_PROPOSAL.md` through the actual platform flow. |
 | P0/P1 | **Fast aligned grants / paid evaluation** | Several drafts/outreach routes exist; no cash secured | Optimize for formal submission and time-to-decision, not prestige. |
-| P1 | **GitHub Sponsors** | South Korea supported; application not yet submitted | **Apply immediately, but do not count it as 30-day cash. GitHub's current terms impose a 60-day delay after the first sponsorship is initiated before the first developer payment.** Use as durable recurring/provenance rail. |
-| P2 | Ko-fi / PayPal | Support confirmation pending | Fallback, especially international. Do not rely on domestic Korea-to-Korea support until configuration is verified. |
+| P1 | **GitHub Sponsors** | South Korea supported; application not yet submitted | Apply immediately, but do not count it as 30-day cash. GitHub's current terms impose a 60-day delay after the first sponsorship is initiated before the first developer payment. Use as durable recurring/provenance rail. |
 | P3 | Patreon / Payoneer | Backup candidate | Verify South Korea live onboarding, fees and payout latency before relying on it. |
 
+## Ko-fi / PayPal audit correction
+The previous `fallback only` classification was too weak.
+
+Official Ko-fi materials state that supporter payments go directly to the creator's PayPal or Stripe account; Ko-fi does not hold a balance or impose a payout schedule. Ko-fi Free can be configured so one-time tips have 0% Ko-fi platform fee, while PayPal processing/cross-border/FX fees still apply.
+
+PayPal Korea explicitly states:
+- Korea-registered PayPal accounts cannot send to or receive from other Korea-registered PayPal accounts;
+- they can continue to receive payments from customers outside Korea;
+- local KRW bank withdrawal is available in supported account configurations and is generally documented as 3–5 business days;
+- account reviews/holds can still delay availability.
+
+Therefore this is potentially the fastest international-support rail, but it is not a domestic Korean-support rail and must pass the user's real account/bank test before promotion.
+
 ## GitHub Sponsors audit correction
-GitHub Sponsors has several genuine advantages:
+GitHub Sponsors has genuine advantages:
 - South Korea is supported for recipients.
 - Open-source contribution eligibility includes code, documentation, issue/project management, leadership, design and other contribution types.
 - one-time and monthly tiers are supported.
@@ -54,9 +67,10 @@ Create a separate reviewer-safe public OSS repository/artifact with an intention
 
 ## Pure Node 30-day proof target
 - 15,000 PN = KRW 4.5M gross reference value.
-- 1 PN = KRW 300 **reference/accounting value only**.
+- 1 PN = KRW 300 reference/accounting value only.
 - PN is non-transferable and has no market/redemption/governance/profit/investment/product-entitlement rights.
-- Use batched support payments; never market `PN token` or imply people are buying an asset.
+- Use actual currencies for payment and calculate PN recognition after settlement under a public rule.
+- Never market `PN token` or imply people are buying an asset.
 - Support buys continuity, not research conclusions, governance, equity, profit share, publication veto, or IP ownership.
 - If support grows, move into the appropriate legal/tax/accounting/payment structure and continue scaling rather than imposing an arbitrary ceiling.
 
@@ -94,7 +108,7 @@ Do not lead with universal coexistence claims or validation claims. Lead with th
 
 ## Current funding truth
 - Confirmed settled cash secured for this bridge: **KRW 0 / USD 0**.
-- Pure Node live payment rail: not yet proven.
+- Ko-fi/PayPal international path: plausible and potentially fast, but actual user's PayPal/bank receipt-withdrawal test not complete.
 - BMC South Korea individual onboarding: not yet proven in the actual account.
 - GitHub Sponsors application: not yet submitted.
 - GitHub Sponsors first payout: cannot be assumed before its 60-day first-payment probation after first sponsorship.
@@ -102,7 +116,7 @@ Do not lead with universal coexistence claims or validation claims. Lead with th
 - BlueDot/AIAF/etc acceptance: not confirmed.
 
 ## Next success events
-1. a South Korea-compatible rail passes actual KYC/onboarding;
+1. a Korea-compatible rail passes actual account/KYC/payment/bank settlement test;
 2. first valid payment settles and is reconciled;
 3. Manifund public proposal becomes live;
 4. GitHub Sponsors application is formally submitted and a reviewer-safe public OSS artifact is live;
