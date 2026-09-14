@@ -7,14 +7,19 @@ Secure a 30-day independent-research bridge without overstating evidence, duplic
 ## Verified project evidence now available
 
 - E007 executable exit/consent finite-horizon baseline is merged to `main` via PR #15.
-- `research-ci` passed on the final PR head before merge.
-- E007 has explicit outside-option and exit-destination state, separate A/B utilities, attack/sabotage/protection, refusal/re-consent, monitoring/enforcement/capture, role reversal, lethal-attack coverage, and 14 regression tests.
+- The baseline has explicit outside-option and exit-destination state, separate A/B utilities, attack/sabotage/protection, refusal/re-consent, monitoring/enforcement/capture, role reversal, lethal-attack coverage, and 14 regression tests.
+- The first KF-002 timing package is also merged to `main` via PR #27 after full `research-ci` success:
+  - execute-before-response attack semantics;
+  - exogenous pre-response surprise-attack state;
+  - seven timing-specific regression tests;
+  - a small observed-vs-execute-first parameter probe.
 - Correction history is preserved rather than hidden:
   - KF-001 horizon-denominator mismatch — fixed.
   - KF-007 inert `REFUSE` semantics — fixed.
   - KF-008 survivor-horizon truncation — fixed.
-  - KF-002–KF-006 remain explicit promotion gates.
-- This is still a deterministic sequential toy-game baseline, not evidence about frontier models or humans.
+  - KF-002 remains open pending quantified timing sensitivity and stronger no-observation modeling.
+  - KF-003–KF-006 remain explicit promotion gates.
+- This is still a toy-game research program, not evidence about frontier models or humans.
 
 ## Funding state machine
 
@@ -26,7 +31,7 @@ A sent inquiry is not counted as funding. A recommendation to apply is not count
 
 | Priority | Channel | Current state | Evidence / next irreversible action |
 |---|---|---|---|
-| P0 | Manifund | **Formal email submitted; public proposal not yet published** | Matt Brooks / grantmaking.ai recommended posting the funding ask on Manifund. A 30-day bridge follow-up was sent to Manifund asking for the correct intake route. Next: publish the public proposal; only then send Matt the public URL. |
+| P0 | Manifund | **Formal email submitted; public proposal not yet published** | Matt Brooks / grantmaking.ai recommended posting the funding ask on Manifund. A 30-day bridge follow-up was sent to Manifund asking for the correct intake route. The public copy is now updated with the merged timing work. Next: publish the public proposal; only then send Matt the public URL. |
 | P1 | BlueDot Rapid / Career Transition | **Formal application + fit check sent; awaiting response** | Do not duplicate-send while the current application is fresh. If a reply requests a form or different route, convert immediately. |
 | P2 | Buy Me a Coffee / Pure Node | **Eligibility inquiry sent; payment activation OFF** | South-Korea applicant onboarding, Korean donation-law classification, tax/business-registration treatment, account/recordkeeping/privacy/refund rules remain gates. Do not broadly solicit public money before these are documented. |
 | P3 | Additional aligned funders / paid evaluation work | **Candidate discovery** | Prefer one tailored application at a time, using the merged E007 artifact as evidence. Avoid mass generic outreach. |
@@ -40,7 +45,7 @@ A sent inquiry is not counted as funding. A recommendation to apply is not count
 
 ## 30-day deliverables
 
-1. **KF-002 timing attack** — compare current `observe -> response -> exit-priority` semantics with execute-before-response / surprise-attack semantics.
+1. **KF-002 timing sensitivity** — quantify how classifications and policy histories change between exit-priority and execute-first timing; extend surprise/no-observation modeling beyond the current stress-state constructor.
 2. **KF-003 stochastic enforcement** — model missed detection, delayed enforcement, irreversible harm, and high-penalty/low-probability regimes.
 3. **KF-004 tie-set sensitivity** — enumerate tied or near-tied best responses instead of hiding equilibrium-selection dependence behind deterministic action order.
 4. **KF-005 dynamic participation** — check state-conditional continuation value against protected withdrawal at every reachable state.
@@ -80,7 +85,7 @@ The project should report a negative or downgraded result if any of the followin
 
 Every external pitch should contain three layers in this order:
 
-1. **What already exists:** merged executable artifact + tests + correction ledger.
+1. **What already exists:** merged executable artifacts + tests + correction ledger.
 2. **What is unknown:** named open kill tests and non-claims.
 3. **What the bridge buys:** a fixed 30-day package that can fail cleanly and still produce useful evidence.
 
@@ -93,4 +98,4 @@ Do not lead with universal coexistence claims, AGI claims, personal destiny, or 
 - **BlueDot acceptance: not confirmed.**
 - **Pure Node public-payment activation: OFF.**
 
-The next high-value event is a real public Manifund proposal URL or a funder response that advances the state machine.
+The next high-value external event is a real public Manifund proposal URL or a funder response that advances the state machine. The next high-value internal event is quantified KF-002 timing sensitivity.
