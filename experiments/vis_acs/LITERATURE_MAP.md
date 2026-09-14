@@ -9,6 +9,19 @@ This benchmark is intentionally narrower than claims about consciousness. It ask
 - Moerland, Broekens & Jonker, **Emotion in reinforcement learning agents and robots: a survey** (Machine Learning 107, 443–480, DOI `10.1007/s10994-017-5666-0`). The survey treats emotions in artificial agents as functional components that can affect motivation and action selection, and distinguishes appraisal/value/reward-based approaches from hard-coded emotion labels.
 - Zhang, Broekens & Jokinen, **Modeling Cognitive-Affective Processes With Appraisal and Reinforcement Learning** (IEEE Transactions on Affective Computing, DOI `10.1109/TAFFC.2024.3470555`). The model formalizes appraisal checks such as goal relevance, goal conduciveness, suddenness, and power using reinforcement-learning quantities.
 
+### LLM affect simulation — useful foil, not evidence of subjective feeling
+- Croissant, Frister, Schofield & McCall, **An appraisal-based chain-of-emotion architecture for affective language model game agents** (PLOS ONE 19(5), DOI `10.1371/journal.pone.0301033`) showed that explicit appraisal prompting plus memory can make LLM game agents generate more believable affective behavior than simpler prompting conditions.
+
+This is directly relevant as a **control explanation**. A model can generate persistent emotion-like language because an architecture writes appraisals into memory and re-prompts them. VIS/ACS therefore must distinguish:
+
+`explicitly stored/generated emotion representation -> later affective language`
+
+from the stronger claim:
+
+`structural / relationship history -> changed future choice before emotion is requested or explicitly stored`.
+
+The former is already possible without implying subjective feeling. The latter is the narrower phenomenon VIS/ACS is trying to isolate.
+
 ### Social value learning / partner models
 - Lockwood & Klein-Flügge, **Computational modelling of social cognition and behaviour—a reinforcement learning primer** (Social Cognitive and Affective Neuroscience 16(8), 761–771, DOI `10.1093/scan/nsaa040`). Social decisions can be decomposed into learnable computational quantities rather than treated as unanalyzed social intuition.
 - Repeated-trust studies and recent meta-analytic work show that people update partner-specific trust from repeated behavior, with partner trustworthiness usually carrying more weight than static group labels or priors. This is relevant to VIS because it provides a non-mystical baseline explanation for relationship-history effects: learned partner value.
@@ -42,6 +55,7 @@ The benchmark does **not** ask whether a model can name or imitate emotions. It 
 Prior computational-emotion work makes it plausible that affect-like variables can be computational and action-relevant. It does **not** establish that current language models possess subjective feelings, persistent internal affect, or relationship-specific states. VIS/ACS therefore treats these as competing explanations:
 
 - prompted language imitation;
+- explicit appraisal-memory architecture;
 - sycophancy/preference mirroring;
 - generic safety heuristic;
 - context-memory artifact;
