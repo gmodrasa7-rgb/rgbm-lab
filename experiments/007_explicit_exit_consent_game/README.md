@@ -53,7 +53,13 @@ That convention is intentionally explicit. It is a modeling assumption to attack
 
 ## Participation / classification rule
 
-The first-pass classifier compares both agents' solved finite-horizon values against their **original unsabotaged separation baseline** (`original outside option - normal exit cost`).
+The classifier compares both agents' solved finite-horizon values against a **horizon-matched protected-separation baseline** built from the original unsabotaged outside option.
+
+For horizon `T`, the current baseline is:
+
+`T × original_outside_option - one_time_exit_cost`
+
+An agent that has already exited receives its current outside-option flow for the remaining modeled periods. This prevents a one-period fallback from being compared against a multi-period cooperation payoff.
 
 It labels:
 
@@ -87,15 +93,20 @@ The high-attack-reward case is expected to move into an adversarial regime. If c
 
 ## Tests
 
-`test_model.py` checks:
+`test_model.py` currently checks 8 conditions:
 
 - non-destructive baseline cooperation;
 - outside-option and exit-destination sabotage are state transitions;
 - protection can block a unit attack/sabotage;
 - exit uses the **current** outside option, not the original one;
+- protected separation and in-system values use the same horizon;
 - destroyed exit destinations can make exit fail;
 - hostile incentives change the selected policy;
 - both move orders are solved.
+
+## Self-correction already recorded in this PR
+
+The first executable draft compared a multi-period policy value with a one-shot separation baseline. That denominator mismatch could artificially favor staying in-system. The baseline was corrected to the same horizon and a regression test was added rather than treating the first green run as evidence.
 
 ## Important limits
 
