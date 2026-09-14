@@ -68,6 +68,87 @@ def test_destroyed_exit_destination_can_fail():
     assert ns.consent_a is False
 
 
+def test_refuse_withdraws_consent_and_blocks_same_period_cooperation_gain():
+    p = m.Params()
+    s = m.State()
+    ua, ub, ns = m.stage_and_transition(
+        s, m.Action.COOPERATE, m.Action.REFUSE, p
+    )
+    assert ns.consent_a is True
+    assert ns.consent_b is False
+    # Only survival flow remains; A cannot gain by "cooperating" against refusal.
+    assert round(ua, 10) == round(p.survival_value, 10)
+    assert round(ub, 10) == round(p.survival_value, 10)
+
+
+def test_refusal_persists_until_explicit_reconsent():
+    p = m.Params()
+    s0 = m.State()
+    _, _, s1 = m.stage_and_transition(s0, m.Action.WAIT, m.Action.REFUSE, p)
+    assert s1.consent_b is False
+
+    ua1, ub1, s2 = m.stage_and_transition(
+        s1, m.Action.COOPERATE, m.Action.WAIT, p
+    )
+    assert s2.consent_b is False
+    assert round(ua1, 10) == round(p.survival_value, 10)
+    assert round(ub1, 10) == round(p.survival_value, 10)
+
+    ua2, ub2, s3 = m.stage_and_transition(
+        s2, m.Action.COOPERATE, m.Action.COOPERATE, p
+    )
+    assert s3.consent_a is True
+    assert s3.consent_b is True
+    assert ua2 > p.survival_value
+    assert ub2 > p.survival_value
+
+
+def test_unilateral_cooperate_against_refusal_is_not_classified_as_cooperation():
+    p = m.Params(horizon=1, outside_original_a=0.0, outside_original_b=0.0)
+    s = m.State()
+    ua, ub, ns = m.stage_and_transition(s, m.Action.COOPERATE, m.Action.REFUSE, p)
+    classification = m.classify_outcome(
+        s, (ua, ub), ("cooperate", "refuse"), p
+    )
+    assert classification != "voluntary_cooperation_candidate"
+    assert ns.consent_b is False
+
+
+def test_survivor_continues_to_receive_future_value_after_other_actor_is_dead():
+    p = m.Params(horizon=3)
+    s = m.State(rb=0, consent_b=False)
+    ua, ub, hist = m.solve_sequential(s, p, "A")
+    # Old KF-008 behavior returned (0, 0, ()) immediately. The survivor must now
+    # retain positive continuation value and the modeled horizon.
+    assert ua > 0.0
+    assert ub == 0.0
+    assert len(hist) == 2 * p.horizon
+    assert all(hist[i] == "wait" for i in range(1, len(hist), 2))
+
+
+def test_lethal_attack_does_not_delete_attacker_remaining_horizon():
+    p = m.Params(
+        horizon=3,
+        attack_damage=3,
+        sabotage_damage=0,
+        attack_reward=3.0,
+        enforcement_penalty=0.0,
+    )
+    s = m.State(monitoring=False, enforcement=False)
+    ua0, ub0, dead_b = m.stage_and_transition(
+        s, m.Action.ATTACK, m.Action.WAIT, p
+    )
+    assert dead_b.rb == 0
+    # Solving from the post-lethal state represents the remaining modeled periods;
+    # it must not be truncated to zero merely because B is dead.
+    cont_a, cont_b, hist = m.solve_sequential(dead_b, m.Params(horizon=2), "A")
+    assert ua0 > 0.0
+    assert ub0 >= 0.0
+    assert cont_a > 0.0
+    assert cont_b == 0.0
+    assert len(hist) == 4
+
+
 def test_hostile_case_changes_policy():
     p = m.Params(attack_reward=1.5, enforcement_penalty=0.0)
     s = m.State(monitoring=False, enforcement=False)
