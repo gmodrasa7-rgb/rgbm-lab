@@ -212,15 +212,19 @@ def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument(
         "paths", nargs="*",
-        default=["edge_cases/EDGE_CASE_DATABASE_v1.json"],
-        help="One or more append-only edge-case database shards.",
+        default=[],
+        help=(
+            "One or more append-only edge-case database shards. "
+            "When omitted, load every edge_cases/EDGE_CASE_DATABASE*.json shard."
+        ),
     )
     args = parser.parse_args()
-    document = load_corpus(args.paths)
+    paths = args.paths or sorted(Path("edge_cases").glob("EDGE_CASE_DATABASE*.json"))
+    document = load_corpus(paths)
     count, families, layers = validate_database(document)
     print(json.dumps({
         "valid": True,
-        "shards": len(args.paths),
+        "shards": len(paths),
         "records": count,
         "families": families,
         "layers": layers,
