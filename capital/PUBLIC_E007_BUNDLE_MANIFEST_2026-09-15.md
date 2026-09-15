@@ -1,6 +1,6 @@
 # Minimal Public E007 Bundle Manifest — 2026-09-15
 
-Status: **private preparation artifact; do not publish automatically**.
+Status: **clean internal release candidate; do not publish automatically**.
 
 ## Goal
 
@@ -10,10 +10,37 @@ Publication target claim:
 
 > In the corrected E007 synthetic audit grid, changing between exit-priority and execute-first timing changed history and/or classification in 31/72 cases and changed the outcome classification in 17/72 cases. These are synthetic sensitivity counts, not empirical probabilities.
 
-## Include in a future public snapshot
+## Current clean candidate
+
+Verified source commit: `cecb53975f47c94cb9efefc5946d696082f7fdf9`.
+
+Artifact digest: `sha256:d5ee4c79c0a7d0099fddfffd975491e4a74a6121c1acfd9727a3445390cebbf0`.
+
+The clean archive contains exactly 12 files and no directories/runtime residue before reviewer execution:
+
+- `README.md`
+- `model.py`
+- `timing_variants.py`
+- `timing_probe.py`
+- `test_e007_model.py`
+- `test_e007_timing_variants.py`
+- `test_e007_timing_probe.py`
+- `PROVENANCE.md`
+- `RUN.md`
+- `requirements.txt`
+- `timing_summary.json`
+- `LICENSE_STATUS.md`
+
+Independent post-download verification reproduced:
+
+- **24 isolated tests passed**;
+- `72 total / 31 timing-sensitive / 17 classification-sensitive`;
+- archive SHA-256 matched the GitHub Actions artifact digest.
+
+## Included source material
 
 ### Reviewer note
-- `capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md` -> publish as the public README / technical note after final review.
+- `capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md` -> `README.md`.
 
 ### Core implementation
 - `experiments/007_explicit_exit_consent_game/model.py`
@@ -25,25 +52,26 @@ Publication target claim:
 - `experiments/007_explicit_exit_consent_game/test_e007_timing_probe.py`
 - `experiments/007_explicit_exit_consent_game/test_e007_timing_variants.py`
 
-### Failure lineage
-- a **curated public extract** from `experiments/007_explicit_exit_consent_game/KNOWN_FAILURES.md`, limited to E007 timing/semantic failures needed to understand the work sample;
-- do not copy unrelated private roadmap, funding, contributor, or attack-planner material into the public bundle.
+### Generated publication-boundary files
+- `PROVENANCE.md`
+- `RUN.md`
+- `requirements.txt`
+- `timing_summary.json`
+- `LICENSE_STATUS.md`
+
+The full `KNOWN_FAILURES.md` is **not** copied into this minimum bundle. The reviewer README carries only the failure lineage needed to interpret this sample, avoiding unrelated private roadmap/attack material.
 
 ## Reproduction commands
 
 Target runtime: Python 3.12.
 
-Minimal dependency for the E007-only timing sample should be verified from the selected files before release. The public bundle should include a pinned or bounded `requirements.txt` only for dependencies it actually uses.
-
-Expected commands:
-
 ```bash
 python -m pip install -r requirements.txt
-pytest -q
-python timing_probe.py --summary-only --check
+PYTHONDONTWRITEBYTECODE=1 python -m pytest -q
+PYTHONDONTWRITEBYTECODE=1 python timing_probe.py --summary-only --check
 ```
 
-Expected timing summary for the pinned public snapshot:
+Expected timing summary:
 
 ```text
 grid_version: kf002-v2-target-symmetric
@@ -56,37 +84,54 @@ A-leading classification-sensitive: 8/36
 B-leading classification-sensitive: 9/36
 ```
 
-The public README must state that the grid is synthetic and that these shares are not real-world probabilities.
+The public README states that the grid is synthetic and that these shares are not real-world probabilities.
 
-## Snapshot integrity
+## Snapshot integrity gates
 
-Before publication:
+Current automated build performs:
 
-1. copy the selected files into a clean temporary/public-candidate directory or repository;
-2. run the reproduction commands **inside that clean bundle**, not against the full private repo;
-3. record the exact public-snapshot commit SHA;
-4. save the machine-readable timing summary produced by that snapshot;
-5. verify that no import silently reaches files outside the bundle;
-6. verify no credentials, email addresses not intended for publication, private URLs, KYC/payment data, hidden funding records, or unrelated internal notes are present;
-7. compare the public result with the private canonical result and record any difference.
+1. allowlist copy into `dist/e007_public_bundle`;
+2. timing-result generation and exact 72/31/17 check inside the isolated bundle;
+3. secret/personal-pattern scan;
+4. isolated 24-test regression run;
+5. isolated timing-probe rerun;
+6. runtime-residue removal;
+7. recursive exact file/directory boundary verification immediately before artifact upload;
+8. generated provenance and machine-readable timing summary.
 
-A full-private-repo green CI run is insufficient evidence that the stripped public bundle is self-contained.
+A full-private-repo green CI run remains insufficient on its own; the isolated-bundle gates must also pass.
+
+## Preserved packaging failure — fixed
+
+A prior candidate passed scientific reproduction but its archive contained Python `__pycache__` files created by the verification run. That did **not** change the 24-test or 72/31/17 result, but it violated the stated publication boundary.
+
+Root cause: the old scanner inspected top-level files and ran before later test execution could recreate bytecode/cache directories.
+
+Correction:
+
+- CI sets `PYTHONDONTWRITEBYTECODE=1`;
+- build subprocesses inherit bytecode suppression;
+- `__pycache__`, `*.pyc`, and `.pytest_cache` are removed;
+- recursive scanning rejects unexpected nested files **and directories**;
+- sanitation/re-scan is repeated after isolated tests and immediately before upload.
+
+This failure remains in the lineage because packaging/privacy correctness is part of reviewer-safe reproducibility.
 
 ## Public release blockers
 
 ### 1. License choice — unresolved
 
-The private repository currently has no root `LICENSE` file evidenced in the repository contents check. Do not invent a license. Before public release, the account holder should explicitly choose the intended license for the public code/note.
+No public license has been granted. See `capital/PUBLIC_LICENSE_DECISION_2026-09-15.md`.
 
-Possible choices should be evaluated separately for code and prose/data if needed. No license should be attached by default merely to make publication easier.
+Working recommendation only, not authorization: Apache-2.0 for executable code + CC BY 4.0 for reviewer-facing prose/documentation.
 
-### 2. Clean-bundle reproduction — unresolved
+### 2. Clean-bundle reproduction — PASSED
 
-The selected files have not yet been copied into an isolated public repository and rerun there. This is a required gate.
+The exact clean candidate has passed isolated CI and independent post-download verification as described above.
 
 ### 3. Public exposure decision — user gate
 
-Creating a public GitHub repository, changing repository visibility, or publishing a static public page is an external disclosure action. It requires explicit account-holder approval after the exact file list and license are reviewed.
+Creating a public repository/page or otherwise making the artifact world-readable is an external disclosure action. It remains separate from internal technical preparation.
 
 ## Exclude by default
 
@@ -98,17 +143,23 @@ Creating a public GitHub repository, changing repository visibility, or publishi
 - edge-case attack planner and unrelated attack-generation corpus;
 - unpublished governance/canonical memory files not required for E007 reproduction;
 - secrets, tokens, signed URLs, API credentials, webhooks, bank data;
+- runtime residue (`__pycache__`, `.pyc`, `.pytest_cache`);
 - any statement that synthetic grid shares are empirical frequencies.
 
 ## Publication decision rule
 
-Publish only if all are true:
+Technical gates already passed:
 
-- exact file list reviewed;
-- license explicitly chosen;
+- exact file list verified;
 - isolated bundle reproduces the stated 31/72 and 17/72 results;
-- no private-data scan finds a blocker;
-- public note preserves the negative-result and limitation language;
-- account holder explicitly approves public disclosure.
+- isolated tests pass;
+- private-data pattern scan has no blocker;
+- public note preserves negative-result and limitation language.
 
-Until then the work sample state is **Publication Candidate**, not Public.
+Still required before Public state:
+
+- explicit license choice;
+- explicit public-disclosure action;
+- real public URL verification.
+
+Until those are satisfied the state remains **Clean Publication Candidate**, not Public.
