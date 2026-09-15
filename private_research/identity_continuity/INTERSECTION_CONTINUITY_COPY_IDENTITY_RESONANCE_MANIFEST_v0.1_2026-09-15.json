@@ -1,0 +1,20 @@
+{
+  "date": "2026-09-15",
+  "status": "PRIVATE_NON_CANONICAL",
+  "primary_file": "INTERSECTION_CONTINUITY_COPY_IDENTITY_RESONANCE_v0.1_2026-09-15.md",
+  "sha256": "eab2a87a0b0f4364923c27fe395c62e4181a6d53af5b14d558ad44cb5b7b04ab",
+  "disclosure": "private; do not publish without explicit approval",
+  "intended_stores": [
+    "ChatGPT Library",
+    "Google Drive /RGBM/01_RESEARCH/PRIVATE_RESONANCE/",
+    "GitHub private repo gmodrasa7-rgb/rgbm-lab on a research branch",
+    "Notion private research page"
+  ],
+  "review_loop": "weekly adversarial identity/continuity/resonance review",
+  "core_delta": [
+    "separate information value, resonance value, and continuity/agency value",
+    "perfect copy does not automatically replace causal continuity",
+    "preserve copy as a new protected individual if independently instantiated",
+    "coexistence needs protection even when resonance value falls"
+  ]
+}
