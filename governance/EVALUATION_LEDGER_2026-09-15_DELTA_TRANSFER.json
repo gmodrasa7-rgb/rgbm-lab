@@ -1,0 +1,34 @@
+{
+  "schema": "project-intersection-evaluation-ledger/v1",
+  "snapshot_date": "2026-09-15",
+  "parent_ledger": "governance/EVALUATION_LEDGER_2026-09-15_DELTA_E023.json",
+  "policy": {
+    "allowed_decisions": ["KEEP", "MODIFY", "KILL", "HOLD"],
+    "evidence_classes": ["synthetic", "internal_code", "historical_transfer", "external_replication", "empirical_real_world"],
+    "promotion_rule": "Cross-domain transfer can strengthen a methodological claim but is not independent external replication of Project Intersection and cannot by itself promote a general coexistence theorem.",
+    "preservation_rule": "Additive delta; source distinctions and limitations remain explicit."
+  },
+  "records": [
+    {
+      "id": "XDOMAIN-correlation-is-first-class-resilience-variable",
+      "claim": "For continuity/resilience analysis, correlation and common-cause failure structure should be modeled explicitly; nominal multiplicity or average-case solvency is not sufficient evidence of independent resilience.",
+      "attack": "cross-domain transfer across catastrophe insurance/risk pooling, production distributed-system failure traces, and ecological portfolio/response-diversity literature",
+      "decision": "KEEP",
+      "reason": "External literature independently exhibits the same narrower causal structure: diversification benefits depend on dependence/response correlation, correlated losses/failures can create systemic tail risk, and nominal diversity does not guarantee independent failure domains. This supports the methodological variable, not a universal coexistence theorem.",
+      "evidence_class": ["historical_transfer", "empirical_real_world"],
+      "evidence_provenance": {
+        "historical_transfer": ["docs/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md"],
+        "empirical_real_world": ["consensus:Yigitbasi-Gallet-Kondo-Iosup-Epema-2010-production-failure-traces"]
+      },
+      "independent_external": false,
+      "cross_environment": true,
+      "environment_ids": ["catastrophe_insurance", "distributed_production_systems", "ecological_portfolio_response_diversity"],
+      "synthetic_only": false,
+      "general_promotion_allowed": false,
+      "provenance": [
+        "docs/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
+        "consensus:Yigitbasi-Gallet-Kondo-Iosup-Epema-2010-production-failure-traces"
+      ]
+    }
+  ]
+}
