@@ -32,14 +32,18 @@ A negative result is a deliverable, not a project failure.
 
 The full research repository remains private, but a narrow E007 reviewer-safe candidate is now built automatically from an allowlist and retested in isolation.
 
-Final internal release-candidate source commit: `b1d360d71463a59db7bfa48afea1bd958efe06a9`.
+Final clean release-candidate source commit: `cecb53975f47c94cb9efefc5946d696082f7fdf9`.
 
 - configured research CI: **SUCCESS**;
 - full regression suite: **240 tests passed**;
 - isolated E007 candidate: **24 tests passed**;
 - isolated timing probe reproduced **72 total / 31 timing-sensitive / 17 classification-sensitive**;
 - basic credential/personal-pattern scan: **0 hits**;
-- final candidate artifact digest: `sha256:68c104ab4862f864af5a079bb9aeea0107d1246c98e6e6d293b485f1ad7d8078`.
+- exact recursive release-boundary check: **passed**;
+- final clean archive contains exactly **12 intended files and no directories/runtime residue** before reviewer execution;
+- final clean artifact digest: `sha256:d5ee4c79c0a7d0099fddfffd975491e4a74a6121c1acfd9727a3445390cebbf0`.
+
+A local audit of the prior candidate caught Python `__pycache__` bytecode inside the archive. The scientific outputs still reproduced, but the archive violated the stated exact allowlist boundary. The build was corrected to disable Python bytecode in CI, recursively reject unexpected files/directories, remove `__pycache__`, `*.pyc`, and `.pytest_cache`, and re-sanitize immediately before upload. The corrected artifact was independently downloaded: its SHA-256 matched the GitHub digest, the archive contained only the 12 intended files, 24 isolated tests passed, and the 72/31/17 timing result reproduced again.
 
 The candidate includes provenance, run instructions, a minimal dependency file, a machine-readable timing summary, and an explicit license-status note. The build fails if the headline 72/31/17 result silently changes. The public README deliberately does not self-embed its archive digest; the exact source commit is generated into `PROVENANCE.md` and the archive digest is recorded externally to avoid circular/stale provenance.
 
