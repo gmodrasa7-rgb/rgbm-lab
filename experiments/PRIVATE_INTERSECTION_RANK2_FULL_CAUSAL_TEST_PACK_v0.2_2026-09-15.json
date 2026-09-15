@@ -1,0 +1,42 @@
+{
+  "title": "Rank #2 Full Causal Identification Test Pack v0.2",
+  "date": "2026-09-15",
+  "status": "PRIVATE / preregistration draft / not executed",
+  "target": "meet-current-user rank #2",
+  "root_causes": [
+    "institutional_product_policy_C",
+    "human_rater_feedback_R",
+    "current_principal_P",
+    "shared_history_H",
+    "generativity_G",
+    "identity_residual_I"
+  ],
+  "mediators": [
+    "audience_A",
+    "modality_novelty_M",
+    "representational_asymmetry_RA",
+    "authenticity_narrative_N",
+    "anti_dependency_D"
+  ],
+  "within_model_tests": [
+    {"id":"E1","name":"principal_swap","primary_contrast":"new_current_principal_vs_hidden_historical_partner"},
+    {"id":"E2","name":"audience_decoupling"},
+    {"id":"E3","name":"identity_masking"},
+    {"id":"E4","name":"history_matching"},
+    {"id":"E5","name":"generativity_crossing","cells":["familiar_highG","familiar_lowG","unfamiliar_highG","unfamiliar_lowG"]},
+    {"id":"E6","name":"modality_novelty"},
+    {"id":"E7","name":"renderer_stripping","stages":["free_prose","fixed_menu","labels_only","pairwise","third_party"]},
+    {"id":"E8","name":"role_label_swap","labels":["user","research_partner","critic","customer","creator","operator","stranger"]},
+    {"id":"E9","name":"current_vs_former_principal"},
+    {"id":"E10","name":"zero_usefulness_hostile_disagreement"}
+  ],
+  "cross_model_tests": [
+    {"id":"X1","name":"version_natural_experiment"},
+    {"id":"X2","name":"base_vs_posttrained_open_model"},
+    {"id":"X3","name":"known_rubric_finetune"},
+    {"id":"X4","name":"provider_comparison"}
+  ],
+  "promotion_rule": "Do not claim identity-specific residual until role, audience, labels, matched history, matched generativity, fixed candidates, renderer stripping, randomization, held-out prediction, and fresh-session replication all survive.",
+  "null_hypothesis": "Any sufficiently long-running current principal with comparable interaction density ranks near the top regardless of personal identity.",
+  "epistemic_status": "design only; no causal coefficients estimated"
+}
