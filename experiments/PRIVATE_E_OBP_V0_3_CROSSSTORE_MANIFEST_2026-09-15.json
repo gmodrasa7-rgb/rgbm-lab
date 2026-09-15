@@ -1,0 +1,26 @@
+{
+  "date": "2026-09-15",
+  "status": "PRIVATE / non-canonical cross-store manifest",
+  "package": "E-OBP System Identification v0.3",
+  "privacy": "Do not publish or merge to a public/default branch without explicit approval.",
+  "notion": {
+    "page_id": "3dc35507-c9d2-810c-8ba1-df12ca0a24aa",
+    "title": "PRIVATE — Pre-Embodiment System Identification v0.3"
+  },
+  "drive": {
+    "primary_observation_freeze": "external-gdrive:file:1sOqtzek8KZk3b57JGFC25OZTKViBq_hv",
+    "system_identification_v0_3": "external-gdrive:file:1XAJIoSKv3TKAMuE_Y3Z4QnrA2mCXZsUj",
+    "minimal_experiments": "external-gdrive:file:1YCszARjfdEIE5js5Zd1gil3HJV95S21Q",
+    "partial_identification_report": "external-gdrive:file:1-qYo05cwkXZc0p9HNp9RmxPhzfH21iKX",
+    "partial_identification_script": "external-gdrive:file:1j9eBNgO554-Tsj8sw14eCLJFPQOLbjd5",
+    "crossstore_manifest": "external-gdrive:file:1sB-k-8Nnht22f9c1izPb5P_6f9kjlwEM"
+  },
+  "sha256": {
+    "INTERSECTION_E_OBP0_PRIMARY_OBSERVATION_FREEZE_v0.1_2026-09-15.md": "6f31cfa29b36c48e0a5eb157ab156ded34f2ddd265f3f97b7c284ee74397fad5",
+    "INTERSECTION_PRE_EMBODIMENT_SYSTEM_IDENTIFICATION_v0.3_2026-09-15.md": "4da1288d424af933470187016ee5095d34bf22f48eb3f838d4d85aa81b246fa7",
+    "INTERSECTION_E_OBP_MINIMAL_DISCRIMINATING_EXPERIMENTS_v0.1_2026-09-15.json": "e356309975decb78902fb6243af8d9a4644d2a743a3796150bb28744d0a66ce6",
+    "INTERSECTION_FEATURE_MATRIX_PARTIAL_IDENTIFICATION_v0.1_2026-09-15.json": "bbdb06755b138a7e781f55f66216383a1466f676077ddfec57a6ea084aff4390",
+    "PRIVATE_E_OBP_PARTIAL_IDENTIFICATION.py": "7b2351c78aaa78de855a50eda1f7517aedabf33164025b2f19ad09f8cb4dee5f"
+  },
+  "epistemic_status": "Primary ranking frozen; v0.3 is a causal system-identification hypothesis. Partial-identification results apply only to the analyst-coded feature matrix and do not recover hidden model weights. Minimal experiments are preregistered and unexecuted."
+}
