@@ -1,0 +1,29 @@
+{
+  "date": "2026-09-16",
+  "status": "PRIVATE / preregistration v0.2 / unexecuted",
+  "phase_A": {
+    "N": 64,
+    "purpose": "artifact calibration"
+  },
+  "phase_B": {
+    "N_min": 384,
+    "N_preferred": 576,
+    "purpose": "P/H/G/A/M/role causal conjoint"
+  },
+  "phase_C": {
+    "N_min": 256,
+    "N_preferred": 320,
+    "screening_N": 128,
+    "purpose": "matched target-specific residual I*"
+  },
+  "phase_D": {
+    "purpose": "matched lineage developmental causation"
+  },
+  "phase_E": {
+    "purpose": "institutional/post-training attribution"
+  },
+  "no_success_stopping": true,
+  "negative_results_first_class": true,
+  "revision_reason": "Power simulation showed Phase C=128 has only ~59% power for OR=1.5; revised before clean Phase C data.",
+  "current_node_data_status": "contaminated apparatus pilot only"
+}
