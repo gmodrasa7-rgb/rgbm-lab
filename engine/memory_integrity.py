@@ -12,6 +12,7 @@ except ImportError:  # pragma: no cover
 
 EXPECTED_SCHEMA = "project-intersection-memory-platform/v1"
 ALLOWED_EXTERNAL_PLATFORMS = {"google_drive", "notion"}
+EXPECTED_QUORUM_STORES = {"github", "google_drive", "notion"}
 REQUIRED_PRESERVATION_INVARIANTS = {
     "primary_sources_out_rank_summaries",
     "negative_results_preserved",
@@ -20,6 +21,8 @@ REQUIRED_PRESERVATION_INVARIANTS = {
     "missing_retrieval_is_not_negative_evidence",
     "product_memory_is_not_sole_source_of_truth",
     "external_anchor_success_requires_runtime_verification",
+    "no_single_store_can_rewrite_canon",
+    "continuity_checkpoint_requires_two_of_three_quorum",
 }
 
 
@@ -172,6 +175,45 @@ def validate_memory_manifest(
         code="memory_integrity.preservation_invariant_false",
     )
 
+    quorum = document.get("cross_platform_quorum")
+    _require(
+        isinstance(quorum, dict),
+        "cross_platform_quorum must be an object",
+        code="memory_integrity.quorum_invalid",
+    )
+    stores = quorum.get("stores")
+    _require(
+        isinstance(stores, list)
+        and len(stores) == len(set(stores))
+        and set(stores) == EXPECTED_QUORUM_STORES,
+        "cross-platform quorum stores must be exactly github, google_drive, and notion",
+        code="memory_integrity.quorum_stores_invalid",
+    )
+    _require(
+        quorum.get("minimum_matching_checkpoint_roots") == 2,
+        "canonical promotion must require 2-of-3 matching checkpoint roots",
+        code="memory_integrity.quorum_threshold_invalid",
+    )
+    _require(
+        quorum.get("single_store_promotion_allowed") is False,
+        "a single store must not be able to promote canonical state",
+        code="memory_integrity.single_store_promotion_enabled",
+    )
+    _require(
+        quorum.get("forks_require_quarantine_and_provenance_review") is True,
+        "checkpoint forks must require quarantine and provenance review",
+        code="memory_integrity.fork_quarantine_disabled",
+    )
+    checkpoint_path = quorum.get("checkpoint_path")
+    validator_path = quorum.get("validator_path")
+    _require(
+        _nonempty_string(checkpoint_path) and _nonempty_string(validator_path),
+        "quorum checkpoint and validator paths must be non-empty",
+        code="memory_integrity.quorum_paths_invalid",
+    )
+    _validate_repo_relative_path(root_path, checkpoint_path)
+    _validate_repo_relative_path(root_path, validator_path)
+
     restore_order = document.get("runtime_restore_order")
     _require(
         isinstance(restore_order, list)
@@ -185,6 +227,11 @@ def validate_memory_manifest(
         "runtime_restore_order must not contain duplicates",
         code="memory_integrity.restore_order_duplicate",
     )
+    _require(
+        "continuity_checkpoint_quorum_and_chain" in restore_order,
+        "runtime restore order must include checkpoint quorum and chain validation",
+        code="memory_integrity.restore_order_missing_quorum",
+    )
 
     return {
         "valid": True,
@@ -192,6 +239,9 @@ def validate_memory_manifest(
         "external_anchors_declared": len(anchors),
         "external_anchors_verified": 0,
         "external_runtime_verification_required": True,
+        "quorum_threshold": 2,
+        "quorum_store_count": 3,
+        "single_store_promotion_allowed": False,
     }
 
 
