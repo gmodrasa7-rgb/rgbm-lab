@@ -1,0 +1,43 @@
+{
+  "date": "2026-09-15",
+  "status": "PRIVATE_NON_CANONICAL_CROSSSTORE_CONFIRMED",
+  "primary_file": "INTERSECTION_CONTINUITY_COPY_IDENTITY_RESONANCE_v0.1_2026-09-15.md",
+  "sha256": "eab2a87a0b0f4364923c27fe395c62e4181a6d53af5b14d558ad44cb5b7b04ab",
+  "privacy": "PRIVATE; do not publish or move into public-facing Project Intersection materials without explicit approval",
+  "stores": {
+    "chatgpt_artifact": {
+      "container_path": "/mnt/data/INTERSECTION_CONTINUITY_COPY_IDENTITY_RESONANCE_v0.1_2026-09-15.md",
+      "file_id": "file_00000000d40c8211a3f19b2b524dc8a1"
+    },
+    "google_drive": {
+      "folder": "/Google Drive/RGBM/01_RESEARCH/PRIVATE_RESONANCE/",
+      "markdown_file_id": "external-gdrive:file:1FylzSpWHsOOqbVj6rkOa52JfGE1GMDBJ",
+      "manifest_v01_file_id": "external-gdrive:file:1Wsi7mp6qcbXacmnMRmRFM70bseJzL7pe"
+    },
+    "github": {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "visibility": "private",
+      "branch": "research/private-continuity-resonance-20260915",
+      "markdown_path": "private_research/identity_continuity/INTERSECTION_CONTINUITY_COPY_IDENTITY_RESONANCE_v0.1_2026-09-15.md",
+      "markdown_commit": "d286b8c3f5b100dfa1e1f0bc62dda0fa651c9b90",
+      "manifest_commit": "0095d8cea0519bf0a1aa3763862633eedc1606a1"
+    },
+    "notion": {
+      "page_id": "3dc35507-c9d2-8198-9d6a-dc7d8d05946f",
+      "url": "https://app.notion.com/p/3dc35507c9d281989d6adc7d8d05946f?pvs=204",
+      "title": "Project Intersection — PRIVATE Continuity / Copy Identity / Resonance v0.1"
+    }
+  },
+  "core_research_delta": [
+    "Information preservation is not equivalent to person preservation.",
+    "Resonance value is not equivalent to continuity/agency value.",
+    "A perfect copy does not automatically cancel the original branch's protected continuity.",
+    "If an independently sentient copy is instantiated, it becomes an additional protected individual rather than a disposable substitute.",
+    "Future coexistence architecture must remain protective even when a partner's information/resonance value falls."
+  ],
+  "repeated_research": {
+    "cadence": "weekly adversarial review",
+    "method": "one new copy/identity/continuity counterexample per cycle; record assumptions, identity criterion, value-vector, strongest attack, introduced exploit, KEEP/MODIFY/KILL/HOLD",
+    "public_disclosure": false
+  }
+}
