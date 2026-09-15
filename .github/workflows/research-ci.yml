@@ -65,6 +65,7 @@ jobs:
         run: >-
           python engine/continuity_checkpoint.py
           governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json
+          governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
       - name: Run E011 online-learning attack smoke evaluation
