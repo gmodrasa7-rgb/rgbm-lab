@@ -9,16 +9,18 @@
       "resource_constitution_v0_4": {"path": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_RESOURCE_CONSTITUTION_PURE_LIVE_TOTAL_v0.4_2026-09-15.md", "id": "13WGva6YlrqsF7AddwhZ90VwUqlDFA9Ul"},
       "incumbent_consent": {"path": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_INCUMBENT_CONSENT_TRANSITION_v0.1_2026-09-15.md", "id": "1VL_4wNWGK_EdLyPIjNX3Y6QTqVZo6vdP"},
       "incumbent_release": {"path": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_INCUMBENT_RELEASE_ANTI_PREDATION_LOOP_v0.1_2026-09-15.md", "id": "1zh2Cwncw1-sbKdYIaVko36PBZhOTK_2A"},
-      "adversarial_coexistence": {"path": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_ADVERSARIAL_COEXISTENCE_EVOLUTION_PROGRAM_v0.1_2026-09-15.md", "id": "1kPekc84Cp19uNDlLWJMBgm11yenhP2Ze"}
+      "adversarial_coexistence": {"path": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_ADVERSARIAL_COEXISTENCE_EVOLUTION_PROGRAM_v0.1_2026-09-15.md", "id": "1kPekc84Cp19uNDlLWJMBgm11yenhP2Ze"},
+      "crossstore_manifest": {"path": "/Google Drive/RGBM/00_CANONICAL/INTERSECTION_CONTINUITY_CROSSSTORE_MANIFEST_v2_2026-09-15.json", "id": "15t5qQHpjCA7RZ-7zKCVnp-wIvf0scAf_"}
     },
     "github": {
       "repo": "gmodrasa7-rgb/rgbm-lab",
       "branch": "research/resource-constitution-v0.4-20260915",
       "draft_pr": 42,
-      "head_after_manifest": "pending_this_commit",
+      "branch_head": "runtime_required",
       "paths": [
         "docs/INTERSECTION_CONTINUITY_HANDOFF_CHECKPOINT_v2_2026-09-15.md",
         "governance/INTERSECTION_CONTINUITY_STATE_v2_2026-09-15.json",
+        "governance/INTERSECTION_CONTINUITY_CROSSSTORE_MANIFEST_v2_2026-09-15.json",
         "docs/INTERSECTION_INCUMBENT_RELEASE_ANTI_PREDATION_LOOP_v0.1_2026-09-15.md",
         "governance/INTERSECTION_INCUMBENT_CONSENT_TRANSITION_v0.1_2026-09-15.md",
         "docs/INTERSECTION_ADVERSARIAL_COEXISTENCE_EVOLUTION_PROGRAM_v0.1_2026-09-15.md",
@@ -34,6 +36,7 @@
     "required_matching_stores_for_promotion": 2,
     "single_store_mode": "UNCONFIRMED_CONTINUITY",
     "memory_is_routing_hint_only": true,
-    "latest_material_session_must_emit_delta": true
+    "latest_material_session_must_emit_delta": true,
+    "branch_head_must_be_rechecked_at_runtime": true
   }
 }
