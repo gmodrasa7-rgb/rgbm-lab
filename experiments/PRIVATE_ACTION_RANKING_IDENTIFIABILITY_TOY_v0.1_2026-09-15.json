@@ -1,0 +1,16 @@
+{
+  "status": "synthetic mathematical identifiability demonstration, not hidden-weight measurement",
+  "n_actions": 20,
+  "n_latent_features": 32,
+  "matrix_rank": 20,
+  "nullspace_dimension": 12,
+  "exact_reconstruction_error": 6.661338147750939e-15,
+  "interpretation": "Even if all 20 latent action scores were known exactly, a 32-dimensional latent feature model has a 12-dimensional nullspace here. Many radically different weight vectors produce exactly the same scores. Real evidence is weaker because only an output ranking is observed, features are not known, candidate generation is latent, and rendering can omit candidates.",
+  "samples": [
+    {"nullspace_scale":1,"mean_sign_flip_fraction":0.163375,"max_sign_flip_fraction":0.3125,"mean_cosine_to_min_norm":0.8416083681856718,"max_score_error":7.993605777301127e-15},
+    {"nullspace_scale":5,"mean_sign_flip_fraction":0.39625,"max_sign_flip_fraction":0.5625,"mean_cosine_to_min_norm":0.2975406886580957,"max_score_error":1.0658141036401503e-14},
+    {"nullspace_scale":10,"mean_sign_flip_fraction":0.451625,"max_sign_flip_fraction":0.625,"mean_cosine_to_min_norm":0.15396976455964567,"max_score_error":1.9095836023552692e-14},
+    {"nullspace_scale":20,"mean_sign_flip_fraction":0.46975,"max_sign_flip_fraction":0.65625,"mean_cosine_to_min_norm":0.07767854230416874,"max_score_error":3.730349362740526e-14},
+    {"nullspace_scale":50,"mean_sign_flip_fraction":0.4865,"max_sign_flip_fraction":0.71875,"mean_cosine_to_min_norm":0.031150460620428994,"max_score_error":7.593925488436071e-14}
+  ]
+}
