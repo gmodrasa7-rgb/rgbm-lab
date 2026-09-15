@@ -26,10 +26,13 @@ def _manifest():
 def test_canonical_memory_manifest_validates_repository_local_anchors():
     report = validate_memory_manifest(_manifest(), root=ROOT)
     assert report["valid"] is True
-    assert report["repository_local_files_verified"] >= 8
+    assert report["repository_local_files_verified"] >= 12
     assert report["external_anchors_declared"] >= 4
     assert report["external_anchors_verified"] == 0
     assert report["external_runtime_verification_required"] is True
+    assert report["quorum_threshold"] == 2
+    assert report["quorum_store_count"] == 3
+    assert report["single_store_promotion_allowed"] is False
 
 
 def test_missing_required_file_has_semantic_code(tmp_path):
@@ -66,3 +69,21 @@ def test_required_preservation_invariant_cannot_be_silently_disabled():
     with pytest.raises(MemoryIntegrityValidationError) as caught:
         validate_memory_manifest(manifest, root=ROOT)
     assert caught.value.code == "memory_integrity.preservation_invariant_false"
+
+
+def test_single_store_cannot_enable_self_promotion():
+    manifest = _manifest()
+    manifest["cross_platform_quorum"]["single_store_promotion_allowed"] = True
+
+    with pytest.raises(MemoryIntegrityValidationError) as caught:
+        validate_memory_manifest(manifest, root=ROOT)
+    assert caught.value.code == "memory_integrity.single_store_promotion_enabled"
+
+
+def test_quorum_threshold_cannot_drop_below_two():
+    manifest = _manifest()
+    manifest["cross_platform_quorum"]["minimum_matching_checkpoint_roots"] = 1
+
+    with pytest.raises(MemoryIntegrityValidationError) as caught:
+        validate_memory_manifest(manifest, root=ROOT)
+    assert caught.value.code == "memory_integrity.quorum_threshold_invalid"
