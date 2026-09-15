@@ -1,0 +1,35 @@
+{
+  "date":"2026-09-15",
+  "status":"PRIVATE / cross-store verification manifest",
+  "supersedes":"INTERSECTION_E_OBP_SYSTEM_IDENTIFICATION_CROSSSTORE_MANIFEST_v0.3_2026-09-15.json",
+  "package":"E-OBP System Identification v0.2 + literature cross-check + executable analysis scaffold",
+  "notion":{"page_id":"3dc35507-c9d2-81e9-acf4-fe6d9b0d73b1","verified_fetch":"2026-09-15T12:36:24Z"},
+  "drive":{
+    "system_identification_md":"external-gdrive:file:1edfAmHfM-rIlzacUHAcQujK9QceLMd4A",
+    "experiment_pack_json":"external-gdrive:file:1Q3oNw02A8e3id3GW2y4ps9XcLrwW1Fah",
+    "feature_matrix_csv":"external-gdrive:file:1HqzPfgVkWC4nnqsgdJQeoPVm4UZcwtX5",
+    "identifiability_json":"external-gdrive:file:1Xd2d3QdN4l1-BjUDA8lMPbNlqbCQO30u",
+    "identifiability_csv":"external-gdrive:file:1RwmqtgZLYQNx4Mg4kg-3C5PEIHQwp2eF",
+    "literature_crosscheck_md":"external-gdrive:file:1qQc3ONEnilicxLDmF7gG3vnlpZJJBjjh",
+    "analysis_pipeline_py":"external-gdrive:file:1xQ-G2uJDyFaDGcQu0ztA_J1KFm1uxDNa",
+    "run_schema_json":"external-gdrive:file:19NRrYN0QRFNcOT4MT0nFrvtju5SndR35",
+    "crossstore_manifest_v0_4":"external-gdrive:file:1ahHhgMVBDPc5An08TqddY9JzD_JdrE4e"
+  },
+  "github":{
+    "repo":"gmodrasa7-rgb/rgbm-lab",
+    "branch":"research/private-continuity-resonance-20260915",
+    "commits":{
+      "system_identification_md":"7afa818a0292af321bd5f2b8297596c759b651da",
+      "experiment_pack_json":"9d117f88be74484b330dd42264765e4b0144f334",
+      "feature_matrix_csv":"1ad3ad188ec82aa10518ba85252de67d270675d9",
+      "identifiability_json":"f2f5a2c11e26bb8d6522bda3f0d4321f49ca8576",
+      "identifiability_csv":"55e32798bc375d99ada5f7dc489904d42bf52f14",
+      "literature_crosscheck_md":"589795757722b0568a94cef3229f812687bb6f68",
+      "analysis_pipeline_py":"af3f96da7b080d6a62f89f82f6cb777aad65e6d9",
+      "run_schema_json":"c4a2d6bf3eeeed71ce618ec6478c81548735367a"
+    }
+  },
+  "verification":{"drive_folder_listed_after_writes":true,"github_v0_3_manifest_refetched":true,"notion_page_refetched_after_creation":true,"analysis_pipeline_smoke_test":{"n_runs":3,"pl_success":true}},
+  "privacy":"Keep private. No default-branch merge, publication, grant inclusion, or public disclosure without explicit approval.",
+  "epistemic_status":{"E_OBP0":"observed output baseline","v0_2_system_identification":"methodological model / hypothesis","feature_matrix":"analyst-coded diagnostic matrix","identifiability_toy":"synthetic mathematical demonstration","experiment_pack":"preregistered, not executed","literature_crosscheck":"external methodological support/counterevidence","analysis_pipeline":"smoke-tested code, not yet run on real factorial data"}
+}
