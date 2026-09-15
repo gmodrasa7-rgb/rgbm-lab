@@ -1,0 +1,27 @@
+{
+  "manifest_id": "PI-PRIVATE-EOBP0-2026-09-15-v0.1",
+  "date": "2026-09-15",
+  "status": "PRIVATE_NONCANONICAL_CROSSSTORE_RECORD",
+  "artifact": {
+    "name": "INTERSECTION_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+    "local_sha256": "3cad065a34eaa9273d839a4c52c2462e7b9a854d4393f9980e63d6d06f14086b"
+  },
+  "google_drive": {
+    "path": "/Google Drive/RGBM/01_RESEARCH/PRIVATE_RESONANCE/INTERSECTION_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+    "file_id": "external-gdrive:file:17HY3fWHf5hbztZPj1ysIYJfLFDX9p-yz"
+  },
+  "github": {
+    "repo": "gmodrasa7-rgb/rgbm-lab",
+    "branch": "research/private-continuity-resonance-20260915",
+    "path": "docs/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+    "create_commit": "8b37c2d5212b72c0909be142c977e3c018f62b45",
+    "blob_sha": "33a36c64b94c5224f244387cf8c2b912037149bd"
+  },
+  "notion": {
+    "page_id": "3dc35507-c9d2-815c-a6d4-e8c6341e28b6",
+    "url": "https://app.notion.com/p/3dc35507c9d2815ca6d4e8c6341e28b6?pvs=204",
+    "parent_page_id": "3dc35507-c9d2-8198-9d6a-dc7d8d05946f"
+  },
+  "disclosure": "Do not publish or include in public-facing materials without explicit user approval.",
+  "epistemic_rule": "This artifact is a behavioral/generative audit, not evidence of hidden weights, subjective experience, terminal utility, or future embodied behavior."
+}
