@@ -7,6 +7,11 @@ on:
     paths:
       - 'tools/health-routine-android/**'
       - '.github/workflows/health-routine-apk.yml'
+  pull_request:
+    branches: [ main ]
+    paths:
+      - 'tools/health-routine-android/**'
+      - '.github/workflows/health-routine-apk.yml'
 
 jobs:
   build:
