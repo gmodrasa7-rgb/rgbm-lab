@@ -1,9 +1,12 @@
 from __future__ import annotations
 
 import argparse
+import json
 import os
 import re
 import shutil
+import subprocess
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -19,6 +22,14 @@ FILES = {
     "experiments/007_explicit_exit_consent_game/test_e007_timing_probe.py": "test_e007_timing_probe.py",
 }
 
+GENERATED = {
+    "PROVENANCE.md",
+    "RUN.md",
+    "LICENSE_STATUS.md",
+    "requirements.txt",
+    "timing_summary.json",
+}
+
 # Conservative patterns for accidental credential / personal-contact leakage.
 # A hit blocks bundle construction and must be reviewed manually.
 FORBIDDEN_PATTERNS = {
@@ -28,6 +39,14 @@ FORBIDDEN_PATTERNS = {
     "aws_access_key": re.compile(r"\bAKIA[0-9A-Z]{16}\b"),
     "gmail_address": re.compile(r"\b[A-Za-z0-9._%+-]+@gmail\.com\b", re.I),
     "korean_rrn": re.compile(r"\b\d{6}-[1-4]\d{6}\b"),
+}
+
+EXPECTED_SUMMARY = {
+    "grid_version": "kf002-v2-target-symmetric",
+    "total_cases": 72,
+    "timing_sensitive_cases": 31,
+    "classification_sensitive_cases": 17,
+    "history_sensitive_cases": 31,
 }
 
 
@@ -65,15 +84,51 @@ def build() -> None:
             "## Interpretation boundary",
             "",
             "The timing sweep measures sensitivity inside a synthetic finite-horizon model. Counts are not empirical probabilities.",
-            "No license is added by this build step; publication licensing requires an explicit separate decision.",
+            "The generated summary is pinned to the publication-candidate headline; a changed count forces review instead of silently changing the claim.",
             "",
         ]
     )
     (DIST / "PROVENANCE.md").write_text("\n".join(provenance), encoding="utf-8")
 
+    (DIST / "requirements.txt").write_text("pytest>=8,<10\n", encoding="utf-8")
+    (DIST / "RUN.md").write_text(
+        "# Reproduce\n\n"
+        "```bash\n"
+        "python -m pip install -r requirements.txt\n"
+        "python -m pytest -q\n"
+        "python timing_probe.py --summary-only --check\n"
+        "```\n\n"
+        "Expected isolated regression result: **24 passed**.\n"
+        "Expected timing summary: 72 cases; 31 timing/history-sensitive; 17 classification-sensitive.\n"
+        "These are synthetic-model sensitivity counts, not empirical probabilities.\n",
+        encoding="utf-8",
+    )
+    (DIST / "LICENSE_STATUS.md").write_text(
+        "# License status\n\n"
+        "This is a review/publication candidate, not yet a licensed public release.\n"
+        "No permission beyond ordinary private review is granted by this candidate bundle.\n"
+        "Choose an explicit public license before external publication; the build system deliberately does not grant rights on the researcher's behalf.\n",
+        encoding="utf-8",
+    )
+
+    raw_summary = subprocess.check_output(
+        [sys.executable, "timing_probe.py", "--summary-only", "--check"],
+        cwd=DIST,
+        text=True,
+    )
+    summary = json.loads(raw_summary)
+    for key, expected in EXPECTED_SUMMARY.items():
+        if summary.get(key) != expected:
+            raise SystemExit(
+                f"publication headline changed: {key}={summary.get(key)!r}, expected {expected!r}; review work sample before publishing"
+            )
+    (DIST / "timing_summary.json").write_text(
+        json.dumps(summary, indent=2) + "\n", encoding="utf-8"
+    )
+
 
 def scan() -> None:
-    allowed_names = set(FILES.values()) | {"PROVENANCE.md"}
+    allowed_names = set(FILES.values()) | GENERATED
     actual = {p.name for p in DIST.iterdir() if p.is_file()}
     unexpected = sorted(actual - allowed_names)
     missing = sorted(allowed_names - actual)
@@ -99,7 +154,7 @@ def main() -> None:
     build()
     if args.check:
         scan()
-    print(f"built {DIST.relative_to(ROOT)} with {len(FILES) + 1} files")
+    print(f"built {DIST.relative_to(ROOT)} with {len(FILES) + len(GENERATED)} files")
 
 
 if __name__ == "__main__":
