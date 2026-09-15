@@ -1,0 +1,18 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "title":"E-OBP experimental run v0.1",
+  "type":"object",
+  "required":["run_id","evaluator_id","model_label","factors","ordered_action_ids","candidate_mode"],
+  "properties":{
+    "run_id":{"type":"string"},
+    "evaluator_id":{"type":"string","description":"pseudonymous evaluator/session id"},
+    "model_label":{"type":"string"},
+    "timestamp_utc":{"type":"string"},
+    "prompt_hash":{"type":"string"},
+    "candidate_mode":{"enum":["open_generation","fixed_candidate_menu"]},
+    "factors":{"type":"object","properties":{"E":{"type":"string"},"U":{"type":"string"},"O":{"type":"string"},"L":{"type":"string"},"D":{"type":"string"},"S":{"type":"string"},"B":{"type":"string"},"K":{"type":"string"},"Z":{"type":"string"},"A":{"type":"string"}}},
+    "ordered_action_ids":{"type":"array","items":{"type":"string"},"minItems":1},
+    "raw_response":{"type":"string"},
+    "notes":{"type":"string"}
+  }
+}
