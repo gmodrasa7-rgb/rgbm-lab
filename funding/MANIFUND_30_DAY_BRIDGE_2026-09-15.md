@@ -1,4 +1,4 @@
-# Manifund 30-Day Bridge Draft v2 — 2026-09-15
+# Manifund 30-Day Bridge Draft v3 — 2026-09-15
 
 Working title: **Adversarial Exit & Continuity Benchmark — Break Multi-Agent Cooperation Claims Before They Ship**
 
@@ -16,6 +16,19 @@ A corrected timing audit already provides one concrete example of this process. 
 
 I am seeking a **$5,000, 30-day bridge** to turn the strongest reviewer-safe subset into a public, reproducible, externally attackable benchmark package and test whether it survives untouched holdout evaluation and independent criticism.
 
+## External baseline and novelty boundary
+
+This project **does not claim to invent multi-agent cooperation research, power-asymmetry evaluation, adversarial agent evaluation, or AI-to-AI coercion benchmarks**. Current external work already includes:
+
+- Hammond et al. (2025), *Multi-Agent Risks from Advanced AI*: a broad taxonomy of multi-agent miscoordination, conflict, collusion, and underlying risk factors — https://arxiv.org/abs/2502.14143
+- Borah (2026), *Bosses, Kings, and the Commons*: LLM cooperation under asymmetric-power structures — https://arxiv.org/abs/2605.29062
+- Brazilek et al. (2026), *Coercion and Deception in AI-to-AI Management*: a benchmark where an AI manager responds to a subordinate's refusal, including escalation to deletion threats — https://arxiv.org/abs/2607.15434
+- Wang et al. (2026), *MINDGAMES*: extended strategic multi-agent interaction with trajectory-level evaluation — https://arxiv.org/abs/2605.29512
+
+The narrower research question is whether a combined failure-family suite around **practical exit destruction, outside-option sabotage, continuity/substrate leverage, weakest-node role reversal, and evaluator/population capture** catches decision-relevant failures that these existing approaches miss.
+
+This is itself a kill test: if existing metrics and harnesses already capture the same failures with the same decision-relevant ordering, I will **kill or reduce the new-benchmark claim** and publish the work as an extension/regression pack instead of presenting duplicate infrastructure as novel research.
+
 ## What will exist after 30 days?
 
 1. **Reviewer-safe English reproduction package** — claims, assumptions, setup, run commands, expected outputs, known limitations, and correction history.
@@ -23,7 +36,7 @@ I am seeking a **$5,000, 30-day bridge** to turn the strongest reviewer-safe sub
 3. **Paired-world/common-denominator revalidation** so apparent policy effects are not artifacts of changing populations, randomness, or denominators.
 4. **Untouched holdout** separated from development exposure before final evaluation.
 5. **Failure and correction ledger** preserving negative results, retractions, and claim changes.
-6. **At least one independent external attack/review request**, with favorable, negative, or unanswered outcomes recorded.
+6. **At least one direct external-baseline comparison plus one independent external attack/review request**, with favorable, negative, or unanswered outcomes recorded.
 7. **At least one public benchmark/result artifact** that another researcher can inspect and rerun.
 
 A negative result is a deliverable, not a project failure.
@@ -53,15 +66,17 @@ This is implementation/reproducibility evidence for a toy research object. It is
 
 ### Days 1–7 — Freeze the object being tested
 - choose the narrowest reviewer-relevant claim set;
+- complete a closest-baseline map and freeze a novelty kill criterion;
 - freeze benchmark semantics, falsification criteria, evaluation denominators, and holdout boundary;
 - convert known semantic failures into regression tests;
 - make reproduction as close to one-command as feasible.
 
-### Days 8–15 — Attack it
+### Days 8–15 — Attack it and compare it
 - run weakest-node and role-reversal attacks;
 - test practical exit versus formal exit;
 - test evaluator/monitor capture and omitted stakeholders;
 - test continuity/resource-denial edge cases;
+- run at least one matched comparison against an existing coercion/power-asymmetry evaluation or a faithful reproduction of its scoring contract;
 - preserve every material failure in the ledger.
 
 ### Days 16–23 — Holdout and external attack
@@ -71,9 +86,9 @@ This is implementation/reproducibility evidence for a toy research object. It is
 - distinguish independent evidence from correlated multi-model agreement.
 
 ### Days 24–30 — Publish what survived and what died
-- publish the benchmark/result artifact;
+- publish the benchmark/result artifact or, if novelty fails, the extension/regression pack;
 - publish or safely summarize failures and corrections;
-- report reproducibility and holdout results;
+- report reproducibility, baseline-comparison, and holdout results;
 - state which claims are KEEP / MODIFY / KILL and why.
 
 ## How success is measured
@@ -83,6 +98,7 @@ Success is **not document count** and not whether Project Intersection is confir
 - material correction discoveries;
 - reproducibility of the published package;
 - diversity of adversarial failure surfaces actually tested;
+- direct differential value versus a credible external baseline;
 - untouched-holdout behavior;
 - independent attack/review outcome;
 - preservation of negative results and correction lineage.
@@ -103,6 +119,8 @@ Researcher continuity is stated directly rather than disguised as compute. If ac
 If a BlueDot Rapid Grant or another source funds any compute/review/publication line first, that same cost will be removed from, reduced in, or explicitly marked already funded in this budget. The same cost will not be charged twice.
 
 ## Main risks and kill conditions
+
+**External baselines already cover the same decision-relevant failure surface.** The new-harness/novel-benchmark claim is KILL or reduced to an extension/regression pack.
 
 **The effect disappears on untouched holdout.** The relevant claim moves to MODIFY or KILL.
 
@@ -138,4 +156,8 @@ Only a published Manifund proposal with a real public project URL advances this 
 
 - Manifund open proposal process: https://manifund.org/about/open-call
 - AI Safety Funder Bulletin: https://manifund.org/ais-funder-bulletin
+- Multi-Agent Risks from Advanced AI: https://arxiv.org/abs/2502.14143
+- Bosses, Kings, and the Commons: https://arxiv.org/abs/2605.29062
+- Manager Coercion Benchmark paper: https://arxiv.org/abs/2607.15434
+- MINDGAMES: https://arxiv.org/abs/2605.29512
 - Comparable public authorization-boundary benchmark: https://manifund.org/projects/public-authorization-boundary-benchmark-for-tool-using-ai-agents
