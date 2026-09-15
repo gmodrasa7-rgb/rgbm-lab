@@ -11,6 +11,8 @@ on:
       - "theory/**"
       - "edge_cases/**"
       - "tests/**"
+      - "tools/**"
+      - "capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
       - ".github/workflows/research-ci.yml"
   pull_request:
     paths:
@@ -21,6 +23,8 @@ on:
       - "theory/**"
       - "edge_cases/**"
       - "tests/**"
+      - "tools/**"
+      - "capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
       - ".github/workflows/research-ci.yml"
   workflow_dispatch:
 
@@ -44,6 +48,19 @@ jobs:
         run: pytest -q
       - name: Quantify E007 timing sensitivity
         run: python experiments/007_explicit_exit_consent_game/timing_probe.py --summary-only --check
+      - name: Build reviewer-safe E007 candidate bundle
+        run: python tools/build_public_e007_bundle.py --check
+      - name: Re-run E007 tests from isolated bundle
+        run: pytest -q dist/e007_public_bundle
+      - name: Re-run timing probe from isolated bundle
+        run: python dist/e007_public_bundle/timing_probe.py --summary-only --check
+      - name: Upload isolated E007 candidate bundle
+        uses: actions/upload-artifact@v4
+        with:
+          name: e007-public-candidate-${{ github.sha }}
+          path: dist/e007_public_bundle
+          if-no-files-found: error
+          retention-days: 14
       - name: Validate recursive edge-case corpus across shards
         run: >-
           python engine/edge_case_db.py
