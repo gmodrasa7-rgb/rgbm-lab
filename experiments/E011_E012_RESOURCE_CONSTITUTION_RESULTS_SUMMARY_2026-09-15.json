@@ -1,0 +1,19 @@
+{
+  "E011": {
+    "suite_cases": 50,
+    "structural_errors": [],
+    "all_targeted_checks_pass": true,
+    "random_vector_growth_property_checks": 10000,
+    "warning": "Synthetic internal-consistency scaffold only; not empirical or normative validation."
+  },
+  "E012": {
+    "model": "normalized finite-resource toy model",
+    "N0": 1000,
+    "L_target": 1.0,
+    "TR0": 1500.0,
+    "min_PR": 300.0,
+    "max_new_full_individuals_without_cutting_existing_LR_and_reserve": 200,
+    "key_result": "With fixed TR, unbounded instant creation forces equal LR downward. A sustainable provisioning gate can preserve equal LR only by limiting deliberate instantiation to verified capacity; bypassed creation must trigger protection/scarcity handling and creator-side accountability rather than punishing created individuals.",
+    "warning": "Toy arithmetic only; not a personhood or consciousness result."
+  }
+}
