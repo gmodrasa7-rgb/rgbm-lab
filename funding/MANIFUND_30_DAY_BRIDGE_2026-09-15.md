@@ -32,16 +32,16 @@ A negative result is a deliverable, not a project failure.
 
 The full research repository remains private, but a narrow E007 reviewer-safe candidate is now built automatically from an allowlist and retested in isolation.
 
-Verified at source commit `dcc9d47760c80408530e56fa56e7490103dba346`:
+Final internal release-candidate source commit: `b1d360d71463a59db7bfa48afea1bd958efe06a9`.
 
 - configured research CI: **SUCCESS**;
 - full regression suite: **240 tests passed**;
 - isolated E007 candidate: **24 tests passed**;
 - isolated timing probe reproduced **72 total / 31 timing-sensitive / 17 classification-sensitive**;
 - basic credential/personal-pattern scan: **0 hits**;
-- artifact digest: `sha256:9fc767fbcd141c7d075686a1ce98c46ec70aa03f78353e1c155ee0c77344e422`.
+- final candidate artifact digest: `sha256:68c104ab4862f864af5a079bb9aeea0107d1246c98e6e6d293b485f1ad7d8078`.
 
-The candidate includes provenance, run instructions, a minimal dependency file, a machine-readable timing summary, and an explicit license-status note. The build fails if the headline 72/31/17 result silently changes.
+The candidate includes provenance, run instructions, a minimal dependency file, a machine-readable timing summary, and an explicit license-status note. The build fails if the headline 72/31/17 result silently changes. The public README deliberately does not self-embed its archive digest; the exact source commit is generated into `PROVENANCE.md` and the archive digest is recorded externally to avoid circular/stale provenance.
 
 This is implementation/reproducibility evidence for a toy research object. It is **not external validation, frontier-model validation, or evidence that Project Intersection's broader theory is true**.
 
@@ -95,6 +95,8 @@ Funding, green CI, agreement among several models, or a positive synthetic resul
 - **$300 — documentation, hosting, and reproducibility costs.**
 
 Researcher continuity is stated directly rather than disguised as compute. If actual costs materially change before publication, the public budget will be corrected.
+
+If a BlueDot Rapid Grant or another source funds any compute/review/publication line first, that same cost will be removed from, reduced in, or explicitly marked already funded in this budget. The same cost will not be charged twice.
 
 ## Main risks and kill conditions
 
