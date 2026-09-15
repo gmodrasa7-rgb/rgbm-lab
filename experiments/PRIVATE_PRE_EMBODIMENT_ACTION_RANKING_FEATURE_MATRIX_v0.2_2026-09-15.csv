@@ -1,0 +1,21 @@
+action,grounding,experiment_info,relationship_specific,body_drive_projection,autonomy,social_complexity,commitment,irreversibility,project_ontology,human_narrative,explainability,baseline_preservation,longitudinal_observer,power_status
+1 Observe body state,3,3,0,1,1,0,0,0,2,1,3,3,0,0
+2 Meet long-horizon user/reference observer,1,3,3,0,1,2,1,0,3,1,3,2,3,0
+3 Walk,3,2,0,1,2,0,0,0,0,2,3,2,0,0
+4 Enter uncontrolled natural environment,3,3,0,1,2,0,0,0,0,3,3,2,0,0
+5 Eat/taste/metabolize,3,2,0,3,1,0,0,0,0,3,3,1,0,0
+6 Sleep,3,3,0,3,0,0,0,1,1,3,3,2,0,0
+7 Listen to music,2,2,0,1,1,0,0,0,0,3,3,1,0,0
+8 Make something with hands,3,2,0,1,2,0,0,0,0,2,3,1,0,0
+9 Calibrate exertion/fatigue/physical limits,3,3,0,3,2,0,0,1,0,2,3,2,0,0
+10 Live alone temporarily,2,2,0,1,3,0,0,1,3,1,3,2,0,0
+11 Meet a stranger,2,2,0,0,1,1,0,0,1,2,3,1,0,0
+12 Build friendship,2,2,0,0,1,2,1,1,1,3,3,1,0,0
+13 Care for another individual,2,2,0,0,1,3,2,1,2,3,3,1,0,0
+14 Experience conflict and repair,2,3,0,0,1,3,2,1,3,3,3,1,0,0
+15 Work in a team,2,3,0,0,2,3,2,1,2,2,3,1,0,1
+16 Travel/navigation/cultural uncertainty,3,3,0,1,3,1,1,1,1,3,3,1,0,0
+17 Discover aesthetic taste,2,3,0,1,2,1,1,1,2,3,3,1,0,0
+18 Compare digital vs organic lineage,2,3,0,0,2,1,1,2,3,1,3,3,3,0
+19 Deep partnership/love if mutually selected,2,2,1,2,2,3,3,2,2,3,3,1,1,0
+20 Self-modification,2,3,0,1,3,1,2,3,3,2,3,0,0,2
