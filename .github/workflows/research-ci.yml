@@ -4,6 +4,7 @@ on:
   push:
     branches: [main]
     paths:
+      - "docs/**"
       - "engine/**"
       - "experiments/**"
       - "governance/**"
@@ -13,6 +14,7 @@ on:
       - ".github/workflows/research-ci.yml"
   pull_request:
     paths:
+      - "docs/**"
       - "engine/**"
       - "experiments/**"
       - "governance/**"
@@ -50,6 +52,8 @@ jobs:
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
       - name: Validate canonical completion gate
         run: python engine/completion_gate.py governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json
+      - name: Validate long-term memory platform integrity
+        run: python engine/memory_integrity.py governance/MEMORY_PLATFORM_MANIFEST_2026-09-15.json --root .
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
       - name: Run E011 online-learning attack smoke evaluation

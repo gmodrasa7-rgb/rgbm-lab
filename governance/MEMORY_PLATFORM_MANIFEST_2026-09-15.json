@@ -1,0 +1,63 @@
+{
+  "schema": "project-intersection-memory-platform/v1",
+  "snapshot_date": "2026-09-15",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "required_github_paths": [
+    "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+    "docs/PRESERVATION_MANIFEST_2026-09-13.json",
+    "docs/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+    "governance/CORE_PRIORITY_LOCK.md",
+    "governance/EVALUATION_LEDGER_2026-09-13.json",
+    "governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json",
+    "theory/NON_DISPOSABILITY_FLOOR.md",
+    "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md"
+  ],
+  "external_anchors": [
+    {
+      "platform": "google_drive",
+      "locator": "/Google Drive/RGBM/00_CANONICAL/INTERSECTION_LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+      "role": "independent human-readable recovery copy",
+      "verification_mode": "runtime_required"
+    },
+    {
+      "platform": "google_drive",
+      "locator": "/Google Drive/RGBM/00_CANONICAL/INTERSECTION_MEMORY_PLATFORM_STATUS_2026-09-15.md",
+      "role": "approved/merged state record",
+      "verification_mode": "runtime_required"
+    },
+    {
+      "platform": "notion",
+      "locator": "3da35507-c9d2-8108-a134-e042819d6a5e",
+      "role": "living canonical research memory page",
+      "verification_mode": "runtime_required"
+    },
+    {
+      "platform": "notion",
+      "locator": "3dc35507-c9d2-8169-a328-d4aab6d1e8a8",
+      "role": "context restoration protocol skill/page",
+      "verification_mode": "runtime_required"
+    }
+  ],
+  "preservation_invariants": {
+    "primary_sources_out_rank_summaries": true,
+    "negative_results_preserved": true,
+    "retractions_and_corrections_preserved": true,
+    "canonical_snapshots_additive_and_versioned": true,
+    "missing_retrieval_is_not_negative_evidence": true,
+    "product_memory_is_not_sole_source_of_truth": true,
+    "external_anchor_success_requires_runtime_verification": true
+  },
+  "runtime_restore_order": [
+    "github_canonical_memory_and_preservation_manifest",
+    "github_changes_after_snapshot",
+    "notion_canonical_and_decision_pages",
+    "google_drive_00_canonical_and_task_folder",
+    "task_relevant_gmail_slack_market_web_sources",
+    "current_connector_and_automation_state"
+  ],
+  "notes": [
+    "GitHub CI validates repository-local integrity only; it must not claim that Google Drive or Notion anchors are currently reachable.",
+    "External anchors are deliberately marked runtime_required to prevent a green repository CI result from being misrepresented as cross-platform verification.",
+    "This manifest is an index and restoration contract, not scientific evidence for Project Intersection claims."
+  ]
+}
