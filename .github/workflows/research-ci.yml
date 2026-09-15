@@ -48,8 +48,13 @@ jobs:
         run: >-
           python engine/edge_case_db.py
           edge_cases/EDGE_CASE_DATABASE*.json
-      - name: Validate evidence promotion ledger
+      - name: Validate base evidence promotion ledger
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
+      - name: Validate additive evidence-ledger chain
+        run: >-
+          python engine/evaluation_ledger_chain.py
+          governance/EVALUATION_LEDGER_2026-09-13.json
+          governance/EVALUATION_LEDGER_2026-09-15_DELTA.json
       - name: Validate canonical completion gate
         run: python engine/completion_gate.py governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json
       - name: Validate long-term memory platform integrity
@@ -64,3 +69,5 @@ jobs:
         run: python experiments/011_preference_shaping/e011_multiseed_holdout.py --n 1000 --train-seeds 11,23 --holdout-seeds 101,131
       - name: Run E011 paired-RNG common-denominator smoke revalidation
         run: python experiments/011_preference_shaping/e011_paired_rng_revalidation.py --n 1000 --train-seeds 11,23 --holdout-seeds 101,131
+      - name: Run E022 dynamic reciprocity smoke evaluation
+        run: python experiments/022_dynamic_reciprocal_continuity_insurance/insurance_model.py > /tmp/e022-results.json
