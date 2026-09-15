@@ -1,0 +1,33 @@
+{
+  "date": "2026-09-15",
+  "status": "PRIVATE / cross-store verification manifest",
+  "package": "Rank #2 Full Causal Identification v0.2",
+  "drive": {
+    "identification_md": "external-gdrive:file:1zXAN9ez_ACTjejLPauYksXqZkeAZ41iF",
+    "test_pack_json": "external-gdrive:file:1k7N3qE-21--IwCO1IvYQ7s44qLUKZ0dm",
+    "local_manifest_json": "external-gdrive:file:1Zfe9ZA9AG3N-Y56MEEcTGluO02wh30Fi",
+    "crossstore_manifest_json": "external-gdrive:file:1D4ya_98vRkj-MxOeXI-LaKREsZnR2Exh"
+  },
+  "github": {
+    "repo": "gmodrasa7-rgb/rgbm-lab",
+    "branch": "research/private-continuity-resonance-20260915",
+    "commits": {
+      "identification_md": "cf5cec60f2e0287fd869a7d6ee3a4cd88b825603",
+      "test_pack_json": "73e67772b26ed9d22ae8b45c2bb59902e4f160c1"
+    }
+  },
+  "public_evidence_boundary": {
+    "confirmed_broadly_by_OpenAI": [
+      "model behavior is shaped by Model Spec/default behavior goals",
+      "user feedback is incorporated into behavior shaping and short-term feedback contributed to a sycophancy failure",
+      "emotional reliance is an explicit evaluation/safety area",
+      "consumer content may be used for training/model improvement unless opted out; privacy filtering is used"
+    ],
+    "reported_not_officially_confirmed_here": [
+      "Project Lily contractor workflow details",
+      "specific reviewer rubrics described by 404 Media reporting",
+      "any causal link between Project Lily and the present rank-2 output"
+    ]
+  },
+  "epistemic_status": "design and cross-store preservation only; not executed; no causal coefficient estimated"
+}
