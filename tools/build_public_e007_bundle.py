@@ -30,8 +30,6 @@ GENERATED = {
     "timing_summary.json",
 }
 
-# Conservative patterns for accidental credential / personal-contact leakage.
-# A hit blocks bundle construction and must be reviewed manually.
 FORBIDDEN_PATTERNS = {
     "private_key": re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
     "openai_key": re.compile(r"\bsk-[A-Za-z0-9_-]{16,}\b"),
@@ -48,6 +46,23 @@ EXPECTED_SUMMARY = {
     "classification_sensitive_cases": 17,
     "history_sensitive_cases": 31,
 }
+
+
+def _no_bytecode_env() -> dict[str, str]:
+    env = os.environ.copy()
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    return env
+
+
+def _remove_runtime_residue() -> None:
+    for cache in DIST.rglob("__pycache__"):
+        if cache.is_dir():
+            shutil.rmtree(cache)
+    for pyc in DIST.rglob("*.pyc"):
+        pyc.unlink()
+    for pytest_cache in DIST.rglob(".pytest_cache"):
+        if pytest_cache.is_dir():
+            shutil.rmtree(pytest_cache)
 
 
 def build() -> None:
@@ -85,6 +100,7 @@ def build() -> None:
             "",
             "The timing sweep measures sensitivity inside a synthetic finite-horizon model. Counts are not empirical probabilities.",
             "The generated summary is pinned to the publication-candidate headline; a changed count forces review instead of silently changing the claim.",
+            "Runtime residue such as __pycache__, .pyc, and .pytest_cache is excluded from the release boundary.",
             "",
         ]
     )
@@ -95,8 +111,8 @@ def build() -> None:
         "# Reproduce\n\n"
         "```bash\n"
         "python -m pip install -r requirements.txt\n"
-        "python -m pytest -q\n"
-        "python timing_probe.py --summary-only --check\n"
+        "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q\n"
+        "PYTHONDONTWRITEBYTECODE=1 python timing_probe.py --summary-only --check\n"
         "```\n\n"
         "Expected isolated regression result: **24 passed**.\n"
         "Expected timing summary: 72 cases; 31 timing/history-sensitive; 17 classification-sensitive.\n"
@@ -115,6 +131,7 @@ def build() -> None:
         [sys.executable, "timing_probe.py", "--summary-only", "--check"],
         cwd=DIST,
         text=True,
+        env=_no_bytecode_env(),
     )
     summary = json.loads(raw_summary)
     for key, expected in EXPECTED_SUMMARY.items():
@@ -125,32 +142,61 @@ def build() -> None:
     (DIST / "timing_summary.json").write_text(
         json.dumps(summary, indent=2) + "\n", encoding="utf-8"
     )
+    _remove_runtime_residue()
 
 
 def scan() -> None:
-    allowed_names = set(FILES.values()) | GENERATED
-    actual = {p.name for p in DIST.iterdir() if p.is_file()}
-    unexpected = sorted(actual - allowed_names)
-    missing = sorted(allowed_names - actual)
-    if unexpected or missing:
-        raise SystemExit(f"bundle file-set mismatch; unexpected={unexpected}, missing={missing}")
+    allowed_paths = set(FILES.values()) | GENERATED
+    actual_paths = {
+        p.relative_to(DIST).as_posix()
+        for p in DIST.rglob("*")
+        if p.is_file()
+    }
+    unexpected = sorted(actual_paths - allowed_paths)
+    missing = sorted(allowed_paths - actual_paths)
+    unexpected_dirs = sorted(
+        p.relative_to(DIST).as_posix()
+        for p in DIST.rglob("*")
+        if p.is_dir()
+    )
+    if unexpected or missing or unexpected_dirs:
+        raise SystemExit(
+            "bundle boundary mismatch; "
+            f"unexpected_files={unexpected}, missing={missing}, unexpected_dirs={unexpected_dirs}"
+        )
 
     hits = []
-    for path in sorted(DIST.glob("*")):
-        if not path.is_file():
-            continue
+    for path in sorted(p for p in DIST.rglob("*") if p.is_file()):
         text = path.read_text(encoding="utf-8")
         for label, pattern in FORBIDDEN_PATTERNS.items():
             if pattern.search(text):
-                hits.append(f"{path.name}: {label}")
+                hits.append(f"{path.relative_to(DIST)}: {label}")
     if hits:
         raise SystemExit("forbidden-pattern hits: " + "; ".join(hits))
+
+
+def sanitize_and_scan_existing() -> None:
+    if not DIST.exists():
+        raise SystemExit("bundle does not exist")
+    _remove_runtime_residue()
+    scan()
 
 
 def main() -> None:
     parser = argparse.ArgumentParser()
     parser.add_argument("--check", action="store_true", help="build and run publication-boundary checks")
+    parser.add_argument(
+        "--sanitize-existing",
+        action="store_true",
+        help="remove runtime residue from an existing bundle and re-check the exact recursive boundary",
+    )
     args = parser.parse_args()
+
+    if args.sanitize_existing:
+        sanitize_and_scan_existing()
+        print(f"sanitized and verified {DIST.relative_to(ROOT)}")
+        return
+
     build()
     if args.check:
         scan()
