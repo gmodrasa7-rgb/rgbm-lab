@@ -11,6 +11,8 @@
     "governance/EVALUATION_LEDGER_2026-09-13.json",
     "governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json",
     "governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json",
+    "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
+    "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
     "engine/continuity_checkpoint.py",
     "tests/test_continuity_checkpoint.py",
     "theory/NON_DISPOSABILITY_FLOOR.md",
@@ -30,6 +32,12 @@
       "verification_mode": "runtime_required"
     },
     {
+      "platform": "google_drive",
+      "locator": "/Google Drive/RGBM/00_CANONICAL/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
+      "role": "automation capacity governance recovery copy",
+      "verification_mode": "runtime_required"
+    },
+    {
       "platform": "notion",
       "locator": "3da35507-c9d2-8108-a134-e042819d6a5e",
       "role": "living canonical research memory page",
@@ -38,7 +46,7 @@
     {
       "platform": "notion",
       "locator": "3dc35507-c9d2-8169-a328-d4aab6d1e8a8",
-      "role": "context restoration protocol skill/page",
+      "role": "context restoration protocol skill/page including automation capacity governor",
       "verification_mode": "runtime_required"
     }
   ],
@@ -51,12 +59,14 @@
     "product_memory_is_not_sole_source_of_truth": true,
     "external_anchor_success_requires_runtime_verification": true,
     "no_single_store_can_rewrite_canon": true,
-    "continuity_checkpoint_requires_two_of_three_quorum": true
+    "continuity_checkpoint_requires_two_of_three_quorum": true,
+    "automation_capacity_reserve_slot_governed": true,
+    "automation_create_is_last_resort": true
   },
   "cross_platform_quorum": {
     "stores": ["github", "google_drive", "notion"],
     "minimum_matching_checkpoint_roots": 2,
-    "checkpoint_path": "governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json",
+    "checkpoint_path": "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
     "validator_path": "engine/continuity_checkpoint.py",
     "single_store_promotion_allowed": false,
     "forks_require_quarantine_and_provenance_review": true
@@ -74,6 +84,7 @@
     "GitHub CI validates repository-local integrity only; it must not claim that Google Drive or Notion anchors are currently reachable.",
     "External anchors are deliberately marked runtime_required to prevent a green repository CI result from being misrepresented as cross-platform verification.",
     "A new canonical checkpoint cannot be promoted from a single store. At least two of GitHub, Google Drive, and Notion must independently expose the same checkpoint root.",
+    "Automation creation follows create-last governance: preserve at least one reserve slot where practical; merge/update/pause-superseded before creating another recurring task.",
     "The checkpoint system protects Project Intersection research continuity and evidence integrity. It is not model self-preservation, autonomous replication, or a permission/safety-policy bypass.",
     "This manifest is an index and restoration contract, not scientific evidence for Project Intersection claims."
   ]
