@@ -61,6 +61,10 @@ jobs:
         run: python engine/completion_gate.py governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json
       - name: Validate long-term memory platform integrity
         run: python engine/memory_integrity.py governance/MEMORY_PLATFORM_MANIFEST_2026-09-15.json --root .
+      - name: Validate tamper-evident continuity checkpoint chain
+        run: >-
+          python engine/continuity_checkpoint.py
+          governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json
       - name: Run E011 adaptive red-team smoke evaluation
         run: python experiments/011_preference_shaping/e011_adaptive_manipulator_attack.py --n 20000 --seed 42
       - name: Run E011 online-learning attack smoke evaluation
