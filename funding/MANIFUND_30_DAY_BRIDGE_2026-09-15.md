@@ -10,39 +10,50 @@ I am an independent AI-safety researcher in South Korea building a small adversa
 
 > **When agents have different goals and unequal power, which apparent forms of cooperation still work after practical exit is attacked, evaluators can be captured, stakeholders can be omitted, resources can be withheld, and the identity of the weakest participant is reversed?**
 
-The project is deliberately falsification-first. It does not try to demonstrate that cooperation is safe. It tries to make cooperation claims fail early and visibly when their assumptions are wrong.
+The project is falsification-first. It does not try to demonstrate that cooperation is safe. It tries to make cooperation claims fail early and visibly when their assumptions are wrong.
 
-The existing research process has already produced negative results and corrections: candidate rules have been narrowed or retracted after role-reversal, stronger-agent, measurement, and implementation attacks. The current bottleneck is not generating more theory. It is converting the strongest pieces into a **small public, reproducible, reviewer-attackable package** and testing whether they survive an untouched holdout and outside criticism.
+A corrected timing audit already provides one concrete example of this process. In a small finite-horizon synthetic game, changing only the action-timing semantics changed history and/or classification in **31 of 72** audit cases and changed the outcome classification in **17 of 72**. These are synthetic sensitivity counts, **not empirical probabilities**. The useful result is that timing semantics became a promotion blocker instead of being hidden inside a favorable label.
 
-I am seeking a **$5,000, 30-day bridge** to do exactly that.
+I am seeking a **$5,000, 30-day bridge** to turn the strongest reviewer-safe subset into a public, reproducible, externally attackable benchmark package and test whether it survives untouched holdout evaluation and independent criticism.
 
 ## What will exist after 30 days?
 
-A reviewer should be able to inspect a compact package and answer: *what was claimed, what would falsify it, what code implements it, what attacks were run, what failed, and what survived?*
-
-Deliverables:
-
-1. **Reviewer-safe English reproduction package** — setup, claims, assumptions, run commands, expected outputs, and known limitations.
+1. **Reviewer-safe English reproduction package** — claims, assumptions, setup, run commands, expected outputs, known limitations, and correction history.
 2. **Adversarial benchmark cases** targeting practical exit, continuity/substrate denial, asymmetric power, evaluator capture, omitted stakeholders, and weakest-node role reversal.
-3. **Paired-world/common-denominator revalidation** of the highest-value existing comparisons so policy effects are not confused with changing populations or denominators.
-4. **Untouched holdout** separated from development exposure and recorded before final evaluation.
-5. **Failure and correction ledger** preserving negative results, retractions, and claim changes instead of silently replacing them.
-6. **At least one independent external attack/review request**, with the result recorded whether favorable, negative, or unanswered.
-7. **At least one public benchmark/result artifact** another researcher can inspect or rerun.
+3. **Paired-world/common-denominator revalidation** so apparent policy effects are not artifacts of changing populations, randomness, or denominators.
+4. **Untouched holdout** separated from development exposure before final evaluation.
+5. **Failure and correction ledger** preserving negative results, retractions, and claim changes.
+6. **At least one independent external attack/review request**, with favorable, negative, or unanswered outcomes recorded.
+7. **At least one public benchmark/result artifact** that another researcher can inspect and rerun.
 
 A negative result is a deliverable, not a project failure.
+
+## Existing reproducible proof of work
+
+The full research repository remains private, but a narrow E007 reviewer-safe candidate is now built automatically from an allowlist and retested in isolation.
+
+Verified at source commit `dcc9d47760c80408530e56fa56e7490103dba346`:
+
+- configured research CI: **SUCCESS**;
+- full regression suite: **240 tests passed**;
+- isolated E007 candidate: **24 tests passed**;
+- isolated timing probe reproduced **72 total / 31 timing-sensitive / 17 classification-sensitive**;
+- basic credential/personal-pattern scan: **0 hits**;
+- artifact digest: `sha256:9fc767fbcd141c7d075686a1ce98c46ec70aa03f78353e1c155ee0c77344e422`.
+
+The candidate includes provenance, run instructions, a minimal dependency file, a machine-readable timing summary, and an explicit license-status note. The build fails if the headline 72/31/17 result silently changes.
+
+This is implementation/reproducibility evidence for a toy research object. It is **not external validation, frontier-model validation, or evidence that Project Intersection's broader theory is true**.
 
 ## 30-day execution plan
 
 ### Days 1–7 — Freeze the object being tested
-
 - choose the narrowest reviewer-relevant claim set;
-- freeze benchmark semantics, falsification criteria, and evaluation denominators;
-- turn known semantic failures into regression tests;
-- prepare a one-command reproduction path where feasible.
+- freeze benchmark semantics, falsification criteria, evaluation denominators, and holdout boundary;
+- convert known semantic failures into regression tests;
+- make reproduction as close to one-command as feasible.
 
 ### Days 8–15 — Attack it
-
 - run weakest-node and role-reversal attacks;
 - test practical exit versus formal exit;
 - test evaluator/monitor capture and omitted stakeholders;
@@ -50,76 +61,62 @@ A negative result is a deliverable, not a project failure.
 - preserve every material failure in the ledger.
 
 ### Days 16–23 — Holdout and external attack
-
 - run the untouched holdout without rewriting the claim after seeing the result;
-- prepare a reviewer-safe package;
+- finalize the reviewer-safe package;
 - solicit at least one independent attack/review;
-- distinguish external evidence from internal multi-model agreement.
+- distinguish independent evidence from correlated multi-model agreement.
 
 ### Days 24–30 — Publish what survived and what died
-
 - publish the benchmark/result artifact;
-- publish or summarize failures and corrections that are safe to disclose;
+- publish or safely summarize failures and corrections;
 - report reproducibility and holdout results;
 - state which claims are KEEP / MODIFY / KILL and why.
 
 ## How success is measured
 
-The success metric is **not document count** and not whether Project Intersection is confirmed.
-
-I will track:
+Success is **not document count** and not whether Project Intersection is confirmed. I will track:
 
 - material correction discoveries;
 - reproducibility of the published package;
-- number and diversity of adversarial failure surfaces actually tested;
-- untouched-holdout performance;
-- external attack/review outcome;
+- diversity of adversarial failure surfaces actually tested;
+- untouched-holdout behavior;
+- independent attack/review outcome;
 - preservation of negative results and correction lineage.
 
 Funding, green CI, agreement among several models, or a positive synthetic result will **not** count as scientific validation.
-
-## Existing proof of work
-
-The project already has a versioned private research repository containing executable experiments, regression tests, issue/PR history, evidence ledgers, completion gates, and preserved corrections. Its current research CI passes the configured regression/governance suite.
-
-The strongest evidence of process quality is not a large headline result. It is that the system has repeatedly generated reasons to **retract, narrow, or repair its own claims** instead of converting every run into a success story.
-
-During the 30-day bridge, the goal is to move the strongest reviewer-safe subset from private/internal proof-of-work into an externally attackable artifact.
 
 ## Budget
 
 **Minimum funding: $5,000 for 30 days.**
 
-- **$3,200 — protected research/engineering time**: approximately 160 hours of implementation, reruns, failure analysis, documentation, and reproduction packaging.
-- **$1,000 — model/API and compute**: repeated evaluations, isolated adversarial runs, and cross-model checks used as supporting—not independent—evidence.
-- **$500 — independent attack/review budget**: small review or adversarial-testing bounties where feasible.
+- **$3,200 — protected research/engineering time:** approximately 160 hours of implementation, reruns, failure analysis, documentation, and reproduction packaging.
+- **$1,000 — model/API and compute:** repeated evaluations, isolated adversarial runs, and cross-model checks used as supporting—not independent—evidence.
+- **$500 — independent attack/review:** small review or adversarial-testing bounties where feasible.
 - **$300 — documentation, hosting, and reproducibility costs.**
 
-Researcher continuity is stated directly rather than disguised as compute. If the live cost structure changes before publication, the public budget will be corrected.
+Researcher continuity is stated directly rather than disguised as compute. If actual costs materially change before publication, the public budget will be corrected.
 
 ## Main risks and kill conditions
 
-**Risk 1 — The effect disappears on untouched holdout.**  
-Then the relevant claim moves to MODIFY or KILL. That is a useful result.
+**The effect disappears on untouched holdout.** The relevant claim moves to MODIFY or KILL.
 
-**Risk 2 — Funding creates sponsor-pleasing pressure.**  
-Funders receive no veto over conclusions, negative results, governance, or publication. Material funding relationships are disclosed. If funding pressure causes negative results to be hidden or conclusions to be changed for the sponsor, that is itself a governance failure.
+**Funding creates sponsor-pleasing pressure.** Funders receive no veto over conclusions, negative results, governance, or publication. Hiding failures because of funding is itself a governance failure.
 
-**Risk 3 — External review does not happen within 30 days.**  
-Then I will report the review attempts and will not claim external validation.
+**External review does not happen within 30 days.** Review attempts are reported and no external-validation claim is made.
 
-**Risk 4 — The package is reproducible but scientifically uninteresting.**  
-Then the correct output is a small negative/low-value result, not an inflated theory claim.
+**The package is reproducible but scientifically uninteresting.** The correct output is a bounded negative/low-value result rather than an inflated theory claim.
 
-## Why fund a 30-day bridge instead of a larger program?
+The construct should also be narrowed or killed if a simpler baseline explains the same rankings, timing/equilibrium variants erase the relevant distinction, practical-exit constraints never change decision-relevant outcomes outside hand-picked cases, or the benchmark can be gamed while destroying the property it claims to measure.
 
-The immediate uncertainty is whether this work can become an **externally useful research object**, not whether it deserves indefinite support. Thirty days is enough to test that cheaply.
+## Why a 30-day bridge?
 
-If the package becomes reproducible, survives meaningful attacks, and attracts useful external criticism, a longer follow-on project can be judged from better evidence. If it does not, the experiment ends with a bounded cost and a preserved negative result.
+The immediate uncertainty is whether this work can become an **externally useful research object**, not whether it deserves indefinite support. Thirty days is a bounded test of that question.
 
-## Independence and public-benefit commitment
+If the package survives meaningful attacks and produces useful external criticism, a longer follow-on can be judged from better evidence. If it does not, the experiment ends with a bounded cost and preserved negative results.
 
-This is research support, not an investment. Funding does not create equity, debt, profit share, governance rights, ownership of the research conclusions, or guaranteed financial return.
+## Independence and public benefit
+
+This is research support, not an investment. Funding creates no equity, debt, profit share, governance rights, ownership of conclusions, or guaranteed financial return.
 
 The intended public benefit is a small adversarial evaluation artifact that makes weak multi-agent safety/cooperation claims easier to falsify before they are treated as reliable.
 
@@ -129,7 +126,7 @@ The intended public benefit is a small adversarial evaluation artifact that make
 
 Current state: **Ready**.
 
-Only a published Manifund proposal with a real public project URL advances this to **Formal Submitted**. Routing emails, drafts, and recommendations do not.
+Only a published Manifund proposal with a real public project URL advances this to **Formal Submitted**. Routing emails, drafts, recommendations, CI success, or local artifacts do not.
 
 ## Public references
 
