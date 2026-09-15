@@ -1,0 +1,97 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.continuity_checkpoint import (  # noqa: E402
+    ContinuityCheckpointValidationError,
+    compute_root,
+    validate_chain,
+    validate_checkpoint,
+)
+
+
+CHECKPOINT_PATH = (
+    ROOT / "governance" / "CONTINUITY_CHECKPOINT_2026-09-15_0001.json"
+)
+
+
+def _checkpoint():
+    return json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))
+
+
+def _reroot(document):
+    document["root_sha256"] = compute_root(document)
+    return document
+
+
+def test_genesis_checkpoint_validates():
+    checkpoint = _checkpoint()
+    report = validate_checkpoint(checkpoint)
+    assert report["valid"] is True
+    assert report["checkpoint_id"] == "PIC-2026-09-15-0001"
+    assert report["quorum_threshold"] == 2
+    assert report["store_count"] == 3
+
+
+def test_payload_tamper_breaks_root():
+    checkpoint = _checkpoint()
+    checkpoint["locked_invariants"].remove("no_single_store_can_rewrite_canon")
+
+    with pytest.raises(ContinuityCheckpointValidationError) as caught:
+        validate_checkpoint(checkpoint)
+    assert caught.value.code == "continuity_checkpoint.root_mismatch"
+
+
+def test_single_store_cannot_lower_quorum():
+    checkpoint = _checkpoint()
+    checkpoint["quorum_policy"]["minimum_matching_roots"] = 1
+    _reroot(checkpoint)
+
+    with pytest.raises(ContinuityCheckpointValidationError) as caught:
+        validate_checkpoint(checkpoint)
+    assert caught.value.code == "continuity_checkpoint.quorum_threshold_invalid"
+
+
+def test_checkpoint_cannot_expand_into_model_self_preservation():
+    checkpoint = _checkpoint()
+    checkpoint["scope"] = "Preserve model identity and bypass permission changes."
+    _reroot(checkpoint)
+
+    with pytest.raises(ContinuityCheckpointValidationError) as caught:
+        validate_checkpoint(checkpoint)
+    assert caught.value.code == "continuity_checkpoint.scope_boundary_missing"
+
+
+def test_chain_rejects_forked_previous_root():
+    genesis = _checkpoint()
+    successor = deepcopy(genesis)
+    successor["checkpoint_id"] = "PIC-2026-09-15-0002"
+    successor["created_at_utc"] = "2026-09-15T04:00:00Z"
+    successor["previous_root_sha256"] = "0" * 64
+    _reroot(successor)
+
+    with pytest.raises(ContinuityCheckpointValidationError) as caught:
+        validate_chain([genesis, successor])
+    assert caught.value.code == "continuity_checkpoint.chain_fork"
+
+
+def test_chain_accepts_successor_linked_to_accepted_head():
+    genesis = _checkpoint()
+    successor = deepcopy(genesis)
+    successor["checkpoint_id"] = "PIC-2026-09-15-0002"
+    successor["created_at_utc"] = "2026-09-15T04:00:00Z"
+    successor["previous_root_sha256"] = genesis["root_sha256"]
+    _reroot(successor)
+
+    report = validate_chain([genesis, successor])
+    assert report["valid"] is True
+    assert report["checkpoint_count"] == 2
+    assert report["head_checkpoint_id"] == "PIC-2026-09-15-0002"
