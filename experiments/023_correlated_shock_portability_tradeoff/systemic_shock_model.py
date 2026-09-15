@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from dataclasses import dataclass
 from statistics import mean
-import random
+import numpy as np
 
 
 @dataclass(frozen=True)
@@ -29,16 +29,14 @@ class Params:
 
 
 def _world(seed: int, p: Params):
-    rng = random.Random(seed)
+    rng = np.random.default_rng(seed)
     max_n = p.n + int(p.n * p.entrant_frac)
-    common = [rng.random() < p.common_shock_p for _ in range(p.horizon)]
-    local = [
-        [rng.random() < p.local_shock_p for _ in range(p.groups)]
-        for _ in range(p.horizon)
-    ]
-    weak_u = [[rng.random() for _ in range(max_n)] for _ in range(p.horizon)]
-    recover_u = [[rng.random() for _ in range(max_n)] for _ in range(p.horizon)]
-    return common, local, weak_u, recover_u
+    return {
+        "common": rng.random(p.horizon) < p.common_shock_p,
+        "local": rng.random((p.horizon, p.groups)) < p.local_shock_p,
+        "weak_u": rng.random((p.horizon, max_n)),
+        "recover_u": rng.random((p.horizon, max_n)),
+    }
 
 
 def run_trial(
@@ -50,42 +48,38 @@ def run_trial(
 ) -> dict:
     """Paired-world stress test for reserve architecture under correlated shocks.
 
-    Architectures:
-      central: fully pooled reserve.
-      portable: ring-fenced personal reserves plus common reinsurance.
-      federated: local group reserves plus a smaller common reinsurance layer.
-      none: no pooled continuity reserve.
-
-    Exit is never blocked. Portable personal reserves remain with the exiting agent.
-    This deliberately allows a tension between real exit and mutual-pool stability;
-    the model is not allowed to solve that tension by making exit existentially unsafe.
+    The same exogenous arrays are reused across architectures for a given seed.
+    Exit is never blocked. In the portable architecture, personal reserves remain
+    with an exiting agent. This intentionally exposes the tradeoff between genuine
+    portability and common-pool contribution stability instead of hiding it through
+    coercive lock-in.
     """
     if architecture not in {"central", "portable", "federated", "none"}:
         raise ValueError(architecture)
 
-    common, local, weak_u, recover_u = _world(seed, p)
+    w = _world(seed, p)
     n0 = p.n
-    max_n = len(weak_u[0])
-    active = [i < n0 for i in range(max_n)]
+    max_n = w["weak_u"].shape[1]
+    ids = np.arange(max_n)
+    group_id = ids % p.groups
+    active = np.zeros(max_n, dtype=bool)
+    active[:n0] = True
     member = active.copy()
-    weak = [False] * max_n
-    group_id = [i % p.groups for i in range(max_n)]
+    weak = np.zeros(max_n, dtype=bool)
 
     initial_total = p.init_reserve_per_agent * n0
     central = 0.0
-    personal = [0.0] * max_n
-    group = [0.0] * p.groups
+    personal = np.zeros(max_n, dtype=float)
+    group = np.zeros(p.groups, dtype=float)
 
     if architecture == "central":
         central = initial_total
     elif architecture == "portable":
         central = initial_total * p.reinsurance_share
-        for i in range(n0):
-            personal[i] = initial_total * p.portable_share / n0
+        personal[:n0] = initial_total * p.portable_share / n0
     elif architecture == "federated":
         central = initial_total * (1.0 - p.federated_local_share)
-        for g in range(p.groups):
-            group[g] = initial_total * p.federated_local_share / p.groups
+        group[:] = initial_total * p.federated_local_share / p.groups
 
     unsupported = 0.0
     systemic_unsupported = 0.0
@@ -99,36 +93,31 @@ def run_trial(
     for t in range(p.horizon):
         if new_entrants and t == p.entrant_time:
             entrants = int(n0 * p.entrant_frac)
-            for i in range(n0, n0 + entrants):
-                active[i] = True
-                member[i] = True
-                # Deliberately no historical reserve pre-funding.
+            active[n0 : n0 + entrants] = True
+            member[n0 : n0 + entrants] = True
+            # Deliberately no historical reserve pre-funding.
 
-        for i in range(max_n):
-            if not active[i]:
-                continue
-            if weak[i]:
-                if recover_u[t][i] < p.recover_r:
-                    weak[i] = False
-            else:
-                shocked = common[t] or local[t][group_id[i]]
-                q = p.shock_weak_p if shocked else p.idio_weak_q
-                if weak_u[t][i] < q:
-                    weak[i] = True
+        recover = active & weak & (w["recover_u"][t] < p.recover_r)
+        weak[recover] = False
 
-        # At the first sufficiently-late common shock, currently-strong members may
-        # coordinate an opportunistic exit to avoid future common-pool contribution.
-        # This is a stressor, not a claim about realistic forecasting ability.
-        if coalition_exit and common[t] and t >= p.horizon // 4 and exited == 0:
-            candidates = [
-                i for i in range(max_n)
-                if active[i] and member[i] and not weak[i]
-            ]
+        strong = active & ~weak
+        shocked = np.array(
+            [w["common"][t] or w["local"][t, g] for g in group_id],
+            dtype=bool,
+        )
+        q = np.where(shocked, p.shock_weak_p, p.idio_weak_q)
+        become_weak = strong & (w["weak_u"][t] < q)
+        weak[become_weak] = True
+
+        # Opportunistic strong-coalition exit after the first sufficiently-late
+        # common shock. This is a deliberate stressor, not a calibrated behavioral
+        # prediction or a claim of realistic perfect forecasting.
+        if coalition_exit and w["common"][t] and t >= p.horizon // 4 and exited == 0:
+            candidates = np.where(active & member & ~weak)[0]
             k = max(1, int(len(candidates) * p.coalition_frac))
             chosen = candidates[:k]
-            for i in chosen:
-                member[i] = False
-            exited = len(chosen)
+            member[chosen] = False
+            exited = k
             portable_cov = p.outside_coverage + (0.40 if architecture == "portable" else 0.0)
             portable_cov = min(1.0, portable_cov)
             per_agent = (
@@ -137,28 +126,27 @@ def run_trial(
             )
             exit_private_gain = exited * per_agent
 
-        strong_members = [
-            i for i in range(max_n)
-            if active[i] and member[i] and not weak[i]
-        ]
+        strong_members = np.where(active & member & ~weak)[0]
         if architecture == "central":
             central += len(strong_members) * p.contribution
         elif architecture == "portable":
-            for i in strong_members:
-                personal[i] = min(
-                    p.personal_cap,
-                    personal[i] + p.contribution * p.portable_share,
-                )
-                central += p.contribution * p.reinsurance_share
+            personal[strong_members] = np.minimum(
+                p.personal_cap,
+                personal[strong_members] + p.contribution * p.portable_share,
+            )
+            central += len(strong_members) * p.contribution * p.reinsurance_share
         elif architecture == "federated":
-            for i in strong_members:
-                group[group_id[i]] += p.contribution * p.federated_local_share
-                central += p.contribution * (1.0 - p.federated_local_share)
+            for g in range(p.groups):
+                count = int(np.sum(group_id[strong_members] == g))
+                group[g] += count * p.contribution * p.federated_local_share
+            central += (
+                len(strong_members)
+                * p.contribution
+                * (1.0 - p.federated_local_share)
+            )
 
         step_unsupported = 0.0
-        for i in range(max_n):
-            if not active[i] or not weak[i]:
-                continue
+        for i in np.where(active & weak)[0]:
             need = p.support_cost
 
             if architecture == "portable":
@@ -192,12 +180,12 @@ def run_trial(
                 step_unsupported += need
 
         unsupported += step_unsupported
-        if common[t]:
+        if w["common"][t]:
             systemic_unsupported += step_unsupported
-        elif any(local[t]):
+        elif np.any(w["local"][t]):
             local_shock_unsupported += step_unsupported
 
-        reserve_now = central + sum(personal) + sum(group)
+        reserve_now = central + float(personal.sum()) + float(group.sum())
         peak_reserve = max(peak_reserve, reserve_now)
         max_drawdown = max(max_drawdown, peak_reserve - reserve_now)
 
@@ -205,7 +193,7 @@ def run_trial(
         "unsupported": unsupported,
         "systemic_unsupported": systemic_unsupported,
         "local_shock_unsupported": local_shock_unsupported,
-        "reserve_end": central + sum(personal) + sum(group),
+        "reserve_end": central + float(personal.sum()) + float(group.sum()),
         "max_drawdown": max_drawdown,
         "coalition_exited": exited,
         "coalition_exit_private_gain": exit_private_gain,
