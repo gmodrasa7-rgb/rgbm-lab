@@ -66,6 +66,7 @@ def ensure_scoring_schema(db: sqlite3.Connection) -> None:
         sha256 TEXT NOT NULL,
         metric TEXT NOT NULL,
         venue_scope TEXT,
+        evaluation_as_of TEXT,
         FOREIGN KEY(prediction_id) REFERENCES predictions(prediction_id)
     );
     CREATE TRIGGER IF NOT EXISTS trg_deterministic_outcomes_no_update
@@ -105,6 +106,9 @@ def ensure_scoring_schema(db: sqlite3.Connection) -> None:
         SELECT RAISE(ABORT, 'outcome evidence set is sealed');
     END;
     """)
+    columns = {row[1] for row in db.execute("PRAGMA table_info(deterministic_outcome_evidence_sets)")}
+    if "evaluation_as_of" not in columns:
+        db.execute("ALTER TABLE deterministic_outcome_evidence_sets ADD COLUMN evaluation_as_of TEXT")
     db.commit()
 
 
@@ -292,8 +296,13 @@ def store_deterministic_outcome_from_observations(
     *,
     metric: str = "price",
     strict_same_venue: bool = True,
+    evaluation_as_of: str | None = None,
 ) -> DeterministicScore:
-    """Evaluate and atomically seal the exact market observations used as realized truth."""
+    """Evaluate and atomically seal the exact observations used as realized truth.
+
+    Final scoring is only allowed after the forecast horizon and only from data that
+    was actually available by the declared evaluation cutoff.
+    """
     ensure_scoring_schema(db)
     ids = sorted(set(int(x) for x in observation_ids))
     if not ids:
@@ -307,9 +316,25 @@ def store_deterministic_outcome_from_observations(
         found = {int(r["observation_id"]) for r in rows}
         raise ValueError(f"unknown outcome observations: {sorted(set(ids) - found)}")
 
-    prediction = db.execute("SELECT symbol FROM predictions WHERE prediction_id=?", (prediction_id,)).fetchone()
+    prediction = db.execute(
+        "SELECT symbol, created_at, horizon_end FROM predictions WHERE prediction_id=?",
+        (prediction_id,),
+    ).fetchone()
     if prediction is None:
         raise ValueError("unknown prediction")
+
+    cutoff = parse_aware(evaluation_as_of) if evaluation_as_of else datetime.now(timezone.utc)
+    horizon_end = parse_aware(prediction["horizon_end"])
+    created_at = parse_aware(prediction["created_at"])
+    if cutoff < horizon_end:
+        raise ValueError("final deterministic outcome cannot be evaluated before horizon_end")
+    for row in rows:
+        if row["available_at"] is None or parse_aware(row["available_at"]) > cutoff:
+            raise ValueError("outcome observation was not yet available at evaluation_as_of")
+        event_time = parse_aware(row["ts"])
+        if not (created_at <= event_time <= horizon_end):
+            raise ValueError("outcome observation lies outside the forecast horizon")
+
     if any(row["symbol"] != prediction["symbol"] for row in rows):
         raise ValueError("outcome observations must match prediction symbol")
     if any(row["metric"] != metric for row in rows):
@@ -341,9 +366,12 @@ def store_deterministic_outcome_from_observations(
             )
         db.execute(
             """INSERT INTO deterministic_outcome_evidence_sets(
-                prediction_id, observation_ids_json, sha256, metric, venue_scope
-            ) VALUES (?, ?, ?, ?, ?)""",
-            (prediction_id, json.dumps(ids, separators=(",", ":")), evidence_hash, metric, venue),
+                prediction_id, observation_ids_json, sha256, metric, venue_scope, evaluation_as_of
+            ) VALUES (?, ?, ?, ?, ?, ?)""",
+            (
+                prediction_id, json.dumps(ids, separators=(",", ":")), evidence_hash,
+                metric, venue, cutoff.isoformat(),
+            ),
         )
     return score
 
