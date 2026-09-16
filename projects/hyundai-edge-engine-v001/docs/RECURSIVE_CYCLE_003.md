@@ -40,7 +40,7 @@ New regression tests prove:
 2. a realized observation is rejected if claimed to be known before its event;
 3. semantically identical JSON with different key order receives the same payload hash.
 
-The GitHub Actions regression workflow had already completed successfully on the prior recursive state. A new run for the latest r3 head was in progress when this report was written.
+GitHub Actions independently re-ran the branch after the r3 changes. **Run 35061663584 / run #18 completed successfully**: installation, the regression suite and the CLI smoke test all passed.
 
 ## What changed in the reasoning model
 
@@ -77,4 +77,4 @@ KRX trade data, NXT data, short balances, securities lending, ETF PDFs and news 
 
 ## Gate
 
-Cycle 003 passes the **scheduled-information / point-in-time semantics gate** with 18 local tests. The next highest-value recursive target is **W301 + W304**: bitemporal revision lineage and deterministic outcome scoring. Those two changes protect the learning loop itself from contaminated history and evaluator bias.
+Cycle 003 passes the **scheduled-information / point-in-time semantics gate** with 18 local tests and an independent successful GitHub Actions run. The next highest-value recursive target is **W301 + W304**: bitemporal revision lineage and deterministic outcome scoring. Those two changes protect the learning loop itself from contaminated history and evaluator bias.
