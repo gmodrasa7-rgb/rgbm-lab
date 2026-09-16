@@ -59,6 +59,7 @@ def absorption_score(window: FlowWindow) -> float:
     raw = (price_response * 400.0) + min(sell_k / 20.0, 2.0)
     if window.price_delta < 0:
         raw -= min(abs(window.price_delta) / 2000.0, 3.0)
+    raw = max(-60.0, min(60.0, raw))
     return 1.0 / (1.0 + exp(-raw))
 
 
