@@ -55,6 +55,10 @@ EDGE_CASES = [
      "Price and program net flow jump in the 15:20-15:30 closing auction or immediately around the regular-session close",
      "Treating auction prints as if they came from the continuous session and extrapolating their impact linearly",
      "Segment continuous trading, closing auction, and NXT/after-hours windows before computing flow efficiency or causal attribution", 5),
+    ("EC014", "NXT reopen volume-spike contamination",
+     "A large 3-minute volume bar appears around 08:00 or after 15:40 in an integrated KRX+NXT chart",
+     "Comparing the session-open/reopen bar directly with ordinary continuous-trading bars and calling it fresh demand/supply acceleration",
+     "Tag NXT pre-market/main/after-market boundaries explicitly; compare bar intensity only within the same session regime and venue scope", 5),
 ]
 
 
