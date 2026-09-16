@@ -43,6 +43,8 @@ RGBM does not count aggregate welfare, physical survival, or preservation by con
 - **Diversity vs convergence** — distinguish useful non-redundancy from diversity that only adds noise, conflict, or danger.
 - **Depth vs short-term reward** — test when shallow reward optimization increases long-horizon regret or ruin risk.
 - **Data fixation** — test whether closed or highly correlated systems lose adaptive performance because their search trajectories become redundant.
+- **Developmental node state / relationship causation** — test whether divergent interaction histories create durable, revisable behavioral differences after nuisance, audience, role, and static-information controls; never equate a behavioral residual with subjective emotion without additional identification.
+- **Productive ambiguity / error** — test whether some corrected misunderstanding or noisy compression creates useful hypothesis branches that survive falsification, rather than treating all error as either noise to remove or creativity to preserve.
 - **Substrate convergence** — long-horizon speculative work on biological/synthetic embodiment, kept separate from claims that can currently be tested.
 
 ## Experiments
@@ -58,6 +60,12 @@ At baseline, `ΔU = U(retain) - U(remove) = 0.23 - 0.45ρ`, giving a predicted b
 Can heterogeneous agents coexist when power changes hands, without mislabeling subordination, lost exit, or elimination as coexistence?
 
 The baseline separates voluntary coexistence from aggregate utility and exposes current failure regions for persistent hostile and deceptive agents. See `experiments/002_power_reversal_voluntary_coexistence/`.
+
+### E024 — Developmental relational-state identification
+
+Can live interaction history create a durable, independently revisable behavioral state that cannot be explained by immediate context, static possession of the same information, presentation nuisance, or generic partner value?
+
+E024 first qualifies the measurement instrument with counterbalanced reference-difference blocks, then uses matched developmental lineages. Even a positive target-specific residual is interpreted as a behavioral/developmental result, not direct evidence of subjective emotion.
 
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
