@@ -7,7 +7,12 @@ from hyundai_edge.edge_cases import seed_edge_cases
 from hyundai_edge.features import FlowWindow, absorption_score, sell_efficiency
 from hyundai_edge.inference import infer
 from hyundai_edge.ledger import PredictionSpec, add_prediction, evaluate_prediction, add_outcome_correction
-from hyundai_edge.point_in_time import add_observation, point_in_time_observations, verify_prediction_evidence
+from hyundai_edge.point_in_time import (
+    add_observation,
+    observation_payload_sha256,
+    point_in_time_observations,
+    verify_prediction_evidence,
+)
 from hyundai_edge.schema import init_db
 
 
@@ -212,3 +217,49 @@ def test_prediction_evidence_is_atomically_sealed_and_verifiable(tmp_path: Path)
             "INSERT INTO prediction_evidence(prediction_id, observation_id) VALUES (?, ?)",
             (pid, obs2),
         )
+
+
+def test_scheduled_constraint_can_be_known_before_effective_time(tmp_path: Path):
+    db = init_db(tmp_path / "scheduled.db")
+    observation_id = add_observation(
+        db,
+        ts="2026-09-15T15:30:00+09:00",
+        available_at="2026-09-11T16:00:00+09:00",
+        metric="etf_rebalance_effective",
+        text_value="delete 005380",
+        temporal_semantics="scheduled",
+    )
+    rows = point_in_time_observations(db, symbol="005380", as_of="2026-09-12T09:00:00+09:00")
+    assert observation_id in {row["observation_id"] for row in rows}
+
+
+def test_realized_observation_cannot_arrive_before_event(tmp_path: Path):
+    db = init_db(tmp_path / "realized.db")
+    with pytest.raises(ValueError):
+        add_observation(
+            db,
+            ts="2026-09-15T15:30:00+09:00",
+            available_at="2026-09-11T16:00:00+09:00",
+            metric="close",
+            value=360000,
+            temporal_semantics="realized",
+        )
+
+
+def test_payload_hash_canonicalizes_json_key_order():
+    common = dict(
+        ts="2026-09-16T09:00:00+09:00",
+        available_at="2026-09-16T09:00:01+09:00",
+        metric="x",
+        value=1.0,
+        text_value=None,
+        symbol="005380",
+        source_id=None,
+        unit=None,
+        venue_scope="KRX",
+        normalization_version=None,
+        temporal_semantics="realized",
+    )
+    a = observation_payload_sha256(raw_json='{"b":2,"a":1}', **common)
+    b = observation_payload_sha256(raw_json='{"a":1,"b":2}', **common)
+    assert a == b
