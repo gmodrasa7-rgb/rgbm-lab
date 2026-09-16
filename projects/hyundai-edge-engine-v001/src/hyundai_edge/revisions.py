@@ -2,21 +2,25 @@ from __future__ import annotations
 
 import hashlib
 import sqlite3
-from typing import Any
 
 from .point_in_time import add_observation, utc_iso
 
 
 def ensure_revision_schema(db: sqlite3.Connection) -> None:
-    cols = {row[1] for row in db.execute("PRAGMA table_info(observations)")}
-    if "revision_group" not in cols:
-        db.execute("ALTER TABLE observations ADD COLUMN revision_group TEXT")
-    if "revision_seq" not in cols:
-        db.execute("ALTER TABLE observations ADD COLUMN revision_seq INTEGER NOT NULL DEFAULT 1")
-    if "supersedes_observation_id" not in cols:
-        db.execute("ALTER TABLE observations ADD COLUMN supersedes_observation_id INTEGER")
-    db.execute("CREATE INDEX IF NOT EXISTS idx_obs_revision_group ON observations(revision_group, revision_seq)")
+    """Create an append-only side table for observation revision lineage."""
     db.executescript("""
+    CREATE TABLE IF NOT EXISTS observation_revisions (
+        observation_id INTEGER PRIMARY KEY,
+        revision_group TEXT NOT NULL,
+        revision_seq INTEGER NOT NULL,
+        supersedes_observation_id INTEGER,
+        FOREIGN KEY(observation_id) REFERENCES observations(observation_id),
+        FOREIGN KEY(supersedes_observation_id) REFERENCES observations(observation_id),
+        UNIQUE(revision_group, revision_seq),
+        UNIQUE(supersedes_observation_id)
+    );
+    CREATE INDEX IF NOT EXISTS idx_revision_group_seq
+      ON observation_revisions(revision_group, revision_seq);
     CREATE TRIGGER IF NOT EXISTS trg_observations_no_update
     BEFORE UPDATE ON observations
     BEGIN
@@ -27,13 +31,36 @@ def ensure_revision_schema(db: sqlite3.Connection) -> None:
     BEGIN
         SELECT RAISE(ABORT, 'observations are append-only');
     END;
+    CREATE TRIGGER IF NOT EXISTS trg_revision_links_no_update
+    BEFORE UPDATE ON observation_revisions
+    BEGIN
+        SELECT RAISE(ABORT, 'revision lineage is append-only');
+    END;
+    CREATE TRIGGER IF NOT EXISTS trg_revision_links_no_delete
+    BEFORE DELETE ON observation_revisions
+    BEGIN
+        SELECT RAISE(ABORT, 'revision lineage is append-only');
+    END;
     """)
     db.commit()
 
 
-def _default_group(row: sqlite3.Row) -> str:
+def _group_for(row: sqlite3.Row) -> str:
     payload = "|".join(str(row[k] or "") for k in ("symbol", "source_id", "metric", "ts", "venue_scope"))
     return "RG-" + hashlib.sha256(payload.encode("utf-8")).hexdigest()[:20]
+
+
+def _lineage(db: sqlite3.Connection, observation_id: int) -> tuple[str, int]:
+    linked = db.execute(
+        "SELECT revision_group, revision_seq FROM observation_revisions WHERE observation_id=?",
+        (observation_id,),
+    ).fetchone()
+    if linked:
+        return str(linked["revision_group"]), int(linked["revision_seq"])
+    row = db.execute("SELECT * FROM observations WHERE observation_id=?", (observation_id,)).fetchone()
+    if row is None:
+        raise ValueError("unknown observation")
+    return _group_for(row), 1
 
 
 def add_revision(
@@ -47,7 +74,7 @@ def add_revision(
     raw_json: str | None = None,
     normalization_version: str | None = None,
 ) -> int:
-    """Append a corrected version of an observation without rewriting history."""
+    """Append a corrected value while preserving the exact historical version."""
     ensure_revision_schema(db)
     previous = db.execute(
         "SELECT * FROM observations WHERE observation_id=?",
@@ -55,20 +82,15 @@ def add_revision(
     ).fetchone()
     if previous is None:
         raise ValueError("unknown superseded observation")
-
     if db.execute(
-        "SELECT 1 FROM observations WHERE supersedes_observation_id=? LIMIT 1",
+        "SELECT 1 FROM observation_revisions WHERE supersedes_observation_id=?",
         (int(supersedes_observation_id),),
     ).fetchone():
         raise ValueError("revision chains cannot branch; supersede the latest version")
-
     if utc_iso(available_at) <= utc_iso(previous["available_at"]):
         raise ValueError("revision must become available after the version it supersedes")
 
-    group = previous["revision_group"] or _default_group(previous)
-    seq = int(previous["revision_seq"] or 1) + 1
-
-    # add_observation owns temporal validation and payload hashing.
+    group, seq = _lineage(db, int(supersedes_observation_id))
     new_id = add_observation(
         db,
         ts=previous["ts"],
@@ -82,50 +104,42 @@ def add_revision(
         venue_scope=previous["venue_scope"],
         reliability=float(previous["reliability"] if reliability is None else reliability),
         raw_json=previous["raw_json"] if raw_json is None else raw_json,
-        normalization_version=(previous["normalization_version"] if normalization_version is None else normalization_version),
+        normalization_version=previous["normalization_version"] if normalization_version is None else normalization_version,
         temporal_semantics=previous["temporal_semantics"],
     )
 
-    # Temporarily drop append-only trigger only inside this migration-owned transaction
-    # to stamp lineage on the just-created row and legacy predecessor. Historical values
-    # themselves are never changed.
     with db:
-        db.execute("DROP TRIGGER IF EXISTS trg_observations_no_update")
-        if previous["revision_group"] is None:
-            db.execute(
-                "UPDATE observations SET revision_group=?, revision_seq=1 WHERE observation_id=?",
-                (group, int(supersedes_observation_id)),
-            )
+        # The original receives its lineage record only once; its observation payload remains untouched.
         db.execute(
-            "UPDATE observations SET revision_group=?, revision_seq=?, supersedes_observation_id=? WHERE observation_id=?",
-            (group, seq, int(supersedes_observation_id), new_id),
+            "INSERT OR IGNORE INTO observation_revisions(observation_id, revision_group, revision_seq, supersedes_observation_id) VALUES (?, ?, ?, NULL)",
+            (int(supersedes_observation_id), group, seq),
         )
-        db.executescript("""
-        CREATE TRIGGER IF NOT EXISTS trg_observations_no_update
-        BEFORE UPDATE ON observations
-        BEGIN
-            SELECT RAISE(ABORT, 'observations are append-only; insert a revision instead');
-        END;
-        """)
+        db.execute(
+            "INSERT INTO observation_revisions(observation_id, revision_group, revision_seq, supersedes_observation_id) VALUES (?, ?, ?, ?)",
+            (new_id, group, seq + 1, int(supersedes_observation_id)),
+        )
     return new_id
 
 
 def latest_versions_as_of(db: sqlite3.Connection, *, symbol: str, as_of: str) -> list[sqlite3.Row]:
-    """Return the version of each logical observation that was actually known at as_of."""
+    """Return exactly the observation version that was known at a historical cutoff."""
     ensure_revision_schema(db)
     cutoff = utc_iso(as_of)
     rows = list(db.execute(
-        """SELECT * FROM observations
-           WHERE symbol=? AND available_at IS NOT NULL
-             AND julianday(available_at) <= julianday(?)
-           ORDER BY julianday(available_at), observation_id""",
+        """SELECT o.*, r.revision_group, r.revision_seq
+           FROM observations o
+           LEFT JOIN observation_revisions r ON r.observation_id=o.observation_id
+           WHERE o.symbol=? AND o.available_at IS NOT NULL
+             AND julianday(o.available_at) <= julianday(?)
+           ORDER BY julianday(o.available_at), o.observation_id""",
         (symbol, cutoff),
     ))
     best: dict[str, sqlite3.Row] = {}
     for row in rows:
         group = row["revision_group"] or f"OBS-{row['observation_id']}"
         current = best.get(group)
-        if current is None or (int(row["revision_seq"] or 1), row["available_at"], row["observation_id"]) > (
+        seq = int(row["revision_seq"] or 1)
+        if current is None or (seq, row["available_at"], row["observation_id"]) > (
             int(current["revision_seq"] or 1), current["available_at"], current["observation_id"]
         ):
             best[group] = row
