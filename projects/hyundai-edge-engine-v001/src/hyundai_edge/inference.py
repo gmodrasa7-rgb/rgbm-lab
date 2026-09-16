@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from math import exp
+from math import exp, isfinite
 from typing import Mapping
 
 
@@ -38,20 +38,32 @@ class InferenceResult:
     contradictions: tuple[str, ...]
     evidence_mass: float
     status: str
+    calibrated: bool = False
 
 
 def _sigmoid(x: float) -> float:
+    x = max(-60.0, min(60.0, x))
     return 1.0 / (1.0 + exp(-x))
 
 
 def infer(v: Mapping[str, float], *, support_threshold: float = 0.55) -> InferenceResult:
-    """Rule-based hidden-state inference for v0.01-r1.
+    """Rule-based hidden-state inference for v0.01-r2.
 
-    Neutral or missing evidence no longer creates an arbitrary winner. Scores are
-    uncalibrated support scores for competing hypotheses, never actor identity.
+    Scores are explicitly **uncalibrated support scores**. Neutral/missing evidence
+    cannot create an arbitrary winner. Extreme features are clipped and non-finite
+    inputs are rejected rather than silently poisoning the ranking.
     """
-    x = {k: float(v.get(k, 0.0)) for k in FEATURE_NAMES}
-    observed = [abs(float(v[k])) for k in FEATURE_NAMES if k in v]
+    if not 0.5 < support_threshold < 1.0:
+        raise ValueError("support_threshold must be in (0.5, 1.0)")
+
+    x: dict[str, float] = {}
+    for k in FEATURE_NAMES:
+        value = float(v.get(k, 0.0))
+        if not isfinite(value):
+            raise ValueError(f"feature {k} must be finite")
+        x[k] = max(-20.0, min(20.0, value))
+
+    observed = [abs(x[k]) for k in FEATURE_NAMES if k in v]
     evidence_mass = sum(min(a, 3.0) for a in observed) / max(len(FEATURE_NAMES), 1)
 
     known = max(0.0, min(x["forced_flow_known"], 1.0))
@@ -88,4 +100,5 @@ def infer(v: Mapping[str, float], *, support_threshold: float = 0.55) -> Inferen
         contradictions=tuple(contradictions),
         evidence_mass=evidence_mass,
         status=status,
+        calibrated=False,
     )
