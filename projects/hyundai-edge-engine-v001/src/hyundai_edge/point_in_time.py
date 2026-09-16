@@ -7,6 +7,8 @@ from datetime import datetime, timezone
 from math import isfinite
 from typing import Iterable
 
+TEMPORAL_SEMANTICS = {"realized", "scheduled", "reference"}
+
 
 def parse_aware(value: str) -> datetime:
     try:
@@ -20,6 +22,49 @@ def parse_aware(value: str) -> datetime:
 
 def utc_iso(value: str) -> str:
     return parse_aware(value).isoformat()
+
+
+def _canonical_raw(raw_json: str | None) -> str | None:
+    if raw_json is None:
+        return None
+    try:
+        obj = json.loads(raw_json)
+    except (json.JSONDecodeError, TypeError):
+        return raw_json
+    return json.dumps(obj, ensure_ascii=False, sort_keys=True, separators=(",", ":"))
+
+
+def observation_payload_sha256(
+    *,
+    ts: str,
+    available_at: str,
+    metric: str,
+    value: float | None,
+    text_value: str | None,
+    symbol: str,
+    source_id: int | None,
+    unit: str | None,
+    venue_scope: str | None,
+    raw_json: str | None,
+    normalization_version: str | None,
+    temporal_semantics: str,
+) -> str:
+    payload = {
+        "ts": utc_iso(ts),
+        "available_at": utc_iso(available_at),
+        "metric": metric,
+        "value": value,
+        "text_value": text_value,
+        "symbol": symbol,
+        "source_id": source_id,
+        "unit": unit,
+        "venue_scope": venue_scope,
+        "raw": _canonical_raw(raw_json),
+        "normalization_version": normalization_version,
+        "temporal_semantics": temporal_semantics,
+    }
+    encoded = json.dumps(payload, ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode("utf-8")
+    return hashlib.sha256(encoded).hexdigest()
 
 
 def add_observation(
@@ -37,26 +82,46 @@ def add_observation(
     reliability: float = 0.5,
     raw_json: str | None = None,
     normalization_version: str | None = None,
+    temporal_semantics: str = "realized",
 ) -> int:
+    if temporal_semantics not in TEMPORAL_SEMANTICS:
+        raise ValueError(f"temporal_semantics must be one of {sorted(TEMPORAL_SEMANTICS)}")
+
     event_dt = parse_aware(ts)
     avail_dt = parse_aware(available_at)
-    if avail_dt < event_dt:
-        raise ValueError("available_at cannot precede event ts")
+    if temporal_semantics == "realized" and avail_dt < event_dt:
+        raise ValueError("realized observations cannot be available before event ts")
     if not 0 <= reliability <= 1:
         raise ValueError("reliability must be in [0,1]")
     if value is not None and not isfinite(float(value)):
         raise ValueError("observation value must be finite")
 
+    digest = observation_payload_sha256(
+        ts=event_dt.isoformat(),
+        available_at=avail_dt.isoformat(),
+        metric=metric,
+        value=value,
+        text_value=text_value,
+        symbol=symbol,
+        source_id=source_id,
+        unit=unit,
+        venue_scope=venue_scope,
+        raw_json=raw_json,
+        normalization_version=normalization_version,
+        temporal_semantics=temporal_semantics,
+    )
+
     with db:
         cur = db.execute(
             """INSERT INTO observations(
                 ts, available_at, ingested_at, symbol, source_id, metric, value,
-                text_value, unit, venue_scope, reliability, raw_json, normalization_version
-            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+                text_value, unit, venue_scope, reliability, raw_json, normalization_version,
+                temporal_semantics, payload_sha256
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
             (
                 event_dt.isoformat(), avail_dt.isoformat(), datetime.now(timezone.utc).isoformat(),
                 symbol, source_id, metric, value, text_value, unit, venue_scope,
-                reliability, raw_json, normalization_version,
+                reliability, raw_json, normalization_version, temporal_semantics, digest,
             ),
         )
     return int(cur.lastrowid)
@@ -69,7 +134,7 @@ def point_in_time_observations(db: sqlite3.Connection, *, symbol: str, as_of: st
            WHERE symbol = ?
              AND available_at IS NOT NULL
              AND julianday(available_at) <= julianday(?)
-           ORDER BY julianday(ts), observation_id""",
+           ORDER BY julianday(available_at), observation_id""",
         (symbol, cutoff),
     ))
 
@@ -91,7 +156,7 @@ def build_evidence_set(
             WHERE observation_id IN ({placeholders})""",
         ids,
     ))
-    found = {int(r["observation_id"]) for r in rows}
+    found = {int(row["observation_id"]) for row in rows}
     missing = set(ids) - found
     if missing:
         raise ValueError(f"unknown observation ids: {sorted(missing)}")
