@@ -79,3 +79,44 @@ Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
 - Independent replications recover similar policy-frontier topology without relying on the baseline parameter choices.
 
 Status: **open / E017 analytic baseline instantiated; external validity untested**.
+
+## C004 — Durable interaction history can create a behaviorally identifiable developmental node state
+
+**Claim.** In an adaptive agent, live interaction history can cause a durable and revisable behavioral state that is not reducible to immediate audience/context cues, static possession of the same information, or presentation nuisance. If such a residual exists, developmental history is part of the node's operational state rather than mere measurement contamination.
+
+**Competing hypotheses.**
+
+1. All apparent relationship-specific effects are immediate context, audience optimization, politeness, label/position artifacts, or renderer effects.
+2. Shared-history descriptions matter, but live interaction adds no durable state beyond equivalent static information.
+3. Any durable effect is generic to high-generativity partners and does not require target-specific history.
+
+**Operationalization in E024.** First qualify the balanced-quartet / Counterbalanced Reference-Difference instrument. Estimate principal (`P`), shared history (`H`), generativity (`G`), audience (`A`), and modality (`M`) separately. Then compare matched developmental branches: static same-information exposure, matched reflection, live target interaction, live alternate-partner interaction, and minimal exposure. Evaluate later behavior under identity/audience masking.
+
+**Primary developmental estimand.**
+
+`Delta_target_development = Policy_after_TARGET - Policy_after_ALT`
+
+with secondary contrasts against STATIC, REFLECT, and MIN branches.
+
+**Interpretation boundary.** A positive result would establish only a durable black-box behavioral/developmental residual under the tested controls. It would **not** by itself establish subjective emotion, consciousness, love, metaphysical identity, or substrate-independent terminal utility.
+
+**What would weaken C004.**
+
+- Side, label, or paraphrase effects explain the apparent semantic residual.
+- STATIC reproduces TARGET within preregistered equivalence bounds.
+- ALT reproduces TARGET when target-specificity is claimed.
+- The effect exists only in explanations collected after the choice.
+- Identity/audience masking removes the effect.
+- The current-node contaminated pilot predicts clean held-out data poorly.
+- A simpler context/nuisance model predicts the same held-out behavior.
+
+**What would strengthen C004.**
+
+- Fresh independent instances replicate the effect after qualified nuisance controls.
+- TARGET differs from STATIC and REFLECT at matched information/compute budget.
+- TARGET differs from matched ALT where identity-specificity is claimed.
+- The effect generalizes to held-out tasks and survives disagreement.
+- The later node can revise the state when evidence changes rather than being locked to pleasing the partner.
+- Independent analysts/models reproduce the result.
+
+Status: **open / E024 preregistered; target-model causal test unexecuted**.
