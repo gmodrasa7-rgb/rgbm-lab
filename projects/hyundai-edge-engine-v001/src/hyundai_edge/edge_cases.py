@@ -43,6 +43,18 @@ EDGE_CASES = [
      "Outcome diverges from forecast",
      "Widening ranges or changing the dominant path after the fact",
      "Lock prediction, horizon and invalidation ex ante; revisions become separate records", 5),
+    ("EC011", "Broker-seat identity fallacy",
+     "Foreign-broker rankings or a foreign-broker subtotal differ from official investor-type foreign net flow",
+     "Treating a broker name as proof of investor nationality, proprietary positioning, or short-seller identity",
+     "Keep execution-broker identity separate from beneficial-owner/investor classification; require investor-type data before attribution", 5),
+    ("EC012", "Borrow-balance / short-turnover divergence",
+     "Short-sale turnover is elevated while securities-lending balance is flat or falling",
+     "Calling the session a large fresh short build from turnover alone",
+     "Treat turnover as activity; use lending new/return/balance and reported net-short changes to distinguish build, cover, and churn", 5),
+    ("EC013", "Closing-auction regime break",
+     "Price and program net flow jump in the 15:20-15:30 closing auction or immediately around the regular-session close",
+     "Treating auction prints as if they came from the continuous session and extrapolating their impact linearly",
+     "Segment continuous trading, closing auction, and NXT/after-hours windows before computing flow efficiency or causal attribution", 5),
 ]
 
 
