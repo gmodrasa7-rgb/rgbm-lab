@@ -14,6 +14,8 @@ from hyundai_edge.scoring import (
     verify_deterministic_outcome_evidence,
 )
 
+EVAL_AFTER_HORIZON = "2090-01-01T04:00:00+00:00"
+
 
 def test_revision_is_atomic_when_lineage_insert_fails(tmp_path: Path):
     db = init_db(tmp_path / "atomic.db")
@@ -105,7 +107,9 @@ def test_deterministic_outcome_can_be_sealed_to_same_feed_observations(tmp_path:
             value=price,
             venue_scope="KRX",
         ))
-    result = store_deterministic_outcome_from_observations(db, "P-PROV", ids)
+    result = store_deterministic_outcome_from_observations(
+        db, "P-PROV", ids, evaluation_as_of=EVAL_AFTER_HORIZON
+    )
     assert result.range_score == 1.0
     assert verify_deterministic_outcome_evidence(db, "P-PROV")
 
@@ -126,7 +130,9 @@ def test_mixed_feed_realized_path_is_rejected(tmp_path: Path):
         metric="price", value=361000, venue_scope="KRX+NXT",
     )
     with pytest.raises(ValueError):
-        store_deterministic_outcome_from_observations(db, "P-MIX", [a, b])
+        store_deterministic_outcome_from_observations(
+            db, "P-MIX", [a, b], evaluation_as_of=EVAL_AFTER_HORIZON
+        )
 
 
 def test_not_yet_available_outcome_truth_is_rejected(tmp_path: Path):
@@ -141,6 +147,21 @@ def test_not_yet_available_outcome_truth_is_rejected(tmp_path: Path):
         value=362500,
         venue_scope="KRX",
     )
-    # Evaluation today must not consume a future-published observation merely because it is in the DB.
+    # A historical evaluator at the 2090 cutoff must not consume a 2091 publication.
     with pytest.raises(ValueError):
-        store_deterministic_outcome_from_observations(db, "P-FUTURE-TRUTH", [obs])
+        store_deterministic_outcome_from_observations(
+            db, "P-FUTURE-TRUTH", [obs], evaluation_as_of=EVAL_AFTER_HORIZON
+        )
+
+
+def test_final_outcome_cannot_be_scored_before_horizon(tmp_path: Path):
+    db = init_db(tmp_path / "outcome.db")
+    created = _prediction(db, "P-EARLY")
+    ts = (created + timedelta(minutes=1)).isoformat()
+    obs = add_observation(
+        db, ts=ts, available_at=ts, metric="price", value=362500, venue_scope="KRX"
+    )
+    with pytest.raises(ValueError):
+        store_deterministic_outcome_from_observations(
+            db, "P-EARLY", [obs], evaluation_as_of="2089-12-31T23:00:00+00:00"
+        )
