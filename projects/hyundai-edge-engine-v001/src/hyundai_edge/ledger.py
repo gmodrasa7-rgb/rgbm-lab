@@ -5,7 +5,9 @@ import sqlite3
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
-from typing import Any
+from typing import Any, Iterable
+
+from .point_in_time import build_evidence_set
 
 
 @dataclass(frozen=True)
@@ -19,7 +21,7 @@ class PredictionSpec:
     target_high: float | None = None
     alternatives: tuple[str, ...] = ()
     symbol: str = "005380"
-    model_version: str = "v0.01-r1"
+    model_version: str = "v0.01-r2"
 
 
 def _utcnow() -> str:
@@ -38,30 +40,54 @@ def _validate_spec(spec: PredictionSpec) -> None:
     if spec.target_low is not None and spec.target_high is not None and spec.target_low > spec.target_high:
         raise ValueError("target_low must be <= target_high")
     try:
-        dt = datetime.fromisoformat(spec.horizon_end)
+        dt = datetime.fromisoformat(spec.horizon_end.replace("Z", "+00:00"))
     except ValueError as exc:
         raise ValueError("horizon_end must be ISO-8601") from exc
     if dt.tzinfo is None:
         raise ValueError("horizon_end must include timezone offset")
 
 
-def add_prediction(db: sqlite3.Connection, spec: PredictionSpec, *, prediction_id: str | None = None) -> str:
+def add_prediction(
+    db: sqlite3.Connection,
+    spec: PredictionSpec,
+    *,
+    prediction_id: str | None = None,
+    observation_ids: Iterable[int] = (),
+) -> str:
+    """Create a forecast and seal the exact point-in-time evidence set atomically."""
     _validate_spec(spec)
     pid = prediction_id or f"P-{uuid.uuid4().hex[:12]}"
-    db.execute(
-        """INSERT INTO predictions(
-            prediction_id, created_at, symbol, horizon_end, dominant_path,
-            alternative_paths_json, target_low, target_high, confidence,
-            invalidation_json, evidence_snapshot_json, model_version, locked
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)""",
-        (
-            pid, _utcnow(), spec.symbol, spec.horizon_end, spec.dominant_path,
-            json.dumps(spec.alternatives, ensure_ascii=False), spec.target_low, spec.target_high,
-            spec.confidence, json.dumps(spec.invalidation, ensure_ascii=False, sort_keys=True),
-            json.dumps(spec.evidence_snapshot, ensure_ascii=False, sort_keys=True), spec.model_version,
-        ),
-    )
-    db.commit()
+    created_at = _utcnow()
+    ids, evidence_hash = build_evidence_set(db, observation_ids, as_of=created_at)
+
+    snapshot = dict(spec.evidence_snapshot)
+    snapshot["_observation_ids"] = ids
+    snapshot["_observation_sha256"] = evidence_hash
+    snapshot["_as_of"] = created_at
+
+    with db:
+        db.execute(
+            """INSERT INTO predictions(
+                prediction_id, created_at, symbol, horizon_end, dominant_path,
+                alternative_paths_json, target_low, target_high, confidence,
+                invalidation_json, evidence_snapshot_json, model_version, locked
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)""",
+            (
+                pid, created_at, spec.symbol, spec.horizon_end, spec.dominant_path,
+                json.dumps(spec.alternatives, ensure_ascii=False), spec.target_low, spec.target_high,
+                spec.confidence, json.dumps(spec.invalidation, ensure_ascii=False, sort_keys=True),
+                json.dumps(snapshot, ensure_ascii=False, sort_keys=True), spec.model_version,
+            ),
+        )
+        for observation_id in ids:
+            db.execute(
+                "INSERT INTO prediction_evidence(prediction_id, observation_id) VALUES (?, ?)",
+                (pid, observation_id),
+            )
+        db.execute(
+            "INSERT INTO prediction_evidence_sets(prediction_id, observation_ids_json, sha256) VALUES (?, ?, ?)",
+            (pid, json.dumps(ids, separators=(",", ":")), evidence_hash),
+        )
     return pid
 
 
@@ -88,19 +114,40 @@ def evaluate_prediction(
         raise ValueError("postmortem must be non-empty")
     if actual_low is not None and actual_high is not None and actual_low > actual_high:
         raise ValueError("actual_low must be <= actual_high")
-    db.execute(
-        """INSERT INTO prediction_outcomes(
-            prediction_id, evaluated_at, actual_path, actual_low, actual_high,
-            direction_score, range_score, timing_score, invalidation_triggered,
-            error_class, postmortem
-        ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
-        (
-            prediction_id, _utcnow(), actual_path, actual_low, actual_high,
-            direction_score, range_score, timing_score, int(invalidation_triggered),
-            error_class, postmortem,
-        ),
-    )
-    db.commit()
+
+    with db:
+        db.execute(
+            """INSERT INTO prediction_outcomes(
+                prediction_id, evaluated_at, actual_path, actual_low, actual_high,
+                direction_score, range_score, timing_score, invalidation_triggered,
+                error_class, postmortem
+            ) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+            (
+                prediction_id, _utcnow(), actual_path, actual_low, actual_high,
+                direction_score, range_score, timing_score, int(invalidation_triggered),
+                error_class, postmortem,
+            ),
+        )
+
+
+def add_outcome_correction(
+    db: sqlite3.Connection,
+    outcome_id: int,
+    *,
+    correction: dict[str, Any],
+    reason: str,
+) -> int:
+    """Append a correction without rewriting the original outcome."""
+    if not correction:
+        raise ValueError("correction must be non-empty")
+    if not reason.strip():
+        raise ValueError("reason must be non-empty")
+    with db:
+        cur = db.execute(
+            "INSERT INTO outcome_corrections(outcome_id, created_at, correction_json, reason) VALUES (?, ?, ?, ?)",
+            (outcome_id, _utcnow(), json.dumps(correction, ensure_ascii=False, sort_keys=True), reason),
+        )
+    return int(cur.lastrowid)
 
 
 def calibration_rows(db: sqlite3.Connection) -> list[sqlite3.Row]:
