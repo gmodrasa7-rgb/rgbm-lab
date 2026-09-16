@@ -5,6 +5,7 @@ import sqlite3
 import uuid
 from dataclasses import dataclass
 from datetime import datetime, timezone
+from math import isfinite
 from typing import Any, Iterable
 
 from .point_in_time import build_evidence_set
@@ -19,9 +20,12 @@ class PredictionSpec:
     evidence_snapshot: dict[str, Any]
     target_low: float | None = None
     target_high: float | None = None
+    reference_price: float | None = None
+    expected_direction: str | None = None
+    scoring_version: str = "deterministic-v1"
     alternatives: tuple[str, ...] = ()
     symbol: str = "005380"
-    model_version: str = "v0.01-r3"
+    model_version: str = "v0.01-r4"
 
 
 def _utcnow() -> str:
@@ -39,6 +43,12 @@ def _validate_spec(spec: PredictionSpec) -> None:
         raise ValueError("evidence_snapshot must be non-empty")
     if spec.target_low is not None and spec.target_high is not None and spec.target_low > spec.target_high:
         raise ValueError("target_low must be <= target_high")
+    if spec.reference_price is not None and (not isfinite(float(spec.reference_price)) or spec.reference_price <= 0):
+        raise ValueError("reference_price must be finite and positive")
+    if spec.expected_direction not in (None, "up", "down", "range"):
+        raise ValueError("expected_direction must be up/down/range")
+    if (spec.reference_price is None) != (spec.expected_direction is None):
+        raise ValueError("reference_price and expected_direction must be supplied together")
     try:
         dt = datetime.fromisoformat(spec.horizon_end.replace("Z", "+00:00"))
     except ValueError as exc:
@@ -64,6 +74,14 @@ def add_prediction(
     snapshot["_observation_ids"] = ids
     snapshot["_observation_sha256"] = evidence_hash
     snapshot["_as_of"] = created_at
+    if spec.reference_price is not None:
+        snapshot["_scoring_contract"] = {
+            "reference_price": float(spec.reference_price),
+            "expected_direction": spec.expected_direction,
+            "target_low": spec.target_low,
+            "target_high": spec.target_high,
+            "scoring_version": spec.scoring_version,
+        }
 
     with db:
         db.execute(
@@ -105,6 +123,7 @@ def evaluate_prediction(
     error_class: str | None,
     postmortem: str,
 ) -> None:
+    """Legacy/manual scorer. Prefer deterministic scoring for new experiments."""
     for name, value in (("direction_score", direction_score), ("range_score", range_score), ("timing_score", timing_score)):
         if not 0 <= value <= 1:
             raise ValueError(f"{name} must be in [0, 1]")
