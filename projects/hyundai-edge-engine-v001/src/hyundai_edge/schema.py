@@ -21,6 +21,8 @@ CREATE TABLE IF NOT EXISTS source_registry (
 CREATE TABLE IF NOT EXISTS observations (
     observation_id INTEGER PRIMARY KEY AUTOINCREMENT,
     ts TEXT NOT NULL,
+    available_at TEXT,
+    ingested_at TEXT,
     symbol TEXT NOT NULL DEFAULT '005380',
     source_id INTEGER,
     metric TEXT NOT NULL,
@@ -30,10 +32,21 @@ CREATE TABLE IF NOT EXISTS observations (
     venue_scope TEXT,
     reliability REAL NOT NULL DEFAULT 0.5 CHECK (reliability BETWEEN 0 AND 1),
     raw_json TEXT,
+    normalization_version TEXT,
     FOREIGN KEY(source_id) REFERENCES source_registry(source_id)
 );
 CREATE INDEX IF NOT EXISTS idx_obs_symbol_ts ON observations(symbol, ts);
 CREATE INDEX IF NOT EXISTS idx_obs_metric_ts ON observations(metric, ts);
+CREATE INDEX IF NOT EXISTS idx_obs_available ON observations(symbol, available_at);
+
+CREATE TABLE IF NOT EXISTS normalization_registry (
+    normalization_version TEXT PRIMARY KEY,
+    feature_name TEXT NOT NULL,
+    baseline_window TEXT NOT NULL,
+    universe TEXT NOT NULL,
+    transform_json TEXT NOT NULL,
+    created_at TEXT NOT NULL
+);
 
 CREATE TABLE IF NOT EXISTS hypotheses (
     hypothesis_id TEXT PRIMARY KEY,
@@ -89,6 +102,68 @@ BEGIN
     SELECT RAISE(ABORT, 'locked prediction is immutable');
 END;
 
+CREATE TRIGGER IF NOT EXISTS trg_predictions_insert_locked
+BEFORE INSERT ON predictions
+WHEN NEW.locked != 1
+BEGIN
+    SELECT RAISE(ABORT, 'predictions must be inserted locked');
+END;
+
+CREATE TABLE IF NOT EXISTS prediction_evidence (
+    prediction_id TEXT NOT NULL,
+    observation_id INTEGER NOT NULL,
+    PRIMARY KEY(prediction_id, observation_id),
+    FOREIGN KEY(prediction_id) REFERENCES predictions(prediction_id),
+    FOREIGN KEY(observation_id) REFERENCES observations(observation_id)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_prediction_evidence_no_lookahead
+BEFORE INSERT ON prediction_evidence
+WHEN (SELECT available_at FROM observations WHERE observation_id = NEW.observation_id) IS NULL
+  OR julianday((SELECT available_at FROM observations WHERE observation_id = NEW.observation_id))
+     > julianday((SELECT created_at FROM predictions WHERE prediction_id = NEW.prediction_id))
+BEGIN
+    SELECT RAISE(ABORT, 'look-ahead or unknown-availability evidence is forbidden');
+END;
+
+CREATE TABLE IF NOT EXISTS prediction_evidence_sets (
+    prediction_id TEXT PRIMARY KEY,
+    observation_ids_json TEXT NOT NULL,
+    sha256 TEXT NOT NULL,
+    FOREIGN KEY(prediction_id) REFERENCES predictions(prediction_id)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_prediction_evidence_sealed
+BEFORE INSERT ON prediction_evidence
+WHEN EXISTS(SELECT 1 FROM prediction_evidence_sets WHERE prediction_id = NEW.prediction_id)
+BEGIN
+    SELECT RAISE(ABORT, 'prediction evidence set is sealed');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_prediction_evidence_no_update
+BEFORE UPDATE ON prediction_evidence
+BEGIN
+    SELECT RAISE(ABORT, 'prediction evidence is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_prediction_evidence_no_delete
+BEFORE DELETE ON prediction_evidence
+BEGIN
+    SELECT RAISE(ABORT, 'prediction evidence is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_evidence_sets_no_update
+BEFORE UPDATE ON prediction_evidence_sets
+BEGIN
+    SELECT RAISE(ABORT, 'prediction evidence set is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_evidence_sets_no_delete
+BEFORE DELETE ON prediction_evidence_sets
+BEGIN
+    SELECT RAISE(ABORT, 'prediction evidence set is immutable');
+END;
+
 CREATE TABLE IF NOT EXISTS prediction_outcomes (
     outcome_id INTEGER PRIMARY KEY AUTOINCREMENT,
     prediction_id TEXT NOT NULL UNIQUE,
@@ -104,6 +179,39 @@ CREATE TABLE IF NOT EXISTS prediction_outcomes (
     postmortem TEXT NOT NULL,
     FOREIGN KEY(prediction_id) REFERENCES predictions(prediction_id)
 );
+
+CREATE TRIGGER IF NOT EXISTS trg_outcomes_no_update
+BEFORE UPDATE ON prediction_outcomes
+BEGIN
+    SELECT RAISE(ABORT, 'prediction outcome is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_outcomes_no_delete
+BEFORE DELETE ON prediction_outcomes
+BEGIN
+    SELECT RAISE(ABORT, 'prediction outcome is append-only');
+END;
+
+CREATE TABLE IF NOT EXISTS outcome_corrections (
+    correction_id INTEGER PRIMARY KEY AUTOINCREMENT,
+    outcome_id INTEGER NOT NULL,
+    created_at TEXT NOT NULL,
+    correction_json TEXT NOT NULL,
+    reason TEXT NOT NULL,
+    FOREIGN KEY(outcome_id) REFERENCES prediction_outcomes(outcome_id)
+);
+
+CREATE TRIGGER IF NOT EXISTS trg_corrections_no_update
+BEFORE UPDATE ON outcome_corrections
+BEGIN
+    SELECT RAISE(ABORT, 'outcome correction is append-only');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_corrections_no_delete
+BEFORE DELETE ON outcome_corrections
+BEGIN
+    SELECT RAISE(ABORT, 'outcome correction is append-only');
+END;
 
 CREATE TABLE IF NOT EXISTS forced_flows (
     flow_id TEXT PRIMARY KEY,
@@ -168,8 +276,19 @@ def connect(path: str | Path) -> sqlite3.Connection:
     return db
 
 
+def _migrate_observation_columns(db: sqlite3.Connection) -> None:
+    columns = {row[1] for row in db.execute("PRAGMA table_info(observations)")}
+    if "available_at" not in columns:
+        db.execute("ALTER TABLE observations ADD COLUMN available_at TEXT")
+    if "ingested_at" not in columns:
+        db.execute("ALTER TABLE observations ADD COLUMN ingested_at TEXT")
+    if "normalization_version" not in columns:
+        db.execute("ALTER TABLE observations ADD COLUMN normalization_version TEXT")
+
+
 def init_db(path: str | Path) -> sqlite3.Connection:
     db = connect(path)
     db.executescript(SCHEMA_SQL)
+    _migrate_observation_columns(db)
     db.commit()
     return db
