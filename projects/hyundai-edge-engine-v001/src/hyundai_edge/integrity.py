@@ -4,8 +4,8 @@ import hashlib
 import json
 import sqlite3
 from dataclasses import dataclass
-from typing import Iterable
 
+from .forced_flow_research import ensure_forced_flow_research_schema, verify_forced_flow_run
 from .point_in_time import verify_prediction_evidence
 from .scoring import ensure_scoring_schema, verify_deterministic_outcome_evidence
 
@@ -26,6 +26,7 @@ class IntegrityReport:
     checked_predictions: int
     checked_deterministic_outcomes: int
     checked_inference_runs: int
+    checked_forced_flow_runs: int
 
     @property
     def fatal_count(self) -> int:
@@ -148,21 +149,42 @@ def _inference_violations(db: sqlite3.Connection) -> list[IntegrityViolation]:
     return issues
 
 
+def _forced_flow_violations(db: sqlite3.Connection) -> list[IntegrityViolation]:
+    issues: list[IntegrityViolation] = []
+    ensure_forced_flow_research_schema(db)
+    for row in db.execute("SELECT forced_flow_run_id FROM forced_flow_runs ORDER BY forced_flow_run_id"):
+        run_id = int(row["forced_flow_run_id"])
+        if not verify_forced_flow_run(db, run_id):
+            issues.append(IntegrityViolation(
+                "FORCED_FLOW_HASH_MISMATCH", "fatal", "forced_flow_run", str(run_id),
+                "forced-flow estimate no longer verifies against exact source observation hashes/config",
+            ))
+    return issues
+
+
 def integrity_check(db: sqlite3.Connection) -> IntegrityReport:
     prediction_count = db.execute("SELECT COUNT(*) FROM predictions").fetchone()[0]
     ensure_scoring_schema(db)
+    ensure_forced_flow_research_schema(db)
     outcome_count = db.execute("SELECT COUNT(*) FROM deterministic_outcomes").fetchone()[0]
     inference_count = (
         db.execute("SELECT COUNT(*) FROM inference_runs").fetchone()[0]
         if _table_exists(db, "inference_runs") else 0
     )
-    issues = _prediction_violations(db) + _outcome_violations(db) + _inference_violations(db)
+    forced_flow_count = db.execute("SELECT COUNT(*) FROM forced_flow_runs").fetchone()[0]
+    issues = (
+        _prediction_violations(db)
+        + _outcome_violations(db)
+        + _inference_violations(db)
+        + _forced_flow_violations(db)
+    )
     return IntegrityReport(
         passed=not any(v.severity == "fatal" for v in issues),
         violations=tuple(issues),
         checked_predictions=int(prediction_count),
         checked_deterministic_outcomes=int(outcome_count),
         checked_inference_runs=int(inference_count),
+        checked_forced_flow_runs=int(forced_flow_count),
     )
 
 
