@@ -2,10 +2,10 @@ from __future__ import annotations
 
 import argparse
 import json
-import sys
 from dataclasses import asdict
 from pathlib import Path
 
+from .calibration import confidence_calibration_report
 from .edge_cases import seed_edge_cases
 from .features import FlowWindow, absorption_score, sell_efficiency
 from .forced_flow import ForcedFlowInput, estimate_rebalance
@@ -19,7 +19,7 @@ from .short_reconstruction import TimedSignal, reconstruct_short_state
 def cmd_init(args: argparse.Namespace) -> None:
     db = init_db(args.db)
     seed_edge_cases(db)
-    print(json.dumps({"db": str(args.db), "status": "initialized", "model": "v0.01-r7"}, ensure_ascii=False))
+    print(json.dumps({"db": str(args.db), "status": "initialized", "model": "v0.01-r9"}, ensure_ascii=False))
 
 
 def cmd_flow(args: argparse.Namespace) -> None:
@@ -49,7 +49,7 @@ def cmd_infer(args: argparse.Namespace) -> None:
     if not isinstance(versions, dict):
         raise SystemExit("normalization_versions must be an object")
     db = init_db(args.db)
-    r = infer_with_provenance(db, payload["values"], versions, model_version="v0.01-r7")
+    r = infer_with_provenance(db, payload["values"], versions, model_version="v0.01-r9")
     output = _result_json(r)
     output["research_grade"] = True
     print(json.dumps(output, ensure_ascii=False, indent=2))
@@ -73,11 +73,18 @@ def cmd_integrity(args: argparse.Namespace) -> None:
         "checked_predictions": r.checked_predictions,
         "checked_deterministic_outcomes": r.checked_deterministic_outcomes,
         "checked_inference_runs": r.checked_inference_runs,
+        "checked_forced_flow_runs": r.checked_forced_flow_runs,
         "violations": [asdict(v) for v in r.violations],
     }
     print(json.dumps(output, ensure_ascii=False, indent=2))
     if not r.passed:
         raise SystemExit(2)
+
+
+def cmd_calibration(args: argparse.Namespace) -> None:
+    db = init_db(args.db)
+    r = confidence_calibration_report(db, minimum_samples=args.minimum_samples, n_bins=args.bins)
+    print(json.dumps(asdict(r), ensure_ascii=False, indent=2))
 
 
 def cmd_forced_flow(args: argparse.Namespace) -> None:
@@ -137,6 +144,12 @@ def main() -> None:
     s = sp.add_parser("integrity", help="fail if research artifacts violate provenance invariants")
     s.add_argument("db", type=Path)
     s.set_defaults(func=cmd_integrity)
+
+    s = sp.add_parser("calibration", help="confidence reliability/Brier diagnostic; minimum sample gate enforced")
+    s.add_argument("db", type=Path)
+    s.add_argument("--minimum-samples", type=int, default=30)
+    s.add_argument("--bins", type=int, default=5)
+    s.set_defaults(func=cmd_calibration)
 
     s = sp.add_parser("forced-flow", help="estimate mechanical ETF/index rebalance constraint")
     s.add_argument("--aum", type=float, required=True)
