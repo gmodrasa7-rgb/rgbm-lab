@@ -1,0 +1,35 @@
+name: Hyundai Edge v0.01 recursive tests
+
+on:
+  push:
+    branches:
+      - project/hyundai-edge-v0.01
+    paths:
+      - 'projects/hyundai-edge-engine-v001/**'
+      - '.github/workflows/hyundai-edge-v001.yml'
+  pull_request:
+    paths:
+      - 'projects/hyundai-edge-engine-v001/**'
+      - '.github/workflows/hyundai-edge-v001.yml'
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: projects/hyundai-edge-engine-v001
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install
+        run: |
+          python -m pip install --upgrade pip
+          python -m pip install -e . pytest
+      - name: Regression suite
+        run: pytest -q
+      - name: CLI smoke test
+        run: |
+          hyundai-edge --help
+          hyundai-edge flow-window --price-start 365000 --price-end 361000 --program-start -92356 --program-end -98008 --minutes 42
