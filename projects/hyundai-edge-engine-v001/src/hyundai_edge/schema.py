@@ -75,6 +75,20 @@ CREATE TABLE IF NOT EXISTS predictions (
     locked INTEGER NOT NULL DEFAULT 1 CHECK(locked IN (0,1))
 );
 
+CREATE TRIGGER IF NOT EXISTS trg_predictions_no_update_locked
+BEFORE UPDATE ON predictions
+WHEN OLD.locked = 1
+BEGIN
+    SELECT RAISE(ABORT, 'locked prediction is immutable');
+END;
+
+CREATE TRIGGER IF NOT EXISTS trg_predictions_no_delete_locked
+BEFORE DELETE ON predictions
+WHEN OLD.locked = 1
+BEGIN
+    SELECT RAISE(ABORT, 'locked prediction is immutable');
+END;
+
 CREATE TABLE IF NOT EXISTS prediction_outcomes (
     outcome_id INTEGER PRIMARY KEY AUTOINCREMENT,
     prediction_id TEXT NOT NULL UNIQUE,
