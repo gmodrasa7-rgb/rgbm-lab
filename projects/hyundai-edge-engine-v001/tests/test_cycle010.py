@@ -9,7 +9,7 @@ def test_new_close_edge_cases_are_registered(tmp_path: Path):
     db = init_db(tmp_path / "edge.db")
     seed_edge_cases(db)
     ids = {row[0] for row in db.execute("SELECT edge_case_id FROM edge_cases")}
-    assert {"EC011", "EC012", "EC013"}.issubset(ids)
+    assert {"EC011", "EC012", "EC013", "EC014"}.issubset(ids)
 
 
 def test_high_short_turnover_with_falling_borrow_inventory_is_not_called_fresh_short_build():
