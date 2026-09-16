@@ -1,0 +1,107 @@
+{
+  "symbol": "005380",
+  "date": "2026-09-16",
+  "source": "user-supplied broker screenshots",
+  "capture_context": "screenshots around 15:41 KST; some subpanels update on different lags",
+  "price": {
+    "integrated_current_1541_krw": 361500,
+    "regular_close_window_last_observed_153036_krw": 362000,
+    "regular_close_window_previous_observed_153027_krw": 360500
+  },
+  "investor_flow_shares": {
+    "foreign_total": -93207,
+    "retail": 78933,
+    "institution_total": 6027,
+    "other_institution": 8247,
+    "registered_foreign": -93415,
+    "unregistered_foreign": 208,
+    "financial_investment": 17516,
+    "investment_trust": -9158,
+    "private_fund": 9343,
+    "pension": -9279,
+    "insurance": -2411,
+    "bank": 13,
+    "other_financial": 3
+  },
+  "one_month_flow_shares": {
+    "foreign_total": -1121035,
+    "retail": 2926576,
+    "institution_total": -1731722,
+    "registered_foreign": -1136379,
+    "unregistered_foreign": 15344,
+    "financial_investment": -318954,
+    "investment_trust": -469976,
+    "private_fund": -245007,
+    "pension": -619011,
+    "insurance": -73016,
+    "bank": -838,
+    "other_financial": -4920,
+    "other_institution": -73819
+  },
+  "broker_flow": {
+    "foreign_broker_sell": 145450,
+    "foreign_broker_buy": 111593,
+    "foreign_broker_net": -33857,
+    "top_sell": {
+      "Morgan Stanley": 102043,
+      "KB Securities": 55696,
+      "Samsung Securities": 37765,
+      "Merrill Lynch": 36455,
+      "Korea Investment": 35257
+    },
+    "top_buy": {
+      "JPMorgan": 60592,
+      "Samsung Securities": 58463,
+      "Goldman Sachs": 51001,
+      "Mirae Asset": 37535,
+      "NH Investment": 36042
+    }
+  },
+  "foreign_ownership": {
+    "shares_outstanding": 204757766,
+    "foreign_held_2026_09_15": 50038155,
+    "foreign_ownership_pct_2026_09_15": 24.44,
+    "holding_change_screen_2026_09_16": 0,
+    "note": "same-day holding screen appears not yet updated; do not equate it with same-day investor net flow"
+  },
+  "short_sale": {
+    "2026_09_16": {"volume": 92684, "turnover_pct": 13.29, "avg_price_krw": 361211},
+    "2026_09_15": {"volume": 52539, "turnover_pct": 11.06, "avg_price_krw": 370162},
+    "2026_09_14": {"volume": 120252, "turnover_pct": 15.61, "avg_price_krw": 369268},
+    "2026_09_11": {"volume": 97374, "turnover_pct": 12.92, "avg_price_krw": 380608}
+  },
+  "securities_lending": {
+    "balance_2026_09_15": 8068053,
+    "daily_net_2026_09_15": 4194,
+    "balance_2026_09_14": 8063859,
+    "daily_net_2026_09_14": 14972,
+    "balance_2026_09_11": 8085435,
+    "daily_net_2026_09_11": -320705,
+    "balance_2026_09_08": 8460091,
+    "balance_change_09_08_to_09_15": -392038,
+    "note": "lending balance through 09-15 fell materially despite elevated short-sale turnover; 09-16 lending data is not yet shown"
+  },
+  "margin_credit": {
+    "latest_visible_date": "2026-09-11",
+    "balance": 1725407,
+    "daily_change": 14690,
+    "new": 43775,
+    "repayment": 29085,
+    "note": "reporting lag prevents treating this as same-day 09-16 credit state"
+  },
+  "program_flow": {
+    "153027_net_shares": -113406,
+    "153036_net_shares": -107082,
+    "153036_increment": 6324,
+    "earlier_131919_net_shares_from_prior_snapshot": -92356,
+    "incremental_net_sell_131919_to_153036": -14726,
+    "note": "late regular-session decline was not accompanied by a comparably large new program-sell acceleration; closing-auction segmentation is mandatory"
+  },
+  "derived_constraints": [
+    "foreign-broker subtotal is not equivalent to official foreign investor classification",
+    "institution total was slightly positive but long-only-like subgroups pension/trust/insurance were still net sellers",
+    "elevated short turnover plus falling lending balance does not prove a fresh net-short build",
+    "retail remained the dominant one-month absorber of foreign/institutional supply",
+    "continuous session, closing auction, and NXT/integrated prints must be modeled separately"
+  ]
+}
