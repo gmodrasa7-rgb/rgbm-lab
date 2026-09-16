@@ -16,6 +16,14 @@ HYPOTHESES = {
     "news_causal": "A new information event is the primary immediate catalyst",
 }
 
+FEATURE_NAMES = (
+    "program_sell_accel", "price_down_efficiency", "absorption",
+    "short_ratio_z", "borrow_balance_delta_z", "uptick_exempt_share_z",
+    "institution_sell_z", "foreign_sell_z", "sector_relative_weakness_z",
+    "forced_flow_known", "forced_flow_completion", "news_event_alignment",
+    "wall_cancel_before_touch", "failed_breakout", "short_balance_delta_z",
+)
+
 
 @dataclass
 class EvidenceVector:
@@ -28,44 +36,56 @@ class InferenceResult:
     scores: dict[str, float]
     ranking: tuple[str, ...]
     contradictions: tuple[str, ...]
+    evidence_mass: float
+    status: str
 
 
 def _sigmoid(x: float) -> float:
     return 1.0 / (1.0 + exp(-x))
 
 
-def infer(v: Mapping[str, float]) -> InferenceResult:
-    """Rule-based hidden-state inference for v0.01.
+def infer(v: Mapping[str, float], *, support_threshold: float = 0.55) -> InferenceResult:
+    """Rule-based hidden-state inference for v0.01-r1.
 
-    Inputs are normalized features. Scores rank hypotheses, never actor identity.
+    Neutral or missing evidence no longer creates an arbitrary winner. Scores are
+    uncalibrated support scores for competing hypotheses, never actor identity.
     """
-    x = {k: float(v.get(k, 0.0)) for k in (
-        "program_sell_accel", "price_down_efficiency", "absorption",
-        "short_ratio_z", "borrow_balance_delta_z", "uptick_exempt_share_z",
-        "institution_sell_z", "foreign_sell_z", "sector_relative_weakness_z",
-        "forced_flow_known", "forced_flow_completion", "news_event_alignment",
-        "wall_cancel_before_touch", "failed_breakout", "short_balance_delta_z",
-    )}
+    x = {k: float(v.get(k, 0.0)) for k in FEATURE_NAMES}
+    observed = [abs(float(v[k])) for k in FEATURE_NAMES if k in v]
+    evidence_mass = sum(min(a, 3.0) for a in observed) / max(len(FEATURE_NAMES), 1)
+
+    known = max(0.0, min(x["forced_flow_known"], 1.0))
+    completion = max(0.0, min(x["forced_flow_completion"], 1.0))
+    active_forced = known * (1.0 - completion)
 
     raw = {
-        "forced_flow": 2.4*x["forced_flow_known"] + 1.2*x["institution_sell_z"] - 1.4*x["forced_flow_completion"],
-        "new_short_build": 1.4*x["short_ratio_z"] + 1.8*x["borrow_balance_delta_z"] + 0.8*x["short_balance_delta_z"] - 0.7*x["uptick_exempt_share_z"],
-        "short_cover": -1.2*x["short_balance_delta_z"] - 1.0*x["borrow_balance_delta_z"] + 0.6*x["short_ratio_z"],
+        "forced_flow": 3.0*active_forced + 0.8*x["institution_sell_z"]*known - 1.5*completion*known,
+        "new_short_build": 1.4*x["short_ratio_z"] + 1.8*x["borrow_balance_delta_z"] + 1.5*x["short_balance_delta_z"] - 0.7*x["uptick_exempt_share_z"],
+        "short_cover": -1.2*x["short_balance_delta_z"] - 1.2*x["borrow_balance_delta_z"] + 0.3*x["short_ratio_z"],
         "absorption": 2.2*x["absorption"] - 1.0*x["price_down_efficiency"],
         "liquidity_withdrawal": 1.8*x["price_down_efficiency"] - 0.8*x["program_sell_accel"] + 0.9*x["wall_cancel_before_touch"],
         "long_liquidation": 1.3*x["failed_breakout"] + 0.8*x["price_down_efficiency"] - 0.5*x["short_ratio_z"],
         "sector_risk_off": 1.4*x["sector_relative_weakness_z"] + 0.8*x["foreign_sell_z"],
-        "news_causal": 2.0*x["news_event_alignment"] - 0.8*x["forced_flow_known"],
+        "news_causal": 2.0*x["news_event_alignment"] - 0.8*known,
     }
     scores = {k: _sigmoid(z) for k, z in raw.items()}
-    ranking = tuple(sorted(scores, key=scores.get, reverse=True))
+    ranking = tuple(sorted((k for k, score in scores.items() if score >= support_threshold), key=scores.get, reverse=True))
 
     contradictions: list[str] = []
     if scores["new_short_build"] > 0.65 and x["borrow_balance_delta_z"] < 0:
         contradictions.append("new_short_build high despite falling borrow balance")
+    if scores["new_short_build"] >= support_threshold and scores["short_cover"] >= support_threshold:
+        contradictions.append("simultaneous short-build and short-cover signals; aggregate inventory is ambiguous")
     if scores["news_causal"] > 0.65 and x["news_event_alignment"] <= 0:
         contradictions.append("news_causal high without immediate event alignment")
-    if scores["forced_flow"] > 0.65 and x["forced_flow_known"] <= 0:
+    if scores["forced_flow"] > 0.65 and known <= 0:
         contradictions.append("forced_flow high without an identified mechanical source")
 
-    return InferenceResult(scores=scores, ranking=ranking, contradictions=tuple(contradictions))
+    status = "insufficient_evidence" if not observed or evidence_mass < 0.05 else "ok"
+    return InferenceResult(
+        scores=scores,
+        ranking=ranking,
+        contradictions=tuple(contradictions),
+        evidence_mass=evidence_mass,
+        status=status,
+    )
