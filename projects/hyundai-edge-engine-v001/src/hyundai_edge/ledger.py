@@ -21,7 +21,7 @@ class PredictionSpec:
     target_high: float | None = None
     alternatives: tuple[str, ...] = ()
     symbol: str = "005380"
-    model_version: str = "v0.01-r2"
+    model_version: str = "v0.01-r3"
 
 
 def _utcnow() -> str:
