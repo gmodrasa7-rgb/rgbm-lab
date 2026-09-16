@@ -83,7 +83,13 @@ def add_observation(
     raw_json: str | None = None,
     normalization_version: str | None = None,
     temporal_semantics: str = "realized",
+    commit: bool = True,
 ) -> int:
+    """Insert one immutable observation.
+
+    `commit=False` exists for higher-level operations that must combine the insert
+    with other rows in one transaction (for example revision lineage).
+    """
     if temporal_semantics not in TEMPORAL_SEMANTICS:
         raise ValueError(f"temporal_semantics must be one of {sorted(TEMPORAL_SEMANTICS)}")
 
@@ -111,7 +117,7 @@ def add_observation(
         temporal_semantics=temporal_semantics,
     )
 
-    with db:
+    def _insert() -> int:
         cur = db.execute(
             """INSERT INTO observations(
                 ts, available_at, ingested_at, symbol, source_id, metric, value,
@@ -124,7 +130,12 @@ def add_observation(
                 reliability, raw_json, normalization_version, temporal_semantics, digest,
             ),
         )
-    return int(cur.lastrowid)
+        return int(cur.lastrowid)
+
+    if commit:
+        with db:
+            return _insert()
+    return _insert()
 
 
 def point_in_time_observations(db: sqlite3.Connection, *, symbol: str, as_of: str) -> list[sqlite3.Row]:
