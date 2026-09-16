@@ -25,11 +25,17 @@ class FlowWindow:
 
 
 def sell_efficiency(window: FlowWindow) -> float | None:
-    """Absolute KRW move per additional 1k net program-sell shares."""
+    """Signed adverse KRW impact per additional 1k program-net-sell shares.
+
+    Positive => price fell while net program selling increased.
+    Zero => price held under additional selling.
+    Negative => price rose despite additional program selling, which is evidence
+    against a simple program-selling-only explanation.
+    """
     d = window.program_delta
     if d is None or d >= 0:
         return None
-    return abs(window.price_delta) / (abs(d) / 1000.0)
+    return -window.price_delta / (abs(d) / 1000.0)
 
 
 def program_flow_rate(window: FlowWindow) -> float | None:
@@ -40,7 +46,11 @@ def program_flow_rate(window: FlowWindow) -> float | None:
 
 
 def absorption_score(window: FlowWindow) -> float:
-    """0..1 heuristic: net selling rises while price resists or rises."""
+    """0..1 clue: more net selling with less adverse price response scores higher.
+
+    This cannot prove passive absorption without aggressor-side trade data and
+    subsequent acceptance/rejection evidence.
+    """
     d = window.program_delta
     if d is None or d >= 0:
         return 0.0
