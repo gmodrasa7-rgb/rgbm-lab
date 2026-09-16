@@ -13,7 +13,7 @@ from .schema import init_db
 def cmd_init(args: argparse.Namespace) -> None:
     db = init_db(args.db)
     seed_edge_cases(db)
-    print(json.dumps({"db": str(args.db), "status": "initialized", "model": "v0.01"}, ensure_ascii=False))
+    print(json.dumps({"db": str(args.db), "status": "initialized", "model": "v0.01-r2"}, ensure_ascii=False))
 
 
 def cmd_flow(args: argparse.Namespace) -> None:
@@ -27,7 +27,14 @@ def cmd_flow(args: argparse.Namespace) -> None:
 def cmd_infer(args: argparse.Namespace) -> None:
     features = json.loads(Path(args.features).read_text(encoding="utf-8"))
     r = infer(features)
-    print(json.dumps({"ranking": r.ranking, "scores": r.scores, "contradictions": r.contradictions}, ensure_ascii=False, indent=2))
+    print(json.dumps({
+        "ranking": r.ranking,
+        "scores": r.scores,
+        "contradictions": r.contradictions,
+        "evidence_mass": r.evidence_mass,
+        "status": r.status,
+        "calibrated": r.calibrated,
+    }, ensure_ascii=False, indent=2))
 
 
 def main() -> None:
