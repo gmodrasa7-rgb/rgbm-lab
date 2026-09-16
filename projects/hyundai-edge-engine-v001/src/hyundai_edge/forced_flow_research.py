@@ -5,7 +5,6 @@ import json
 import sqlite3
 from dataclasses import asdict
 from datetime import datetime, timezone
-from typing import Iterable
 
 from .forced_flow import ForcedFlowEstimate, ForcedFlowInput, estimate_rebalance
 from .point_in_time import parse_aware
@@ -74,6 +73,22 @@ def _check_as_of(row: sqlite3.Row, cutoff) -> None:
         raise ValueError(f"observation {row['observation_id']} was not available by as_of")
 
 
+def _input_digest(
+    rows: list[sqlite3.Row],
+    *,
+    config: dict,
+    as_of: str,
+    model_version: str,
+) -> str:
+    inputs = [(int(r["observation_id"]), str(r["payload_sha256"])) for r in rows]
+    input_payload = json.dumps(
+        {"inputs": inputs, "config": config, "as_of": parse_aware(as_of).isoformat(), "model": model_version},
+        sort_keys=True,
+        separators=(",", ":"),
+    )
+    return hashlib.sha256(input_payload.encode("utf-8")).hexdigest()
+
+
 def estimate_rebalance_from_observations(
     db: sqlite3.Connection,
     *,
@@ -139,18 +154,17 @@ def estimate_rebalance_from_observations(
         ordered = [rows["aum"], rows["old_weight"], rows["new_weight"], rows["price"]]
         if "adv" in rows:
             ordered.append(rows["adv"])
-        inputs = [(int(r["observation_id"]), str(r["payload_sha256"])) for r in ordered]
         config = {
             "tracking_fraction_low": tracking_fraction_low,
             "tracking_fraction_high": tracking_fraction_high,
             "aum_uncertainty_pct": aum_uncertainty_pct,
         }
-        input_payload = json.dumps(
-            {"inputs": inputs, "config": config, "as_of": cutoff.isoformat(), "model": FORCED_FLOW_MODEL_VERSION},
-            sort_keys=True,
-            separators=(",", ":"),
+        digest = _input_digest(
+            ordered,
+            config=config,
+            as_of=cutoff.isoformat(),
+            model_version=FORCED_FLOW_MODEL_VERSION,
         )
-        digest = hashlib.sha256(input_payload.encode("utf-8")).hexdigest()
         with db:
             db.execute(
                 """INSERT INTO forced_flow_runs(
@@ -169,3 +183,32 @@ def estimate_rebalance_from_observations(
                 ),
             )
     return estimate
+
+
+def verify_forced_flow_run(db: sqlite3.Connection, forced_flow_run_id: int) -> bool:
+    """Verify that the run still points to the exact hashed source observations/config."""
+    ensure_forced_flow_research_schema(db)
+    run = db.execute(
+        "SELECT * FROM forced_flow_runs WHERE forced_flow_run_id=?",
+        (int(forced_flow_run_id),),
+    ).fetchone()
+    if run is None:
+        return False
+    ids = [
+        run["aum_observation_id"], run["old_weight_observation_id"],
+        run["new_weight_observation_id"], run["price_observation_id"],
+    ]
+    if run["adv_observation_id"] is not None:
+        ids.append(run["adv_observation_id"])
+    try:
+        rows = [_row(db, int(observation_id)) for observation_id in ids]
+        config = json.loads(run["config_json"])
+    except (ValueError, json.JSONDecodeError):
+        return False
+    digest = _input_digest(
+        rows,
+        config=config,
+        as_of=run["as_of"],
+        model_version=run["model_version"],
+    )
+    return digest == run["input_sha256"]
