@@ -74,7 +74,7 @@ def add_revision(
     raw_json: str | None = None,
     normalization_version: str | None = None,
 ) -> int:
-    """Append a corrected value while preserving the exact historical version."""
+    """Append a corrected value and lineage edge as one transaction."""
     ensure_revision_schema(db)
     previous = db.execute(
         "SELECT * FROM observations WHERE observation_id=?",
@@ -91,25 +91,24 @@ def add_revision(
         raise ValueError("revision must become available after the version it supersedes")
 
     group, seq = _lineage(db, int(supersedes_observation_id))
-    new_id = add_observation(
-        db,
-        ts=previous["ts"],
-        available_at=available_at,
-        metric=previous["metric"],
-        value=previous["value"] if value is None else value,
-        text_value=previous["text_value"] if text_value is None else text_value,
-        symbol=previous["symbol"],
-        source_id=previous["source_id"],
-        unit=previous["unit"],
-        venue_scope=previous["venue_scope"],
-        reliability=float(previous["reliability"] if reliability is None else reliability),
-        raw_json=previous["raw_json"] if raw_json is None else raw_json,
-        normalization_version=previous["normalization_version"] if normalization_version is None else normalization_version,
-        temporal_semantics=previous["temporal_semantics"],
-    )
-
     with db:
-        # The original receives its lineage record only once; its observation payload remains untouched.
+        new_id = add_observation(
+            db,
+            ts=previous["ts"],
+            available_at=available_at,
+            metric=previous["metric"],
+            value=previous["value"] if value is None else value,
+            text_value=previous["text_value"] if text_value is None else text_value,
+            symbol=previous["symbol"],
+            source_id=previous["source_id"],
+            unit=previous["unit"],
+            venue_scope=previous["venue_scope"],
+            reliability=float(previous["reliability"] if reliability is None else reliability),
+            raw_json=previous["raw_json"] if raw_json is None else raw_json,
+            normalization_version=previous["normalization_version"] if normalization_version is None else normalization_version,
+            temporal_semantics=previous["temporal_semantics"],
+            commit=False,
+        )
         db.execute(
             "INSERT OR IGNORE INTO observation_revisions(observation_id, revision_group, revision_seq, supersedes_observation_id) VALUES (?, ?, ?, NULL)",
             (int(supersedes_observation_id), group, seq),
