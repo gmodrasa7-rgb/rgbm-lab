@@ -127,17 +127,24 @@ def _in_target(price: float, low: float | None, high: float | None) -> bool:
 def _direction_score(direction: str, reference: float, close: float, low: float | None, high: float | None) -> float:
     fallback = max(reference * 0.01, 1.0)
     if direction == "up":
-        target = float(low) if low is not None and low > reference else reference + fallback
-        return _clamp01((close - reference) / max(target - reference, fallback))
+        if low is not None and float(low) > reference:
+            required_move = float(low) - reference
+        else:
+            required_move = fallback
+        return _clamp01((close - reference) / required_move)
     if direction == "down":
-        target = float(high) if high is not None and high < reference else reference - fallback
-        return _clamp01((reference - close) / max(reference - target, fallback))
+        if high is not None and float(high) < reference:
+            required_move = reference - float(high)
+        else:
+            required_move = fallback
+        return _clamp01((reference - close) / required_move)
     if direction == "range":
         if low is None or high is None:
             raise ValueError("range prediction requires target_low and target_high")
-        midpoint = (float(low) + float(high)) / 2.0
-        half_width = max((float(high) - float(low)) / 2.0, fallback)
-        return _clamp01(1.0 - abs(close - midpoint) / half_width)
+        if float(low) <= close <= float(high):
+            return 1.0
+        distance = min(abs(close - float(low)), abs(close - float(high)))
+        return _clamp01(1.0 - distance / fallback)
     raise ValueError("unknown expected_direction")
 
 
