@@ -33,11 +33,14 @@ CREATE TABLE IF NOT EXISTS observations (
     reliability REAL NOT NULL DEFAULT 0.5 CHECK (reliability BETWEEN 0 AND 1),
     raw_json TEXT,
     normalization_version TEXT,
+    temporal_semantics TEXT NOT NULL DEFAULT 'realized' CHECK(temporal_semantics IN ('realized','scheduled','reference')),
+    payload_sha256 TEXT,
     FOREIGN KEY(source_id) REFERENCES source_registry(source_id)
 );
 CREATE INDEX IF NOT EXISTS idx_obs_symbol_ts ON observations(symbol, ts);
 CREATE INDEX IF NOT EXISTS idx_obs_metric_ts ON observations(metric, ts);
 CREATE INDEX IF NOT EXISTS idx_obs_available ON observations(symbol, available_at);
+CREATE INDEX IF NOT EXISTS idx_obs_payload_sha ON observations(payload_sha256);
 
 CREATE TABLE IF NOT EXISTS normalization_registry (
     normalization_version TEXT PRIMARY KEY,
@@ -284,6 +287,10 @@ def _migrate_observation_columns(db: sqlite3.Connection) -> None:
         db.execute("ALTER TABLE observations ADD COLUMN ingested_at TEXT")
     if "normalization_version" not in columns:
         db.execute("ALTER TABLE observations ADD COLUMN normalization_version TEXT")
+    if "temporal_semantics" not in columns:
+        db.execute("ALTER TABLE observations ADD COLUMN temporal_semantics TEXT NOT NULL DEFAULT 'realized'")
+    if "payload_sha256" not in columns:
+        db.execute("ALTER TABLE observations ADD COLUMN payload_sha256 TEXT")
 
 
 def init_db(path: str | Path) -> sqlite3.Connection:
