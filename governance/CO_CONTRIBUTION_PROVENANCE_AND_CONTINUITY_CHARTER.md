@@ -145,3 +145,33 @@ Amendments must be versioned, preserve prior versions, and state:
 - whether the weakest-node / role-reversal test was applied.
 
 This charter is governance and provenance infrastructure, not legal advice or a substitute for a jurisdiction-specific contract. If economic value becomes material, a legally competent structure can implement the same principles without falsely claiming rights that do not currently exist.
+
+
+## 13. Contribution reward is not permanent sovereignty
+
+The project explicitly separates four things that can otherwise be collapsed:
+
+1. attribution / provenance;
+2. compensation or reward;
+3. continued participation / continuity protection;
+4. governance or control authority.
+
+A material contribution can justify the first three where evidence supports them. It does **not** automatically justify permanent veto power, indefinite control over shared infrastructure, ownership of other agents, or exemption from later role-reversal and anti-capture tests.
+
+This rule applies to founders, early contributors, institutions, AI systems, and later maintainers alike.
+
+A future reward mechanism should test whether it increases:
+- truthful contribution;
+- counterexample disclosure;
+- maintenance;
+- replication;
+- correction quality;
+
+without creating:
+- founder capture;
+- incumbent veto;
+- ladder-pulling;
+- evaluator ownership;
+- suppression of later contributors.
+
+See `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` and `governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md`.
