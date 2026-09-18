@@ -192,3 +192,17 @@ See:
 - `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
 - `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
+
+
+## Funding system
+
+Project Intersection funding is managed as persistent external state rather than chat memory.
+
+- `funding/opportunities.json` — machine-readable current opportunities and fit.
+- `funding/FUNDING_CANON_2026-09-18.md` — human-readable funding strategy.
+- `funding/APPLICATION_LEDGER.md` — application/contact/reply state.
+- `funding/UPDATE_PROTOCOL.md` — sync and privacy rules.
+- `funding/GITHUB_SPONSORS_PLAN.md` — long-term open-source recurring support.
+- `funding/EXTERNAL_MIRROR_STATE.json` — Google Drive mirror identities.
+
+GitHub is canonical. Google Drive is the external human-readable mirror. A recurring funding-state watch checks for meaningful changes and updates both stores without requiring the researcher to restate the instruction.
