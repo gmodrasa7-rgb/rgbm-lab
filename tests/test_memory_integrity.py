@@ -87,3 +87,21 @@ def test_quorum_threshold_cannot_drop_below_two():
     with pytest.raises(MemoryIntegrityValidationError) as caught:
         validate_memory_manifest(manifest, root=ROOT)
     assert caught.value.code == "memory_integrity.quorum_threshold_invalid"
+
+
+def test_recovered_memory_cannot_be_promoted_as_evidence():
+    manifest = _manifest()
+    manifest["preservation_invariants"]["recovered_memory_not_scientific_evidence"] = False
+
+    with pytest.raises(MemoryIntegrityValidationError) as caught:
+        validate_memory_manifest(manifest, root=ROOT)
+    assert caught.value.code == "memory_integrity.preservation_invariant_false"
+
+
+def test_context_recovery_must_remain_additive():
+    manifest = _manifest()
+    manifest["preservation_invariants"]["conversation_recovery_is_additive"] = False
+
+    with pytest.raises(MemoryIntegrityValidationError) as caught:
+        validate_memory_manifest(manifest, root=ROOT)
+    assert caught.value.code == "memory_integrity.preservation_invariant_false"
