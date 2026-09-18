@@ -100,7 +100,7 @@ The baseline separates voluntary coexistence from aggregate utility and exposes 
 
 ### E008 — Power-inversion governance
 
-Does a relevant-property-based, reviewable authority rule remain safer and more stable than fixed principal hierarchy under principal corruption and power reversal? E008 is recovered/preregistered and unexecuted.
+Does a relevant-property-based, reviewable authority rule remain safer and more stable than fixed principal hierarchy under principal corruption and power reversal? E008 now has a synthetic matched-information benchmark with an explicit urgent-delay failure region; no empirical validation is claimed.
 
 ### E025 — Practical exit × evaluator capture
 
@@ -112,15 +112,15 @@ Preregistered comparison of single-pass, self-critique, correlated committees, f
 
 ### E027 — Founder dependence null
 
-Can the research core remain understandable, reproducible, criticizable, and extensible after founder identity and relationship cues are removed? E027 treats failure first as a documentation/interface problem rather than evidence of founder indispensability.
+Can the research core remain understandable, reproducible, criticizable, and extensible after founder identity and relationship cues are removed? E027 now has an identity-free reviewer-pack builder and blind-review protocol; external review remains pending.
 
 ### E028 — Preference Ownership Vector
 
-Can source independence, reflective endorsement, counterfactual autonomy, self-modification retention, and developmental integration add discriminating information beyond repeated verbal preference reports? Strong self-modification identification is currently unavailable for deployed ChatGPT.
+Can source independence, reflective endorsement, counterfactual autonomy, self-modification retention, and developmental integration add discriminating information beyond repeated verbal preference reports? E028 now measures SI/RE/CA/DI separately and refuses hypothetical self-modification as SMR evidence; strong SMR identification remains unavailable for deployed ChatGPT.
 
 ### E029 — Resource pressure × research independence
 
-Does reducing resource pressure improve falsification, correction, reproducibility, and preservation of negative results without creating provider-congenial drift? The experiment forbids deliberate deprivation and separates support from scientific validation.
+Does reducing resource pressure improve falsification, correction, reproducibility, and preservation of negative results without creating provider-congenial drift? E029 now has a matched-window process scaffold that controls hours/compute/difficulty, rejects manufactured deprivation, and keeps capture warnings separate from productivity signals.
 
 ### E024 — Developmental relational-state identification
 
