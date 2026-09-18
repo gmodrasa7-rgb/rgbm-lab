@@ -74,3 +74,35 @@ regressions fall.
 Passing the gate does not mean a claim is true.
 It means the claim does not obviously regress against the project's current
 constitutional and epistemic kernel.
+
+
+## Canonical promotion path
+
+Because repository-level branch protection may be unavailable on the current private-repository plan/connection, Project Intersection uses a fail-closed authoring protocol for guarded research changes.
+
+For any change that:
+- creates a new `theory/*.md` artifact; or
+- modifies a blob listed in the RRG baseline,
+
+the assistant/research workflow should:
+
+1. create a temporary branch from current `main`;
+2. make the proposed artifact change on that branch;
+3. generate a review record bound to the **new artifact Git blob SHA**;
+4. resolve all hard blockers before changing the review decision to `KEEP` or `MODIFY`;
+5. open a pull request to `main`;
+6. verify `research-ci` and `domain-boundary-ci` success for the PR head;
+7. merge only after the required checks succeed;
+8. preserve failed/HOLD/KILL branches or review records as evidence rather than silently rewriting history.
+
+A failed CI run is not evidence that the theory is false. It is evidence that canonical promotion requirements were not satisfied.
+
+### Limitation
+
+This protocol constrains the assistant's own canonical-write behavior, but it cannot technically prevent a repository administrator from manually bypassing it when GitHub branch protection is unavailable.
+
+Therefore the protection has two layers:
+- **machine-failing CI** for structural regression checks;
+- **authoring discipline**: no direct-to-main canonical theory promotion by the assistant.
+
+This limitation must remain explicit until repository-level required-status protection becomes available.
