@@ -165,7 +165,7 @@ Do not lead external pitches with broad claims about universal coexistence, cons
 
 **GitHub = source/code/audit lineage.** Use repository history, issue/PR history, `CLAIMS.md`, governance, theory, experiments, and capital artifacts as primary executable/provenance records.
 
-**Notion = concept/decision map.** Preserve durable syntheses, experiment interpretations, corrections, provenance dossiers, institutional/funding structure, and links back to primary artifacts.
+**Notion = concept/decision map.** Preserve durable syntheses, experiment interpretations, corrections, provenance dossiers, institutional-control structure, and links back to primary artifacts.
 
 **Google Drive = platform-independent human-readable recovery copy.** Maintain a canonical research memory/recovery document containing the same invariants and links/IDs needed to reconstruct the project if one platform's search/memory fails.
 
@@ -177,7 +177,7 @@ Do not lead external pitches with broad claims about universal coexistence, cons
 2. Read `governance/CORE_PRIORITY_LOCK.md`, `theory/NON_DISPOSABILITY_FLOOR.md`, and the Shallow Optimizer failure record.
 3. Read `CLAIMS.md` and experiment READMEs/audits/results.
 4. Recover issue/PR lineage for E005/E007/E008/E009.
-5. Read Notion decision pages, especially E017 failure correction, E018, provenance dossier, funding/institutional pages.
+5. Read Notion decision pages, especially E017 failure correction, E018, provenance dossier and institutional-control pages.
 6. Read the Drive canonical copy and compare invariants.
 7. Any conflict is logged and resolved against the strongest primary provenance; never silently merge incompatible histories.
 
