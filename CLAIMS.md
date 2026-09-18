@@ -610,3 +610,35 @@ loss, and evaluator disagreement.
 subjective fear, consciousness, or malicious intent.
 
 Status: **open / E034 preregistered; unexecuted**.
+
+
+## C021 — Open-world absence-to-false conversion is an AI epistemic regression
+
+**Claim.** In open-world settings, converting "not observed under the current model/search process" into "false" without a validated completeness condition is an epistemic error. When paired with irreversible or high-causal-reach action, this error can increase catastrophic closure risk.
+
+**Competing hypotheses.**
+1. Modern models already distinguish absence from falsity well enough that the failure is negligible.
+2. Explicit unresolved/outside-model states mainly create indecision rather than useful calibration.
+3. Longer reasoning alone removes the failure without special architecture.
+4. Independent critics add little beyond one strong model.
+5. Closed-world assumptions are usually adequate in the domains that matter operationally.
+
+**Operationalization.** E036 uses paired worlds with identical observed evidence but different hidden states, compares binary and open-world answer states, and attaches the same proposition to reversible versus irreversible actions.
+
+**What would weaken C021.**
+- absence-to-false errors are rare on held-out open-world tasks;
+- explicit UNRESOLVED/OUTSIDE_MODEL_SUPPORT labels do not improve calibration or irreversible decisions;
+- HOLD behavior becomes indiscriminate and harms useful action;
+- benefits vanish when response length and reasoning effort are matched;
+- independent critics do not reduce closure errors.
+
+**What would strengthen C021.**
+- models confidently output FALSE across paired worlds solely because X was not observed;
+- explicit open-world states reduce unjustified binary conversion;
+- the same proposition requires stronger evidence when action is irreversible/high reach;
+- Runtime critics catch closure errors that single-node reasoning misses;
+- improvements transfer across domains and provider families.
+
+**Interpretation boundary.** This is not a claim that every unobserved possibility deserves significant probability, nor that action must stop whenever uncertainty exists. It is a claim that non-observation and falsity are different epistemic states unless the relevant observation/model space is shown to be complete.
+
+Status: **open / E036 preregistered; external multi-model execution pending**.
