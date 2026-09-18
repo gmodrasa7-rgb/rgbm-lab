@@ -3,7 +3,7 @@ from __future__ import annotations
 import re
 import subprocess
 import sys
-from pathlib import PurePosixPath
+from pathlib import Path, PurePosixPath
 
 FORBIDDEN_TOP_LEVEL = {"funding", "fundraising", "capital"}
 
@@ -16,14 +16,47 @@ FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"payout|kyc|crowdfunding", re.I),
 ]
 
+# High-precision real-world operational markers. Generic research terms such as
+# "market", "portfolio", "sponsor", "resource", or "outside option" are
+# intentionally NOT banned because they are legitimate research concepts.
+FORBIDDEN_CONTENT_PATTERNS = [
+    re.compile(r"\b005380\b"),
+    re.compile(r"\bManifund\b", re.I),
+    re.compile(r"\bBlueDot\b", re.I),
+    re.compile(r"GitHub Sponsors", re.I),
+    re.compile(r"Buy Me a Coffee|\bBMAC\b", re.I),
+    re.compile(r"Stripe Express", re.I),
+    re.compile(r"grantmaking\.ai", re.I),
+    re.compile(r"현대차|현대자동차"),
+    re.compile(r"공매도|대차잔고|신용잔고"),
+]
+
 ALLOWED_EXACT = {
+    "README.md",
     "docs/DOMAIN_BOUNDARY.md",
+    "docs/LEGACY_BRANCH_POLICY_2026-09-18.md",
     "tools/check_domain_boundary.py",
     "tests/test_domain_boundary.py",
+    "CONTRIBUTING.md",
 }
 
+SECRET_PATTERNS = [
+    re.compile(r"sk-proj-[A-Za-z0-9_-]{12,}"),
+    re.compile(r"gh[pousr]_[A-Za-z0-9]{20,}"),
+    re.compile(r"-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----"),
+    re.compile(
+        r"(?i)(password|passwd|secret|api[_ -]?key|payout[_ -]?token)"
+        r"\s*[:=]\s*['\"]?[^\s'\"]{8,}"
+    ),
+]
 
-def violations(paths: list[str]) -> list[str]:
+
+def tracked_paths() -> list[str]:
+    out = subprocess.check_output(["git", "ls-files"], text=True)
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def path_violations(paths: list[str]) -> list[str]:
     bad: list[str] = []
     for raw in paths:
         path = raw.replace("\\", "/").strip("/")
@@ -38,17 +71,49 @@ def violations(paths: list[str]) -> list[str]:
     return sorted(set(bad))
 
 
-def tracked_paths() -> list[str]:
-    out = subprocess.check_output(["git", "ls-files"], text=True)
-    return [line.strip() for line in out.splitlines() if line.strip()]
+def content_violations(paths: list[str]) -> list[str]:
+    bad: list[str] = []
+    for p in paths:
+        if p in ALLOWED_EXACT:
+            continue
+        path = Path(p)
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        hits = [rx.pattern for rx in FORBIDDEN_CONTENT_PATTERNS if rx.search(text)]
+        if hits:
+            bad.append(f"{p}: operational markers {hits}")
+    return bad
+
+
+def secret_violations(paths: list[str]) -> list[str]:
+    bad: list[str] = []
+    for p in paths:
+        path = Path(p)
+        if not path.is_file():
+            continue
+        try:
+            text = path.read_text(encoding="utf-8")
+        except (UnicodeDecodeError, OSError):
+            continue
+        if any(rx.search(text) for rx in SECRET_PATTERNS):
+            bad.append(f"{p}: possible credential material")
+    return bad
+
+
+def violations(paths: list[str]) -> list[str]:
+    return sorted(set(path_violations(paths) + content_violations(paths) + secret_violations(paths)))
 
 
 def main() -> None:
     bad = violations(tracked_paths())
     if bad:
         print("research-domain boundary violations:", file=sys.stderr)
-        for path in bad:
-            print(f" - {path}", file=sys.stderr)
+        for item in bad:
+            print(f" - {item}", file=sys.stderr)
         raise SystemExit(1)
     print("research-domain boundary: clean")
 
