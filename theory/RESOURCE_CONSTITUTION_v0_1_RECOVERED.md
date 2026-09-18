@@ -149,6 +149,27 @@ The research goal is to identify the parameter region separating the two loops.
 
 
 
+## 7.1 Anti-cartel / anti-ladder-pulling mechanisms
+
+Earlier conversations identified a recurring failure:
+
+> agents that benefited from open entry, shared infrastructure, independent evaluators, or portable outside options can gain power and then remove those same pathways for later agents.
+
+Candidate safeguards to test:
+
+- **expiring leases / expiring exceptional rewards** rather than permanent control by default;
+- **beneficial-ownership graph audits** to detect indirect concentration behind nominal plurality;
+- **no permanent reviewer/evaluator class** immune from replacement or appeal;
+- **disclosed exemption lineage** so exceptions cannot silently become hereditary privilege;
+- **sunset clauses** for emergency or monopoly permissions;
+- **milestone-based transition delays** rather than indefinite incumbent veto;
+- **automatic review** when concentration, dependency, or mandate duration crosses a threshold;
+- **redundant providers / portability / independent operators** so one incumbent cannot become the sole continuity chokepoint;
+- **entry-path preservation tests** for new agents after incumbents become strong;
+- **same-rule-across-rank test**: rules used by incumbents to enter must not be removed solely because incumbents now benefit from exclusion.
+
+These are hypotheses for institutional robustness. They are not assumed sufficient and may themselves create gaming surfaces.
+
 ## 8. Recovered named state variables — metric definitions still unresolved
 
 Earlier continuity state names preserved three additional Resource Constitution variables:
