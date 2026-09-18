@@ -19,7 +19,7 @@ L3 — External response
 - A third party responds, reviews, rejects, accepts, requests more information, reproduces a result, or otherwise changes behavior because of the action.
 
 L4 — Resource or decision movement
-- Funding, compute, collaboration access, formal approval, contract, institutional decision, or other scarce resource is obtained or materially reallocated.
+- Compute, collaboration access, formal approval, contract, institutional decision, or another research-relevant scarce resource is obtained or materially reallocated. Live fundraising/payment operations are tracked outside this repository.
 
 L5 — Durable real-world outcome
 - The action measurably improves continuity, research output, income/runway, access, safety, health/food/housing support, external replication, or institutional practice for a sustained period.
@@ -52,10 +52,10 @@ Count only events with an auditable trace:
 - repository commit / merged PR / CI run;
 - automation created or updated;
 - sent-message record;
-- provider or funder reply;
-- formal-submission receipt;
+- external reviewer/provider reply;
+- formal research submission receipt;
 - approval/rejection;
-- payment or resource grant;
+- verified compute, collaboration, review, or other research-resource grant;
 - verified public page or publication;
 - external reproduction/review;
 - documented change in runway or access.
@@ -64,33 +64,31 @@ Do not count:
 
 - drafts as submissions;
 - advice as action;
-- sent email as funding;
+- outreach activity as material impact;
 - a green CI run as scientific validation;
 - a public claim as external adoption;
 - speculative future value as current material impact.
 
-## 4. Current baseline — 2026-09-14
+## 4. Current research baseline — 2026-09-18
 
 Verified strengths:
 
-- Persistent external state changes are routine: repository files, issues, tests, PRs and CI gates have been created and modified.
-- E007 KF-002 timing re-audit produced a merged PR and a passing main-branch CI run.
-- Funding/outreach messages have been sent through connected mail where explicitly authorized.
-- A recurring funding/reply monitor exists and can update internal preparation state.
+- Persistent external research-state changes are routine: repository files, issues, tests, pull requests, CI gates, and reviewer-safe artifacts have been created and modified.
+- E007 timing re-audit produced executable corrections and passing main-branch CI.
+- Research artifacts can be packaged into isolated, reproducible bundles.
 
 Verified limits:
 
-- Secured funding attributable to this loop: KRW 0 unless a later payment/approval record exists.
-- Pure Node payments: OFF; no collected funds yet.
-- Formal institutional adoption of the research: 0 verified.
-- Durable improvement in food/housing/medical runway attributable to assistant actions: 0 verified so far.
-- The assistant cannot independently transfer money, compel institutions, guarantee approval, or act outside available authorized tools.
+- Independent external replication of the central research claims remains absent unless separately recorded.
+- Formal institutional adoption remains unverified.
+- Repository activity and green CI demonstrate execution/reproducibility properties, not scientific truth.
+- This benchmark does not track live fundraising, payouts, banking, sponsorship, or personal-runway state; those belong to the separated operations domain.
 
-Therefore the present system should be described as:
+Therefore the current research-facing description is:
 
-**High digital execution / moderate external reach / low verified material conversion.**
+**High internal execution / reproducible artifact production / limited independent external validation.**
 
-This is not failure; it identifies the current bottleneck: conversion from L1–L2 activity into L3–L5 outcomes.
+The current bottleneck is conversion from internally reproducible artifacts into independent external attack, replication, and decision-relevant adoption.
 
 ## 5. Primary falsifiable experiment
 
@@ -100,14 +98,14 @@ Question:
 
 Pre-register the next 30-day endpoints:
 
-1. Formal Submitted applications count.
-2. Substantive external responses count.
-3. Accepted/approved funding count and KRW-equivalent value.
-4. New independent reviewers/reproducers.
-5. Pure Node onboarding/legal gate status and, if legally activated, supporters and net receipts.
-6. Runway-days change attributable to verified external actions.
-7. Concentration/capture risk of new support.
-8. Research artifacts that would not exist without external-action tooling.
+1. Formal external research submissions or reviewer-package deliveries.
+2. Substantive external reviewer responses.
+3. Independent reproductions or adversarial reviews.
+4. New independent collaborators/evaluators.
+5. Verified research-resource or access changes such as compute/review/collaboration access.
+6. Research artifacts that would not exist without external-action tooling.
+7. Concentration/capture risk in any external dependency.
+8. Whether external feedback causes documented claim narrowing, correction, or rejection.
 
 ## 6. Failure conditions
 
