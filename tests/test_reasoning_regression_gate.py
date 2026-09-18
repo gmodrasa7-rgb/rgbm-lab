@@ -74,7 +74,15 @@ def test_all_challenge_aliases_resolve_to_kernel():
 
 
 def test_new_theory_requires_current_review(tmp_path):
-    baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    baseline = {
+        "policy": {
+            "theory_directory": "theory",
+            "all_new_theory_requires_current_review": True,
+            "changed_guarded_artifact_requires_current_review": True,
+            "review_directory": "governance/rrg_reviews",
+        },
+        "guarded_blobs": {},
+    }
     theory = tmp_path / "theory"
     theory.mkdir()
     new_file = theory / "NEW_THEORY.md"
