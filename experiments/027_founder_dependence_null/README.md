@@ -1,7 +1,7 @@
 # E027 — Founder Dependence Null
 
 ## Status
-Preregistered bias-control experiment. Unexecuted externally.
+Identity-free reviewer-pack builder and blind-review protocol implemented. External founder-removal evaluation remains unexecuted.
 
 ## Null
 **H0-F:** the original founder is not uniquely necessary for the research program to remain understandable, reproducible, criticizable, and extensible.
@@ -38,3 +38,14 @@ A failed founder-removal test may not be reclassified as proof of founder necess
 No claim of founder indispensability is permitted without repeated identity-blind external attempts.
 
 Current verdict: **founder value plausible; founder indispensability unproven.**
+
+
+## 2026-09-18 implementation
+
+- `build_identity_free_pack.py` exports only a scientific whitelist.
+- Private research, funding, and career surfaces are excluded.
+- Obvious email and repository-owner URL leakage is rejected.
+- `BLIND_REVIEW_PROTOCOL.md` fixes the external reviewer questions and matched-arm rule.
+- The repository does not auto-generate personal/biographical cue overlays.
+
+A successful pack build does not establish founder independence; only external blind review can test it.
