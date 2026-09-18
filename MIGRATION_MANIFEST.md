@@ -1,27 +1,46 @@
-# Funding Operations Migration Manifest
+# Funding & Investment Migration Manifest
 
-Status: staged for physical repository split
-Date: 2026-09-18
-Source repository: `gmodrasa7-rgb/rgbm-lab`
-Source branch: `split/funding-ops`
-Pre-split whole-repository snapshot: `archive/pre-domain-split-2026-09-18`
-Intended destination repository: `rgbm-funding-ops` (private)
+Status: canonical operational branch; staged for physical repository split  
+Date: 2026-09-18  
+Current repository: `gmodrasa7-rgb/rgbm-lab`  
+Canonical branch: `funding`  
+Pre-split whole-repository snapshot: `archive/pre-domain-split-2026-09-18`  
+Intended destination repository: `gmodrasa7-rgb/funding` (private)
 
-## Domain
+## Domains
 
-This branch owns live operational material only:
+### `funding/`
+Owns live funding operations:
+- grants and applications;
+- GitHub Sponsors / supporter rails;
+- payout, KYC, tax, banking and payment-rail checklists;
+- funding execution ledgers;
+- compensation/runway operations;
+- commercial/operational funding plans;
+- archived operational issues removed from the RGBM research tracker.
 
-- grants and applications
-- GitHub Sponsors / supporter rails
-- payout, KYC, tax, banking and payment-rail checklists
-- funding execution ledgers
-- compensation/runway operations
-- commercial/operational plans that are not research experiments
-- archived operational issues removed from the RGBM research tracker
+### `investment/`
+Owns live investment operations:
+- Hyundai/public-equity analysis;
+- portfolio snapshots;
+- credit/deleveraging plans;
+- investor-flow, short-selling, lending and market-state analysis;
+- timestamped forecast/calibration engines;
+- investment-specific code and tests.
+
+### `archive/mixed/`
+Stores legacy mixed operational artifacts that combined research-continuity, funding and market execution. These are provenance only and should not be treated as active research evidence.
 
 ## Exclusions
 
-Do not migrate RGBM claims, experiment implementations, falsification engine, theory, or research governance here except the minimum immutable evidence copy required to support an application. Prefer links/commit references to duplicated research state.
+Do not move RGBM claims, research experiment implementations, falsification engine, theory, or research governance here except the minimum immutable evidence copy required to support an application. Prefer links/commit references to duplicated research state.
+
+## Legacy branches
+
+- `split/funding-ops` — migration source archive.
+- `split/hyundai-analysis` — migration source archive.
+
+Both are superseded by `funding` for active operational work.
 
 ## Tracker archive
 
@@ -29,6 +48,8 @@ Operational issues removed from the research tracker are preserved in:
 
 `issues/ARCHIVED_OPERATIONAL_ISSUES_2026-09-18.md`
 
-## Migration invariant
+## Physical repository split
 
-When a dedicated repository can be created, preserve this branch byte-for-byte as the initial import, then continue operational work there. Do not merge this branch back into research `main`.
+The current GitHub connector does not expose repository creation. When `gmodrasa7-rgb/funding` exists, import the `funding` branch as the initial repository state, preserving history/provenance where practical, then continue funding and investment operations there.
+
+Do not merge this branch back into research `main`.
