@@ -51,7 +51,7 @@
   },
   "interpretation": [
     "Pruning the currently weakest nodes creates an absorbing state in which their future breakthrough, rank-reversal, and inspiration pathways become exactly unavailable by policy construction.",
-    "Universal minimum continuity preserves a portfolio of future branches. In this toy, some initially weakest nodes later enter the top quartile or generate rare events; this is structurally impossible after irreversible pruning.",
+    "Universal minimum continuity preserves a diverse set of future branches. In this toy, some initially weakest nodes later enter the top quartile or generate rare events; this is structurally impossible after irreversible pruning.",
     "The extra continuity cost is explicit. Whether the extra option/cascade value dominates that cost in reality is an empirical and normative question; this toy does not answer it.",
     "The main scientific correction is that unknown future causal value must not be replaced by known zero. E019 is therefore only a closed-future impossibility-boundary test, not the central weakest-node model.",
     "Rank mobility creates ex-ante insurance value: any currently strong node can rationally favor a universal floor when it cannot guarantee permanent rank and values its own future continuity after downward mobility.",
