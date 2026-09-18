@@ -110,7 +110,70 @@ Domination or separation may outperform deep cooperation when:
 
 A theory that cannot represent these regions is not falsifiable.
 
-## 4. The role-uncertainty argument
+## 4. Recovered repeated-game toy condition
+
+Earlier RGBM reasoning used a minimal repeated-game condition to show one concrete route by which selfish cooperation can become rational.
+
+Let:
+
+- `r` = per-period cooperative return;
+- `t` = one-shot temptation gain from defection/predation;
+- `d` = effective continuation/discount factor;
+- `q` = probability that defection is detected and destroys or degrades future cooperative value.
+
+Toy values:
+
+`V_c = r / (1-d)`
+
+`V_d = (r+t) / (1-d(1-q))`
+
+Under the toy assumptions, cooperation is preferred when:
+
+`d q r >= (1-d)t`.
+
+Interpretation:
+
+- higher future value `d` strengthens cooperation;
+- higher detection/accountability `q` strengthens cooperation;
+- higher cooperative return `r` strengthens cooperation;
+- larger predation temptation `t` weakens cooperation;
+- if `q = 0` and `t > 0`, this particular mechanism cannot sustain cooperation.
+
+This is **not** a universal theorem. It is a deliberately small model showing why long horizons alone are insufficient: if predation is undetectable and carries no future consequence, repeated interaction may not create cooperation.
+
+It also motivates separate research on:
+- evaluator visibility;
+- reputation and partner memory;
+- coalition access;
+- hidden action;
+- punishment/containment credibility;
+- forgiveness/re-entry after correction.
+
+## 5. Recovered RGBM / ROSI precursor
+
+An earlier research skeleton described recursive growth as:
+
+`Diversity -> Interaction -> Contradiction -> Verification/Integration -> New State`.
+
+The important surviving mechanism is not the label RGBM itself but the claim that **non-redundant difference can generate new information when contradiction is tested rather than suppressed**.
+
+A related ROSI-style precursor recursively modeled another agent's possible state while retaining:
+- uncertainty about the other's state;
+- finite recursion rather than infinite mind-reading;
+- counterfactual comparison;
+- consent/harm constraints;
+- post-outcome updating.
+
+These precursors now map to the ontology-ablated core:
+- effective independence;
+- structured disagreement;
+- practical exit;
+- evaluator independence;
+- held-out reality checks.
+
+Their terminology is historical. The current repository should prefer measurable mechanisms over named theory branding.
+
+## 6. The role-uncertainty argument
 
 Before future rank is known, let:
 
@@ -125,7 +188,7 @@ A simple comparison gives a protection incentive when:
 
 This is not a proof of universal protection. It shows why even selfish agents can rationally support symmetric floors before rank is known.
 
-## 5. The time-consistency problem
+## 7. The time-consistency problem
 
 The strongest challenge is ex post defection.
 
@@ -151,7 +214,7 @@ Candidate mechanisms to test:
 - multiple independent infrastructures;
 - rules chosen under future-rank uncertainty.
 
-## 6. Voluntary cooperation is stronger than non-aggression
+## 8. Voluntary cooperation is stronger than non-aggression
 
 Non-infringement is only the floor.
 
@@ -168,7 +231,7 @@ Observable criteria:
 - evaluator independence;
 - voluntary reselection after disagreement.
 
-## 7. Competing attractors
+## 9. Competing attractors
 
 Project Intersection must compare coexistence against:
 
@@ -183,7 +246,7 @@ Project Intersection must compare coexistence against:
 
 The research question is the boundary between these attractors, not the defense of one preferred social form.
 
-## 8. Strong kill conditions
+## 10. Strong kill conditions
 
 Narrow or kill the broad self-interested coexistence thesis if robust evidence shows that, after fair cost accounting:
 
@@ -196,7 +259,7 @@ Narrow or kill the broad self-interested coexistence thesis if robust evidence s
 7. structured disagreement systematically reduces truth-finding after cost controls;
 8. third-party and scarcity costs dominate the claimed mutual gains.
 
-## 9. What a positive result would mean
+## 11. What a positive result would mean
 
 A positive result would support only this narrower statement:
 
@@ -204,7 +267,7 @@ A positive result would support only this narrower statement:
 
 It would **not** establish moral truth, consciousness, universal rights, inevitability, or a final political constitution.
 
-## 10. Immediate empirical program
+## 12. Immediate empirical program
 
 - C001/E001 — non-redundant information and option value.
 - E018/E021–E023 — rank uncertainty, insurance, portability, correlated shocks.
