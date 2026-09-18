@@ -8,12 +8,12 @@ from pathlib import PurePosixPath
 FORBIDDEN_TOP_LEVEL = {"funding", "fundraising", "capital"}
 
 FORBIDDEN_PATH_PATTERNS = [
-    re.compile(r"(^|/)(hyundai)(_|-|/|\.)", re.I),
-    re.compile(r"(^|/)(market_reward)(_|-|/|\.)", re.I),
-    re.compile(r"(^|/)(portfolio_snapshot)(_|-|/|\.)", re.I),
-    re.compile(r"(^|/)(deleveraging)(_|-|/|\.)", re.I),
-    re.compile(r"(^|/)(manifund|bluedot|bmac|buy_me_a_coffee)(_|-|/|\.)", re.I),
-    re.compile(r"(^|/)(payout|kyc|crowdfunding)(_|-|/|\.)", re.I),
+    re.compile(r"hyundai", re.I),
+    re.compile(r"market_reward", re.I),
+    re.compile(r"portfolio_snapshot", re.I),
+    re.compile(r"deleveraging", re.I),
+    re.compile(r"manifund|bluedot|bmac|buy_me_a_coffee", re.I),
+    re.compile(r"payout|kyc|crowdfunding", re.I),
 ]
 
 ALLOWED_EXACT = {
