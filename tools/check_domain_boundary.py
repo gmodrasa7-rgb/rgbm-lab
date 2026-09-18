@@ -29,6 +29,10 @@ FORBIDDEN_CONTENT_PATTERNS = [
     re.compile(r"grantmaking\.ai", re.I),
     re.compile(r"현대차|현대자동차"),
     re.compile(r"공매도|대차잔고|신용잔고"),
+    re.compile(r"주식|주가|증권|투자|호가창|매수세|매도세"),
+    re.compile(r"\\b(?:stock|stocks|investment|investor|investing|trading|brokerage)\\b", re.I),
+    re.compile(r"\\bportfolio\\b", re.I),
+    re.compile(r"\\bshare price\\b|\\bequity (?:position|holding|holdings)\\b", re.I),
 ]
 
 ALLOWED_EXACT = {
