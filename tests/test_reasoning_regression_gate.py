@@ -1,0 +1,144 @@
+import json
+from pathlib import Path
+import shutil
+import sys
+
+import pytest
+
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.reasoning_regression_gate import (  # noqa: E402
+    ReasoningRegressionGateError,
+    git_blob_sha,
+    invariant_label_map,
+    required_current_reviews,
+    validate_repository,
+    validate_review,
+)
+
+
+KERNEL_PATH = ROOT / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
+BASELINE_PATH = ROOT / "governance" / "RRG_BASELINE_v0_1_2026-09-18.json"
+
+
+def _kernel():
+    return json.loads(KERNEL_PATH.read_text(encoding="utf-8"))
+
+
+def _valid_review(artifact: str, sha: str):
+    kernel = _kernel()
+    return {
+        "schema_version": "0.1",
+        "date": "2026-09-18",
+        "artifact": artifact,
+        "artifact_git_blob_sha": sha,
+        "claim_type": "mechanism_hypothesis",
+        "relevant_invariants": ["I02", "I04", "I05", "I06", "I07", "I09"],
+        "strongest_contradiction": "Independent recovery may cost more than the hidden-risk reduction.",
+        "oracle_variables": ["true_hidden_risk"],
+        "deployable_variables": ["measured_external_probe_result"],
+        "reversibility_level": "irreversible",
+        "affected_independent_branches": "Independent falsification branches could be lost.",
+        "evaluator_conflict_status": "managed",
+        "evaluator_conflict_notes": "A separate reviewer is required for promotion.",
+        "weakest_node_result": "pass",
+        "weakest_node_notes": "Rule does not change solely with identity or rank.",
+        "power_reversal_result": "pass",
+        "power_reversal_notes": "Relevant-property mapping is preserved after role reversal.",
+        "prior_killed_hypotheses": [],
+        "new_evidence_refs": [],
+        "blockers": {key: False for key in kernel["hard_blockers"]},
+        "decision": "MODIFY",
+    }
+
+
+def test_repository_rrg_currently_passes():
+    report = validate_repository(ROOT)
+    assert report["status"] == "PASS"
+    assert report["kernel_invariants"] == 12
+    assert report["challenge_cases"] >= 12
+
+
+def test_all_challenge_aliases_resolve_to_kernel():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    challenges = json.loads(
+        (ROOT / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json")
+        .read_text(encoding="utf-8")
+    )
+    for case in challenges["cases"]:
+        assert all(label in mapping for label in case["expected_invariants"])
+
+
+def test_new_theory_requires_current_review(tmp_path):
+    baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    theory = tmp_path / "theory"
+    theory.mkdir()
+    new_file = theory / "NEW_THEORY.md"
+    new_file.write_text("# new", encoding="utf-8")
+    required = required_current_reviews(tmp_path, baseline)
+    assert "theory/NEW_THEORY.md" in required
+
+
+def test_modified_guarded_file_requires_current_review(tmp_path):
+    baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    artifact = next(iter(baseline["guarded_blobs"]))
+    target = tmp_path / artifact
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text("changed", encoding="utf-8")
+
+    # Materialize all other guarded files with their actual repository bytes so that
+    # the guard can evaluate the full baseline without missing-file noise.
+    for path in baseline["guarded_blobs"]:
+        dst = tmp_path / path
+        if dst == target:
+            continue
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(ROOT / path, dst)
+
+    required = required_current_reviews(tmp_path, baseline)
+    assert artifact in required
+    assert required[artifact] == git_blob_sha(target)
+
+
+def test_promotable_review_cannot_have_active_hard_blocker():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "a" * 40)
+    review["blockers"]["oracle_as_deployable"] = True
+
+    with pytest.raises(ReasoningRegressionGateError):
+        validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_oracle_variable_requires_oracle_boundary():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "b" * 40)
+    review["relevant_invariants"].remove("I09")
+
+    with pytest.raises(ReasoningRegressionGateError):
+        validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_irreversible_review_requires_irreversibility_and_recovery_invariants():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "c" * 40)
+    review["relevant_invariants"].remove("I05")
+
+    with pytest.raises(ReasoningRegressionGateError):
+        validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_promotable_review_cannot_leave_power_reversal_unclear():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "d" * 40)
+    review["power_reversal_result"] = "unclear"
+
+    with pytest.raises(ReasoningRegressionGateError):
+        validate_review(review, kernel=kernel, label_map=mapping)
