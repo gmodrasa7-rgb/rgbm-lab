@@ -3,176 +3,82 @@
 Status: **active private funding canon**
 Last verified: **2026-09-18**
 
-## Operating constraints
+## Hard constraints
 
-Funding opportunities are retained only if they can plausibly support a South-Korea-based, home-only, Korean-natural-language-first researcher whose English writing and technical implementation are AI-assisted.
+South Korea; home-only/remote; Korean-natural-language-first; English and coding may be AI-assisted; no conventional AI employment history. Never silently assume relocation, live English fluency, independent coding, or conventional credentials.
 
-The funding system must not silently assume:
-- relocation;
-- regular office attendance;
-- live English fluency;
-- independent coding ability;
-- conventional AI research employment history.
+## Current priority stack
 
-## Current funding stack
+### A1 — Corrigibility Research Fund + Lightcone Commons
 
-### Layer 1 — immediate grant runway
+Strongest immediate match. Corrigibility Round 2 deadline: **2026-10-31**; typical grant **USD 5k–35k**. Official grant route is Lightcone Commons. Lightcone accepts international individuals and rolling applications. Introductory Corrigibility email was sent 2026-09-18, but the official Lightcone application is still not confirmed submitted.
 
-**A1. Corrigibility Research Fund + Lightcone Commons**
+### A2 — EA Funds Transformative AI Fund
 
-This is the strongest immediate match.
+Current official apply page continues to accept Transformative AI Fund applications and describes grants to individuals, new organizations, and new projects addressing transformative AI. Use the 90-day E035/E036 + Runtime validation pilot.
 
-Corrigibility Research Fund's 2026 Round 2 deadline is **October 31, 2026** and typical grants are **USD 5k–35k**. Its current official page says grant applications should be made through **Lightcone Commons** and mention corrigibility.
+### A3 — BlueDot Career Transition Grant
 
-Lightcone Commons accepts international individuals, has rolling applications, and can import recent applications from Manifund, grantmaking.ai, and EA Funds. Applications after the first-round August deadline move into the next quarterly round.
+Canonical personal-transition route. **Important update:** Coefficient Giving states that on **2026-09-04** it handed its Career Development and Transition Funding program to BlueDot Impact. Do not create a duplicate Coefficient application for personal career-transition runway.
 
-Current state:
-- introductory Corrigibility email: **SENT 2026-09-18**
-- official Lightcone/Corrigibility application: **NOT YET CONFIRMED SUBMITTED**
+### A4 — Manifund
 
-Action: create/claim the Lightcone application and use the existing 90-day Project Intersection pilot.
+Public-safe 30-day bridge -> 90-day validation pilot. Exclude private household, banking, credential, tax, and family data.
 
-**A2. EA Funds — Transformative AI Fund**
+### A5 — SFF rolling/speculation route
 
-Always open. It explicitly funds individuals, new organizations, and new projects addressing transformative AI. Typical grants are **USD 10k–150k**, rarely above USD 300k.
+Reuse the evidence pack after higher-priority applications.
 
-Action: submit the same 90-day pilot with emphasis on:
-- E035/E036;
-- open-world reasoning regression;
-- Runtime independent-critic architecture;
-- public reproducible benchmark.
+### A6 — GitHub Sponsors
 
-**A3. BlueDot Career Transition Grant**
+Long-term recurring open-source sustainability after a public-safe repository and Sponsors profile exist. Never make private rgbm-lab public.
 
-Open to everyone and designed for a defined full-time transition into AI safety/biosecurity. It explicitly accepts people without a conventional AI-safety background if there is evidence of momentum.
+## Project-cost support
 
-Action: apply as a **Korea-based fully remote independent research transition**. English application is AI-translated; researcher reasoning remains Korean.
+### BlueDot Rapid Grants
 
-**A4. Manifund**
+Use for API, compute, tooling, external replication, and benchmark hosting rather than treating it as the main living-expense route.
 
-Anyone can create a public proposal for public-benefit work including Technical AI Safety, AI Governance, Forecasting, and Global Catastrophic Risks.
+## Watch / later-stage routes
 
-Action: publish a **30-day bridge -> 90-day validation pilot** proposal. Public version must exclude household, banking, credential, and sensitive personal details.
+### Coefficient Giving — Capacity Building
 
-**A5. SFF rolling / Speculation Grant route**
+Still listed on the current official Transformative AI funding page. Revisit after public benchmark or replication evidence exists.
 
-The 2026 main S-Process round is closed, but SFF continues to describe Speculation Grants and rolling application mechanisms.
+### NEW: Coefficient Giving — Project Tailwind
 
-Action: apply after the first three applications are live so the same evidence pack can be reused.
+Coefficient launched Project Tailwind in September 2026 to find and fund founders of ambitious AI-safety initiatives. This is strategically relevant if Project Intersection later becomes a validated public initiative or organization.
 
-### Layer 2 — project-cost support
+**Current fit: LOW / WATCH.** The official intake emphasizes candidates with a strong track record and explicitly says submissions that its systems indicate were generated by AI are automatically filtered. Because the present workflow uses AI-assisted English, do not submit an AI-generated EOI or attempt to evade this filter. Revisit only when the research has stronger public evidence and the researcher can provide genuinely user-authored substantive answers, with translation assistance used transparently where permitted.
 
-**BlueDot Rapid Grants — USD 50–10,000**
+### Foresight AI for Science & Safety Nodes — Coordination & Accountability
 
-Use for:
-- frontier-model API credits;
-- compute;
-- evaluation tooling;
-- external replication;
-- public benchmark hosting.
+The current 2026 call is a **strong thematic match**: supercollaboration/decentralized alignment, human empowerment, independent assessment, and preserving control where relinquishing it is irreversible. Deadline **2026-10-31 23:59 PDT**, typical grants **USD 30k–100k**.
 
-Do **not** treat this as the main personal-runway source because stipends/living expenses are not its usual scope.
+However, Foresight strongly prioritizes active in-person participation at SF/Berlin Nodes. Under the hard home-only constraint, keep this low priority unless an explicit remote-compatible path appears.
 
-### Layer 3 — recurring open-source support
+## Closed / transferred / avoid duplicate work
 
-**GitHub Sponsors**
-
-South Korea is a supported payout region. GitHub recognizes open-source contributions beyond coding, including documentation, leadership, project management, mentorship, and design.
-
-Project Intersection should use GitHub Sponsors only after a **public-safe open-source repository** exists.
-
-Required one-time human setup:
-1. enable 2FA if needed;
-2. join GitHub Sponsors;
-3. complete bank/tax information;
-4. publish sponsorship tiers.
-
-Then add `.github/FUNDING.yml` to the public repository.
-
-Suggested tiers:
-- USD 5/month — Supporter
-- USD 15/month — Research Backer
-- USD 50/month — Benchmark Sponsor
-- USD 150/month — Sustaining Sponsor
-- one-time tiers for benchmark/API costs
-
-No tier may buy control over research conclusions.
-
-### Layer 4 — later institutional/project scale
-
-**Coefficient Giving capacity-building/general application**
-
-Use only after there is stronger external evidence: public benchmark, cross-model results, or a Korean-language AI safety/evaluation capacity project.
-
-**Foresight AI for Science & Safety Nodes**
-
-Open through October 31, 2026, but strongly prioritizes active in-person participation in SF/Berlin. Under the remote-only constraint this is low priority unless a remote exception becomes explicit.
-
-## Closed / do not waste effort
-
-Coefficient Giving's old Technical AI Safety Research RFP closed in 2025. Keep it only as research-area reference.
+- Coefficient Technical AI Safety RFP: closed 2025.
+- Coefficient Career Development and Transition Funding: **transferred to BlueDot on 2026-09-04**; use BlueDot instead.
 
 ## Application reuse architecture
 
-One canonical evidence pack should feed every funder:
+One evidence pack feeds compatible funders:
 
-1. **Problem**
-   - open-world reasoning regressions;
-   - not-observed vs false;
-   - irreversible closure under model uncertainty.
-
-2. **Evidence already produced**
-   - RRG;
-   - 12-invariant kernel;
-   - Live Reasoning Packet;
-   - Intersection Runtime;
-   - E035;
-   - E036;
-   - CI / provenance history.
-
-3. **90-day pilot**
-   - connect independent model families;
-   - run held-out E035/E036;
-   - measure RegressionRate/UserRescueRate/false-closure/HOLD calibration;
-   - publish public-safe reproducible benchmark.
-
-4. **Anti-hype**
-   - no claim that alignment is solved;
-   - negative results published;
-   - theory narrowed when tests fail;
-   - AI assistance in English/code disclosed.
-
-5. **Research independence**
-   - funders do not purchase preferred conclusions;
-   - private family/financial/account data stays outside public releases.
+1. Problem: open-world reasoning regression; not-observed vs false; irreversible closure under model uncertainty.
+2. Evidence: RRG, 12-invariant kernel, Live Reasoning Packet, Intersection Runtime, E035, E036, CI/provenance history.
+3. 90-day pilot: independent model families; held-out E035/E036; RegressionRate/UserRescueRate/false-closure/HOLD calibration; public-safe reproducible benchmark.
+4. Anti-hype: no solved-alignment claim; publish negative results; narrow theory when tests fail; disclose AI assistance where relevant.
+5. Independence: funders do not purchase conclusions; private personal/financial/account/tax data stays outside public releases.
 
 ## Canonical state rule
 
-Machine-readable source of truth:
-`funding/opportunities.json`
-
-Application ledger:
-`funding/APPLICATION_LEDGER.md`
-
-This document is the human-readable strategy layer.
-
-Google Drive is the external mirror, not the authority. GitHub history preserves provenance.
+Machine-readable source: `funding/opportunities.json`
+Application state: `funding/APPLICATION_LEDGER.md`
+Human strategy: this document.
+Google Drive is the external human-readable mirror; GitHub preserves provenance.
 
 ## Update policy
 
-Whenever a meaningful funding change is discovered:
-- new program;
-- open/closed status;
-- deadline;
-- amount;
-- eligibility;
-- remote/global requirement;
-- application submitted/replied/accepted/rejected;
-- GitHub Sponsors activation;
-
-update all three:
-1. GitHub `funding/opportunities.json`
-2. GitHub `funding/APPLICATION_LEDGER.md` when application state changes
-3. Google Drive `Project Intersection — Funding Canon`
-
-Do not require the user to restate this instruction.
+Meaningful changes to program availability, deadline, amount, eligibility, remote fit, application status, funder replies, or GitHub Sponsors activation require synchronized updates to GitHub canonical state and the Google Drive Funding Canon/Application Ledger. Do not require the researcher to repeat this instruction.
