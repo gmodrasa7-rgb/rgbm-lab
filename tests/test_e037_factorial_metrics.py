@@ -44,7 +44,7 @@ def test_pair_coverage_detects_complete_2x2():
 
 
 def test_missing_cell_is_rejected():
-    runs = _runs()[:-2]
+    runs = [r for r in _runs() if not (r.model_diverse and r.evidence_independent)]
     try:
         decompose_lower_is_better(runs)
     except ValueError as exc:
