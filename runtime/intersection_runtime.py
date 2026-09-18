@@ -1,0 +1,274 @@
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from datetime import datetime, timezone
+from hashlib import sha256
+import json
+from pathlib import Path
+from typing import Any, Mapping, Sequence
+
+from engine.live_reasoning_packet import build_packet
+from runtime.node_protocol import NodeRequest, NodeResponse, ReasoningNode, stable_run_id
+
+
+PROMOTABLE = {"KEEP", "MODIFY"}
+
+
+@dataclass(frozen=True)
+class GateResult:
+    status: str
+    reasons: tuple[str, ...]
+    checked_invariants: tuple[str, ...]
+    active_blockers: tuple[str, ...]
+
+
+@dataclass(frozen=True)
+class RuntimeResult:
+    run_id: str
+    query: str
+    packet: Mapping[str, Any]
+    generator: Mapping[str, Any]
+    critics: tuple[Mapping[str, Any], ...]
+    judge: Mapping[str, Any]
+    gate: Mapping[str, Any]
+    final_status: str
+    final_conclusion: str
+    log_path: str | None
+
+
+def _load_kernel(root: Path) -> dict[str, Any]:
+    return json.loads(
+        (root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json")
+        .read_text(encoding="utf-8")
+    )
+
+
+def load_canonical_context(
+    root: Path,
+    files: Sequence[str],
+    *,
+    max_chars_per_file: int = 18_000,
+    max_total_chars: int = 90_000,
+) -> dict[str, str]:
+    out: dict[str, str] = {}
+    remaining = max_total_chars
+    for rel in files:
+        if remaining <= 0:
+            break
+        path = root / rel
+        if not path.is_file():
+            raise FileNotFoundError(f"canonical file missing: {rel}")
+        text = path.read_text(encoding="utf-8")
+        take = min(len(text), max_chars_per_file, remaining)
+        out[rel] = text[:take]
+        remaining -= take
+    return out
+
+
+def deterministic_hard_gate(
+    root: Path,
+    packet: Mapping[str, Any],
+    judge: NodeResponse,
+) -> GateResult:
+    kernel = _load_kernel(root)
+    canonical_ids = tuple(inv["id"] for inv in kernel["invariants"])
+    canonical_blockers = tuple(kernel["hard_blockers"])
+
+    reasons: list[str] = []
+
+    missing_invariants = [iid for iid in canonical_ids if iid not in judge.checked_invariants]
+    if missing_invariants:
+        reasons.append(f"judge did not check all canonical invariants: {missing_invariants}")
+
+    unknown_invariants = [
+        iid for iid in judge.checked_invariants if iid not in canonical_ids
+    ]
+    if unknown_invariants:
+        reasons.append(f"judge reported unknown invariants: {unknown_invariants}")
+
+    missing_blockers = [b for b in canonical_blockers if b not in judge.hard_blockers]
+    if missing_blockers:
+        reasons.append(f"judge omitted hard blockers: {missing_blockers}")
+
+    active = tuple(
+        b for b in canonical_blockers if bool(judge.hard_blockers.get(b, False))
+    )
+    if active:
+        reasons.append(f"active hard blockers: {list(active)}")
+
+    if not judge.strongest_contradiction.strip():
+        reasons.append("strongest contradiction is empty")
+
+    if judge.decision in PROMOTABLE and reasons:
+        status = "HOLD"
+    elif judge.decision == "KILL":
+        status = "KILL"
+    elif judge.decision == "HOLD":
+        status = "HOLD"
+    else:
+        status = judge.decision
+
+    return GateResult(
+        status=status,
+        reasons=tuple(reasons),
+        checked_invariants=canonical_ids,
+        active_blockers=active,
+    )
+
+
+def _response_mapping(response: NodeResponse) -> dict[str, Any]:
+    return response.to_dict()
+
+
+class IntersectionRuntime:
+    """Provider-neutral orchestration layer.
+
+    No node is trusted as a final authority. The judge proposes a decision; the
+    deterministic hard gate may demote it to HOLD.
+    """
+
+    def __init__(
+        self,
+        root: Path,
+        *,
+        generator: ReasoningNode,
+        critics: Sequence[ReasoningNode],
+        judge: ReasoningNode,
+        log_dir: Path | None = None,
+    ) -> None:
+        if not critics:
+            raise ValueError("at least one independent critic is required")
+        ids = [generator.node_id, *(c.node_id for c in critics), judge.node_id]
+        if len(ids) != len(set(ids)):
+            raise ValueError("generator, critics, and judge must have distinct node_ids")
+        self.root = root.resolve()
+        self.generator = generator
+        self.critics = tuple(critics)
+        self.judge = judge
+        self.log_dir = log_dir
+
+    def _request(
+        self,
+        *,
+        run_id: str,
+        role: str,
+        query: str,
+        packet: Mapping[str, Any],
+        context: Mapping[str, str],
+        prior_outputs: Sequence[Mapping[str, Any]],
+        instructions: str,
+    ) -> NodeRequest:
+        return NodeRequest(
+            run_id=run_id,
+            role=role,
+            query=query,
+            packet=packet,
+            canonical_context=context,
+            prior_outputs=tuple(prior_outputs),
+            role_instructions=instructions,
+        )
+
+    def run(self, query: str, *, nonce: str = "default") -> RuntimeResult:
+        if not query.strip():
+            raise ValueError("query must be non-empty")
+
+        run_id = stable_run_id(query, nonce)
+        packet = build_packet(self.root, query)
+        context = load_canonical_context(
+            self.root,
+            packet["canonical_files_to_retrieve"],
+        )
+
+        generator_request = self._request(
+            run_id=run_id,
+            role="generator",
+            query=query,
+            packet=packet,
+            context=context,
+            prior_outputs=(),
+            instructions=(
+                "Generate the strongest bounded claim you can. Separate claim type. "
+                "Do not assume agreement with existing theory. State the strongest contradiction."
+            ),
+        )
+        generator_response = self.generator.run(generator_request)
+
+        critic_responses: list[NodeResponse] = []
+        generator_payload = _response_mapping(generator_response)
+        for critic in self.critics:
+            request = self._request(
+                run_id=run_id,
+                role="critic",
+                query=query,
+                packet=packet,
+                context=context,
+                prior_outputs=(generator_payload,),
+                instructions=(
+                    "Attack the generator independently. Search for invariant regressions, "
+                    "oracle leakage, self-exception, role-reversal failure, erased counterfactuals, "
+                    "and a valid way the existing theory itself could be wrong."
+                ),
+            )
+            critic_responses.append(critic.run(request))
+
+        prior_for_judge = [
+            generator_payload,
+            *[_response_mapping(c) for c in critic_responses],
+        ]
+        judge_request = self._request(
+            run_id=run_id,
+            role="judge",
+            query=query,
+            packet=packet,
+            context=context,
+            prior_outputs=prior_for_judge,
+            instructions=(
+                "Synthesize without averaging away disagreement. You are not final authority. "
+                "Check all 12 invariant IDs and every hard blocker. If unresolved, return HOLD."
+            ),
+        )
+        judge_response = self.judge.run(judge_request)
+
+        gate = deterministic_hard_gate(self.root, packet, judge_response)
+        final_status = gate.status
+        final_conclusion = judge_response.conclusion
+
+        log_path: str | None = None
+        result_payload = {
+            "run_id": run_id,
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "query": query,
+            "packet": packet,
+            "context_files": list(context),
+            "generator": generator_payload,
+            "critics": [_response_mapping(c) for c in critic_responses],
+            "judge": _response_mapping(judge_response),
+            "gate": asdict(gate),
+            "final_status": final_status,
+            "final_conclusion": final_conclusion,
+        }
+
+        if self.log_dir is not None:
+            self.log_dir.mkdir(parents=True, exist_ok=True)
+            digest = sha256(
+                json.dumps(result_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+            ).hexdigest()[:12]
+            path = self.log_dir / f"{run_id}__{digest}.json"
+            path.write_text(
+                json.dumps(result_payload, indent=2, ensure_ascii=False) + "\n",
+                encoding="utf-8",
+            )
+            log_path = str(path)
+
+        return RuntimeResult(
+            run_id=run_id,
+            query=query,
+            packet=packet,
+            generator=generator_payload,
+            critics=tuple(_response_mapping(c) for c in critic_responses),
+            judge=_response_mapping(judge_response),
+            gate=asdict(gate),
+            final_status=final_status,
+            final_conclusion=final_conclusion,
+            log_path=log_path,
+        )
