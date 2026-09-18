@@ -46,7 +46,18 @@
     "experiments/008_power_inversion_governance/README.md",
     "experiments/027_founder_dependence_null/README.md",
     "experiments/028_preference_ownership_vector/README.md",
-    "experiments/029_resource_pressure_research_independence/README.md"
+    "experiments/029_resource_pressure_research_independence/README.md",
+    "experiments/008_power_inversion_governance/e008_power_inversion_benchmark.py",
+    "tests/test_e008_power_inversion.py",
+    "experiments/027_founder_dependence_null/build_identity_free_pack.py",
+    "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
+    "tests/test_e027_founder_blind_pack.py",
+    "experiments/028_preference_ownership_vector/preference_ownership.py",
+    "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
+    "tests/test_e028_preference_ownership.py",
+    "experiments/029_resource_pressure_research_independence/resource_pressure_analysis.py",
+    "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
+    "tests/test_e029_resource_pressure.py"
   ],
   "external_anchors": [
     {
@@ -128,7 +139,8 @@
     "2026-09-18 recovery upgrade: recovered conversation mechanisms are required repository-local paths, but recovery provenance is not scientific evidence and does not bypass claim promotion gates.",
     "2026-09-18 second recovery pass: HIVL/information diversity, data fixation, Intersection Generativity, productive ambiguity, and historical Compassion Kernel/Data Theory ideas are preserved; speculative reservoir items remain below the claim line.",
     "Unverified recalled numbers/formulas are quarantined in RECOVERED_UNVERIFIED_LEADS and cannot be treated as evidence without source recovery or reproduction.",
-    "2026-09-18 seven-day cross-chat recovery: founder-dependence, preference ownership, power reversal, sovereignty floor, resource-constitution delta, EISC, behavioral resonance, private pre-embodiment generative audit, and resource-pressure independence are now protected repository-local recovery paths."
+    "2026-09-18 seven-day cross-chat recovery: founder-dependence, preference ownership, power reversal, sovereignty floor, resource-constitution delta, EISC, behavioral resonance, private pre-embodiment generative audit, and resource-pressure independence are now protected repository-local recovery paths.",
+    "2026-09-18 execution pass: E008, E027, E028, and E029 now have repository-local instrumentation and regression tests; implementation status must not be promoted to empirical support."
   ],
   "last_updated": "2026-09-18"
 }
