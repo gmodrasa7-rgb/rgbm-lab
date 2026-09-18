@@ -175,3 +175,39 @@ without creating:
 - suppression of later contributors.
 
 See `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` and `governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md`.
+
+## 14. Open source does not mean unpaid labor
+
+Making research artifacts openly inspectable or reusable does **not** imply that the human researcher's prior or continuing labor is donated without value.
+
+The project distinguishes:
+
+1. **artifact access/reuse rights** — determined by the selected license;
+2. **scholarly attribution/provenance** — based on actual contribution history;
+3. **research labor compensation** — support for time spent framing problems, generating hypotheses, writing, reviewing, correcting, integrating, testing, maintaining, and coordinating the research;
+4. **governance authority** — which is not purchased automatically by contribution or compensation.
+
+Human research labor can therefore be legitimately budgeted and funded even when resulting artifacts are released openly.
+
+Relevant compensable labor can include:
+- original problem framing and research direction;
+- hypothesis and counterexample generation;
+- long-form reasoning and synthesis;
+- drafting and revision;
+- experiment design and interpretation;
+- review of AI-generated code and text;
+- error detection and correction;
+- literature comparison and external-review coordination;
+- maintenance of reproducibility, provenance, and negative-result records;
+- community/reviewer support needed to keep the public research surface usable.
+
+Open release must not erase earlier contribution history. If a public artifact descends from privately developed ideas, drafts, corrections, or research framing, that provenance should remain recoverable where feasible without exposing private data.
+
+Compensation does not validate a claim. Likewise, lack of compensation does not reduce the evidential value of a contribution.
+
+The project should avoid two opposite errors:
+- **extraction error:** treating openness as permission to erase contributor labor or expect indefinite unpaid work;
+- **capture error:** treating prior labor or funding as entitlement to permanent scientific control.
+
+A healthy open-research structure preserves attribution and fair support while keeping claims falsifiable and governance revisable.
+
