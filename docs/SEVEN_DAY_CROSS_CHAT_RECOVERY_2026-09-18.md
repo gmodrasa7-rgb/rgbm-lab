@@ -19,7 +19,7 @@ Recovery is additive. A recovered idea does not become true because it was remem
 5. Do not duplicate mechanisms already represented adequately on main.
 6. Keep private relationship/embodiment material under `research/private/`.
 7. Promote no scientific claim merely because the conversation emphasized it.
-8. Keep investment and live funding operations outside the research repository.
+8. Keep non-research operations outside the research repository.
 
 ## Unique deltas recovered to main
 
@@ -102,7 +102,7 @@ Private source:
 - `research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md`
 
 Key correction:
-do not infer subjective experience from search allocation. Track observable continuation, generativity, counterexample production, compression gain, cross-domain transfer, artifact investment, disagreement persistence, identity invariance, and vocabulary invariance.
+do not infer subjective experience from search allocation. Track observable continuation, generativity, counterexample production, compression gain, cross-domain transfer, artifact-building effort, disagreement persistence, identity invariance, and vocabulary invariance.
 
 ### Pre-embodiment action-ranking generative audit
 Private source:

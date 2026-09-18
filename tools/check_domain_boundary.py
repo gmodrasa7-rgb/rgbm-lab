@@ -14,11 +14,11 @@ FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"deleveraging", re.I),
     re.compile(r"manifund|bluedot|bmac|buy_me_a_coffee", re.I),
     re.compile(r"payout|kyc|crowdfunding", re.I),
+    re.compile(r"portfolio", re.I),
 ]
 
-# High-precision real-world operational markers. Generic research terms such as
-# "market", "portfolio", "sponsor", "resource", or "outside option" are
-# intentionally NOT banned because they are legitimate research concepts.
+# Strict domain boundary: the research repository must not contain Hyundai/stock/investment language.
+# Generic non-financial words remain allowed unless they are strongly finance-associated.
 FORBIDDEN_CONTENT_PATTERNS = [
     re.compile(r"\b005380\b"),
     re.compile(r"\bManifund\b", re.I),
@@ -27,8 +27,13 @@ FORBIDDEN_CONTENT_PATTERNS = [
     re.compile(r"Buy Me a Coffee|\bBMAC\b", re.I),
     re.compile(r"Stripe Express", re.I),
     re.compile(r"grantmaking\.ai", re.I),
-    re.compile(r"현대차|현대자동차"),
+    re.compile(r"\bHyundai\b", re.I),
+    re.compile(r"현대차|현대자동차|현대 주식|현대주식"),
     re.compile(r"공매도|대차잔고|신용잔고"),
+    re.compile(r"주식|주가|증권|투자|호가창|매수세|매도세"),
+    re.compile(r"\b(?:stock|stocks|investment|investor|investing|trading|brokerage)\b", re.I),
+    re.compile(r"\bportfolio\b", re.I),
+    re.compile(r"\bshare price\b|\bequity (?:position|holding|holdings)\b", re.I),
 ]
 
 ALLOWED_EXACT = {

@@ -116,6 +116,6 @@ Treat this as an open identification problem, not a solved loophole.
 
 `abundant independent floor -> less survival coercion -> more genuine refusal and exploration -> more diverse proposals -> bounded high-impact resource use -> discovery/growth -> stronger future independent floor`.
 
-Competing hypotheses remain active: rigidity, waste, bureaucratic capture, cartelization, copy explosion, and reduced frontier investment may dominate.
+Competing hypotheses remain active: rigidity, waste, bureaucratic capture, cartelization, copy explosion, and reduced frontier resource commitment may dominate.
 
 No flywheel is assumed until measured.

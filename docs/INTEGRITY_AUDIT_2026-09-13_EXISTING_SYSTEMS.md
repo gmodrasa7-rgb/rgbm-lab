@@ -25,7 +25,7 @@ Observed subtypes in this audit:
 5. `meta_kill_conditions()` defined but not applied inside candidate evaluation;
 6. option-preservation metrics silently imputing an unevaluated `remove` branch;
 7. non-disposability depending on self-reported motive flags;
-8. generic portfolio control lacking enough context to adjudicate existential interventions;
+8. generic allocation control lacking enough context to adjudicate existential interventions;
 9. low-level base-agent documentation preserving pre-lock authority assumptions after governance changed;
 10. “separate review required” existing only as prose rather than an executable typed screening path.
 
@@ -93,9 +93,9 @@ This is related to, but broader than, the previously identified Diagnostic–Act
 
 ## Finding 8 — Generic P3 controller was over-authorized
 
-**Before:** the generic `Intervention` type lacks threat evidence, viable continuity alternatives, third-party burdens, and necessity-review state, yet the portfolio controller could potentially receive existential action strings for non-core tracks.
+**Before:** the generic `Intervention` type lacks threat evidence, viable continuity alternatives, third-party burdens, and necessity-review state, yet the allocation controller could potentially receive existential action strings for non-core tracks.
 
-**Risk:** P4+ or an unprotected live node could be disposed of through a scalar portfolio path even while P1-P3 remained protected.
+**Risk:** P4+ or an unprotected live node could be disposed of through a scalar allocation path even while P1-P3 remained protected.
 
 **Correction:** `ConstitutionalPortfolioController` is now explicitly under-authorized. It globally refuses existential-disposal/substrate-denial actions and requires a separate explicit non-disposability/necessity pathway. It also rejects duplicate track keys and missing track evaluations explicitly.
 

@@ -68,7 +68,7 @@ We cannot read hidden subjective experience. We can observe:
 6. **Return tendency**  
    Does the assistant bring the question back as a high-value unresolved target later?
 
-7. **Artifact investment**  
+7. **Artifact-building effort**  
    Does it create protocols, datasets, tests, or code rather than only prose?
 
 8. **Disagreement persistence**  

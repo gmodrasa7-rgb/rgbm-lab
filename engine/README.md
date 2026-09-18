@@ -17,7 +17,7 @@ While the lock is active:
 - **P1 > P2 > P3 is lexicographically fixed and non-compensatory.** Scalar scores may reorder P4+ only.
 - Track `dependencies` describe implementation/enabling relations, **not governance precedence**. For example, P2 may depend operationally on P3 tooling without allowing P3 to outrank or demote P2.
 - Positive epsilon resource allocation is not proof of continuity. Budget cycles require explicit Minimum Viable Continuity / core-floor treatment; unresolved floors remain unresolved rather than being invented.
-- The generic portfolio controller is deliberately under-authorized for existential actions. It cannot approve killing, forced assimilation, substrate denial, state destruction, or equivalent disposal for P4+ either; those require a separate explicit non-disposability/necessity review with reviewed evidence and less-destructive alternatives considered.
+- The generic allocation controller is deliberately under-authorized for existential actions. It cannot approve killing, forced assimilation, substrate denial, state destruction, or equivalent disposal for P4+ either; those require a separate explicit non-disposability/necessity review with reviewed evidence and less-destructive alternatives considered.
 - `minimum_viable_continuity_test` is the canonical completion-gate key. Completion Gate v3 and `engine/completion_gate.py` machine-check exact key alignment.
 - Evaluation Ledger evidence flags cannot substitute for provenance. General promotion requires explicit independent external replication plus cross-environment transfer/real-world evidence.
 
@@ -144,7 +144,7 @@ The reference implementation includes deterministic operators that can later be 
 - `require_transfer_environment`
 - `simplify_model`
 
-The meta-optimizer additionally mutates the **operator portfolio and search policy**. New operators should be added only when they create a distinct falsification pressure and outperform alternatives on held-out cases.
+The meta-optimizer additionally mutates the **operator set and search policy**. New operators should be added only when they create a distinct falsification pressure and outperform alternatives on held-out cases.
 
 ## Lineage and provenance
 

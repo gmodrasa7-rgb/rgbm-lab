@@ -22,7 +22,7 @@ class Case:
     captured_baseline: tuple = (0., 0.)
     survival_floor: tuple = (2., 2.)
     false_alarm_loss: tuple = (0., 0.)
-    original_outside: tuple = (5., 5.)  # separate utility units, not resource stock
+    original_outside: tuple = (5., 5.)  # separate utility units, not resource state
     offered_value: tuple = (6., 6.)
     degraded_outside: tuple = (5., 5.)
     continuity_verified: bool = True

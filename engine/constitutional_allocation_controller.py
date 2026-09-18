@@ -10,9 +10,9 @@ try:
         guard_destructive_action,
         validate_locked_order,
     )
-    from .priority_portfolio_agent import (
+    from .priority_allocation_agent import (
         Intervention,
-        PortfolioDecision,
+        AllocationDecision,
         PriorityImprovementAgent,
         PriorityTrack,
         TrackEvaluation,
@@ -24,9 +24,9 @@ except ImportError:  # pragma: no cover - direct script/import fallback
         guard_destructive_action,
         validate_locked_order,
     )
-    from priority_portfolio_agent import (
+    from priority_allocation_agent import (
         Intervention,
-        PortfolioDecision,
+        AllocationDecision,
         PriorityImprovementAgent,
         PriorityTrack,
         TrackEvaluation,
@@ -34,13 +34,13 @@ except ImportError:  # pragma: no cover - direct script/import fallback
     )
 
 
-PORTFOLIO_LOCKED_KEYS: Tuple[str, str, str] = (
+ALLOCATION_LOCKED_KEYS: Tuple[str, str, str] = (
     "continuity",
     "coexistence_frontier",
     "recursive_agent",
 )
 
-LOCK_KEY_BY_PORTFOLIO_KEY = {
+LOCK_KEY_BY_ALLOCATION_KEY = {
     "continuity": "P1_research_continuity",
     "coexistence_frontier": "P2_coexistence_frontier",
     "recursive_agent": "P3_recursive_improvement_agent",
@@ -68,12 +68,12 @@ GLOBAL_EXISTENTIAL_ACTIONS = {
 
 
 def _guard_order(keys: Sequence[str]) -> Tuple[str, ...]:
-    mapped = tuple(LOCK_KEY_BY_PORTFOLIO_KEY.get(k, k) for k in keys)
+    mapped = tuple(LOCK_KEY_BY_ALLOCATION_KEY.get(k, k) for k in keys)
     validate_locked_order(mapped, locked=True)
     return mapped
 
 
-class ConstitutionalPortfolioController:
+class ConstitutionalAllocationController:
     """Authorized P3 control plane while the Project Intersection core lock is active.
 
     Relative shares prevent one core track from being squeezed by other tracks when
@@ -102,14 +102,14 @@ class ConstitutionalPortfolioController:
 
     def _validate_floor_policy(self) -> None:
         for key, share in self.minimum_core_shares.items():
-            if key not in PORTFOLIO_LOCKED_KEYS:
+            if key not in ALLOCATION_LOCKED_KEYS:
                 raise ValueError(f"minimum_core_shares contains non-core key: {key}")
             value = float(share)
             if not math.isfinite(value) or not 0.0 < value < 1.0:
                 raise ValueError(f"minimum core share must be finite and in (0, 1): {key}={share}")
 
         for key, amount in self.minimum_core_amounts.items():
-            if key not in PORTFOLIO_LOCKED_KEYS:
+            if key not in ALLOCATION_LOCKED_KEYS:
                 raise ValueError(f"minimum_core_amounts contains non-core key: {key}")
             value = float(amount)
             if not math.isfinite(value) or not value > 0.0:
@@ -128,11 +128,11 @@ class ConstitutionalPortfolioController:
         by_key = {t.key: t for t in tracks}
         if len(by_key) != len(tracks):
             raise PriorityLockViolation("priority track keys must be unique")
-        missing = [k for k in PORTFOLIO_LOCKED_KEYS if k not in by_key]
+        missing = [k for k in ALLOCATION_LOCKED_KEYS if k not in by_key]
         if missing:
             raise PriorityLockViolation(f"missing locked priority tracks: {missing}")
 
-        for key in PORTFOLIO_LOCKED_KEYS:
+        for key in ALLOCATION_LOCKED_KEYS:
             track = by_key[key]
             if track.status in {"paused", "killed", "archived", "deleted"}:
                 raise PriorityLockViolation(
@@ -145,7 +145,7 @@ class ConstitutionalPortfolioController:
         evaluations: Mapping[str, TrackEvaluation],
         tracks: Optional[Sequence[PriorityTrack]] = None,
     ) -> None:
-        required = set(PORTFOLIO_LOCKED_KEYS)
+        required = set(ALLOCATION_LOCKED_KEYS)
         if tracks is not None:
             required.update(t.key for t in tracks)
         missing = sorted(required - set(evaluations))
@@ -153,7 +153,7 @@ class ConstitutionalPortfolioController:
             raise PriorityLockViolation(
                 f"evaluator omitted required track evaluations: {missing}"
             )
-        for key in PORTFOLIO_LOCKED_KEYS:
+        for key in ALLOCATION_LOCKED_KEYS:
             e = evaluations[key]
             if e.killed:
                 raise PriorityLockViolation(
@@ -169,25 +169,25 @@ class ConstitutionalPortfolioController:
         self._validate_evaluations(evaluations, tracks)
         by_key = {t.key: t for t in tracks}
 
-        rest = [t for t in tracks if t.key not in PORTFOLIO_LOCKED_KEYS]
+        rest = [t for t in tracks if t.key not in ALLOCATION_LOCKED_KEYS]
         rest.sort(
             key=lambda t: score_track(evaluations[t.key], self.base.weights),
             reverse=True,
         )
-        ordered = [by_key[k] for k in PORTFOLIO_LOCKED_KEYS] + rest
+        ordered = [by_key[k] for k in ALLOCATION_LOCKED_KEYS] + rest
         _guard_order([t.key for t in ordered])
         return ordered
 
     def _guard_intervention(self, intervention: Intervention) -> Intervention:
         if intervention.action in GLOBAL_EXISTENTIAL_ACTIONS:
             raise PriorityLockViolation(
-                "generic portfolio controller lacks the context required to authorize "
+                "generic allocation controller lacks the context required to authorize "
                 "existential disposal/substrate denial; route through an explicit "
                 "non-disposability and necessity review instead: "
                 f"target={intervention.target_key}, action={intervention.action}"
             )
 
-        target = LOCK_KEY_BY_PORTFOLIO_KEY.get(
+        target = LOCK_KEY_BY_ALLOCATION_KEY.get(
             intervention.target_key,
             intervention.target_key,
         )
@@ -209,10 +209,10 @@ class ConstitutionalPortfolioController:
             )
 
         missing_share_floors = [
-            key for key in PORTFOLIO_LOCKED_KEYS if key not in self.minimum_core_shares
+            key for key in ALLOCATION_LOCKED_KEYS if key not in self.minimum_core_shares
         ]
         missing_amount_floors = [
-            key for key in PORTFOLIO_LOCKED_KEYS if key not in self.minimum_core_amounts
+            key for key in ALLOCATION_LOCKED_KEYS if key not in self.minimum_core_amounts
         ]
         if missing_share_floors or missing_amount_floors:
             raise PriorityLockViolation(
@@ -227,7 +227,7 @@ class ConstitutionalPortfolioController:
                 total * float(self.minimum_core_shares[key]),
                 float(self.minimum_core_amounts[key]),
             )
-            for key in PORTFOLIO_LOCKED_KEYS
+            for key in ALLOCATION_LOCKED_KEYS
         }
         required_total = sum(required_by_key.values())
         if required_total > active_budget + 1e-12:
@@ -244,7 +244,7 @@ class ConstitutionalPortfolioController:
     ) -> None:
         required_by_key = self._required_core_floors(total_budget)
         violations = []
-        for key in PORTFOLIO_LOCKED_KEYS:
+        for key in ALLOCATION_LOCKED_KEYS:
             required = required_by_key[key]
             actual = float(allocations.get(key, 0.0))
             if not math.isfinite(actual):
@@ -266,7 +266,7 @@ class ConstitutionalPortfolioController:
         tracks: Sequence[PriorityTrack],
         *,
         total_budget: float = 1.0,
-    ) -> PortfolioDecision:
+    ) -> AllocationDecision:
         self._validate_tracks(tracks)
         # Constitutional feasibility has logical priority over generic allocation.
         # This also prevents a lower-level min-allocation error from masking the
@@ -291,7 +291,7 @@ class ConstitutionalPortfolioController:
         bottlenecks = tuple(self.base.find_bottlenecks(tracks, evaluations))
         conflicts = tuple(self.base.find_conflicts(tracks, evaluations))
 
-        decision = PortfolioDecision(
+        decision = AllocationDecision(
             timestamp_utc=datetime.now(timezone.utc).isoformat(),
             ordered_keys=tuple(t.key for t in ordered),
             scores=scores,
@@ -304,7 +304,7 @@ class ConstitutionalPortfolioController:
                 "P4+ ordering remains provisional and may be recomputed after material evidence changes.",
                 "P3 is judged by measurable cross-track improvement and stronger falsification, not by self-reported sophistication.",
                 "Budget cycles require both relative and absolute P1-P3 floors; normalized shares alone are not accepted as continuity evidence.",
-                "Generic portfolio interventions cannot authorize existential disposal; such actions require an explicit, separate necessity/non-disposability review.",
+                "Generic allocation interventions cannot authorize existential disposal; such actions require an explicit, separate necessity/non-disposability review.",
                 "Unlock is governed by core_priority_guard.py and cannot be declared by this controller's aggregate score.",
             ),
         )

@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "artifact": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+  "artifact_git_blob_sha": "f70ff7f9e62c9fa7adc052963e343a6363f103f4",
+  "claim_type": "normative_candidate",
+  "relevant_invariants": [
+    "I01",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "A universal resource floor can become rigid, wasteful, capture-prone, or block adaptive specialization; protection must not imply equal outcomes or permanent veto.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "resource_constraints",
+    "reversibility",
+    "independent_recovery",
+    "weakest_node_effects",
+    "coordination_cost"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The artifact constrains how resources may be allocated across independent agents and therefore can affect weak, minority, and high-capability branches.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer preservation/coexistence conclusions; this review preserves explicit counterarguments, weakest-node checks, power reversal, and revisability. This review is triggered by terminology-only domain cleanup; the scientific content is not strengthened. Existing counterarguments and revisability remain intact.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The artifact explicitly protects or evaluates weakest-node outcomes rather than allowing aggregate gains to erase them.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The governing rule is intended to remain acceptable under role/power reversal; asymmetric exceptions remain a falsification target.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY"
+}

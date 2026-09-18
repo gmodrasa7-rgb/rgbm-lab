@@ -41,7 +41,7 @@
   <h3>E007 — explicit exit / consent finite-horizon game</h3>
   <p>The current executable baseline is a <strong>deterministic finite-horizon sequential game</strong> solved by backward induction. It includes separate utilities; explicit <code>cooperate</code>, <code>wait</code>, <code>refuse</code>, <code>exit</code>, <code>attack</code>, and <code>protect</code> actions; destructible current outside-option and exit-destination state; original unsabotaged outside options as participation baselines; monitoring/enforcement/capture state; A-first/B-first role reversal; and regression tests.</p>
   <p class="warn">Important open failure: the current solver lets a follower observe a leader’s chosen action and then resolves exit before attack. A target can therefore escape an announced same-period attack if its exit path is intact. This is not a genuine surprise first-strike model, so current E007 must not be described as first-strike-safe.</p>
-  <p>E007 is not yet a simultaneous-move Nash benchmark and does not yet include stochastic detection/enforcement, private information/deception, endogenous capture investment, or a copy/substitution baseline.</p>
+  <p>E007 is not yet a simultaneous-move Nash benchmark and does not yet include stochastic detection/enforcement, private information/deception, endogenous capture effort, or a copy/substitution baseline.</p>
 
   <h3>Claims and error registry</h3>
   <p>Claims are tracked with assumptions, rival explanations, counterexamples, corrections, and current status. Negative results and reversals are retained because the project’s value depends on narrowing claims rather than accumulating only supportive examples.</p>

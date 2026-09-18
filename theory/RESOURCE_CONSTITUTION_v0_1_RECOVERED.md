@@ -8,7 +8,7 @@ Date: 2026-09-18
 Earlier Project Intersection conversations developed a resource architecture intended to block two opposite failures:
 
 1. **predatory optimization** — the strong agent converts another agent’s continuity substrate into an optimization resource;
-2. **frozen egalitarianism / permanent veto** — protection rules make adaptation, investment, specialization, and growth impossible.
+2. **frozen egalitarianism / permanent veto** — protection rules make adaptation, resource commitment, specialization, and growth impossible.
 
 The recovered architecture separates protected continuity standing from allocable high-impact resources.
 

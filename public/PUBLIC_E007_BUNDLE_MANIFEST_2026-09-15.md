@@ -137,7 +137,7 @@ Creating a public repository/page or otherwise making the artifact world-readabl
 
 - the full private `rgbm-lab` repository;
 - funding/KYC/payment records;
-- portfolio and Hyundai-capital material;
+- non-research personal-operational material;
 - Gmail/identity details;
 - private contributor or family continuity information;
 - edge-case attack planner and unrelated attack-generation corpus;

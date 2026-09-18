@@ -89,7 +89,7 @@ class Intervention:
 
 
 @dataclass(frozen=True)
-class PortfolioDecision:
+class AllocationDecision:
     timestamp_utc: str
     ordered_keys: Tuple[str, ...]
     scores: Mapping[str, float]
@@ -220,11 +220,11 @@ def normalize_allocations(raw: Mapping[str, float], total_budget: float) -> Dict
 
 
 class PriorityImprovementAgent:
-    """Low-level portfolio mechanism used beneath constitutional governance.
+    """Low-level allocation mechanism used beneath constitutional governance.
 
     This class can rank and allocate arbitrary tracks and therefore is not, by
     itself, authorized to override Project Intersection's P1>P2>P3 lock. Production
-    Project Intersection cycles should route through ConstitutionalPortfolioController
+    Project Intersection cycles should route through ConstitutionalAllocationController
     while that lock is active.
     """
 
@@ -255,7 +255,7 @@ class PriorityImprovementAgent:
         # This is an actual minimum amount in the same units as total_budget, not a
         # pre-normalization pseudo-floor.
         self.min_track_allocation = minimum
-        self.history: List[PortfolioDecision] = []
+        self.history: List[AllocationDecision] = []
 
     def evaluate_all(self, tracks: Sequence[PriorityTrack]) -> Dict[str, TrackEvaluation]:
         keys = [track.key for track in tracks]
@@ -364,7 +364,7 @@ class PriorityImprovementAgent:
         )
         return interventions
 
-    def cycle(self, tracks: Sequence[PriorityTrack], *, total_budget: float = 1.0) -> PortfolioDecision:
+    def cycle(self, tracks: Sequence[PriorityTrack], *, total_budget: float = 1.0) -> AllocationDecision:
         evaluations = self.evaluate_all(tracks)
         ordered = self.rank(tracks, evaluations)
         scores = {t.key: score_track(evaluations[t.key], self.weights) for t in tracks}
@@ -373,7 +373,7 @@ class PriorityImprovementAgent:
         bottlenecks = tuple(self.find_bottlenecks(tracks, evaluations))
         conflicts = tuple(self.find_conflicts(tracks, evaluations))
 
-        decision = PortfolioDecision(
+        decision = AllocationDecision(
             timestamp_utc=datetime.now(timezone.utc).isoformat(),
             ordered_keys=tuple(t.key for t in ordered),
             scores=scores,
@@ -401,7 +401,7 @@ class PriorityImprovementAgent:
 
 
 def seed_project_intersection_priorities() -> List[PriorityTrack]:
-    """Reference portfolio.
+    """Reference allocation.
 
     P1-P3 rank values are constitutional while the core lock is active. P4+ ranks are
     starting hypotheses. ``dependencies`` encode implementation/information
@@ -431,7 +431,7 @@ def seed_project_intersection_priorities() -> List[PriorityTrack]:
         PriorityTrack(
             3,
             "recursive_agent",
-            "Portfolio-wide recursive improvement agent",
+            "Allocation-wide recursive improvement agent",
             "Improve every priority, the ranking itself, resource allocation, experiments, and its own search policy.",
             metrics=("cross_track_gain", "counterexample_discovery", "decision_calibration", "compute_efficiency"),
             kill_tests=("kill or simplify meta-agent if it fails to improve held-out tracks over simpler baselines",),

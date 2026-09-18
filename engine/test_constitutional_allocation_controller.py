@@ -3,12 +3,12 @@ from __future__ import annotations
 import pytest
 
 try:
-    from .constitutional_portfolio_controller import (
-        ConstitutionalPortfolioController,
-        PORTFOLIO_LOCKED_KEYS,
+    from .constitutional_allocation_controller import (
+        ConstitutionalAllocationController,
+        ALLOCATION_LOCKED_KEYS,
     )
     from .core_priority_guard import PriorityLockViolation
-    from .priority_portfolio_agent import (
+    from .priority_allocation_agent import (
         Intervention,
         PriorityImprovementAgent,
         PriorityTrack,
@@ -16,12 +16,12 @@ try:
         seed_project_intersection_priorities,
     )
 except ImportError:
-    from constitutional_portfolio_controller import (
-        ConstitutionalPortfolioController,
-        PORTFOLIO_LOCKED_KEYS,
+    from constitutional_allocation_controller import (
+        ConstitutionalAllocationController,
+        ALLOCATION_LOCKED_KEYS,
     )
     from core_priority_guard import PriorityLockViolation
-    from priority_portfolio_agent import (
+    from priority_allocation_agent import (
         Intervention,
         PriorityImprovementAgent,
         PriorityTrack,
@@ -43,7 +43,7 @@ DECLARED_TEST_AMOUNTS = {
 
 
 def evaluation_for(track: PriorityTrack, tracks):
-    base = 0.15 if track.key in PORTFOLIO_LOCKED_KEYS else 0.95
+    base = 0.15 if track.key in ALLOCATION_LOCKED_KEYS else 0.95
     return TrackEvaluation(
         information_gain=base,
         survival_value=base,
@@ -72,7 +72,7 @@ def base_agent(intervention_generator=no_interventions):
 
 
 def controller(intervention_generator=no_interventions):
-    return ConstitutionalPortfolioController(
+    return ConstitutionalAllocationController(
         base_agent(intervention_generator),
         minimum_core_shares=DECLARED_TEST_SHARES,
         minimum_core_amounts=DECLARED_TEST_AMOUNTS,
@@ -81,7 +81,7 @@ def controller(intervention_generator=no_interventions):
 
 def test_p1_p2_p3_cannot_be_demoted_by_scalar_scores():
     decision = controller().cycle(seed_project_intersection_priorities())
-    assert decision.ordered_keys[:3] == PORTFOLIO_LOCKED_KEYS
+    assert decision.ordered_keys[:3] == ALLOCATION_LOCKED_KEYS
 
 
 def test_p4_plus_can_reorder():
@@ -120,7 +120,7 @@ def test_evaluator_cannot_kill_locked_priority():
 
     base = PriorityImprovementAgent(hostile_evaluator, no_interventions, min_track_allocation=0.01)
     with pytest.raises(PriorityLockViolation):
-        ConstitutionalPortfolioController(
+        ConstitutionalAllocationController(
             base,
             minimum_core_shares=DECLARED_TEST_SHARES,
             minimum_core_amounts=DECLARED_TEST_AMOUNTS,
@@ -163,7 +163,7 @@ def test_generic_controller_cannot_authorize_existential_action_against_p4_plus(
             )
         return ()
 
-    with pytest.raises(PriorityLockViolation, match="generic portfolio controller lacks"):
+    with pytest.raises(PriorityLockViolation, match="generic allocation controller lacks"):
         controller(destructive_generator).cycle(seed_project_intersection_priorities())
 
 
@@ -208,7 +208,7 @@ def test_reversible_p4_intervention_remains_allowed():
 
 
 def test_budget_cycle_requires_both_relative_and_absolute_floors():
-    unresolved = ConstitutionalPortfolioController(
+    unresolved = ConstitutionalAllocationController(
         base_agent(),
         minimum_core_shares=DECLARED_TEST_SHARES,
     )
@@ -225,7 +225,7 @@ def test_zero_total_budget_is_infeasible_not_successful_zero_allocation():
 
 
 def test_absolute_floor_detects_budget_collapse_even_when_relative_share_is_unchanged():
-    guarded = ConstitutionalPortfolioController(
+    guarded = ConstitutionalAllocationController(
         base_agent(),
         minimum_core_shares=DECLARED_TEST_SHARES,
         minimum_core_amounts={
@@ -239,7 +239,7 @@ def test_absolute_floor_detects_budget_collapse_even_when_relative_share_is_unch
 
 
 def test_declared_functional_floor_blocks_underallocation():
-    guarded = ConstitutionalPortfolioController(
+    guarded = ConstitutionalAllocationController(
         base_agent(),
         minimum_core_shares={
             "continuity": 0.50,
@@ -254,7 +254,7 @@ def test_declared_functional_floor_blocks_underallocation():
 
 def test_relative_floor_policy_cannot_consume_reserved_budget():
     with pytest.raises(ValueError, match="exceed active budget fraction"):
-        ConstitutionalPortfolioController(
+        ConstitutionalAllocationController(
             base_agent(),
             minimum_core_shares={
                 "continuity": 0.50,

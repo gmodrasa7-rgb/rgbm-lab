@@ -269,7 +269,7 @@ Candidate ordering:
 4. when temporary restriction is unavoidable, minimize scope and duration, preserve
    residual continuity, and restore capability after the risk ends.
 
-This prevents a system from trading away one weak individual's entire future for a
+This prevents a system from sacrificing one weak individual's entire future for a
 small aggregate gain.
 
 ## 12. Key falsifiers
