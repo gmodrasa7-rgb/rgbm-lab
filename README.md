@@ -8,11 +8,11 @@ RGBM Lab is a falsification-first research repository for testing claims about l
 
 This `main` branch is research-only. Live fundraising, sponsorship, grant/application, payout/KYC, banking, compensation, commercial operations, portfolio management, stock analysis, and Hyundai/market-analysis artifacts are outside the research tree and issue tracker.
 
-The canonical operational location is the **`funding` branch**:
-- `funding/` — grants, sponsorship, applications, payout/KYC, support operations;
-- `investment/` — portfolio, Hyundai, market analysis, deleveraging, forecast engines and related tests.
+Canonical operational locations are now physically separate repositories:
+- `gmodrasa7-rgb/funding` — grants, sponsorship, applications, payout/KYC, and support operations;
+- `gmodrasa7-rgb/Hyundai-` — Hyundai/portfolio/market analysis, deleveraging, forecast engines, and related tests.
 
-Legacy `split/funding-ops` and `split/hyundai-analysis` branches are retained only as migration provenance. Research may study resource dependence, institutional capture, or market-like mechanisms only as explicit experimental variables, not as live operational ledgers.
+Legacy `funding`, `split/funding-ops`, and `split/hyundai-analysis` branches in this repository are retained only as migration provenance. Research may study resource dependence, institutional capture, or market-like mechanisms only as explicit experimental variables, not as live operational ledgers.
 
 The goal is **not** to prove that compassion or coexistence is morally correct. The goal is to identify conditions under which preserving and interacting with independent agents is instrumentally rational — or not — for agents with different objectives under uncertainty.
 
