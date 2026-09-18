@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "description": "Example only. Do not store API keys here.",
+  "generator": {
+    "node_id": "generator-openai",
+    "command": ["python", "adapters/provider_adapter.py", "--provider", "openai"]
+  },
+  "critics": [
+    {
+      "node_id": "critic-provider-a",
+      "command": ["python", "adapters/provider_adapter.py", "--provider", "provider-a"]
+    },
+    {
+      "node_id": "critic-provider-b",
+      "command": ["python", "adapters/provider_adapter.py", "--provider", "provider-b"]
+    }
+  ],
+  "judge": {
+    "node_id": "judge-independent",
+    "command": ["python", "adapters/provider_adapter.py", "--provider", "independent-judge"]
+  },
+  "security": {
+    "store_secrets_in_repo": false,
+    "require_distinct_node_ids": true,
+    "hard_gate_final_authority": true
+  }
+}
