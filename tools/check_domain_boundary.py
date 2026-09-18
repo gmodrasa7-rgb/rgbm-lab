@@ -106,8 +106,29 @@ def secret_violations(paths: list[str]) -> list[str]:
     return bad
 
 
+
+def manifest_violations() -> list[str]:
+    manifest_path = Path("DOMAIN_MANIFEST.json")
+    if not manifest_path.is_file():
+        return ["DOMAIN_MANIFEST.json is missing"]
+    try:
+        import json
+        data = json.loads(manifest_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return [f"DOMAIN_MANIFEST.json is invalid: {exc}"]
+    bad: list[str] = []
+    if data.get("schema_version") != "1.0":
+        bad.append("DOMAIN_MANIFEST.json: unsupported schema_version")
+    if data.get("repository") != "gmodrasa7-rgb/rgbm-lab":
+        bad.append("DOMAIN_MANIFEST.json: repository identity mismatch")
+    if data.get("canonical_role") != "research":
+        bad.append("DOMAIN_MANIFEST.json: canonical_role mismatch")
+    if data.get("canonical") is not True:
+        bad.append("DOMAIN_MANIFEST.json: canonical must be true")
+    return bad
+
 def violations(paths: list[str]) -> list[str]:
-    return sorted(set(path_violations(paths) + content_violations(paths) + secret_violations(paths)))
+    return sorted(set(path_violations(paths) + content_violations(paths) + secret_violations(paths) + manifest_violations()))
 
 
 def main() -> None:
