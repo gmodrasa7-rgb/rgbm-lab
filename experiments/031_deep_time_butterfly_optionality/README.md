@@ -1,6 +1,6 @@
 # E031 — Deep-Time Butterfly Optionality
 
-Status: **preregistered design / unexecuted**
+Status: **synthetic deep-time option benchmark implemented; no empirical/external validation**
 
 ## Question
 
@@ -123,3 +123,17 @@ a hypothetical future genius descendant.
 
 It would show only that under deep uncertainty and irreversible branch loss, current
 productivity can be an insufficient statistic for future causal option value.
+
+
+## 2026-09-18 implementation
+
+- `e031_deep_time_optionality.py` implements anonymous causal branches over horizons up to 200 generations.
+- Current productivity and latent future propensity have configurable predictability.
+- P0 present-value cull, P1 bare continuity, P2 abundant sovereignty, P3 cull + central simulation, and P4 patron-dependent abundance are compared.
+- Rare future values are heavy-tailed by construction but configurable.
+- Central-simulation fidelity can weaken the independence argument.
+- High abundance cost can make P2 net-worse even when gross future-function value is higher.
+- Patron shutdown hazard can destroy long-horizon option value.
+- No named historical person or unique-ancestor assumption is encoded.
+
+Passing tests establish only that these reversals are represented honestly in the toy model.
