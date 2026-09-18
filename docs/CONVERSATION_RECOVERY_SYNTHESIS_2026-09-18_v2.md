@@ -15,7 +15,7 @@ It does **not** promote recalled ideas to truth. Recovered items enter one of fi
 - **LONG-HORIZON** — potentially useful but currently weakly operationalized;
 - **NARROW/HOLD** — preserve as provenance without using it as current evidence.
 
-Investment, stock-market, fundraising execution, banking/KYC, health, and unrelated personal-operational material are excluded.
+Unrelated personal and operational material is excluded from the research corpus.
 
 ## Main research question recovered from the full conversation line
 
