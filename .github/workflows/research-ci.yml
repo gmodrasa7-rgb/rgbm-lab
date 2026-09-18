@@ -12,7 +12,7 @@ on:
       - "edge_cases/**"
       - "tests/**"
       - "tools/**"
-      - "capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
+      - "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
       - ".github/workflows/research-ci.yml"
   pull_request:
     paths:
@@ -24,7 +24,7 @@ on:
       - "edge_cases/**"
       - "tests/**"
       - "tools/**"
-      - "capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
+      - "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
       - ".github/workflows/research-ci.yml"
   workflow_dispatch:
 
