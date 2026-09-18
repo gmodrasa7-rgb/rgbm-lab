@@ -51,7 +51,7 @@ Useful as a routing hint and convenience layer only. Never make it the sole sour
 
 ## 3. Platform and plugin routing
 
-As of 2026-09-15 the connected working stack includes GitHub, Google Drive, Notion, Slack, Gmail, Firecrawl, Longbridge, and Public Equity Investing. Use each for a distinct job rather than copying everything everywhere.
+As of 2026-09-15 the connected research stack includes GitHub, Google Drive, Notion, Slack, Gmail, and Firecrawl. Use each for a distinct research job rather than copying everything everywhere.
 
 | Surface | Primary role | Durable material |
 |---|---|---|
