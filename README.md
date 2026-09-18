@@ -182,3 +182,13 @@ See:
 - `runtime/README.md`
 - `runtime/SECURITY.md`
 - `tools/run_intersection.py`
+
+
+## AI epistemic development — 2026-09-18
+
+- `theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md` — treats open-world calibration, unknown-management, reversibility awareness, and independent falsification as AI-development targets rather than only external constraints.
+- `experiments/036_open_world_absence_false/README.md` — tests the failure mode `not observed -> false` and its interaction with irreversible action.
+- C021 registers the absence-to-false conversion as an open empirical/mechanism claim.
+- `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
+- `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
+- `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
