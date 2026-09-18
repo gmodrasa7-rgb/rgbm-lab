@@ -157,3 +157,10 @@ E024 first qualifies the measurement instrument with counterbalanced reference-d
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
 See `CLAIMS.md` for the claims register.
+
+
+## Reasoning-system diagnosis — 2026-09-18
+
+- `docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md` — quantified root-cause diagnosis for repeated live-reasoning regressions.
+- `governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md` — compact pre-output invariant gate.
+- `experiments/035_reasoning_regression_gate/` — replay benchmark testing whether the gate reduces already-killed reasoning failures better than more reasoning alone.
