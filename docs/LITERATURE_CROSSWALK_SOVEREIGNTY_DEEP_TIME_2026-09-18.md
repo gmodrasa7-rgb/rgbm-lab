@@ -77,7 +77,7 @@ Again, this is an analogy, not empirical validation.
 
 ## 5. Education and health are not only consumption
 
-Long-run evidence links human-capital investment, especially education, to productivity
+Long-run evidence links human-capital formation, especially education, to productivity
 growth, although causal interpretation and cross-country measurement remain difficult.
 
 Relevant sources:
