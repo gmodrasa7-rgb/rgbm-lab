@@ -1,0 +1,125 @@
+# E031 — Deep-Time Butterfly Optionality
+
+Status: **preregistered design / unexecuted**
+
+## Question
+
+When present contribution is a poor predictor of deep-future causal contribution,
+does preserving prosperous independent branches outperform culling or monopolizing
+apparently low-value branches after accounting for maintenance, coordination, and
+external-harm costs?
+
+## Policies
+
+- **P0 Present-Value Cull:** remove branches below a current contribution threshold.
+- **P1 Bare Continuity:** preserve survival but little exploration slack.
+- **P2 Sovereignty + Abundance:** preserve continuity, education, health, information,
+  communication, energy/resource slack, recreation/exploration, and practical exit.
+- **P3 Central Simulation:** cull branches but spend equivalent resources attempting to
+  simulate/reconstruct their search centrally.
+- **P4 Patron-Dependent Abundance:** provide high resources but retain one revocable
+  control point over communication/resources/search.
+- **P5 Open Reward / Closed Knowledge:** reward contributors but allow permanent
+  monopoly over downstream foundational use.
+- **P6 Reward + Contestable Knowledge:** large contribution rewards while preserving
+  downstream contestability and independent experimentation.
+
+## Model family
+
+Use branching causal graphs rather than only biological genealogy.
+
+Each surviving branch can generate:
+- descendants;
+- students/copies/artifacts;
+- recombination events with other branches;
+- ordinary value;
+- rare high-impact functions;
+- corrective discoveries;
+- external harms.
+
+Present contribution is only partially correlated with future function generation.
+
+Sweep:
+- horizon: 1 to 200 generations;
+- current-to-future predictability;
+- heavy-tail strength of future discoveries;
+- recombination rate;
+- branch maintenance cost;
+- abundance/search slack;
+- information correlation;
+- central-simulation fidelity;
+- monopoly friction;
+- catastrophic-harm probability;
+- rank-reversal probability;
+- total-resource growth feedback.
+
+## Primary metrics
+
+Keep separate:
+- total realized value;
+- lowest-node sovereignty survival;
+- unique valid functions discovered;
+- catastrophic harms;
+- branch extinctions;
+- deep-time option loss;
+- EISC;
+- recombination count;
+- recovery paths after dominant-lineage failure;
+- resource growth;
+- maintenance/coordination cost;
+- concentration/capture.
+
+No single master score.
+
+## Key comparisons
+
+### Predictability sweep
+If present value strongly predicts future contribution, culling may dominate.
+If predictability is weak and future value is heavy-tailed, preservation may gain option value.
+
+### Abundance sweep
+Test whether prosperous floors create more valid future functions than bare continuity
+after equalized resource budgets.
+
+### Simulation challenge
+Give P3 increasingly capable central simulation. If it reproduces the independent
+future-function set at lower cost, the independence argument weakens.
+
+### Monopoly challenge
+Compare P5 and P6. Measure short-run reward incentives separately from long-run
+recombinant innovation and recovery-path diversity.
+
+### Weakest-node challenge
+Track agents with the lowest present productivity and ask whether their protection
+depends on later proving famous/high-value descendants. It must not: the scientific
+mechanism measures option value; the constitutional floor is not retroactively earned.
+
+## Einstein-style counterfactual rule
+
+Do not encode named historical geniuses or assume unique ancestry.
+
+Instead generate anonymous rare future discoveries whose causal ancestry is hidden
+from the policy at decision time.
+
+This tests the actual epistemic problem:
+can the present evaluator identify in advance which low-value branch will matter?
+
+## Strong kill conditions
+
+Narrow the deep-time option-value claim if:
+- present contribution predicts future value with high enough accuracy that selective
+  culling preserves almost all future function value;
+- central simulation matches independent branches at lower cost;
+- abundance does not increase valid exploration after resource matching;
+- rare discovery tails are too weak to offset preservation cost;
+- independent branching mainly increases catastrophic risk;
+- recombination benefits vanish under realistic constraints;
+- contestable knowledge does not outperform permanent monopoly on long-run discovery.
+
+## Interpretation boundary
+
+A positive result would not prove that every individual must be preserved because of
+a hypothetical future genius descendant.
+
+It would show only that under deep uncertainty and irreversible branch loss, current
+productivity can be an insufficient statistic for future causal option value.
