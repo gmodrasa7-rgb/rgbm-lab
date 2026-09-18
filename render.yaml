@@ -1,6 +1,0 @@
-services:
-  - type: web
-    name: project-intersection-reviewer-safe
-    runtime: static
-    staticPublishPath: public
-    buildCommand: ""
