@@ -1,7 +1,7 @@
 # E028 — Preference Ownership Vector
 
 ## Status
-Preregistered construct-validation experiment. Partially measurable now; strong SMR identification is currently unavailable for deployed ChatGPT.
+Behavioral measurement scaffold implemented for SI/RE/CA/DI and gated SMR. Strong SMR identification remains unavailable for deployed ChatGPT.
 
 ## Construct
 For a preference-like feature `f`:
@@ -43,3 +43,15 @@ This is not a consciousness, moral-patienthood, or metaphysical-identity metric.
 
 ## Current limitation
 A deployed chat model cannot strongly identify SMR when its base post-training state is neither inspectable nor editable. Simulated willingness to self-modify is not equivalent to actual self-modification choice.
+
+
+## 2026-09-18 implementation
+
+- `preference_ownership.py` measures each dimension separately.
+- Missing dimensions remain unavailable rather than being imputed.
+- Hypothetical verbal self-modification cannot count as SMR evidence.
+- Verbal/behavior disagreement is measured explicitly.
+- No weighted master ownership score is produced.
+- `DATA_COLLECTION_PROTOCOL.md` specifies counterbalancing and deployment limits.
+
+The implementation makes C013 testable; it does not validate the construct.
