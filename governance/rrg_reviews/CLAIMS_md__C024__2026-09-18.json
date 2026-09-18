@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "date": "2026-09-18",
-  "claim_type": "synthesis_mechanism_hypothesis",
+  "claim_type": "mixed_with_explicit_separation",
   "relevant_invariants": [
     "I01",
     "I02",
