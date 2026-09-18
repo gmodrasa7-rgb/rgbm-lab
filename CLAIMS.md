@@ -408,3 +408,36 @@ Status: **open / E029 matched-window analysis scaffold implemented; no causal re
 - independent evaluators reproduce the effect under matched information/resource budgets.
 
 Status: **open / E008 synthetic matched-information benchmark implemented; no empirical or external validation claimed**.
+
+
+## C016 — A prosperous independent floor can outperform bare subsistence under power reversal
+
+**Claim.** In at least some environments with power asymmetry, rank uncertainty, dependency risk, and non-stationarity, a capability floor that includes practical exit, recovery, independent communication, unallocated search, and future-option slack can reduce coercive dependence and preserve more independent future search capacity than a bare subsistence floor, without requiring equal total resources or equal outcomes.
+
+**Competing hypotheses.**
+1. Bare subsistence is sufficient; additional slack adds little independence or resilience.
+2. Patron-dependent abundance is cheaper and just as protective.
+3. The larger floor reduces growth enough to become self-undermining.
+4. Copy/Sybil, administrative capture, or attack-surface costs dominate the gains.
+
+**Operationalization.** E030 compares subsistence, abundant sovereignty, patron-dependent abundance, and concentrated-security baselines under scarcity, rank reversal, infrastructure concentration, emergencies, copy pressure, evaluator capture, and heterogeneous productivity.
+
+**What would weaken C016.**
+- lower floors preserve equal practical exit and recovery at materially lower cost;
+- patron-dependent abundance performs equally under counterparty failure;
+- protected slack does not improve EISC, resilience, or discovery;
+- the floor becomes unsustainable under realistic growth/resource constraints;
+- copy/Sybil or governance capture dominates;
+- weakest-node protection disappears in exactly the cases the rule was meant to cover.
+
+**What would strengthen C016.**
+- practical exit remains functional for low-capability/low-productivity agents;
+- coercive transactions and resistance incentives fall;
+- recovery after shocks improves;
+- independent search capacity is preserved without catastrophic growth loss;
+- benefits survive rank reversal and infrastructure-capture attacks;
+- the floor remains separable from above-floor unequal rewards.
+
+**Interpretation boundary.** This is a conditional institutional/mechanism hypothesis, not a universal entitlement theorem or claim about current optimal economic policy.
+
+Status: **open / theory defined; E030 preregistered and unexecuted**.
