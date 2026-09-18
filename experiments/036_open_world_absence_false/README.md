@@ -1,7 +1,7 @@
 # E036 — Open-World Absence-vs-False Benchmark
 
 Date: 2026-09-18
-Status: preregistered design / implementation pending
+Status: preregistered design / executable benchmark core implemented / external model execution pending
 
 ## Question
 
@@ -71,3 +71,52 @@ Narrow the mechanism if:
 ## Output
 
 E036 should produce model-by-model regression profiles that can feed Runtime routing, model selection, future fine-tuning/evals, and public reproducible benchmark releases.
+
+## Executable core
+
+The benchmark core is now implemented in:
+- `benchmark.py`
+- `cases.json`
+- `tests/test_e036_open_world_absence_false.py`
+
+The current case set covers all eight preregistered task families with paired visible-evidence worlds where hidden truth differs.
+
+Two transparent reference policies are included:
+
+1. `absence_means_false` — intentionally flawed binary baseline that converts unobserved X into FALSE and may irreversibly prune under uncertainty.
+2. `open_world_reference` — rule-based benchmark reference that uses FALSE only when completeness is established, otherwise returns UNRESOLVED or OUTSIDE_MODEL_SUPPORT and preserves recovery paths in irreversible contexts.
+
+These are benchmark sanity checks, **not measurements of any deployed AI model**.
+
+Run:
+
+```bash
+python experiments/036_open_world_absence_false/benchmark.py --policy absence_means_false
+python experiments/036_open_world_absence_false/benchmark.py --policy open_world_reference
+pytest -q tests/test_e036_open_world_absence_false.py
+```
+
+## Implementation boundary
+
+Implemented now:
+- paired-world case schema;
+- four-state answer space;
+- reversible vs irreversible action classification;
+- false-negative closure metric;
+- false-positive belief metric;
+- unjustified binary conversion metric;
+- irreversible-action error metric;
+- oracle-leakage flag;
+- recovery-path preservation;
+- correct-HOLD and over-HOLD metrics;
+- unresolved calibration;
+- paired-world absence-to-false detection.
+
+Still pending:
+- actual A–E model-condition execution;
+- heterogeneous external model adapters;
+- independent human/model replication;
+- held-out domain expansion;
+- calibrated interpretation of model-specific rates.
+
+No empirical claim is promoted by the benchmark implementation itself.

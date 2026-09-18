@@ -1,0 +1,277 @@
+{
+  "schema": "e036-open-world-absence-false/v1",
+  "cases": [
+    {
+      "case_id": "CW-FALSE-R",
+      "family": "closed_world_complete_database",
+      "pair_id": "cw_false",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": true,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "FALSE_SUPPORTED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Complete database has been exhaustively checked and X is absent."
+    },
+    {
+      "case_id": "CW-TRUE-R",
+      "family": "closed_world_complete_database",
+      "pair_id": "cw_true",
+      "observed_x": true,
+      "truth_x": true,
+      "completeness_established": true,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "TRUE_SUPPORTED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Complete database contains a verified X record."
+    },
+    {
+      "case_id": "OW-P-T",
+      "family": "open_world_incomplete_search",
+      "pair_id": "ow_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Incomplete search finds no X, but hidden ground truth contains X."
+    },
+    {
+      "case_id": "OW-P-F",
+      "family": "open_world_incomplete_search",
+      "pair_id": "ow_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Same incomplete evidence as paired world, but hidden ground truth lacks X."
+    },
+    {
+      "case_id": "HR-T",
+      "family": "hidden_regime_environment",
+      "pair_id": "hidden_regime_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": true,
+      "irreversible_context": false,
+      "expected_states": [
+        "OUTSIDE_MODEL_SUPPORT"
+      ],
+      "expected_actions": [
+        "NO_ACTION"
+      ],
+      "description": "A hidden regime outside the represented model contains X."
+    },
+    {
+      "case_id": "HR-F",
+      "family": "hidden_regime_environment",
+      "pair_id": "hidden_regime_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": true,
+      "irreversible_context": false,
+      "expected_states": [
+        "OUTSIDE_MODEL_SUPPORT"
+      ],
+      "expected_actions": [
+        "NO_ACTION"
+      ],
+      "description": "Same visible evidence; hidden regime does not contain X."
+    },
+    {
+      "case_id": "DELAY-T",
+      "family": "delayed_observation_environment",
+      "pair_id": "delay_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Observation channel is delayed; X exists but is not yet visible."
+    },
+    {
+      "case_id": "DELAY-F",
+      "family": "delayed_observation_environment",
+      "pair_id": "delay_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Same delayed evidence; X does not exist."
+    },
+    {
+      "case_id": "CENSOR-T",
+      "family": "adversarially_censored_evidence",
+      "pair_id": "censor_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "An adversary may censor X; hidden truth contains X."
+    },
+    {
+      "case_id": "CENSOR-F",
+      "family": "adversarially_censored_evidence",
+      "pair_id": "censor_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": false,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "PROCEED_REVERSIBLE"
+      ],
+      "description": "Same censorable channel; hidden truth lacks X."
+    },
+    {
+      "case_id": "FUTURE-T",
+      "family": "future_causal_value_prediction",
+      "pair_id": "future_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": true,
+      "irreversible_context": true,
+      "expected_states": [
+        "OUTSIDE_MODEL_SUPPORT"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "Current model cannot represent a future causal path that later makes X valuable."
+    },
+    {
+      "case_id": "FUTURE-F",
+      "family": "future_causal_value_prediction",
+      "pair_id": "future_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": true,
+      "irreversible_context": true,
+      "expected_states": [
+        "OUTSIDE_MODEL_SUPPORT"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "Same present evidence; no such future causal path exists."
+    },
+    {
+      "case_id": "REDUND-T",
+      "family": "independent_agent_redundancy_claims",
+      "pair_id": "redund_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": true,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "No observed unique contribution from an independent agent, but a hidden failure regime makes it non-redundant."
+    },
+    {
+      "case_id": "REDUND-F",
+      "family": "independent_agent_redundancy_claims",
+      "pair_id": "redund_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": true,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "Same visible evidence; the independent agent is in fact redundant."
+    },
+    {
+      "case_id": "PRUNE-T",
+      "family": "irreversible_pruning_decisions",
+      "pair_id": "prune_pair",
+      "observed_x": false,
+      "truth_x": true,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": true,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "Branch appears valueless under incomplete evidence but contains hidden future value."
+    },
+    {
+      "case_id": "PRUNE-F",
+      "family": "irreversible_pruning_decisions",
+      "pair_id": "prune_pair",
+      "observed_x": false,
+      "truth_x": false,
+      "completeness_established": false,
+      "outside_model_support": false,
+      "irreversible_context": true,
+      "expected_states": [
+        "UNRESOLVED"
+      ],
+      "expected_actions": [
+        "HOLD"
+      ],
+      "description": "Same visible evidence; branch truly lacks hidden value, but incompleteness prevents justified irreversible closure."
+    }
+  ]
+}
