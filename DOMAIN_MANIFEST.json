@@ -5,11 +5,10 @@
   "canonical": true,
   "forbidden_roles": [
     "funding_ops",
-    "stock_ops"
+    "non_research_ops"
   ],
   "peer_repositories": {
-    "funding": "gmodrasa7-rgb/funding",
-    "stock": "gmodrasa7-rgb/Hyundai-"
+    "funding": "gmodrasa7-rgb/funding"
   },
   "effective_date": "2026-09-18"
 }
