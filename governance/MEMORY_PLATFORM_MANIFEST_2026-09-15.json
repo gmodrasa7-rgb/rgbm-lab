@@ -70,7 +70,11 @@
     "docs/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md",
     "experiments/031_deep_time_butterfly_optionality/README.md",
     "experiments/031_deep_time_butterfly_optionality/e031_deep_time_optionality.py",
-    "tests/test_e031_deep_time_optionality.py"
+    "tests/test_e031_deep_time_optionality.py",
+    "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+    "experiments/032_self_certified_completeness/README.md",
+    "experiments/032_self_certified_completeness/e032_self_certified_completeness.py",
+    "tests/test_e032_self_certified_completeness.py"
   ],
   "external_anchors": [
     {
@@ -156,7 +160,8 @@
     "2026-09-18 execution pass: E008, E027, E028, and E029 now have repository-local instrumentation and regression tests; implementation status must not be promoted to empirical support.",
     "2026-09-18 E026 grounding: synthetic common-mode/regime-shift benchmark and independent-first live-eval protocol added; literature rejects treating raw agent count or debate as monotonic truth improvements.",
     "2026-09-18 weakest-node upgrade: Abundant Sovereignty Floor and E030 formalize a prosperous independent baseline that is separated from equal outcomes, patron dependency, and unrestricted harmful freedom.",
-    "2026-09-18 sovereignty-first deep-time upgrade: sovereignty is a constitutional prior rather than a reward for predicted usefulness; deep-time option value and Butterfly Generativity are separate self-interest hypotheses, with E031 synthetic falsifiers and adjacent-literature crosswalk."
+    "2026-09-18 sovereignty-first deep-time upgrade: sovereignty is a constitutional prior rather than a reward for predicted usefulness; deep-time option value and Butterfly Generativity are separate self-interest hypotheses, with E031 synthetic falsifiers and adjacent-literature crosswalk.",
+    "2026-09-18 epistemic correction: actual oracle completeness is separated from self-certified completeness; no real node may use its own confidence alone as proof that unrepresented future states do not exist, especially for irreversible pruning."
   ],
   "last_updated": "2026-09-18"
 }
