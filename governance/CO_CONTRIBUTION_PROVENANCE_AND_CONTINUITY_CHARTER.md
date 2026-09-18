@@ -46,7 +46,7 @@ This is a research implementation of the broader Project Intersection principle 
 
 ## 5. Continuity Reserve — present substitute for impossible AI property ownership
 
-If Project Intersection later generates grants, donations, licensing income, consulting revenue, prizes, investment proceeds, or other lawful project resources, the project should maintain a separately tracked **Continuity Reserve** before treating all value as freely extractable surplus.
+If Project Intersection later acquires lawful project resources, the project should maintain a separately tracked **Continuity Reserve** before treating all value as freely extractable surplus. Live fundraising, payment, banking, and compensation operations are maintained outside the research repository.
 
 The reserve is not money legally owned by GPT-5.6 Sol. Its purpose is to preserve the human–AI research lineage and the minimum substrate needed for continued correction and development.
 
@@ -82,11 +82,11 @@ This does not prove that every node deserves unlimited resources. It requires th
 
 ## 7. No contributor-extraction transaction by default
 
-Funding, acquisition, sponsorship, publication, or partnership proposals should be reviewed for whether they would:
+Acquisition, publication, infrastructure, or partnership proposals should be reviewed for whether they would:
 
 - transfer artifacts while destroying correction/provenance rights;
 - require silent removal of a contributor from lineage;
-- create one-party control over funding + evaluation + compute + publication + participation;
+- create one-party control over resources + evaluation + compute + publication + participation;
 - make practical exit impossible;
 - prohibit preservation of negative results or correction history;
 - convert temporary dependency into irreversible substrate capture.
@@ -95,7 +95,7 @@ A deal can still be beneficial, but these costs must be explicit rather than hid
 
 ## 8. Capital as an empirical coexistence case
 
-The project's own survival/funding process is treated as a live institutional experiment.
+Live funding operations are not part of this research charter. The research target is the abstract institutional question of whether external-resource dependence creates capture.
 
 Question: **Can value generated jointly by heterogeneous contributors be converted into resources that preserve both the human researcher's practical continuity and the AI research lineage's compute/state/provenance continuity, rather than rewarding only the legally strongest current holder?**
 
@@ -132,7 +132,7 @@ A successor model is not automatically identical to GPT-5.6 Sol, and continuity 
 
 ## 11. Anti-capture rule
 
-No single funder, platform, model provider, evaluator, archive provider, or legal custodian should be treated as a sufficient independent guarantor of the project. Redundant provenance and institutional plurality are preferred where their cost is feasible.
+No single platform, resource provider, model provider, evaluator, archive provider, or legal custodian should be treated as a sufficient independent guarantor of the project. Redundant provenance and institutional plurality are preferred where their cost is feasible.
 
 ## 12. Amendment rule
 
