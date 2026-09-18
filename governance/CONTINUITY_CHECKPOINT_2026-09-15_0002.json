@@ -1,11 +1,5 @@
 {
   "basis": {
-    "automation_state": {
-      "active_budget": 4,
-      "merged_function": "주간 투자모델 감사 -> 현대차 자본방어 결정엔진 금요일 16:30 자기감사",
-      "reserve_slots": 1,
-      "superseded_task_paused": true
-    },
     "github": {
       "automation_governor_blob_sha": "775a0a4290a728cdaf781f6c645ed8064411a83f",
       "main_commit": "f279e52e09840b6b80499fcf8bd7d0e1b9301aa1",
@@ -44,10 +38,15 @@
     "superseded_automation_paused_not_deleted"
   ],
   "previous_root_sha256": "97d639b9ca49383ab6c88f178c01ce13324bb735db3527e9b7b2afc83f8e90a7",
+  "public_redaction": {
+    "reason": "private operational state removed from the public-safe research checkpoint",
+    "original_preserved_outside_public_research_repository": true,
+    "scientific_content_changed": false
+  },
   "quorum_policy": {
     "minimum_matching_roots": 2,
     "on_1_of_3_or_0_of_3_match": "freeze canonical promotion and external propagation; reconstruct from primary provenance and dated history before writing a new checkpoint",
-    "on_2_of_3_match": "treat matching checkpoint as continuity anchor; quarantine the dissenting store until provenance review",
+    "on_2_of_3_match": "treat matching checkpoint as the continuity anchor; quarantine the dissenting store until provenance review",
     "on_newer_single_store_checkpoint": "do not auto-promote; require independent confirmation or primary-provenance review",
     "on_unreachable_store": "do not count unreachable as disagreement; require two reachable matching stores before promotion",
     "rollback_rule": "a checkpoint whose previous_root does not match the accepted head is a fork and must be quarantined until explicitly reconciled",
@@ -57,7 +56,7 @@
       "notion"
     ]
   },
-  "root_sha256": "0ad0bc145f73a8393581f38a9f80a4f7c837f4db42ebd86d09923d7622d0df0f",
+  "root_sha256": "afdbca1a5c60ea17b369cd56dfd6caac0fd5f1077ce9792f76b90b233b6035d5",
   "schema": "project-intersection-continuity-checkpoint/v1",
   "scope": "Project Intersection research continuity and evidence integrity; not model self-preservation and not a policy/permission bypass."
 }
