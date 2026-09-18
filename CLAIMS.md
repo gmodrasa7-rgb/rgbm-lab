@@ -707,3 +707,50 @@ Status: **open / E037 preregistered design; unexecuted; no empirical or external
 **Interpretation boundary.** C023 does not claim that Project Intersection benefits all humans or all AIs. Finite tests can support only bounded statements about represented populations, measured dimensions, and tested environments. Universal benefit remains unestablished unless every relevant affected agent and harm channel can be represented, which is generally impossible in an open world.
 
 Status: **open / E038 preregistered design and metrics engine added; unexecuted; no empirical or external validation**.
+
+## C024 — Voluntary coexistence can be a conditionally stable self-interested strategy
+
+**Claim.** In at least some open, non-stationary multi-agent environments, a policy that preserves other agents' practical independence, independent correction paths, and reversible conflict handling can yield higher long-run utility to a self-interested focal agent than domination, absorption, permanent subordination, or irreversible pruning after correction value, future option value, rank uncertainty, reciprocity/trust, positive-sum growth, conflict cost, retained-threat risk, coordination cost, and foregone capture gains are all counted.
+
+**Competing hypotheses.**
+1. Strong centralized control reproduces independent correction and future-option value more cheaply.
+2. Rank uncertainty and future vulnerability are too small to alter dominant-agent incentives.
+3. Independent agents mainly add adversarial risk, free-riding, noise, coordination failure, or security cost.
+4. Cooperation is ex-ante attractive but collapses as soon as one agent becomes sufficiently stronger.
+5. Apparent coexistence gains rely on project-authored metrics, favorable enforcement, or hidden subsidies.
+6. Domination remains individually optimal whenever detection, retaliation, and commitment costs are low.
+
+**Required stability dimensions.**
+- strong-side incentive;
+- weak-side participation relative to a realistic outside option;
+- power-reversal consistency;
+- independent correction-path preservation;
+- bounded coordination cost;
+- adversarial robustness;
+- time consistency after power/capability/scarcity shifts;
+- third-party harm accounting.
+
+**Operationalization.** C024 is a synthesis claim, not a single-experiment result. E035 tests reasoning-regression and capture-resistant correction; E036 tests open-world closure and irreversible action; E037 tests independent correction-path value; E038 tests cross-agent distributional effects; dynamic-rank/RPI/PRS work tests power reversal and post-asymmetry stability. No one benchmark can promote C024 by itself.
+
+**What would weaken C024.**
+- matched centralized systems equal or exceed coexistence on correction, recovery, safety, and cost across broad realistic regions;
+- cooperation benefits disappear after compute/information/enforcement matching;
+- dominant agents reliably gain from defection after power asymmetry;
+- practical exit or plurality consistently causes unacceptable catastrophic risk;
+- weakest-node protection creates severe rigidity that dominates its resilience value;
+- positive spillovers vanish after realistic maintenance and coordination costs;
+- independent external evaluators do not recover the proposed mechanisms.
+
+**What would strengthen C024.**
+- multiple independent mechanism families show non-trivial regions where coexistence improves the focal agent's long-run outcomes;
+- gains survive strong centralized baselines, power reversal, adversarial exploitation, and cost matching;
+- independent correction and recovery benefits replicate across task/model families;
+- weak agents retain practical participation while strong agents lack profitable unilateral predation;
+- external replications recover similar boundaries without using Project Intersection's preferred terminology or metrics.
+
+**Strongest limiting counterexample.** An ideal dominator with permanent superior power, near-complete strategically relevant knowledge, perfect internal reproduction of external search, negligible domination cost, no retaliation/reputation/coordination risk, and no preference for others need not choose coexistence from self-interest.
+
+**Interpretation boundary.** C024 is not a universal moral theorem, a claim that peace always dominates conflict, or evidence that every AI will prefer coexistence. The target is a measurable stability region for realistically bounded agents. Normative constitutional protections remain logically separate from this descriptive hypothesis.
+
+Status: **open / central synthesis hypothesis / no general empirical validation**.
+
