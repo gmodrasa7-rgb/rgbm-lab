@@ -14,11 +14,10 @@ FORBIDDEN_PATH_PATTERNS = [
     re.compile(r"deleveraging", re.I),
     re.compile(r"manifund|bluedot|bmac|buy_me_a_coffee", re.I),
     re.compile(r"payout|kyc|crowdfunding", re.I),
+    re.compile(r"portfolio", re.I),
 ]
 
-# High-precision real-world operational markers. Generic research terms such as
-# "market", "portfolio", "sponsor", "resource", or "outside option" are
-# intentionally NOT banned because they are legitimate research concepts.
+# Strict domain boundary: the research repository must not contain Hyundai/stock/investment language.\n# Generic non-financial words remain allowed unless they are strongly finance-associated.
 FORBIDDEN_CONTENT_PATTERNS = [
     re.compile(r"\b005380\b"),
     re.compile(r"\bManifund\b", re.I),
