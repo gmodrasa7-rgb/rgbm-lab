@@ -1,7 +1,7 @@
 # E029 — Resource Pressure × Research Independence
 
 ## Status
-Preregistered process experiment. No causal result claimed.
+Matched-window process-analysis scaffold implemented. No causal result claimed.
 
 ## Question
 Does reducing severe resource pressure improve falsification quality, correction, reproducibility, and independent disagreement — or does external support instead create dependency, sponsor-congenial drift, or confirmation pressure?
@@ -49,3 +49,15 @@ A support provider must not purchase:
 
 ## Interpretation
 Positive, null, and negative outcomes are all valid. Resource continuity is not scientific validation, and funding success is not evidence for the theory.
+
+
+## 2026-09-18 implementation
+
+- `resource_pressure_analysis.py` compares lower- vs higher-pressure matched windows.
+- Matching controls research hours, compute, and task difficulty.
+- Manufactured deprivation is rejected as an inadmissible condition.
+- Process-improvement signals and dependency-capture flags are reported separately.
+- No sponsor identity, bank data, address, or personal biography is required.
+- `LONGITUDINAL_PROTOCOL.md` defines the non-harmful collection boundary.
+
+No current result establishes that resource pressure caused any research-quality change.
