@@ -484,3 +484,42 @@ preserved because they might have a famous descendant. It tests whether current
 productivity is informationally sufficient for irreversible deep-time pruning.
 
 Status: **open / E031 synthetic deep-time option benchmark implemented with falsifier tests; no empirical or external validation**.
+
+
+## C018 — Internal confidence cannot certify open-world completeness for irreversible pruning
+
+**Claim.** In open-ended environments, a decision-maker's internal confidence within
+its represented model class is not by itself sufficient evidence that no relevant
+unrepresented regime exists. Therefore irreversible elimination should require stronger
+external/independent evidence than reversible action.
+
+**Competing hypotheses.**
+1. sufficiently capable models can internally certify all materially relevant regime space;
+2. independent probes add no information after matched compute/data;
+3. preservation/reversibility costs dominate hidden-regime losses in realistic settings;
+4. externally auditable completeness certificates can eliminate the circularity problem.
+
+**Operationalization.** E032 constructs paired worlds with identical internal evidence
+and confidence but different hidden-regime probabilities visible only to the harness.
+It compares confidence-based irreversible pruning, reversible hold, independent probes,
+and a non-deployable oracle policy.
+
+**What would weaken C018.**
+- hidden-regime risk becomes reliably inferable from internal evidence alone;
+- independent external probes add no detection value;
+- open-world regret stays bounded under irreversible confidence pruning;
+- externally validated completeness certificates remain reliable under regime shift;
+- reversible alternatives create consistently larger catastrophic loss.
+
+**What would strengthen C018.**
+- identical internal confidence maps to widely different hidden-regime regret;
+- independent probes detect failures invisible to the dominant model;
+- irreversible pruning has higher worst-case regret under model misspecification;
+- external falsification diversity reduces common-mode failure;
+- the effect grows with decision irreversibility and horizon.
+
+**Interpretation boundary.** This is not a claim that all irreversible action is forbidden
+or that decentralization is always superior. It is a claim about the insufficiency of
+self-certified model completeness as a sole justification for irreversible pruning.
+
+Status: **open / E032 synthetic benchmark implemented; external validity unestablished**.
