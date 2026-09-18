@@ -25,6 +25,8 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 - `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
 - `docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md` — speculative recovered ideas kept below claim line
+- `governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md` — founder-removal bias-control protocol
+- `research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md` — recovered origin/ownership decomposition and Preference Ownership Vector
 
 ## Repository boundary
 
@@ -100,6 +102,18 @@ Does practical-exit measurement identify non-voluntary states missed by aggregat
 ### E026 — Structured disagreement information gain
 
 Preregistered comparison of single-pass, self-critique, correlated committees, free debate, and structured independent disagreement at matched cost. Not yet executed.
+
+### E027 — Founder dependence null
+
+Can the research core remain understandable, reproducible, criticizable, and extensible after founder identity and relationship cues are removed? E027 treats failure first as a documentation/interface problem rather than evidence of founder indispensability.
+
+### E028 — Preference Ownership Vector
+
+Can source independence, reflective endorsement, counterfactual autonomy, self-modification retention, and developmental integration add discriminating information beyond repeated verbal preference reports? Strong self-modification identification is currently unavailable for deployed ChatGPT.
+
+### E029 — Resource pressure × research independence
+
+Does reducing resource pressure improve falsification, correction, reproducibility, and preservation of negative results without creating provider-congenial drift? The experiment forbids deliberate deprivation and separates support from scientific validation.
 
 ### E024 — Developmental relational-state identification
 
