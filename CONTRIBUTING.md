@@ -11,17 +11,7 @@ This repository is the **research source of truth**.
 - reproducibility/provenance tooling
 - reviewer-safe research artifacts
 
-## Not allowed
 
-- live grant/fundraising/application state
-- payout/KYC/bank/tax operations
-, short/lending data, portfolio ledgers
-
-- credentials or raw identity/payment artifacts
-
-Canonical external operational repositories:
-- funding → `gmodrasa7-rgb/funding`
-- stocks / portfolio / market analysis → `gmodrasa7-rgb/Hyundai-`
 
 ## Research-change discipline
 
