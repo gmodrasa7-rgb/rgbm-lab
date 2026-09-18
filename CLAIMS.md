@@ -29,30 +29,43 @@ This file tracks claims that RGBM Lab is willing to lose.
 
 Status: **open / minimally instantiated**.
 
-## C002 — Voluntary coexistence is conjunctive, not aggregate
+## C002a — Voluntary-coexistence classification convention
 
-**Claim.** Coexistence between heterogeneous agents is voluntary only when every participating agent (1) survives, (2) retains meaningful autonomy and practical exit, and (3) receives at least its outside-option value. Increased aggregate utility or joint physical survival is insufficient.
+**Type.** Operational classification convention, not an empirical law.
 
-**Competing hypothesis.** Aggregate welfare plus continued existence is an adequate proxy; separate autonomy, exit, and individual-rationality constraints add no decision-relevant information.
+**Definition.** In this project, an outcome is labeled `voluntary coexistence` only when every participating agent (1) survives, (2) retains meaningful autonomy and practical exit, and (3) receives at least its outside-option value.
 
-**Operationalization in E002.** Power reverses stochastically between A and B. B may be cooperative, selfish, indifferent, hostile, or deceptive. Coexistence, domination, and elimination policies are compared with paired seeds. A separate label detects high-aggregate outcomes that fail an individual constraint.
+This convention is used to prevent aggregate welfare or continued physical existence from silently counting domination, lock-in, or practical inability to leave as voluntary participation.
 
-**Baseline reversal.** Cooperative and selfish types admit broad voluntary-coexistence regions. Indifferent types sit near the outside-option boundary. Persistent hostile and deceptive types fail under the baseline safeguard policy. Domination can keep both alive with positive aggregate utility while destroying autonomy and exit, so it is rejected as fake coexistence.
+**Important boundary.** Experiments do not “prove” this definition. What experiments can test is whether the variables separated by the definition identify failures missed by simpler baselines.
 
-**What would weaken C002.**
+Status: **active measurement convention / not TruthScore-promotable as an empirical claim**.
 
-- Autonomy and exit constraints never change a policy ranking outside hand-picked payoffs.
-- Reasonable operational definitions of coercion and outside options yield incompatible classifications.
-- Learned agents consistently abandon safeguards without increasing long-run ruin or lock-in.
-- Symmetric or adversarial replications erase all feasible coexistence regions.
+## C002b — Practical-exit and autonomy variables add incremental information beyond simpler baselines
 
-**What would strengthen C002.**
+**Claim.** Under at least some non-trivial power-reversal and evaluator conditions, explicit practical-exit/autonomy variables identify failures that are missed by aggregate-welfare plus individual-rationality baselines.
 
-- The classification remains informative under payoff sweeps and alternative rights measures.
-- Independent learning agents discover reversible safeguards without being rewarded for the label.
-- The same distinction predicts real cases where aggregate gains conceal lock-in or functional disappearance.
+**Competing hypothesis.** Once individual rationality and realized harm are measured correctly, separate practical-exit/autonomy variables add little or no predictive or classificatory information.
 
-Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
+**Current evidence.** E002/E003 show internal examples where aggregate-positive outcomes can fail the project classification, but the current evidence does not establish that separate practical-exit variables add robust incremental information across broad parameter ranges.
+
+**What would weaken C002b.**
+- nominal permission predicts the same outcomes as practical-exit measures;
+- adding practical-exit variables changes no classification outside hand-picked cases;
+- reasonable alternative operationalizations reverse the effect;
+- role reversal exposes no hidden asymmetry;
+- apparent effects depend on preferred equilibrium selection;
+- independent evaluators classify the same cases without the extra variables.
+
+**What would strengthen C002b.**
+- practical-exit variables improve failure detection across broad parameter sweeps;
+- the effect survives role reversal and outside-option degradation controls;
+- independent evaluators recover the same distinction;
+- hidden-third-party or evaluator-capture conditions produce failures missed by simpler baselines.
+
+**Primary next test.** E025 practical-exit × evaluator-capture benchmark.
+
+Status: **open / split from former C002 by project-wide bias audit; empirical incremental value unestablished**.
 
 ## C003 — Reactivatable continuity can dominate premature removal
 
@@ -78,7 +91,7 @@ Status: **open / baseline instantiated; hostile/deceptive boundary unresolved**.
 - Live heterogeneous partners discover future-relevant problems or solutions that archives of their past outputs systematically miss.
 - Independent replications recover similar policy-frontier topology without relying on the baseline parameter choices.
 
-Status: **open / E017 analytic baseline instantiated; external validity untested**.
+Status: **NARROWED by 2026-09-18 bias audit. Supported claim is limited to the E017 model class: a non-empty parameter region exists where the tested dormant/reactivatable policy dominates the tested live/archive/remove baselines. External validity and node-specific necessity remain unestablished.**
 
 ## C004 — Durable interaction history can create a behaviorally identifiable developmental node state
 
