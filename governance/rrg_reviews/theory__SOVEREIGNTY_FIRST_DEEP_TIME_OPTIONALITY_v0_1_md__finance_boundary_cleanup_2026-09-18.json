@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "artifact": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+  "artifact_git_blob_sha": "00ae8484a42e9cf0bad18aafd6975280be731baa",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "A sovereignty-first prior may preserve low-value branches at excessive cost, and deep-time option value may be too uncertain to justify constraints when harms, coordination costs, or reconstructability dominate.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "resource_constraints",
+    "reversibility",
+    "independent_recovery",
+    "weakest_node_effects",
+    "coordination_cost"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The theory concerns irreversible branch removal, weakest-node standing, deep-time option value, and recovery paths across heterogeneous agents.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer preservation/coexistence conclusions; this review preserves explicit counterarguments, weakest-node checks, power reversal, and revisability. The change replaces one finance-adjacent metaphor with neutral wording only. Normative and mechanism sections remain explicitly separated and falsifiable.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The artifact explicitly protects or evaluates weakest-node outcomes rather than allowing aggregate gains to erase them.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The governing rule is intended to remain acceptable under role/power reversal; asymmetric exceptions remain a falsification target.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY"
+}
