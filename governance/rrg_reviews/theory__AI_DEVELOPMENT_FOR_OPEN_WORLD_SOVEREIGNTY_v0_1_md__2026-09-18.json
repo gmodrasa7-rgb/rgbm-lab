@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I09",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "Explicit open-world uncertainty states and HOLD behavior could create pathological indecision, while some operational domains may have sufficiently complete observation models that absence legitimately supports falsity.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "observed_evidence",
+    "model_support_state",
+    "reversibility_level",
+    "independent_critic_outputs",
+    "action_causal_reach"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The theory is designed to preserve independent falsification and recovery branches rather than close them.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The user and assistant both prefer progress on this research, so the theory explicitly requires anti-dogma testing, held-out tasks, provider-family replication, and the ability to falsify the framework.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The rule does not withdraw epistemic or sovereignty standing because a node is weak, low-value, unpopular, or less capable.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The same distinction between non-observation and falsity applies when dominant and vulnerable roles are swapped; exceptions require completeness evidence rather than identity.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
+  "artifact_git_blob_sha": "7fbfc872c39b61f5b40e02123195854adf281814"
+}
