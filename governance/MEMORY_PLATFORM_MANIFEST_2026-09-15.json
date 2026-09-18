@@ -102,7 +102,12 @@
     "runtime/SECURITY.md",
     "runtime/config.example.json",
     "tools/run_intersection.py",
-    "tests/test_intersection_runtime.py"
+    "tests/test_intersection_runtime.py",
+    "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
+    "experiments/036_open_world_absence_false/README.md",
+    "docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+    "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
+    "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md"
   ],
   "external_anchors": [
     {
@@ -196,7 +201,9 @@
     "2026-09-18 RRG execution: canonicalization is now fail-closed for new theory and changed guarded artifacts via blob-bound review records and mandatory research CI. Live inference remains a separate E035 test.",
     "2026-09-18 RRG promotion-path proof: PR #51 changed a guarded artifact on a temporary branch, supplied a blob-bound promotable review, passed domain-boundary-ci + mandatory RRG + full research-ci, then merged as 923bef382d92124a19a59d36ff87031ca1776731. Direct-to-main canonical theory promotion is no longer the assistant workflow.",
     "2026-09-18 live-inference compensation: PR #52 added deterministic Live Reasoning Packet routing (always all 12 invariants + relevant canonical files + historical regression cases), explicit live gate protocol, tests, and CI smoke; full PR research-ci passed before merge 3c0a6761b307383b500d59c53dfcad54f6155545.",
-    "2026-09-18 Intersection Reasoning Runtime v0.1: PR #53 introduced provider-neutral generator/independent-critic/judge orchestration, canonical retrieval, deterministic hard-gate demotion, local-only logs, and a natural-language CLI contract. Full PR research-ci + domain-boundary-ci passed before squash merge a11fe757c917df5495064b505519cf844d385370. External model credentials/adapters remain intentionally unconnected."
+    "2026-09-18 Intersection Reasoning Runtime v0.1: PR #53 introduced provider-neutral generator/independent-critic/judge orchestration, canonical retrieval, deterministic hard-gate demotion, local-only logs, and a natural-language CLI contract. Full PR research-ci + domain-boundary-ci passed before squash merge a11fe757c917df5495064b505519cf844d385370. External model credentials/adapters remain intentionally unconnected.",
+    "2026-09-18 AI-development upgrade: merged PR #54 as 62159930ec546cb5ae4055841fb7e209c5edfc7e after domain-boundary and full research CI success. Added C021, E036, AI open-world epistemic-development theory, cross-model bridge, research continuity brief, and open-release loop.",
+    "2026-09-18 Google Drive bridge: ChatGPT folder 1_6fc1Fv7bprAu9NoXx3YngW6z_ySxX2o contains Cross-Model Research Bridge doc 1z7PmdrlSCDg0R6dFJZqlc8gBL_SpJdvV3h4YnljwIGI, Research Continuity & Funding Brief doc 1aBzXx8xzDa5XhF6Uswl8uLyoXnkmk_YsjwF832n5-aY, and Continuity Action Board doc 1X7SH9hfV4zKJEWpGg46I1oAzHjqve-tPw3NzOniwFIE. These are private Drive documents; cross-model access requires the user's Claude/Gemini environment to connect to the same Drive or the user to share the document through those products."
   ],
   "last_updated": "2026-09-18"
 }
