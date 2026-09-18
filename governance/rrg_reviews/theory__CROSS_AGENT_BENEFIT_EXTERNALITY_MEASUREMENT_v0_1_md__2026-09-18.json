@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The project's own selected dimensions may encode its preferred values, while stronger centralized policies could deliver equal or greater total and weakest-node benefit at lower cost; apparent broad benefit could therefore be measurement capture or redistribution hidden by chosen metrics.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "per_agent_outcomes",
+    "autonomy_proxy",
+    "correction_capacity",
+    "option_recovery",
+    "harm_exposure",
+    "coordination_cost",
+    "group_labels",
+    "role_reversal_results"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The framework explicitly measures whether interventions help or harm strong, weak, majority, minority, cooperative, indifferent, and adversarial represented agents instead of presuming preservation benefits all of them.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors choose the measurement dimensions and may prefer coexistence-preserving conclusions. The design therefore forbids one master score, reports negative tails, includes matched centralized comparators, role reversal, adversarial stress, tolerance sensitivity, and requires future independent external evaluation.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Weakest-node and lower-tail effects are mandatory outputs; aggregate gains cannot erase measured harm to weaker represented agents.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "E038 explicitly repeats conditions under rank and power reversal and treats asymmetric benefit as a falsifier or narrowing condition.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
+  "artifact_git_blob_sha": "1d349b1b774df9514ba7002def13552b4a6b2834"
+}
