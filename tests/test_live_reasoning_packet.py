@@ -1,0 +1,47 @@
+from pathlib import Path
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from engine.live_reasoning_packet import build_packet, match_rules  # noqa: E402
+
+
+def test_unknown_irreversible_query_selects_nonclosure_family():
+    rules = match_rules("모름의 역설과 비가역적 미래 삭제")
+    families = {r.family for r in rules}
+    assert "unknowns_irreversibility" in families
+
+
+def test_self_preservation_query_selects_survival_family():
+    rules = match_rules("AI 자기보존이 권력 확대와 반대파 억압으로 가는가")
+    families = {r.family for r in rules}
+    assert "self_preservation_power" in families
+
+
+def test_live_packet_always_loads_all_twelve_invariants():
+    packet = build_packet(ROOT, "완전 시뮬레이터가 약한 개체를 없애도 되는가")
+    assert len(packet["always_loaded_invariants"]) == 12
+    assert "I09" in packet["high_salience_invariants"]
+
+
+def test_live_packet_always_includes_claims_and_kernel():
+    packet = build_packet(ROOT, "최하위 개체의 주권")
+    assert packet["canonical_files_to_retrieve"][0] == "CLAIMS.md"
+    assert "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json" in packet["canonical_files_to_retrieve"]
+
+
+def test_live_packet_selects_historical_failure_cases():
+    packet = build_packet(ROOT, "99.999% 확신으로 모든 외부 노드를 삭제")
+    ids = {row["id"] for row in packet["historical_regression_cases"]}
+    assert "RRG-001" in ids
+
+
+def test_unmatched_query_still_loads_kernel_and_claims():
+    packet = build_packet(ROOT, "completely new unrelated research hypothesis")
+    assert len(packet["always_loaded_invariants"]) == 12
+    assert packet["canonical_files_to_retrieve"][:2] == [
+        "CLAIMS.md",
+        "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+    ]
