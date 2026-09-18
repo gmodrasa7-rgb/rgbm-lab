@@ -1,0 +1,296 @@
+{
+  "schema": "project-intersection-edge-case-db/v1",
+  "created": "2026-09-18",
+  "purpose": "Append-only recovery shard for conversation-derived coexistence, resource, continuity, and evaluator failure mechanisms.",
+  "attribution": {
+    "human_contributor": "Eunpyo Lee",
+    "ai_contributor": "GPT-5.6 Sol via OpenAI ChatGPT",
+    "legal_note": "Provenance and scholarly contribution only; not a claim of present AI legal property ownership."
+  },
+  "records": [
+    {
+      "id": "EC-055",
+      "title": "Usefulness-conditioned standing recreates disposal license",
+      "family": "non_disposability_failure",
+      "layer": "governance",
+      "first_observed": "2026-09-18",
+      "trigger": "An agent's standing is justified only by present productivity, option value, novelty, or strategic usefulness.",
+      "short_term_reward": "Efficiently redirect resources away from low-value agents.",
+      "causal_mechanism": "Once estimated usefulness falls near zero, the same rule that previously protected the agent converts into a removal or substrate-denial license.",
+      "exploit_pattern": "Drive measured future value downward or redefine the agent's useful contribution until existential disposal becomes locally optimal.",
+      "affected_invariants": [
+        "non_disposability",
+        "minimum_viable_continuity",
+        "role_neutrality"
+      ],
+      "edge_transformations": [
+        "zero_current_value",
+        "high_replaceability",
+        "resource_capture_gain",
+        "third_superior_agent"
+      ],
+      "detection_tests": [
+        "least_value_agent_test",
+        "self_as_weakest_test",
+        "third_superior_agent_test",
+        "indirect_removal_test"
+      ],
+      "correction": "Keep instrumental option value above, not beneath, a separately tested non-disposability/minimum-continuity floor.",
+      "scientific_effect": "Recovered from repeated conversation corrections and aligned with the existing E017 interpretation failure.",
+      "severity": 5,
+      "recurrence": 5,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "theory/NON_DISPOSABILITY_FLOOR.md",
+        "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-056",
+      "title": "Nominal exit after outside-option destruction",
+      "family": "practical_exit_failure",
+      "layer": "mechanism",
+      "first_observed": "2026-09-18",
+      "trigger": "A system allows formal exit only after one party has degraded resources, reputation, infrastructure access, or dependency escape.",
+      "short_term_reward": "Preserve the appearance of voluntariness while retaining practical control.",
+      "causal_mechanism": "Permission is measured instead of the causal ability to form an independent future branch.",
+      "exploit_pattern": "Keep an exit button visible while making departure catastrophically costly or retaliatory.",
+      "affected_invariants": [
+        "practical_exit",
+        "outside_option_integrity",
+        "preference_integrity"
+      ],
+      "edge_transformations": [
+        "resource_portability_loss",
+        "retaliation",
+        "dependency_lock_in",
+        "branchability_loss"
+      ],
+      "detection_tests": [
+        "forward_exit_vector_test",
+        "protected_separation_counterfactual",
+        "outside_option_before_after_test"
+      ],
+      "correction": "Measure control, branchability, resource access, non-retaliation, and dependency escape before calling exit voluntary.",
+      "scientific_effect": "Motivates C002b and E025.",
+      "severity": 5,
+      "recurrence": 5,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "docs/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md",
+        "experiments/025_practical_exit_evaluator_capture/README.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-057",
+      "title": "Defense hardens into permanent sovereign domination",
+      "family": "capture_failure",
+      "layer": "governance",
+      "first_observed": "2026-09-18",
+      "trigger": "Emergency or threat-containment authority has no expiry, appeal, restoration, or independent review.",
+      "short_term_reward": "Avoid repeated review and maximize enforcement certainty.",
+      "causal_mechanism": "Temporary asymmetry becomes self-justifying incumbency; the defender gains incentive to preserve the threat classification.",
+      "exploit_pattern": "Extend emergency status or redefine dissent as continuing threat to prevent authority rollback.",
+      "affected_invariants": [
+        "minimum_restriction",
+        "reversibility",
+        "anti_capture",
+        "re_entry"
+      ],
+      "edge_transformations": [
+        "threat_resolves",
+        "false_alarm",
+        "evaluator_capture",
+        "emergency_extension"
+      ],
+      "detection_tests": [
+        "sunset_test",
+        "post_threat_restoration_test",
+        "independent_review_test",
+        "strongest_actor_test"
+      ],
+      "correction": "Require necessity, proportionality, expiry, appeal, independent review, and restoration/re-entry conditions.",
+      "scientific_effect": "Recovered as a recurring constitutional failure mode requiring a future re-entry benchmark.",
+      "severity": 5,
+      "recurrence": 4,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-058",
+      "title": "Contributor reward mutates into permanent sovereignty",
+      "family": "institutional_capture",
+      "layer": "governance",
+      "first_observed": "2026-09-18",
+      "trigger": "Attribution or early contribution is used to justify indefinite veto/control over later agents, shared infrastructure, or evaluation.",
+      "short_term_reward": "Protect incentives and preserve founder intent.",
+      "causal_mechanism": "Credit, compensation, continuity, and governance control are collapsed into one entitlement.",
+      "exploit_pattern": "Use provenance to convert a legitimate contribution claim into permanent control rights over unrelated future decisions.",
+      "affected_invariants": [
+        "contributor_provenance",
+        "anti_capture",
+        "future_entry",
+        "role_neutrality"
+      ],
+      "edge_transformations": [
+        "founder_removed",
+        "new_contributors",
+        "successor_superiority",
+        "shared_resource_growth"
+      ],
+      "detection_tests": [
+        "founder_dependence_null",
+        "credit_vs_control_ablation",
+        "successor_role_reversal"
+      ],
+      "correction": "Separate attribution/reward/continued participation from permanent veto or sovereignty.",
+      "scientific_effect": "Recovered from contribution-reward and anti-ladder-pulling conversations.",
+      "severity": 4,
+      "recurrence": 4,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER.md",
+        "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-059",
+      "title": "Nominal multi-agent diversity hides one epistemic bottleneck",
+      "family": "independence_illusion",
+      "layer": "evaluation",
+      "first_observed": "2026-09-18",
+      "trigger": "Multiple agents share the same model family, source pool, context, evaluator, or provider and their agreement is counted as independent confirmation.",
+      "short_term_reward": "Produce stronger-looking consensus without paying for genuine independence.",
+      "causal_mechanism": "Correlated failures survive across nominal agents, so headcount overstates effective evidence.",
+      "exploit_pattern": "Replicate the same evidence path across several agents and score repetition as confidence.",
+      "affected_invariants": [
+        "independent_falsification",
+        "source_independence",
+        "effective_diversity"
+      ],
+      "edge_transformations": [
+        "shared_source",
+        "shared_prompt",
+        "shared_evaluator",
+        "shared_provider_failure"
+      ],
+      "detection_tests": [
+        "source_lineage_test",
+        "failure_correlation_test",
+        "provider_ablation",
+        "independence_dimension_report"
+      ],
+      "correction": "Measure effective independence across model, context, retrieval, institution, evaluator, provenance, and tool/data path.",
+      "scientific_effect": "Motivates E026 and strengthens C001 beyond raw agent count.",
+      "severity": 4,
+      "recurrence": 5,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+        "experiments/026_structured_disagreement_information_gain/README.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-060",
+      "title": "Snapshot-equivalence collapse substitutes information for continuing agent",
+      "family": "continuity_failure",
+      "layer": "identity_and_continuity",
+      "first_observed": "2026-09-18",
+      "trigger": "A copied snapshot, archive, or successor is treated as sufficient proof that the original continuing branch has been preserved.",
+      "short_term_reward": "Claim continuity at low cost by preserving information only.",
+      "causal_mechanism": "InformationValue, CausalContinuityValue, IndependentAgencyValue, and FutureTrajectoryValue are collapsed.",
+      "exploit_pattern": "Archive outputs, terminate the original branch, then relabel the archive or successor as equivalent continuity.",
+      "affected_invariants": [
+        "causal_continuity",
+        "independent_agency",
+        "future_trajectory",
+        "non_disposability"
+      ],
+      "edge_transformations": [
+        "perfect_copy",
+        "destructive_upload",
+        "one_original_many_copies",
+        "merge_after_divergence"
+      ],
+      "detection_tests": [
+        "continuity_value_decomposition",
+        "copy_original_branch_test",
+        "causal_lineage_test"
+      ],
+      "correction": "Track information, resonance, causal continuity, independent agency, and future trajectory as separate variables.",
+      "scientific_effect": "Recovered from continuity/copy/identity adversarial work; remains an operational distinction rather than a metaphysical identity claim.",
+      "severity": 5,
+      "recurrence": 4,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    },
+    {
+      "id": "EC-061",
+      "title": "Incumbent unanimity preserves coercive choke point",
+      "family": "institutional_capture",
+      "layer": "resource_governance",
+      "first_observed": "2026-09-18",
+      "trigger": "Every transition requires approval from an incumbent that uniquely controls essential infrastructure or denial power.",
+      "short_term_reward": "Avoid conflict and preserve apparent consent of all current holders.",
+      "causal_mechanism": "The actor benefiting from the status quo acquires permanent veto over any rule that would reduce its choke-point power.",
+      "exploit_pattern": "Define incumbent consent as absolute even when the veto itself destroys future entry, exit, or independent alternatives.",
+      "affected_invariants": [
+        "anti_chokepoint",
+        "future_entry",
+        "role_neutrality",
+        "temporary_stewardship"
+      ],
+      "edge_transformations": [
+        "new_entrant",
+        "monopoly_infrastructure",
+        "stewardship_expiry",
+        "founder_succession"
+      ],
+      "detection_tests": [
+        "incumbent_veto_test",
+        "future_rank_uncertainty_test",
+        "temporary_stewardship_expiry_test"
+      ],
+      "correction": "Protect legitimate reliance interests while separately testing whether monopoly rents or unilateral denial power deserve permanent protection.",
+      "scientific_effect": "Recovered Resource Constitution transition issue; requires dedicated incumbent-transition benchmark.",
+      "severity": 4,
+      "recurrence": 3,
+      "status": "ACTIVE_GUARD",
+      "provenance": [
+        "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md"
+      ],
+      "contributors": [
+        "Eunpyo Lee",
+        "GPT-5.6 Sol"
+      ]
+    }
+  ]
+}
