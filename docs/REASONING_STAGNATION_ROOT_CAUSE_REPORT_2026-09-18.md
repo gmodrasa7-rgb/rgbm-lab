@@ -620,3 +620,44 @@ This diagnosis should be revised if:
 - an executable regression gate provides little or no improvement.
 
 This report is therefore a testable operational diagnosis, not a permanent explanation.
+
+
+---
+
+## 16. Implementation status — 2026-09-18
+
+The highest-priority architectural intervention is now partially implemented as executable repository infrastructure.
+
+Implemented:
+
+- `governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json`
+  - 12 compressed canonical invariants with aliases and hard blockers.
+- `governance/RRG_BASELINE_v0_1_2026-09-18.json`
+  - freezes current canonical theory/CLAIMS/constitution blob identities.
+- `engine/reasoning_regression_gate.py`
+  - validates kernel consistency, E035 challenge labels, review records, stale artifact hashes, and promotion blockers.
+- `tests/test_reasoning_regression_gate.py`
+  - tests new-theory review requirements, stale guarded artifacts, oracle leakage, irreversibility/recovery requirements, active blockers, and unresolved power-reversal cases.
+- `tools/create_rrg_review.py`
+  - generates fail-closed HOLD-state review skeletons bound to the current Git blob SHA.
+- `.github/workflows/research-ci.yml`
+  - now runs the Reasoning Regression Gate as a mandatory CI step before the full regression suite.
+
+Policy effect:
+
+1. Any new `theory/*.md` artifact after the frozen baseline requires a current promotable RRG review.
+2. If a guarded canonical artifact changes content, its previous review/baseline state becomes stale.
+3. A review bound to an old blob cannot authorize a changed artifact.
+4. KEEP/MODIFY cannot pass with an active hard blocker, unresolved evaluator conflict, failed/unclear weakest-node test, or failed/unclear power-reversal test.
+5. Oracle variables require explicit Oracle Boundary coverage.
+6. Irreversible claims require explicit Irreversibility Burden + Independent Recovery coverage.
+
+Remaining limitation:
+
+This is a **repository-promotion gate**, not yet a direct hook inside ChatGPT's token-by-token generation process.
+It can prevent unreviewed research regressions from becoming canonical, but it cannot physically prevent a bad sentence from first appearing in live chat.
+
+E035 therefore remains necessary to measure whether actively consulting the compact kernel before live reasoning reduces user-rescued regressions.
+
+This distinction is critical:
+the infrastructure now blocks **canonicalization regression**; it does not yet prove **inference-time regression elimination**.
