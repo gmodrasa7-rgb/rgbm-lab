@@ -15,8 +15,8 @@ This repository is the **research source of truth**.
 
 - live grant/fundraising/application state
 - payout/KYC/bank/tax operations
-- stock positions, trading signals, short/lending data, portfolio ledgers
-- Hyundai market analysis
+, short/lending data, portfolio ledgers
+
 - credentials or raw identity/payment artifacts
 
 Canonical external operational repositories:
