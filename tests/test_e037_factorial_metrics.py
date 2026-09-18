@@ -1,4 +1,18 @@
-from experiments.e037_factorial_metrics import FactorialRun, decompose_lower_is_better, paired_coverage
+from pathlib import Path
+import importlib.util
+import sys
+
+ROOT = Path(__file__).resolve().parents[1]
+MODULE_PATH = ROOT / "experiments" / "e037_factorial_metrics.py"
+SPEC = importlib.util.spec_from_file_location("e037_factorial_metrics", MODULE_PATH)
+assert SPEC is not None and SPEC.loader is not None
+MOD = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = MOD
+SPEC.loader.exec_module(MOD)
+
+FactorialRun = MOD.FactorialRun
+decompose_lower_is_better = MOD.decompose_lower_is_better
+paired_coverage = MOD.paired_coverage
 
 
 def _runs():
