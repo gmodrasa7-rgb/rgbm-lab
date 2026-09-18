@@ -29,7 +29,9 @@
     "experiments/025_practical_exit_evaluator_capture/README.md",
     "experiments/025_practical_exit_evaluator_capture/e025_capture_benchmark.py",
     "experiments/026_structured_disagreement_information_gain/README.md",
-    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json"
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json",
+    "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
+    "docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md"
   ],
   "external_anchors": [
     {
@@ -108,7 +110,8 @@
     "Automation creation follows create-last governance: preserve at least one reserve slot where practical; merge/update/pause-superseded before creating another recurring task.",
     "The checkpoint system protects Project Intersection research continuity and evidence integrity. It is not model self-preservation, autonomous replication, or a permission/safety-policy bypass.",
     "This manifest is an index and restoration contract, not scientific evidence for Project Intersection claims.",
-    "2026-09-18 recovery upgrade: recovered conversation mechanisms are required repository-local paths, but recovery provenance is not scientific evidence and does not bypass claim promotion gates."
+    "2026-09-18 recovery upgrade: recovered conversation mechanisms are required repository-local paths, but recovery provenance is not scientific evidence and does not bypass claim promotion gates.",
+    "2026-09-18 second recovery pass: HIVL/information diversity, data fixation, Intersection Generativity, productive ambiguity, and historical Compassion Kernel/Data Theory ideas are preserved; speculative reservoir items remain below the claim line."
   ],
   "last_updated": "2026-09-18"
 }
