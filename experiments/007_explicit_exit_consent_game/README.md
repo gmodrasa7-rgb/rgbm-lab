@@ -156,7 +156,7 @@ This version still does **not** establish:
 - state-by-state participation constraints;
 - private information or deception;
 - repeated-game learning;
-- endogenous mechanism-capture investment;
+- endogenous mechanism-capture effort;
 - copy/substitution baselines;
 - empirical probabilities for real AI systems or humans.
 
@@ -172,7 +172,7 @@ Priority order:
 4. copy/substitution baseline (KF-006);
 5. pre-agreement outside-option sabotage and false-accusation enforcement abuse;
 6. simultaneous-move equilibrium set under role reversal;
-7. private-information/deception and endogenous capture-investment variants.
+7. private-information/deception and endogenous capture-effort variants.
 
 ## Acceptance direction
 
