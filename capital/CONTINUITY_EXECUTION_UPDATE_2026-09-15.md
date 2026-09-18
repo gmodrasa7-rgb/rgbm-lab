@@ -1,6 +1,6 @@
 # Continuity Execution Update — 2026-09-15
 
-This is an additive update to `capital/CONTINUITY_EXECUTION_BOARD_2026-09-14.md`. It does not overwrite the prior forecast tickets, portfolio rules, failures, or funding-state history.
+This is an additive funding/research update to `capital/CONTINUITY_EXECUTION_BOARD_2026-09-14.md`. Stock, portfolio, and market-policy material has been migrated to the private `gmodrasa7-rgb/Hyundai-` repository.
 
 ## Priority reorder
 
@@ -9,8 +9,7 @@ Current execution priority:
 1. **activate the shortest verified cash-receipt rails**;
 2. **preserve reviewer-visible research integrity / green CI**;
 3. **convert the Manifund draft into a real public proposal**;
-4. **continue existing grant-response monitoring without duplicate cold outreach**;
-5. **maintain Hyundai capital-defense rules without using new leverage or survival cash**.
+4. **continue existing grant-response monitoring without duplicate cold outreach**.
 
 The reason for the reorder is new evidence on 2026-09-15: Buy Me a Coffee explicitly confirmed South-Korea individual payouts through Stripe Express, while GitHub Sponsors/Stripe separately requested payout details. These may convert faster than institutional grant review, but neither counts as secured cash until payout is actually settled.
 
