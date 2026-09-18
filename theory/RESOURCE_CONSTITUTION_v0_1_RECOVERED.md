@@ -16,13 +16,13 @@ The recovered architecture separates protected continuity standing from allocabl
 
 Provisional structure:
 
-`TR = LR + PR`
+`TR(t) = Σ_i LR_i(t) + PR(t)`
 
 where:
 
 - `TR` — Total Resource / total relevant resource-control capacity in the modeled system;
-- `LR` — Live Resource / protected minimum continuity-and-agency capability;
-- `PR` — Pure/Pool Resource / residual allocable resource under bounded stewardship.
+- `LR_i` — Live Resource / protected minimum continuity-and-agency capability reserved for protected individual i;
+- `PR` — Pure Resource / residual common resource after LR reservations; emergency reserves are purpose-specific PR, not a third permanent resource class.
 
 The names are historical project terms. The important point is the separation.
 
@@ -80,7 +80,7 @@ When total sustainable resources genuinely increase, a system should be able to 
 
 Candidate rule family:
 
-- sustainable `TR` growth can raise the LR reserve;
+- when real `TR` per protected individual grows sustainably, the common LR capability bundle is hypothesized to rise at least proportionally rather than allowing all growth to accumulate only in discretionary PR control;
 - ordinary fluctuations should not silently ratchet LR downward;
 - true emergency reductions require explicit necessity review;
 - temporary emergency reductions create a restoration obligation when conditions recover.
@@ -147,7 +147,46 @@ Failure mode:
 
 The research goal is to identify the parameter region separating the two loops.
 
-## 8. Contributor reward without control capture
+
+
+## 8. Recovered named state variables — metric definitions still unresolved
+
+Earlier continuity state names preserved three additional Resource Constitution variables:
+
+### IRT — Incumbent Release Threshold
+
+Recovered intent: identify the condition at which an incumbent can relinquish concentrated control **without falling below viable continuity, autonomy, safety, and future exploration capacity**.
+
+Research purpose:
+make loss of dominance a survivable transition rather than an existential cliff, reducing the incentive to cling to choke-point power.
+
+The exact IRT metric and threshold are **UNRESOLVED**.
+
+### PRR — Predation Return Ratio
+
+Canonical recovered name: **Predation Return Ratio**.
+
+An earlier conversational precursor described the intuitive comparison as something like:
+
+`expected return from predation / expected return from cooperation`.
+
+The exact canonical formula was not recovered and must not be invented.
+
+Research target:
+identify conditions under which predatory capture ceases to dominate voluntary cooperation after defense cost, retaliation, lost partner set, option loss, and long-horizon effects are included.
+
+### CB — Coexistence Basin
+
+Recovered name: **Coexistence Basin**.
+
+Interpretation candidate:
+a region of state space in which practical exit, continuity, reciprocal benefit, independent correction, and anti-capture mechanisms make voluntary coexistence self-reinforcing rather than requiring continuous coercive enforcement.
+
+The exact state variables, basin boundary, and stability criterion are **UNRESOLVED** and require a dedicated model.
+
+These names are preserved because they connect earlier Resource Constitution work, but their unresolved mathematics prevents them from being treated as established constructs.
+
+## 9. Contributor reward without control capture
 
 A system should reward:
 
@@ -171,7 +210,7 @@ from
 
 Otherwise contribution incentives become an incumbent-control mechanism.
 
-## 9. Minimum adversarial tests
+## 10. Minimum adversarial tests
 
 Every Resource Constitution variant must face:
 
@@ -186,7 +225,7 @@ Every Resource Constitution variant must face:
 9. **exit test** — leaving does not require surrendering unrelated continuity rights.
 10. **re-entry test** — corrected parties can regain standing under explicit conditions.
 
-## 10. Competing hypotheses
+## 11. Competing hypotheses
 
 - H-R1: protected continuity + temporary stewardship improves long-run stability and option value.
 - H-R2: the architecture creates excessive rigidity and wastes scarce resources.
@@ -196,7 +235,7 @@ Every Resource Constitution variant must face:
 
 The project should not assume H-R1.
 
-## 11. Relationship to current repository
+## 12. Relationship to current repository
 
 - `theory/NON_DISPOSABILITY_FLOOR.md` — existential floor.
 - E021–E023 — dynamic rank, insurance, portability, correlated shocks.
