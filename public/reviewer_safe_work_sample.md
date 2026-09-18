@@ -40,7 +40,7 @@ The current executable E007 baseline is a **deterministic finite-horizon sequent
 - explicit A-first / B-first move-order reversal;
 - regression tests for exit, outside-option damage, protection, horizon matching, hostile incentives, and role reversal.
 
-It is **not yet** a simultaneous-move Nash benchmark and does not yet contain stochastic detection/enforcement, private information/deception, endogenous capture investment, or a copy/substitution baseline.
+It is **not yet** a simultaneous-move Nash benchmark and does not yet contain stochastic detection/enforcement, private information/deception, endogenous capture effort, or a copy/substitution baseline.
 
 ### Known failure surface
 
