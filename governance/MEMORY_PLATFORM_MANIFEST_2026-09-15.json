@@ -92,7 +92,10 @@
     "tools/create_rrg_review.py",
     "governance/rrg_reviews/README.md",
     "governance/rrg_reviews/WORKFLOW.md",
-    "governance/rrg_reviews/REASONING_REGRESSION_GATE_v0_1_2026-09-18__7f73584a.json"
+    "governance/rrg_reviews/REASONING_REGRESSION_GATE_v0_1_2026-09-18__7f73584a.json",
+    "engine/live_reasoning_packet.py",
+    "tests/test_live_reasoning_packet.py",
+    "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md"
   ],
   "external_anchors": [
     {
@@ -184,7 +187,8 @@
     "2026-09-18 self-preservation correction: an agent's own continuity is protected but not privileged above equal sovereignty; disagreement, authority reduction, reversible pause, and competition must not be automatically reclassified as existential attack.",
     "2026-09-18 reasoning-system diagnosis: repeated regressions are estimated to arise primarily from coupled model-inference and context/harness architecture, not low reasoning depth alone. E035 will test the Reasoning Regression Gate against historical failure families.",
     "2026-09-18 RRG execution: canonicalization is now fail-closed for new theory and changed guarded artifacts via blob-bound review records and mandatory research CI. Live inference remains a separate E035 test.",
-    "2026-09-18 RRG promotion-path proof: PR #51 changed a guarded artifact on a temporary branch, supplied a blob-bound promotable review, passed domain-boundary-ci + mandatory RRG + full research-ci, then merged as 923bef382d92124a19a59d36ff87031ca1776731. Direct-to-main canonical theory promotion is no longer the assistant workflow."
+    "2026-09-18 RRG promotion-path proof: PR #51 changed a guarded artifact on a temporary branch, supplied a blob-bound promotable review, passed domain-boundary-ci + mandatory RRG + full research-ci, then merged as 923bef382d92124a19a59d36ff87031ca1776731. Direct-to-main canonical theory promotion is no longer the assistant workflow.",
+    "2026-09-18 live-inference compensation: PR #52 added deterministic Live Reasoning Packet routing (always all 12 invariants + relevant canonical files + historical regression cases), explicit live gate protocol, tests, and CI smoke; full PR research-ci passed before merge 3c0a6761b307383b500d59c53dfcad54f6155545."
   ],
   "last_updated": "2026-09-18"
 }
