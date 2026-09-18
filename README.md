@@ -23,6 +23,8 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md` — why self-interested agents may prefer coexistence
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — continuity floor vs temporary resource stewardship
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
+- `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
+- `docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md` — speculative recovered ideas kept below claim line
 
 ## Repository boundary
 
