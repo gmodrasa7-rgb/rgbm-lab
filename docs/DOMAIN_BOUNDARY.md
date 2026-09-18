@@ -28,7 +28,7 @@ Keep outside research main:
 - live budget asks and donor/supporter ledgers
 - commercial-business execution
 
-Canonical location: `funding` branch under `funding/`.
+Canonical location: private repository `gmodrasa7-rgb/funding`.
 
 ### Investment / market analysis
 
@@ -38,9 +38,9 @@ Keep outside research main:
 - portfolio, deleveraging, trade timing, market-reward engines
 - market-specific source adapters and scoring tests
 
-Canonical location: `funding` branch under `investment/`.
+Canonical location: private repository `gmodrasa7-rgb/Hyundai-`.
 
-Legacy `split/funding-ops` and `split/hyundai-analysis` branches are retained only as migration provenance.
+Legacy `funding`, `split/funding-ops`, and `split/hyundai-analysis` branches are retained only as migration provenance.
 
 ## Mixed-file rule
 
