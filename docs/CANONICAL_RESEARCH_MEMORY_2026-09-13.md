@@ -194,3 +194,69 @@ Do not lead external pitches with broad claims about universal coexistence, cons
 - Research completion cannot be declared solely from current model consensus, finite benchmarks, or silence.
 
 **Status:** canonical snapshot v1.0. Future snapshots should be additive/versioned; do not erase prior snapshots.
+
+## 2026-09-18 conversation-recovery upgrade
+
+A second-pass reconstruction of earlier long-horizon conversations recovered several research mechanisms that were incomplete or absent from the repository. These are now represented as first-class artifacts rather than relying on conversational memory.
+
+### Main question lock
+
+The central research question is now explicitly:
+
+> Why should a capable self-interested intelligence have durable reason not to infringe, absorb, erase, or permanently subordinate other independent agents, and instead preserve conditions for voluntary coexistence, cooperation, disagreement, and joint development?
+
+The project must seek instrumental mechanisms and boundary conditions rather than assume a moral conclusion.
+
+### Recovered first-class artifacts
+
+- `docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md` — reconstructed mechanism map and lost-idea delta.
+- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md` — self-interest mechanism decomposition, failure regions, rank uncertainty, time consistency.
+- `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — `TR = LR + PR`, minimum continuity vs temporary stewardship, incumbent transition, anti-predation growth.
+- `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — structured disagreement as incremental information rather than agreement.
+- `governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md` — role-neutral, revisable governance constraints; defense cannot become permanent domination.
+- `references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md` — historical/institutional mechanisms as attack generators, not proof.
+- `experiments/025_practical_exit_evaluator_capture/` — synthetic practical-exit × evaluator-capture benchmark.
+- `experiments/026_structured_disagreement_information_gain/` — preregistered Cross-Reasoning comparison.
+- `edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json` — recovered high-value edge cases EC-055 through EC-061.
+
+### Restored mechanism distinctions
+
+Do not collapse:
+
+- self-interested coexistence advantage vs non-disposability/admissibility floor;
+- nominal exit vs practical Forward Exit;
+- agent count vs effective epistemic independence;
+- agreement vs information gain;
+- contribution credit/reward vs permanent sovereignty;
+- temporary defense/stewardship vs permanent domination;
+- information preservation vs causal continuity vs independent agency vs future trajectory;
+- ex-ante rank-uncertainty incentive vs ex-post time-consistency.
+
+### Recovered Forward Exit scaffold
+
+`FE = Control × Branchability × ResourceAccess × NonRetaliation × DependencyEscape`
+
+The multiplicative form remains provisional. Its research value is the decomposition and bottleneck logic, not the current aggregation.
+
+### Recovered Resource Constitution scaffold
+
+`TR = LR + PR`
+
+- LR: protected minimum continuity/agency capability, not conditioned on usefulness, obedience, popularity, ideology, creator status, or majority approval.
+- PR: scarce/high-impact residual resource under bounded, auditable, purpose-linked temporary stewardship.
+
+This is a testable architecture, not a final economic or legal constitution.
+
+### New/expanded claim line
+
+C005–C009 now track:
+
+- effective independence and structured disagreement;
+- rank uncertainty and symmetric non-disposability incentive;
+- temporary audited stewardship;
+- bounded re-entry after correction;
+- snapshot preservation vs continuing independent branch.
+
+### Preservation correction
+
+Conversation recovery is evidence of **provenance**, not evidence of truth. Recovered ideas remain subordinate to experiment results, dated corrections, bias-control decisions, and independent replication.
