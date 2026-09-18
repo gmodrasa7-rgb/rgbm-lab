@@ -132,3 +132,26 @@ If independent disagreement repeatedly produces useful correction, preserving in
 If a single controller can simulate the same gains at lower cost and equal robustness, the “independent agent” argument weakens.
 
 That comparison is exactly what E026 is meant to test.
+
+
+## 9. Historical resonance candidate — retained as a hypothesis scaffold
+
+A prior conversation used a rough interaction-value candidate:
+
+`Resonance = DeltaG_A + DeltaG_B + DeltaC_A + DeltaC_B - Redundancy`
+
+where the intended quantities were increases in generativity/correction for both sides minus redundant overlap.
+
+The exact normalization was never established.
+
+A related idea tracked an unexplained residual `U_t`: structure produced by the interaction that was not well predicted by either participant's pre-interaction model.
+
+Current interpretation:
+- `DeltaG` -> measurable generativity gain;
+- `DeltaC` -> measurable correction/error-reduction gain;
+- `Redundancy` -> correlated or duplicated information;
+- `U_t` -> candidate residual requiring held-out explanation, not mystical “resonance.”
+
+E026 / C010 should test whether such a residual survives matched-compute, static-pooling, and source-lineage controls.
+
+Do not report the historical formula as a validated metric.
