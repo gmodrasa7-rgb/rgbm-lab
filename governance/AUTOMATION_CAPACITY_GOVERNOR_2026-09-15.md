@@ -30,9 +30,10 @@ Project Intersection continuity/integrity checking is a gate on restoration, can
 The numeric 4+1 split is contingent on a current product limit of 5. If platform limits change, re-check the live limit and preserve the higher-level invariant: **leave at least one reserve slot** where practical.
 
 ## 2026-09-15 corrective action
-- Separate `주간 투자모델 감사` was paused.
-- Its full weekly self-audit function was integrated into `현대차 자본방어 결정엔진` at Friday 16:30.
-- Active tasks reduced from 5 to 4 without deleting the original task.
+- A redundant non-research scheduled task was paused rather than deleted.
+- Its needed audit function was consolidated outside the research automation domain.
+- Active tasks were reduced from 5 to 4 while preserving rollback provenance.
+- Market/investment scheduler details are maintained outside the RGBM research repository.
 
 ## Scope boundary
 This policy protects user workflow continuity and scheduler capacity. It does not bypass platform limits, authorize autonomous replication, or create model self-preservation rights.
