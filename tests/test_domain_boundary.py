@@ -10,14 +10,19 @@ def test_rejects_operational_top_level_directories():
 
 
 def test_rejects_hyundai_and_market_operational_paths():
-    bad = violations([
+    assert violations([
         "engine/hyundai_factor_state.py",
         "tests/test_hyundai_forecast_ledger.py",
         "docs/MARKET_REWARD_ENGINE.md",
         "docs/PORTFOLIO_SNAPSHOT.md",
         "docs/DELEVERAGING_PLAN.md",
-    ])
-    assert len(bad) == 5
+    ]) == [
+        "docs/DELEVERAGING_PLAN.md",
+        "docs/MARKET_REWARD_ENGINE.md",
+        "docs/PORTFOLIO_SNAPSHOT.md",
+        "engine/hyundai_factor_state.py",
+        "tests/test_hyundai_forecast_ledger.py",
+    ]
 
 
 def test_allows_research_resource_abstractions_and_boundary_docs():
