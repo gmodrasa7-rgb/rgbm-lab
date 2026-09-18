@@ -8,7 +8,6 @@ Additive update covering:
 - completion-gate state;
 - E011 preference-shaping experiments and attacks;
 - regression CI;
-- P1 funding verification snapshot.
 
 This file does not replace canonical memory or prior failed branches.
 
@@ -144,19 +143,9 @@ First workflow run:
 
 This does not validate the scientific claims; it verifies the current automated regression suite executed successfully.
 
-## P1 — funding continuity snapshot
+## Research-domain correction
 
-Gmail verification found actual sent funding/outreach emails to several targets including BlueDot, grantmaking.ai, Survival and Flourishing Fund, Arcadia, Manifund and Lightcone. A separate recent inbound search found no new human replies from the tracked funding set at the time of this update.
-
-Current externally verified opportunity order:
-
-1. **Arcadia Alignment Fellow** — deadline 2026-09-20; rolling assessment; email contact exists but formal web application submission remains unverified.
-2. **BlueDot Career Transition** — currently open; strongest structural fit for full-time personal transition / research continuity.
-3. **BlueDot Rapid Grants** — concrete project/compute/tooling route; living expenses are not usual scope.
-4. **Foresight AI for Science & Safety Nodes** — deadline 2026-10-31 23:59 PDT; typical grants USD 30k–100k; strong Coordination & Accountability fit, but approximate review time is three months after deadline.
-5. **MATS Residency Winter 2027** — deadline 2026-10-31 AoE; longer-horizon research-career substrate rather than immediate bridge.
-
-Confirmed awarded/paid funding remains **KRW 0** unless later evidence changes it.
+Live grant, sponsorship, payout, banking, and application execution are operational records and were separated from the research repository on 2026-09-18. They are not evidence for E011, P2, or P3 claims. This research update now retains only the scientific/control-plane content.
 
 ## Current next frontier
 
@@ -164,4 +153,3 @@ The most valuable immediate P2/P3 attack is no longer simply “is consent manip
 
 > **Can voluntariness remain discriminable when advice, audit, action, and exit channels are adaptively attacked, partially correlated, and institutionally captured — without solving manipulation by suppressing legitimate preference change?**
 
-The most valuable P1 action is to convert the strongest already-contacted opportunities into verified formal submissions while preserving research independence and provenance.
