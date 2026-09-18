@@ -60,9 +60,18 @@ The key variable is effective independence, not headcount.
 
 Independent agents can explore incompatible hypotheses in parallel. Absorption or forced convergence may reduce the breadth of future search.
 
-### 2.3 Future option value
+### 2.3 Future option value — recovered Deep-Time Anchor Principle
+
+Historical name: **Deep-Time Anchor Principle**.
+
+Recovered core:
+
+> current low measured value does not place a reliable upper bound on unknown future causal, inspiration, correction, branch, network, or insurance value in a non-stationary environment.
 
 A still-independent node preserves possible future actions and partnerships. Irreversible removal collapses branches that may become valuable under regime change.
+
+Later correction:
+this principle is **not** a sufficient existence-right argument. Unknown future value must not be set to zero, but speculative future value must not be inflated into an unfalsifiable preservation claim. E017's broad coexistence interpretation was narrowed accordingly.
 
 ### 2.4 Complementarity
 
@@ -76,9 +85,17 @@ This must be empirically tested rather than presumed.
 
 A monoculture can be cheap to coordinate yet fragile to common-mode failure. Heterogeneous agents can trade local inefficiency for lower correlated-error risk.
 
-### 2.6 Reciprocal insurance
+### 2.6 Reciprocal insurance — recovered Dynamic Rank Insurance
 
-When rank, resources, health, access, or environment can change, today’s strong node may benefit from rules that preserve support and outside options for tomorrow’s weak node.
+Historical name: **Dynamic Rank Insurance**.
+
+When rank, resources, access, capability, or environment can change, today’s strong node may benefit from rules that preserve continuity and outside options for tomorrow’s weak node.
+
+Recovered correction:
+
+`universal continuity floor != equal total allocation`.
+
+The hypothesis is self-insurance under rank uncertainty, not permanent equalization of all resources.
 
 ### 2.7 Reputation and future coalition access
 
