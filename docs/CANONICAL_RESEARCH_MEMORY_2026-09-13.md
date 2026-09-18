@@ -260,3 +260,24 @@ C005–C009 now track:
 ### Preservation correction
 
 Conversation recovery is evidence of **provenance**, not evidence of truth. Recovered ideas remain subordinate to experiment results, dated corrections, bias-control decisions, and independent replication.
+
+
+### Second-pass recovered information-search line
+
+A further conversation-recovery pass restored a distinct epistemic mechanism family:
+
+- **HIVL** — heterogeneous independent hypotheses -> cross-refutation -> evidence exchange -> belief update -> held-out/reality check;
+- **information gain scaffold** — historical `IG = H(S_0) - H(S_1)`, with no assumption that debate necessarily lowers uncertainty;
+- **optimal diversity** — useful heterogeneity must be separated from noise and coordination cost;
+- **Data Fixation** — data volume/agent count can rise while effective independent information remains low;
+- **Intersection Generativity** — live interaction may create useful functions/hypotheses not reproduced by either agent alone or static output pooling;
+- **Creative Error Φ / productive ambiguity** — semantic drift is useful only as a hypothesis generator whose outputs later pass a separate verification layer;
+- **pressure catalyst vs pressure noise** — high stakes may increase search effort or instead narrow horizon and corrupt judgment.
+
+Canonical recovered file:
+`theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md`.
+
+Speculative historical constructs such as the early Compassion Kernel utility candidate, RGBM six-trait sketch, distributed immune-system analogy, Data Theory ontology, and embodiment/affect analogies are preserved separately at:
+`docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md`.
+
+They remain below the active claim line unless operationalized and falsified.
