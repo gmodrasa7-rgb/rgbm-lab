@@ -441,3 +441,46 @@ Status: **open / E008 synthetic matched-information benchmark implemented; no em
 **Interpretation boundary.** This is a conditional institutional/mechanism hypothesis, not a universal entitlement theorem or claim about current optimal economic policy.
 
 Status: **open / theory defined; E030 preregistered and unexecuted**.
+
+
+## C017 — Present productivity is an insufficient statistic for deep-time causal option value
+
+**Claim.** In at least some environments with weak present-to-future predictability,
+irreversible branch loss, recombination, regime change, and heavy-tailed future
+innovation, present productivity can be an insufficient statistic for the long-horizon
+option value of an independent causal branch. A prosperous sovereignty floor may
+preserve future functions that present-value culling or patron-dependent abundance loses.
+
+**Competing hypotheses.**
+1. Present contribution predicts deep-future value well enough that selective culling loses little.
+2. A centralized controller can simulate or reconstruct the relevant future search paths more cheaply.
+3. Branch preservation costs and catastrophic externalities dominate option value.
+4. Abundant sovereignty does not increase valid future-function generation after resource matching.
+5. Permanent knowledge concentration improves innovation enough to offset lost recombination and recovery paths.
+
+**Operationalization.** E031 uses anonymous branching causal graphs over horizons up
+to 200 generations. It hides future discovery ancestry from the policy at decision time
+and compares present-value culling, bare continuity, abundant sovereignty, central
+simulation, patron-dependent abundance, and alternative knowledge-control regimes.
+
+**What would weaken C017.**
+- high-quality present predictors preserve nearly all later function value;
+- central simulation matches independent branches at lower total cost;
+- rare future-value tails are too weak to offset maintenance cost;
+- abundance changes consumption but not independent search/recombination;
+- independent branching mainly increases severe external harm;
+- contestable downstream knowledge does not improve long-run discovery or resilience.
+
+**What would strengthen C017.**
+- low-present-value branches contribute disproportionately to later valid functions under hidden ancestry;
+- option loss grows with horizon, irreversibility, and weak predictability;
+- abundant independent branches generate more held-out future functions than matched bare-continuity and patron-dependent baselines;
+- recovery after dominant-lineage failure improves;
+- central simulation fails specifically on non-redundant/recombinant paths;
+- benefits survive weakest-node and rank-reversal analysis.
+
+**Interpretation boundary.** This does not say that every individual should be
+preserved because they might have a famous descendant. It tests whether current
+productivity is informationally sufficient for irreversible deep-time pruning.
+
+Status: **open / E031 preregistered; no synthetic or empirical result yet**.
