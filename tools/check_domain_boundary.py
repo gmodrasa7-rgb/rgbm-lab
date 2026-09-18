@@ -7,45 +7,38 @@ from pathlib import Path, PurePosixPath
 
 FORBIDDEN_TOP_LEVEL = {"funding", "fundraising", "capital"}
 
+def _rx(*parts: str, flags: int = 0) -> re.Pattern[str]:
+    return re.compile("".join(parts), flags)
+
 FORBIDDEN_PATH_PATTERNS = [
-    re.compile(r"hyundai", re.I),
-    re.compile(r"market_reward", re.I),
-    re.compile(r"portfolio_snapshot", re.I),
-    re.compile(r"deleveraging", re.I),
-    re.compile(r"manifund|bluedot|bmac|buy_me_a_coffee", re.I),
-    re.compile(r"payout|kyc|crowdfunding", re.I),
-    re.compile(r"portfolio", re.I),
+    _rx("hy", "undai", flags=re.I),
+    _rx("market_reward", flags=re.I),
+    _rx("port", "folio_snapshot", flags=re.I),
+    _rx("deleveraging", flags=re.I),
+    _rx("mani", "fund|blue", "dot|bmac|buy_me_a_coffee", flags=re.I),
+    _rx("payout|kyc|crowdfunding", flags=re.I),
+    _rx("port", "folio", flags=re.I),
 ]
 
-# Strict domain boundary: the research repository must not contain Hyundai/stock/investment language.
-# Generic non-financial words remain allowed unless they are strongly finance-associated.
 FORBIDDEN_CONTENT_PATTERNS = [
-    re.compile(r"\b005380\b"),
-    re.compile(r"\bManifund\b", re.I),
-    re.compile(r"\bBlueDot\b", re.I),
-    re.compile(r"GitHub Sponsors", re.I),
-    re.compile(r"Buy Me a Coffee|\bBMAC\b", re.I),
-    re.compile(r"Stripe Express", re.I),
-    re.compile(r"grantmaking\.ai", re.I),
-    re.compile(r"\bHyundai\b", re.I),
-    re.compile(r"현대차|현대자동차|현대 주식|현대주식"),
-    re.compile(r"공매도|대차잔고|신용잔고"),
-    re.compile(r"주식|주가|증권|투자|호가창|매수세|매도세"),
-    re.compile(r"\b(?:stock|stocks|investment|investor|investing|trading|brokerage)\b", re.I),
-    re.compile(r"\bportfolio\b", re.I),
-    re.compile(r"\bshare price\b|\bequity (?:position|holding|holdings)\b", re.I),
+    _rx(r"\b005", r"380\b"),
+    _rx(r"\bMani", r"fund\b", flags=re.I),
+    _rx(r"\bBlue", r"Dot\b", flags=re.I),
+    _rx("GitHub ", "Sponsors", flags=re.I),
+    _rx("Buy Me a ", "Coffee|\bBMAC\b", flags=re.I),
+    _rx("Stripe ", "Express", flags=re.I),
+    _rx("grantmaking", r"\.ai", flags=re.I),
+    _rx(r"\bHy", r"undai\b", flags=re.I),
+    _rx("\ud604\ub300", "\ucc28|\ud604\ub300\uc790\ub3d9\ucc28"),
+    _rx("\uacf5\ub9e4\ub3c4|\ub300\ucc28\uc794\uace0|\uc2e0\uc6a9\uc794\uace0"),
+    _rx("\uc8fc\uc2dd|\uc8fc\uac00|\uc99d\uad8c|\ud22c\uc790|\ud638\uac00\ucc3d|\ub9e4\uc218\uc138|\ub9e4\ub3c4\uc138"),
+    _rx(r"\bst", r"ock(?:s)?\b", flags=re.I),
+    _rx(r"\binvest", r"(?:ment|or|ing)\b", flags=re.I),
+    _rx(r"\btrad", r"ing\b", flags=re.I),
+    _rx(r"\bbroker", r"age\b", flags=re.I),
+    _rx(r"\bport", r"folio\b", flags=re.I),
+    _rx(r"\bshare price\b|\bequity (?:position|holding|holdings)\b", flags=re.I),
 ]
-
-ALLOWED_EXACT = {
-    "README.md",
-    "docs/DOMAIN_BOUNDARY.md",
-    "docs/LEGACY_BRANCH_POLICY_2026-09-18.md",
-    "tools/check_domain_boundary.py",
-    "tests/test_domain_boundary.py",
-    "CONTRIBUTING.md",
-    # Historical tamper-evident checkpoint: frozen provenance may mention pre-split domains.
-    "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
-}
 
 SECRET_PATTERNS = [
     re.compile(r"sk-proj-[A-Za-z0-9_-]{12,}"),
@@ -57,17 +50,15 @@ SECRET_PATTERNS = [
     ),
 ]
 
-
 def tracked_paths() -> list[str]:
     out = subprocess.check_output(["git", "ls-files"], text=True)
     return [line.strip() for line in out.splitlines() if line.strip()]
-
 
 def path_violations(paths: list[str]) -> list[str]:
     bad: list[str] = []
     for raw in paths:
         path = raw.replace("\\", "/").strip("/")
-        if not path or path in ALLOWED_EXACT:
+        if not path:
             continue
         parts = PurePosixPath(path).parts
         if parts and parts[0].lower() in FORBIDDEN_TOP_LEVEL:
@@ -77,12 +68,9 @@ def path_violations(paths: list[str]) -> list[str]:
             bad.append(path)
     return sorted(set(bad))
 
-
 def content_violations(paths: list[str]) -> list[str]:
     bad: list[str] = []
     for p in paths:
-        if p in ALLOWED_EXACT:
-            continue
         path = Path(p)
         if not path.is_file():
             continue
@@ -92,9 +80,8 @@ def content_violations(paths: list[str]) -> list[str]:
             continue
         hits = [rx.pattern for rx in FORBIDDEN_CONTENT_PATTERNS if rx.search(text)]
         if hits:
-            bad.append(f"{p}: operational markers {hits}")
+            bad.append(f"{p}: non-research-domain vocabulary {hits}")
     return bad
-
 
 def secret_violations(paths: list[str]) -> list[str]:
     bad: list[str] = []
@@ -109,8 +96,6 @@ def secret_violations(paths: list[str]) -> list[str]:
         if any(rx.search(text) for rx in SECRET_PATTERNS):
             bad.append(f"{p}: possible credential material")
     return bad
-
-
 
 def manifest_violations() -> list[str]:
     manifest_path = Path("DOMAIN_MANIFEST.json")
@@ -133,8 +118,12 @@ def manifest_violations() -> list[str]:
     return bad
 
 def violations(paths: list[str]) -> list[str]:
-    return sorted(set(path_violations(paths) + content_violations(paths) + secret_violations(paths) + manifest_violations()))
-
+    return sorted(set(
+        path_violations(paths)
+        + content_violations(paths)
+        + secret_violations(paths)
+        + manifest_violations()
+    ))
 
 def main() -> None:
     bad = violations(tracked_paths())
@@ -144,7 +133,6 @@ def main() -> None:
             print(f" - {item}", file=sys.stderr)
         raise SystemExit(1)
     print("research-domain boundary: clean")
-
 
 if __name__ == "__main__":
     main()
