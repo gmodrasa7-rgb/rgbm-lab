@@ -1,0 +1,15 @@
+{
+  "schema_version": "1.0",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "canonical_role": "research",
+  "canonical": true,
+  "forbidden_roles": [
+    "funding_ops",
+    "stock_ops"
+  ],
+  "peer_repositories": {
+    "funding": "gmodrasa7-rgb/funding",
+    "stock": "gmodrasa7-rgb/Hyundai-"
+  },
+  "effective_date": "2026-09-18"
+}
