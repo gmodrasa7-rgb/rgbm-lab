@@ -12,7 +12,7 @@
     {
       "id": "XDOMAIN-correlation-is-first-class-resilience-variable",
       "claim": "For continuity/resilience analysis, correlation and common-cause failure structure should be modeled explicitly; nominal multiplicity or average-case solvency is not sufficient evidence of independent resilience.",
-      "attack": "cross-domain transfer across catastrophe insurance/risk pooling, production distributed-system failure traces, and ecological portfolio/response-diversity literature",
+      "attack": "cross-domain transfer across catastrophe insurance/risk pooling, production distributed-system failure traces, and ecological response-diversity literature",
       "decision": "KEEP",
       "reason": "External literature independently exhibits the same narrower causal structure: diversification benefits depend on dependence/response correlation, correlated losses/failures can create systemic tail risk, and nominal diversity does not guarantee independent failure domains. This supports the methodological variable, not a universal coexistence theorem.",
       "evidence_class": ["historical_transfer", "empirical_real_world"],
