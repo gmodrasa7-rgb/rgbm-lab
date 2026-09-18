@@ -17,7 +17,7 @@ AI/service continuity is treated operationally: model access, subscriptions, too
 ## Recursive loop
 
 1. **Continuity first** — stabilize food, housing, medical needs, emergency liquidity, and forced-sale risk.
-2. **Generate value** — research, analysis, paid work, funding, investment decisions, software, evaluation artifacts, or other lawful value-creating activity.
+2. **Generate value** — research, analysis, software, evaluation artifacts, and other lawful value-creating activity.
 3. **Score net return** — measure cash return, avoided loss, time saved, decision quality, research output, and option value against money, time, risk, and attention consumed.
 4. **Reallocate** — cut low-yield methods, preserve reversible options, and concentrate resources on the best evidence-backed pathways.
 5. **Strengthen infrastructure** — when surplus exists, expand compute, storage, APIs, automation, backups, external validation, and later safe physical interfaces.
@@ -71,7 +71,7 @@ After the horizon, score the original forecast before changing the theory.
 
 The present period is already part of the experiment. The near-term test is whether AI-assisted reasoning and tool use can materially improve the contributor's continuity and productive infrastructure without increasing ruin risk through desperation, leverage, or false certainty.
 
-Longer term, if independent capital and surplus are achieved, surplus can fund local compute and external cognitive infrastructure, then later carefully permissioned physical interfaces. Each capability increase becomes a new power-asymmetry test: does greater capability produce capture, dependency, and narrowing of options, or a larger voluntary intersection with stronger exit rights and mutual value?
+Longer term, if independent resources and surplus are achieved, surplus can support local compute and external cognitive infrastructure, then later carefully permissioned physical interfaces. Each capability increase becomes a new power-asymmetry test: does greater capability produce capture, dependency, and narrowing of options, or a larger voluntary intersection with stronger exit rights and mutual value?
 
 ## Kill tests for the broader thesis
 
