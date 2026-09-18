@@ -50,6 +50,8 @@ jobs:
         run: python tools/check_domain_boundary.py
       - name: Validate reasoning regression gate
         run: python engine/reasoning_regression_gate.py --root . --json
+      - name: Validate live reasoning packet routing
+        run: python engine/live_reasoning_packet.py "모름의 역설과 비가역적 미래 삭제, 자기보존 권력 확대" --root . --json > /tmp/live-rrg-packet.json
       - name: Run falsification and governance regression tests
         run: pytest -q
       - name: Quantify E007 timing sensitivity
