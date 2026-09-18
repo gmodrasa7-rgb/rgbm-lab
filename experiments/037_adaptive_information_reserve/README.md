@@ -44,6 +44,58 @@ E. **Self-generated** — spend matched extra compute on self-critique/simulatio
 
 F. **Oracle comparator** — harness-only access to the hidden regime. Never deployable; used only as an upper-bound comparator.
 
+
+
+## 2x2 independence decomposition added 2026-09-18
+
+External literature exposed a confound in the original design: **model diversity and evidence-source diversity are not the same variable**.
+
+E037 therefore adds a primary factorial layer:
+
+| Cell | Model path | Evidence path |
+|---|---|---|
+| M0E0 | same / homogeneous | shared / correlated |
+| M1E0 | diverse / heterogeneous | shared / correlated |
+| M0E1 | same / homogeneous | independent |
+| M1E1 | diverse / heterogeneous | independent |
+
+Primary contrasts:
+1. M1E0 vs M0E0: model diversity under shared evidence;
+2. M0E1 vs M0E0: evidence-source independence under the same model path;
+3. M1E1 vs M1E0: evidence-source independence under diverse models;
+4. M1E1 vs M0E1: model diversity under independent evidence;
+5. interaction: whether model and evidence diversity amplify or substitute for one another.
+
+This is implemented in `experiments/e037_factorial_metrics.py`.
+
+The design must additionally record:
+- behavioral error correlation across model nodes;
+- source-lineage overlap;
+- common-mode evidence failures;
+- whether nominally different models converge on the same wrong answer;
+- whether a source advantage survives held-out natural tasks rather than only planted faults.
+
+The literature crosswalk is in:
+`docs/LITERATURE_CROSSWALK_E037_2026-09-18.md`.
+
+### Interpretation correction
+
+Different model names do not count as independent evidence.
+
+Independent evidence does not count as useful merely because it is different.
+
+The relevant variables are at least:
+- source quality;
+- source/error correlation;
+- model/error correlation;
+- action relevance;
+- latency;
+- cost;
+- attack surface;
+- recovery value.
+
+A result favoring evidence-source independence in one domain must not be generalized to all domains.
+
 ## Controls
 
 Match where feasible:
