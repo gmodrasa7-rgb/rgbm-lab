@@ -108,7 +108,7 @@ Does practical-exit measurement identify non-voluntary states missed by aggregat
 
 ### E026 — Structured disagreement information gain
 
-Preregistered comparison of single-pass, self-critique, correlated committees, free debate, and structured independent disagreement at matched cost. Not yet executed.
+E026 now has a synthetic regime-shift/common-mode-error sweep plus an independent-first live/model protocol. The synthetic arm gives live interaction no bonus over matched independent static pooling, so interaction-specific generativity remains untested.
 
 ### E027 — Founder dependence null
 
