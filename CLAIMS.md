@@ -642,3 +642,35 @@ Status: **open / E034 preregistered; unexecuted**.
 **Interpretation boundary.** This is not a claim that every unobserved possibility deserves significant probability, nor that action must stop whenever uncertainty exists. It is a claim that non-observation and falsity are different epistemic states unless the relevant observation/model space is shown to be complete.
 
 Status: **open / E036 preregistered; external multi-model execution pending**.
+
+## C022 — Non-redundant update channels can have instrumental adaptive option value
+
+**Claim.** In at least some partially observed, non-stationary environments, preserving access to a sufficiently reliable and weakly correlated update channel can reduce post-regime-shift regret relative to irreversible pruning, highly correlated extra data, or matched internal self-critique, after preservation and coordination costs are counted.
+
+**Competing hypotheses.**
+1. Raw data volume, not source independence, explains the benefit.
+2. Matched internal self-critique or centralized simulation reproduces the same correction value more cheaply.
+3. Independent sources add mostly noise, adversarial error, or coordination cost.
+4. Relevant environments are stable/closed enough that source pruning has negligible future cost.
+5. Any apparent advantage comes from extra compute or samples rather than lower error correlation.
+
+**Operationalization.** E037 uses paired partially observed worlds with matched pre-shift evidence and hidden regime changes. It compares irreversible source pruning, highly correlated extra data, a weakly correlated external source, an independent adaptive agent, matched self-generated evidence, and a harness-only oracle comparator.
+
+**What would weaken C022.**
+- matched self-critique reproduces the independent-source benefit at lower cost and comparable failure correlation;
+- source independence adds no recovery value after source quality and sample count are matched;
+- preservation/coordination costs dominate across broad relevant parameter regions;
+- independent channels mainly increase false corrections or adversarial vulnerability;
+- stable closed-world environments show the same claimed benefit, indicating a confound rather than an open-world mechanism.
+
+**What would strengthen C022.**
+- weakly correlated update paths reduce post-shift regret under matched compute and gross information volume;
+- the benefit increases as source-error correlation falls and regime uncertainty rises;
+- current pre-shift performance remains similar while post-shift recovery diverges;
+- self-generated evidence underperforms truly independent evidence specifically when internal errors remain correlated;
+- the effect disappears or reverses when preservation cost/noise becomes high, yielding a reproducible conditional frontier rather than a universal preservation result.
+
+**Interpretation boundary.** C022 does not require or establish that reality is fundamentally data, that intelligence intrinsically wants information, that more data is always better, or that autonomous-agent preservation follows solely from information utility. It is a conditional mechanism claim about correction-path value under model incompleteness and regime change.
+
+Status: **open / E037 preregistered design; unexecuted; no empirical or external validation**.
+

@@ -107,13 +107,7 @@
     "experiments/036_open_world_absence_false/README.md",
     "docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
     "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
-    "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-    "funding/opportunities.json",
-    "funding/FUNDING_CANON_2026-09-18.md",
-    "funding/APPLICATION_LEDGER.md",
-    "funding/UPDATE_PROTOCOL.md",
-    "funding/GITHUB_SPONSORS_PLAN.md",
-    "funding/EXTERNAL_MIRROR_STATE.json"
+    "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md"
   ],
   "external_anchors": [
     {
@@ -210,7 +204,7 @@
     "2026-09-18 Intersection Reasoning Runtime v0.1: PR #53 introduced provider-neutral generator/independent-critic/judge orchestration, canonical retrieval, deterministic hard-gate demotion, local-only logs, and a natural-language CLI contract. Full PR research-ci + domain-boundary-ci passed before squash merge a11fe757c917df5495064b505519cf844d385370. External model credentials/adapters remain intentionally unconnected.",
     "2026-09-18 AI-development upgrade: merged PR #54 as 62159930ec546cb5ae4055841fb7e209c5edfc7e after domain-boundary and full research CI success. Added C021, E036, AI open-world epistemic-development theory, cross-model bridge, research continuity brief, and open-release loop.",
     "2026-09-18 Google Drive bridge: ChatGPT folder 1_6fc1Fv7bprAu9NoXx3YngW6z_ySxX2o contains Cross-Model Research Bridge doc 1z7PmdrlSCDg0R6dFJZqlc8gBL_SpJdvV3h4YnljwIGI, Research Continuity & Funding Brief doc 1aBzXx8xzDa5XhF6Uswl8uLyoXnkmk_YsjwF832n5-aY, and Continuity Action Board doc 1X7SH9hfV4zKJEWpGg46I1oAzHjqve-tPw3NzOniwFIE. These are private Drive documents; cross-model access requires the user's Claude/Gemini environment to connect to the same Drive or the user to share the document through those products.",
-    "2026-09-18 persistent funding system: GitHub funding/ is canonical; Google Drive folder Project Intersection Funding Canon mirrors Funding Canon and Application Ledger; a daily condition-watch sync checks official funder changes and Gmail replies and updates both stores only on meaningful changes."
+    "2026-09-18 domain-separation correction: funding operations are intentionally excluded from this research-memory manifest; funding continuity is governed by its separate domain canonical and must not be recreated as repository-local research state."
   ],
   "last_updated": "2026-09-18"
 }

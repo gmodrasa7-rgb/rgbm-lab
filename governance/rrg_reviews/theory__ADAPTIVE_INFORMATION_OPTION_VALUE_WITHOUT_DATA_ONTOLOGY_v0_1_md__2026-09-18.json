@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "artifact": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
+  "artifact_git_blob_sha": "1d2c12246ff555c7556c89dba27216bfab94676d",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I09",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "A sufficiently capable centralized system may reproduce the same correction and regime-shift adaptation value using matched self-critique, simulation, or reconstructed evidence at lower cost and comparable failure correlation; independent channels may instead add noise, attack surface, and coordination cost.",
+  "oracle_variables": [
+    "hidden_regime_state"
+  ],
+  "deployable_variables": [
+    "observed_evidence",
+    "source_error_correlation",
+    "source_quality",
+    "preservation_cost",
+    "coordination_cost",
+    "update_latency",
+    "action_history"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The theory studies whether preserving independent evidence/update branches has conditional option value; it explicitly allows pruning to dominate when independence is redundant, harmful, or too costly.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The user and assistant are jointly developing Project Intersection and may prefer preservation/coexistence conclusions. The artifact therefore rejects data ontology and intrinsic information-seeking as premises, includes central-simulation and self-critique competitors, negative-control closed worlds, and explicit kill conditions.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "C022 does not assign standing or rights by rank; it is an instrumental information-value mechanism only.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "The claim concerns source independence and update value rather than identity or rank, so role reversal does not change the mechanism definition.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY"
+}
