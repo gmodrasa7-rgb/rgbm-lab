@@ -99,14 +99,12 @@ No new EC ID was created: the discovered mechanism is a genuine new occurrence o
 - Same population, policy-independent denominator, explicit paired exogenous channels, no zero-support imputation, source/auditor lineage, omitted third parties, delayed irreversible harm, and exit/substrate-controller capture remain required.
 - E011 remains synthetic/internal; no KEEP/general promotion was created.
 
-## 7. Continuity capital / P1
+## 7. Research-domain boundary / P1
 
-- Confirmed settled bridge cash: KRW 0 / USD 0.
-- Manifund public proposal: not published; routing email/recommendation is not Formal Submitted, Accepted, or Paid.
-- Pure Node/BMC copy and target are ready, but South Korea onboarding/payout is unproven.
-- GitHub Sponsors is a medium-term rail, not a 30-day emergency rail; IBK beneficiary-name/SWIFT matching remains a real account-side gate.
-- Continuity Reserve percentage and absolute floor remain UNRESOLVED; no amount was invented.
-- Funding does not buy favorable conclusions, and artifact value cannot be separated from contributor/correction/generative lineage.
+- Live fundraising, sponsorship, grant-application, payout/KYC, banking, and personal-runway state are operational records and are not maintained in the research tree.
+- Those records were separated on 2026-09-18 into the `split/funding-ops` staging branch for migration to a dedicated operations repository.
+- Research may still test resource dependence, sponsor/evaluator capture, or continuity mechanisms as abstract variables, but no live platform/account/payment status is evidence for a scientific claim.
+- External resource provision cannot buy favorable conclusions, suppress negative results, or replace provenance and independent review.
 
 ## 8. Next kill test
 
