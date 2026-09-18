@@ -21,7 +21,6 @@ Research may model resource dependence, institutional capture, incentives, marke
 ### Funding / operations
 
 Keep outside research main:
-
 - live grant/application tracking
 - sponsorship/fundraising campaigns
 - payout, KYC, tax, bank, beneficiary, Stripe or payment-rail state
@@ -29,31 +28,32 @@ Keep outside research main:
 - live budget asks and donor/supporter ledgers
 - commercial-business execution
 
-Staging branch: `split/funding-ops`.
+Canonical location: `funding` branch under `funding/`.
 
-### Hyundai / market analysis
+### Investment / market analysis
 
 Keep outside research main:
-
-- Hyundai stock analysis
+- public-equity and Hyundai stock analysis
 - investor-flow, short-selling, lending, price/forecast ledgers
 - portfolio, deleveraging, trade timing, market-reward engines
 - market-specific source adapters and scoring tests
 
-Staging branch: `split/hyundai-analysis`.
+Canonical location: `funding` branch under `investment/`.
+
+Legacy `split/funding-ops` and `split/hyundai-analysis` branches are retained only as migration provenance.
 
 ## Mixed-file rule
 
 If one artifact contains both research and an excluded live domain:
 
-1. preserve the original in the appropriate archive/staging branch;
+1. preserve the original in the appropriate operational/archive branch;
 2. extract only the research-relevant abstraction into `main`;
 3. remove live account, payment, market-position, or operational state;
 4. reference provenance by commit/branch rather than duplicating operational state.
 
 ## Issue-tracker rule
 
-The research issue tracker contains only research questions, experiments, falsification work, reproducibility, and research governance. Funding/business/market execution issues are archived outside the research tracker.
+The research issue tracker contains only research questions, experiments, falsification work, reproducibility, and research governance. Funding/business/investment execution issues remain outside the research tracker.
 
 ## Enforcement
 
