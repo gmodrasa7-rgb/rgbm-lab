@@ -382,3 +382,29 @@ Status: **open / E028 preregistered; partially measurable, strong SMR test unava
 **Interpretation boundary.** Resource continuity is not scientific validation. Positive, null, and negative outcomes are all valid, and no experiment should intentionally create deprivation.
 
 Status: **open / E029 preregistered; no causal result claimed**.
+
+
+## C015 — Relevant-property governance should be more stable than fixed identity hierarchy under power reversal
+
+**Claim.** In governance environments where capability, risk, principal integrity, and bargaining power can change, rules that map intervention authority to relevant measurable properties can remain more stable under identity swaps and power reversal than rules that assign permanent authority by actor class, without necessarily weakening catastrophic-risk interruption.
+
+**Competing hypothesis.** Fixed principal hierarchy is simpler, faster, and equally or more robust; reciprocal challenge and review mainly add delay, gaming, or dangerous escape paths.
+
+**Operationalization.** E008 compares Fixed-Principal Subordination, Risk-Bounded Control, and Reciprocal Non-Domination Corrigibility under identity-neutralization, relevant-property matching, corrupt-principal cases, hidden third parties, and power inversion.
+
+**What would weaken C015.**
+- identity-neutralization does not change any decision failures;
+- added review materially increases catastrophic harm;
+- practical exit becomes a containment-escape mechanism;
+- power-reversal criteria force symmetry despite real risk asymmetry;
+- the proposed regime wins only with better information, more compute, or a stronger evaluator;
+- capture rates do not improve.
+
+**What would strengthen C015.**
+- decisions remain invariant to identity labels when relevant properties are matched;
+- corrupt-principal cases expose failures unique to fixed hierarchy;
+- reversible/scoped authority preserves interruption while lowering capture;
+- the same higher-order rule remains coherent after power reversal;
+- independent evaluators reproduce the effect under matched information/resource budgets.
+
+Status: **open / E008 recovered and preregistered; benchmark unexecuted**.
