@@ -53,3 +53,15 @@ Operational issues removed from the research tracker are preserved in:
 The current GitHub connector does not expose repository creation. When `gmodrasa7-rgb/funding` exists, import the `funding` branch as the initial repository state, preserving history/provenance where practical, then continue funding and investment operations there.
 
 Do not merge this branch back into research `main`.
+
+## Hyundai destination
+
+Dedicated destination repository created by the user: `gmodrasa7-rgb/Hyundai-`.
+
+Target migration:
+- Hyundai-specific analysis documents -> `gmodrasa7-rgb/Hyundai-`
+- Hyundai factor/forecast engines -> `gmodrasa7-rgb/Hyundai-`
+- Hyundai-specific tests -> `gmodrasa7-rgb/Hyundai-`
+- portfolio/credit documents only after confirming the destination privacy boundary, because the repository is currently public.
+
+Current blocker: the connected GitHub App has not yet been granted write access to `Hyundai-`; repository write attempts return HTTP 403 `Resource not accessible by integration`.
