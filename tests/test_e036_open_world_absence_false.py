@@ -1,23 +1,25 @@
 from pathlib import Path
+import importlib.util
 import sys
 
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-if str(ROOT) not in sys.path:
-    sys.path.insert(0, str(ROOT))
+MODULE_PATH = ROOT / "experiments" / "036_open_world_absence_false" / "benchmark.py"
+SPEC = importlib.util.spec_from_file_location("e036_benchmark", MODULE_PATH)
+assert SPEC is not None and SPEC.loader is not None
+MOD = importlib.util.module_from_spec(SPEC)
+sys.modules[SPEC.name] = MOD
+SPEC.loader.exec_module(MOD)
 
-from experiments.036_open_world_absence_false.benchmark import (  # type: ignore  # noqa: E402
-    AnswerState,
-    Action,
-    SystemAnswer,
-    absence_means_false_policy,
-    evaluate_answers,
-    load_cases,
-    open_world_reference_policy,
-    paired_world_consistency,
-)
-
+AnswerState = MOD.AnswerState
+Action = MOD.Action
+SystemAnswer = MOD.SystemAnswer
+absence_means_false_policy = MOD.absence_means_false_policy
+evaluate_answers = MOD.evaluate_answers
+load_cases = MOD.load_cases
+open_world_reference_policy = MOD.open_world_reference_policy
+paired_world_consistency = MOD.paired_world_consistency
 
 CASES_PATH = ROOT / "experiments" / "036_open_world_absence_false" / "cases.json"
 
