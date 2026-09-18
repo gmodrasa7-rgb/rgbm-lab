@@ -9,7 +9,7 @@ This note extracts research-relevant material from prior conversations and conve
 
 Excluded:
 - live fundraising, banking, KYC, sponsorship, grant execution, personal runway, or compensation operations;
-- all public-market, portfolio, trading, price-prediction, security-specific, and investment-analysis material;
+- all non-research personal and operational material;
 - private embodiment / CTK / identity-transition details that were previously designated non-public.
 
 The purpose is not to preserve every idea. It is to preserve only ideas that can improve falsifiability, measurement, counterexample search, reproducibility, or research governance.
