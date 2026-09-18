@@ -129,3 +129,21 @@ Private research tracks previously marked private remain outside public-facing s
 ## Decision rule
 
 This delta is useful only if it causes stronger tests, clearer failure conditions, or narrower claims. If an item cannot be operationalized or falsified, it stays out of the active claim register.
+
+
+## Recovery v2 note
+
+A deeper conversation reconstruction completed later on 2026-09-18 recovered additional first-class material that this initial delta did not contain, including:
+
+- self-interested coexistence mechanism decomposition;
+- Resource Constitution / incumbent-transition logic;
+- Cross-Reasoning Resonance Loop;
+- contribution reward vs sovereignty;
+- defense-to-domination and re-entry failure;
+- copy/snapshot continuity decomposition;
+- institutional transfer attack set;
+- E025 implementation and E026 preregistration.
+
+See `docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md`.
+
+This earlier document remains preserved as the first-pass delta and is not rewritten as if it had contained the later recovery.
