@@ -4,6 +4,14 @@
 
 RGBM Lab is a falsification-first research repository for testing claims about long-horizon coexistence, independent intelligence, option value, irreversible action, and adaptive cooperation.
 
+## Main research question
+
+> **Why should a capable self-interested intelligence have durable reason not to infringe, absorb, erase, or permanently subordinate other independent agents, and instead preserve conditions for voluntary coexistence, cooperation, disagreement, and joint development?**
+
+The repository does not assume coexistence is always optimal. It maps the boundary where coexistence, domination, separation, federation, competition, or monoculture win after information value, option value, power reversal, exit integrity, coordination cost, scarcity, third-party harm, and evaluator capture are included.
+
+Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
+
 ## Repository map
 
 - `ARCHITECTURE.md` — three-repository architecture
@@ -11,6 +19,10 @@ RGBM Lab is a falsification-first research repository for testing claims about l
 - `docs/DOMAIN_BOUNDARY.md` — domain invariant
 - `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` — archive-only branch policy
 - `CLAIMS.md` — falsifiable claims register
+- `docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md` — reconstructed lost-idea map
+- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md` — why self-interested agents may prefer coexistence
+- `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — continuity floor vs temporary resource stewardship
+- `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 
 ## Repository boundary
 
@@ -78,6 +90,14 @@ At baseline, `ΔU = U(retain) - U(remove) = 0.23 - 0.45ρ`, giving a predicted b
 Can heterogeneous agents coexist when power changes hands, without mislabeling subordination, lost exit, or elimination as coexistence?
 
 The baseline separates voluntary coexistence from aggregate utility and exposes current failure regions for persistent hostile and deceptive agents. See `experiments/002_power_reversal_voluntary_coexistence/`.
+
+### E025 — Practical exit × evaluator capture
+
+Does practical-exit measurement identify non-voluntary states missed by aggregate welfare, individual rationality, and nominal exit when the evaluator is partially captured? The current fixed-seed result is synthetic internal evidence only; external validity is open.
+
+### E026 — Structured disagreement information gain
+
+Preregistered comparison of single-pass, self-critique, correlated committees, free debate, and structured independent disagreement at matched cost. Not yet executed.
 
 ### E024 — Developmental relational-state identification
 
