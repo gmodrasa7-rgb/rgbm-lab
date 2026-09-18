@@ -149,3 +149,41 @@ Items move out of this reservoir only if they gain:
 - experiment capable of returning a negative result.
 
 Conversation recurrence alone is not evidence.
+
+
+## 9. Effective Exit precursor
+
+Before the richer Forward Exit scaffold, an earlier compact candidate was:
+
+`Effective Exit = Legal Exit × Outside Option Preservation × Affordable Transition`.
+
+This was later expanded because legal permission, outside options, and affordability did not fully capture:
+- branchability;
+- non-retaliation;
+- dependency escape;
+- control over whether/how to change.
+
+Current successor:
+`Forward Exit = Control × Branchability × ResourceAccess × NonRetaliation × DependencyEscape`.
+
+The earlier formula is preserved for lineage, not as the current canonical metric.
+
+## 10. Early copy/trajectory shorthand
+
+A historical shorthand stated:
+
+`Person ≈ Data + GenerativeTrajectory`.
+
+It was useful for noticing that static information and unrealized future trajectory are distinct, but it embeds ontology the current project cannot establish.
+
+Current operational replacement:
+- InformationValue;
+- ResonanceValue;
+- CausalContinuityValue;
+- IndependentAgencyValue;
+- FutureTrajectoryValue.
+
+Canonical file:
+`theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md`.
+
+The early shorthand remains historical only.
