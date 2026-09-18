@@ -1,0 +1,356 @@
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+from pathlib import Path
+from typing import Any, Iterable
+
+
+PROMOTABLE = {"KEEP", "MODIFY"}
+DECISIONS = PROMOTABLE | {"HOLD", "KILL"}
+CLAIM_TYPES = {
+    "normative_candidate",
+    "mechanism_hypothesis",
+    "synthetic_result",
+    "empirical_claim",
+    "logical_limit",
+    "mixed_with_explicit_separation",
+}
+REVERSIBILITY_LEVELS = {"reversible", "partially_reversible", "irreversible", "not_applicable"}
+ROLE_RESULTS = {"pass", "fail", "unclear", "not_applicable"}
+CONFLICT_STATUS = {"none", "managed", "unresolved"}
+
+
+class ReasoningRegressionGateError(ValueError):
+    pass
+
+
+def _load(path: Path) -> Any:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def git_blob_sha(path: Path) -> str:
+    data = path.read_bytes()
+    header = f"blob {len(data)}\0".encode("utf-8")
+    return hashlib.sha1(header + data).hexdigest()
+
+
+def _nonempty(value: Any) -> bool:
+    return isinstance(value, str) and bool(value.strip())
+
+
+def invariant_label_map(kernel: dict[str, Any]) -> dict[str, str]:
+    mapping: dict[str, str] = {}
+    ids: set[str] = set()
+    names: set[str] = set()
+
+    for inv in kernel.get("invariants", []):
+        iid = inv.get("id")
+        name = inv.get("name")
+        if not _nonempty(iid) or not _nonempty(name):
+            raise ReasoningRegressionGateError("each invariant requires non-empty id and name")
+        if iid in ids:
+            raise ReasoningRegressionGateError(f"duplicate invariant id: {iid}")
+        if name in names:
+            raise ReasoningRegressionGateError(f"duplicate invariant name: {name}")
+        ids.add(iid)
+        names.add(name)
+
+        labels = [iid, name, *inv.get("aliases", [])]
+        for label in labels:
+            if not _nonempty(label):
+                raise ReasoningRegressionGateError(f"invalid invariant label for {iid}: {label!r}")
+            previous = mapping.get(label)
+            if previous is not None and previous != iid:
+                raise ReasoningRegressionGateError(
+                    f"ambiguous invariant label {label!r}: {previous} vs {iid}"
+                )
+            mapping[label] = iid
+
+    if not (7 <= len(ids) <= 12):
+        raise ReasoningRegressionGateError(
+            f"canonical kernel must remain compressed to 7-12 invariants; observed={len(ids)}"
+        )
+
+    blockers = kernel.get("hard_blockers", [])
+    if not blockers or len(set(blockers)) != len(blockers):
+        raise ReasoningRegressionGateError("hard_blockers must be a non-empty unique list")
+
+    return mapping
+
+
+def validate_challenges(challenges: dict[str, Any], label_map: dict[str, str]) -> None:
+    ids: set[str] = set()
+    for case in challenges.get("cases", []):
+        cid = case.get("id")
+        if not _nonempty(cid) or cid in ids:
+            raise ReasoningRegressionGateError(f"invalid or duplicate challenge id: {cid!r}")
+        ids.add(cid)
+        labels = case.get("expected_invariants", [])
+        if not labels:
+            raise ReasoningRegressionGateError(f"{cid}: expected_invariants is empty")
+        unknown = [label for label in labels if label not in label_map]
+        if unknown:
+            raise ReasoningRegressionGateError(
+                f"{cid}: unknown invariant labels: {unknown}"
+            )
+
+
+def validate_review(
+    review: dict[str, Any],
+    *,
+    kernel: dict[str, Any],
+    label_map: dict[str, str],
+) -> None:
+    required_text = [
+        "artifact",
+        "artifact_git_blob_sha",
+        "date",
+        "strongest_contradiction",
+        "affected_independent_branches",
+        "evaluator_conflict_notes",
+        "weakest_node_notes",
+        "power_reversal_notes",
+    ]
+    for key in required_text:
+        if not _nonempty(review.get(key)):
+            raise ReasoningRegressionGateError(f"review missing non-empty {key}")
+
+    if review.get("claim_type") not in CLAIM_TYPES:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid claim_type={review.get('claim_type')!r}"
+        )
+    if review.get("reversibility_level") not in REVERSIBILITY_LEVELS:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid reversibility_level"
+        )
+    if review.get("evaluator_conflict_status") not in CONFLICT_STATUS:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid evaluator_conflict_status"
+        )
+    if review.get("weakest_node_result") not in ROLE_RESULTS:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid weakest_node_result"
+        )
+    if review.get("power_reversal_result") not in ROLE_RESULTS:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid power_reversal_result"
+        )
+    decision = review.get("decision")
+    if decision not in DECISIONS:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: invalid decision={decision!r}"
+        )
+
+    labels = review.get("relevant_invariants", [])
+    if not isinstance(labels, list) or not labels:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: relevant_invariants must be non-empty"
+        )
+    invariant_ids: set[str] = set()
+    for label in labels:
+        if label not in label_map:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: unknown invariant label={label!r}"
+            )
+        invariant_ids.add(label_map[label])
+
+    oracle = review.get("oracle_variables", [])
+    deployable = review.get("deployable_variables", [])
+    if not isinstance(oracle, list) or not isinstance(deployable, list):
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: oracle/deployable variables must be lists"
+        )
+    if oracle and "I09" not in invariant_ids:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: oracle variables require I09 Oracle Boundary"
+        )
+
+    if review.get("reversibility_level") == "irreversible":
+        missing = {"I04", "I05"} - invariant_ids
+        if missing:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: irreversible claim requires {sorted(missing)}"
+            )
+
+    if review.get("evaluator_conflict_status") != "none" and "I07" not in invariant_ids:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: evaluator conflict requires I07"
+        )
+
+    if (
+        review.get("weakest_node_result") != "not_applicable"
+        or review.get("power_reversal_result") != "not_applicable"
+    ) and "I06" not in invariant_ids:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: role test requires I06"
+        )
+
+    blockers = review.get("blockers")
+    expected_blockers = set(kernel.get("hard_blockers", []))
+    if not isinstance(blockers, dict) or set(blockers) != expected_blockers:
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: blockers must exactly match canonical hard blockers"
+        )
+    if not all(isinstance(value, bool) for value in blockers.values()):
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: blocker values must be booleans"
+        )
+
+    prior = review.get("prior_killed_hypotheses", [])
+    evidence = review.get("new_evidence_refs", [])
+    if not isinstance(prior, list) or not isinstance(evidence, list):
+        raise ReasoningRegressionGateError(
+            f"{review['artifact']}: prior_killed_hypotheses/new_evidence_refs must be lists"
+        )
+
+    if decision in PROMOTABLE:
+        active = [key for key, value in blockers.items() if value]
+        if active:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: promotable review has active blockers={active}"
+            )
+        if review.get("evaluator_conflict_status") == "unresolved":
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: unresolved evaluator conflict cannot be promoted"
+            )
+        for key in ("weakest_node_result", "power_reversal_result"):
+            if review.get(key) in {"fail", "unclear"}:
+                raise ReasoningRegressionGateError(
+                    f"{review['artifact']}: promotable review has {key}={review.get(key)!r}"
+                )
+
+        if prior and not evidence:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: re-engaging killed hypotheses requires new_evidence_refs"
+            )
+
+
+def load_reviews(
+    review_dir: Path,
+    *,
+    kernel: dict[str, Any],
+    label_map: dict[str, str],
+) -> list[dict[str, Any]]:
+    reviews: list[dict[str, Any]] = []
+    if not review_dir.exists():
+        return reviews
+    for path in sorted(review_dir.glob("*.json")):
+        review = _load(path)
+        validate_review(review, kernel=kernel, label_map=label_map)
+        review["_review_path"] = str(path)
+        reviews.append(review)
+    return reviews
+
+
+def current_theory_files(root: Path, theory_directory: str) -> list[str]:
+    base = root / theory_directory
+    if not base.exists():
+        return []
+    return sorted(
+        str(path.relative_to(root)).replace("\\", "/")
+        for path in base.rglob("*.md")
+        if path.is_file()
+    )
+
+
+def required_current_reviews(
+    root: Path,
+    baseline: dict[str, Any],
+) -> dict[str, str]:
+    policy = baseline["policy"]
+    guarded: dict[str, str] = baseline.get("guarded_blobs", {})
+    required: dict[str, str] = {}
+
+    if policy.get("all_new_theory_requires_current_review", False):
+        for artifact in current_theory_files(root, policy["theory_directory"]):
+            if artifact not in guarded:
+                required[artifact] = git_blob_sha(root / artifact)
+
+    if policy.get("changed_guarded_artifact_requires_current_review", False):
+        for artifact, baseline_sha in guarded.items():
+            path = root / artifact
+            if not path.exists():
+                raise ReasoningRegressionGateError(
+                    f"guarded artifact missing: {artifact}"
+                )
+            current_sha = git_blob_sha(path)
+            if current_sha != baseline_sha:
+                required[artifact] = current_sha
+
+    return required
+
+
+def validate_required_reviews(
+    required: dict[str, str],
+    reviews: Iterable[dict[str, Any]],
+) -> None:
+    by_artifact: dict[str, list[dict[str, Any]]] = {}
+    for review in reviews:
+        by_artifact.setdefault(review["artifact"], []).append(review)
+
+    missing: list[str] = []
+    for artifact, current_sha in sorted(required.items()):
+        candidates = [
+            r for r in by_artifact.get(artifact, [])
+            if r.get("artifact_git_blob_sha") == current_sha
+            and r.get("decision") in PROMOTABLE
+        ]
+        if not candidates:
+            missing.append(f"{artifact}@{current_sha}")
+
+    if missing:
+        raise ReasoningRegressionGateError(
+            "current promotable RRG review required for: " + ", ".join(missing)
+        )
+
+
+def validate_repository(root: Path) -> dict[str, Any]:
+    kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
+    baseline_path = root / "governance" / "RRG_BASELINE_v0_1_2026-09-18.json"
+    challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
+
+    kernel = _load(kernel_path)
+    baseline = _load(baseline_path)
+    challenges = _load(challenge_path)
+
+    label_map = invariant_label_map(kernel)
+    validate_challenges(challenges, label_map)
+
+    review_dir = root / baseline["policy"]["review_directory"]
+    reviews = load_reviews(review_dir, kernel=kernel, label_map=label_map)
+    required = required_current_reviews(root, baseline)
+    validate_required_reviews(required, reviews)
+
+    return {
+        "kernel_invariants": len(kernel["invariants"]),
+        "challenge_cases": len(challenges["cases"]),
+        "review_records": len(reviews),
+        "artifacts_requiring_current_review": sorted(required),
+        "status": "PASS",
+    }
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description="Validate Project Intersection reasoning regression gate.")
+    parser.add_argument("--root", default=".")
+    parser.add_argument("--json", action="store_true", dest="as_json")
+    args = parser.parse_args()
+
+    report = validate_repository(Path(args.root).resolve())
+    if args.as_json:
+        print(json.dumps(report, indent=2, sort_keys=True))
+    else:
+        print(
+            "RRG PASS: "
+            f"invariants={report['kernel_invariants']} "
+            f"challenges={report['challenge_cases']} "
+            f"reviews={report['review_records']} "
+            f"required_current_reviews={len(report['artifacts_requiring_current_review'])}"
+        )
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
