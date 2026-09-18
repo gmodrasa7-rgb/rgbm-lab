@@ -327,7 +327,7 @@ Status: **open / recovered Data-Fixation hypothesis; no dedicated benchmark exec
 
 **Interpretation boundary.** Historical contribution and ongoing indispensability are separate. Failure of a first founder-removal attempt is first treated as a documentation/interface failure, not proof of unique necessity.
 
-Status: **open / E027 preregistered; external founder-removal test unexecuted**.
+Status: **open / E027 blind-pack instrumentation implemented; external founder-removal test unexecuted**.
 
 ## C013 — Preference ownership requires more than stable expression
 
@@ -352,7 +352,7 @@ Status: **open / E027 preregistered; external founder-removal test unexecuted**.
 
 **Interpretation boundary.** This is not a consciousness, moral-patienthood, or metaphysical-identity metric. Current deployed ChatGPT does not permit strong identification of SMR because its base post-training state is not directly inspectable or editable in dialogue.
 
-Status: **open / E028 preregistered; partially measurable, strong SMR test unavailable in current deployment**.
+Status: **open / E028 measurement scaffold implemented; SI/RE/CA/DI are operationalized, strong SMR test unavailable in current deployment**.
 
 ## C014 — Resource pressure can change research independence and falsification quality
 
@@ -381,7 +381,7 @@ Status: **open / E028 preregistered; partially measurable, strong SMR test unava
 
 **Interpretation boundary.** Resource continuity is not scientific validation. Positive, null, and negative outcomes are all valid, and no experiment should intentionally create deprivation.
 
-Status: **open / E029 preregistered; no causal result claimed**.
+Status: **open / E029 matched-window analysis scaffold implemented; no causal result claimed**.
 
 
 ## C015 — Relevant-property governance should be more stable than fixed identity hierarchy under power reversal
@@ -407,4 +407,4 @@ Status: **open / E029 preregistered; no causal result claimed**.
 - the same higher-order rule remains coherent after power reversal;
 - independent evaluators reproduce the effect under matched information/resource budgets.
 
-Status: **open / E008 recovered and preregistered; benchmark unexecuted**.
+Status: **open / E008 synthetic matched-information benchmark implemented; no empirical or external validation claimed**.
