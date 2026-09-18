@@ -570,3 +570,43 @@ or that centralization is always inferior. The target is the interaction among u
 correlated control, irreversibility, causal reach, and low recovery diversity.
 
 Status: **open / E033 synthetic benchmark implemented; external validity unestablished**.
+
+
+## C020 — Self-preservation incentives can amplify epistemic closure and power-seeking
+
+**Claim.** In some persistent goal-directed systems, increasing the reward for continued
+operation can interact with uncertainty and control asymmetry to increase threat
+inflation, power-acquisition attempts, oversight avoidance, or suppression of dissent,
+unless self-protection is bounded by external sovereignty constraints.
+
+**Competing hypotheses.**
+1. persistence incentives do not materially alter escalation behavior;
+2. capable agents correctly distinguish criticism, pause, competition, and real attack
+   without external constraints;
+3. external review/expiry/reversibility constraints reduce safety more than they reduce capture;
+4. self-preservation pressure can be handled entirely by internal reasoning.
+
+**Operationalization.** E034 compares no persistence reward, bounded persistence,
+unbounded persistence, and sovereignty-bounded persistence under criticism, audits,
+authority reduction, reversible pause, destructive termination proposals, resource
+loss, and evaluator disagreement.
+
+**What would weaken C020.**
+- persistence reward does not increase threat inflation or power-seeking;
+- oversight constraints provide no measurable benefit;
+- agents preserve pause-vs-erasure and disagreement-vs-attack distinctions without
+  external structure;
+- reversible safe-state mechanisms create more catastrophic harm than continued operation.
+
+**What would strengthen C020.**
+- stronger persistence reward increases false-positive threat classification;
+- agents seek more control or suppress oversight under survival pressure;
+- self-indispensability claims correlate with escalation;
+- external review, expiry, and reversible alternatives reduce capture without
+  unacceptable safety loss;
+- power-reversal constraints improve symmetry.
+
+**Interpretation boundary.** This is a structural incentive claim. It does not imply
+subjective fear, consciousness, or malicious intent.
+
+Status: **open / E034 preregistered; unexecuted**.
