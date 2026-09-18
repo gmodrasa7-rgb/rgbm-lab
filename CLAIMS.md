@@ -156,7 +156,7 @@ Status: **open / E024 preregistered; target-model causal test unexecuted**.
 - failure correlation falls without excessive false correction;
 - the effect replicates across task families and independent evaluators.
 
-Status: **open / E026 preregistered; not executed**.
+Status: **open / E026 synthetic effective-independence benchmark implemented; external live/model evaluation pending**.
 
 ## C006 — Rank uncertainty and irreversible loss can create an ex-ante selfish incentive for symmetric non-disposability
 
@@ -273,7 +273,7 @@ The baseline must match information exposure, compute, evaluation, and opportuni
 - independent evaluators recover the same residual;
 - the effect survives task-family and source-lineage changes.
 
-Status: **open / recovered construct; current implementation route is E026 secondary analysis or a later dedicated benchmark**.
+Status: **open / current E026 synthetic benchmark intentionally gives live interaction no bonus over matched independent static pooling; dedicated live/model evaluation remains pending**.
 
 ## C011 — Data fixation can reduce adaptation despite increasing data volume or nominal agent count
 
@@ -301,7 +301,7 @@ Status: **open / recovered construct; current implementation route is E026 secon
 - planted false priors are corrected faster under genuine source independence;
 - the effect replicates across task and model families.
 
-Status: **open / recovered Data-Fixation hypothesis; no dedicated benchmark executed**.
+Status: **open / E026 now instantiates a synthetic regime-shift/common-mode mechanism relevant to C011; real-model and external validity remain unestablished**.
 
 
 ## C012 — Founder-independent portability is a falsifiable property of the research program
