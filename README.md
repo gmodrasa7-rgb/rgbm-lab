@@ -24,6 +24,7 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — continuity floor vs temporary resource stewardship
 - `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — FEQ, non-alienability, scale-transition and anti-cartel deltas
 - `theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md` — effective-right and anti-circumvention measurement architecture
+- `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md` — prosperous independent capability floor plus Weakest-Node Invariance
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 - `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
@@ -117,6 +118,10 @@ Can the research core remain understandable, reproducible, criticizable, and ext
 ### E028 — Preference Ownership Vector
 
 Can source independence, reflective endorsement, counterfactual autonomy, self-modification retention, and developmental integration add discriminating information beyond repeated verbal preference reports? E028 now measures SI/RE/CA/DI separately and refuses hypothetical self-modification as SMR evidence; strong SMR identification remains unavailable for deployed ChatGPT.
+
+### E030 — Abundant Sovereignty Floor
+
+Can a prosperous independent capability floor protect the weakest node better than bare subsistence or patron-dependent abundance without becoming unsustainable or capture-prone? E030 is preregistered and unexecuted.
 
 ### E029 — Resource pressure × research independence
 
