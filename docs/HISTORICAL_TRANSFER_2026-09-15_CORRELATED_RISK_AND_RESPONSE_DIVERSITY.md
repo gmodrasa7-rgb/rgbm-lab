@@ -38,11 +38,7 @@ Source: https://consensus.app/papers/analysis-and-modeling-of-timecorrelated-fai
 
 For Project Intersection, this attacks naive provider/model redundancy: two AI nodes, archives, or substrate providers do not form two continuity paths if a shared power, account, policy, model lineage, cloud region, payment rail, or governance authority can fail them together.
 
-## Transfer 4 — Ecology: portfolio benefit depends on response correlation
-
-Schindler, Armstrong & Reed (2015), *Frontiers in Ecology and the Environment*, describe ecological portfolio effects in which aggregate biological systems can be less volatile because component dynamics are weakly or negatively correlated over time and space. Their framework explicitly emphasizes robustness to perturbations that may not be predictable in advance.
-
-Source: https://consensus.app/papers/the-portfolio-concept-in-ecology-and-evolution-schindler-armstrong/f28b5a8d5d9a58978ac2072e915c0222/?utm_source=chatgpt
+## Transfer 4 — Ecology: response diversity depends on correlation
 
 Walker et al. (2023), *Nature Sustainability*, argue for `response diversity`: components that respond differently to disturbance can sustain function under turbulence, and this diversity may need to be actively maintained rather than assumed.
 
