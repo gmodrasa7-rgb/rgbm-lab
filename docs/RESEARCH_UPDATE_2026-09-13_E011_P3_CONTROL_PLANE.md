@@ -15,11 +15,11 @@ This file does not replace canonical memory or prior failed branches.
 
 ### Defect found
 
-`engine/priority_portfolio_agent.py` predates the constitutional priority lock and globally scores/re-ranks all tracks. Left unguarded, a scalar portfolio optimizer could demote P1/P2/P3 when another track scores higher.
+`engine/priority_allocation_agent.py` predates the constitutional priority lock and globally scores/re-ranks all tracks. Left unguarded, a scalar allocation optimizer could demote P1/P2/P3 when another track scores higher.
 
 ### Correction
 
-Added `engine/constitutional_portfolio_controller.py` as the authorized wrapper while the core lock is active.
+Added `engine/constitutional_allocation_controller.py` as the authorized wrapper while the core lock is active.
 
 It enforces:
 
