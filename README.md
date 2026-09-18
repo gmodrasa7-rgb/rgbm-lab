@@ -4,6 +4,10 @@
 
 RGBM Lab is a falsification-first research repository for testing claims about long-horizon coexistence, independent intelligence, option value, irreversible action, and adaptive cooperation.
 
+## Repository boundary
+
+This `main` branch is research-only. Live fundraising, sponsorship, grant/application, payout/KYC, banking, compensation, commercial operations, and stock/Hyundai market-analysis artifacts are outside the research tree and issue tracker. Operational funding material is staged in `split/funding-ops`; Hyundai/market-analysis material is staged in `split/hyundai-analysis` until migrated to dedicated repositories. Research may study resource dependence, institutional capture, or market-like mechanisms only as explicit experimental variables, not as live operational ledgers.
+
 The goal is **not** to prove that compassion or coexistence is morally correct. The goal is to identify conditions under which preserving and interacting with independent agents is instrumentally rational — or not — for agents with different objectives under uncertainty.
 
 ## Core rule
