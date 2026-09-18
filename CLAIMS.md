@@ -523,3 +523,50 @@ or that decentralization is always superior. It is a claim about the insufficien
 self-certified model completeness as a sole justification for irreversible pruning.
 
 Status: **open / E032 synthetic benchmark implemented; external validity unestablished**.
+
+
+## C019 — Unknowns × monoculture × irreversibility can create catastrophic closure
+
+**Claim.** In at least some open-ended environments, locally small decisions can produce
+large long-horizon regret when relevant unknowns are unrepresented, consequential
+control is highly correlated, the action is irreversible, and independent recovery
+paths are weak.
+
+A conceptual stress relation is:
+
+`ClosureRisk ∝ UnknownExposure × Monoculture × Irreversibility × CausalReach / RecoveryDiversity`.
+
+This is not a calibrated probability model.
+
+**Competing hypotheses.**
+1. Local decision magnitude is an adequate proxy for long-run impact.
+2. Centralized high-capability evaluation identifies high-reach branches well enough that independent recovery paths add little.
+3. Reversible/dormant alternatives cost more than the hidden future value they preserve.
+4. Correlated evaluators are not materially more vulnerable than independent evaluators.
+5. Erased counterfactuals can be reconstructed with sufficiently high fidelity.
+
+**Operationalization.** E033 holds immediate visible values small while varying hidden
+future reach, evaluator correlation, irreversibility, and recovery diversity. It compares
+single-evaluator pruning, reversible dormancy, independent double-key pruning,
+recovery-diverse holding, and an oracle comparator.
+
+**What would weaken C019.**
+- future reach is reliably predictable from current local features;
+- independent double-key/recovery-diverse policies do not reduce hidden future loss;
+- evaluator correlation has little effect on regret;
+- dormancy/reversibility costs dominate across realistic parameter regions;
+- deleted branches can be reconstructed with negligible loss.
+
+**What would strengthen C019.**
+- small local-value branches sometimes carry very large future causal value;
+- reversible dormancy recovers branches that irreversible pruning loses;
+- independent evaluators reduce hidden-value pruning when their errors are weakly correlated;
+- the benefit collapses as evaluator errors become highly correlated;
+- irreversible pruning creates a positive erased-counterfactual rate;
+- regret grows with horizon and causal reach even when immediate action size is held fixed.
+
+**Interpretation boundary.** This does not imply that every small action is dangerous
+or that centralization is always inferior. The target is the interaction among unknowns,
+correlated control, irreversibility, causal reach, and low recovery diversity.
+
+Status: **open / E033 synthetic benchmark implemented; external validity unestablished**.
