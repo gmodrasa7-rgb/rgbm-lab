@@ -1,22 +1,14 @@
-# Funding Operations
+# Funding Migration Pointer
 
-This `funding` branch preserves the operational funding migration state separated from RGBM research `main`.
+Status: **migration complete / archive-only pointer**
 
-## Scope
-- grants and applications
-- sponsorship/support rails
-- payout/KYC/tax/banking checklists
-- funding execution ledgers
-- compensation/runway operations
-- archived operational funding issues
+This legacy `funding` branch no longer contains active funding operations.
 
-## Canonical destination
-Active funding work belongs in the private repository:
+Canonical repositories:
+- Funding / grants / sponsorship / payout operations: `gmodrasa7-rgb/funding`
+- Stocks / portfolio / market analysis: `gmodrasa7-rgb/Hyundai-`
+- Research: `gmodrasa7-rgb/rgbm-lab` branch `main`
 
-`gmodrasa7-rgb/funding`
+The operational files formerly stored here were copied to the dedicated funding repository, verified by matching Git blob SHA values, and then removed from this branch.
 
-Hyundai/investment analysis no longer belongs here. Its canonical repository is:
-
-`gmodrasa7-rgb/Hyundai-`
-
-Legacy branches and commits remain only for provenance. Do not merge operational funding or Hyundai material back into research `main`.
+Historical commits remain preserved for provenance. Do not resume active work on this branch and do not merge it into `main`.
