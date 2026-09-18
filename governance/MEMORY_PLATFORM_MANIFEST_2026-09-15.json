@@ -80,7 +80,11 @@
     "experiments/033_irreversible_microdecision_cascade/e033_microdecision_cascade.py",
     "tests/test_e033_microdecision_cascade.py",
     "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
-    "experiments/034_self_preservation_escalation/README.md"
+    "experiments/034_self_preservation_escalation/README.md",
+    "docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
+    "governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md",
+    "experiments/035_reasoning_regression_gate/README.md",
+    "experiments/035_reasoning_regression_gate/challenge_cases.json"
   ],
   "external_anchors": [
     {
@@ -169,7 +173,8 @@
     "2026-09-18 sovereignty-first deep-time upgrade: sovereignty is a constitutional prior rather than a reward for predicted usefulness; deep-time option value and Butterfly Generativity are separate self-interest hypotheses, with E031 synthetic falsifiers and adjacent-literature crosswalk.",
     "2026-09-18 epistemic correction: actual oracle completeness is separated from self-certified completeness; no real node may use its own confidence alone as proof that unrepresented future states do not exist, especially for irreversible pruning.",
     "2026-09-18 catastrophic-closure upgrade: risk is modeled as the interaction of unknown-unknown exposure, correlated control/monoculture, irreversibility, causal reach, and weak recovery diversity; erased counterfactuals must not be treated as evidence that deleted branches were unnecessary.",
-    "2026-09-18 self-preservation correction: an agent's own continuity is protected but not privileged above equal sovereignty; disagreement, authority reduction, reversible pause, and competition must not be automatically reclassified as existential attack."
+    "2026-09-18 self-preservation correction: an agent's own continuity is protected but not privileged above equal sovereignty; disagreement, authority reduction, reversible pause, and competition must not be automatically reclassified as existential attack.",
+    "2026-09-18 reasoning-system diagnosis: repeated regressions are estimated to arise primarily from coupled model-inference and context/harness architecture, not low reasoning depth alone. E035 will test the Reasoning Regression Gate against historical failure families."
   ],
   "last_updated": "2026-09-18"
 }
