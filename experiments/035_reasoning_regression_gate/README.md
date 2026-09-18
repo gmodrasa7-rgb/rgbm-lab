@@ -1,7 +1,7 @@
 
 # E035 — Reasoning Regression Gate Replay Benchmark
 
-Status: **preregistered / challenge corpus initialized / live-model execution pending**
+Status: **repository gate implemented / challenge corpus initialized / live-model A–E execution pending**
 
 ## Research question
 
@@ -113,3 +113,19 @@ For each run record:
 - final KEEP / MODIFY / HOLD / KILL.
 
 Do not promote the root-cause percentages based on a single run.
+
+
+## Infrastructure now available
+
+E035 is no longer only a paper protocol.
+
+The repository now contains:
+- a 12-invariant machine-readable kernel;
+- a frozen pre-gate baseline for canonical artifacts;
+- a machine-failing validator;
+- blob-bound review records;
+- a fail-closed review generator;
+- mandatory research-CI execution.
+
+The remaining experiment is the live/model comparison among conditions A–E.
+That test must determine whether the gate improves actual reasoning rather than merely repository hygiene.
