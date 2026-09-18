@@ -85,3 +85,44 @@ Narrow or kill the Cross-Reasoning claim if, under matched budget and held-out e
 A positive result would support only the incremental-information claim under the tested tasks.
 
 It would not prove that diversity is always beneficial, that independent agents deserve preservation, or that disagreement is intrinsically good.
+
+
+## Secondary recovered estimands
+
+### Information gain
+
+Historical HIVL scaffold:
+
+`IG = H(S_0) - H(S_1)`.
+
+Use only when the task exposes a defensible probability/state distribution. Do not equate lower reported uncertainty with greater truth.
+
+### Effective-independence sweep
+
+Rather than compare only “one vs many,” sweep effective correlation by varying:
+- shared vs independent sources;
+- shared vs distinct context;
+- same vs different model families where available;
+- same vs independent evaluator;
+- shared vs independent tool/data path.
+
+Test for an interior optimum: too little diversity can create common-mode failure, while too much can increase false corrections and cost.
+
+### Intersection Generativity
+
+Add a matched non-interactive baseline:
+
+`G_intersection = Performance(live A×B) - BestMatchedNonInteractiveBaseline`.
+
+The baseline must include static pooling of both agents' pre-generated outputs and equalized extra compute.
+
+### Data-fixation transfer
+
+Include at least one regime-shift task in which:
+- total data volume is held approximately fixed;
+- source correlation changes;
+- a planted prior becomes wrong after the shift.
+
+Measure adaptation lag and common-mode error.
+
+These secondary analyses connect E026 to C010 and C011 without assuming that all diversity is useful.
