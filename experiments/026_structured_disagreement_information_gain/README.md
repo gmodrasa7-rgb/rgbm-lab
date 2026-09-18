@@ -1,6 +1,6 @@
 # E026 — Structured Disagreement Information Gain
 
-Status: **preregistered design / not yet executed**
+Status: **synthetic effective-independence benchmark implemented; independent-first live/model protocol preregistered; no external model evaluation yet**
 
 ## Research question
 
@@ -126,3 +126,18 @@ Include at least one regime-shift task in which:
 Measure adaptation lag and common-mode error.
 
 These secondary analyses connect E026 to C010 and C011 without assuming that all diversity is useful.
+
+
+## 2026-09-18 execution update
+
+Implemented:
+- `e026_independence_sweep.py`: correlated-error / regime-shift mechanism benchmark;
+- `SYNTHETIC_BOUNDARY.md`: interpretation boundary;
+- `LIVE_EVAL_PROTOCOL.md`: independent-first, matched-static-pool, selector, topology, and adversarial-persuasion protocol;
+- regression tests for common-mode failure, false corrections, deterministic runs, cost matching, and the no-free-interaction-bonus rule.
+
+External literature crosswalk:
+- `docs/LITERATURE_CROSSWALK_E026_2026-09-18.md`.
+
+Critical correction:
+the synthetic "structured" arm is intentionally identical to independent static pooling. Therefore current code can test effective-independence/common-mode mechanisms but cannot support C010's live-interaction generativity claim.
