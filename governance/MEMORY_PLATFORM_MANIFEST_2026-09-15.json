@@ -16,7 +16,20 @@
     "engine/continuity_checkpoint.py",
     "tests/test_continuity_checkpoint.py",
     "theory/NON_DISPOSABILITY_FLOOR.md",
-    "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md"
+    "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+    "CLAIMS.md",
+    "docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
+    "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
+    "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
+    "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+    "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+    "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
+    "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
+    "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-18.md",
+    "experiments/025_practical_exit_evaluator_capture/README.md",
+    "experiments/025_practical_exit_evaluator_capture/e025_capture_benchmark.py",
+    "experiments/026_structured_disagreement_information_gain/README.md",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json"
   ],
   "external_anchors": [
     {
@@ -61,10 +74,17 @@
     "no_single_store_can_rewrite_canon": true,
     "continuity_checkpoint_requires_two_of_three_quorum": true,
     "automation_capacity_reserve_slot_governed": true,
-    "automation_create_is_last_resort": true
+    "automation_create_is_last_resort": true,
+    "conversation_recovery_is_additive": true,
+    "recovered_memory_not_scientific_evidence": true,
+    "context_loss_requires_repository_diff": true
   },
   "cross_platform_quorum": {
-    "stores": ["github", "google_drive", "notion"],
+    "stores": [
+      "github",
+      "google_drive",
+      "notion"
+    ],
     "minimum_matching_checkpoint_roots": 2,
     "checkpoint_path": "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
     "validator_path": "engine/continuity_checkpoint.py",
@@ -75,6 +95,7 @@
     "github_canonical_memory_and_preservation_manifest",
     "continuity_checkpoint_quorum_and_chain",
     "github_changes_after_snapshot",
+    "conversation_recovery_synthesis_and_backlog",
     "notion_canonical_and_decision_pages",
     "google_drive_00_canonical_and_task_folder",
     "task_relevant_gmail_slack_market_web_sources",
@@ -86,6 +107,8 @@
     "A new canonical checkpoint cannot be promoted from a single store. At least two of GitHub, Google Drive, and Notion must independently expose the same checkpoint root.",
     "Automation creation follows create-last governance: preserve at least one reserve slot where practical; merge/update/pause-superseded before creating another recurring task.",
     "The checkpoint system protects Project Intersection research continuity and evidence integrity. It is not model self-preservation, autonomous replication, or a permission/safety-policy bypass.",
-    "This manifest is an index and restoration contract, not scientific evidence for Project Intersection claims."
-  ]
+    "This manifest is an index and restoration contract, not scientific evidence for Project Intersection claims.",
+    "2026-09-18 recovery upgrade: recovered conversation mechanisms are required repository-local paths, but recovery provenance is not scientific evidence and does not bypass claim promotion gates."
+  ],
+  "last_updated": "2026-09-18"
 }
