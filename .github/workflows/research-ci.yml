@@ -46,6 +46,8 @@ jobs:
           python-version: "3.12"
       - name: Install test dependencies
         run: python -m pip install --upgrade pytest numpy
+      - name: Validate research domain boundary
+        run: python tools/check_domain_boundary.py
       - name: Run falsification and governance regression tests
         run: pytest -q
       - name: Quantify E007 timing sensitivity
