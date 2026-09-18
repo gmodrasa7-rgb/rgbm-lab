@@ -38,6 +38,8 @@ ALLOWED_EXACT = {
     "tools/check_domain_boundary.py",
     "tests/test_domain_boundary.py",
     "CONTRIBUTING.md",
+    # Historical tamper-evident checkpoint: frozen provenance may mention pre-split domains.
+    "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
 }
 
 SECRET_PATTERNS = [
