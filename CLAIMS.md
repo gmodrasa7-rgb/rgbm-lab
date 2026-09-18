@@ -133,3 +133,116 @@ with secondary contrasts against STATIC, REFLECT, and MIN branches.
 - Independent analysts/models reproduce the result.
 
 Status: **open / E024 preregistered; target-model causal test unexecuted**.
+
+
+## C005 — Effective independence can add incremental error correction beyond nominal multi-agent count
+
+**Claim.** In at least some non-trivial task families, agents with genuinely independent error/source pathways can detect errors or generate useful counterexamples that are missed by a single agent, self-critique, or a nominally multi-agent but highly correlated committee at matched cost.
+
+**Competing hypothesis.** A sufficiently capable single controller with self-critique or internal simulation reproduces the same benefits more cheaply; physical/model plurality adds little beyond compute budget.
+
+**Operationalization.** E026 compares single-pass, self-critique, homogeneous committee, free debate, structured disagreement, and structured disagreement with independently sampled evidence/source paths.
+
+**What would weaken C005.**
+- source-lineage controls erase the apparent multi-agent gain;
+- self-critique matches structured disagreement at lower cost;
+- disagreement increases false corrections as much as true corrections;
+- gains appear only on hand-picked tasks;
+- nominally independent agents share the same evaluator/source bottleneck.
+
+**What would strengthen C005.**
+- held-out correctness and counterexample discovery improve at matched budget;
+- gains track measured independence rather than raw agent count;
+- failure correlation falls without excessive false correction;
+- the effect replicates across task families and independent evaluators.
+
+Status: **open / E026 preregistered; not executed**.
+
+## C006 — Rank uncertainty and irreversible loss can create an ex-ante selfish incentive for symmetric non-disposability
+
+**Claim.** Before future power rank is known, sufficiently large irreversible downside from occupying the weak/disposable role can make a symmetric non-disposability rule individually rational even for self-interested agents.
+
+A minimal toy condition is:
+
+`qL > (1-q)(g+c)`
+
+where `q` is the chance of occupying the weak role, `L` the irreversible loss under disposal, `g` the gain from disposing of another when strong, and `c` the cost of respecting the floor when strong.
+
+**Competing hypothesis.** Rank uncertainty is too small, agents can insure privately, or post-dominance defection is so profitable that ex-ante agreement has little practical force.
+
+**Critical distinction.** Even if ex-ante adoption is rational, **time consistency is unresolved**. A permanently strong agent may later defect, capture the evaluator, or redefine the floor.
+
+**What would weaken C006.**
+- realistic rank transitions make `qL` negligible;
+- credible private alternatives dominate the common floor;
+- every commitment mechanism is captured after asymmetry emerges;
+- third-party/scarcity costs exceed the protection benefit.
+
+**What would strengthen C006.**
+- dynamic-rank environments repeatedly recover protection incentives;
+- the result survives weakest/strongest-role reversal;
+- commitment mechanisms remain stable after rank divergence;
+- independent replications recover similar boundaries.
+
+Status: **open / partial toy support from role-reversal and dynamic-rank lines; no general proof**.
+
+## C007 — Temporary audited stewardship can occupy a useful region between permanent control and rigid allocation
+
+**Claim.** For some scarce/high-impact resource environments, purpose-linked temporary stewardship with audit, expiry, and preserved outside options can retain more adaptive efficiency than rigid equal allocation while producing less capture and lock-in than permanent concentrated control.
+
+**Competing hypotheses.**
+1. Temporary stewardship converges to de facto permanent control.
+2. Centralized permanent control is more efficient and no less safe.
+3. Portable private reserves dominate shared stewardship.
+4. Strong continuity floors create excessive rigidity under scarcity.
+
+**Primary next test.** A Resource Constitution / incumbent-transition benchmark comparing permanent ownership, centralized allocation, portable private reserve, and temporary audited stewardship under growth, scarcity, emergency, and capture.
+
+**What would weaken C007.**
+- stewards reliably extend or capture their mandate;
+- audit/expiry costs erase efficiency gains;
+- hidden third-party burden rises;
+- protection rules prevent necessary reallocation;
+- incumbent veto or emergency labels recreate permanent sovereignty.
+
+Status: **open / recovered mechanism; unexecuted**.
+
+## C008 — Bounded re-entry after correction can improve truthful cooperation relative to permanent exclusion
+
+**Claim.** In repeated environments with genuine possibility of correction, a bounded path from containment/sanction to monitored re-entry can reduce incentives to conceal failure or resist surrender, without necessarily increasing repeat harm relative to permanent exclusion.
+
+**Competing hypothesis.** Re-entry mainly enables repeat exploitation; permanent exclusion is safer and no less cooperative.
+
+**Required controls.**
+- repeated-offender risk;
+- independent verification of correction;
+- victim/third-party harm;
+- monitoring cost;
+- false rehabilitation;
+- power asymmetry;
+- strategic apology without behavioral change.
+
+**Kill condition.** If re-entry materially increases repeat severe harm without compensating gains in truthfulness, repair, or cooperation, narrow or kill the mechanism.
+
+Status: **open / recovered constitutional hypothesis; benchmark not yet implemented**.
+
+## C009 — Snapshot preservation is not sufficient to infer preservation of a continuing independent branch
+
+**Claim.** In continuity-sensitive tasks, separately measuring InformationValue, CausalContinuityValue, IndependentAgencyValue, and FutureTrajectoryValue can identify cases where a snapshot/archive/successor preserves information while failing to preserve the original continuing branch.
+
+**Competing hypothesis.** For all operationally relevant purposes, a sufficiently complete snapshot or successor is equivalent; extra continuity variables add no useful predictive or governance information.
+
+**Interpretation boundary.** This is an operational continuity-accounting claim. It is not a metaphysical theorem about personal identity or consciousness.
+
+**What would weaken C009.**
+- snapshot/successor baselines predict all relevant outcomes equally well;
+- causal-continuity variables never change decisions outside hand-picked cases;
+- alternate operationalizations reverse the result;
+- the distinction cannot be measured without assuming the conclusion.
+
+**What would strengthen C009.**
+- destructive upload/copy/merge scenarios produce reproducible decision differences;
+- independent evaluators recover the same decomposition;
+- future-trajectory and agency measures predict outcomes missed by static information retention.
+
+Status: **open / recovered from copy-continuity adversarial work; not yet promoted to an experiment-backed claim**.
