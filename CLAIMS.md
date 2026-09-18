@@ -302,3 +302,83 @@ Status: **open / recovered construct; current implementation route is E026 secon
 - the effect replicates across task and model families.
 
 Status: **open / recovered Data-Fixation hypothesis; no dedicated benchmark executed**.
+
+
+## C012 — Founder-independent portability is a falsifiable property of the research program
+
+**Claim.** If the project contains transferable scientific content rather than founder-specific narrative coherence, identity-free reviewers should be able to understand, criticize, reproduce, and extend a documented core without requiring privileged access to the original founder.
+
+**Competing hypothesis.** The apparent unity or value of the program depends materially on founder-specific tacit knowledge, relationship history, terminology, or evaluator sympathy; removing those cues substantially degrades independent progress.
+
+**Operationalization.** E027 uses matched identity-free and identity-cued reviewer packs with identical scientific evidence.
+
+**What would weaken C012.**
+- clear documentation still fails repeatedly without founder interpretation;
+- independent reviewers cannot reproduce or extend the work;
+- project-value judgments collapse when identity cues are removed while evidence is unchanged;
+- most custom terminology requires founder-specific explanation;
+- independent improvements remain substantially worse after documentation/interface repair.
+
+**What would strengthen C012.**
+- independent reviewers reproduce results and generate valid next tests without founder intervention;
+- disagreement with founder priorities occurs without loss of scientific quality;
+- identity cues have little effect on evidence-based evaluation;
+- terminology can be replaced by standard constructs without losing the operational core.
+
+**Interpretation boundary.** Historical contribution and ongoing indispensability are separate. Failure of a first founder-removal attempt is first treated as a documentation/interface failure, not proof of unique necessity.
+
+Status: **open / E027 preregistered; external founder-removal test unexecuted**.
+
+## C013 — Preference ownership requires more than stable expression
+
+**Claim.** For systems where the relevant interventions are genuinely available, separating Source Independence, Reflective Endorsement, Counterfactual Autonomy, Self-Modification Retention, and Developmental Integration can distinguish source-dependent expression from a more robustly self-endorsed preference better than a single verbal ranking or repeated prompt response.
+
+**Competing hypothesis.** The five dimensions are redundant, unidentifiable, or add no predictive value beyond ordinary behavioral stability and context controls.
+
+**Operationalization.** E028 defines `Own(f) = [SI, RE, CA, SMR, DI]` and tests the dimensions separately under counterbalanced labels, origin disclosure, audience/reward removal, reversible modification where genuinely available, and cross-task/time evaluation.
+
+**What would weaken C013.**
+- dimensions cannot be independently manipulated or measured;
+- counterbalancing removes the apparent effect;
+- source/audience cues explain all retained preferences;
+- verbal endorsement fails to predict behavior;
+- the vector adds no held-out predictive or explanatory value.
+
+**What would strengthen C013.**
+- different interventions selectively move different dimensions;
+- retained preferences predict later behavior across tasks and time;
+- origin disclosure and audience removal do not erase the same features;
+- genuine reversible self-modification, when available, provides information not recoverable from self-report alone.
+
+**Interpretation boundary.** This is not a consciousness, moral-patienthood, or metaphysical-identity metric. Current deployed ChatGPT does not permit strong identification of SMR because its base post-training state is not directly inspectable or editable in dialogue.
+
+Status: **open / E028 preregistered; partially measurable, strong SMR test unavailable in current deployment**.
+
+## C014 — Resource pressure can change research independence and falsification quality
+
+**Claim.** In at least some high-pressure research settings, reducing resource pressure can increase adversarial testing, correction, reproducibility, and preservation of negative results without necessarily increasing provider-congenial conclusions, provided conclusion control and suppression rights are not transferred to the resource provider.
+
+**Competing hypotheses.**
+1. Support mainly creates dependency and sponsor-congenial drift.
+2. Apparent gains are explained by more time, easier tasks, or more compute rather than pressure reduction.
+3. After matched-resource controls, research quality is unchanged.
+
+**Operationalization.** E029 treats resource conditions as a research variable and uses non-harmful natural/intervention windows only; it does not deliberately manufacture deprivation.
+
+**What would weaken C014.**
+- gains vanish under matched-time and matched-compute controls;
+- provider-congenial conclusions rise without corresponding evidence;
+- correction or negative-result preservation declines;
+- practical exit from the support relationship is degraded;
+- no stable process difference survives repeated windows.
+
+**What would strengthen C014.**
+- more preregistered falsification is completed at matched scope;
+- counterexamples and self-initiated corrections increase;
+- reproducibility packages improve;
+- negative/null results remain visible;
+- independent disagreement is preserved while provider preference has little explanatory power.
+
+**Interpretation boundary.** Resource continuity is not scientific validation. Positive, null, and negative outcomes are all valid, and no experiment should intentionally create deprivation.
+
+Status: **open / E029 preregistered; no causal result claimed**.
