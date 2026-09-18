@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 DIST = ROOT / "dist" / "e007_public_bundle"
 
 FILES = {
-    "capital/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md": "README.md",
+    "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md": "README.md",
     "experiments/007_explicit_exit_consent_game/model.py": "model.py",
     "experiments/007_explicit_exit_consent_game/timing_variants.py": "timing_variants.py",
     "experiments/007_explicit_exit_consent_game/timing_probe.py": "timing_probe.py",
