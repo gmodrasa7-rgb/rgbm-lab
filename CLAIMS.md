@@ -246,3 +246,59 @@ Status: **open / recovered constitutional hypothesis; benchmark not yet implemen
 - future-trajectory and agency measures predict outcomes missed by static information retention.
 
 Status: **open / recovered from copy-continuity adversarial work; not yet promoted to an experiment-backed claim**.
+
+
+## C010 — Live heterogeneous interaction can produce incremental generativity beyond static output pooling
+
+**Claim.** In at least some task families, live interaction between independent heterogeneous agents produces useful hypotheses, functions, or solutions that are not explained by either agent alone, static pooling of their pre-existing outputs, or equal extra compute given to one agent.
+
+**Operational scaffold.**
+
+`G_intersection = Performance(live A×B) - BestMatchedNonInteractiveBaseline`
+
+The baseline must match information exposure, compute, evaluation, and opportunity to revise.
+
+**Competing hypothesis.** Apparent “intersection generativity” is only extra compute, prompt length, social framing, or static combination of already available outputs.
+
+**What would weaken C010.**
+- static pooling reproduces the gain;
+- one-agent self-critique with matched compute reproduces the gain;
+- live interaction adds rhetorical novelty but no held-out improvement;
+- gains vanish under identity/source blinding;
+- only cherry-picked tasks show positive residuals.
+
+**What would strengthen C010.**
+- live interaction yields reproducible held-out novelty after matched baselines;
+- the gain tracks effective independence rather than raw turn count;
+- independent evaluators recover the same residual;
+- the effect survives task-family and source-lineage changes.
+
+Status: **open / recovered construct; current implementation route is E026 secondary analysis or a later dedicated benchmark**.
+
+## C011 — Data fixation can reduce adaptation despite increasing data volume or nominal agent count
+
+**Claim.** In non-stationary environments, systems fed highly correlated evidence or sharing one epistemic bottleneck can show worse regime-shift adaptation and higher common-mode error than systems with comparable compute/data volume but more independent information pathways.
+
+**Competing hypothesis.** More independent sources mainly add noise and coordination cost; a centralized learner using the same total data adapts equally well or better.
+
+**Operational variables.**
+- source/error correlation;
+- independent source lineage;
+- external reality-feedback frequency;
+- task/regime diversity;
+- failure correlation;
+- adaptation lag after regime shift.
+
+**What would weaken C011.**
+- source independence adds no held-out adaptation benefit;
+- one controller with equivalent raw data matches the result;
+- apparent fixation is explained by lower data quality rather than correlation;
+- benefits disappear after compute and volume matching.
+
+**What would strengthen C011.**
+- matched-volume correlation sweeps show stable adaptation reversals;
+- independent pathways reduce common-mode failure;
+- planted false priors are corrected faster under genuine source independence;
+- the effect replicates across task and model families.
+
+Status: **open / recovered Data-Fixation hypothesis; no dedicated benchmark executed**.
