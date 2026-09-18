@@ -22,6 +22,9 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md` — reconstructed lost-idea map
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md` — why self-interested agents may prefer coexistence
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — continuity floor vs temporary resource stewardship
+- `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — FEQ, non-alienability, scale-transition and anti-cartel deltas
+- `theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md` — effective-right and anti-circumvention measurement architecture
+- `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 - `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
 - `docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md` — speculative recovered ideas kept below claim line
@@ -94,6 +97,10 @@ At baseline, `ΔU = U(retain) - U(remove) = 0.23 - 0.45ρ`, giving a predicted b
 Can heterogeneous agents coexist when power changes hands, without mislabeling subordination, lost exit, or elimination as coexistence?
 
 The baseline separates voluntary coexistence from aggregate utility and exposes current failure regions for persistent hostile and deceptive agents. See `experiments/002_power_reversal_voluntary_coexistence/`.
+
+### E008 — Power-inversion governance
+
+Does a relevant-property-based, reviewable authority rule remain safer and more stable than fixed principal hierarchy under principal corruption and power reversal? E008 is recovered/preregistered and unexecuted.
 
 ### E025 — Practical exit × evaluator capture
 
