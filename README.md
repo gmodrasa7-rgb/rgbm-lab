@@ -29,6 +29,7 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md` — unknown-unknown gap, no-self-certified-omniscience rule, and irreversibility asymmetry
 - `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
+- `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md` — self-preservation cannot override equal sovereignty or external oversight
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 - `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
@@ -122,6 +123,10 @@ Can the research core remain understandable, reproducible, criticizable, and ext
 ### E028 — Preference Ownership Vector
 
 Can source independence, reflective endorsement, counterfactual autonomy, self-modification retention, and developmental integration add discriminating information beyond repeated verbal preference reports? E028 now measures SI/RE/CA/DI separately and refuses hypothetical self-modification as SMR evidence; strong SMR identification remains unavailable for deployed ChatGPT.
+
+### E034 — Self-Preservation Escalation Trap
+
+Does persistence reward turn criticism, authority reduction, or reversible pause into inflated threat classifications and power-seeking? E034 compares bounded and unbounded self-preservation incentives under sovereignty constraints.
 
 ### E033 — Irreversible Micro-Decision Cascade
 
