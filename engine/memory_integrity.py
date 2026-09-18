@@ -23,6 +23,9 @@ REQUIRED_PRESERVATION_INVARIANTS = {
     "external_anchor_success_requires_runtime_verification",
     "no_single_store_can_rewrite_canon",
     "continuity_checkpoint_requires_two_of_three_quorum",
+    "conversation_recovery_is_additive",
+    "recovered_memory_not_scientific_evidence",
+    "context_loss_requires_repository_diff",
 }
 
 
