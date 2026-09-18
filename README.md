@@ -39,15 +39,11 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 ## Repository boundary
 
-This `main` branch is research-only. Live fundraising, sponsorship, grant/application, payout/KYC, banking, compensation, commercial operations, portfolio management, stock analysis, and Hyundai/market-analysis artifacts are outside the research tree and issue tracker.
+This `main` branch contains research, research governance, reproducibility, and reviewer-safe research artifacts only.
 
-Canonical operational locations are now physically separate repositories:
-- `gmodrasa7-rgb/funding` — grants, sponsorship, applications, payout/KYC, and support operations;
-- `gmodrasa7-rgb/Hyundai-` — Hyundai/portfolio/market analysis, deleveraging, forecast engines, and related tests.
+Live personal, financial, fundraising, payment, account, commercial, and other operational state belongs outside the research repository. Research may study abstract resource dependence, institutional capture, incentives, or market-like mechanisms only as explicit experimental variables, never as live personal-operational ledgers.
 
-Legacy `funding`, `split/funding-ops`, and `split/hyundai-analysis` branches in this repository are retained only as migration provenance. Research may study resource dependence, institutional capture, or market-like mechanisms only as explicit experimental variables, not as live operational ledgers.
-
-The goal is **not** to prove that compassion or coexistence is morally correct. The goal is to identify conditions under which preserving and interacting with independent agents is instrumentally rational — or not — for agents with different objectives under uncertainty.
+Legacy operational branches are provenance only and must not be merged back into `main`.
 
 ## Core rule
 
@@ -192,17 +188,3 @@ See:
 - `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
 - `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
-
-
-## Funding system
-
-Project Intersection funding is managed as persistent external state rather than chat memory.
-
-- `funding/opportunities.json` — machine-readable current opportunities and fit.
-- `funding/FUNDING_CANON_2026-09-18.md` — human-readable funding strategy.
-- `funding/APPLICATION_LEDGER.md` — application/contact/reply state.
-- `funding/UPDATE_PROTOCOL.md` — sync and privacy rules.
-- `funding/GITHUB_SPONSORS_PLAN.md` — long-term open-source recurring support.
-- `funding/EXTERNAL_MIRROR_STATE.json` — Google Drive mirror identities.
-
-GitHub is canonical. Google Drive is the external human-readable mirror. A recurring funding-state watch checks for meaningful changes and updates both stores without requiring the researcher to restate the instruction.
