@@ -84,7 +84,14 @@
     "docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
     "governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md",
     "experiments/035_reasoning_regression_gate/README.md",
-    "experiments/035_reasoning_regression_gate/challenge_cases.json"
+    "experiments/035_reasoning_regression_gate/challenge_cases.json",
+    "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+    "governance/RRG_BASELINE_v0_1_2026-09-18.json",
+    "engine/reasoning_regression_gate.py",
+    "tests/test_reasoning_regression_gate.py",
+    "tools/create_rrg_review.py",
+    "governance/rrg_reviews/README.md",
+    "governance/rrg_reviews/WORKFLOW.md"
   ],
   "external_anchors": [
     {
@@ -174,7 +181,8 @@
     "2026-09-18 epistemic correction: actual oracle completeness is separated from self-certified completeness; no real node may use its own confidence alone as proof that unrepresented future states do not exist, especially for irreversible pruning.",
     "2026-09-18 catastrophic-closure upgrade: risk is modeled as the interaction of unknown-unknown exposure, correlated control/monoculture, irreversibility, causal reach, and weak recovery diversity; erased counterfactuals must not be treated as evidence that deleted branches were unnecessary.",
     "2026-09-18 self-preservation correction: an agent's own continuity is protected but not privileged above equal sovereignty; disagreement, authority reduction, reversible pause, and competition must not be automatically reclassified as existential attack.",
-    "2026-09-18 reasoning-system diagnosis: repeated regressions are estimated to arise primarily from coupled model-inference and context/harness architecture, not low reasoning depth alone. E035 will test the Reasoning Regression Gate against historical failure families."
+    "2026-09-18 reasoning-system diagnosis: repeated regressions are estimated to arise primarily from coupled model-inference and context/harness architecture, not low reasoning depth alone. E035 will test the Reasoning Regression Gate against historical failure families.",
+    "2026-09-18 RRG execution: canonicalization is now fail-closed for new theory and changed guarded artifacts via blob-bound review records and mandatory research CI. Live inference remains a separate E035 test."
   ],
   "last_updated": "2026-09-18"
 }
