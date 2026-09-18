@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "artifact": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+  "artifact_git_blob_sha": "7f8c06cab7a621cb8e7803dd0f45747a027e8530",
+  "claim_type": "normative_candidate",
+  "relevant_invariants": [
+    "I01",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The proposed floor and anti-capture rules may impose excessive rigidity, waste, bureaucracy, or reduced frontier resource commitment, making simpler governance superior.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "resource_constraints",
+    "reversibility",
+    "independent_recovery",
+    "weakest_node_effects",
+    "coordination_cost"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The delta explicitly affects resource floors, capture resistance, weakest-node continuity, and stronger-node freedom above the floor.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer preservation/coexistence conclusions; this review preserves explicit counterarguments, weakest-node checks, power reversal, and revisability. Only finance-adjacent wording was replaced with neutral resource-allocation language; no evidential status or normative force was increased.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The artifact explicitly protects or evaluates weakest-node outcomes rather than allowing aggregate gains to erase them.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The governing rule is intended to remain acceptable under role/power reversal; asymmetric exceptions remain a falsification target.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY"
+}
