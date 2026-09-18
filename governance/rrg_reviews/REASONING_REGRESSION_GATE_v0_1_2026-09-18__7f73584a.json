@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-18",
+  "artifact": "governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md",
+  "artifact_git_blob_sha": "7f73584a9f0473ff1ebbae63de6313a12c8b6eb4",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I12"
+  ],
+  "strongest_contradiction": "Without repository-level required-status branch protection, this protocol can constrain the assistant workflow but cannot prevent an administrator from bypassing it with a direct main write.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "pull_request_head_sha",
+    "research_ci_status",
+    "domain_boundary_ci_status",
+    "artifact_git_blob_sha"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "Canonical research branches and review provenance are preserved; failed proposals are not treated as erased counterfactuals.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The same assistant authors the protocol, but the change reduces its own direct-to-main authority and CI independently checks the formal gate. This is not a substitute for external scientific review.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The promotion rule does not depend on author identity, capability, popularity, or current rank.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "A stronger or weaker author faces the same artifact-hash, blocker, CI, and PR requirements under the protocol.",
+  "prior_killed_hypotheses": [
+    "Direct-to-main plus post-hoc CI is sufficient to prevent canonical regression."
+  ],
+  "new_evidence_refs": [
+    "github-actions://research-ci-run-35320085858/gate-pass-pytest-fixture-fail",
+    "github-api://private-repo-branch-protection-unavailable"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY"
+}
