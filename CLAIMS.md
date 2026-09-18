@@ -483,4 +483,4 @@ simulation, patron-dependent abundance, and alternative knowledge-control regime
 preserved because they might have a famous descendant. It tests whether current
 productivity is informationally sufficient for irreversible deep-time pruning.
 
-Status: **open / E031 preregistered; no synthetic or empirical result yet**.
+Status: **open / E031 synthetic deep-time option benchmark implemented with falsifier tests; no empirical or external validation**.
