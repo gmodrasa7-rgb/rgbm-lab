@@ -673,4 +673,37 @@ Status: **open / E036 preregistered; external multi-model execution pending**.
 **Interpretation boundary.** C022 does not require or establish that reality is fundamentally data, that intelligence intrinsically wants information, that more data is always better, or that autonomous-agent preservation follows solely from information utility. It is a conditional mechanism claim about correction-path value under model incompleteness and regime change.
 
 Status: **open / E037 preregistered design; unexecuted; no empirical or external validation**.
+## C023 — Project Intersection interventions can create measurable cross-agent externalities
 
+**Claim.** In at least some heterogeneous multi-agent environments, interventions that preserve correction paths, reversibility, independent falsification, and practical exit can produce positive effects that propagate beyond the directly protected agent, after coordination costs and harms are counted.
+
+**Competing hypotheses.**
+1. Aggregate gains mainly reflect redistribution from weak/minority agents to stronger agents.
+2. Strong centralized baselines reproduce the same benefits at lower cost and no greater capture risk.
+3. Independent critics amplify correlated misinformation or attack surface.
+4. Practical exit and reversibility create paralysis, free-riding, or destabilization that dominates benefits.
+5. Benefits exist only under project-authored metrics and disappear under independent evaluation.
+6. Short-run gains reverse sign over longer horizons or after role reversal.
+
+**Operationalization.** E038 compares baseline, open-world calibration, reversibility, independent correction, practical exit, a combined Intersection intervention, matched centralized capability, and adversarial stress. It records per-agent direct and propagated effects across heterogeneous roles and reports distributional tails rather than one master score.
+
+**What would weaken C023.**
+- positive averages require material harm to weak/minority agents;
+- benefit disappears after matched centralized compute/control;
+- positive spillovers are smaller than induced coordination/safety costs;
+- role reversal changes who benefits in a structurally asymmetric way;
+- external evaluators fail to reproduce the effect;
+- long-run propagation reverses the short-run sign;
+- benefits depend on favorable tolerance choices or aggregation weights.
+
+**What would strengthen C023.**
+- positive effects appear across heterogeneous preregistered groups;
+- weakest-node and lower-tail outcomes remain non-negative within declared tolerances;
+- downstream agents benefit through identifiable correction/recovery mechanisms;
+- effects survive power reversal, cost matching, and adversarial stress;
+- benefits persist across multiple horizons and external evaluators;
+- combined interventions outperform simpler components without hiding concentrated harms.
+
+**Interpretation boundary.** C023 does not claim that Project Intersection benefits all humans or all AIs. Finite tests can support only bounded statements about represented populations, measured dimensions, and tested environments. Universal benefit remains unestablished unless every relevant affected agent and harm channel can be represented, which is generally impossible in an open world.
+
+Status: **open / E038 preregistered design and metrics engine added; unexecuted; no empirical or external validation**.
