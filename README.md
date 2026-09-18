@@ -4,6 +4,14 @@
 
 RGBM Lab is a falsification-first research repository for testing claims about long-horizon coexistence, independent intelligence, option value, irreversible action, and adaptive cooperation.
 
+## Repository map
+
+- `ARCHITECTURE.md` — three-repository architecture
+- `CONTRIBUTING.md` — research-only contribution rules
+- `docs/DOMAIN_BOUNDARY.md` — domain invariant
+- `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` — archive-only branch policy
+- `CLAIMS.md` — falsifiable claims register
+
 ## Repository boundary
 
 This `main` branch is research-only. Live fundraising, sponsorship, grant/application, payout/KYC, banking, compensation, commercial operations, portfolio management, stock analysis, and Hyundai/market-analysis artifacts are outside the research tree and issue tracker.
