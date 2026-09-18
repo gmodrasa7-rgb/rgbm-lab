@@ -109,7 +109,13 @@
     "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
     "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
     "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
-    "experiments/037_adaptive_information_reserve/README.md"
+    "experiments/037_adaptive_information_reserve/README.md",
+    "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
+    "experiments/038_cross_agent_impact_propagation/README.md",
+    "engine/cross_agent_impact_metrics.py",
+    "tests/test_cross_agent_impact_metrics.py",
+    "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+    "governance/RESEARCH_IMPACT_LEDGER_2026-09-18.json"
   ],
   "external_anchors": [
     {
@@ -207,7 +213,8 @@
     "2026-09-18 AI-development upgrade: merged PR #54 as 62159930ec546cb5ae4055841fb7e209c5edfc7e after domain-boundary and full research CI success. Added C021, E036, AI open-world epistemic-development theory, cross-model bridge, research continuity brief, and open-release loop.",
     "2026-09-18 Google Drive bridge: ChatGPT folder 1_6fc1Fv7bprAu9NoXx3YngW6z_ySxX2o contains Cross-Model Research Bridge doc 1z7PmdrlSCDg0R6dFJZqlc8gBL_SpJdvV3h4YnljwIGI, Research Continuity & Funding Brief doc 1aBzXx8xzDa5XhF6Uswl8uLyoXnkmk_YsjwF832n5-aY, and Continuity Action Board doc 1X7SH9hfV4zKJEWpGg46I1oAzHjqve-tPw3NzOniwFIE. These are private Drive documents; cross-model access requires the user's Claude/Gemini environment to connect to the same Drive or the user to share the document through those products.",
     "2026-09-18 domain-separation correction: funding operations are intentionally excluded from this research-memory manifest; funding continuity is governed by its separate domain canonical and must not be recreated as repository-local research state.",
-    "2026-09-18 C022/E037 integration: strong data-ontology and intrinsic information-seeking claims were not promoted; the surviving mechanism is conditional adaptive option value from sufficiently independent update channels under model incompleteness/regime change, with matched centralized/self-critique falsifiers."
+    "2026-09-18 C022/E037 integration: strong data-ontology and intrinsic information-seeking claims were not promoted; the surviving mechanism is conditional adaptive option value from sufficiently independent update channels under model incompleteness/regime change, with matched centralized/self-critique falsifiers.",
+    "2026-09-18 impact layer: C023/E038 measure distributional cross-agent effects and propagation without a master score; real-world impact is tracked separately through a causal ladder where reach/mentions are not benefit evidence and the initial verified external outcome benefit/harm baseline is zero."
   ],
   "last_updated": "2026-09-18"
 }

@@ -1,0 +1,32 @@
+{
+  "schema": "project-intersection-impact-ledger/v1",
+  "date_initialized": "2026-09-18",
+  "status": "active",
+  "causal_stages": [
+    "exposure",
+    "engagement",
+    "adoption",
+    "behavior_change",
+    "outcome_change",
+    "propagation"
+  ],
+  "verified_external_events": [],
+  "current_summary": {
+    "verified_external_outcome_benefit_events": 0,
+    "verified_external_outcome_harm_events": 0,
+    "verified_propagation_events": 0,
+    "strongest_verified_stage": "none",
+    "external_net_benefit_established": false,
+    "universal_benefit_established": false,
+    "note": "Internal research artifacts, CI, and outreach are not external benefit evidence."
+  },
+  "rules": {
+    "reach_is_not_benefit": true,
+    "preserve_negative_events": true,
+    "require_source_reference": true,
+    "require_affected_population": true,
+    "require_direction": true,
+    "require_attribution_confidence": true,
+    "no_universal_generalization_from_finite_events": true
+  }
+}
