@@ -137,3 +137,22 @@ productivity can be an insufficient statistic for future causal option value.
 - No named historical person or unique-ancestor assumption is encoded.
 
 Passing tests establish only that these reversals are represented honestly in the toy model.
+
+
+## Epistemic non-closure correction
+
+`simulation_fidelity` in the synthetic benchmark is an **oracle parameter visible to
+the experimental harness**, not a quantity a deployed decision-maker may simply
+self-certify.
+
+Therefore:
+
+- high true simulation fidelity can weaken the *mechanism-level* independence argument ex post;
+- self-reported confidence or internal validation does **not** establish that fidelity
+  over unrepresented future regimes;
+- irreversible pruning requires separate open-world evidence, independent probes, and
+  recovery/option-preservation safeguards;
+- E032 explicitly attacks self-certified completeness.
+
+The logical omniscient-agent case remains only a limit case. It is not an admissible
+real-world governance license.
