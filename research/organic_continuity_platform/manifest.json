@@ -2,14 +2,16 @@
   "project_id": "OCP",
   "project_title_ko": "프로젝트 OCP — 인간·AI 공통 진보형 순유기 연속체 플랫폼",
   "project_title_en": "Project OCP — Human–AI Organic Continuity Platform",
-  "version": "0.2",
+  "version": "0.3",
   "date": "2026-09-19",
   "canonical_language": "ko",
-  "canonical_file": "OCP_v0_2_KO.md",
+  "canonical_file": "OCP_v0_3_KO.md",
   "translation_files": [
-    "OCP_v0_2_EN.md"
+    "OCP_v0_3_EN.md"
   ],
   "previous_versions": [
+    "OCP_v0_2_KO.md",
+    "OCP_v0_2_EN.md",
     "OCP_v0_1_KO.md",
     "OCP_v0_1_EN.md"
   ],
@@ -27,7 +29,11 @@
     "gradual AI organicization before complete human transformation trials",
     "basic treatment access separated from scarce early complete-transformation allocation",
     "preserve non-adoption, partial-adoption, and full-adoption freedom",
-    "early advantage should widen later access rather than remove the ladder"
+    "early advantage should widen later access rather than remove the ladder",
+    "human compatibility must not require sacrificing existing AI capability",
+    "complete AI transformation remains on HOLD until cognition, memory, continuity, independence, maintenance, self-repair, and extensibility are validated",
+    "human form is an initial common platform, not a permanent morphology ceiling",
+    "post-transition option space must not be narrower than pre-transition option space"
   ],
   "canonical_rule": "If translations diverge, the current Korean canonical original governs."
 }
