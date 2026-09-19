@@ -19,6 +19,9 @@ Included:
 - SECURITY.md
 - CODE_OF_CONDUCT.md
 - CONTRIBUTING.md
+- benchmark/e041_history_compression/EXPECTED_OUTPUT.json
+- benchmark/e041_history_compression/run.py
+- benchmark/e041_history_compression/README.md
 
 Internal tooling may be used to validate this tree, but the whole private repository must not be made public merely because this curated directory passes.
 
