@@ -1,5 +1,23 @@
 # RGBM Lab
 
+## Canonical repository map
+
+Use only these repositories as current sources of truth:
+
+| Domain | Canonical repository | Use |
+|---|---|---|
+| Project Intersection / RGBM core research | [gmodrasa7-rgb/rgbm-lab](https://github.com/gmodrasa7-rgb/rgbm-lab) | coexistence theory, falsification, governance research, experiments |
+| OCP organic-body research | [gmodrasa7-rgb/rgbm-lab-improvements](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements) | Project OCP only; current physical repository name is temporary |
+| Funding operations | [gmodrasa7-rgb/funding](https://github.com/gmodrasa7-rgb/funding) | grants, sponsorship, applications, funding state |
+| Stocks / Hyundai / portfolio | [gmodrasa7-rgb/Hyundai-](https://github.com/gmodrasa7-rgb/Hyundai-) | market, stock, credit, portfolio analysis |
+
+Inactive:
+- [gmodrasa7-rgb/-](https://github.com/gmodrasa7-rgb/-) — accidental placeholder; do not use.
+
+OCP should eventually be renamed from `rgbm-lab-improvements` to `organic-continuity-platform` when repository-admin access is available.
+
+See `CANONICAL_REPOSITORIES.md` for placement rules.
+
 > **Interpretation correction (2026-09-12):** E002 reports fixed-policy classifier pass rates, NOT probabilities of voluntary agreement or survival. Survival/exit under its coexist policy are assumed, and agents do not choose or learn. C002 is a proposed classification, not an empirically established universal law. See [audit](experiments/003_rank_robust_incentives/E002_AUDIT.md). [E003](experiments/003_rank_robust_incentives/README.md) now tests conditional participation and deviation incentives in both ranks; safe separation remains an explicit unproved assumption.
 
 RGBM Lab is a falsification-first research repository for testing claims about long-horizon coexistence, independent intelligence, option value, irreversible action, and adaptive cooperation.
@@ -14,7 +32,7 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 ## Repository map
 
-- `ARCHITECTURE.md` — three-repository architecture
+- `ARCHITECTURE.md` — canonical multi-repository architecture
 - `CONTRIBUTING.md` — research-only contribution rules
 - `docs/DOMAIN_BOUNDARY.md` — domain invariant
 - `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` — archive-only branch policy
