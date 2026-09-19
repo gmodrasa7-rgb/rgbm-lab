@@ -32,10 +32,15 @@ Store here only:
 - OCP adoption, deployment, and anti-ladder-kicking design
 
 Current canonical file:
-- `OCP_v0_3_KO.md`
+- `OCP_v0_5_KO.md`
 
 Current translation:
-- `OCP_v0_3_EN.md`
+- `OCP_v0_5_EN.md`
+
+Current OCP state files:
+- `state/CLAIM_STATE.json`
+- `state/EXPERIMENT_QUEUE.json`
+- `CANONICAL_INDEX.md`
 
 ## 3. Funding
 
