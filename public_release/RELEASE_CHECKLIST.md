@@ -18,6 +18,12 @@ Status as of 2026-09-19
 - [x] Novelty is HOLD pending direct differential comparison.
 - [x] Long-horizon embodiment is separated from the core benchmark program.
 
+## Contribution surface
+- [x] Public contribution categories documented.
+- [x] Code of conduct included.
+- [x] Responsible-disclosure guidance included.
+- [x] Independent-review request included.
+
 ## Safety
 - [x] No credentials or secrets.
 - [x] No private prompts/transcripts.
