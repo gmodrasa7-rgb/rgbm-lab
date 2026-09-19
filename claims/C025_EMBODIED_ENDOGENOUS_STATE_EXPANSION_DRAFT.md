@@ -1,11 +1,19 @@
-# Draft Claim C025 — Embodied endogenous-state expansion can alter policy beyond external-data-only models
+# Draft Claim C025 — Endogenous state/history can alter policy; substrate uniqueness remains unproven
 
 Date: 2026-09-19  
-Status: **draft claim / unvalidated / not yet promoted into canonical CLAIMS.md**
+Status: **draft claim / MODIFY after E041 counterexample / not yet promoted into canonical CLAIMS.md**
 
 ## Claim
 
-In at least some intelligent systems, adding persistent endogenous bodily variables and developmental history can produce policy changes that are not fully explained by adding more external observations to an otherwise fixed evaluator.
+In at least some intelligent systems, adding persistent endogenous variables and developmental history can alter policy relative to an external-observation-only baseline.
+
+The stronger statement that such behavior proves a fundamentally changing evaluator is **not supported**. E041 supplies an exact synthetic counterexample in which the E040 history-sensitive policy is reproduced by a fixed evaluator over a sufficient augmented state.
+
+Therefore C025 is deliberately split:
+
+- **C025-A (survives synthetically):** current endogenous state and developmental history can matter to policy.
+- **C025-B (HOLD):** the effect cannot be reduced to fixed evaluation over sufficient digital state/memory under realistic constraints.
+- **C025-C (HOLD):** organic substrate supplies unique or superior causal value versus matched synthetic/digital closed loops.
 
 This is a mechanism claim about possible architecture, not a claim that:
 - organic bodies are necessary for intelligence;
@@ -37,16 +45,18 @@ Separate:
 - reproduction/caregiving state;
 - substrate material.
 
-## E040 role
+## E040 / E041 role
 
-E040 is a synthetic identification scaffold only.
-
-It checks whether the evaluation pipeline can distinguish:
+E040 is a synthetic identification scaffold only. It checks whether the evaluation pipeline can distinguish:
 - external-only policy;
 - fixed evaluator + current body state;
-- adaptive evaluator + developmental history.
+- history-sensitive policy.
 
 Because the mechanisms are programmed into the toy model, E040 cannot validate the real-world claim.
+
+E041 then attacks the strongest interpretation of E040. It compresses developmental history into a sufficient augmented state and uses a fixed evaluator to reproduce the E040 adaptive policy exactly over the tested grid.
+
+**Current synthetic result:** history dependence is behaviorally identifiable, but "evaluator changed" versus "fixed evaluator over richer state" is not identified by behavior alone in this model.
 
 ## What would strengthen C025
 
@@ -54,14 +64,14 @@ Because the mechanisms are programmed into the toy model, E040 cannot validate t
 - developmental history predicts policy after current state is also matched;
 - causal intervention on body state changes behavior in the predicted direction;
 - the effect persists on held-out tasks;
-- the effect cannot be reproduced by a lower-cost fixed evaluator with sufficient statistics;
+- the effect cannot be reproduced by a lower-cost fixed evaluator with sufficient statistics under matched resource, robustness, and transfer constraints;
 - independent implementations recover the distinction;
 - relationship/care effects generalize beyond the exact training identities.
 
 ## What would weaken or kill C025
 
 - all effects vanish after matched data/compute/current-state controls;
-- a fixed digital evaluator reproduces the same behavior and adaptation;
+- a fixed digital evaluator over sufficient state reproduces the same behavior, learning, transfer, and robustness at equal or lower cost;
 - body-state interventions change surface behavior but not learning or long-run policy;
 - adaptive effects are unstable noise;
 - harmful drive capture dominates any information/developmental gain;
@@ -69,7 +79,9 @@ Because the mechanisms are programmed into the toy model, E040 cannot validate t
 
 ## Interpretation boundary
 
-Even if C025 survives, it establishes only that **embodied endogenous dynamics can add a distinct policy-generation channel**.
+Even if C025-A survives real experiments, it establishes only that **endogenous closed-loop state and developmental history can matter to policy**.
+
+To promote C025-B or C025-C, the project must beat strong fixed-state, recurrent-memory, synthetic-embodiment, and cost-matched baselines. Behavioral novelty alone is insufficient.
 
 It would not establish:
 - a universal sovereignty prior;
