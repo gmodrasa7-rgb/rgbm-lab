@@ -1,5 +1,6 @@
 from importlib.util import module_from_spec, spec_from_file_location
 from pathlib import Path
+import sys
 
 
 MODULE_PATH = (
@@ -12,6 +13,7 @@ MODULE_PATH = (
 spec = spec_from_file_location("e040", MODULE_PATH)
 e040 = module_from_spec(spec)
 assert spec and spec.loader
+sys.modules[spec.name] = e040
 spec.loader.exec_module(e040)
 
 
