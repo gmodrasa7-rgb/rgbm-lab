@@ -19,7 +19,7 @@ The public candidate excludes:
 - personal/family/household information;
 - addresses, phone numbers, private email addresses;
 - bank/payment/tax/identity-verification information;
-- private financial state or investment activity;
+- private financial state;
 - live grant, employment, or negotiation state;
 - private prompts/transcripts;
 - unrelated personal projects;
