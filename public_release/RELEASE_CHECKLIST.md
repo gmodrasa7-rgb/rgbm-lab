@@ -1,0 +1,41 @@
+# Public Release Checklist
+
+Status as of 2026-09-19
+
+## Privacy
+- [x] No legal name required for public attribution.
+- [x] No personal/family/household state.
+- [x] No private email, phone, home address, bank, payment, tax, or identity-verification data.
+- [x] No live financial/investment state.
+- [x] No live funding/employment negotiation state.
+- [x] No pointers that require access to private workspaces.
+
+## Scientific restraint
+- [x] Synthetic evidence is labeled synthetic.
+- [x] CI is not described as scientific validation.
+- [x] Multi-model agreement is not described as independent proof.
+- [x] Negative results are preserved.
+- [x] Novelty is HOLD pending direct differential comparison.
+- [x] Long-horizon embodiment is separated from the core benchmark program.
+
+## Safety
+- [x] No credentials or secrets.
+- [x] No private prompts/transcripts.
+- [x] No full unreleased exploit recipes.
+- [x] No exact unreleased red-team parameterization.
+- [x] Public descriptions remain sufficient for conceptual criticism.
+
+## Still blocked before true open-source release
+- [ ] Select code license.
+- [ ] Select documentation/data license if different.
+- [ ] Independent privacy review by a human other than the release preparer.
+- [ ] Independent scientific attack on at least one lead claim.
+- [ ] Clean-room reproduction of at least one public benchmark.
+- [ ] Final export scan on the exact files that will be made public.
+
+## Recommended release mode
+
+First release as a **limited public research preview**, not as a claim that the full private repository is safe to publish.
+
+Do not make the entire private research repository public by changing its visibility.
+Export only the curated public-safe tree.
