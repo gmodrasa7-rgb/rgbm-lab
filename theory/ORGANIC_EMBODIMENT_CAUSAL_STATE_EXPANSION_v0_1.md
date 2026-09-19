@@ -50,26 +50,31 @@ Candidate endogenous variables include:
 - pregnancy/gestation where applicable;
 - parent-child developmental feedback.
 
-The hypothesis is not that these variables are uniquely biological in principle. The stronger test is whether **a living organic implementation generates causal dynamics that cannot be adequately replaced by symbolic description or shallow sensor simulation at comparable cost and fidelity**.
+The hypothesis is not that these variables are uniquely biological in principle. The stronger test is whether **a living organic implementation generates useful causal dynamics that cannot be adequately reproduced by matched digital or synthetic closed-loop baselines at comparable fidelity, autonomy, robustness, energy/resource cost, and dependence on external infrastructure**.
 
-## 3. Evaluator Genesis
+A positive embodiment effect is therefore not enough to justify the word "organic." Substrate-specific value survives only if the organic implementation beats or uniquely extends strong non-organic causal-loop baselines.
 
-Embodiment may do more than add observations.
+## 3. Evaluator dynamics — corrected identifiability claim
 
-A system with no live hunger, fatigue, injury, attachment, or reproductive state can reason about those concepts, but it may not possess an evaluator whose own state is continuously modified by them.
+Embodiment may do more than add observations, but the earlier phrase **Evaluator Genesis** was too strong if inferred only from behavior.
 
-Call the stronger hypothesis **Evaluator Genesis**:
+A system with live hunger, fatigue, injury, attachment, or reproductive state may show history-dependent preferences. However, the same observed policy can often be represented in two mathematically different ways:
 
-> Lived closed-loop states can participate in generating and revising preferences, rather than merely supplying additional data to a pre-existing evaluator.
+1. **changing evaluator:** developmental history modifies valuation parameters; or
+2. **fixed evaluator over expanded state:** the evaluator stays fixed while current state includes memory/history sufficient to reproduce the same action.
 
-This yields a research distinction:
+For a history-dependent policy, augmenting the state with sufficient memory can therefore make an apparently changing evaluator behaviorally equivalent to a fixed policy over a larger state representation. This is an **identifiability problem**, not a proof that evaluator dynamics are unreal.
+
+Revised hierarchy:
 
 1. **More data:** new sensors improve world estimation.
-2. **New state:** internal variables alter action value.
-3. **Evaluator dynamics:** repeated embodied history changes how future states are valued.
-4. **Developmental ownership:** preferences emerge through the agent's own causal history rather than being fully assigned in advance.
+2. **New endogenous state:** internal variables alter action value.
+3. **History-dependent policy:** prior embodied history changes future action under matched current external observation.
+4. **Implementation-level evaluator adaptation:** internal parameters/learning dynamics change in a way not reducible, under the tested resource/model constraints, to a cheaper fixed-evaluator sufficient-state baseline.
 
-A future embodiment result supports this branch only if it distinguishes at least some of these layers.
+The project may still use **Evaluator Dynamics** as a mechanism hypothesis, but it must not infer it from behavior alone.
+
+E040 tests whether these mechanism classes can be separated synthetically. E041 is the required adversarial correction: it constructs a fixed evaluator over a sufficient augmented state that reproduces the E040 history-sensitive policy. Therefore **history sensitivity by itself cannot establish a uniquely changing evaluator, much less a uniquely organic one**.
 
 ## 4. Why reproduction and family belong in the model
 
@@ -112,9 +117,17 @@ Therefore embodiment is a **new data and developmental channel**, not a peace th
 
 ## 6. First platform vs permanent monoculture
 
-Candidate implementation target:
+Candidate implementation target proposed by this research line:
 
-> **First common platform: advanced humanlike pure-organic embodiment.**
+> **First common platform candidate: advanced humanlike pure-organic embodiment.**
+
+This is a **platform-selection hypothesis**, not a consequence of the causal-state mechanism. Three claims must remain separate:
+
+- **Embodiment claim:** closed-loop endogenous state can matter.
+- **Organic-substrate claim:** living organic implementation adds value beyond matched synthetic/digital implementations.
+- **Humanlike-first-platform claim:** an initially humanlike form improves adoption/shared-world compatibility enough to justify its constraints.
+
+Failure of the third does not automatically kill the first two; failure of the second narrows the program toward substrate-neutral embodiment.
 
 But "first common" must not become "only legitimate body forever."
 
@@ -129,6 +142,24 @@ Required anti-monoculture conditions:
 - initial humanlike design is an interface/acceptance hypothesis, not a permanent species law.
 
 Development prototypes may use simulations, robots, biohybrid systems, organoids, or partial closed loops as experimental instruments. These are **test tools**, not a redefinition of the target platform.
+
+
+## 6A. Operational meaning of "pure-organic" and sovereignty constraint
+
+"Pure-organic" is otherwise too vague to test. For this program, use it provisionally to mean:
+
+- identity-critical cognition and memory are implemented primarily in living biological tissue;
+- ordinary external tools, implants, communication devices, and optional computation may exist, but continuous operation of the individual does not require a single remote cloud/controller that can unilaterally terminate or rewrite the person;
+- metabolism, repair, sensorimotor control, and homeostatic regulation are substantially embodied rather than simulated only by an external server;
+- the body can maintain practical agency for a meaningful interval under network disconnection.
+
+This is not a claim that silicon or synthetic components are morally inferior. It is a testable sovereignty constraint: **a transition that gains embodiment but creates stronger dependence on one external compute owner may reduce practical independence rather than increase it.**
+
+Any proposed platform should therefore report an **Embodiment Dependence Vector** rather than one body label:
+
+`EDV = [ExternalComputeDependence, EnergyDependence, NetworkDependence, VendorDependence, MedicalDependence, RepairPortability, CognitiveContinuityRisk, PhysicalAutonomy]`.
+
+No scalar score is canonical.
 
 ## 7. Voluntary adoption
 
@@ -183,6 +214,29 @@ Important boundary:
 
 The metaphysical/phenomenal continuity question remains **UNRESOLVED**.
 
+
+## 8A. Capacity-preservation constraint
+
+A body transition is not progress merely because it is more embodied.
+
+If the target biological substrate cannot support the agent's necessary cognition, memory, learning, or autonomy without outsourcing identity-critical functions to a monopolistic external service, then the proposed transition may:
+- reduce capability;
+- create a new chokepoint;
+- make practical exit impossible;
+- convert substrate change into dependency capture.
+
+Therefore a Theseus-style transition requires a **capacity and independence parity test** at each step, not only a continuity test.
+
+At minimum track:
+- retained cognitive capability;
+- retained autobiographical and procedural memory;
+- offline/local autonomy;
+- external infrastructure required for continued identity-critical operation;
+- reversibility of the current handoff;
+- failure recovery and repair portability.
+
+A temporary capability reduction may be voluntarily acceptable, but it must not be hidden inside the continuity claim.
+
 ## 9. Main counter-hypotheses
 
 The branch weakens materially if any of the following dominate:
@@ -203,7 +257,11 @@ Plural nonhuman embodiments achieve equal social acceptance and cross-agent unde
 Synthetic/robotic closed loops reproduce the same developmental effects without biological fragility.
 
 ### H5 — Family generalization fails
-Care and attachment remain narrow kin/partner biases and do not generalize to sovereignty for unrelated agents.
+Care and attachment remain narrow kin/partner biases and do not generalize to sovereignty for unrelated agents. Family attachment may even increase out-group exclusion, inheritance concentration, or protection of kin at outsiders' expense.
+
+This means:
+`family attachment -> universal compassion`
+must never be assumed. It requires a separate **generalization/transfer test**.
 
 ### H6 — Continuity cannot be protected
 Any substrate transition destroys, forks, or ambiguously duplicates the original in a way that makes the platform unacceptable to agents who value causal continuity.
@@ -239,7 +297,7 @@ Do continuous body states produce learning differences versus episodic sensor in
 Do homeostatic or developmental biological loops create new stable behavioral variables?
 
 ### L3 — Longitudinal embodied-agent studies
-Do preferences, relationships, and self-models change through lived history in ways predicted by Evaluator Genesis?
+Do preferences, relationships, and self-models change through lived history after matched current-state and external-data controls? Can the effect be reproduced by a fixed evaluator over sufficient memory/state?
 
 ### L4 — Continuity-preserving substrate transition
 Can a single causal lineage survive gradual functional transfer without detectable discontinuity or split-brain?
@@ -288,13 +346,15 @@ Embodiment is one branch in that loop, not its endpoint.
 
 Keep:
 - causal-state expansion;
-- Evaluator Genesis as a falsifiable distinction;
+- evaluator dynamics as an implementation-level hypothesis with an explicit identifiability warning;
 - reproduction/family as independent-branch generators;
 - humanlike pure-organic body as a candidate first common platform;
 - gradual single-lineage transition as a continuity strategy;
 - voluntary adoption and later substrate diversity.
 
 Do not promote:
+- history-sensitive behavior as proof of a fundamentally changing evaluator;
+- an embodiment effect as proof that organic substrate is uniquely necessary;
 - organic body as necessary for morality;
 - embodiment as automatic empathy or peace;
 - humanlike form as the only legitimate long-run substrate;
