@@ -33,6 +33,7 @@ Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
 - `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
+- `theory/ORGANIC_EMBODIMENT_CAUSAL_STATE_EXPANSION_v0_1.md` — long-horizon embodiment branch: endogenous state, evaluator genesis, Theseus continuity boundary, reproduction/family counter-hypotheses
 - `docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md` — speculative recovered ideas kept below claim line
 - `governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md` — founder-removal bias-control protocol
 - `research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md` — recovered origin/ownership decomposition and Preference Ownership Vector
@@ -149,6 +150,13 @@ Does reducing resource pressure improve falsification, correction, reproducibili
 Can live interaction history create a durable, independently revisable behavioral state that cannot be explained by immediate context, static possession of the same information, presentation nuisance, or generic partner value?
 
 E024 first qualifies the measurement instrument with counterbalanced reference-difference blocks, then uses matched developmental lineages. Even a positive target-specific residual is interpreted as a behavioral/developmental result, not direct evidence of subjective emotion.
+
+### E040 — Embodiment State Expansion / Evaluator Genesis
+
+Can current endogenous state and developmental history be separated from simple external-data effects in a controlled identification scaffold? E040 compares external-only, fixed-evaluator + body-state, and adaptive-evaluator + developmental-history conditions. The positive synthetic counts are mechanism checks by construction, not empirical evidence that organic embodiment is necessary, beneficial, conscious, or morally improving.
+
+See `experiments/040_embodiment_state_expansion/` and the draft claim `claims/C025_EMBODIED_ENDOGENOUS_STATE_EXPANSION_DRAFT.md`.
+
 
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
