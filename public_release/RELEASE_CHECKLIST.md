@@ -10,6 +10,12 @@ Status as of 2026-09-19
 - [x] No live funding/employment negotiation state.
 - [x] No pointers that require access to private workspaces.
 
+## Reproducibility
+- [x] Self-contained E041 public benchmark included.
+- [x] Standard-library-only execution documented.
+- [x] Expected output pinned.
+- [ ] Independent clean-room reproduction by an external party.
+
 ## Scientific restraint
 - [x] Synthetic evidence is labeled synthetic.
 - [x] CI is not described as scientific validation.
@@ -36,7 +42,6 @@ Status as of 2026-09-19
 - [x] Select documentation license — CC-BY-4.0. No standalone public dataset is included in v0.1.
 - [ ] Independent privacy review by a human other than the release preparer.
 - [ ] Independent scientific attack on at least one lead claim.
-- [ ] Clean-room reproduction of at least one public benchmark.
 - [ ] Final export scan on the exact files that will be made public.
 
 ## Recommended release mode
