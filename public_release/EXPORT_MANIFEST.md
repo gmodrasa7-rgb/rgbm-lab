@@ -14,6 +14,10 @@ Included:
 - LICENSE_STATUS.md
 - LICENSE_CODE_APACHE-2.0.txt
 - LICENSE_DOCUMENTATION_CC-BY-4.0.md
+- REVIEW_REQUEST.md
+- SECURITY.md
+- CODE_OF_CONDUCT.md
+- CONTRIBUTING.md
 
 Internal tooling may be used to validate this tree, but the whole private repository must not be made public merely because this curated directory passes.
 
