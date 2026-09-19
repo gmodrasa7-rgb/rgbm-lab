@@ -25,9 +25,9 @@ Status as of 2026-09-19
 - [x] No exact unreleased red-team parameterization.
 - [x] Public descriptions remain sufficient for conceptual criticism.
 
-## Still blocked before true open-source release
-- [ ] Select code license.
-- [ ] Select documentation/data license if different.
+## Remaining blockers before true public release
+- [x] Select code license — Apache-2.0.
+- [x] Select documentation license — CC-BY-4.0. No standalone public dataset is included in v0.1.
 - [ ] Independent privacy review by a human other than the release preparer.
 - [ ] Independent scientific attack on at least one lead claim.
 - [ ] Clean-room reproduction of at least one public benchmark.
