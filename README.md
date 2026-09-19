@@ -188,3 +188,8 @@ See:
 - `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
 - `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
+
+
+## External novelty control — 2026-09-19
+
+- `docs/EXTERNAL_NOVELTY_KILL_GATE_2026-09-19.md` — refreshed kill gate against external baselines; broad cooperation/power-asymmetry/coercion novelty claims remain killed, and only direct differential evidence can support a narrower contribution claim.
