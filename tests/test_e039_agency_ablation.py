@@ -1,4 +1,5 @@
 import importlib.util
+import sys
 from pathlib import Path
 
 
@@ -6,6 +7,9 @@ PATH = Path(__file__).parents[1] / "experiments/039_agency_ablated_correction/e0
 spec = importlib.util.spec_from_file_location("e039_agency_ablation", PATH)
 mod = importlib.util.module_from_spec(spec)
 assert spec.loader is not None
+# dataclasses resolves annotation/module metadata through sys.modules during
+# class creation; register the dynamically loaded module before exec_module.
+sys.modules[spec.name] = mod
 spec.loader.exec_module(mod)
 
 
