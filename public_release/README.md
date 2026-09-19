@@ -52,6 +52,12 @@ It is a falsification program for cases where apparently cooperative multi-agent
 - aggregate performance hides concentrated harm;
 - copied information is mistaken for continuity of the original branch.
 
+## E041 public reproducibility sample
+
+The package includes a self-contained standard-library benchmark under `benchmark/e041_history_compression/`.
+
+It reproduces a negative synthetic result: a history-sensitive policy is exactly matched by a fixed evaluator over sufficient compressed state across 3,456 toy cases. This kills only the inference that behavioral history sensitivity by itself proves evaluator change.
+
 ## Current evidence boundary
 
 The repository contains synthetic and formal tests. These do not establish:
