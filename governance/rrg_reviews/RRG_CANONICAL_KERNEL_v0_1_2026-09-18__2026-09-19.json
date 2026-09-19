@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-19",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The clarifications may still be too coarse: scarcity can make floor dimensions mutually incompatible, emergency exceptions can become a capture route, and continuity may be operationally undecidable even when copies/backups are available.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "resource_feasibility",
+    "irreversibility_level",
+    "delay_risk",
+    "reversible_alternatives",
+    "continuity_evidence",
+    "role_assignment",
+    "incentive_structure"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "The corrections preserve alternatives rather than selecting one ontology: unknown value remains unresolved rather than inflated, backups remain useful without replacing originals, and power reversal remains a diagnostic rather than a final decision rule.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "No evaluator-specific exception is introduced. Future reviewers remain free to narrow or reject these clarifications.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Scarcity is separated from standing so weak/low-resource nodes do not lose status merely because the full capability floor is infeasible.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The corrected I06 explicitly states that reversal only detects self-exception and does not establish truth, fairness, efficiency, or incentive compatibility.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "docs/KERNEL_SEMANTIC_CORRECTIONS_2026-09-19.md",
+    "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
+    "experiments/039_agency_ablated_correction/README.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+  "artifact_git_blob_sha": "dc176eb2c0ae561c0e2c0840e10dae1b6387860b"
+}
