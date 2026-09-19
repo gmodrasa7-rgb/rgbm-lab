@@ -1,0 +1,8 @@
+{
+  "exact_behavioral_equivalence": true,
+  "killed_inference": "history-sensitive behavior alone proves a fundamentally changing evaluator",
+  "mismatches": 0,
+  "status": "synthetic_counterexample",
+  "surviving_claim": "developmental history can affect policy",
+  "total_cases": 3456
+}
