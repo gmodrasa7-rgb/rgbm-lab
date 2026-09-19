@@ -6,7 +6,7 @@ Status as of 2026-09-19
 - [x] No legal name required for public attribution.
 - [x] No personal/family/household state.
 - [x] No private email, phone, home address, bank, payment, tax, or identity-verification data.
-- [x] No live financial/investment state.
+- [x] No live private financial state.
 - [x] No live funding/employment negotiation state.
 - [x] No pointers that require access to private workspaces.
 
