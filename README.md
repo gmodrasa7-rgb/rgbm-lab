@@ -196,3 +196,12 @@ See:
 - `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
 - `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
+
+### E041 — History-Compression Counterexample
+
+E041 attacks the strong interpretation of E040. It shows that the E040 history-sensitive policy can be reproduced exactly by a **fixed evaluator over sufficient augmented state**. Therefore history-dependent behavior alone does not identify a fundamentally changing evaluator and cannot establish organic-substrate uniqueness.
+
+This is a deliberate negative result. The surviving claim is narrower: developmental history can matter to policy; whether organic embodiment adds irreducible or superior value remains unresolved.
+
+See `experiments/041_history_compression_counterexample/`.
+
