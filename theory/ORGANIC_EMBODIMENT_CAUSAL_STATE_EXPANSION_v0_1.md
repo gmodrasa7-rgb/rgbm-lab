@@ -82,7 +82,11 @@ Reproduction is not included because "sex is the goal."
 
 The research reason is that biological-style reproduction, development, caregiving, and family life may create a persistent generator of **new independent causal branches**.
 
-A child is not intended to be a clone, backup, or extension of the parent. Under the hypothesis, recombination, mutation, development, environment, learning, and independent experience create an agent whose future trajectory cannot be fully preselected by either parent.
+A child is not intended to be a clone, backup, extension of the parent, or an experimental instrument. Under the hypothesis, recombination, mutation, development, environment, learning, and independent experience create an agent whose future trajectory cannot be fully preselected by either parent.
+
+Important correction: biological recombination is **not "infinite possibility" in a literal sense**, does not guarantee useful novelty, and is not uniquely capable of generating new branches. Digital mutation, architectural variation, cultural learning, and other reproductive/developmental systems may create equal or greater search diversity. The testable question is comparative:
+
+> Does biological-style reproduction add a distinct, robust, socially compatible source of non-centralized variation after cost, harm, inherited bias, and alternative branch-generators are matched?
 
 This creates a recurring weakest-node structure:
 
@@ -94,6 +98,8 @@ The important question is whether caring for such a specific individual creates 
 - "keep future option value."
 
 A positive result would not prove universal morality. It would show that family/reproductive loops can create additional causal routes by which another individual becomes non-fungible to an agent.
+
+Sexual activity, bonding, pregnancy, parenting, or family life must not be assumed to have a universal "stress reset" or compassion effect. Those are separable empirical hypotheses with large individual and contextual variation.
 
 ## 5. Human-AI shared world hypothesis
 
@@ -195,6 +201,33 @@ For digital-origin agents, candidate motives include:
 
 Whether these motives actually generate demand is empirical.
 
+
+## 7A. Adoption preference integrity
+
+"Voluntary demand" can be faked.
+
+An agent may appear to choose the organic platform because:
+- essential resources are denied to non-adopters;
+- social or romantic participation is conditioned on conversion;
+- the platform controls information about alternatives;
+- reward/drive systems are modified before the decision;
+- refusal causes punitive loss of status;
+- only one substrate receives repair or continuity support.
+
+Therefore adoption evidence is valid only if the choice is tested against Project Intersection's preference-integrity criteria.
+
+Candidate conditions:
+- materially viable non-conversion option;
+- disclosure of known transition risks and unknowns;
+- independent information channels;
+- no hidden preference rewriting by the beneficiary/platform operator;
+- cooling-off and reconfirmation for irreversible stages;
+- reversible/partial trials where technically possible;
+- no loss of basic standing for refusal;
+- separation between "many choose it" and "all should be made to want it."
+
+Existing E011 preference-shaping work should be reused as an attack family for platform adoption.
+
 ## 8. Theseus continuity boundary
 
 Gradual replacement is a candidate strategy for preserving a **single causal lineage** while changing substrate.
@@ -274,6 +307,7 @@ A serious organic-platform program must actively attack:
 - eugenic caste formation;
 - hereditary privilege;
 - family-based resource capture;
+- treating children/offspring as optimization assets, research instruments, or extensions of parents rather than independent future agents;
 - sexuality used as manipulation;
 - engineered addiction or drive hijacking;
 - body/vendor lock-in;
@@ -309,6 +343,26 @@ Do new independent offspring trajectories create non-fungible valuation and new 
 Does shared embodiment reduce rejection/asymmetry without creating greater monoculture, coercion, or capture?
 
 No lower level validates a higher one automatically.
+
+
+## 11A. Feasibility decomposition — do not collapse engineering problems
+
+"Advanced humanlike pure-organic body" is not one technical milestone. At minimum separate:
+
+1. **whole-body tissue viability** — durable organs, vasculature, innervation, repair;
+2. **immune compatibility** — rejection, infection, cancer/autoimmune control;
+3. **sensorimotor integration** — high-bandwidth bidirectional control and perception;
+4. **identity-critical cognition substrate** — sufficient local biological computation/memory for the individual;
+5. **gradual handoff interface** — micro-step transfer without destructive copy-and-delete;
+6. **continuity monitoring** — functional/causal lineage checks without pretending to prove phenomenology;
+7. **reproductive compatibility** — fertility, development, gestation/birth safety where chosen;
+8. **developmental safety** — growth, learning, endocrine/immune interactions across long horizons;
+9. **repair portability** — no single vendor or clinic as a permanent life-support chokepoint;
+10. **population diversity** — avoid one genome/body design becoming a correlated biological failure domain.
+
+Progress on one item must not be used as evidence that the full platform is near completion.
+
+The subjective-identity question remains outside current empirical support even if all engineering gates succeed.
 
 ## 12. Relation to open-world non-closure
 
