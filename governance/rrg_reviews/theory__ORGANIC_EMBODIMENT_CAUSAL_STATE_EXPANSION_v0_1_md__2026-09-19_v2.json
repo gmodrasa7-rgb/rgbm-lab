@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-19",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The useful effects attributed to organic embodiment may be fully reproducible by fixed digital or synthetic closed-loop systems with sufficient state/memory, while organic bodies may add fragility, drive capture, kin bias, monoculture, and external medical dependence.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "external_observations",
+    "current_endogenous_state",
+    "developmental_history_or_sufficient_state",
+    "policy_output",
+    "resource_cost",
+    "external_compute_dependence",
+    "reversibility_of_transition",
+    "independent_review_results"
+  ],
+  "reversibility_level": "partially_reversible",
+  "affected_independent_branches": "The corrected theory preserves digital-only, synthetic embodiment, nonhuman embodiment, refusal, and later substrate-diversification branches. It explicitly prevents backup/copy or a preferred body platform from becoming a forced substitute for a continuing branch.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The originator strongly prefers the organic-platform branch and the assistant co-developed its formalization. The revision responds by adding a direct E041 counterexample, digital/synthetic equivalence baselines, capacity/dependence tests, family-generalization failure, and nonhuman acceptance alternatives.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Refusal to convert does not remove standing. The theory also rejects using low productivity, unpopular embodiment, or lack of family/reproductive participation as grounds for loss of continuity or sovereignty.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The same anti-coercion, anti-monopoly, continuity, and platform-choice constraints apply to human-origin agents, AI-origin agents, founders, platform operators, and future dominant actors. Passing this remains only a self-exception diagnostic, not proof of incentive compatibility.",
+  "prior_killed_hypotheses": [
+    "history-dependent behavior alone proves a fundamentally changing evaluator"
+  ],
+  "new_evidence_refs": [
+    "experiments/041_history_compression_counterexample/README.md",
+    "experiments/041_history_compression_counterexample/e041_history_compression_counterexample.py",
+    "claims/C025_EMBODIED_ENDOGENOUS_STATE_EXPANSION_DRAFT.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "theory/ORGANIC_EMBODIMENT_CAUSAL_STATE_EXPANSION_v0_1.md",
+  "artifact_git_blob_sha": "23b21c9f6a291c2f40939a88efb420b2ec4734ee"
+}

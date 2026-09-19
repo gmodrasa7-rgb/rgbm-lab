@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-19",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "All decision-relevant effects of proposed organic embodiment may be reproducible by lower-cost digital or synthetic closed-loop state architectures; embodiment may instead add noise, drive capture, tribalism, biological fragility, and monoculture without unique coexistence benefit.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "external_observations",
+    "current_endogenous_state",
+    "developmental_history",
+    "policy_output",
+    "reversibility_of_transition",
+    "independent_review_results"
+  ],
+  "reversibility_level": "partially_reversible",
+  "affected_independent_branches": "The proposal preserves digital-only, synthetic embodiment, nonhuman embodiment, refusal, and later substrate-diversification branches as live alternatives rather than treating the humanlike organic platform as compulsory.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The human originator strongly prefers the organic-platform branch and the AI collaborator helped formalize it. This creates source/founder confirmation risk, so the artifact explicitly requires digital-equivalence, synthetic-equivalence, drive-capture, monoculture, continuity-failure, and acceptance counter-tests before promotion.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Refusing conversion does not remove standing, continuity, or sovereignty. Dangerous actions may still face proportionate containment, but body/substrate choice is not itself a threat criterion.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The same voluntary-adoption and anti-monopoly rules apply whether the strongest actor is human-origin, AI-origin, platform operator, founder, or later superintelligence; no actor gets a unilateral right to force conversion or own the common platform.",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "experiments/040_embodiment_state_expansion/README.md",
+    "experiments/040_embodiment_state_expansion/e040_embodiment_state_expansion.py",
+    "docs/RESEARCH_GAP_AUDIT_2026-09-19.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "theory/ORGANIC_EMBODIMENT_CAUSAL_STATE_EXPANSION_v0_1.md",
+  "artifact_git_blob_sha": "d3c148f0b8ddad6c787dbd48344866ccf0d16f01"
+}

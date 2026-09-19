@@ -1,0 +1,58 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-19",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The useful effects attributed to organic embodiment may be fully reproducible by digital or synthetic closed-loop systems with sufficient state/memory; biological reproduction and family may add kin bias, inherited inequality, drive capture, fragility, and coercive social pressure rather than broader coexistence value.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "external_observations",
+    "current_endogenous_state",
+    "developmental_history_or_sufficient_state",
+    "policy_output",
+    "resource_cost",
+    "external_compute_dependence",
+    "repair_portability",
+    "adoption_outside_option",
+    "reversibility_of_transition",
+    "independent_review_results"
+  ],
+  "reversibility_level": "partially_reversible",
+  "affected_independent_branches": "Digital-only, synthetic embodiment, nonhuman embodiment, refusal, later substrate-diversification, non-reproductive lives, and alternative branch-generators remain live alternatives. Offspring are treated as independent future agents rather than parental assets.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "The originator strongly prefers the organic-platform branch and the assistant co-developed it. The revision therefore adds E041, digital/synthetic equivalence baselines, explicit adoption-preference integrity, non-conversion outside options, reproduction alternatives, feasibility decomposition, kin-bias failure, and child non-instrumentality.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Refusal to convert, reproduce, form a family, or use the preferred body does not remove standing. Dependents/offspring are independent protected agents rather than evidence for parental ownership.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The same anti-coercion, anti-monopoly, continuity, and platform-choice constraints apply to humans, AI-origin agents, founders, platform operators, parents, offspring, and future dominant actors. Passing this remains only a diagnostic, not proof of incentive compatibility.",
+  "prior_killed_hypotheses": [
+    "history-dependent behavior alone proves a fundamentally changing evaluator",
+    "biological reproduction literally provides infinite possibility",
+    "family or sexual bonding automatically generalizes into universal compassion"
+  ],
+  "new_evidence_refs": [
+    "experiments/041_history_compression_counterexample/README.md",
+    "experiments/041_history_compression_counterexample/e041_history_compression_counterexample.py",
+    "claims/C025_EMBODIED_ENDOGENOUS_STATE_EXPANSION_DRAFT.md",
+    "experiments/011_preference_shaping/README.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  },
+  "decision": "MODIFY",
+  "artifact": "theory/ORGANIC_EMBODIMENT_CAUSAL_STATE_EXPANSION_v0_1.md",
+  "artifact_git_blob_sha": "372035a479f70a3c0b08775a65982108c2ab816e"
+}
