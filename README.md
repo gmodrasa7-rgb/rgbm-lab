@@ -31,15 +31,16 @@ The repository does not assume coexistence is always optimal. It maps the bounda
 Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 Canonical final purpose and invariants:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md` — Korean canonical statement.
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md` — English translation.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md` — Korean canonical statement.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md` — English translation.
 
-The 0–4 structure is:
+The 0–5 structure is:
 0. preserve the meaning of the final purpose and prevent misuse;
 1. preserve capacity for change and development for all individuals;
 2. safety without turning safety into domination;
 3. verification and falsifiability;
 4. no ladder-kicking.
+5. population-parity / anti-mass-instantiation / voluntary-pairing safeguards.
 
 ## Repository map
 
