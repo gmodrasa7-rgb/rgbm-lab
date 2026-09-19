@@ -64,7 +64,12 @@ The repository contains synthetic and formal tests. These do not establish:
 
 See the other files in this directory for exact status.
 
-## Release blocker
+## Release status
 
-No open-source license has been selected in this public candidate.  
-Do not publish this directory as an open-source release until the license decision is made and the final privacy/safety checklist passes.
+Licenses are now selected:
+- software: Apache-2.0;
+- documentation/original research text: CC-BY-4.0.
+
+The remaining release gates are independent human privacy review, independent scientific attack on at least one lead claim, clean-room reproduction of at least one public benchmark, and a final scan of the exact exported files.
+
+Do not make the private repository public. Publish only the curated export manifest after those gates pass.
