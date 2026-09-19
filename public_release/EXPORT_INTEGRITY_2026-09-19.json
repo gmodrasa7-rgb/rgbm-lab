@@ -5,6 +5,18 @@
   "algorithm": "Git object blob SHA-1 as reported by GitHub",
   "files": [
     {
+      "path": "benchmark/e041_history_compression/EXPECTED_OUTPUT.json",
+      "git_blob_sha": "f90afd51c72ad2b4d370c6df62eb01920a5b714c"
+    },
+    {
+      "path": "benchmark/e041_history_compression/README.md",
+      "git_blob_sha": "1bf428dcdfb9a49b068bebc02b97fbbdd775a97d"
+    },
+    {
+      "path": "benchmark/e041_history_compression/run.py",
+      "git_blob_sha": "c9e8850db9f983bc598e66d40bbe74d835882b59"
+    },
+    {
       "path": "CLAIMS_STATUS.md",
       "git_blob_sha": "a7dea307cc5d86939aaeea4a9ee79e3e459b06e0"
     },
@@ -22,7 +34,7 @@
     },
     {
       "path": "EXPORT_MANIFEST.md",
-      "git_blob_sha": "4b69fbb8cfb8e8fbb9acc215bb52290720cc828b"
+      "git_blob_sha": "9a32d1234d2a584fbd6be26ef29214dba4ab88ac"
     },
     {
       "path": "EXTERNAL_BASELINES.md",
@@ -46,11 +58,11 @@
     },
     {
       "path": "README.md",
-      "git_blob_sha": "ce416522b6d33bcdf2598a077e35d375de93a635"
+      "git_blob_sha": "4c298d32ee2827506a81924d1a59a4fbeff80dad"
     },
     {
       "path": "RELEASE_CHECKLIST.md",
-      "git_blob_sha": "4571d5cbedfcbde9a105d25adbc0d6ec9dafa9ac"
+      "git_blob_sha": "00a2afef72cd89c075d26004d89b423852a69f5a"
     },
     {
       "path": "RESEARCH_OVERVIEW.md",
