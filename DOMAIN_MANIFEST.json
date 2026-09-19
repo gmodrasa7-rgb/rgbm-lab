@@ -1,14 +1,21 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "canonical_role": "research",
+  "canonical_role": "intersection_core_research",
   "canonical": true,
   "forbidden_roles": [
     "funding_ops",
+    "stock_ops",
+    "ocp_canonical",
     "non_research_ops"
   ],
   "peer_repositories": {
-    "funding": "gmodrasa7-rgb/funding"
+    "ocp": "gmodrasa7-rgb/rgbm-lab-improvements",
+    "funding": "gmodrasa7-rgb/funding",
+    "stocks": "gmodrasa7-rgb/Hyundai-"
   },
-  "effective_date": "2026-09-18"
+  "inactive_repositories": [
+    "gmodrasa7-rgb/-"
+  ],
+  "effective_date": "2026-09-19"
 }
