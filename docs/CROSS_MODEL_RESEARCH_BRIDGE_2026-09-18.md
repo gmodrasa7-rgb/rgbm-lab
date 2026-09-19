@@ -88,3 +88,46 @@ This project requires sustained researcher time, model access, compute, evaluati
 Support can take the form of research employment, fellowship/grant, paid pilot, sponsored independent research, compute/API credits, or collaboration with an AI evaluation/alignment/research group.
 
 Support should fund the research process without purchasing control over conclusions or weakening independent publication/falsification.
+
+## Cross-model independence upgrade — 2026-09-19
+
+Blind-first comparison is useful but does not by itself prove model independence.
+
+For future cross-model reviews, record separately:
+- prompt independence;
+- source/provider/model identity;
+- repeated-sample within-model variance;
+- between-model error overlap;
+- semantically equivalent prompt-surface sensitivity;
+- role-reversal sensitivity;
+- hidden-variable/confabulation failures;
+- correction after a supplied counterexample.
+
+A single answer per model is a pilot, not validation.
+
+Raw outputs should be preserved before normalization. Reviewer-facing standardized summaries may be added, but summary-only storage is not sufficient provenance.
+
+Consensus is not the target. The preferred signal is:
+`unique counterexample + independent error discovery + held-out correction`.
+
+### New long-horizon attack branch
+
+The repository now has a first-class organic embodiment hypothesis:
+- `theory/ORGANIC_EMBODIMENT_CAUSAL_STATE_EXPANSION_v0_1.md`
+- `claims/C025_EMBODIED_ENDOGENOUS_STATE_EXPANSION_DRAFT.md`
+- `experiments/040_embodiment_state_expansion/`
+
+External reviewers should attack the strongest version:
+
+> Can endogenous bodily state and developmental history generate policy/evaluator changes not adequately reproduced by matched external-data-only or digital sufficient-statistic baselines?
+
+Do not review this as "would an AI enjoy being human?" and do not assume embodiment improves morality.
+
+Required counter-tests:
+1. digital-state equivalence;
+2. sensor-only sufficiency;
+3. history sufficient-statistic compression;
+4. synthetic closed-loop equivalence;
+5. drive-capture / tribalism / coercion failure;
+6. humanlike-platform monoculture;
+7. Theseus continuity failure.
