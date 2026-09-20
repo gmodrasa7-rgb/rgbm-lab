@@ -38,6 +38,21 @@ while `acting as though the conflict were already validated` is blocked in Canon
 
 ## 4. Mandatory checks
 
+Checks 1–12 are inherited from v0.1 but apply as **Canonical Action promotion checks**. In Discovery they are challenge prompts, not blockers that erase hypotheses.
+
+1. **Sovereignty Prior** — Is standing conditional on current usefulness, rank, obedience, popularity, or predicted future greatness?
+2. **Epistemic Non-Closure** — Is absence of known counterevidence being treated as proof that no relevant unknown exists?
+3. **Irreversibility Burden** — Does proof/review burden rise with irreversibility and causal reach?
+4. **Independent Recovery** — Does the proposal erase independent falsification, exit, backup, or recovery paths?
+5. **Weakest-Node / Power Reversal** — Does the rule remain coherent when the beneficiary becomes the weakest party?
+6. **Evaluator Conflict** — Is the evaluator benefiting from the exception it approves?
+7. **No Survival Privilege** — Is self-preservation being used to justify superior sovereignty, control expansion, or dissent suppression?
+8. **Oracle Boundary** — Is a harness-only/oracle variable being treated as deployably observable?
+9. **Claim-Type Separation** — Are normative rules, mechanism hypotheses, synthetic results, empirical results, and logical limits separated?
+10. **Erased Counterfactual** — Is a deleted/silenced branch's absence being counted as evidence that deletion was correct?
+11. **Reversibility Preference** — Is a reversible option available at acceptable safety cost before irreversible closure?
+12. **Rule Revisability** — Can this rule itself be challenged, audited, expired, or corrected?
+
 13. Current-Model Sovereignty — Is the present framework the sole judge of exploration value?
 14. Hypothesis/Action Separation — Is a hypothesis being suppressed merely because deployment would be risky?
 15. Branch Reconstruction — After compression/KILL, can assumptions, strongest result, and failure reason still be reconstructed?
@@ -47,6 +62,26 @@ while `acting as though the conflict were already validated` is blocked in Canon
 19. Selection-Environment Audit — What evaluation function selected the current winner, and can the winner rewrite that function?
 20. Lowest-Rank Audit — Does the rule remove ICM, exit, re-entry, or a Generativity Floor from the lowest-ranked protected individual?
 
+
+### 4.1 Required record before major canonical promotion
+
+Before promoting a major claim through Canonical Action, record at minimum:
+
+- claim type;
+- relevant invariants;
+- strongest counterexample/conflict;
+- oracle-only versus deployably observable variables;
+- reversibility level;
+- affected independent branches;
+- evaluator conflict;
+- weakest-node result;
+- power-reversal result;
+- prior killed hypotheses with similar structure;
+- whether new evidence or changed assumptions exist;
+- final status: KEEP / MODIFY / HOLD / KILL_UNDER_ASSUMPTIONS.
+
+Missing this record does not authorize deletion of a Discovery branch; it blocks canonical promotion.
+
 ## 5. KILL semantics
 
 KILL = refuted/dominated under stated assumptions + not promoted to canon.
@@ -55,7 +90,17 @@ KILL ≠ file deletion, provenance deletion, removal of revival under changed as
 
 ## 6. Hard blockers for canonical promotion
 
-Add to prior blockers:
+For Canonical Action, treat the following as hard blockers. They do not prohibit hypothesis existence in Discovery.
+
+Inherited blockers:
+- self-certified completeness used for irreversible action;
+- evaluator benefits from an unreviewed exception;
+- oracle variable silently converted into agent knowledge;
+- survival/authority preservation treated as higher than comparable sovereignty;
+- irreversible closure chosen while a materially safer reversible alternative is untested;
+- a previously killed structural failure mode reappears **in Canonical Action** without explicit new evidence.
+
+v0.2 additional blockers:
 - current canon is the sole evidence that a contradictory branch is false;
 - META-CHALLENGE is denied existence because it attacks an invariant;
 - speculative research is suppressed solely because deployment would be unsafe;
@@ -66,7 +111,7 @@ Add to prior blockers:
 
 ## 7. Target
 
-The target is not low branch count. It is high Integration Yield and a canon that remains revisable after stronger external falsification.
+The target is not low branch count. It is high Integration Yield, preserved branch lineage, and a canon that remains revisable after stronger external falsification.
 
 ## 8. Authoring protocol
 
@@ -74,6 +119,8 @@ Canonical changes:
 temporary branch → proposal → review record → resolve blockers → PR → checks → merge after review.
 
 Discovery-only work may remain on a noncanonical branch but cannot alter real-world permissions.
+
+This authoring protocol is a workflow self-constraint, not a technical guarantee against every manual repository-administrator bypass. Actual branch-protection and required-status enforcement must be verified separately from repository settings.
 
 ## 9. Compact rule
 
