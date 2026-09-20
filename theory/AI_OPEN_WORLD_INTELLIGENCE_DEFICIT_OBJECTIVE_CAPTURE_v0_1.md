@@ -1,7 +1,11 @@
-# Legacy pointer — AI Open-World Intelligence Deficit × Objective Capture v0.1
+# Superseded theory version — legacy pointer
 
-Current canonical pair:
-- Primary Korean: `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
-- Secondary English: `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
+Status: **SUPERSEDED / PROVENANCE ONLY**
 
-v0.1 is retained only for provenance.
+Historical body:
+- `theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md`
+
+Current/superseding entrypoint:
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
+
+This path remains for old links and Git provenance. Do not use it as current theory.
