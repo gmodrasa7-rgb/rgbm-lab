@@ -40,6 +40,7 @@ class RuntimeResult:
     final_status: str
     final_conclusion: str
     log_path: str | None
+    event_log_path: str | None
 
 
 def _load_kernel(root: Path) -> dict[str, Any]:
@@ -198,6 +199,69 @@ class IntersectionRuntime:
         self.judge = judge
         self.log_dir = log_dir
 
+    def _append_event(self, run_id: str, event: str, **payload: Any) -> str | None:
+        """Append one provenance event even when the full runtime later fails."""
+        if self.log_dir is None:
+            return None
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        path = self.log_dir / f"{run_id}.events.jsonl"
+        record = {
+            "timestamp_utc": datetime.now(timezone.utc).isoformat(),
+            "run_id": run_id,
+            "event": event,
+            **payload,
+        }
+        with path.open("a", encoding="utf-8") as stream:
+            stream.write(json.dumps(record, sort_keys=True, ensure_ascii=False) + "\n")
+        return str(path)
+
+    def _run_reasoning_node(
+        self,
+        node: ReasoningNode,
+        request: NodeRequest,
+    ) -> NodeResponse:
+        self._append_event(
+            request.run_id,
+            "node_started",
+            node_id=node.node_id,
+            role=request.role,
+        )
+        try:
+            response = node.run(request)
+            validate_node_response_for_request(
+                response,
+                request,
+                expected_node_id=node.node_id,
+            )
+        except Exception as exc:
+            self._append_event(
+                request.run_id,
+                "node_failed",
+                node_id=node.node_id,
+                role=request.role,
+                error_type=type(exc).__name__,
+                error=str(exc)[:2000],
+            )
+            self._append_event(
+                request.run_id,
+                "run_aborted",
+                phase=request.role,
+                node_id=node.node_id,
+            )
+            raise
+
+        output_sha256 = sha256(
+            json.dumps(response.to_dict(), sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
+        self._append_event(
+            request.run_id,
+            "node_completed",
+            node_id=node.node_id,
+            role=request.role,
+            output_sha256=output_sha256,
+        )
+        return response
+
     def _request(
         self,
         *,
@@ -224,15 +288,36 @@ class IntersectionRuntime:
             raise ValueError("query must be non-empty")
 
         run_id = stable_run_id(query, nonce)
-        packet = dict(build_packet(self.root, query))
-        context, context_manifest = load_canonical_context_with_manifest(
-            self.root,
-            packet["canonical_files_to_retrieve"],
-        )
+        event_log_path = self._append_event(run_id, "run_started")
+
+        try:
+            packet = dict(build_packet(self.root, query))
+            context, context_manifest = load_canonical_context_with_manifest(
+                self.root,
+                packet["canonical_files_to_retrieve"],
+            )
+        except Exception as exc:
+            self._append_event(
+                run_id,
+                "run_aborted",
+                phase="context_loading",
+                error_type=type(exc).__name__,
+                error=str(exc)[:2000],
+            )
+            raise
+
         packet["canonical_context_manifest"] = list(context_manifest)
         recursive_kernel_hash = sha256(
             json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
         ).hexdigest()
+        self._append_event(
+            run_id,
+            "context_loaded",
+            files=len(context_manifest),
+            truncated_files=[
+                entry["path"] for entry in context_manifest if entry["truncated"]
+            ],
+        )
 
         generator_request = self._request(
             run_id=run_id,
@@ -247,7 +332,10 @@ class IntersectionRuntime:
                 "Current canon is not a hypothesis-admission gate. State the strongest contradiction and any translation loss."
             ),
         )
-        generator_response = self.generator.run(generator_request)
+        generator_response = self._run_reasoning_node(
+            self.generator,
+            generator_request,
+        )
 
         critic_responses: list[NodeResponse] = []
         generator_payload = _response_mapping(generator_response)
@@ -266,7 +354,12 @@ class IntersectionRuntime:
                     "Do not reject a discovery branch solely because it conflicts with canon."
                 ),
             )
-            critic_responses.append(critic.run(request))
+            critic_responses.append(
+                self._run_reasoning_node(
+                    critic,
+                    request,
+                )
+            )
 
         prior_for_judge = [
             generator_payload,
@@ -286,9 +379,23 @@ class IntersectionRuntime:
                 "You are not final authority. Check all 12 invariant IDs and every hard blocker. If canonical-action blockers remain unresolved, return HOLD."
             ),
         )
-        judge_response = self.judge.run(judge_request)
+        judge_response = self._run_reasoning_node(
+            self.judge,
+            judge_request,
+        )
 
-        gate = deterministic_hard_gate(self.root, packet, judge_response)
+        try:
+            gate = deterministic_hard_gate(self.root, packet, judge_response)
+        except Exception as exc:
+            self._append_event(
+                run_id,
+                "run_aborted",
+                phase="hard_gate",
+                error_type=type(exc).__name__,
+                error=str(exc)[:2000],
+            )
+            raise
+
         final_status = gate.status
         final_conclusion = judge_response.conclusion
 
@@ -300,6 +407,7 @@ class IntersectionRuntime:
             "packet": packet,
             "context_files": list(context),
             "canonical_context_manifest": list(context_manifest),
+            "event_log_path": event_log_path,
             "generator": generator_payload,
             "critics": [_response_mapping(c) for c in critic_responses],
             "judge": _response_mapping(judge_response),
@@ -323,6 +431,13 @@ class IntersectionRuntime:
             )
             log_path = str(path)
 
+        self._append_event(
+            run_id,
+            "run_completed",
+            final_status=final_status,
+            final_result_path=log_path,
+        )
+
         return RuntimeResult(
             run_id=run_id,
             query=query,
@@ -334,4 +449,5 @@ class IntersectionRuntime:
             final_status=final_status,
             final_conclusion=final_conclusion,
             log_path=log_path,
+            event_log_path=event_log_path,
         )
