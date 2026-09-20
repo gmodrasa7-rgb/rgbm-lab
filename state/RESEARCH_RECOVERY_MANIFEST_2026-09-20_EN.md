@@ -32,7 +32,7 @@ Status: **COMPLETE**
 - Added Korean research-control gate and prohibition on English-only semantic bypass.
 
 ### C002 — Process-integrity audit of 21 core canonical pairs
-Status: **INCOMPLETE — 10/21 current-reviewability audits complete**
+Status: **INCOMPLETE — 11/21 current-reviewability audits complete**
 Completed:
 - 1/21 `FINAL_PURPOSE_AND_INVARIANTS_v0_7`: PASS_AFTER_CORRECTION / historical process UNVERIFIED_PROCESS.
 - Audit: `audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md` / `_EN.md`.
@@ -54,8 +54,10 @@ Completed:
 - Audit: `audits/process_integrity/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md` / `_EN.md`.
 - 10/21 `REASONING_REGRESSION_GATE_v0_2_2026-09-20`: PASS_AFTER_CORRECTION / historical process UNVERIFIED_PROCESS.
 - Audit: `audits/process_integrity/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md` / `_EN.md`.
+- 11/21 `CHATGPT_MEMORY_KERNEL_v0_2`: PASS_AFTER_CORRECTION / historical process UNVERIFIED_PROCESS.
+- Audit: `audits/process_integrity/CHATGPT_MEMORY_KERNEL_v0_2_2026-09-20_KO.md` / `_EN.md`.
 Next:
-- 11/21 `CHATGPT_MEMORY_KERNEL_v0_2`.
+- 12/21 `SESSION_BOOTSTRAP_v0_2`.
 Goal:
 - Test independent Korean reviewability of research meaning, not mere file presence.
 - Audit one pair at a time.
