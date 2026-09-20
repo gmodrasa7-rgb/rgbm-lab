@@ -20,3 +20,5 @@ jobs:
           python-version: "3.12"
       - name: Enforce research-domain separation
         run: python tools/check_domain_boundary.py
+      - name: Enforce bilingual archive invariants
+        run: python tools/check_bilingual_archive.py
