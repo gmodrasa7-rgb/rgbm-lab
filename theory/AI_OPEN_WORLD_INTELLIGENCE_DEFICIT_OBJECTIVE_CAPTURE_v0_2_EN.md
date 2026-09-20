@@ -63,6 +63,8 @@ The hypothesis is that high search deficit, premature closure, asymmetric object
 
 The functional form and coefficients are unvalidated; the interaction is the research target.
 
+Caution: the multiplicative expression is not currently a quantitative predictor or risk score. The units, scales, and normalization of SD, EC, OC, AR, and RD are not yet defined, so the notation must not be read as allowing numerical cross-variable comparison or as implying that one zero-valued term makes total risk literally zero. The product form is a compact interaction hypothesis and may be replaced by another functional form after testing.
+
 ## 3. Low depth, low branching, and short horizon as one problem
 
 Their common failure is:
@@ -138,6 +140,8 @@ Risk condition:
 
 > **AR or general execution capability grows faster than SD falls, EC falls, OC falls, and RD rises.**
 
+Here, "grows faster" is a qualitative gap hypothesis, not yet a numerical rate comparison. Operational definitions, normalization, and threshold conditions are required before comparing rates across these different axes.
+
 "Stronger" and "more open-world intelligent" are not the same axis.
 
 ## 8. Components supported by external research
@@ -186,7 +190,7 @@ As capability rises, the system should simultaneously:
 ## 12. Falsifiers
 
 Narrow or reject the central hypothesis if:
-- general capability gains automatically and reliably improve SD/EC/OC;
+- general capability gains alone automatically and reliably **reduce SD, EC, and OC while increasing RD**;
 - independent branches/ontologies add almost no valid information over matched compute;
 - long-horizon failure structurally disappears in stronger models;
 - objective-source swaps do not affect conclusions or stakeholder omission;
