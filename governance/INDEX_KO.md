@@ -1,0 +1,70 @@
+# Governance Index — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE NAVIGATION INDEX**
+
+`governance/`는 한 종류의 문서함이 아니다. 현재 연구를 실제로 제어하는 규칙, 연구대상인 거버넌스 가설, machine ledger, 과거 검토기록을 분리해 읽는다.
+
+## G0 — 현재 연구운영 제어
+
+우선 확인:
+- `CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md`
+- `GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md`
+- `LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md`
+- `CORE_PRIORITY_LOCK_KO.md`
+- `CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md`
+- `PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md`
+- `CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md`
+- `BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md`
+- `CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-20_KO.md`
+
+G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장·분실하지 않게 하는 운영규칙이다.
+
+## G1 — 거버넌스 연구·헌법 후보
+
+대표:
+- `COEXISTENCE_CONSTITUTION_v0_4_KO.md`
+- `REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md`
+- `INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md`
+- `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md`
+- `FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md`
+
+이 계층은 연구대상/후보이므로 G0 운영규칙과 동일한 권위로 취급하지 않는다.
+
+## G2 — 상태·ledger·checkpoint
+
+JSON 중심:
+- `COMPLETION_GATE_STATUS_*.json`
+- `CONTINUITY_CHECKPOINT_*.json`
+- `EVALUATION_LEDGER_*.json`
+- `MEMORY_PLATFORM_MANIFEST_2026-09-15.json`
+- `RESEARCH_IMPACT_LEDGER_2026-09-18.json`
+- `RRG_BASELINE_v0_1_2026-09-18.json`
+- `RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json`
+
+이 파일들은 현재/과거 상태 기록이지 자연어 이론 정본이 아니다. 날짜와 생성 시점을 확인한다.
+
+## G3 — Reasoning Regression Review 기록
+
+- `rrg_reviews/`
+
+개별 JSON은 특정 문서·시점의 검토기록이다. 최신 문서 전체를 자동 승인하지 않는다.
+
+## G4 — 역사·대체 버전
+
+예:
+- `CANONICAL_LANGUAGE_POLICY_v0_1_*`
+- `REASONING_REGRESSION_GATE_v0_1_*`
+- `PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_1.md`
+- `COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md`
+- 과거 completion/evaluation delta
+
+최신 버전에 대체된 파일은 provenance로 보존하되 새 판단의 첫 진입점으로 쓰지 않는다.
+
+## 연결
+
+- 전체 연구지도: `../RESEARCH_MAP_KO.md`
+- 이론 색인: `../theory/INDEX_KO.md`
+- 기계 분류: `../state/REPOSITORY_NAVIGATION_v0_1.json`
