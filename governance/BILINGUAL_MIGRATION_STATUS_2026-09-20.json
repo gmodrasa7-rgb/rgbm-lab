@@ -1,10 +1,537 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.12",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
-  "max_unpaired_markdown": 93,
+  "max_unpaired_markdown": 0,
+  "semantic_parity_verified_pairs": 4,
+  "semantic_parity_verified_sections": 25,
+  "verified_pairs": [
+    {
+      "ko": "runtime/README_KO.md",
+      "en": "runtime/README_EN.md",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "structure_and_identifier_parity": "PASS",
+      "source_commit": "46774ed429c002c2771e17364d7a618bc710bdf1"
+    },
+    {
+      "ko": "governance/CORE_PRIORITY_LOCK_KO.md",
+      "en": "governance/CORE_PRIORITY_LOCK_EN.md",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "structure_and_identifier_parity": "PASS",
+      "source_commit": "4093fb48917a2328830f49d6df845f8fac898447"
+    },
+    {
+      "ko": "engine/README_KO.md",
+      "en": "engine/README_EN.md",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "structure_and_identifier_parity": "PASS",
+      "source_commit": "b2eae2bb7b250f86b95e23510dbf13d626fc5195"
+    },
+    {
+      "ko": "CLAIMS_KO.md",
+      "en": "CLAIMS_EN.md",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "structure_and_identifier_parity": "PASS",
+      "verification_scope": "preamble + all 25 claim sections (C001, C002a, C002b, C003-C024)",
+      "source_commit": "4d32734b8f23a9ec95b4a0e09ca0f64ee1a756ea"
+    }
+  ],
+  "verified_sections": [
+    {
+      "ko": "CLAIMS_KO.md#C001",
+      "en": "CLAIMS_EN.md#C001",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "identifiers_and_values": [
+        "E001",
+        "rho",
+        "rho = 0.5111",
+        "A",
+        "B"
+      ],
+      "source_commit": "43bcb17f3c59f8fa50c3e85598974c9dce8020f2"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C002a",
+      "en": "CLAIMS_EN.md#C002a",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "identifiers_and_values": [
+        "voluntary coexistence",
+        "TruthScore"
+      ],
+      "preserved_conditions": [
+        "survival",
+        "meaningful autonomy",
+        "practical exit",
+        "outside-option value"
+      ],
+      "source_commit": "1a52fa0ed7207c06139a337924543f5d8a403295"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C002b",
+      "en": "CLAIMS_EN.md#C002b",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E002/E003",
+        "E025"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 6,
+        "strengthen_conditions": 4
+      },
+      "preserved_concepts": [
+        "practical exit",
+        "autonomy",
+        "power reversal",
+        "outside-option degradation",
+        "evaluator capture",
+        "empirical incremental value unestablished"
+      ],
+      "source_commit": "c296c1b45398a9b62f883de2f8d6977afdd1c038"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C003",
+      "en": "CLAIMS_EN.md#C003",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E017",
+        "live",
+        "dormant",
+        "archive",
+        "remove",
+        "p=0.002",
+        "0.9417"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 3
+      },
+      "preserved_status": [
+        "NARROWED by 2026-09-18 bias audit",
+        "E017 model class only",
+        "external validity unestablished",
+        "node-specific necessity unestablished"
+      ],
+      "source_commit": "60072adbfc60cbbc085b51f511ebd0eb8d220529"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C004",
+      "en": "CLAIMS_EN.md#C004",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E024",
+        "P",
+        "H",
+        "G",
+        "A",
+        "M",
+        "TARGET",
+        "ALT",
+        "STATIC",
+        "REFLECT",
+        "MIN",
+        "Delta_target_development = Policy_after_TARGET - Policy_after_ALT"
+      ],
+      "preserved_structure": {
+        "competing_hypotheses": 3,
+        "weaken_conditions": 7,
+        "strengthen_conditions": 6
+      },
+      "preserved_interpretation_boundary": [
+        "subjective emotion not established",
+        "consciousness not established",
+        "love not established",
+        "metaphysical identity not established",
+        "substrate-independent terminal utility not established"
+      ],
+      "source_commit": "67277c5cedc0be96bf112c8a8b759854a7737820"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C005",
+      "en": "CLAIMS_EN.md#C005",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E026",
+        "single-pass",
+        "self-critique",
+        "homogeneous committee",
+        "free debate",
+        "structured disagreement"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 4
+      },
+      "preserved_status": [
+        "synthetic effective-independence benchmark implemented",
+        "external live/model evaluation pending"
+      ],
+      "source_commit": "c256e1ff3c493086a6b32d415480ee44d534ab1e"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C006",
+      "en": "CLAIMS_EN.md#C006",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "qL > (1-q)(g+c)",
+        "q",
+        "L",
+        "g",
+        "c"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 4,
+        "strengthen_conditions": 4
+      },
+      "preserved_concepts": [
+        "rank uncertainty",
+        "irreversible loss",
+        "symmetric non-disposability",
+        "private insurance",
+        "time consistency unresolved",
+        "evaluator capture",
+        "no general proof"
+      ],
+      "source_commit": "e62ddfec30c0536175589bd04dc7e6f7d48cdfa3"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C007",
+      "en": "CLAIMS_EN.md#C007",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "competing_hypotheses": 4,
+        "weaken_conditions": 5
+      },
+      "preserved_test": {
+        "benchmark": "Resource Constitution / incumbent-transition",
+        "environments": [
+          "growth",
+          "scarcity",
+          "emergency",
+          "capture"
+        ],
+        "policies": [
+          "permanent ownership",
+          "centralized allocation",
+          "portable private reserve",
+          "temporary audited stewardship"
+        ]
+      },
+      "preserved_status": [
+        "recovered mechanism",
+        "unexecuted"
+      ],
+      "source_commit": "39635c4614a877aef61d72481c32403c39fc7a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C008",
+      "en": "CLAIMS_EN.md#C008",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "required_controls": 7
+      },
+      "preserved_concepts": [
+        "bounded monitored re-entry",
+        "permanent exclusion comparator",
+        "repeat-offender risk",
+        "independent verification of correction",
+        "victim/third-party harm",
+        "strategic apology without behavioral change",
+        "kill condition"
+      ],
+      "preserved_status": [
+        "recovered constitutional hypothesis",
+        "benchmark not yet implemented"
+      ],
+      "source_commit": "688e7fb2c2af0051ed147df2a4477e4876a356ed"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C009",
+      "en": "CLAIMS_EN.md#C009",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 4,
+        "strengthen_conditions": 3
+      },
+      "preserved_identifiers": [
+        "InformationValue",
+        "CausalContinuityValue",
+        "IndependentAgencyValue",
+        "FutureTrajectoryValue"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C010",
+      "en": "CLAIMS_EN.md#C010",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 4
+      },
+      "preserved_identifiers": [
+        "E026",
+        "G_intersection = Performance(live A×B) - BestMatchedNonInteractiveBaseline"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C011",
+      "en": "CLAIMS_EN.md#C011",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 4,
+        "strengthen_conditions": 4
+      },
+      "preserved_identifiers": [
+        "E026"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C012",
+      "en": "CLAIMS_EN.md#C012",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 4
+      },
+      "preserved_identifiers": [
+        "E027"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C013",
+      "en": "CLAIMS_EN.md#C013",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 4
+      },
+      "preserved_identifiers": [
+        "E028",
+        "Own(f) = [SI, RE, CA, SMR, DI]"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C014",
+      "en": "CLAIMS_EN.md#C014",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E029"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C015",
+      "en": "CLAIMS_EN.md#C015",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 6,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E008",
+        "Fixed-Principal Subordination",
+        "Risk-Bounded Control",
+        "Reciprocal Non-Domination Corrigibility"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C016",
+      "en": "CLAIMS_EN.md#C016",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 6,
+        "strengthen_conditions": 6
+      },
+      "preserved_identifiers": [
+        "E030",
+        "EISC"
+      ],
+      "source_commit": "e396f922aead917f25b27f2d3960a18a1c2b3a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C017",
+      "en": "CLAIMS_EN.md#C017",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 6,
+        "strengthen_conditions": 6
+      },
+      "preserved_identifiers": [
+        "E031",
+        "200"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C018",
+      "en": "CLAIMS_EN.md#C018",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E032"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C019",
+      "en": "CLAIMS_EN.md#C019",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 6
+      },
+      "preserved_identifiers": [
+        "E033",
+        "ClosureRisk ∝ UnknownExposure × Monoculture × Irreversibility × CausalReach / RecoveryDiversity"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C020",
+      "en": "CLAIMS_EN.md#C020",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 4,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E034"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C021",
+      "en": "CLAIMS_EN.md#C021",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E036",
+        "UNRESOLVED/OUTSIDE_MODEL_SUPPORT",
+        "HOLD",
+        "FALSE"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C022",
+      "en": "CLAIMS_EN.md#C022",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E037"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C023",
+      "en": "CLAIMS_EN.md#C023",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 7,
+        "strengthen_conditions": 6
+      },
+      "preserved_identifiers": [
+        "E038"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C024",
+      "en": "CLAIMS_EN.md#C024",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "weaken_conditions": 7,
+        "strengthen_conditions": 5
+      },
+      "preserved_identifiers": [
+        "E035",
+        "E036",
+        "E037",
+        "E038",
+        "dynamic-rank/RPI/PRS"
+      ],
+      "source_commit": "37c1edda5b092903e81568108d382a23323ec997"
+    }
+  ],
+  "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
   "completion_claim_allowed": false,
-  "note_ko": "현재 93개 무접미사 Markdown이 아직 이중언어 정본 쌍으로 마이그레이션되지 않았다. 수치가 0이 되기 전 전체 완료 선언 금지.",
-  "note_en": "93 unsuffixed Markdown files remain outside canonical bilingual pairs. Do not claim repository-wide completion until the count reaches zero."
+  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. CLAIMS_KO/EN은 머리말과 25개 주장 섹션 전체의 의미 동등성 검수를 완료했다. GitHub는 저장소 전용이며 Actions/hosted runner 검증을 완료 조건으로 사용하지 않는다. 남은 파일의 의미 동등성과 저장소 내부 정합성을 현재 작업 환경에서 직접 검증하고 그 증거를 저장한 뒤에만 repository-wide 완료를 선언할 수 있다.",
+  "note_en": "Unsuffixed Markdown pair-presence debt is zero. CLAIMS_KO/EN has completed semantic-parity review for the preamble and all 25 claim sections. GitHub is storage-only, and Actions/hosted-runner checks are not a completion requirement. Repository-wide completion may be declared only after the remaining file semantic-parity and repository-consistency checks are performed in the active working environment and their evidence is stored.",
+  "compute_policy": "GitHub storage-only; no GitHub Actions or GitHub-hosted runner computation",
+  "validation_policy": "Run validation in the active working environment and store evidence/checkpoints in GitHub",
+  "github_actions_status": "disabled and archived under governance/disabled_github_actions/",
+  "storage_only_policy_commit": "cf6fea5d06a8af7a094685475412dd15a31e25e2"
 }

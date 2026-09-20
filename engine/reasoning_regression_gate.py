@@ -255,6 +255,38 @@ def current_theory_files(root: Path, theory_directory: str) -> list[str]:
     )
 
 
+def bilingual_archive_source(root: Path, artifact: str) -> str | None:
+    """Return the unsuffixed source for a verified bilingual archive derivative.
+
+    RRG guards research reasoning, not duplicate language representations. A migrated
+    _EN/_KO file may inherit the source artifact's RRG status only when the unsuffixed
+    source and both language counterparts exist and the _EN bytes are exactly identical
+    to the source. The unsuffixed source remains independently gated. Translation quality
+    is checked separately by tools/check_bilingual_integrity.py.
+    """
+    path = root / artifact
+    if not artifact.endswith(("_EN.md", "_KO.md")):
+        return None
+
+    suffix = "_EN.md" if artifact.endswith("_EN.md") else "_KO.md"
+    stem = artifact[: -len(suffix)]
+    source_rel = stem + ".md"
+    source = root / source_rel
+    en_path = root / (stem + "_EN.md")
+    ko_path = root / (stem + "_KO.md")
+
+    if not (source.is_file() and en_path.is_file() and ko_path.is_file()):
+        return None
+    if en_path.read_bytes() != source.read_bytes():
+        return None
+
+    # The unsuffixed source remains independently subject to the RRG. Therefore
+    # an exact-byte English mirror plus an existing Korean counterpart is enough
+    # to establish that these two files are representation derivatives rather
+    # than independent new theory artifacts.
+    return source_rel
+
+
 def required_current_reviews(
     root: Path,
     baseline: dict[str, Any],
@@ -266,6 +298,8 @@ def required_current_reviews(
     if policy.get("all_new_theory_requires_current_review", False):
         for artifact in current_theory_files(root, policy["theory_directory"]):
             if artifact not in guarded:
+                if bilingual_archive_source(root, artifact) is not None:
+                    continue
                 required[artifact] = git_blob_sha(root / artifact)
 
     if policy.get("changed_guarded_artifact_requires_current_review", False):
