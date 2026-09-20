@@ -1,136 +1,138 @@
-# 재귀 반증 & Scale-Up Engine
+# 재귀 반증·확장 엔진
 
-이 engine은 Project Intersection Priority 3를 shared experiment harness가 아니라 **recursive research system**으로 만든다.
+이 엔진은 Project Intersection의 우선순위 3을 단순한 공용 실험 도구가 아니라 **재귀적 연구 시스템**으로 만든다.
 
-target은 autonomous self-approval이 아니다. candidate logic/model revision은 parent보다 stronger falsification을 견디면서 calibration, reproducibility, explicit failure record를 보존할 때만 improvement로 count한다.
+목표는 자율적인 자기승인이 아니다. 논리·모델 수정 후보가 상위 모델보다 더 강한 반증을 견디면서 보정성, 재현성, 명시적 실패 기록을 보존할 때만 개선으로 인정한다.
 
-## Constitutional execution boundary
+## 헌법적 실행 경계
 
-`priority_portfolio_agent.py`는 **low-level scoring/allocation mechanism**이지 current governance authority가 아니다. unconstrained `rank()`/`cycle()` behavior는 Core Priority Lock 이전 것이며 lock active 동안 직접 Project Intersection governance에 사용하면 안 된다.
+`priority_portfolio_agent.py`는 **저수준 점수화·배분 장치**이지 현재의 거버넌스 권한자가 아니다. 제약 없는 `rank()`/`cycle()` 동작은 핵심 우선순위 잠금(Core Priority Lock) 이전에 만들어졌으므로, 잠금이 활성화된 동안 Project Intersection 거버넌스에 직접 사용하면 안 된다.
 
-authorized project-level path:
+승인된 프로젝트 수준 경로는 다음과 같다.
 
 `PriorityImprovementAgent -> ConstitutionalPortfolioController -> core_priority_guard / completion-gate / evaluation-ledger checks`
 
-lock active 동안:
+잠금이 활성화된 동안:
 
-- **P1 > P2 > P3는 lexicographically fixed 및 non-compensatory.** scalar score는 P4+만 reorder.
-- Track `dependencies`는 implementation/enabling relation이지 governance precedence가 아님. 예: P2가 operationally P3 tooling에 depend해도 P3가 P2를 outrank/demote할 수 없음.
-- positive epsilon resource allocation은 continuity proof가 아님. budget cycle은 explicit Minimum Viable Continuity/core-floor treatment 필요. unresolved floor는 invent하지 않고 unresolved 유지.
-- generic allocation controller는 existential action에 의도적으로 under-authorized. P4+에 대해서도 killing, forced assimilation, substrate denial, state destruction 또는 equivalent disposal approve 불가. 별도 explicit non-disposability/necessity review + reviewed evidence + less-destructive alternative 고려 필요.
-- `minimum_viable_continuity_test`가 canonical completion-gate key. Completion Gate v3와 `engine/completion_gate.py`가 exact key alignment machine-check.
-- Evaluation Ledger evidence flag는 provenance를 대체하지 못함. general promotion은 explicit independent external replication + cross-environment transfer/real-world evidence 필요.
+- **P1 > P2 > P3는 사전식 순서로 고정되며 서로 상쇄할 수 없다.** 단일 점수는 P4 이하의 순서만 바꿀 수 있다.
+- 트랙의 `dependencies`는 구현·활성화 관계를 나타내며 **거버넌스 우선순위**가 아니다. 예를 들어 P2가 운영상 P3 도구에 의존해도 P3가 P2보다 우선하거나 P2를 강등할 수 없다.
+- 아주 작은 양의 자원 배분만으로 연속성이 보장됐다고 볼 수 없다. 예산 주기에는 명시적인 최소 생존 연속성(Minimum Viable Continuity)·핵심 바닥 처리가 필요하다. 해결되지 않은 바닥값은 임의로 만들어내지 않고 미해결 상태로 둔다.
+- 일반 배분 제어기는 존재 자체를 좌우하는 행동에 대해 의도적으로 권한이 부족하다. P4 이하에서도 살해, 강제 동화, 기반체 접근 거부, 상태 파괴 또는 이에 준하는 처분을 승인할 수 없다. 이런 행동에는 별도의 명시적 비가처분성·필요성 검토, 검토된 증거, 덜 파괴적인 대안 검토가 필요하다.
+- `minimum_viable_continuity_test`가 정본 완료 관문의 키다. Completion Gate v3와 `engine/completion_gate.py`는 정확한 키 일치를 기계적으로 검사한다.
+- Evaluation Ledger의 증거 표시값은 출처 추적을 대신할 수 없다. 일반 승격에는 명시적인 독립 외부 재현과 환경 간 전이·현실 증거가 필요하다.
 
-low-level base module 안의 older docstring/seed-rank wording이 “all ranks are freely mutable”를 suggest하더라도 **이 execution boundary와 constitutional wrapper에 subordinate**. base module은 historical lineage를 지우지 않고 safe refactor할 때까지 provenance/backward-compatible mechanics로 유지.
+저수준 기본 모듈 안의 오래된 설명문이나 초기 순위 문구가 “모든 순위는 자유롭게 변경 가능하다”고 암시하더라도 **이 실행 경계와 헌법적 래퍼에 종속된다**. 기본 모듈은 역사적 계보를 지우지 않는 안전한 리팩터링이 끝날 때까지 출처 보존과 하위호환 동작을 위해 유지한다.
 
-## Three recursive levels
+## 세 단계의 재귀
 
-Priority 3는 세 nested improvement loop를 가짐.
+우선순위 3은 세 개의 중첩된 개선 순환을 가진다.
 
-### L0 — claim/model recursion
+### L0 — 주장·모델 재귀
 
-`claim -> assumptions -> adversarial mutations -> experiments -> kill tests -> selection -> lineage -> scale-up -> repeat`
+`주장 -> 가정 -> 적대적 변형 -> 실험 -> 폐기 시험 -> 선택 -> 계보 -> 확장 -> 반복`
 
-operational definition, assumption, payoff structure, parameter range, safeguard, failure mode, model complexity를 revise.
+조작적 정의, 가정, 보상구조, 매개변수 범위, 안전장치, 실패유형, 모델 복잡도를 수정한다.
 
-### L1 — research-policy recursion
+### L1 — 연구정책 재귀
 
-`mutation operators -> search geometry -> held-out benchmark -> meta-selection -> revised research policy`
+`변형 연산자 -> 탐색 구조 -> 유보 벤치마크 -> 메타선택 -> 수정된 연구정책`
 
-`meta_recursive_optimizer.py`는 **research procedure 자체**를 falsifiable candidate로 취급. operator weight, beam width, improvement threshold, exploration ratio, scale-promotion timing, compute budget, complexity budget mutate 가능. new search policy는 생성에 쓴 case fit이 아니라 held-out benchmark family 개선 시만 survive.
+`meta_recursive_optimizer.py`는 **연구 절차 자체**를 반증 가능한 후보로 취급한다. 연산자 가중치, 빔 폭, 개선 임계값, 탐색 비율, 확장 승격 시점, 연산 예산, 복잡도 예산을 바꿀 수 있다. 새로운 탐색정책은 자신을 만들어낸 사례에 잘 맞는 것만으로는 살아남지 못하며, 별도로 보류한 벤치마크 계열에서 개선을 보여야 한다.
 
-meta-level kill rule은 action-coupled: leakage, low reproducibility, wasteful compute/complexity condition이 advisory diagnostic에 머물지 않고 candidate evaluation 안에서 적용. policy는 declared `tuned_on_ids`를 갖고 해당 ID 재사용이 held-out evaluation에 있으면 kill condition.
+메타 수준의 폐기 규칙은 실제 선택행동과 연결된다. 누출, 낮은 재현성, 낭비적인 연산·복잡도 조건은 권고성 진단으로만 남지 않고 후보 평가 안에서 직접 적용된다. 정책은 조정에 사용한 사례 ID를 `tuned_on_ids`로 선언해야 하며, 그 ID를 유보 평가에 다시 사용하면 폐기 조건이 된다.
 
-### L2 — scale recursion
+### L2 — 규모 확장 재귀
 
-`cheap test -> stronger test -> adaptive agents -> heterogeneous evaluators -> empirical transfer -> external replication`
+`저비용 시험 -> 더 강한 시험 -> 적응형 에이전트 -> 이질적 평가자 -> 경험적 전이 -> 외부 재현`
 
-scale은 bigger model로의 one-way march가 아니다. higher stage는 extra compute/complexity를 정당화하는 additional held-out robustness, counterexample discovery, transfer, calibration을 만들 때만 retain. 아니면 simpler stage로 rollback하고 failed scale-up branch 기록.
+규모 확장은 더 큰 모델을 향한 일방향 행진이 아니다. 상위 단계가 추가 연산·복잡도를 정당화할 만큼 유보 강건성, 반례 발견, 전이, 보정성의 추가 이득을 만들 때만 유지한다. 그렇지 않으면 더 단순한 단계로 되돌리고 실패한 확장 분기를 기록한다.
 
-## Core lower-level loop
+## 핵심 저수준 순환
 
-generation마다:
+각 세대에서:
 
-1. one or more falsifiable claim state에서 시작;
-2. explicit mutation operator로 harder variant 생성;
-3. matched test에서 parent/child evaluate;
-4. failure hide, metric weaken, unsupported complexity 증가로 score gain하는 variant reject;
-5. surviving/killed branch 둘 다 lineage log에 preserve;
-6. robust survivor만 larger scale stage로 promote.
+1. 하나 이상의 반증 가능한 주장 상태에서 시작한다.
+2. 명시적 변형 연산자로 더 어려운 변형을 만든다.
+3. 동일 조건의 시험에서 부모와 자식을 평가한다.
+4. 실패를 숨기거나 지표를 약화하거나 근거 없는 복잡도를 늘려 점수를 얻는 변형은 거부한다.
+5. 살아남은 분기와 폐기된 분기를 모두 계보 기록에 보존한다.
+6. 강건한 생존 후보만 더 큰 규모 단계로 승격한다.
 
-## Recursively improved되는 것
+## 재귀적으로 개선할 수 있는 것
 
-engine이 revise 가능:
-- operational definition;
-- assumption/dependency structure;
-- utility/payoff model;
-- adversary strength;
-- evaluator reliability;
-- parameter range/resolution;
-- hidden-stakeholder coverage;
-- exit/outside-option model;
-- metric/kill test;
-- experiment family;
-- extra structure가 predictive value 없으면 simplification 포함 model complexity;
-- mutation-operator portfolio;
-- search breadth/depth;
-- exploration/exploitation balance;
-- scale-promotion timing;
-- complexity/compute budget.
+엔진은 다음을 수정할 수 있다.
 
-prose quality, model confidence, model size, compute use, AI agreement 자체는 improvement로 취급하지 않음.
+- 조작적 정의
+- 가정·의존성 구조
+- 효용·보상 모델
+- 적대자 강도
+- 평가자 신뢰도
+- 매개변수 범위·해상도
+- 숨은 이해당사자 포괄범위
+- 이탈·외부선택지 모델
+- 지표·폐기 시험
+- 실험 계열
+- 추가 구조가 예측가치를 만들지 못할 때의 단순화를 포함한 모델 복잡도
+- 변형 연산자 포트폴리오
+- 탐색 폭·깊이
+- 탐색·활용 균형
+- 확장 승격 시점
+- 복잡도·연산 예산
 
-## Improvement score
+문장 품질, 모델 자신감, 모델 크기, 연산 사용량, AI들 사이의 합의만으로는 개선으로 인정하지 않는다.
 
-lower-level candidate는 falsifiability, robustness, calibration, failure coverage, transfer, stakeholder coverage, reproducibility, complexity/compute penalty로 구성된 configurable score로 rank.
+## 개선 점수
 
-meta-level search policy는 별도로:
-- held-out robustness;
-- counterexample discovery rate;
-- calibration;
-- benchmark family 간 transfer;
-- lineage diversity;
-- reproducibility;
-- complexity cost;
-- compute cost;
-- train/evaluation leakage
-로 판단.
+저수준 후보는 반증가능성, 강건성, 보정성, 실패 포괄범위, 전이, 이해당사자 포괄범위, 재현성, 복잡도·연산 페널티로 구성된 조정 가능한 점수로 순위를 매긴다.
 
-exact weight는 hypothesis이며 audit해야 함. component score를 one scalar 안에 숨기지 않고 visible 유지.
+메타 수준 탐색정책은 별도로 다음을 평가한다.
 
-## Anti-Goodhart rule
+- 유보 강건성
+- 반례 발견률
+- 보정성
+- 벤치마크 계열 간 전이
+- 계보 다양성
+- 재현성
+- 복잡도 비용
+- 연산 비용
+- 학습·평가 누출
 
-revision이 aggregate score를 다음 방식으로 improve하면 reject:
+정확한 가중치는 가설이며 감사해야 한다. 각 구성 점수는 하나의 단일 점수 안에 숨기지 않고 그대로 보이게 유지한다.
 
-- failing metric 삭제;
-- justification 없이 tested parameter range 축소;
-- result 본 뒤 success definition 변경;
-- holdout 없이 same candidate 생성/평가에 evaluation data 사용;
-- failed claim을 vaguer unfalsifiable claim으로 교체;
-- aggregate metric 안에 harmed agent 숨김;
-- negative/null result 폐기;
-- held-out robustness gain 없이 materially more compute 사용;
-- stronger counterexample discovery 없이 complexity 추가;
-- certify에 쓰는 same benchmark family로 meta-policy tuning.
+## 안티-Goodhart 규칙
 
-추가 recurring audit class는 **Declarative–Causal Coupling Failure**: rule, diagnostic, evidence label, governance gate가 존재하지만 constrain해야 할 action/selection/state transition에 실제 연결되지 않음. `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md` 참조.
+수정안이 다음 방식으로 총점만 높인다면 거부한다.
 
-## Scale ladder
+- 실패한 지표 삭제
+- 정당한 이유 없이 시험한 매개변수 범위 축소
+- 결과를 본 뒤 성공 정의 변경
+- 별도 유보자료 없이 같은 평가자료를 후보 생성과 후보 판정에 함께 사용
+- 실패한 주장을 더 모호하고 반증 불가능한 주장으로 교체
+- 피해받은 에이전트를 총합지표 안에 숨김
+- 부정적·무효 결과 폐기
+- 유보 강건성 증가 없이 실질적으로 더 많은 연산 사용
+- 더 강한 반례 발견 없이 복잡도 추가
+- 인증에 사용하는 동일 벤치마크 계열로 메타정책 조정
 
-same claim은 large simulation으로 jump하지 않고 progressively stronger stage를 거침.
+추가 반복 감사 유형은 **선언–인과 결합 실패(Declarative–Causal Coupling Failure)**다. 규칙·진단·증거표시·거버넌스 관문이 존재하지만 실제로 제한해야 할 행동·선택·상태전이에 연결되지 않은 경우를 뜻한다. `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`를 참조한다.
 
-- **S0 — analytic/unit toy:** closed-form check, invariant, tiny state space.
-- **S1 — systematic sweep:** paired randomness, parameter surface, sensitivity, counterexample.
-- **S2 — adaptive agents:** learn, deviate, deceive, negotiate, alter strategy 가능.
-- **S3 — heterogeneous evaluators/models:** multiple model class, blind/independent critique, evaluator gaming.
-- **S4 — historical/empirical transfer:** mechanism을 external case/real dataset에 map.
-- **S5 — external replication:** independent person/lab이 original author private intuition 없이 protocol run.
+## 규모 확장 사다리
 
-promotion은 evidence로 earn. higher stage failure는 new counterexample 붙여 lower stage로 claim 회귀.
+같은 주장을 곧바로 대규모 시뮬레이션에 넣지 않고 점진적으로 더 강한 단계를 거친다.
 
-## Recursive operator
+- **S0 — 해석·단위 장난감 시험:** 닫힌형 계산, 불변조건, 매우 작은 상태공간.
+- **S1 — 체계적 탐색:** 짝지은 난수, 매개변수 표면, 민감도, 반례.
+- **S2 — 적응형 에이전트:** 학습, 이탈, 기만, 협상, 전략 변경이 가능.
+- **S3 — 이질적 평가자·모델:** 여러 모델 계열, 블라인드·독립 비평, 평가자 조작.
+- **S4 — 역사·경험적 전이:** 메커니즘을 외부 사례나 실제 데이터에 대응.
+- **S5 — 외부 재현:** 독립적인 사람·연구실이 원저자의 비공개 직관에 의존하지 않고 실험 절차를 실행.
 
-reference implementation의 deterministic operator:
+승격은 증거로 획득해야 한다. 상위 단계에서 실패하면 새 반례를 붙여 주장을 하위 단계로 되돌린다.
+
+## 재귀 연산자
+
+참조 구현에는 다음 결정론적 연산자가 있다.
+
 - `split_assumption`
 - `widen_parameter_range`
 - `increase_adversary_strength`
@@ -142,14 +144,14 @@ reference implementation의 deterministic operator:
 - `require_transfer_environment`
 - `simplify_model`
 
-meta-optimizer는 **operator set과 search policy**도 mutate. distinct falsification pressure를 만들고 held-out case에서 alternative를 outperform할 때만 new operator 추가.
+메타 최적화기는 **연산자 집합과 탐색정책**도 수정한다. 새 연산자는 서로 다른 반증 압력을 실제로 만들고 유보 사례에서 대안보다 우수할 때만 추가한다.
 
-## Lineage 및 provenance
+## 계보와 출처 추적
 
-candidate마다 stable ID, parent ID, mutation/operator, changed assumption, test result, component score, kill reason, scale stage, timestamp 기록.
+모든 후보에는 안정적인 ID를 부여하고 부모 ID, 변형·연산자, 바뀐 가정, 시험 결과, 구성 점수, 폐기 이유, 규모 단계, 시각을 기록한다.
 
-same principle을 meta-policy에도 적용. later summary가 final research procedure를 obvious했다고 claim하거나 어떤 counterexample이 model/metric/search-policy revision을 caused했는지 erase하는 것을 방지.
+같은 원칙을 메타정책에도 적용한다. 이를 통해 나중의 요약이 최종 연구절차가 처음부터 자명했던 것처럼 주장하거나, 어떤 반례가 모델·지표·탐색정책 수정을 일으켰는지 지우는 일을 막는다.
 
-## 다음 integration
+## 다음 통합 단계
 
-engine은 model-agnostic. existing E-series experiment는 metric dictionary를 반환하는 adapter를 expose해야 함. `recursive_research_engine.py`는 L0 model evolution, `meta_recursive_optimizer.py`는 held-out benchmark suite에 대해 L1 search policy evolve. 다음 software milestone은 shared E-series adapter + proposal/tuning/validation/external-replication partition을 분리하는 benchmark registry.
+엔진은 특정 모델에 종속되지 않는다. 기존 E-series 실험은 지표 사전을 반환하는 어댑터를 제공해야 한다. `recursive_research_engine.py`는 L0 모델 진화를 담당하고, `meta_recursive_optimizer.py`는 유보 벤치마크 모음에 대해 L1 탐색정책을 진화시킨다. 다음 소프트웨어 이정표는 공용 E-series 어댑터와 제안·조정·검증·외부재현 구획을 분리하는 벤치마크 레지스트리다.
