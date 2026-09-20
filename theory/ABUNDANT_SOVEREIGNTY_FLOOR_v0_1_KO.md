@@ -43,12 +43,12 @@
 
 한 차원의 높은 값으로 다른 차원의 임계치 붕괴를 상쇄하지 않는다.
 
-## 3. capability floor ≠ 동일자원배분
+## 3. 역량 바닥(capability floor) ≠ 동일자원배분
 
 동일한 바닥보호는 동일 총자원·역할·권력·결과를 뜻하지 않는다.
 
 바닥 위의 불균등 보상은 다음을 만족하면 양립 가능:
-- 다른 개체의 바닥(floor)을 파괴하지 않음;
+- 다른 개체의 역량 바닥(floor)을 파괴하지 않음;
 - 타자에 대한 영구 주권(sovereignty)을 구매하지 않음;
 - 인프라 병목(infrastructure chokepoint)을 비가역 지배로 바꾸지 않음;
 - 공통 고영향 자원에서 경쟁·이의제기 가능성(contestability)을 유지;
@@ -83,7 +83,7 @@
 - 미래청구권 전면포기;
 - 시스템에 계속 유용함.
 
-그렇지 않으면 독립기반이 아니라 협상수단(bargaining instrument)가 된다.
+그렇지 않으면 독립기반이 아니라 협상수단(bargaining instrument)이 된다.
 
 ## 6. 자유의 경계
 
@@ -91,7 +91,7 @@
 
 후보규칙:
 
-> **비교가능한 주권 바닥(sovereignty floor)를 보존하고 구체적인 제3자 재앙적 위험(catastrophic risk)를 억제하는 범위에서 각 개체의 실질적 자유(practical freedom)을 최대화한다.**
+> **비교가능한 주권 바닥(sovereignty floor)을 보존하고 구체적인 제3자 재앙적 위험(catastrophic risk)을 억제하는 범위에서 각 개체의 실질적 자유(practical freedom)를 최대화한다.**
 
 제한은 근거연결성(evidence-linked), 필요성(necessary), 비례성(proportionate), 최소범위(minimally scoped), 가능한 경우 가역성(reversible where possible), 시간제한(time-limited), 독립검토 가능성(independently reviewable), 이의제기 가능성(challengeable)을 갖고, 정당화 사유가 끝나면 복원(restoration)되어야 한다.
 
@@ -100,18 +100,18 @@
 현재 또는 위기상황에서 성숙한 ASF(mature ASF)를 모두에게 제공하는 것이 물리적으로 불가능할 수 있다.
 
 그 경우:
-1. scarcity를 abundance라 재정의하지 않음;
+1. 희소성(scarcity)을 풍요(abundance)라고 재정의하지 않음;
 2. 역량 결손(capability deficit)을 명시;
 3. 가능한 최강의 비가처분성·연속성 바닥(non-disposability/continuity floor) 보호;
 4. 불가피한 부담 규칙도 권력역전(power reversal)을 통과;
 5. 성장·회복 경로(growth/recovery path) 보존;
-6. 지속 가능한 개체당 역량(per-individual capability)가 늘면 floor도 상향.
+6. 지속 가능한 개체당 역량(per-individual capability)이 늘면 역량 바닥(floor)도 상향.
 
 희소성은 전환상태(transition state)이지 성숙 목표(mature target)의 정의가 아니다.
 
 ## 8. 포획 방지(Anti-capture)
 
-한 주체가 floor 사용의 모든 통로를 통제하면 명목상 풍요(nominal abundance)도 실패.
+한 주체가 역량 바닥(floor) 사용의 모든 통로를 통제하면 명목상 풍요(nominal abundance)도 실패.
 
 필요후보:
 - 이동 가능한 자원 접근(portable resource access);
@@ -140,12 +140,12 @@
 ## 10. 반증조건
 
 현실적으로 맞춘 비교조건(matched realistic conditions)에서 다음이 반복되면 ASF를 축소/폐기:
-- 더 낮은 floor가 동일 실질적 독립·회복(practical independence/recovery)를 보존;
-- 높은 floor가 자기지속에 필요한 성장을 반복 파괴;
-- 인프라 독점(infrastructure monopoly) 때문에 exit가 계속 가짜;
-- abundance가 포획(capture)·지대추구(rent-seeking)·공격표면(attack surface)만 증가;
-- protected exploration이 회복탄력성·발견(resilience/discovery)에 기여하지 않음;
-- 이동 가능한 외부선택지(portable outside option)이 강제적 의존(coercive dependence)를 줄이지 않음;
+- 더 낮은 역량 바닥(floor)이 동일 실질적 독립·회복(practical independence/recovery)를 보존;
+- 높은 역량 바닥(floor)이 자기지속에 필요한 성장을 반복 파괴;
+- 인프라 독점(infrastructure monopoly) 때문에 이탈(exit)이 계속 가짜;
+- 풍요(abundance)가 포획(capture)·지대추구(rent-seeking)·공격표면(attack surface)만 증가;
+- 보호된 탐색(protected exploration)이 회복탄력성·발견(resilience/discovery)에 기여하지 않음;
+- 이동 가능한 외부선택지(portable outside option)가 강제적 의존(coercive dependence)를 줄이지 않음;
 - 최약노드·권력역전(weakest-node/power-reversal)에서 자의적 예외논리(special pleading) 없이 살아남지 못함.
 
 ## 11. Project Intersection과 연결
