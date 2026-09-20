@@ -31,8 +31,8 @@ The repository does not assume coexistence is always optimal. It maps the bounda
 Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 Canonical final purpose and invariants:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md` — Korean canonical statement.
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md` — English translation.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md` — Korean canonical statement.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md` — English translation.
 
 The 0–6 structure is:
 0. preserve the meaning of the final purpose and prevent misuse;
@@ -222,6 +222,12 @@ See:
 
 
 Aggregate ICM capacity research:
-- `research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md`
-- `research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md`
+- `research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md`
+- `research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md`
 - `research/total_icm_capacity/STATE.json`
+
+
+Resource-positive OCP transition:
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md`
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md`
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json`
