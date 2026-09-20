@@ -54,6 +54,16 @@ Examples:
 
 T3 cannot override current canon merely by existing. Re-promotion requires new evidence, counterexamples, or changed assumptions under the branch lifecycle protocol.
 
+## Physical archive
+
+Bodies explicitly superseded by later versions are preserved under:
+- `archive/superseded/`
+
+Machine-readable version state:
+- `../state/THEORY_VERSION_REGISTRY_v0_1.json`
+
+Legacy paths remain compatibility pointers only.
+
 ## Version selection
 
 Prefer the latest semantic version identified by README/research map/audit as current. Korean Original 1 governs semantic conflicts. Preserve old versions as provenance. Current human-readable canon should have a KO/EN pair; historical artifacts may remain unpaired.
