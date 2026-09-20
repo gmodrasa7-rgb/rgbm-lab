@@ -120,3 +120,26 @@ Verdict:
 - **Storage-wide prose bilingualization: NOT COMPLETE (93 migration debt)**
 
 Historical artifacts are not deleted, fake-translated, or replaced with misleading pointers merely to make the audit appear complete.
+
+## 7. Correction: current GitHub compute status — 2026-09-20
+
+The CI SUCCESS records in section 6 are **historical execution provenance** for audited HEAD `5f94ae36...`. They are not inherited as verification for the current HEAD.
+
+On later HEAD `c85957be4d870ecbef1170726749f4c1d94b8b7a`:
+- `research-ci` run `35503949865`: **failure**
+- `domain-boundary-ci` run `35503949812`: **failure**
+- both jobs terminated within seconds without ordinary test-step records, and execution logs were unavailable.
+
+The present evidence does not justify equating this with research-code failure. The exact infrastructure cause remains **UNRESOLVED_INFRA_CAUSE**, and GitHub compute is treated as **COMPUTE_UNAVAILABLE**.
+
+Automatic push/PR workflows are suspended; both workflows are retained as `workflow_dispatch`-only dormant validation specifications.
+
+Current operating canon:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+Current judgment:
+- historical CI-success provenance: **preserved**
+- current automatic GitHub compute: **suspended**
+- execution validation for current HEAD: **must not be inherited from prior CI**
+- GitHub role: **canonical storage, version control, and audit record**
