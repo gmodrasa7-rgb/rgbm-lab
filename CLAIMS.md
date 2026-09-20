@@ -1,3 +1,16 @@
+# 상태 경고 — HOLD_LANGUAGE_GATE
+
+이 파일은 25개 claim의 **영어 작업/역사 레지스터**이며 현재 단독 정본이 아니다.
+한국어 원본1 상세 검수가 완료되지 않은 claim을 이 파일만으로 정본 승격하거나 KEEP 판정하지 않는다.
+
+현재 통제 문서:
+- `governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md` — 한국어 원본1
+- `governance/CLAIMS_LANGUAGE_GATE_2026-09-20_EN.md` — 영어 원본2
+
+기존 영어 상세 내용은 provenance 보존을 위해 아래에 유지한다.
+
+---
+
 # Falsifiable Claims Register
 
 > **Interpretation correction (2026-09-12):** E002 reports fixed-policy classifier pass rates, NOT probabilities of voluntary agreement or survival. Survival/exit under its coexist policy are assumed, and agents do not choose or learn. C002 is a proposed classification, not an empirically established universal law. See [audit](experiments/003_rank_robust_incentives/E002_AUDIT.md). [E003](experiments/003_rank_robust_incentives/README.md) now tests conditional participation and deviation incentives in both ranks; safe separation remains an explicit unproved assumption.
