@@ -14,6 +14,7 @@ import re
 from pathlib import Path
 
 LANG_SUFFIX = re.compile(r"_(KO|EN)\.md$")
+LANG_INFIX = re.compile(r"_(KO|EN)_")
 FENCE = re.compile(r"^\s*```")
 HEADING = re.compile(r"^(#{1,6})\s+")
 INLINE_CODE = re.compile(r"`([^`]+)`")
