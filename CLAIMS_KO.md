@@ -178,45 +178,45 @@
 
 상태: **미결 / 역할 역전 및 동적 순위 실험 계열에서 부분적인 장난감 모형 지지 / 일반 증명 없음**.
 
-## C007 — Temporary audited stewardship가 permanent control과 rigid allocation 사이 유용한 영역을 가질 수 있다
+## C007 — 감사 가능한 임시 관리권은 영구 통제와 경직된 배분 사이에서 유용한 영역을 가질 수 있다
 
-**주장.** 일부 scarce/high-impact resource environment에서 audit, expiry, preserved outside option을 가진 purpose-linked temporary stewardship는 rigid equal allocation보다 adaptive efficiency를 더 유지하면서 permanent concentrated control보다 capture/lock-in을 줄일 수 있다.
+**주장.** 일부 희소하고 영향력이 큰 자원 환경에서는 목적에 연결되고 감사·만료·외부선택지 보존 조건을 갖춘 임시 관리권이, 경직된 균등 배분보다 적응 효율성을 더 유지하면서도 영구적으로 집중된 통제보다 포획과 고착을 줄일 수 있다.
 
 **경쟁 가설**
-1. temporary stewardship가 de facto permanent control로 converge.
-2. centralized permanent control이 더 efficient하고 덜 unsafe하지도 않음.
-3. portable private reserve가 shared stewardship dominate.
-4. strong continuity floor가 scarcity에서 excessive rigidity 생성.
+1. 임시 관리권은 사실상의 영구 통제로 수렴한다.
+2. 중앙집중식 영구 통제가 더 효율적이며 안전성도 더 나쁘지 않다.
+3. 이동 가능한 사적 비축이 공동 관리권보다 우월하다.
+4. 강한 연속성 보호 하한은 희소성 상황에서 과도한 경직성을 만든다.
 
-**다음 primary test.** growth, scarcity, emergency, capture 아래 permanent ownership, centralized allocation, portable private reserve, temporary audited stewardship를 비교하는 Resource Constitution/incumbent-transition benchmark.
+**다음 1차 시험.** 성장, 희소성, 비상상황, 포획 조건에서 영구 소유, 중앙집중식 배분, 이동 가능한 사적 비축, 감사 가능한 임시 관리권을 비교하는 Resource Constitution / incumbent-transition 벤치마크.
 
-**약화**
-- steward가 mandate를 reliably extend/capture;
-- audit/expiry cost가 efficiency gain 제거;
-- hidden third-party burden 증가;
-- protection rule이 necessary reallocation 방지;
-- incumbent veto/emergency label이 permanent sovereignty 재생성.
+**C007을 약화하는 결과**
+- 관리자가 권한의 범위를 반복적으로 연장하거나 그 권한 자체를 포획한다.
+- 감사와 만료에 드는 비용이 효율성 이득을 없앤다.
+- 숨은 제3자 부담이 증가한다.
+- 보호 규칙이 필요한 재배분을 막는다.
+- 기존 권력자의 거부권 또는 비상상황 표지가 영구적 주권을 다시 만들어낸다.
 
-상태: **open / recovered mechanism; 미실행**.
+상태: **미결 / 복원된 메커니즘 / 미실행**.
 
-## C008 — Correction 뒤 bounded re-entry가 permanent exclusion보다 truthful cooperation을 개선할 수 있다
+## C008 — 교정 이후의 제한된 재진입은 영구 배제보다 진실한 협력을 개선할 수 있다
 
-**주장.** genuine correction 가능성이 있는 repeated environment에서 containment/sanction에서 monitored re-entry로 가는 bounded path가 permanent exclusion 대비 repeat harm을 반드시 늘리지 않으면서 failure 은폐 또는 surrender 저항 유인을 줄일 수 있다.
+**주장.** 실제로 교정될 가능성이 있는 반복 환경에서는 격리·제재 상태에서 감시되는 재진입으로 이동하는 제한된 경로가, 영구 배제에 비해 반복 피해를 반드시 늘리지 않으면서도 실패를 숨기거나 항복·시정을 거부할 유인을 줄일 수 있다.
 
-**경쟁 가설.** re-entry는 주로 repeat exploitation을 가능하게 하며 permanent exclusion이 더 safe하고 cooperation 면에서도 나쁘지 않다.
+**경쟁 가설.** 재진입은 주로 반복적 착취를 가능하게 하며, 영구 배제가 더 안전하고 협력 측면에서도 뒤지지 않는다.
 
-**필수 control**
-- repeated-offender risk;
-- independent correction verification;
-- victim/third-party harm;
-- monitoring cost;
-- false rehabilitation;
-- power asymmetry;
-- behavioral change 없는 strategic apology.
+**필수 통제**
+- 반복 가해 위험;
+- 교정 여부에 대한 독립적 검증;
+- 피해자·제3자 피해;
+- 감시 비용;
+- 거짓 재활;
+- 권력 비대칭;
+- 행동 변화 없는 전략적 사과.
 
-**Kill condition.** re-entry가 truthfulness/repair/cooperation gain 없이 repeat severe harm을 materially 증가시키면 mechanism narrow/kill.
+**폐기 조건.** 재진입이 진실성·복구·협력의 보상 이득 없이 중대한 반복 피해를 실질적으로 증가시킨다면 이 메커니즘은 범위를 축소하거나 폐기한다.
 
-상태: **open / recovered constitutional hypothesis; benchmark 미구현**.
+상태: **미결 / 복원된 헌법적 가설 / 벤치마크 미구현**.
 
 ## C009 — Snapshot preservation만으로 continuing independent branch preservation을 추론할 수 없다
 
