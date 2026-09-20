@@ -157,6 +157,11 @@
     "docs": {
       "ko": "docs/INDEX_KO.md",
       "en": "docs/INDEX_EN.md"
+    },
+    "private_research": {
+      "ko": "research/private/INDEX_KO.md",
+      "en": "research/private/INDEX_EN.md",
+      "registry": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json"
     }
   }
 }
