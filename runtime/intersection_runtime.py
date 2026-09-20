@@ -174,6 +174,9 @@ class IntersectionRuntime:
 
         run_id = stable_run_id(query, nonce)
         packet = build_packet(self.root, query)
+        recursive_kernel_hash = sha256(
+            json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
         context = load_canonical_context(
             self.root,
             packet["canonical_files_to_retrieve"],
@@ -251,6 +254,7 @@ class IntersectionRuntime:
             "final_status": final_status,
             "final_conclusion": final_conclusion,
             "open_recursive_kernel_version": packet.get("open_recursive_kernel", {}).get("schema_version"),
+            "open_recursive_kernel_hash": recursive_kernel_hash,
             "resurfaced_branch": packet.get("resurfaced_branch"),
         }
 
