@@ -4,9 +4,11 @@ Status: **research candidate / constitutional design hypothesis / unvalidated**
 
 ## 1. Core principle
 
-For every recognized individual `i`, the system should aim to provide a
+For every individual `i` identified as an independent agent, the system should aim to provide a
 **default capability floor high enough for prosperous independent existence**,
 not merely emergency subsistence.
+
+The identification of an "independent agent" must not itself become a discretionary admission license controlled by a dominant evaluator. The criteria, evidence, appeal, and review path for protected-agent classification should be independently auditable, and substantive uncertainty about agency or independence should not automatically become exclusion from protection. Capture of this recognition/classification gate is itself a hypothesis to test.
 
 The floor is intended to let an individual:
 - remain alive and functionally continuous;
