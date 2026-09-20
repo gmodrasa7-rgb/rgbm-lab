@@ -187,5 +187,6 @@
       "en": "research/private/INDEX_EN.md",
       "registry": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json"
     }
-  }
+  },
+  "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json"
 }
