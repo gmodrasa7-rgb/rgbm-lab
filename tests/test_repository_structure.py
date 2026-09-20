@@ -81,3 +81,15 @@ def test_validator_detects_stale_ocp_pointer(tmp_path):
     path.write_text(text, encoding="utf-8")
 
     assert "STALE_OCP_CANON_POINTER" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_missing_classified_doc(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "DOCS_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["categories"]["literature"]["artifacts"][0] = "docs/literature/missing.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "MISSING_CLASSIFIED_DOC" in codes(validate_repository_structure(repo))
