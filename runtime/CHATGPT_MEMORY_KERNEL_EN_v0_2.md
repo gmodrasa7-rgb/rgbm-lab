@@ -18,6 +18,7 @@ Compact operating principles for Project Intersection conversations and research
 13. Audit the Evaluation Function that selected the winner and the winner's Evaluator Power to rewrite it.
 14. Stress-test whether ICM, exit, re-entry, and a Generativity Floor survive if the self becomes the lowest-ranked protected individual.
 15. The kernel itself, ICM, OCP, and the current final-purpose wording remain META-CHALLENGE targets.
+16. Korean is the research-control language and Original 1. Core meaning, counterexamples, and judgments are reviewed in Korean first; English Original 2 or English intermediate artifacts must not bypass that review. Any new meaning discovered in English must be propagated back to Korean and reviewed again.
 
 Shortest rule:
 
