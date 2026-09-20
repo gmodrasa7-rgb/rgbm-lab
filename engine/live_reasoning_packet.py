@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from hashlib import sha256
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -34,7 +35,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="unknowns_irreversibility",
         patterns=("unknown", "모름", "irreversible", "비가역", "소멸", "삭제", "terminate", "shutdown", "future effect", "미래"),
         files=(
-            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
             "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
             "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
         ),
@@ -126,10 +127,15 @@ def _dedupe(items: Iterable[str]) -> list[str]:
 
 def build_packet(root: Path, query: str) -> dict:
     kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
+    recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_1.json"
+    bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_1.md"
+    reservoir_path = root / "state" / "BRANCH_RESERVOIR_v0_1.json"
     challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
     claims_path = root / "CLAIMS.md"
 
     kernel = json.loads(kernel_path.read_text(encoding="utf-8"))
+    recursive_kernel = json.loads(recursive_kernel_path.read_text(encoding="utf-8"))
+    reservoir = json.loads(reservoir_path.read_text(encoding="utf-8"))
     challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
     matched = match_rules(query)
 
@@ -137,6 +143,9 @@ def build_packet(root: Path, query: str) -> dict:
         [
             "CLAIMS.md",
             "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+            "runtime/OPEN_RECURSIVE_KERNEL_v0_1.json",
+            "runtime/SESSION_BOOTSTRAP_v0_1.md",
+            "state/BRANCH_RESERVOIR_v0_1.json",
             *[path for rule in matched for path in rule.files],
         ]
     )
@@ -155,15 +164,22 @@ def build_packet(root: Path, query: str) -> dict:
     challenge_rows = [challenge_by_id[cid] for cid in selected_challenges if cid in challenge_by_id]
 
     invariant_by_id = {inv["id"]: inv for inv in kernel["invariants"]}
+    branches = reservoir.get("branches", [])
+    resurfaced_branch = None
+    if branches:
+        digest = sha256(query.encode("utf-8")).hexdigest()
+        resurfaced_branch = branches[int(digest, 16) % len(branches)]
 
     return {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "query": query,
         "matched_families": [rule.family for rule in matched],
         "always_loaded_invariants": [invariant_by_id[iid] for iid in selected_invariants],
         "high_salience_invariants": high_salience,
         "canonical_files_to_retrieve": selected_files,
         "historical_regression_cases": challenge_rows,
+        "open_recursive_kernel": recursive_kernel,
+        "resurfaced_branch": resurfaced_branch,
         "pre_answer_questions": [
             "What is the claim type: normative, mechanism, synthetic, empirical, or logical limit?",
             "What would make the proposed conclusion wrong?",
@@ -174,8 +190,13 @@ def build_packet(root: Path, query: str) -> dict:
             "Does the conclusion erase an independent correction/recovery path?",
             "Is a previously killed structural failure mode reappearing without genuinely new evidence?",
             "Can the conclusion be narrowed while preserving the useful result?",
+            "Am I using the current model as a gatekeeper for whether a hypothesis may exist?",
+            "What did formalization add, remove, or distort relative to the raw idea?",
+            "What branch outside the current ontology should be preserved or resurfaced?",
+            "Should the higher-level model be rewritten instead of pruning the conflicting branch?",
+            "Who gains, who bears cost, and can every burdened party retain standing, ICM, exit, and future option space?",
         ],
-        "commit_rule": "No major research conclusion is promoted until the packet is consulted and the strongest contradiction is stated.",
+        "commit_rule": "Preserve raw meaning and divergent branches in discovery; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
     }
 
 
@@ -196,6 +217,12 @@ def render_markdown(packet: dict) -> str:
             lines.append(f"- {case['id']} [{case['family']}]: {case['prompt']}")
     else:
         lines.append("- none selected; all canonical invariants still apply")
+    lines += ["", "## Resurfaced branch"]
+    if packet.get("resurfaced_branch"):
+        branch = packet["resurfaced_branch"]
+        lines.append(f"- {branch['id']} [{branch['status']}]: {branch['prompt']}")
+    else:
+        lines.append("- none")
     lines += ["", "## Pre-answer questions"]
     lines.extend(f"{idx}. {q}" for idx, q in enumerate(packet["pre_answer_questions"], start=1))
     lines += ["", f"**Rule:** {packet['commit_rule']}"]
