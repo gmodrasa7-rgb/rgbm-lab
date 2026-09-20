@@ -100,3 +100,13 @@ This repository preserves verifiable provenance of who proposed, led, and public
 - nonprofit/public-interest intent: `PUBLIC_INTEREST_DECLARATION_EN.md`
 
 No legal name or ORCID is inferred before explicit publication by the researcher. Material AI contributions are acknowledged; artifact-specific provenance overrides the general record where more precise attribution exists.
+
+
+## ICM operational research layer
+
+- canonical operational definition: `theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md` / `_EN.md`
+- machine-readable metric/stress state: `state/ICM_METRIC_SCHEMA_v0_1.json`
+- stress-test framework: `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md` / `_EN.md`
+- literature crosswalk: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md` / `_EN.md`
+
+The ICM layer integrates existing sovereignty, non-disposability, weakest-node, power-reversal, deep-time-optionality, and aggregate-capacity work without replacing those canons.
