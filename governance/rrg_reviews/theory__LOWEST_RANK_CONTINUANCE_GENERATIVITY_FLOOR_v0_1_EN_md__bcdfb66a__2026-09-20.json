@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
+  "artifact_git_blob_sha": "bcdfb66a46f98e2db07473ec8bc5d235067725f2",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "The scope or implementation should be narrowed if a Generativity Floor adds almost no innovation, recovery, or future option space; if its maintenance repeatedly destroys other individuals' ICM floors; if unrestricted activity for highly dangerous actors causes persistent irreversible third-party harm; or if a cheaper mechanism preserves the same future options.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "protected_agent_classification",
+    "classification_evidence_and_appeal",
+    "ICM_floor",
+    "practical_exit",
+    "reentry_path",
+    "generativity_floor",
+    "preservation_cost",
+    "third_party_irreversible_harm",
+    "future_option_path"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "Lower-cost protection mechanisms, proportionate containment for dangerous actors, weak empirical GF benefit, and sufficiently established closed-world absence of relevant paths remain live alternatives. Future generativity does not guarantee realized large impact or unlimited resource claims.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "The current winner or a single evaluator may not monopolize protected-agent classification; criteria, evidence, appeal, and review must remain auditable. This review does not itself exercise authority to classify any concrete individual.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The central stress test explicitly places self in the lowest-ranked protected position across productivity, popularity, power, intelligence rating, economic value, reputation, and current contribution. Low valuation, failure history, non-mainstream ideas, or low conformity alone do not remove ICM, exit, re-entry, or future option paths.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The same ICM, refusal, exit, re-entry, and classification-audit principles apply if current strong and lowest-ranked roles reverse. Intergenerational rules also prevent both low and high status from becoming hereditary.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_2026-09-20_KO.md",
+    "audits/process_integrity/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
