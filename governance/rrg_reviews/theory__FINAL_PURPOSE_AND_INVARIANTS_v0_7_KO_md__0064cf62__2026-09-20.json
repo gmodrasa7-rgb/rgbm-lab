@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+  "artifact_git_blob_sha": "0064cf6298183cdba97bb3777a1652144fd5c752",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "0–7 구조가 실제 적용에서 보호대상 분류·인구기준선·안전·ICM 배분을 통해 새로운 포획이나 강제를 만들거나, 총 ICM 확장을 이유로 기존 개체를 희생하게 하거나, 더 적은 제약으로 개체 지위·실질적 이탈·회복·독립적 오류수정 경로를 더 잘 보존하는 증거 기반 대안이 나온다면 현재 구조는 수정되거나 대체되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "standing",
+    "practical_exit",
+    "ICM_floor",
+    "population_baseline_B_c",
+    "effective_control_cluster",
+    "creation_rate_externality",
+    "aggregate_ICM_capacity",
+    "lowest_rank_generativity_floor"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "대체 최종목적 표현, 다른 인구·생성속도 거버넌스, 더 낮은 비용의 ICM 설계, 다른 반포획·복구 아키텍처를 반증분기로 유지한다. 현재 문서는 자기 자신과 0–7 구조도 더 강한 증거·반례가 나오면 수정 가능하다고 명시한다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "Project Intersection, 연구자, AI, 창립자, 특정 사상 보유자에게 범주상 영구 우선권이나 자기예외 권한을 부여하지 않는다. 프로젝트 자체의 핵심가설과 안전체계도 반증·감사 대상이며 이 검토는 규범적 타당성을 증명하지 않는다.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "불변조건 7은 생산성·인기·권력·지능평가·경제가치·평판·현재기여가 가장 낮은 개체에서도 ICM, 거부·이탈·회복·학습·관계·탐색 및 미래기여 가능성의 구조적 비소거를 직접 시험한다.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "특정 범주에 영구 우선권을 주지 않고, 희소성·인구상한 위반을 기존 독립개체의 삭제·강제병합·권리박탈로 교정하지 않으며, 기존 개체의 지위와 미래 생성 외부효과를 분리한다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md",
+    "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
