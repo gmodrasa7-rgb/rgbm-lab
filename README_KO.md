@@ -89,3 +89,16 @@ GitHub는 현재:
 - `README.md` = 한국어 원본1의 편의 진입점
 
 세부 연구 상태는 각 정본 문서와 감사 파일을 우선한다.
+
+
+## 연구자·창시 provenance
+
+이 저장소는 연구 아이디어의 독점권보다 **누가 언제 무엇을 제안·주도·공개했는지 검증 가능한 provenance**를 보존한다.
+
+- 인간 연구 시작자·주도자 공개 식별자: `gmodrasa7-rgb`
+- 창시·기여 기록: `PROVENANCE_KO.md`
+- Authors/Contributors: `AUTHORS.md`
+- 기계 판독 인용정보: `CITATION.cff`
+- 비영리·공익 연구 의도: `PUBLIC_INTEREST_DECLARATION_KO.md`
+
+법적 실명·ORCID는 연구자가 명시적으로 공개 연결하기 전까지 추정하지 않는다. AI 시스템의 실질 기여도 숨기지 않으며 artifact별 기록이 일반 provenance보다 우선한다.
