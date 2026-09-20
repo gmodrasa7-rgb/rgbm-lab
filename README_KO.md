@@ -16,7 +16,7 @@
 
 전체 파일을 같은 무게로 읽지 않는다.
 
-1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — 최종 목적·불변조건
+1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md` — 최종 목적·불변조건
 2. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
 3. `state/REPOSITORY_NAVIGATION_v0_1.json` — AI/자동화용 기계 판독 분류
 
@@ -56,8 +56,8 @@ GitHub는 현재:
 ## 핵심 정본
 
 - 최종 목적·불변조건:
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md`
 - 자기이익 기반 공존:
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
