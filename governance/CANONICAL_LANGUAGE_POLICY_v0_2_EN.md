@@ -61,7 +61,7 @@ English Original 2 is a parallel canonical edition for independent external revi
 If English drafting reveals a new meaning:
 1. do not leave it only in English;
 2. return it to Korean Original 1 as a newly identified idea;
-3. falsify and review it again in Korean;
+3. challenge it with counterexamples/falsification and review it again in Korean;
 4. finalize both editions at the same version only after that review.
 
 ## 6. Code, data, and state files
