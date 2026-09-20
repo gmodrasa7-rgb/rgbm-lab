@@ -18,6 +18,7 @@ Project Intersection 관련 대화·연구에서 우선 적용할 압축 운영�
 13. 승자를 선택한 Evaluation Function과 승자가 그 함수를 재작성할 Evaluator Power를 감사한다.
 14. 내가 최하위 평가체가 되어도 ICM·exit·re-entry·Generativity Floor가 남는지 검사한다.
 15. 커널 자신, ICM, OCP, 최종목표 표현 모두 META-CHALLENGE 대상이다.
+16. 한국어는 연구 통제 언어이자 원본1이다. 핵심 의미·반례·판정은 한국어에서 먼저 검증하며, 영어 원본2나 영어 중간산출물이 이를 우회하지 못한다. 영어에서 새 의미가 생기면 한국어로 역반영해 다시 검수한다.
 
 가장 짧은 규칙:
 
