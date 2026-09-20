@@ -1,0 +1,78 @@
+# Theory Index — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE NAVIGATION INDEX**
+
+목적: `theory/`의 현재 핵심 정본, 보조 이론, 과거/회수자료를 분리해 잘못된 버전 참조와 중복 해석을 막는다.
+
+## T0 — 최상위 목적
+
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
+
+현재 v0.7이 진입 정본이다. v0.1~v0.6은 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
+
+## T1 — 현재 핵심 이론·운영정의
+
+현재 README와 연구 흐름에서 우선 읽을 핵심:
+
+- `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
+- `ICM_OPERATIONAL_DEFINITION_v0_1_KO.md`
+- `LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
+- `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
+- `LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
+- `EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md`
+- `POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
+
+이 목록은 “참으로 확정” 목록이 아니라 **현재 상위 연구가 의존하는 핵심 검토 표면**이다. 각 파일의 HOLD/KILL/가설 경계를 그대로 유지한다.
+
+## T2 — 보조 이론·기제 후보
+
+다음은 핵심 정본을 확장·공격·세분화하는 보조 계층이다. 파일 존재 자체가 정본 승격을 뜻하지 않는다.
+
+- `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md`
+- `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md`
+- `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md`
+- `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md`
+- `CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md`
+- `CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md`
+- `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md`
+- `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
+- `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
+- `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md`
+- `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md`
+- `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md`
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`
+
+상태·증거등급은 각 파일과 관련 experiment/review/audit를 확인한다.
+
+## T3 — 회수·역사자료
+
+이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
+
+대표:
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`
+- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md`
+- `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md`
+- `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
+- `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_1~v0_6_*.md`
+- `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1*.md`
+- `EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md`
+
+T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증거·새 가정이 있을 때 분기 생애주기 규칙으로 재승격한다.
+
+## 버전 선택 규칙
+
+1. 같은 family에서 최신 semantic version을 먼저 확인한다.
+2. README / `RESEARCH_MAP_KO.md` / 감사기록이 특정 버전을 현재 핵심으로 명시하면 그 버전을 사용한다.
+3. 무접미사 파일이 같은 버전의 KO/EN과 함께 있어도 한국어 원본1을 우선한다.
+4. 오래된 버전은 삭제하지 않고 provenance로 보존한다.
+5. 사람이 읽는 현재 의미는 KO/EN 쌍을 요구한다. 역사자료는 예외일 수 있다.
+
+## 연결
+
+- 상위 연구 지도: `../RESEARCH_MAP_KO.md`
+- 실험 식별: `../experiments/INDEX_KO.md`
+- 과정 감사: `../audits/`
+- 기계 상태: `../state/REPOSITORY_NAVIGATION_v0_1.json`
