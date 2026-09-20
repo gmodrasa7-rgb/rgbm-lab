@@ -1,0 +1,497 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "resolve legacy compatibility paths after non-destructive repository classification",
+  "rules": [
+    "legacy_path remains readable for old references",
+    "new references use target_path or preferred_current",
+    "local target_path must exist",
+    "cross-repository pointers are not duplicate canonical bodies",
+    "superseded theory target_path is historical archive; current theory comes from THEORY_VERSION_REGISTRY"
+  ],
+  "aliases": [
+    {
+      "legacy_path": "docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
+      "target_path": "docs/methods/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+      "target_path": "docs/recovery/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONTINUATION_CHARTER_2026-09-16.md",
+      "target_path": "docs/recovery/CONTINUATION_CHARTER_2026-09-16.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONTINUITY_CHECKPOINT_README_EN.md",
+      "target_path": "docs/recovery/CONTINUITY_CHECKPOINT_README_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONTINUITY_CHECKPOINT_README_KO.md",
+      "target_path": "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONTINUITY_CHECKPOINT_README.md",
+      "target_path": "docs/recovery/CONTINUITY_CHECKPOINT_README.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONTINUITY_SEED_2026-09-16.md",
+      "target_path": "docs/recovery/CONTINUITY_SEED_2026-09-16.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
+      "target_path": "docs/recovery/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/CONVERSATION_RESEARCH_DELTA_2026-09-18.md",
+      "target_path": "docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md",
+      "target_path": "docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md",
+      "external_target": "gmodrasa7-rgb/funding/applications/corrigibility-research-fund/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18_KO.md",
+      "kind": "cross_repository_legacy_pointer",
+      "category": "funding"
+    },
+    {
+      "legacy_path": "docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+      "target_path": "docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/DAILY_RESEARCH_AUDIT_2026-09-16.md",
+      "target_path": "docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/DOMAIN_BOUNDARY_EN.md",
+      "target_path": "docs/methods/DOMAIN_BOUNDARY_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/DOMAIN_BOUNDARY_KO.md",
+      "target_path": "docs/methods/DOMAIN_BOUNDARY_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/DOMAIN_BOUNDARY.md",
+      "target_path": "docs/methods/DOMAIN_BOUNDARY.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md",
+      "target_path": "docs/methods/ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
+      "target_path": "docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
+      "target_path": "docs/literature/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md",
+      "target_path": "docs/history/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
+      "target_path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+      "target_path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/LEGACY_BRANCH_POLICY_2026-09-18.md",
+      "target_path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_E026_2026-09-18.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_E026_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_E037_2026-09-18.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_E037_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_ICM_2026-09-20_EN.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md",
+      "target_path": "docs/literature/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_literature"
+    },
+    {
+      "legacy_path": "docs/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+      "target_path": "docs/recovery/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md",
+      "target_path": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+      "target_path": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
+      "target_path": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md",
+      "target_path": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+      "target_path": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
+      "target_path": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
+      "target_path": "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/PRESERVATION_MANIFEST_2026-09-13.json",
+      "target_path": "docs/recovery/PRESERVATION_MANIFEST_2026-09-13.json",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
+      "target_path": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+      "target_path": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+      "target_path": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
+      "target_path": "docs/history/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18_EN.md",
+      "target_path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+      "target_path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
+      "target_path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_UNVERIFIED_LEADS_2026-09-18_EN.md",
+      "target_path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_EN.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+      "target_path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
+      "target_path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
+      "external_target": "gmodrasa7-rgb/funding/docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18_KO.md",
+      "kind": "cross_repository_legacy_pointer",
+      "category": "funding"
+    },
+    {
+      "legacy_path": "docs/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md",
+      "target_path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md",
+      "target_path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_history"
+    },
+    {
+      "legacy_path": "docs/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md",
+      "target_path": "docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md",
+      "target_path": "docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_recovery"
+    },
+    {
+      "legacy_path": "docs/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md",
+      "target_path": "docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "docs_methods"
+    },
+    {
+      "legacy_path": "research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "target_path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "private_research"
+    },
+    {
+      "legacy_path": "research/private/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "target_path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "kind": "local_compatibility_pointer",
+      "category": "private_research"
+    },
+    {
+      "legacy_path": "research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "target_path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "private_research"
+    },
+    {
+      "legacy_path": "research/private/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+      "target_path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+      "kind": "local_compatibility_pointer",
+      "category": "private_research"
+    },
+    {
+      "legacy_path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
+      "external_target": "gmodrasa7-rgb/rgbm-lab-improvements/archive/recovery_sources/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
+      "preferred_current": "gmodrasa7-rgb/rgbm-lab-improvements/OCP_v0_14_EN.md",
+      "kind": "cross_repository_legacy_pointer",
+      "category": "ocp"
+    },
+    {
+      "legacy_path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+      "external_target": "gmodrasa7-rgb/rgbm-lab-improvements/archive/recovery_sources/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+      "preferred_current": "gmodrasa7-rgb/rgbm-lab-improvements/OCP_v0_14_KO.md",
+      "kind": "cross_repository_legacy_pointer",
+      "category": "ocp"
+    },
+    {
+      "legacy_path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "target_path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "kind": "local_compatibility_pointer",
+      "category": "private_research"
+    },
+    {
+      "legacy_path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+      "target_path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+      "target_path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+      "target_path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+      "target_path": "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+      "target_path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    },
+    {
+      "legacy_path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+      "target_path": "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+      "kind": "superseded_theory_archive_pointer",
+      "category": "theory_archive"
+    }
+  ]
+}
