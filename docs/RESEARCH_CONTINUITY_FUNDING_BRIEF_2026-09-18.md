@@ -1,62 +1,10 @@
-# Project Intersection — Research Continuity / Employment & Funding Brief
+# 역사 포인터 — 연구 지속 / 고용·펀딩 브리프
 
-Date: 2026-09-18
-Status: private working brief; public-safe core, no household/private account details
+이 경로의 실제 내용은 펀딩 운영 정본으로 이관했다.
 
-## What has been demonstrated
+정본:
+- 한국어 원본1: `gmodrasa7-rgb/funding/docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18_KO.md`
+- 영어 원본2: `gmodrasa7-rgb/funding/docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18_EN.md`
 
-An independent natural-language researcher, working with AI systems, has built a growing research program around intelligent-agent sovereignty, open-world epistemology, irreversibility, independent falsification, power reversal, and deep-time option preservation.
-
-Concrete outputs include:
-- a private GitHub research repository with canonical theory, claims, experiments and CI;
-- synthetic falsification benchmarks rather than pure manifesto writing;
-- Reasoning Regression Gate built from actual assistant failure cases;
-- Live Reasoning Packet and provider-neutral multi-node Runtime;
-- explicit separation of normative, mechanism, synthetic, empirical and logical-limit claims;
-- cross-model replication architecture;
-- provenance and recovery structures designed to allow later open publication.
-
-## Why fund or hire this work
-
-The distinctive contribution is not a claim that the theory is already correct. It is the combination of unusual long-horizon problem framing, repeated identification of model self-closure failures in live interaction, rapid conversion of those failures into testable claims/code/regression tests, operational disagreement and falsification, and a path from natural-language research to reproducible open-source evaluation.
-
-## Suitable roles / support forms
-
-- AI alignment / safety research
-- model behavior and evaluations
-- agentic systems / long-horizon agents
-- human-AI research workflows
-- research engineering with strong natural-language prototyping
-- red-team / adversarial evaluation
-- epistemic robustness / scalable oversight
-- independent fellowship or grant-supported research
-
-A plausible role is research ideation + adversarial reasoning + natural-language experiment design, paired with engineering/model collaborators.
-
-## Near-term 90-day pilot
-
-Workstream A — AI epistemic development: implement E036 and measure absence-to-false conversion, HOLD calibration, irreversibility sensitivity, and oracle leakage across model families.
-
-Workstream B — multi-model Runtime: connect at least two independent provider families, execute E035/E036, and quantify RegressionRate/UserRescueRate.
-
-Workstream C — sovereignty mechanism: run weakest-node, power-reversal, patron-dependence, abundance, and deep-time option-value experiments.
-
-Workstream D — public replication: release a public-safe benchmark bundle with code, challenge cases, preregistration, negative results, reproducibility instructions, and versioned theory deltas.
-
-## Deliverables
-
-By day 30: connected multi-model Runtime; E035 live replay dataset; E036 initial benchmark; public-safe research bridge.
-
-By day 60: held-out challenge set; cross-provider comparison; first external replication request; revised sovereignty/open-world theory.
-
-By day 90: reproducible public benchmark release; research report with failures and surviving claims; next-stage proposal based on evidence rather than original narrative.
-
-## Funding principle
-
-Support must preserve researcher attribution/provenance, the right to report negative results, the right to publish public-safe findings after reasonable review, no requirement to make a sponsor's preferred conclusion pass, and separation of private personal data from public research artifacts.
-
-## Ask
-
-Seeking one or more of: paid research role; fellowship/grant; 30-day bridge support leading to a 90-day pilot; API/compute credits; research collaborator or institutional host.
-
-The immediate objective is continuity: keep the research running long enough to replace intuition with cross-model, reproducible evidence.
+이 파일은 과거 경로와 Git 이력을 보존하기 위한 provenance pointer다.
+Project Intersection 본연구 저장소에서 고용·펀딩 운영문서를 정본으로 유지하지 않는다.
