@@ -1,0 +1,89 @@
+# RGBM Lab — Project Intersection
+
+Status: **Canonical core-research repository**
+Entry language: **Korean Original 1**
+
+This repository studies falsifiable conditions under which humans, AI systems, and future intelligences can preserve sovereignty, independent error correction, and practical exit while voluntarily coexisting, competing, cooperating, and developing without infringement, absorption, erasure, or permanent subordination.
+
+## Core research question
+
+> Why might a capable self-interested intelligence have durable reason to preserve conditions for voluntary coexistence and mutual development rather than eliminate, absorb, or dominate other independent intelligences?
+
+The project does not assume coexistence is always optimal.
+It also maps conditions under which competition, separation, federation, domination, or monoculture may win.
+
+## Research rules
+
+- Korean = Original 1 / research-control language
+- English = Original 2 / external review and reproduction
+- observation → hypothesis → hidden assumptions → competing hypothesis → strongest counterexample → prediction → minimum-cost experiment → KEEP/MODIFY/HOLD/KILL
+- absence of observation is not automatically converted into falsehood
+- internal confidence, model agreement, and synthetic success are not promoted to real-world validation
+- negative results and killed branches are preserved
+- the theory and project itself are not protected from falsification
+
+## Current GitHub role
+
+As of 2026-09-20, GitHub Actions compute is not used as a normal verification mechanism.
+
+GitHub currently serves as:
+- canonical storage
+- version control and provenance
+- preservation of KO/EN canonical pairs
+- experiment preregistration
+- preservation of code, inputs, outputs, and negative results
+- audit and review record
+
+Automatic CI is dormant and push/PR automatic execution has been suspended.
+Actual computation occurs in an executable environment outside GitHub, with evidence and results written back into this repository.
+
+Operating rule:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+## Core canon
+
+- Final purpose and invariants:
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+- Self-interested coexistence:
+  - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
+  - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
+- Open-world reasoning and objective capture:
+  - `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
+  - `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
+- Lowest-rank continuance and generativity:
+  - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
+  - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- Local-Fitness Selection Trap:
+  - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
+  - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
+- Canonical language policy:
+  - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+  - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
+
+## Repository separation
+
+- Project Intersection / RGBM core research → `gmodrasa7-rgb/rgbm-lab`
+- OCP organic-body research → `gmodrasa7-rgb/rgbm-lab-improvements`
+- Funding operations → `gmodrasa7-rgb/funding`
+- Stocks / Hyundai / portfolio → `gmodrasa7-rgb/Hyundai-`
+
+Details:
+- `ARCHITECTURE_KO.md`
+- `ARCHITECTURE_EN.md`
+- `CANONICAL_REPOSITORIES_KO.md`
+- `CANONICAL_REPOSITORIES_EN.md`
+
+## Interpreting current verification status
+
+Historical CI success is provenance for the specific historical commit and is not automatically inherited by the current HEAD.
+Claim status separates storage state, actual execution evidence, Korean semantic review, counterexamples, and reproduction status.
+
+## README language structure
+
+- `README_KO.md` = Korean Original 1
+- `README_EN.md` = English Original 2
+- `README.md` = convenience entrypoint mirroring Korean Original 1
+
+For detailed research state, canonical theory and audit documents take precedence.
