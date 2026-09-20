@@ -1,25 +1,8 @@
-# 레거시 브랜치 정책 — 2026-09-18 — 한글 원본1
+# Classified documentation pointer
 
-상태: 활성 거버넌스 규칙
+Status: **LEGACY_PATH_POINTER**
 
-과거의 비연구 운영 브랜치는 provenance일 뿐이며 활성 기준원(source of truth)이 아니다.
+Full content moved to:
+- `docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md`
 
-## 분리 이전 아카이브
-
-`archive/pre-domain-split-2026-09-18`는 provenance와 복구 목적으로만 존재한다.
-
-## 에이전트와 인간을 위한 규칙
-
-다음을 하지 않는다.
-- 레거시 비연구 브랜치에서 운영 작업을 재개한다.
-- 비연구 레거시 브랜치를 `main`에 병합한다.
-- 레거시 브랜치의 commit 시간이 더 최신이라는 이유만으로 정본으로 취급한다.
-
-과거 자료가 연구와 관련성을 갖게 되면:
-1. 정확한 commit을 식별한다.
-2. 연구에 적절한 추상화만 추출한다.
-3. 비공개 운영 자료는 전용 비공개 원천에 유지한다.
-4. 필요하면 연구에 안전한 provenance pointer를 보존한다.
-5. 과학적 역사를 조용히 다시 쓰지 않는다.
-
-정확성을 위해 브랜치 삭제가 필수인 것은 아니다. 명시적인 비정본 상태와 전체 트리 CI 경계 집행이 현재의 보호장치다.
+This legacy path remains for old links and Git provenance.
