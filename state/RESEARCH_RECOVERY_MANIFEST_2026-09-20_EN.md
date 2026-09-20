@@ -1,0 +1,59 @@
+# Research Recovery and Checkpoint Manifest — 2026-09-20
+
+Status: **ACTIVE**
+
+Purpose: prevent interruption, duplication, and partial-save failures caused by monolithic repository-wide work, and always resume from the last verified checkpoint.
+
+## Absolute rules
+
+- Korean = research-control language + Original 1.
+- English = Original 2.
+- If core meaning exists only in English, set `HOLD_LANGUAGE_GATE`.
+- Modify only one clearly bounded file group or purpose at a time.
+- Writes to the same path are sequential.
+- Do not mark COMPLETE until both the commit succeeds and readback confirms persistence.
+- Do not rerun a COMPLETE checkpoint wholesale without new evidence.
+- After interruption, resume from the first INCOMPLETE checkpoint.
+
+## Checkpoints
+
+### C000 — Restore language-control policy
+Status: **COMPLETE**
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
+- README now points to v0.2.
+- State separates file integrity from process integrity.
+- Previous overall PASS corrected to PARTIAL + UNVERIFIED_PROCESS.
+
+### C001 — Runtime recurrence prevention
+Status: **COMPLETE**
+- `runtime/SESSION_BOOTSTRAP_v0_2_KO.md` / `_EN.md`
+- `runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md` / `_EN.md`
+- Added Korean research-control gate and prohibition on English-only semantic bypass.
+
+### C002 — Process-integrity audit of 21 core canonical pairs
+Status: **INCOMPLETE**
+Goal:
+- Test independent Korean reviewability of research meaning, not mere file presence.
+- Audit one pair at a time.
+- If meaning, hypotheses, conditions, or judgments exist only in English, propagate them back to Korean Original 1 and re-review.
+- Record pair status as PASS / MODIFY / HOLD_LANGUAGE_GATE.
+
+### C003 — Reclassify unsuffixed Markdown migration debt
+Status: **INCOMPLETE**
+Known debt: 93 files.
+Goal:
+- Separate historical/provenance material from current meaning-bearing documents.
+- Do not force translations of historical artifacts.
+- Promote only current canonical material to KO/EN pairs.
+
+### C004 — Audit Google Drive mirror state
+Status: **INCOMPLETE**
+Goal:
+- Separate GitHub canon from Drive research-material roles.
+- Detect current research meaning stranded only in Drive.
+- Recover current canonical material into Korean Original 1 first, then create English Original 2.
+
+## Resume rule
+
+Every later session/model reads this file first and starts from the earliest `INCOMPLETE` checkpoint. Do not restart the entire repository from the beginning.
