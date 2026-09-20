@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.11",
+  "schema_version": "1.12",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
@@ -528,6 +528,10 @@
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
   "completion_claim_allowed": false,
-  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. CLAIMS_KO/EN은 머리말과 25개 주장 섹션 전체의 의미 동등성 검수를 완료했다. 다른 파일의 전체 semantic parity 및 현재 branch CI 검증이 끝나기 전 repository-wide 완료 선언 금지.",
-  "note_en": "Unsuffixed Markdown pair-presence debt is zero. CLAIMS_KO/EN has completed semantic-parity review for the preamble and all 25 claim sections. Do not claim repository-wide completion until remaining file semantic-parity checks and current-branch CI checks pass."
+  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. CLAIMS_KO/EN은 머리말과 25개 주장 섹션 전체의 의미 동등성 검수를 완료했다. GitHub는 저장소 전용이며 Actions/hosted runner 검증을 완료 조건으로 사용하지 않는다. 남은 파일의 의미 동등성과 저장소 내부 정합성을 현재 작업 환경에서 직접 검증하고 그 증거를 저장한 뒤에만 repository-wide 완료를 선언할 수 있다.",
+  "note_en": "Unsuffixed Markdown pair-presence debt is zero. CLAIMS_KO/EN has completed semantic-parity review for the preamble and all 25 claim sections. GitHub is storage-only, and Actions/hosted-runner checks are not a completion requirement. Repository-wide completion may be declared only after the remaining file semantic-parity and repository-consistency checks are performed in the active working environment and their evidence is stored.",
+  "compute_policy": "GitHub storage-only; no GitHub Actions or GitHub-hosted runner computation",
+  "validation_policy": "Run validation in the active working environment and store evidence/checkpoints in GitHub",
+  "github_actions_status": "disabled and archived under governance/disabled_github_actions/",
+  "storage_only_policy_commit": "cf6fea5d06a8af7a094685475412dd15a31e25e2"
 }
