@@ -27,10 +27,33 @@
 
 OCP는 별도 연구 프로젝트이며 `rgbm-lab/main`에 정본 복사본으로 추가하지 않는다.
 
-## 집행
+## 현재 GitHub 역할 — 저장 전용 모드
 
-두 CI layer가 있다.
-- `domain-boundary-ci` — 모든 main push/PR에 대한 빠른 scope/credential guard.
-- `research-ci` — 전체 연구, 반증, provenance, reproducibility regression suite.
+2026-09-20 현재 GitHub Actions 연산은 정상 검증 수단으로 사용할 수 없다.
+
+따라서 GitHub는 현재:
+- 정본 저장
+- 버전관리와 provenance
+- KO 원본1 / EN 원본2 보존
+- 실험 사전등록·결과·negative result 저장
+- 코드와 재현 절차 보존
+
+에 사용한다.
+
+GitHub Actions 결과를 현재 정본 승인이나 연구 타당성 판정에 사용하지 않는다.
+실제 연산과 실행 검증은 GitHub 외부 실행 가능 환경에서 수행하고 그 증거를 다시 저장소에 기록한다.
+
+상세 규칙:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+## 휴면 검증 명세
+
+두 workflow는 삭제하지 않고 향후 복구용 검증 명세로 보존한다.
+- `domain-boundary-ci`
+- `research-ci`
+
+현재는 자동 push/PR trigger를 제거하고 `workflow_dispatch` 전용으로 둔다.
+runner/compute 복구가 독립적으로 확인되기 전에는 자동 재활성화하지 않는다.
 
 레거시 비연구 브랜치는 provenance 전용이다. `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` 참조.
