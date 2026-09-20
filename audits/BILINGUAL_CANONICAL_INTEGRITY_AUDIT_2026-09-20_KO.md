@@ -1,6 +1,17 @@
 # 한글 원본1 / 영어 원본2 정본 무결성 검수 — 2026-09-20
 
-상태: **통과 — 현재 핵심 정본쌍 21개 존재 확인**
+상태: **부분 통과 — 파일 무결성 PASS / 연구 과정 무결성 UNVERIFIED_PROCESS**
+
+## 0. 2026-09-20 과정 무결성 정정
+
+이 감사의 기존 PASS는 KO/EN 파일 존재와 경로 무결성에 대한 판정이었다. 그것만으로는 연구의 관찰·가설·반례·판정이 한국어 의미 통제 경로에서 생성·검수되었음을 보장하지 않는다.
+
+따라서:
+- 파일 무결성: **PASS**
+- 연구 과정 무결성: **UNVERIFIED_PROCESS**
+- 전체 언어 무결성: **PARTIAL**
+
+현재 정책은 `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md` / `_EN.md`이며, 이후 감사는 파일쌍 존재와 한국어 연구 과정 게이트를 분리해 검사한다.
 
 ## 1. 규칙
 
@@ -15,8 +26,8 @@
 
 1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
    ↔ `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
-2. `governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md`
-   ↔ `governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md`
+2. `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+   ↔ `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
 3. `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
    ↔ `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 4. `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md`
