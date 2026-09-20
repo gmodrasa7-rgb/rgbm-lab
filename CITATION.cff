@@ -1,0 +1,18 @@
+cff-version: 1.2.0
+message: "If you use or discuss Project Intersection / RGBM Lab, please cite this repository and its human-led research provenance."
+title: "RGBM Lab — Project Intersection"
+type: generic
+authors:
+  - name: "gmodrasa7-rgb"
+version: "2026-09-20"
+url: "https://github.com/gmodrasa7-rgb/rgbm-lab"
+repository-code: "https://github.com/gmodrasa7-rgb/rgbm-lab"
+abstract: "Open research framework investigating conditions under which humans, AI, and future intelligences can preserve sovereignty, independent error correction, continuance, recovery, future options, and voluntary coexistence."
+keywords:
+  - "Project Intersection"
+  - "independent continuance margin"
+  - "ICM"
+  - "AI coexistence"
+  - "sovereignty"
+  - "weakest-node"
+  - "generativity floor"
