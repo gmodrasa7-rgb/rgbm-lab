@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "mode": "storage_only",
   "effective_date": "2026-09-20",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "observed_head": "9e40be09192978806f05a723a7eabd959e62e4fc",
+  "observed_head": "c265851f0a9c13950948562083b77db202566ab8",
   "compute_status": "COMPUTE_UNAVAILABLE",
   "infrastructure_cause": "UNRESOLVED_INFRA_CAUSE",
   "github_role": [
@@ -21,17 +21,20 @@
       "domain-boundary-ci": "workflow_dispatch_only",
       "research-ci": "workflow_dispatch_only"
     },
-    "reactivation_requires_independent_smoke_verification": true
+    "reactivation_requires_independent_smoke_verification": true,
+    "actions_for_observed_head": 0
   },
   "inventory_snapshot": {
-    "total_files": 616,
-    "markdown_files": 400,
-    "ko_tagged_markdown": 118,
-    "en_tagged_markdown": 118,
-    "paired_groups": 118,
+    "total_files": 629,
+    "markdown_files": 412,
+    "ko_tagged_markdown": 124,
+    "en_tagged_markdown": 124,
+    "normalized_pair_groups": 123,
     "syntactic_broken_pair_groups": 0,
     "unsuffixed_markdown": 164,
-    "note": "Unsuffixed Markdown mixes legacy pointers, historical prose, working documents, and active unpaired prose; it is not itself a migration-debt count."
+    "unsuffixed_with_same_path_pair": 76,
+    "unsuffixed_without_exact_pair": 88,
+    "note": "The 88 candidates are not equivalent to translation debt. They mix external pointers, superseded-version pointers, historical/recovery material, working READMEs, and active unpaired prose."
   },
   "claims_register": {
     "path": "CLAIMS.md",
@@ -40,6 +43,19 @@
     "canonical_control_ko": "governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md",
     "canonical_control_en": "governance/CLAIMS_LANGUAGE_GATE_2026-09-20_EN.md"
   },
+  "historical_bias_audit": {
+    "path_ko": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_KO.md",
+    "path_en": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_EN.md",
+    "current_authority": false,
+    "status": "HOLD_AS_HISTORICAL_EVIDENCE"
+  },
+  "funding_boundary": {
+    "canonical_repository": "gmodrasa7-rgb/funding",
+    "migrated_operational_documents": 2,
+    "core_repository_retains_provenance_pointers_only": true
+  },
   "canonical_operation_ko": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md",
-  "canonical_operation_en": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md"
+  "canonical_operation_en": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md",
+  "current_triage_ko": "audits/GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_KO.md",
+  "current_triage_en": "audits/GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_EN.md"
 }
