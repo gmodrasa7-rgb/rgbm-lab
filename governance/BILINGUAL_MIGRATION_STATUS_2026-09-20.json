@@ -3,8 +3,8 @@
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
-  "max_unpaired_markdown": 10,
+  "max_unpaired_markdown": 0,
   "completion_claim_allowed": false,
-  "note_ko": "현재 10개 무접미사 Markdown이 아직 이중언어 정본 쌍으로 마이그레이션되지 않았다. 수치가 0이 되기 전 전체 완료 선언 금지.",
-  "note_en": "10 unsuffixed Markdown files remain outside canonical bilingual pairs. Do not claim repository-wide completion until the count reaches zero."
+  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. semantic parity 및 현재 branch CI 검증이 끝나기 전 repository-wide 완료 선언 금지.",
+  "note_en": "Unsuffixed Markdown pair-presence debt is zero. Do not claim repository-wide completion until semantic parity and current-branch CI checks pass."
 }
