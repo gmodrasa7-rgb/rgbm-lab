@@ -1,4 +1,4 @@
-# Intersection Reasoning Runtime v0.1
+# Intersection Reasoning Runtime v0.2
 
 Date: 2026-09-18  
 Status: **minimal executable orchestrator / provider-neutral / no model credentials bundled**
@@ -86,3 +86,46 @@ but it cannot call a paid external model until a provider adapter and authorized
 credential are connected.
 
 That separation is intentional: research authority does not depend on any one provider.
+
+
+## Open-recursive bootstrap — v0.2
+
+Every run now auto-loads:
+- `runtime/OPEN_RECURSIVE_KERNEL_v0_1.json`
+- `runtime/SESSION_BOOTSTRAP_v0_1.md`
+- `state/BRANCH_RESERVOIR_v0_1.json`
+
+The runtime preserves two distinct channels:
+
+`Discovery`
+- current canon may be contradicted;
+- raw idea is preserved before formalization;
+- at least one noncanonical branch may survive;
+- one older minority/HOLD/meta-challenge branch is deterministically resurfaced.
+
+`Canonical Action`
+- current safeguards still gate promotion and irreversible action;
+- unresolved blockers demote promotion to HOLD.
+
+The intended reasoning cycle is:
+
+`PRESERVE_RAW -> DIVERGE -> COMPLETE -> FALSIFY -> CROSS_COMPARE -> PRODUCTIVE_TENSION/SYNTHESIS -> MODEL_REWRITE -> RESURFACE -> REPEAT`.
+
+This is deliberately not a "minimize branches" system. Its target is higher integration yield and better out-of-model correction.
+
+### Mutual-gain audit
+
+The open-recursive kernel requires each major proposal to ask:
+- who benefits;
+- who bears cost;
+- whether any burdened party loses standing, ICM, exit, or future option space;
+- whether surplus is captured by one controller;
+- whether the change expands productive capacity and later-entry opportunity.
+
+Aggregate benefit cannot compensate for destroying a protected individual floor.
+
+### Durability boundary
+
+This runtime can make the method persistent **inside Project Intersection runs** because the kernel lives outside any one model and is reloaded every time.
+
+It does not alter a model provider's base weights and cannot guarantee that an unrelated chat outside this runtime will automatically load the kernel. The durable solution is redundant externalization: repository + runtime auto-load + regression corpus + branch reservoir + account/session bootstrap.
