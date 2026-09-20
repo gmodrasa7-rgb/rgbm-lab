@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+  "artifact_git_blob_sha": "37591ce07fee41a62e80e37e9a52b5df85bb23b3",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I09",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "The central hypothesis should be substantially weakened or rejected if general capability gains alone reliably reduce SD, EC, and OC while increasing RD, independent branches or ontologies add almost no valid information over matched compute, and single-controller architectures correct better over time than plural correction while preserving standing, ICM, and exit.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "effective_search_coverage",
+    "unknown_state_preservation",
+    "objective_source_labels",
+    "action_reach",
+    "recovery_path_diversity",
+    "regime_shift_recovery"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "The alternatives that general capability growth automatically improves open-world correction, that single-controller systems are superior, and that long-horizon failure structurally disappears in stronger models remain live falsification branches.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "The artifact treats owner/operator/evaluator objectives and correlated evaluation as possible capture variables and grants no evaluator a self-exception. This review does not approve any specific control architecture.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "This artifact is a causal hypothesis about open-world corrigibility rather than a resource or standing-allocation rule. Preservation of standing, ICM, and exit is retained as a falsification condition for the single-controller alternative.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "The present correction concerns variable directionality, quantitative interpretation, and objective-source auditing rather than a direct role-reversal rule.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_KO.md",
+    "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
