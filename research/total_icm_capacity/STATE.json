@@ -1,0 +1,38 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-09-20",
+  "concept": "Aggregate ICM Capacity",
+  "objective_order": [
+    "preserve standing and existing minimum ICM",
+    "increase number of individuals supportable above all ICM floors",
+    "increase weakest bottleneck margin",
+    "increase reserve/recovery and supplier diversity",
+    "reduce unit cost in money/material/energy/time",
+    "increase safe absorption capacity for new humans and AI",
+    "reduce capture concentration",
+    "expand future option space"
+  ],
+  "core_metrics": [
+    "C_j capacity by dimension",
+    "D_j floor demand by dimension",
+    "S_j surplus/shortage",
+    "M weakest bottleneck ratio",
+    "N_floor individuals supportable above all required floors",
+    "R_j reserve/recovery capacity",
+    "P_j provider/failure-domain diversity",
+    "T_recover shock recovery time",
+    "G_j long-run capacity growth",
+    "K_capture control concentration/capture risk"
+  ],
+  "effective_capacity_concept": "Physical Capacity × Access × Independence × Resilience",
+  "noncompensatory_rules": [
+    "aggregate growth cannot justify deleting or coercing existing individuals",
+    "abundance in one required axis cannot automatically compensate for failure of another critical axis",
+    "physical capacity growth with deeper monopoly is not full ICM success"
+  ],
+  "next_experiments": [
+    "E-ICM-C01",
+    "E-ICM-C06",
+    "E-ICM-C04"
+  ]
+}
