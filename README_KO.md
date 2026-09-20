@@ -57,6 +57,12 @@ GitHub는 현재:
 - 최하위 평가체 지속·생성성:
   - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
   - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- 자립존속여력(ICM) 운영정의:
+  - `theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md`
+  - `theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
+  - 기계지표: `state/ICM_METRIC_SCHEMA_v0_1.json`
+  - 스트레스 테스트: `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md`
+  - 외부문헌 교차검증: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md`
 - Local-Fitness Selection Trap:
   - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
   - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
