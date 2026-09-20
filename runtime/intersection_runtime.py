@@ -49,6 +49,44 @@ def _load_kernel(root: Path) -> dict[str, Any]:
     )
 
 
+def load_canonical_context_with_manifest(
+    root: Path,
+    files: Sequence[str],
+    *,
+    max_chars_per_file: int = 18_000,
+    max_total_chars: int = 90_000,
+) -> tuple[dict[str, str], tuple[dict[str, Any], ...]]:
+    """Load canonical context while making every truncation explicit and hashable."""
+    out: dict[str, str] = {}
+    manifest: list[dict[str, Any]] = []
+    remaining = max_total_chars
+
+    for rel in files:
+        path = root / rel
+        if not path.is_file():
+            raise FileNotFoundError(f"canonical file missing: {rel}")
+
+        text = path.read_text(encoding="utf-8")
+        take = max(0, min(len(text), max_chars_per_file, remaining))
+        provided = text[:take]
+        if take > 0:
+            out[rel] = provided
+        remaining -= take
+
+        manifest.append(
+            {
+                "path": rel,
+                "full_chars": len(text),
+                "provided_chars": len(provided),
+                "truncated": len(provided) != len(text),
+                "sha256": sha256(text.encode("utf-8")).hexdigest(),
+                "provided_sha256": sha256(provided.encode("utf-8")).hexdigest(),
+            }
+        )
+
+    return out, tuple(manifest)
+
+
 def load_canonical_context(
     root: Path,
     files: Sequence[str],
@@ -56,19 +94,14 @@ def load_canonical_context(
     max_chars_per_file: int = 18_000,
     max_total_chars: int = 90_000,
 ) -> dict[str, str]:
-    out: dict[str, str] = {}
-    remaining = max_total_chars
-    for rel in files:
-        if remaining <= 0:
-            break
-        path = root / rel
-        if not path.is_file():
-            raise FileNotFoundError(f"canonical file missing: {rel}")
-        text = path.read_text(encoding="utf-8")
-        take = min(len(text), max_chars_per_file, remaining)
-        out[rel] = text[:take]
-        remaining -= take
-    return out
+    """Backward-compatible loader; runtime uses the manifest-aware variant."""
+    context, _ = load_canonical_context_with_manifest(
+        root,
+        files,
+        max_chars_per_file=max_chars_per_file,
+        max_total_chars=max_total_chars,
+    )
+    return context
 
 
 def deterministic_hard_gate(
@@ -81,6 +114,18 @@ def deterministic_hard_gate(
     canonical_blockers = tuple(kernel["hard_blockers"])
 
     reasons: list[str] = []
+
+    context_manifest = packet.get("canonical_context_manifest", ())
+    truncated_context = [
+        str(entry.get("path", "<unknown>"))
+        for entry in context_manifest
+        if isinstance(entry, Mapping) and bool(entry.get("truncated", False))
+    ]
+    if truncated_context:
+        reasons.append(
+            "canonical context was truncated; canonical promotion is unsafe: "
+            f"{truncated_context}"
+        )
 
     missing_invariants = [iid for iid in canonical_ids if iid not in judge.checked_invariants]
     if missing_invariants:
@@ -179,14 +224,15 @@ class IntersectionRuntime:
             raise ValueError("query must be non-empty")
 
         run_id = stable_run_id(query, nonce)
-        packet = build_packet(self.root, query)
-        recursive_kernel_hash = sha256(
-            json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
-        ).hexdigest()
-        context = load_canonical_context(
+        packet = dict(build_packet(self.root, query))
+        context, context_manifest = load_canonical_context_with_manifest(
             self.root,
             packet["canonical_files_to_retrieve"],
         )
+        packet["canonical_context_manifest"] = list(context_manifest)
+        recursive_kernel_hash = sha256(
+            json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
 
         generator_request = self._request(
             run_id=run_id,
@@ -253,6 +299,7 @@ class IntersectionRuntime:
             "query": query,
             "packet": packet,
             "context_files": list(context),
+            "canonical_context_manifest": list(context_manifest),
             "generator": generator_payload,
             "critics": [_response_mapping(c) for c in critic_responses],
             "judge": _response_mapping(judge_response),
