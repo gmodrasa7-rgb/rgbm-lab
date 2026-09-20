@@ -32,13 +32,16 @@ Repository: `gmodrasa7-rgb/rgbm-lab-improvements`
 - OCP adoption, deployment, anti-ladder-kicking design
 
 현재 정본쌍:
-- 원본1 / Korean Primary: `OCP_v0_13_KO.md`
-- 원본2 / English Secondary: `OCP_v0_13_EN.md`
+- 원본1 / Korean Primary: `OCP_v0_14_KO.md`
+- 원본2 / English Secondary: `OCP_v0_14_EN.md`
 
 현재 OCP state:
 - `state/CLAIM_STATE.json`
 - `state/EXPERIMENT_QUEUE.json`
+- `state/ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`
 - `CANONICAL_INDEX_KO.md` / `CANONICAL_INDEX_EN.md`
+
+주의: `rgbm-lab/research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_*`는 과거 회수자료이며 OCP 정본이 아니다.
 
 ## 3. Funding
 
