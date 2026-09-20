@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+  "artifact_git_blob_sha": "367d299a78a2a0a2fda88782a5564d0f7e11916c",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "동일 자원조건에서 분기보존이 실제 반례 발견과 OOD 교정을 지속적으로 낮추고, 이중채널 구조가 단일채널보다 배포실패를 늘리며, 메타도전 악용을 연구억압 없이 통제할 수 없다면 현재 비폐쇄·분기보존 아키텍처는 축소되거나 폐기되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "branch_lineage_retention",
+    "hold_kill_reconstructability",
+    "integration_yield_under_declared_budget",
+    "branch_preservation",
+    "external_counterexample_discovery",
+    "ood_correction",
+    "deployment_failure"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "단일채널 구조, 강한 가지치기, 제한된 발견공간, 비용중심 압축이 더 나은 교정성을 제공한다는 경쟁가설을 제거하지 않는다. KILL된 분기도 계보와 가정·반증조건을 남겨 재검토 가능하게 한다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "현재 산출물은 정본·승자·평가자가 가설 존재권과 미래 평가함수를 독점하는 것을 명시적으로 금지하고, 평가자 합의 상승과 모델계열 다양성 하락을 폐쇄경보로 둔다.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "이 산출물은 주로 연구 탐색·정본승격 절차를 정의한다. 최하위 보호역할에서도 같은 규칙을 수용할 수 있는지는 메타반증 질문으로 유지되며 별도 실증이 필요하다.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "직접적인 자원·권력 배분 규칙이 아니라 현재 모델과 정본의 인식론적 권한을 제한하는 연구 아키텍처다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_2026-09-20_KO.md",
+    "audits/process_integrity/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
