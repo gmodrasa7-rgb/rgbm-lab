@@ -3,35 +3,45 @@
 
 Status: **ACTIVE NAVIGATION INDEX**
 
-`docs/` is supporting material. A file is not canon, current state, or empirical evidence merely because it is stored here.
+`docs/` contains supporting material. Storage here does not itself establish canon, current state, or empirical evidence.
 
-## D0 — Literature and external cross-checks
-- `LITERATURE_CROSSWALK_*.md`
-- `HISTORICAL_TRANSFER_*.md`
+## Current physical structure
 
-These connect internal theory with external research/history; they are not equivalent to empirical validation of the theory.
+### D0 — Literature and external cross-checks
+Path: `docs/literature/`
+Index: `literature/INDEX_KO.md` / `INDEX_EN.md`
 
-## D1 — Recovery, continuity, preservation
-Includes canonical-memory snapshots, continuation/checkpoint material, conversation recovery, recovered backlogs/leads, cross-chat recovery, and tamper-evident continuity protocols. Recovery material may seed research but cannot automatically override current theory canon.
+### D1 — Recovery, continuity, preservation
+Path: `docs/recovery/`
+Index: `recovery/INDEX_KO.md` / `INDEX_EN.md`
 
-## D2 — Research method, boundaries, operations support
-Examples:
-- `DOMAIN_BOUNDARY_EN.md`
-- `OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md`
-- `REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md`
-- `OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md`
-- `WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md`
-- `ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md`
+### D2 — Research methods, boundaries, operations support
+Path: `docs/methods/`
+Index: `methods/INDEX_KO.md` / `INDEX_EN.md`
 
-## D3 — Historical updates and analysis records
-Dated daily audits, research updates, integrity audits, root-cause reports, and historical hypothesis reservoirs are snapshots of their time.
+### D3 — Historical updates and analysis snapshots
+Path: `docs/history/`
+Index: `history/INDEX_KO.md` / `INDEX_EN.md`
 
-## D4 — Cross-domain historical pointers
+Current judgments should prefer current theory/research/reviews/state over dated snapshots.
+
+### D4 — Cross-domain historical pointers
+Compatibility paths:
 - `CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md`
 - `RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`
 
-These are provenance pointers to KO/EN canon in `gmodrasa7-rgb/funding`, not duplicate funding bodies and not core-research evidence.
+These point to canonical funding artifacts in `gmodrasa7-rgb/funding`.
+
+## Root compatibility pointers
+
+Pre-2026-09-21 `docs/<filename>` paths remain so old links do not break.
+For classified artifacts, those root files are `LEGACY_PATH_POINTER` stubs and the full bodies live in the subdirectories above.
+
+New documents and cross-references should use the classified paths.
 
 ## Links
+
 - repository map: `../RESEARCH_MAP_EN.md`
-- repository boundaries: `../CANONICAL_REPOSITORIES_EN.md`
+- theory: `../theory/INDEX_EN.md`
+- experiments: `../experiments/INDEX_EN.md`
+- canonical repository boundaries: `../CANONICAL_REPOSITORIES_EN.md`
