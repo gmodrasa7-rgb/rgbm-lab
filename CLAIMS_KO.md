@@ -65,29 +65,29 @@
 
 상태: **미결 / 프로젝트 전체 편향 감사에서 기존 C002를 분리함 / 경험적 추가 정보 가치는 미확립**.
 
-## C003 — 재활성 가능한 연속성이 성급한 제거를 능가할 수 있다
+## C003 — 재활성 가능한 연속성은 성급한 제거보다 우월할 수 있다
 
-**주장.** short evaluation window에서 보이지 않는 node-specific non-redundant value가 future environment state에서 드러날 수 있을 때 low-cost reactivatable dormant state가 full active maintenance와 irreversible removal 둘 다를 이기는 non-empty region이 존재할 수 있다.
+**주장.** 짧은 평가 구간에서는 보이지 않던 노드 고유의 비중복 가치가 미래 환경에서 드러날 수 있다면, 저비용의 재활성 가능한 휴면 상태가 완전한 활성 유지와 비가역적 제거 모두보다 나은 비어 있지 않은 조건 영역이 존재할 수 있다.
 
-**경쟁 가설.** current contribution이 낮고 archived output이 거의 모든 future-relevant value를 보존한다면 reactivation capacity는 불필요한 비용이며 removal/static archival이 관련 parameter range에서 dominate해야 한다.
+**경쟁 가설.** 현재 기여가 낮고 보관된 산출물이 미래에 필요한 가치의 거의 전부를 보존한다면, 재활성 가능성을 유지하는 것은 불필요한 비용이다. 이 경우 관련 매개변수 범위에서는 제거 또는 정적 보관이 더 나아야 한다.
 
-**E017 조작화.** `live`, `dormant`, `archive`, `remove` policy가 반복되는 low-probability novelty/regime-shift opportunity를 맞는다. policy마다 maintenance cost와 future shock 때 복구 가능한 live node-specific capability fraction이 다르다. shock probability, horizon, temporal discounting을 sweep한다.
+**E017 조작화.** `live`, `dormant`, `archive`, `remove` 정책이 반복되는 저확률의 신규성 또는 체제 전환 기회를 마주한다. 각 정책은 유지비와 미래 충격 발생 시 복구할 수 있는 살아 있는 노드 고유 능력의 비율이 다르다. 충격 확률, 시간 지평, 시간 할인율을 변화시키며 비교한다.
 
-**Baseline 관측.** universal preservation이 아니라 policy reversal이 나온다. shock rate가 충분히 낮고 horizon이 짧으면 removal, 중간 region은 dormancy, future node-specific value가 충분히 자주 나타나면 full live maintenance가 dominate한다. baseline `p=0.002`에서 30-period window에 novelty event가 전혀 없을 확률은 약 `0.9417`로, short-window non-observation이 long-horizon option value에 약한 evidence일 수 있음을 보여준다.
+**기준선 관측.** 합성 기준선에서는 보편적 보존이 아니라 정책 역전이 나타난다. 충격률이 충분히 낮고 시간 지평이 짧으면 `remove`가 우월하고, 중간 영역에서는 `dormant`가 우월하며, 미래의 노드 고유 가치가 충분히 자주 나타나면 `live` 유지가 우월하다. 기준선 `p=0.002`에서 30기간 관측창에 신규성 사건이 한 번도 발생하지 않을 확률은 약 `0.9417`이다. 이는 짧은 관측창에서 가치가 보이지 않았다는 사실만으로 장기 선택가치가 낮다고 판단하기 어렵다는 점을 보여준다.
 
-**약화**
-- broad/defensible cost-reactivation sweep에서 dormant-dominant region 소멸.
-- static archive가 external task family에서 live-node future performance 거의 전부 재현.
-- calibrated upper bound on future novelty가 relevant horizon에서 preservation/reactivation cost 아래.
-- realistic discounting/security risk/third-party harm가 reactivation capacity를 net-negative로 만듦.
-- adaptive policy가 node continuity 없이 equal/better option preservation.
+**C003을 약화하는 결과**
+- 넓고 방어 가능한 비용·재활성 매개변수 탐색에서 `dormant` 우월 영역이 사라진다.
+- 외부 과제 계열에서 정적 보관만으로 살아 있는 노드의 미래 성능을 거의 전부 재현한다.
+- 미래의 노드 고유 신규성에 대한 보정된 상한이 관련 시간 지평 전반에서 보존·재활성 비용보다 낮다.
+- 현실적인 시간 할인, 보안 위험, 제3자 피해를 반영하면 재활성 가능성의 순가치가 음수가 된다.
+- 적응형 정책이 노드 연속성을 유지하지 않고도 같거나 더 높은 선택가치 보존을 달성한다.
 
-**강화**
-- multiple non-stationary task/model class에서 dormant/reactivatable advantage 유지.
-- live heterogeneous partner가 past-output archive가 systematic하게 놓치는 future-relevant problem/solution 발견.
-- independent replication이 baseline parameter choice에 의존하지 않고 비슷한 policy-frontier topology 회복.
+**C003을 강화하는 결과**
+- 여러 비정상적 과제 계열과 모델 계열에서도 휴면·재활성 정책의 이점이 유지된다.
+- 살아 있는 이질적 파트너가 과거 산출물의 보관본이 체계적으로 놓치는 미래 관련 문제나 해법을 발견한다.
+- 독립 재현에서 기준선 매개변수 선택에 의존하지 않고 비슷한 정책 경계의 형태가 다시 나타난다.
 
-상태: **2026-09-18 bias audit로 NARROWED. 지지 가능한 것은 E017 model class에서 tested dormant/reactivatable policy가 tested live/archive/remove baseline을 이기는 non-empty parameter region이 존재한다는 것뿐. External validity와 node-specific necessity는 미확립.**
+상태: **2026-09-18 편향 감사에서 범위를 축소함. 현재 지지 가능한 주장은 E017 모델 계열에서 시험한 `dormant`/재활성 정책이 시험한 `live`/`archive`/`remove` 기준선보다 우월한 비어 있지 않은 매개변수 영역이 존재한다는 것뿐이다. 외적 타당성과 노드 고유 연속성의 필요성은 아직 확립되지 않았다.**
 
 ## C004 — 지속적인 interaction history가 행동적으로 식별 가능한 developmental node state를 만들 수 있다
 
