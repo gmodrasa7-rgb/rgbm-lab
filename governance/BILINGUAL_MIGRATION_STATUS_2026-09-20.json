@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.5",
+  "schema_version": "1.6",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
   "semantic_parity_verified_pairs": 3,
-  "semantic_parity_verified_sections": 2,
+  "semantic_parity_verified_sections": 3,
   "verified_pairs": [
     {
       "ko": "runtime/README_KO.md",
@@ -65,6 +65,30 @@
         "outside-option value"
       ],
       "source_commit": "1a52fa0ed7207c06139a337924543f5d8a403295"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C002b",
+      "en": "CLAIMS_EN.md#C002b",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E002/E003",
+        "E025"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 6,
+        "strengthen_conditions": 4
+      },
+      "preserved_concepts": [
+        "practical exit",
+        "autonomy",
+        "power reversal",
+        "outside-option degradation",
+        "evaluator capture",
+        "empirical incremental value unestablished"
+      ],
+      "source_commit": "c296c1b45398a9b62f883de2f8d6977afdd1c038"
     }
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
