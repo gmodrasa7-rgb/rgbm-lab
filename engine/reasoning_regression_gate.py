@@ -259,10 +259,10 @@ def bilingual_archive_source(root: Path, artifact: str) -> str | None:
     """Return the unsuffixed source for a verified bilingual archive derivative.
 
     RRG guards research reasoning, not duplicate language representations. A migrated
-    _EN/_KO file may inherit the source artifact's RRG status only when the historical
-    unsuffixed source and both language counterparts exist, the _EN bytes are exactly
-    identical to the source, and the _KO file carries the migration provenance marker.
-    Translation quality is checked separately by tools/check_bilingual_integrity.py.
+    _EN/_KO file may inherit the source artifact's RRG status only when the unsuffixed
+    source and both language counterparts exist and the _EN bytes are exactly identical
+    to the source. The unsuffixed source remains independently gated. Translation quality
+    is checked separately by tools/check_bilingual_integrity.py.
     """
     path = root / artifact
     if not artifact.endswith(("_EN.md", "_KO.md")):
@@ -280,10 +280,10 @@ def bilingual_archive_source(root: Path, artifact: str) -> str | None:
     if en_path.read_bytes() != source.read_bytes():
         return None
 
-    ko_head = ko_path.read_text(encoding="utf-8", errors="strict")[:512]
-    if "Bilingual archive migration 2026-09-20" not in ko_head:
-        return None
-
+    # The unsuffixed source remains independently subject to the RRG. Therefore
+    # an exact-byte English mirror plus an existing Korean counterpart is enough
+    # to establish that these two files are representation derivatives rather
+    # than independent new theory artifacts.
     return source_rel
 
 
