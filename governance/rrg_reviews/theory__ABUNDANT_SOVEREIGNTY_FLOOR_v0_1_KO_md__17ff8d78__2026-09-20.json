@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+  "artifact_git_blob_sha": "17ff8d78e190e2beff12aca45de7868713105e4b",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "풍요형 역량 바닥이 지속 가능한 생산·적응 능력을 약화해 장기적으로 모두의 바닥을 낮추거나, 보호자원·보호대상 분류 게이트 자체가 중앙 권력의 새로운 포획수단이 되거나, 더 낮은 비용의 바닥이 동일한 실질적 독립성과 회복을 제공한다면 현재 ASF 가설은 축소되거나 폐기되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "protected_agent_classification_criteria",
+    "classification_evidence_and_appeal_path",
+    "capability_floor_dimensions",
+    "practical_exit",
+    "recovery",
+    "infrastructure_contestability"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "더 낮은 역량 바닥, 집중형 보안 제공, 희소성 우선 배분, 포획·무임승차·적응저하 경쟁가설을 제거하지 않는다. 현재 수정은 보호대상 인정/분류 게이트 포획 가능성을 새 반례 축으로 추가하고 독립감사·이의제기 경로를 요구한다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "현재 검토는 ASF를 집행하거나 보호대상을 분류할 권한을 검토자에게 부여하지 않는다. 오히려 지배적 평가자가 보호대상 인정 게이트를 포획할 가능성을 명시적 실패경로로 유지한다.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "현재 문서는 최약노드 불변성을 명시하고 지능·생산성·지위·설득능력 저하만으로 보호를 제거하지 못하게 한다. 위험에 따른 비례적 제한도 회복·검토·재진입을 자동 삭제하지 않도록 제한한다.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "설계자·수혜자를 가장 낮은 역량·지위·생산성의 보호대상 위치로 옮겨 재검사하는 규칙과, 희소성 부담 규칙 자체도 권력역전을 통과해야 한다는 조건이 명시되어 있다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md",
+    "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
