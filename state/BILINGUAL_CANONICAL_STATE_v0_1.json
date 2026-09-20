@@ -1,0 +1,129 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-09-20",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "branch": "research/anti-closure-dual-channel-20260920",
+  "rule": {
+    "original_1": "ko",
+    "original_2": "en",
+    "conflict_authority": "ko",
+    "human_readable_canon_requires_pair": true,
+    "machine_artifacts_language_neutral": true,
+    "preserve_historical_provenance": true
+  },
+  "verified_pairs": [
+    {
+      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md",
+      "en": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+      "en": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+      "en": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+      "en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+      "en": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+      "en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+      "en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md",
+      "en": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+      "en": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md",
+      "en": "runtime/CHATGPT_MEMORY_KERNEL_EN_v0_2.md",
+      "status": "present"
+    },
+    {
+      "ko": "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
+      "en": "runtime/SESSION_BOOTSTRAP_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
+      "en": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+      "en": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+      "en": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md",
+      "en": "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
+      "en": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md",
+      "en": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+      "en": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md",
+      "en": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_EN.md",
+      "status": "present"
+    },
+    {
+      "ko": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md",
+      "en": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_EN.md",
+      "status": "present"
+    }
+  ],
+  "result": {
+    "verified_pair_count": 21,
+    "missing_ko": 0,
+    "missing_en": 0,
+    "status": "PASS"
+  },
+  "audit_ko": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
+  "audit_en": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md"
+}

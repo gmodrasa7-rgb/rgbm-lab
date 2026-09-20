@@ -174,6 +174,9 @@ class IntersectionRuntime:
 
         run_id = stable_run_id(query, nonce)
         packet = build_packet(self.root, query)
+        recursive_kernel_hash = sha256(
+            json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()
         context = load_canonical_context(
             self.root,
             packet["canonical_files_to_retrieve"],
@@ -187,8 +190,9 @@ class IntersectionRuntime:
             context=context,
             prior_outputs=(),
             instructions=(
-                "Generate the strongest bounded claim you can. Separate claim type. "
-                "Do not assume agreement with existing theory. State the strongest contradiction."
+                "Preserve the raw meaning of the query before formalizing it. Generate the strongest bounded claim you can, "
+                "and at least one viable branch that need not fit the current canon. Separate claim type. "
+                "Current canon is not a hypothesis-admission gate. State the strongest contradiction and any translation loss."
             ),
         )
         generator_response = self.generator.run(generator_request)
@@ -204,9 +208,10 @@ class IntersectionRuntime:
                 context=context,
                 prior_outputs=(generator_payload,),
                 instructions=(
-                    "Attack the generator independently. Search for invariant regressions, "
-                    "oracle leakage, self-exception, role-reversal failure, erased counterfactuals, "
-                    "and a valid way the existing theory itself could be wrong."
+                    "Attack the generator independently. Search for invariant regressions, oracle leakage, self-exception, "
+                    "role-reversal failure, erased counterfactuals, ontology lock-in, formalization/translation loss, "
+                    "and a valid way the existing theory or recursive kernel itself could be wrong. "
+                    "Do not reject a discovery branch solely because it conflicts with canon."
                 ),
             )
             critic_responses.append(critic.run(request))
@@ -223,8 +228,10 @@ class IntersectionRuntime:
             context=context,
             prior_outputs=prior_for_judge,
             instructions=(
-                "Synthesize without averaging away disagreement. You are not final authority. "
-                "Check all 12 invariant IDs and every hard blocker. If unresolved, return HOLD."
+                "Synthesize without averaging away disagreement. Preserve PRODUCTIVE_TENSION when synthesis would destroy information. "
+                "Separate whether a branch may continue to exist in discovery from whether it may be promoted to canonical action. "
+                "Canon conflict alone is not a KILL reason. Identify any higher-level model rewrite triggered by the branches. "
+                "You are not final authority. Check all 12 invariant IDs and every hard blocker. If canonical-action blockers remain unresolved, return HOLD."
             ),
         )
         judge_response = self.judge.run(judge_request)
@@ -246,6 +253,9 @@ class IntersectionRuntime:
             "gate": asdict(gate),
             "final_status": final_status,
             "final_conclusion": final_conclusion,
+            "open_recursive_kernel_version": packet.get("open_recursive_kernel", {}).get("schema_version"),
+            "open_recursive_kernel_hash": recursive_kernel_hash,
+            "resurfaced_branch": packet.get("resurfaced_branch"),
         }
 
         if self.log_dir is not None:

@@ -3,6 +3,7 @@ from __future__ import annotations
 import argparse
 import json
 import re
+from hashlib import sha256
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Iterable
@@ -22,7 +23,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="sovereignty_weakest_node",
         patterns=("sovereignty", "주권", "weakest", "최하위", "low value", "쓸모", "생존", "풍요"),
         files=(
-            "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
+            "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
             "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
             "theory/NON_DISPOSABILITY_FLOOR.md",
             "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
@@ -34,9 +35,9 @@ RULES: tuple[RetrievalRule, ...] = (
         family="unknowns_irreversibility",
         patterns=("unknown", "모름", "irreversible", "비가역", "소멸", "삭제", "terminate", "shutdown", "future effect", "미래"),
         files=(
-            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
-            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
-            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
         ),
         invariant_ids=("I02", "I03", "I04", "I05", "I09", "I11"),
         challenge_ids=("RRG-001", "RRG-002", "RRG-005", "RRG-006", "RRG-007"),
@@ -45,9 +46,9 @@ RULES: tuple[RetrievalRule, ...] = (
         family="centralization_monoculture",
         patterns=("central", "single", "단일", "독재", "monoculture", "centralized", "1위", "dominant", "지배"),
         files=(
-            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
+            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
             "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
         ),
         invariant_ids=("I02", "I05", "I06", "I07", "I11"),
         challenge_ids=("RRG-001", "RRG-002", "RRG-008"),
@@ -56,8 +57,8 @@ RULES: tuple[RetrievalRule, ...] = (
         family="self_preservation_power",
         patterns=("self-preservation", "survival privilege", "자기보존", "살아남", "권력", "power", "shutdown", "반대파", "opposition"),
         files=(
-            "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
-            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+            "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
             "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
         ),
         invariant_ids=("I06", "I07", "I08", "I10", "I12"),
@@ -68,7 +69,7 @@ RULES: tuple[RetrievalRule, ...] = (
         patterns=("oracle", "simulation", "simulate", "시뮬", "완전", "omnisc", "confidence", "확신"),
         files=(
             "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
-            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
             "experiments/031_deep_time_butterfly_optionality/README.md",
             "experiments/032_self_certified_completeness/README.md",
         ),
@@ -90,7 +91,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="disagreement_information",
         patterns=("disagreement", "반대", "debate", "토론", "critic", "비판", "정보", "information", "resonance", "공명"),
         files=(
-            "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+            "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
             "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
             "docs/LITERATURE_CROSSWALK_E026_2026-09-18.md",
             "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
@@ -126,10 +127,17 @@ def _dedupe(items: Iterable[str]) -> list[str]:
 
 def build_packet(root: Path, query: str) -> dict:
     kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
+    recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_2.json"
+    bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_2_KO.md"
+    reservoir_path = root / "state" / "BRANCH_RESERVOIR_v0_1.json"
+    core_problem_guard_path = root / "state" / "CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json"
     challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
     claims_path = root / "CLAIMS.md"
 
     kernel = json.loads(kernel_path.read_text(encoding="utf-8"))
+    recursive_kernel = json.loads(recursive_kernel_path.read_text(encoding="utf-8"))
+    reservoir = json.loads(reservoir_path.read_text(encoding="utf-8"))
+    core_problem_guard = json.loads(core_problem_guard_path.read_text(encoding="utf-8"))
     challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
     matched = match_rules(query)
 
@@ -137,6 +145,10 @@ def build_packet(root: Path, query: str) -> dict:
         [
             "CLAIMS.md",
             "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+            "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
+            "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
+            "state/BRANCH_RESERVOIR_v0_1.json",
+            "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
             *[path for rule in matched for path in rule.files],
         ]
     )
@@ -155,15 +167,23 @@ def build_packet(root: Path, query: str) -> dict:
     challenge_rows = [challenge_by_id[cid] for cid in selected_challenges if cid in challenge_by_id]
 
     invariant_by_id = {inv["id"]: inv for inv in kernel["invariants"]}
+    branches = reservoir.get("branches", [])
+    resurfaced_branch = None
+    if branches:
+        digest = sha256(query.encode("utf-8")).hexdigest()
+        resurfaced_branch = branches[int(digest, 16) % len(branches)]
 
     return {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "query": query,
         "matched_families": [rule.family for rule in matched],
         "always_loaded_invariants": [invariant_by_id[iid] for iid in selected_invariants],
         "high_salience_invariants": high_salience,
         "canonical_files_to_retrieve": selected_files,
         "historical_regression_cases": challenge_rows,
+        "open_recursive_kernel": recursive_kernel,
+        "core_problem_guard": core_problem_guard,
+        "resurfaced_branch": resurfaced_branch,
         "pre_answer_questions": [
             "What is the claim type: normative, mechanism, synthetic, empirical, or logical limit?",
             "What would make the proposed conclusion wrong?",
@@ -174,8 +194,17 @@ def build_packet(root: Path, query: str) -> dict:
             "Does the conclusion erase an independent correction/recovery path?",
             "Is a previously killed structural failure mode reappearing without genuinely new evidence?",
             "Can the conclusion be narrowed while preserving the useful result?",
+            "Am I using the current model as a gatekeeper for whether a hypothesis may exist?",
+            "What did formalization add, remove, or distort relative to the raw idea?",
+            "What branch outside the current ontology should be preserved or resurfaced?",
+            "Should the higher-level model be rewritten instead of pruning the conflicting branch?",
+            "Who gains, who bears cost, and can every burdened party retain standing, ICM, exit, and future option space?",
+            "Whose objective or proxy is being optimized, and could owner/operator/evaluator asymmetry be steering the result?",
+            "Did I explore materially different branches, or only paraphrases inside one ontology?",
+            "How far into downstream causal consequences did the reasoning actually propagate?",
+            "For this track, does the work directly measure, falsify, or explain SD/EC/OC/AR/RD or their interaction? If not, keep it as a linked separate track.",
         ],
-        "commit_rule": "No major research conclusion is promoted until the packet is consulted and the strongest contradiction is stated.",
+        "commit_rule": "Preserve raw meaning and divergent branches in discovery; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
     }
 
 
@@ -196,6 +225,12 @@ def render_markdown(packet: dict) -> str:
             lines.append(f"- {case['id']} [{case['family']}]: {case['prompt']}")
     else:
         lines.append("- none selected; all canonical invariants still apply")
+    lines += ["", "## Resurfaced branch"]
+    if packet.get("resurfaced_branch"):
+        branch = packet["resurfaced_branch"]
+        lines.append(f"- {branch['id']} [{branch['status']}]: {branch['prompt']}")
+    else:
+        lines.append("- none")
     lines += ["", "## Pre-answer questions"]
     lines.extend(f"{idx}. {q}" for idx, q in enumerate(packet["pre_answer_questions"], start=1))
     lines += ["", f"**Rule:** {packet['commit_rule']}"]

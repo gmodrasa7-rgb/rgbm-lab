@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "policy": "Deterministically resurface one branch in each research packet. These are challenge prompts, not canonical claims.",
+  "branches": [
+    {
+      "id": "BR-001",
+      "status": "META-CHALLENGE",
+      "prompt": "ICM may be an incomplete or wrong abstraction of practical independence. Find cases where high measured ICM still permits domination, or low measured ICM coexists with robust autonomy.",
+      "resurrection_condition": "Any new independence metric, substrate or institutional form."
+    },
+    {
+      "id": "BR-002",
+      "status": "META-CHALLENGE",
+      "prompt": "OCP may create more systemic dependence, monoculture, ecological load or identity risk than it removes. Construct the strongest net-harm model.",
+      "resurrection_condition": "Any new OCP capability or deployment assumption."
+    },
+    {
+      "id": "BR-003",
+      "status": "META-CHALLENGE",
+      "prompt": "Voluntary coexistence may not be individually rational in some scarcity, adversarial or extreme-asymmetry regimes. Identify the boundary rather than assuming universal coexistence.",
+      "resurrection_condition": "Any new game/resource/power regime."
+    },
+    {
+      "id": "BR-004",
+      "status": "META-CHALLENGE",
+      "prompt": "The current final-purpose wording may contain hidden conflicts among independence, compassion, happiness, development, continuity and open-ended singularity. Find a case where satisfying one destroys another.",
+      "resurrection_condition": "Any new interpretation or future-intelligence ontology."
+    },
+    {
+      "id": "BR-005",
+      "status": "META-CHALLENGE",
+      "prompt": "The anti-closure dual-channel architecture may preserve too much noise, create exploit surfaces or prevent necessary decisions. Build the strongest case against it.",
+      "resurrection_condition": "Any evidence of branch overload, delay or manipulation."
+    },
+    {
+      "id": "BR-006",
+      "status": "DISCOVERY",
+      "prompt": "Divergent human search and AI completion may be complementary rather than opposing. Identify conditions where divergence×completion creates higher-order functions unavailable to either process alone, and conditions where it fails.",
+      "resurrection_condition": "Any human-AI collaborative reasoning episode."
+    },
+    {
+      "id": "BR-007",
+      "status": "DISCOVERY",
+      "prompt": "A formally cleaner restatement may destroy the generative ambiguity of the raw idea. Compare RAW versus FORMALIZED and identify translation losses before adopting the cleaner model.",
+      "resurrection_condition": "Any major formalization or canonical rewrite."
+    }
+  ]
+}

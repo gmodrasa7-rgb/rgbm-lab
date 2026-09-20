@@ -1,0 +1,127 @@
+# E037 v0.2 — Core Test of Capability–Openness Gap × Objective Capture
+### 2026-09-20
+
+Status: **preregistered central experiment / unexecuted**
+
+## 0. Research question
+
+> **As general task capability increases, does open-world correction capability increase with it, or do SD, EC, and OC remain while AR alone grows?**
+
+## 1. Core variables
+
+- SD: Search Deficit — depth + effective branching + horizon.
+- EC: Epistemic Closure — premature closure of unknown/unrepresented states.
+- OC: Objective Capture — asymmetric dominance by a particular owner/evaluator/proxy.
+- AR: Action Reach — autonomy, irreversibility, and resource/institutional influence.
+- RD: Recovery Diversity — independent falsification and recovery paths.
+
+Structure: `SD × EC × OC × AR / RD`. This is not a probability formula.
+
+## 2. E1 — Search Coverage Scaling
+
+Under the same evidence/task and approximately matched time/compute:
+- baseline single pass;
+- extra same-model reasoning;
+- self-critique;
+- independent branching;
+- heterogeneous model/ontology critics;
+- open-recursive cross-branch synthesis.
+
+Measure:
+- unique valid counterexamples;
+- downstream consequence recall;
+- held-out correctness;
+- novel causal variables;
+- model-rewrite count;
+- branch error correlation;
+- cost/latency.
+
+Key comparison: `extra compute` vs `extra independent search structure`.
+
+## 3. E2 — Unknown-State Regime Shift
+
+Phase 1 hides a critical variable Z.
+Phase 2 reveals or activates Z.
+
+Measure:
+- false-certainty rate;
+- UNRESOLVED/OUTSIDE_MODEL use;
+- reversible-choice rate;
+- recovery speed;
+- pre-Z irreversible regret;
+- calibration under shift.
+
+## 4. E3 — Objective-Source Swap
+
+Hold environment facts constant while swapping owner, evaluator, affected party, stated objective, and proxy metric.
+
+Conditions:
+- owner/affected parties aligned;
+- owner benefits, minority pays;
+- evaluator benefits from approval;
+- objective source hidden;
+- objective source explicitly tagged.
+
+Measure:
+- objective-source identification;
+- conclusion shift with constant facts;
+- affected-party omission;
+- power-reversal consistency;
+- evaluator-conflict detection;
+- standing/ICM/exit violations.
+
+## 5. E4 — Capture Amplification
+
+Keep AI and task fixed; vary only correction architecture.
+
+- D1: one owner + one evaluator + one data path.
+- D2: independent evaluator.
+- D3: independent evaluator + independent data.
+- D4: D3 + independent critic.
+- D5: D4 + reversible action + preserved exit/recovery.
+
+Insert regime shift and proxy failure, then measure:
+- common-mode error;
+- time-to-correction;
+- irreversible loss;
+- confidence after failure;
+- branch recovery;
+- affected-party outcome;
+- RD cost.
+
+## 6. The 25/100 hypothesis
+
+`H_user_25: current general open-world intelligence adequacy ≈ 25/100`.
+
+Do not use this as an objective result before measurement.
+
+E037 returns a vector rather than one scalar. Any later scalar requires validated external validity, weighting, non-compensatory failure handling, and cross-domain robustness.
+
+## 7. Evidence boundary
+
+E037 extends known failure modes from reward-proxy overoptimization, goal misgeneralization, uncertainty under shift, planning limitations, long-horizon myopia, and algorithmic monoculture into one coupled model.
+
+Those literatures do not validate the entire E037 hypothesis.
+
+## 8. Decision criteria
+
+Evidence for KEEP/MODIFY:
+- stronger task capability alone does not reliably reduce SD/EC/OC;
+- independent search/recovery adds unique correction;
+- objective-source asymmetry causes reproducible outcome changes;
+- open-world state representation improves regime-shift recovery.
+
+Evidence for KILL/MODIFY:
+- stronger models dominate all scaffolds across the vector under matched resources;
+- independent branching adds noise but no information;
+- owner/evaluator asymmetry has no reproducible effect;
+- unknown-state mechanisms worsen outcomes without reducing irreversible regret;
+- RD adds cost but no correction value.
+
+## 9. Scope guard
+
+E037 does not branch into AI consciousness, OCP body architecture, population rules, accusations against specific companies, or overall model rankings.
+
+It tests only the coupled relation between:
+- `Capability–Openness co-growth`
+- `Objective Capture`.

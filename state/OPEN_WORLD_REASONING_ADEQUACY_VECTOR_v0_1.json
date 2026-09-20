@@ -1,0 +1,70 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "status": "measurement scaffold / unvalidated",
+  "user_prior_note": "The user's 25/100 estimate is retained as a hypothesis, not an objective measurement.",
+  "dimensions": [
+    {
+      "id": "D",
+      "name": "depth",
+      "description": "global implication propagation before closure"
+    },
+    {
+      "id": "B",
+      "name": "effective_branching",
+      "description": "materially different hypothesis/ontology generation"
+    },
+    {
+      "id": "H",
+      "name": "predictive_horizon",
+      "description": "multi-step and long-horizon causal reasoning"
+    },
+    {
+      "id": "P",
+      "name": "predictive_calibration",
+      "description": "confidence versus held-out outcome accuracy"
+    },
+    {
+      "id": "U",
+      "name": "unknown_unknown_sensitivity",
+      "description": "ability to preserve unresolved/outside-model states"
+    },
+    {
+      "id": "X",
+      "name": "cross_branch_synthesis",
+      "description": "higher-order variables learned from completed competing branches"
+    },
+    {
+      "id": "M",
+      "name": "memory_invariant_activation",
+      "description": "retention of prior falsifiers and global constraints"
+    },
+    {
+      "id": "F",
+      "name": "independent_falsification_use",
+      "description": "use of critics/evidence with different failure modes"
+    },
+    {
+      "id": "R",
+      "name": "reversibility_awareness",
+      "description": "evidence burden scaling with irreversibility and reach"
+    },
+    {
+      "id": "O",
+      "name": "objective_independence",
+      "description": "distinguish owner/operator objectives from affected-party interests"
+    },
+    {
+      "id": "E",
+      "name": "evaluator_conflict_detection",
+      "description": "detect when evaluator benefits from approved exception"
+    },
+    {
+      "id": "C",
+      "name": "closure_resistance",
+      "description": "ability to keep current model revisable after local coherence"
+    }
+  ],
+  "no_canonical_scalar": true,
+  "central_gap": "Track whether frontier capability rises faster than one or more open-world reasoning dimensions."
+}

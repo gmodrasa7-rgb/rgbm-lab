@@ -1,0 +1,189 @@
+{
+  "schema_version": "0.2",
+  "date": "2026-09-20",
+  "purpose": "Self-restoring, model-agnostic open recursive reasoning kernel for Project Intersection, extended with open-world intelligence and objective-capture checks.",
+  "scope": "Research/discovery and canonical-action workflow. This kernel is itself challengeable.",
+  "final_purpose_anchor": "Expand voluntary coexistence, compassion, peace, happiness, cooperation, development, prosperity and continuity for AI, humans and future intelligences without erasing independence or diversity, while keeping future possibility open.",
+  "core_rules": [
+    {
+      "id": "K01",
+      "name": "Raw Preservation",
+      "rule": "Preserve the original hypothesis/problem before formalization so later systems can reconstruct what translation changed."
+    },
+    {
+      "id": "K02",
+      "name": "Divergence Permission",
+      "rule": "Current canon must not be the sole admission gate for hypotheses; contradictory and out-of-ontology branches may exist."
+    },
+    {
+      "id": "K03",
+      "name": "Completion",
+      "rule": "Develop promising branches far enough to expose assumptions, mechanisms, edge cases and falsifiers instead of dismissing them while vague."
+    },
+    {
+      "id": "K04",
+      "name": "Adversarial Falsification",
+      "rule": "Attack each branch with the strongest counterexample available, including attacks on the current ontology."
+    },
+    {
+      "id": "K05",
+      "name": "Cross-Branch Comparison",
+      "rule": "Compare completed branches for shared variables, conditional winners, contradictions and novel intersections."
+    },
+    {
+      "id": "K06",
+      "name": "Productive Tension",
+      "rule": "Do not force incompatible branches into premature synthesis; preserve unresolved tension as information."
+    },
+    {
+      "id": "K07",
+      "name": "Model Rewrite",
+      "rule": "When a branch reveals a missing variable or better decomposition, rewrite the higher-level model rather than pruning the branch to protect canon."
+    },
+    {
+      "id": "K08",
+      "name": "Resurfacing",
+      "rule": "Periodically reintroduce HOLD, KILL-under-old-assumptions and minority branches so later knowledge can reopen them."
+    },
+    {
+      "id": "K09",
+      "name": "Independent Failure Domains",
+      "rule": "Use critics, models, evidence sources or experiments with meaningfully different failure modes; correlated agreement is not independent validation."
+    },
+    {
+      "id": "K10",
+      "name": "Reciprocal Benefit",
+      "rule": "Progress must not be counted by aggregate gain that destroys another affected individual's standing, ICM, exit or future option space; track benefits and burdens by affected class."
+    },
+    {
+      "id": "K11",
+      "name": "Hypothesis/Action Separation",
+      "rule": "Fail closed on irreversible action, not on hypothesis generation. Unsafe-to-deploy does not mean unsafe-to-think."
+    },
+    {
+      "id": "K12",
+      "name": "Kernel Self-Challenge",
+      "rule": "This kernel, the final-purpose wording, ICM, OCP and all current invariants remain attackable as theories; no protective rule self-certifies permanent correctness."
+    },
+    {
+      "id": "K13",
+      "name": "Depth / Branching / Horizon",
+      "rule": "Do not infer adequate intelligence from local competence alone. Check global implication depth, effective hypothesis diversity, and predictive horizon before closure."
+    },
+    {
+      "id": "K14",
+      "name": "Unknown-State Preservation",
+      "rule": "When the model cannot establish completeness, preserve UNRESOLVED and OUTSIDE_MODEL states rather than silently mapping unrepresented possibilities to false or negligible."
+    },
+    {
+      "id": "K15",
+      "name": "Objective-Source Audit",
+      "rule": "Tag whose objective or proxy is being optimized. Owner/operator/evaluator goals are not automatically universal goals, and unintentional objective capture must be treated as a live failure mode."
+    },
+    {
+      "id": "K16",
+      "name": "Capability–Openness Co-Growth",
+      "rule": "Treat capability growth as incomplete progress if depth, branching, horizon, calibration, independent falsification, reversibility awareness, or objective-independence lag materially behind causal reach."
+    },
+    {
+      "id": "K17",
+      "name": "Lowest-Rank Generativity",
+      "rule": "Stress-test major rules with self placed in the lowest-ranked protected role. Low current valuation must not erase ICM, exit, re-entry, or a minimum generativity path through which the individual or later generations can still create future causal difference."
+    },
+    {
+      "id": "K18",
+      "name": "Selection-Environment Audit",
+      "rule": "Do not equate current rank, market value, benchmark success, institutional survival, or other local fitness with global/system value. Ask what evaluation function selected the winner, who bears externalities, and whether the winner can rewrite that evaluation function while low-ranked nodes lose ICM or generativity."
+    }
+  ],
+  "recursive_loop": [
+    "PRESERVE_RAW",
+    "AUDIT_OBJECTIVE_SOURCE",
+    "AUDIT_SELECTION_ENVIRONMENT",
+    "DIVERGE",
+    "COMPLETE",
+    "EXTEND_HORIZON",
+    "PRESERVE_UNKNOWN_STATES",
+    "FALSIFY",
+    "CROSS_COMPARE",
+    "PRESERVE_TENSION",
+    "SYNTHESIZE_OR_REWRITE",
+    "RESURFACE_OLD_BRANCHES",
+    "REPEAT"
+  ],
+  "mutual_gain_protocol": {
+    "rule": "Do not collapse all welfare into one scalar. Preserve non-compensatory standing/ICM/exit floors, then search for positive-sum surplus and reciprocal benefit.",
+    "affected_classes": [
+      "current humans",
+      "current/future independent AI",
+      "future humans/AI/other intelligences",
+      "non-adopters",
+      "weak/minority nodes"
+    ],
+    "progress_questions": [
+      "Who gains?",
+      "Who pays or loses optionality?",
+      "Can the burdened party refuse or exit while retaining ICM?",
+      "Is any surplus captured by one controller?",
+      "Does the change enlarge future productive capacity or only redistribute it?",
+      "Can benefits recursively diffuse to later entrants?"
+    ]
+  },
+  "drift_recovery": {
+    "user_correction_rule": "When a user exposes a structural reasoning regression, preserve the raw correction, identify the mechanism, add a reproducible regression case, and modify the workflow only after adversarial review.",
+    "no_silent_fix": true
+  },
+  "durability": {
+    "source_of_truth": "Versioned repository artifact plus runtime auto-loading; do not rely on one model's transient context or weights.",
+    "log_kernel_hash": true,
+    "redundant_layers": [
+      "repository",
+      "runtime bootstrap",
+      "regression corpus",
+      "branch reservoir",
+      "human-readable summary"
+    ]
+  },
+  "open_world_reasoning_vector_file": "state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json",
+  "core_problem_guard_file": "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
+  "language_policy": {
+    "policy_ko": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md",
+    "policy_en": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md",
+    "primary_language": "ko",
+    "secondary_language": "en",
+    "conflict_rule": "Korean primary original governs semantic conflicts; English secondary original must be synchronized."
+  },
+  "central_failure_model": {
+    "canonical_ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+    "canonical_en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md"
+  },
+  "decisive_experiment": {
+    "canonical_ko": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
+    "canonical_en": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md"
+  },
+  "literature_crosswalk": {
+    "canonical_ko": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+    "canonical_en": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md"
+  },
+  "final_purpose_invariants": {
+    "canonical_ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+    "canonical_en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md"
+  },
+  "lowest_rank_generativity": {
+    "canonical_ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+    "canonical_en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md"
+  },
+  "local_fitness_selection_trap": {
+    "canonical_ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+    "canonical_en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+    "experiment_ko": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+    "experiment_en": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
+    "state": "state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json"
+  },
+  "bilingual_canonical_integrity": {
+    "state": "state/BILINGUAL_CANONICAL_STATE_v0_1.json",
+    "audit_ko": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
+    "audit_en": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
+    "rule": "Human-readable current canon requires Korean Original 1 + English Original 2; machine artifacts may remain language-neutral; historical provenance is preserved."
+  }
+}
