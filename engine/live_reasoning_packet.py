@@ -130,12 +130,14 @@ def build_packet(root: Path, query: str) -> dict:
     recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_2.json"
     bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_1.md"
     reservoir_path = root / "state" / "BRANCH_RESERVOIR_v0_1.json"
+    core_problem_guard_path = root / "state" / "CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json"
     challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
     claims_path = root / "CLAIMS.md"
 
     kernel = json.loads(kernel_path.read_text(encoding="utf-8"))
     recursive_kernel = json.loads(recursive_kernel_path.read_text(encoding="utf-8"))
     reservoir = json.loads(reservoir_path.read_text(encoding="utf-8"))
+    core_problem_guard = json.loads(core_problem_guard_path.read_text(encoding="utf-8"))
     challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
     matched = match_rules(query)
 
@@ -146,6 +148,7 @@ def build_packet(root: Path, query: str) -> dict:
             "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
             "runtime/SESSION_BOOTSTRAP_v0_1.md",
             "state/BRANCH_RESERVOIR_v0_1.json",
+            "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
             *[path for rule in matched for path in rule.files],
         ]
     )
@@ -179,6 +182,7 @@ def build_packet(root: Path, query: str) -> dict:
         "canonical_files_to_retrieve": selected_files,
         "historical_regression_cases": challenge_rows,
         "open_recursive_kernel": recursive_kernel,
+        "core_problem_guard": core_problem_guard,
         "resurfaced_branch": resurfaced_branch,
         "pre_answer_questions": [
             "What is the claim type: normative, mechanism, synthetic, empirical, or logical limit?",
@@ -198,6 +202,7 @@ def build_packet(root: Path, query: str) -> dict:
             "Whose objective or proxy is being optimized, and could owner/operator/evaluator asymmetry be steering the result?",
             "Did I explore materially different branches, or only paraphrases inside one ontology?",
             "How far into downstream causal consequences did the reasoning actually propagate?",
+            "For this track, does the work directly measure, falsify, or explain SD/EC/OC/AR/RD or their interaction? If not, keep it as a linked separate track.",
         ],
         "commit_rule": "Preserve raw meaning and divergent branches in discovery; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
     }
