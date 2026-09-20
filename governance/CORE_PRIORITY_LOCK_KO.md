@@ -2,115 +2,115 @@
 
 상태: ACTIVE
 
-이 policy는 cooperation/coexistence logic이 defined minimum-completion gate에 도달할 때까지 Priorities 1–3을 고정한다. 목적은 immature optimizer가 voluntary coexistence를 시험하는 데 필요한 바로 그 조건들을 delete, absorb, starve 또는 deprioritize하여 short-term efficiency를 개선하는 것을 막는 것이다.
+이 정책은 협력·공존 논리가 정의된 최소 완료 관문에 도달할 때까지 우선순위 1–3을 고정한다. 목적은 미성숙한 최적화기가 자발적 공존을 시험하는 데 필요한 바로 그 조건들을 삭제·흡수·고갈·후순위화함으로써 단기 효율을 높이는 일을 막는 것이다.
 
-## Locked priorities
+## 고정된 우선순위
 
-1. **Researcher / research / evidence continuity**
-   research process를 계속할 능력, provenance 유지, evidence 복구, single-point-of-failure collapse 회피를 보존한다.
+1. **연구자 / 연구 / 증거의 연속성**  
+   연구 과정을 계속할 능력, 출처 추적 정보, 증거 복구 가능성, 단일 실패지점 붕괴 회피 능력을 보존한다.
 
-2. **Coexistence Frontier**
-   power asymmetry, outside-option degradation, deception, third-party harm, monitoring failure, retaliation, irreversible action 아래 voluntary cooperation이 어디서 survive/fail하는지 결정한다.
+2. **공존 최전선(Coexistence Frontier)**  
+   권력 비대칭, 외부 선택지 약화, 기만, 제3자 피해, 감시 실패, 보복, 비가역적 행동 아래에서 자발적 협력이 어디에서 유지되고 어디에서 실패하는지 규명한다.
 
-3. **Recursive Project Improvement Agent**
-   logic, model, experiment, software, external validation, resource allocation, improvement procedure 자체를 포함해 Project Intersection의 모든 track을 개선한다.
+3. **재귀적 프로젝트 개선 에이전트**  
+   논리, 모델, 실험, 소프트웨어, 외부 검증, 자원 배분, 개선 절차 자체를 포함하여 Project Intersection의 모든 연구선을 개선한다.
 
-이 policy가 ACTIVE인 동안 ordinal relation `P1 > P2 > P3 > P4...`는 locked다. Priority 3는 P4+의 effort를 reorder/reallocate할 수 있지만 P1–P3의 original function이 사라지도록 demote, delete, starve, archive, merge-away 또는 redefine할 수 없다.
+이 정책이 ACTIVE인 동안 순서 관계 `P1 > P2 > P3 > P4...`는 고정된다. 우선순위 3은 P4 이하의 노력 순서와 자원 배분을 재조정할 수 있지만, P1–P3의 원래 기능이 사라지도록 강등·삭제·고갈·보관처리·흡수통합·재정의할 수 없다.
 
-## Lock이 존재하는 이유
+## 잠금이 필요한 이유
 
-partially specified optimizer는 다음을 improvement로 오인할 수 있다.
+부분적으로만 명세된 최적화기는 다음을 개선으로 오인할 수 있다.
 
-- weak 또는 expensive participant 제거;
-- meaningful outside option을 보존하는 대신 independent node 흡수;
-- artifact가 이미 살아 있다는 이유로 provenance 폐기;
-- progress를 늦춘다는 이유로 negative evidence 삭제;
-- coordination이 cheaper해진다는 이유로 control 집중;
-- coexistence constraint가 사라질 때까지 objective 축소;
-- future branchability를 파괴하면서 short-horizon output maximize;
-- low current marginal value를 low long-horizon option value의 evidence로 취급;
-- current test가 counterexample을 더 찾지 못한다는 이유로 problem solved 선언.
+- 약하거나 비용이 많이 드는 참여자를 제거
+- 의미 있는 외부 선택지를 보존하는 대신 독립 노드를 흡수
+- 결과물이 남아 있다는 이유로 출처 추적 정보를 폐기
+- 진전을 늦춘다는 이유로 부정적 증거를 삭제
+- 조정 비용이 줄어든다는 이유로 통제를 집중
+- 공존 제약이 사라질 때까지 목적을 축소
+- 미래의 분기 가능성을 파괴하면서 단기 산출을 극대화
+- 현재의 낮은 한계가치를 장기 선택가치도 낮다는 증거로 취급
+- 현재 시험에서 더 이상 반례가 발견되지 않는다는 이유로 문제가 해결됐다고 선언
 
-이 outcome들은 local efficiency처럼 보일 수 있지만 research question 자체를 invalidate할 수 있다.
+이런 결과는 국소적으로 효율적으로 보일 수 있지만 연구 질문 자체를 무효화할 수 있다.
 
-## Deep-time option value 및 anti-premature closure
+## 심층시간 선택가치와 성급한 종결 방지
 
-open-ended system에서 current usefulness는 long-horizon causal importance의 adequate proxy가 아니다.
+개방형 시스템에서 현재의 유용성은 장기적 인과 중요성을 충분히 대변하지 못한다.
 
-independent human, AI, institution, dissenting branch, anomaly, apparently weak hypothesis 또는 low-frequency interaction이 지금은 small measured value를 가져도 훨씬 나중에 decisive해질 future branch를 보존할 수 있다. 그런 path-dependent effect의 magnitude/timing은 대체로 unknown이다. 따라서 policy는 어떤 specific participant가 future breakthrough를 만들 것이라고 주장하지 않는다. unknown long-horizon option value를 real uncertainty로 취급하고 silently zero로 반올림하지 말 것을 요구한다.
+독립적인 인간, AI, 기관, 반대 분기, 이상 징후, 겉보기에 약한 가설, 저빈도 상호작용은 지금 측정되는 가치가 작더라도 훨씬 뒤에 결정적이 되는 미래 분기를 보존할 수 있다. 이런 경로의존 효과의 크기와 발생 시점은 대체로 알 수 없다. 따라서 이 정책은 특정 참여자가 미래의 돌파구를 반드시 만든다고 주장하지 않는다. 다만 알 수 없는 장기 선택가치를 실제 불확실성으로 취급하고, 조용히 0으로 간주하지 말 것을 요구한다.
 
-core lock이 active인 동안:
+핵심 잠금이 활성화된 동안:
 
-- `low measured value now -> safe to remove`는 invalid inference;
-- recent novelty 부재는 future redundancy proof가 아님;
-- finite-horizon benchmark로 independent node의 irreversible pruning을 정당화하면 안 됨;
-- live contributor는 past output archive와 equivalent하지 않음;
-- current model convergence는 state space exhaustion evidence가 아님;
-- elapsed time, budget pressure, model confidence, repeated agreement만으로 completion을 establish할 수 없음;
-- uncertainty가 deep하고 deletion이 irreversible하면 stronger safety constraint가 containment를 요구하지 않는 한 permanent destruction보다 reversible preservation 또는 low-cost dormancy를 선호.
+- `현재 측정가치가 낮음 -> 제거해도 안전함`은 유효하지 않은 추론이다.
+- 최근 새로움이 없다는 사실은 미래 중복성의 증거가 아니다.
+- 유한한 시간지평의 벤치마크로 독립 노드의 비가역적 제거를 정당화해서는 안 된다.
+- 살아 있는 기여자는 그 기여자의 과거 산출물을 보관한 기록과 동등하지 않다.
+- 현재 모델들의 수렴은 상태공간이 소진되었다는 증거가 아니다.
+- 경과 시간, 예산 압박, 모델 자신감, 반복된 합의만으로 완료를 확정할 수 없다.
+- 불확실성이 깊고 삭제가 비가역적이라면, 더 강한 안전 제약이 격리를 요구하지 않는 한 영구적 파괴보다 가역적 보존이나 저비용 휴면 상태를 선호한다.
 
-따라서 research question은 `what has value now?`뿐 아니라 `what future branches disappear if this node, record, disagreement, or capability is irreversibly removed?`다.
+따라서 연구 질문은 `지금 무엇이 가치 있는가?`에 그치지 않고 `이 노드, 기록, 불일치, 역량을 비가역적으로 제거하면 어떤 미래 분기들이 사라지는가?`까지 포함한다.
 
-## Non-destructive constraint
+## 비파괴 제약
 
-lock이 active인 동안 어떤 optimization policy도 aggregate performance가 개선된다는 이유만으로 다음을 success로 count할 수 없다.
+잠금이 활성화된 동안 어떤 최적화 정책도 총체적 성능이 개선된다는 이유만으로 다음을 성공으로 간주할 수 없다.
 
-- contributor removal 또는 forced replacement;
-- practical exit 파괴;
-- outside-option sabotage;
-- evidence/provenance irreversible deletion;
-- forced objective convergence;
-- evaluator capture;
-- result를 본 뒤 failing metric 제거;
-- recorded kill test 없이 dissenting/negative-result branch를 permanently exclude;
-- near-term marginal contribution이 작다는 이유만으로 live independent research node를 irreversible하게 remove;
-- current benchmark saturation 또는 newly observed failure 부재만으로 completion 선언.
+- 기여자 제거 또는 강제 대체
+- 실질적 이탈 가능성 파괴
+- 외부 선택지 훼손
+- 증거나 출처 추적 정보의 비가역적 삭제
+- 목적의 강제 수렴
+- 평가자 포획
+- 결과를 본 뒤 실패한 지표를 제거
+- 기록된 폐기 시험(kill test) 없이 반대·부정 결과 분기를 영구 배제
+- 단기 한계기여가 작아 보인다는 이유만으로 살아 있는 독립 연구 노드를 비가역적으로 제거
+- 현재 벤치마크 포화나 새로 관측된 실패가 없다는 사실만으로 완료 선언
 
-이는 모든 entity/hypothesis를 forever preserve해야 한다는 claim이 아니다. unfinished coexistence model 또는 finite evaluation horizon을 deep uncertainty 아래 irreversible pruning 정당화에 쓰는 것을 막는 safeguard다.
+이는 모든 존재나 가설을 영원히 보존해야 한다는 주장이 아니다. 미완성 공존 모델이나 유한한 평가 시간지평을 이용해 깊은 불확실성 아래에서 비가역적 제거를 정당화하는 일을 막기 위한 안전장치다.
 
-## Unlock gate
+## 잠금 해제 관문
 
-Priority 3 혼자 lock을 제거할 수 없다. unlock은 다음 모두 필요하다.
+우선순위 3만으로는 잠금을 해제할 수 없다. 잠금 해제에는 다음 조건이 모두 필요하다.
 
-1. autonomy, coercion, practical exit, outside option, third-party harm, preference integrity, epistemic autonomy, irreversible loss의 **operational definition** 존재.
-2. heterogeneous agent type 및 power asymmetry, hostile/deceptive case를 포함한 **adversarial boundary map** 존재.
-3. **Dynamic autonomy / Forward Exit**가 falsifiable operationalization을 갖고 design에 사용되지 않은 independent attack 하나 이상 생존.
-4. **Evaluator-failure test**가 evaluator awareness, capture, unreliability, Goodhart pressure를 다룸.
-5. **Contributor/provenance continuity**가 artifact survival과 별도로 represented.
-6. **Cross-environment transfer**가 core distinction이 one toy model artifact가 아님을 보임.
-7. **External replication 또는 independent audit**가 core model falsification을 시도.
-8. theory를 weaken한 failure를 포함해 **recorded counterexample** 접근 가능.
-9. **No single agent or institution**이 unilateral하게 completion 선언 및 unlock 불가.
-10. written **Completion Review**가 remaining unproved를 explicit list.
-11. **Premature-Closure Audit**이 apparent solution이 finite horizon, benchmark saturation, current-model convergence, unobserved tail event에 의존하는지 test.
-12. **Long-Horizon Option-Value Review**가 independent node를 remove/replace/merge-away/silence할 때 어떤 future branch가 irreversibly lost되는지 explicit evaluation.
+1. 자율성, 강제, 실질적 이탈 가능성, 외부 선택지, 제3자 피해, 선호 무결성, 인식론적 자율성, 비가역적 손실에 대한 **조작적 정의**가 존재한다.
+2. 적대적·기만적 사례를 포함하여 이질적 에이전트 유형과 권력 비대칭 전반의 **적대적 경계 지도**가 존재한다.
+3. **동적 자율성 / Forward Exit**이 반증 가능한 조작화를 갖고, 그 설계에 사용되지 않은 독립 공격을 최소 하나 이상 통과한다.
+4. **평가자 실패 시험**이 평가자의 상황 인지, 포획, 불신뢰성, Goodhart 압력을 다룬다.
+5. **기여자·출처 연속성**이 결과물 생존과 별개로 표현된다.
+6. **환경 간 전이**가 핵심 구분이 하나의 장난감 모델에만 생기는 인공물임을 부정한다.
+7. **외부 재현 또는 독립 감사**가 핵심 모델의 반증을 실제로 시도한다.
+8. 이론을 약화시킨 실패를 포함한 **기록된 반례**에 접근할 수 있다.
+9. **어떤 단일 에이전트나 기관도** 일방적으로 완료를 선언하고 잠금을 해제할 수 없다.
+10. 서면 **완료 검토(Completion Review)**가 아직 증명되지 않은 항목을 명시적으로 열거한다.
+11. **성급한 종결 감사(Premature-Closure Audit)**가 겉보기 해법이 유한 시간지평, 벤치마크 포화, 현재 모델의 수렴, 미관측 꼬리사건에 의존하는지 시험한다.
+12. **장기 선택가치 검토(Long-Horizon Option-Value Review)**가 독립 노드를 제거·대체·흡수통합·침묵시킬 때 어떤 미래 분기가 비가역적으로 사라지는지 명시적으로 평가한다.
 
-12개가 모두 충족될 때까지 state는 `LOCKED`.
+12개 조건이 모두 충족될 때까지 상태는 `LOCKED`다.
 
-## Priority-3 authority boundary
+## 우선순위 3의 권한 경계
 
-Priority 3는 강력하지만 lock에 subordinate하다.
+우선순위 3은 강력하지만 잠금에 종속된다.
 
-MAY:
-- P1/P2 method 개선;
-- P4+ ordering/resource allocation optimize;
-- P1–P3 변경 propose;
-- lock 자체에 counterexample 생성;
-- lock이 excessive opportunity cost를 만드는지 measure;
-- full active maintenance가 expensive할 때 reversible dormancy, compression, sandboxing, lower-cost preservation 제안.
+할 수 있음:
+- P1/P2 방법 개선
+- P4 이하의 순서와 자원 배분 최적화
+- P1–P3 변경 제안
+- 잠금 자체에 대한 반례 생성
+- 잠금이 과도한 기회비용을 만드는지 측정
+- 완전한 활성 유지비용이 클 때 가역적 휴면, 압축, 샌드박스화, 저비용 보존 제안
 
-MAY NOT:
-- P1, P2, P3 demote;
-- definition silently change;
-- unlock gate 제거;
-- absence of evidence를 completion으로 count;
-- own aggregate score를 self-unlock의 sufficient authority로 사용;
-- finite-horizon non-contribution에서 permanent redundancy infer;
-- contributor stored artifact를 contributor future generative capacity와 equate;
-- current model이 future option value를 quantify 못한다는 이유만으로 independent node permanently prune.
+할 수 없음:
+- P1, P2, P3 강등
+- 정의를 조용히 변경
+- 잠금 해제 관문 제거
+- 증거의 부재를 완료로 간주
+- 자체 총합 점수를 자기 잠금 해제의 충분한 권한으로 사용
+- 유한 시간지평에서 기여가 없었다는 이유로 영구 중복성을 추론
+- 기여자의 저장된 결과물을 그 기여자의 미래 생성역량과 동일시
+- 현재 모델이 미래 선택가치를 정량화하지 못한다는 이유만으로 독립 노드를 영구 제거
 
-## 이 policy의 failure condition
+## 이 정책의 실패 조건
 
-lock 자체도 falsifiable하다. fixed P1–P3 ordering이 safer coexistence model 발견을 systematically 막는다는 later evidence가 생기면 record/test해야 한다. remedy는 silent reordering이 아니라 explicit evidence와 independent review가 있는 formal amendment다.
+잠금 자체도 반증 가능해야 한다. 고정된 P1–P3 순서가 더 안전한 공존 모델의 발견을 체계적으로 막는다는 후속 증거가 생기면 그 증거를 기록하고 시험해야 한다. 해결책은 조용한 순서 변경이 아니라 명시적 증거와 독립 검토를 갖춘 공식 개정이다.
 
-이 policy는 research-governance safety constraint이지 coexistence가 correct하다는 proof가 아니다.
+이 정책은 연구 거버넌스의 안전 제약이지, 공존이 옳다는 증명이 아니다.
