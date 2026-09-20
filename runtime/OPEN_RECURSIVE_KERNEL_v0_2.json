@@ -179,5 +179,11 @@
     "experiment_ko": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
     "experiment_en": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
     "state": "state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json"
+  },
+  "bilingual_canonical_integrity": {
+    "state": "state/BILINGUAL_CANONICAL_STATE_v0_1.json",
+    "audit_ko": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
+    "audit_en": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
+    "rule": "Human-readable current canon requires Korean Original 1 + English Original 2; machine artifacts may remain language-neutral; historical provenance is preserved."
   }
 }
