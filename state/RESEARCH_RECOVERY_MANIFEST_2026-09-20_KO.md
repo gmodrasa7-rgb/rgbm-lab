@@ -32,7 +32,12 @@
 - 한국어 연구 통제 게이트와 영어-only 우회 금지를 자동 부트 규칙에 추가.
 
 ### C002 — 핵심 정본 21쌍 과정 무결성 감사
-상태: **INCOMPLETE**
+상태: **INCOMPLETE — 1/21 현재 검토가능성 감사 완료**
+완료:
+- 1/21 `FINAL_PURPOSE_AND_INVARIANTS_v0_7`: PASS_AFTER_CORRECTION / 역사적 과정 UNVERIFIED_PROCESS.
+- 감사기록: `audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md` / `_EN.md`.
+다음:
+- 2/21 `CANONICAL_LANGUAGE_POLICY_v0_2`.
 목표:
 - 파일 존재가 아니라 실제 연구 의미가 한국어에서 독립 검증 가능한지 확인.
 - 한 번에 정본쌍 1개만 검사.
