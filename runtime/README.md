@@ -91,7 +91,7 @@ That separation is intentional: research authority does not depend on any one pr
 ## Open-recursive bootstrap — v0.2
 
 Every run now auto-loads:
-- `runtime/OPEN_RECURSIVE_KERNEL_v0_1.json`
+- `runtime/OPEN_RECURSIVE_KERNEL_v0_2.json`
 - `runtime/SESSION_BOOTSTRAP_v0_1.md`
 - `state/BRANCH_RESERVOIR_v0_1.json`
 
@@ -129,3 +129,17 @@ Aggregate benefit cannot compensate for destroying a protected individual floor.
 This runtime can make the method persistent **inside Project Intersection runs** because the kernel lives outside any one model and is reloaded every time.
 
 It does not alter a model provider's base weights and cannot guarantee that an unrelated chat outside this runtime will automatically load the kernel. The durable solution is redundant externalization: repository + runtime auto-load + regression corpus + branch reservoir + account/session bootstrap.
+
+
+## Capability–Openness checks
+
+v0.2 additionally requires every major run to inspect:
+- global implication depth;
+- effective hypothesis branching rather than paraphrase count;
+- predictive horizon and delayed externalities;
+- explicit UNRESOLVED / OUTSIDE_MODEL states;
+- whose objective/proxy is being optimized;
+- owner/operator/evaluator conflicts and unintentional capture;
+- whether general capability is increasing faster than openness/correction competence.
+
+A stronger model is not assumed safer or more open merely because it performs better on frontier tasks.
