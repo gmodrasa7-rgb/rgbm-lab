@@ -120,3 +120,26 @@
 - **저장소 전체 prose 이중언어화: NOT COMPLETE (93 migration debt)**
 
 과거 자료를 삭제하거나 가짜 번역·포인터로 완료를 위장하지 않는다.
+
+## 7. 2026-09-20 현재 GitHub 연산 상태 정정
+
+위 6절의 CI SUCCESS는 감사 기준 HEAD `5f94ae36...`에서 당시 확인된 **과거 실행 provenance**다. 현재 HEAD의 검증 상태로 상속하지 않는다.
+
+후속 HEAD `c85957be4d870ecbef1170726749f4c1d94b8b7a`에서:
+- `research-ci` run `35503949865`: **failure**
+- `domain-boundary-ci` run `35503949812`: **failure**
+- 두 job은 실제 테스트 step 기록 없이 수 초 내 종료되었고 실행 로그도 확보되지 않았다.
+
+현재 증거로는 연구 코드 실패와 인프라/runner 실행 실패를 동일시할 수 없다. 따라서 정확한 인프라 원인은 **UNRESOLVED_INFRA_CAUSE**, GitHub compute 상태는 **COMPUTE_UNAVAILABLE**로 둔다.
+
+자동 push/PR workflow는 중지했으며 두 workflow는 `workflow_dispatch` 전용 휴면 검증 명세로 보존한다.
+
+현재 운영 정본:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+따라서 현재 판정은:
+- 과거 CI 성공 provenance: **보존**
+- 현재 GitHub 자동연산: **사용 중지**
+- 현재 HEAD의 실행 검증: **과거 CI에서 상속 금지**
+- GitHub 역할: **정본 저장·버전관리·검수 기록 중심**
