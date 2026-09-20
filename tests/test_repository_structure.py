@@ -93,3 +93,27 @@ def test_validator_detects_missing_classified_doc(tmp_path):
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     assert "MISSING_CLASSIFIED_DOC" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_missing_current_theory_entrypoint(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "THEORY_VERSION_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["current_entrypoints"]["final_purpose"]["ko"] = "theory/missing.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "MISSING_CURRENT_THEORY" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_missing_archived_theory_body(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "THEORY_VERSION_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["archived_bodies"][0] = "theory/archive/superseded/missing.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "MISSING_ARCHIVED_THEORY" in codes(validate_repository_structure(repo))
