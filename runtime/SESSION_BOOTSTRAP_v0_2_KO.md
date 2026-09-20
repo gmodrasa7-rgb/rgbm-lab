@@ -5,6 +5,7 @@
 
 매 Project Intersection 연구 실행 시작 시:
 
+0. `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`를 연구 통제 정책으로 로드하고 EN은 제2원본으로 로드한다. 한국어 검증을 우회하는 영어-only 의미 경로가 있으면 `HOLD_LANGUAGE_GATE`.
 1. `runtime/OPEN_RECURSIVE_KERNEL_v0_2.json` 로드.
 2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`를 제1원본으로, EN을 제2원본으로 로드.
 3. 관련 claims/evidence와 core-problem guard 로드.
@@ -24,6 +25,9 @@
 15. 구조적 오류는 회귀사례로 만들어 재발방지.
 16. kernel 자체도 META-CHALLENGE 대상으로 유지.
 17. 사용한 kernel version/hash를 로그에 남김.
+18. 관찰·가설·가정·반례·예측·실험조건·판정·정본 변경은 한국어에서 먼저 완결하고 검수한다.
+19. 외부 영어 자료는 핵심 주장·근거·불확실성·적용한계를 한국어로 의미 보존 변환한 뒤 정본에 반영한다.
+20. 영어 원본2 작성 중 새 의미가 생기면 한국어 원본1로 되돌려 재검수하기 전까지 정본화하지 않는다.
 
 압축루프:
 
