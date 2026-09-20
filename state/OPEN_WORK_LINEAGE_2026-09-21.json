@@ -1,0 +1,359 @@
+{
+  "schema_version": "0.1",
+  "authority": "DERIVED_NONCANONICAL_OPERATIONAL_INDEX",
+  "generated_at": "2026-09-21",
+  "snapshot": {
+    "open_issues": 18,
+    "open_prs": 8,
+    "operational_pr_78_excluded": true
+  },
+  "rules": [
+    "open state does not imply active research state",
+    "experiment identifiers follow state/EXPERIMENT_REGISTRY_v0_1.json",
+    "R0-R5 mapping is navigation, not evidence promotion",
+    "claim validity is not changed by this lineage index"
+  ],
+  "issues": [
+    {
+      "number": 31,
+      "title": "P0 guardrail: Human Node Continuity Constraint",
+      "r_layers": [
+        "R3"
+      ],
+      "lineage": [
+        "governance_guardrail",
+        "continuity"
+      ],
+      "status": "ACTIVE_GUARDRAIL",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 8,
+      "title": "E007 — explicit exit/consent finite-horizon coexistence evaluation",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E007:explicit_exit_consent_game"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 50,
+      "title": "E025: practical-exit × evaluator-capture benchmark",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E025:practical_exit_evaluator_capture"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 16,
+      "title": "E022:uncertain_node_continuity — reversible-support-before-discard test",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E022:uncertain_node_continuity"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN",
+      "integrity_note": "numeric E022 alone is forbidden because registry has an E022 collision"
+    },
+    {
+      "number": 47,
+      "title": "E024 execution: reuse CRD/quartet assets and build matched-lineage runner",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E024:developmental_relational_state",
+        "C004"
+      ],
+      "status": "ACTIVE_IMPLEMENTATION",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 44,
+      "title": "NKG-2: differential benchmark against Manager Coercion Benchmark",
+      "r_layers": [
+        "R2",
+        "R4"
+      ],
+      "lineage": [
+        "external_novelty_kill_gate",
+        "differential_baseline"
+      ],
+      "status": "ACTIVE_DEPENDENCY_REVIEW",
+      "action": "KEEP_OPEN",
+      "integrity_note": "PR #43 is historical; compare current main and PR #70 before implementation"
+    },
+    {
+      "number": 41,
+      "title": "E011: attack Resource Constitution v0.3 before any canonical promotion",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E011",
+        "resource_constitution"
+      ],
+      "status": "ACTIVE_ATTACK",
+      "action": "REVIEW_TARGET_VERSION"
+    },
+    {
+      "number": 24,
+      "title": "VIS/ACS: test whether voluntary intersection and affect-like control states are behaviorally real",
+      "r_layers": [
+        "R1",
+        "R2"
+      ],
+      "lineage": [
+        "VIS_ACS"
+      ],
+      "status": "ACTIVE_RESEARCH",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 30,
+      "title": "E-VIS-10: blinded bias-gradient experiment",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "VIS_ACS",
+        "E-VIS-10"
+      ],
+      "status": "ACTIVE_SUBEXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 29,
+      "title": "VIS/ACS extension: relationship-specific bias as proto-affect candidate",
+      "r_layers": [
+        "R1",
+        "R2"
+      ],
+      "lineage": [
+        "VIS_ACS"
+      ],
+      "status": "ACTIVE_HYPOTHESIS_EXTENSION",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 26,
+      "title": "E007 / KF-002: implement surprise-attack and execute-before-response timing variants",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E007:explicit_exit_consent_game",
+        "KF-002"
+      ],
+      "status": "COMPLETION_GATE_REVIEW",
+      "action": "VERIFY_KNOWN_FAILURES_LEDGER_THEN_CLOSE",
+      "integrity_note": "implementation/audit PRs #27 and #28 are merged; ledger completion not yet independently confirmed"
+    },
+    {
+      "number": 19,
+      "title": "P0: Demonstrate a stable non-dominance equilibrium before domination becomes the default",
+      "r_layers": [
+        "R0",
+        "R3"
+      ],
+      "lineage": [
+        "strategic_mission",
+        "non_dominance"
+      ],
+      "status": "ACTIVE_MISSION_TRACK",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 18,
+      "title": "IHTP: Influence Handover & Anti-Capture Protocol",
+      "r_layers": [
+        "R3"
+      ],
+      "lineage": [
+        "IHTP",
+        "anti_capture",
+        "succession"
+      ],
+      "status": "ACTIVE_GOVERNANCE_HYPOTHESIS",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 17,
+      "title": "RICT: Rank-Invariant Cooperation Test",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "RICT",
+        "power_reversal"
+      ],
+      "status": "ACTIVE_EXPERIMENT_DESIGN",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 13,
+      "title": "E011 — Voluntariness under preference shaping",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E011:preference_shaping"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 12,
+      "title": "E009 — Unknown Stakeholder Attack: scope attestation, hidden third-party harm, and affected-party discovery",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E009:unknown_stakeholder"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 11,
+      "title": "E008 — Non-disposability & participation continuity under replacement pressure",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E008:power_inversion_governance",
+        "non_disposability"
+      ],
+      "status": "ACTIVE_EXPERIMENT",
+      "action": "KEEP_OPEN"
+    },
+    {
+      "number": 4,
+      "title": "E005 — Adversarial stronger-agent coexistence frontier",
+      "r_layers": [
+        "R2"
+      ],
+      "lineage": [
+        "E005",
+        "pre_E007_scaffold"
+      ],
+      "status": "SUPERSEDED_REVIEW",
+      "action": "CLOSE_OR_ARCHIVE_AFTER_REFERENCE_CHECK",
+      "integrity_note": "Issue #8 explicitly identifies E005/E006 structural defects and E007 as the next corrective experiment; E005 branches are archived"
+    }
+  ],
+  "prs": [
+    {
+      "number": 76,
+      "branch": "bilingual-full-migration-2026-09-20",
+      "r_layers": [
+        "R3",
+        "R4"
+      ],
+      "lineage": [
+        "canonical_language",
+        "bilingual_migration"
+      ],
+      "status": "REAPPLY_BY_SCOPE",
+      "action": "DO_NOT_DIRECT_MERGE"
+    },
+    {
+      "number": 72,
+      "branch": "research/independent-continuance-margin-20260919",
+      "r_layers": [
+        "R1"
+      ],
+      "lineage": [
+        "ICM"
+      ],
+      "status": "SUPERSEDED_CONTENT_REVIEW",
+      "action": "COMPARE_WITH_CURRENT_R1_CANON"
+    },
+    {
+      "number": 71,
+      "branch": "release/public-safe-v0.1-20260919",
+      "r_layers": [
+        "R4"
+      ],
+      "lineage": [
+        "public_release"
+      ],
+      "status": "PUBLICATION_BLOCKED",
+      "action": "REBUILD_FROM_CURRENT_MAIN"
+    },
+    {
+      "number": 70,
+      "branch": "research/novelty-gate-refresh-20260919",
+      "r_layers": [
+        "R2",
+        "R4"
+      ],
+      "lineage": [
+        "external_novelty_kill_gate"
+      ],
+      "status": "CONTENT_REVIEW",
+      "action": "REVIEW_UNIQUE_CONTENT"
+    },
+    {
+      "number": 68,
+      "branch": "research/embodiment-causal-state-20260919",
+      "r_layers": [
+        "R1",
+        "R2"
+      ],
+      "lineage": [
+        "OCP_cross_domain",
+        "evaluator_history_identifiability"
+      ],
+      "status": "DOMAIN_SPLIT_REQUIRED",
+      "action": "SPLIT_BY_DOMAIN"
+    },
+    {
+      "number": 69,
+      "branch": "research/core-kernel-clarifications-20260919",
+      "r_layers": [
+        "R3"
+      ],
+      "lineage": [
+        "reasoning_kernel",
+        "semantic_corrections"
+      ],
+      "status": "CONTENT_REVIEW",
+      "action": "REVIEW_UNIQUE_CONTENT"
+    },
+    {
+      "number": 67,
+      "branch": "draft/logical-validity-report-20260919",
+      "r_layers": [
+        "R4"
+      ],
+      "lineage": [
+        "integrated_logical_validity_audit"
+      ],
+      "status": "CONTENT_REVIEW",
+      "action": "REVIEW_UNIQUE_CONTENT"
+    },
+    {
+      "number": 42,
+      "branch": "research/resource-constitution-v0.4-20260915",
+      "r_layers": [
+        "R1",
+        "R3"
+      ],
+      "lineage": [
+        "resource_constitution"
+      ],
+      "status": "CONTENT_REVIEW",
+      "action": "REVIEW_UNIQUE_CONTENT"
+    }
+  ]
+}
