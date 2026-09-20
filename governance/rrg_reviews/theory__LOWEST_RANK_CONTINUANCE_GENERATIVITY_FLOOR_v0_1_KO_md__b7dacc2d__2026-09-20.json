@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+  "artifact_git_blob_sha": "b7dacc2da268d4088316dc36f6c328de4679cc50",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "생성·기여 가능성 바닥이 실제 혁신·복구력·미래 옵션공간을 거의 늘리지 못하고 유지비용이 다른 개체의 ICM 바닥을 반복적으로 붕괴시키거나, 매우 위험한 개체의 자유로운 활동 보존이 지속적 비가역 제3자 피해를 만들거나, 더 낮은 비용으로 동일한 미래 옵션을 보존하는 대체경로가 확인되면 현재 원칙의 범위와 구현은 축소·수정되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "protected_agent_classification",
+    "classification_evidence_and_appeal",
+    "ICM_floor",
+    "practical_exit",
+    "reentry_path",
+    "generativity_floor",
+    "preservation_cost",
+    "third_party_irreversible_harm",
+    "future_option_path"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "더 낮은 비용의 보호기제, 위험개체에 대한 비례적 제한, GF의 낮은 실증효과, 폐쇄세계에서 관련 경로 부재가 충분히 입증되는 경우를 경쟁분기로 유지한다. 미래기여 가능성은 실제 큰 기여나 무한자원 권리를 보장하지 않는다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "현재 승자나 단일 평가자가 보호대상 분류를 독점하지 못하게 하고, 분류 기준·증거·이의제기·재검토를 감사 가능하게 요구한다. 이 검토는 특정 개체를 실제 보호대상으로 판정하는 권한을 행사하지 않는다.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "문서의 중심 스트레스 테스트 자체가 self를 생산성·인기·권력·지능평가·경제가치·평판·현재기여가 가장 낮은 보호대상 위치에 놓는다. 낮은 평가나 실패·비주류성·낮은 순응성만으로 ICM·이탈·재진입·미래옵션을 박탈하지 않는다.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "현재 강자와 최하위 평가체의 위치가 뒤바뀌어도 동일한 ICM·거부·이탈·재진입·분류감사 원칙이 적용된다. 높은 지위와 낮은 지위 모두 세습되지 않는다는 세대간 규칙도 역할고착을 막는다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_2026-09-20_KO.md",
+    "audits/process_integrity/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
