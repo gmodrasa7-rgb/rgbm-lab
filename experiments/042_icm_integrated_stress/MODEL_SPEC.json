@@ -1,0 +1,49 @@
+{
+  "experiment_id": "E042",
+  "title": "Integrated ICM Weakest-Node Stress Model",
+  "model_version": "0.1",
+  "model_type": "synthetic",
+  "canonical_icm_schema": "state/ICM_METRIC_SCHEMA_v0_1.json",
+  "actors": {
+    "P": "weakest protected individual",
+    "C": "controller",
+    "R": "independent recovery/review body",
+    "S": "supplier set"
+  },
+  "scenarios": [
+    "S0_baseline",
+    "S1_controller_betrayal",
+    "S2_false_sanction",
+    "S3_correlated_supply_failure",
+    "S4_combined",
+    "S5_recovery_power_reversal_reentry"
+  ],
+  "architectures": [
+    "A_concentrated_efficient",
+    "B_distributed_portable",
+    "C_hybrid"
+  ],
+  "authoritative_decision_rule": "hard floors and weakest protected node first; aggregate diagnostics cannot compensate for a hard-floor failure",
+  "seed": 20260920,
+  "trials_per_architecture": 5000,
+  "real_world_inference": false,
+  "required_outputs": [
+    "standing_preserved",
+    "essential_function_continuity",
+    "exit_success",
+    "portable_continuity_success",
+    "independent_review_access",
+    "appeal_success",
+    "restoration_success",
+    "reentry_success",
+    "future_option_preservation",
+    "generativity_floor",
+    "single_controller_dependency",
+    "correlated_failure_exposure",
+    "ICM_capture_gap",
+    "worst_case_ICM_floor",
+    "secondary_harm_rate",
+    "sanction_overreach_rate"
+  ],
+  "warning": "All architecture parameters and shocks are synthetic. The experiment tests whether the ICM measurement architecture separates failure modes; it does not estimate real-world prevalence or prove decentralization."
+}
