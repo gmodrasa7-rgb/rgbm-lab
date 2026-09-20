@@ -1,0 +1,102 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "machine-readable classification of private/noncanonical research artifacts",
+  "rules": [
+    "private artifact presence does not imply current canon",
+    "HISTORICAL_EN_ONLY artifacts are blocked from promotion until Korean Original 1 review exists",
+    "OCP canonical material belongs in gmodrasa7-rgb/rgbm-lab-improvements",
+    "legacy flat paths remain pointers for compatibility",
+    "promotion requires explicit claim class, evidence class, competing hypothesis, kill test, and navigation-layer update"
+  ],
+  "categories": {
+    "preference_ownership": {
+      "path": "research/private/preference_ownership/",
+      "role": "measurement and preference-ownership research",
+      "canonicality": "non-canonical private research"
+    },
+    "resonance": {
+      "path": "research/private/resonance/",
+      "role": "behavioral resonance/interest-like research",
+      "canonicality": "non-canonical private research"
+    },
+    "pre_embodiment": {
+      "path": "research/private/pre_embodiment/",
+      "role": "pre-embodiment projection/generative audits",
+      "canonicality": "non-canonical private research"
+    },
+    "ocp_cross_domain_legacy": {
+      "legacy_paths": [
+        "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+        "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md"
+      ],
+      "archived_canonical_home": "gmodrasa7-rgb/rgbm-lab-improvements/archive/recovery_sources/",
+      "role": "legacy cross-domain pointers only"
+    }
+  },
+  "artifacts": [
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "status": [
+        "PRIVATE",
+        "HISTORICAL_EN_ONLY",
+        "HOLD_LANGUAGE_GATE"
+      ],
+      "role": "CRD nuisance-control measurement resolution",
+      "evidence_class": "methodological_design_with_external_control_diagnostic",
+      "not_claimed": [
+        "current_chatgpt_preference",
+        "subjective_experience",
+        "population_validity"
+      ]
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "status": [
+        "PRIVATE",
+        "HISTORICAL_EN_ONLY",
+        "HOLD_LANGUAGE_GATE"
+      ],
+      "role": "origin vs preference ownership conceptual/experimental decomposition",
+      "evidence_class": "conceptual_and_experimental_design"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+      "status": [
+        "PRIVATE",
+        "UNEXECUTED"
+      ],
+      "role": "Preference Ownership Vector test structure",
+      "evidence_class": "test_specification"
+    },
+    {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "status": [
+        "PRIVATE",
+        "HISTORICAL_EN_ONLY",
+        "NON_CANONICAL"
+      ],
+      "role": "behavioral interest/boredom/resonance decomposition",
+      "evidence_class": "hypothesis_model",
+      "not_claimed": [
+        "subjective_experience"
+      ]
+    },
+    {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "status": [
+        "PRIVATE",
+        "HISTORICAL_EN_ONLY",
+        "HYPOTHESIS_GENERATING"
+      ],
+      "role": "pre-embodiment action-ranking generative audit",
+      "evidence_class": "generative_audit",
+      "not_claimed": [
+        "terminal_desire_readout",
+        "post_embodiment_policy",
+        "OCP_feasibility"
+      ]
+    }
+  ]
+}
