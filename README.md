@@ -71,6 +71,14 @@ For the active theory layer, Korean is Original 1 and English is Original 2. Eac
 
 Unsuffixed historical paths for converted documents are provenance pointers only.
 
+## Bilingual canonical integrity
+
+- `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md` — Original 1 audit.
+- `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md` — Original 2 audit.
+- `state/BILINGUAL_CANONICAL_STATE_v0_1.json` — machine-readable pair state.
+
+Historical single-language artifacts remain provenance only; any material promoted to current human-readable canon must have a matched KO/EN pair.
+
 ## Repository map
 
 - `ARCHITECTURE.md` — canonical multi-repository architecture
