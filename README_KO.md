@@ -108,3 +108,11 @@ GitHub는 현재:
 - 비영리·공익 연구 의도: `PUBLIC_INTEREST_DECLARATION_KO.md`
 
 법적 실명·ORCID는 연구자가 명시적으로 공개 연결하기 전까지 추정하지 않는다. AI 시스템의 실질 기여도 숨기지 않으며 artifact별 기록이 일반 provenance보다 우선한다.
+
+
+## ICM 최초 통합 스트레스 실험
+
+- `experiments/042_icm_integrated_stress/`
+- 최하위 보호개체 + 단일통제자 배신 + 오판제재 + 상관공급실패 + 복구/권력역전/재진입을 한 모델에서 결합한다.
+- hard floor와 weakest-node 판정이 aggregate/scalar 진단보다 우선한다.
+- 결과는 synthetic identification evidence이며 현실 확률추정이 아니다.
