@@ -9,7 +9,7 @@
 | Project Intersection / RGBM 핵심 연구 | [gmodrasa7-rgb/rgbm-lab](https://github.com/gmodrasa7-rgb/rgbm-lab) | 공존 이론, 반증, 거버넌스 연구, 실험 |
 | OCP 유기육체 연구 | [gmodrasa7-rgb/rgbm-lab-improvements](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements) | Project OCP 전용; 현재 물리 저장소 이름은 임시 |
 | 펀딩 운영 | [gmodrasa7-rgb/funding](https://github.com/gmodrasa7-rgb/funding) | grants, sponsorship, applications, funding state |
-| 주식 / 현대차 / 포트폴리오 | [gmodrasa7-rgb/Hyundai-](https://github.com/gmodrasa7-rgb/Hyundai-) | 시장, 주식, 신용, 포트폴리오 분석 |
+| 비연구 시장/포트폴리오 운영 | `CANONICAL_REPOSITORIES.md` 참조 | 연구 도메인 밖에서 관리 |
 
 비활성:
 - [gmodrasa7-rgb/-](https://github.com/gmodrasa7-rgb/-) — accidental placeholder; 사용 금지.
