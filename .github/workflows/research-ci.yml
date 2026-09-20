@@ -1,31 +1,11 @@
+# STORAGE-ONLY MODE (2026-09-20)
+# GitHub Actions is not a current source of research validity.
+# This workflow is retained as a dormant validation specification and must be
+# run manually only after compute/runner availability is independently restored.
+
 name: research-ci
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "docs/**"
-      - "engine/**"
-      - "experiments/**"
-      - "governance/**"
-      - "theory/**"
-      - "edge_cases/**"
-      - "tests/**"
-      - "tools/**"
-      - "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
-      - ".github/workflows/research-ci.yml"
-  pull_request:
-    paths:
-      - "docs/**"
-      - "engine/**"
-      - "experiments/**"
-      - "governance/**"
-      - "theory/**"
-      - "edge_cases/**"
-      - "tests/**"
-      - "tools/**"
-      - "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md"
-      - ".github/workflows/research-ci.yml"
   workflow_dispatch:
 
 permissions:
