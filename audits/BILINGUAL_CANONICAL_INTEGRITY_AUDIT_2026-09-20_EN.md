@@ -1,6 +1,17 @@
 # Korean Original 1 / English Original 2 Canonical Integrity Audit — 2026-09-20
 
-Status: **PASS — 21 current core canonical pairs verified present**
+Status: **PARTIAL — file integrity PASS / research-process integrity UNVERIFIED_PROCESS**
+
+## 0. Process-integrity correction
+
+The previous PASS in this audit referred to KO/EN file presence and path integrity. That alone does not establish that observations, hypotheses, counterexamples, or judgments were generated and reviewed through the Korean research-control path.
+
+Therefore:
+- file integrity: **PASS**
+- research-process integrity: **UNVERIFIED_PROCESS**
+- overall language integrity: **PARTIAL**
+
+The current policy is `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md` / `_EN.md`. Future audits must separately test pair presence and the Korean research-process gate.
 
 ## 1. Rule
 
@@ -15,8 +26,8 @@ Status: **PASS — 21 current core canonical pairs verified present**
 
 1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
    ↔ `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
-2. `governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md`
-   ↔ `governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md`
+2. `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+   ↔ `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
 3. `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
    ↔ `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 4. `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md`
