@@ -1,9 +1,9 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "mode": "storage_only",
   "effective_date": "2026-09-20",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "observed_head": "c265851f0a9c13950948562083b77db202566ab8",
+  "observed_head": "76b3c426fcffd96db3e11f548316d67467fed072",
   "compute_status": "COMPUTE_UNAVAILABLE",
   "infrastructure_cause": "UNRESOLVED_INFRA_CAUSE",
   "github_role": [
@@ -25,16 +25,16 @@
     "actions_for_observed_head": 0
   },
   "inventory_snapshot": {
-    "total_files": 629,
-    "markdown_files": 412,
-    "ko_tagged_markdown": 124,
-    "en_tagged_markdown": 124,
-    "normalized_pair_groups": 123,
+    "total_files": 633,
+    "markdown_files": 416,
+    "ko_tagged_markdown": 126,
+    "en_tagged_markdown": 126,
+    "normalized_pair_groups": 125,
     "syntactic_broken_pair_groups": 0,
     "unsuffixed_markdown": 164,
-    "unsuffixed_with_same_path_pair": 76,
-    "unsuffixed_without_exact_pair": 88,
-    "note": "The 88 candidates are not equivalent to translation debt. They mix external pointers, superseded-version pointers, historical/recovery material, working READMEs, and active unpaired prose."
+    "unsuffixed_with_same_path_pair": 78,
+    "unsuffixed_without_exact_pair": 86,
+    "note": "The 86 candidates are not equivalent to translation debt. They mix external pointers, superseded-version pointers, historical/recovery material, working READMEs, and active unpaired prose."
   },
   "claims_register": {
     "path": "CLAIMS.md",
@@ -57,5 +57,12 @@
   "canonical_operation_ko": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md",
   "canonical_operation_en": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md",
   "current_triage_ko": "audits/GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_KO.md",
-  "current_triage_en": "audits/GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_EN.md"
+  "current_triage_en": "audits/GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_EN.md",
+  "technical_entrypoints": {
+    "engine_readme_ko": "engine/README_KO.md",
+    "engine_readme_en": "engine/README_EN.md",
+    "runtime_readme_ko": "runtime/README_KO.md",
+    "runtime_readme_en": "runtime/README_EN.md",
+    "status": "TEXT_REVIEWED"
+  }
 }
