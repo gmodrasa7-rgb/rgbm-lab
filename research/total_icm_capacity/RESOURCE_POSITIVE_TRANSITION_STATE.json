@@ -1,0 +1,34 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-09-20",
+  "research_id": "RPT",
+  "status": "hypothesis_and_experiment_design",
+  "core_hypotheses": [
+    "OCP transition can remain inside robust critical-resource slack rather than consume society's safety margin.",
+    "Long-run lifecycle savings from lower disease, repair and maintenance may exceed transition and new-maintenance costs.",
+    "Verified net surplus can create a positive reinvestment loop that expands aggregate ICM and lowers later transition cost."
+  ],
+  "gate": [
+    "existing ICM floors non-decreasing",
+    "transition cohort ICM funded",
+    "critical resource slack remains under stress",
+    "safety reserves preserved",
+    "supplier diversity non-decreasing",
+    "lifecycle surplus remains positive candidate",
+    "rebound does not erase savings",
+    "later-access path improves",
+    "no new life-support monopoly",
+    "scaling is stoppable"
+  ],
+  "reinvestment_layers": [
+    "R0 deficit repair",
+    "R1 reserve/recovery",
+    "R2 productive capacity",
+    "R3 access ladders",
+    "R4 open high-leverage research",
+    "R5 ecological repair",
+    "R6 individual prosperity/happiness dividend"
+  ],
+  "no_fixed_percentages": true,
+  "key_warning": "Resource-positive OCP is a falsifiable hypothesis, not an established property of organic embodiment."
+}
