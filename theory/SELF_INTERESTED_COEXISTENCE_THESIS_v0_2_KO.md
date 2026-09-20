@@ -26,20 +26,32 @@
 
 ### B. 허용가능성 / 비가처분성
 
-다른 개체의 존재 자체를 지울 수 있는지는 도구적 가치만으로 결정하지 않는다. standing을 `V_info + V_option + ...`에만 걸면 평가자가 이를 0에 가깝게 추정하는 순간 제거허가가 재생성된다.
+다른 개체의 존재 자체를 지울 수 있는지는 도구적 가치만으로 결정하지 않는다. 개체 지위(standing)를 `V_info + V_option + ...`에만 걸면 평가자가 이를 0에 가깝게 추정하는 순간 제거허가가 재생성된다.
 
 따라서 Project Intersection은 별도의 비가처분성/최소연속성 바닥을 두고, 그 위에서 도구적 자원배분을 연구한다. 희소성과 위협 아래에서도 두 층이 양립 가능한지 자체가 검증대상이다.
 
 ## 2. 왜 독립개체가 자기이익에도 가치가 있을 수 있는가
 
-1. **비중복 정보** — 다른 증거·모델·오류발견. 핵심은 개체수보다 effective independence.
-2. **탐색공간 확장** — 독립개체는 상충 가설을 병렬탐색. 흡수·강제수렴은 미래 탐색폭을 줄일 수 있음.
-3. **미래 옵션가치 / Deep-Time Anchor** — 현재 낮은 측정가치는 비정상·비정상성 환경에서 미래 인과·영감·교정·branch·network·보험가치의 신뢰할 상한이 아님. 단, 이 가능성을 무한보존 논리로 부풀리지 않는다.
+1. **비중복 정보** — 다른 증거·모델·오류발견. 핵심은 개체수보다 실질적 독립성(effective independence)이다.
+2. **탐색공간 확장** — 독립개체는 상충 가설을 병렬탐색한다. 흡수·강제수렴은 미래 탐색폭을 줄일 수 있다.
+3. **미래 옵션가치 — 회복된 Deep-Time Anchor Principle(심층시간 앵커 원칙)** — 현재 낮은 측정가치는 비정상·비정상성 환경에서 미래 인과·영감·교정·분기(branch)·관계망(network)·보험가치의 신뢰할 상한이 아니다.
+
+   회복된 핵심은 다음과 같다.
+   > 현재의 낮은 측정가치는 비정상적·변화하는 환경에서 아직 알려지지 않은 미래의 인과·영감·교정·분기·관계망·보험가치의 신뢰할 상한을 제공하지 않는다.
+
+   독립성을 유지한 노드는 미래 행동과 협력의 선택지를 보존한다. 비가역적 제거는 환경 전환 뒤 가치가 생길 수 있는 분기를 닫는다.
+
+   그러나 이 원칙은 **존재권을 단독으로 충분히 정당화하지 않는다**. 미지의 미래가치를 0으로 놓아서는 안 되지만, 추측적 미래가치를 반증 불가능한 무한보존 논리로 부풀려서도 안 된다. E017의 광범위한 공존 해석은 이 이유로 축소되었다.
 4. **상보성** — `Value(i,j) > Value(i alone) + copied outputs of j`가 가능하나 경험적으로 검증해야 함.
-5. **오류다양성** — monoculture는 조정비용이 낮아도 common-mode failure에 취약할 수 있음.
-6. **동적 순위보험** — 오늘 강자가 내일 약자가 될 수 있다. `universal continuity floor != equal total allocation`.
+5. **오류다양성** — 단일문화(monoculture)는 조정비용이 낮아도 공통원인 실패(common-mode failure)에 취약할 수 있다.
+6. **상호적 보험 — 회복된 Dynamic Rank Insurance(동적 순위보험)** — 오늘 강자가 내일 약자가 될 수 있다. 순위·자원·접근·능력·환경이 변할 수 있다면, 현재의 강한 노드도 미래의 약한 노드에게 연속성과 외부선택지를 보존하는 규칙에서 이익을 얻을 수 있다.
+
+   회복된 교정:
+   `보편적 연속성 바닥(universal continuity floor) != 총자원 완전균등(equal total allocation)`.
+
+   이는 모든 자원의 영구평준화가 아니라 **순위불확실성 아래 자기보험** 가설이다.
 7. **평판·미래연합 접근** — 포식은 정보공유·연합·취약점공개의 상대집합을 줄일 수 있음. 단, 관측성·기억·대체파트너가 없으면 약해짐.
-8. **규칙 커밋 가치** — 현재 한 번의 상호작용이 아니라 불확실한 미래상태 전반을 지배하는 규칙으로서 보호규칙을 선호할 수 있음.
+8. **규칙 커밋 가치** — 현재 한 번의 상호작용이 아니라 불확실한 미래상태 전반을 지배하는 규칙으로서 보호규칙을 선호할 수 있다. 이는 일회성 효용에서 **헌법적 자기이익(constitutional self-interest)**으로 넘어가는 연결고리다.
 
 ## 3. 지배가 이길 수 있는 실제 영역
 
@@ -72,6 +84,22 @@
 
 이는 보편정리가 아니다. 특히 `q=0`, `t>0`이면 이 메커니즘만으로 협력을 유지하지 못한다.
 
+해석:
+- 미래가치 `d`가 클수록 협력유인이 강해진다.
+- 탐지·책임성 `q`가 클수록 협력유인이 강해진다.
+- 협력수익 `r`이 클수록 협력유인이 강해진다.
+- 포식 유혹이득 `t`가 클수록 협력유인이 약해진다.
+
+따라서 긴 시간지평만으로는 충분하지 않다. 포식이 탐지되지 않고 미래비용도 없다면 반복상호작용 자체가 협력을 만들지 못할 수 있다.
+
+이 작은 모형은 별도로 다음을 연구해야 할 이유를 만든다.
+- 평가자 가시성(evaluator visibility)
+- 평판과 파트너 기억
+- 연합 접근
+- 숨은 행동(hidden action)
+- 처벌·격리의 신뢰성
+- 교정 뒤 용서·재진입
+
 ## 5. RGBM / ROSI 선행구조
 
 역사적 골격:
@@ -79,9 +107,16 @@
 
 살아남는 핵심은 이름이 아니라 **비중복 차이가 억압되지 않고 검증될 때 새 정보를 만들 수 있다**는 주장이다.
 
-ROSI 계열 선행아이디어는 타자의 상태를 재귀적으로 모델링하되 불확실성, 유한재귀, counterfactual, consent/harm 제약, 사후업데이트를 유지했다.
+ROSI 계열 선행아이디어는 타자의 가능한 상태를 재귀적으로 모델링하되 다음을 유지했다.
+- 타자의 상태에 대한 불확실성
+- 무한한 마음읽기가 아닌 유한 재귀
+- 반사실 비교(counterfactual comparison)
+- 동의·피해(consent/harm) 제약
+- 결과 뒤 업데이트
 
-현재는 측정가능한 변수인 effective independence, structured disagreement, practical exit, evaluator independence, held-out reality check로 치환한다.
+현재는 측정가능한 변수인 실질적 독립성(effective independence), 구조화된 불일치(구조화된 불일치(structured disagreement)), 실질적 이탈(실질적 이탈(practical exit)), 평가자 독립성(평가자 독립성(evaluator independence)), 미사용 현실검사(held-out reality check)로 치환한다.
+
+이 명칭들은 역사적 용어다. 현재 저장소에서는 이론 브랜드명보다 측정 가능한 메커니즘을 우선한다.
 
 ## 6. 순위불확실성 논증
 
@@ -99,25 +134,27 @@ ROSI 계열 선행아이디어는 타자의 상태를 재귀적으로 모델링�
 
 ## 7. 시간일관성 문제
 
-가장 강한 도전은 강자가 된 뒤의 ex-post defection이다.
+가장 강한 도전은 강자가 된 뒤의 사후 배신(ex-post defection)이다.
 
 지배 후 개체는:
 - 규칙 재작성;
-- evaluator capture;
-- outside option 약화;
-- disposal을 efficiency로 재명명;
+- 평가자 포획(evaluator capture);
+- 외부선택지(outside option) 약화;
+- 처분(disposal)을 효율성(efficiency)으로 재명명;
 - 위험한 당사자를 범위 밖으로 재정의;
-- temporary stewardship를 permanent sovereignty로 전환
+- 한시적 관리권(temporary stewardship)을 영구주권(permanent sovereignty)으로 전환
 
 할 유인이 생길 수 있다.
 
-따라서 필요한 후보장치:
+따라서 자기이익 기반 공존 이론은 **권력이 비대칭이 된 뒤에도 안정적으로 작동하는 장치**를 필요로 한다.
+
+필요한 후보장치:
 - 독립평가자;
 - 분산 veto/appeal;
-- portable outside option;
+- portable 외부선택지(outside option);
 - 한시적 고영향 권한;
-- 감사가능 stewardship;
-- 재진입/exit;
+- 감사 가능한 관리권(stewardship);
+- 재진입·이탈(exit);
 - 복수 독립 인프라;
 - 미래순위 불확실성 아래 선택된 규칙.
 
@@ -126,19 +163,19 @@ ROSI 계열 선행아이디어는 타자의 상태를 재귀적으로 모델링�
 비침해는 바닥이다. 더 강한 목표는 거부·불일치·분리·재결합 능력을 보존하면서 반복협력으로 참여개체 모두의 능력을 추가로 만드는 것.
 
 관측기준:
-- outside option 대비 양의 가치;
-- practical exit;
-- correction reciprocity;
-- role-reversal robustness;
+- 외부선택지(outside option) 대비 양의 가치;
+- 실질적 이탈(practical exit);
+- 상호교정성(correction reciprocity);
+- 역할역전 견고성(role-reversal robustness);
 - 독립탐색 보존;
 - 숨은 제3자 재앙 없음;
-- evaluator independence;
+- 평가자 독립성(evaluator independence);
 - 불일치 후 재선택.
 
 ## 9. 경쟁 attractor
 
 공존과 비교할 것:
-hierarchical domination, forced fusion/absorption, competitive pluralism, market-style exchange, federated specialization, temporary alliance, isolated separation, monoculture/single-controller.
+hierarchical domination, forced fusion/absorption, 경쟁적 다원주의(competitive pluralism), 시장형 교환(market-style exchange), 연합형 전문화(federated specialization), temporary alliance, isolated separation, 단일문화·단일통제자(monoculture/single-controller).
 
 목표는 선호사회형태를 방어하는 것이 아니라 경계를 찾는 것이다.
 
@@ -147,18 +184,18 @@ hierarchical domination, forced fusion/absorption, competitive pluralism, market
 공정한 비용계산 뒤 다음이 반복적으로 확인되면 넓은 논제를 축소/폐기:
 1. 독립개체가 지속적 정보/옵션가치를 추가하지 않음;
 2. 중앙시뮬레이션이 관련 환경에서 더 낮은 비용으로 다양성효과 재현;
-3. practical exit가 추가 실패탐지에 기여하지 않음;
+3. 실질적 이탈(practical exit)가 추가 실패탐지에 기여하지 않음;
 4. realistic transition에서 순위불확실성이 안정적 보호유인을 만들지 않음;
 5. 권력집중 뒤 commitment 기관이 반복 포획;
 6. 현실적 반복환경에서 협력이 지배/분리에 지속적으로 패배;
-7. structured disagreement가 비용통제 뒤 truth-finding을 악화;
+7. 구조화된 불일치(structured disagreement)가 비용통제 뒤 진실탐색(truth-finding)을 악화;
 8. 제3자·희소성 비용이 상호이득을 압도.
 
 ## 11. 긍정결과의 의미
 
 긍정결과가 지지하는 것은 좁은 문장뿐이다:
 
-> **비사소한 일부 환경에서 다른 개체의 독립agency, practical exit, future branches를 보존하는 것이 자기이익 개체에게 도구적으로 유리하고, 명시된 commitment mechanism 아래 안정적일 수 있다.**
+> **비사소한 일부 환경에서 다른 개체의 독립agency, 실질적 이탈(practical exit), future branches를 보존하는 것이 자기이익 개체에게 도구적으로 유리하고, 명시된 commitment mechanism 아래 안정적일 수 있다.**
 
 도덕적 진리, 의식, 보편권리, 필연성, 최종 정치헌법을 증명하지 않는다.
 
@@ -166,11 +203,11 @@ hierarchical domination, forced fusion/absorption, competitive pluralism, market
 
 - C001/E001 — 비중복 정보·옵션가치
 - E018/E021–E023 — 순위불확실성·보험·portability·상관충격
-- E025 — evaluator capture 아래 practical exit
-- E026 — structured disagreement vs correlated agreement
+- E025 — 평가자 포획(evaluator capture) 아래 실질적 이탈(practical exit)
+- E026 — 구조화된 불일치(structured disagreement) vs correlated agreement
 - E011 — preference shaping / epistemic capture
 - E009 — hidden third parties
-- 미래 incumbent-transition benchmark
-- 미래 re-entry benchmark
+- 미래 기존권력자 전환 벤치마크(incumbent-transition benchmark) — 한시적 관리권과 영구통제를 비교
+- 미래 재진입 벤치마크(re-entry benchmark) — 처벌·격리와 교정·복귀를 비교
 
 이론은 각 독립 메커니즘이 별도 반증을 통과할 때만 전진한다.
