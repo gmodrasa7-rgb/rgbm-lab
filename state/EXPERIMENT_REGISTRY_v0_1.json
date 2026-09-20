@@ -1,0 +1,341 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "prevent experiment identity collisions without destructive renames",
+  "rules": [
+    "physical paths are provenance-preserving and are not renamed by this registry",
+    "when numeric_id_collision=true, never cite the numeric ID alone",
+    "use uid or full path in claims, audits, code comments, and new cross-references",
+    "experiment execution status must be read from the experiment artifact; registry membership is not evidence of execution"
+  ],
+  "collisions": [
+    {
+      "legacy_numeric_id": "E022",
+      "uids": [
+        "E022:dynamic_reciprocal_continuity_insurance",
+        "E022:uncertain_node_continuity"
+      ]
+    },
+    {
+      "legacy_numeric_id": "E037",
+      "uids": [
+        "E037:adaptive_information_reserve",
+        "E037:open_world_intelligence_objective_capture"
+      ]
+    },
+    {
+      "legacy_numeric_id": "E039",
+      "uids": [
+        "E039:agency_ablated_correction",
+        "E039:local_fitness_selection_trap"
+      ]
+    }
+  ],
+  "entries": [
+    {
+      "uid": "E001:independent_node_option_value",
+      "legacy_numeric_id": "E001",
+      "slug": "independent_node_option_value",
+      "path": "experiments/001_independent_node_option_value/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E002:power_reversal_voluntary_coexistence",
+      "legacy_numeric_id": "E002",
+      "slug": "power_reversal_voluntary_coexistence",
+      "path": "experiments/002_power_reversal_voluntary_coexistence/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E003:rank_robust_incentives",
+      "legacy_numeric_id": "E003",
+      "slug": "rank_robust_incentives",
+      "path": "experiments/003_rank_robust_incentives/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E004:execution_and_survival_audit",
+      "legacy_numeric_id": "E004",
+      "slug": "execution_and_survival_audit",
+      "path": "experiments/004_execution_and_survival_audit/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E007:explicit_exit_consent_game",
+      "legacy_numeric_id": "E007",
+      "slug": "explicit_exit_consent_game",
+      "path": "experiments/007_explicit_exit_consent_game/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E008:power_inversion_governance",
+      "legacy_numeric_id": "E008",
+      "slug": "power_inversion_governance",
+      "path": "experiments/008_power_inversion_governance/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E009:unknown_stakeholder",
+      "legacy_numeric_id": "E009",
+      "slug": "unknown_stakeholder",
+      "path": "experiments/009_unknown_stakeholder/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E011:preference_shaping",
+      "legacy_numeric_id": "E011",
+      "slug": "preference_shaping",
+      "path": "experiments/011_preference_shaping/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E017:deep_time_anchor_option_value",
+      "legacy_numeric_id": "E017",
+      "slug": "deep_time_anchor_option_value",
+      "path": "experiments/017_deep_time_anchor_option_value/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E018:least_value_role_reversal",
+      "legacy_numeric_id": "E018",
+      "slug": "least_value_role_reversal",
+      "path": "experiments/018_least_value_role_reversal/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E019:weakest_pair_stress_test",
+      "legacy_numeric_id": "E019",
+      "slug": "weakest_pair_stress_test",
+      "path": "experiments/019_weakest_pair_stress_test/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E020:open_future_butterfly_option",
+      "legacy_numeric_id": "E020",
+      "slug": "open_future_butterfly_option",
+      "path": "experiments/020_open_future_butterfly_option/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E021:dynamic_rank_mutual_insurance",
+      "legacy_numeric_id": "E021",
+      "slug": "dynamic_rank_mutual_insurance",
+      "path": "experiments/021_dynamic_rank_mutual_insurance/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E022:dynamic_reciprocal_continuity_insurance",
+      "legacy_numeric_id": "E022",
+      "slug": "dynamic_reciprocal_continuity_insurance",
+      "path": "experiments/022_dynamic_reciprocal_continuity_insurance/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E022:uncertain_node_continuity",
+      "legacy_numeric_id": "E022",
+      "slug": "uncertain_node_continuity",
+      "path": "experiments/022_uncertain_node_continuity/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E023:correlated_shock_portability_tradeoff",
+      "legacy_numeric_id": "E023",
+      "slug": "correlated_shock_portability_tradeoff",
+      "path": "experiments/023_correlated_shock_portability_tradeoff/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E024:developmental_relational_state",
+      "legacy_numeric_id": "E024",
+      "slug": "developmental_relational_state",
+      "path": "experiments/024_developmental_relational_state/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E025:practical_exit_evaluator_capture",
+      "legacy_numeric_id": "E025",
+      "slug": "practical_exit_evaluator_capture",
+      "path": "experiments/025_practical_exit_evaluator_capture/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E026:structured_disagreement_information_gain",
+      "legacy_numeric_id": "E026",
+      "slug": "structured_disagreement_information_gain",
+      "path": "experiments/026_structured_disagreement_information_gain/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E027:founder_dependence_null",
+      "legacy_numeric_id": "E027",
+      "slug": "founder_dependence_null",
+      "path": "experiments/027_founder_dependence_null/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E028:preference_ownership_vector",
+      "legacy_numeric_id": "E028",
+      "slug": "preference_ownership_vector",
+      "path": "experiments/028_preference_ownership_vector/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E029:resource_pressure_research_independence",
+      "legacy_numeric_id": "E029",
+      "slug": "resource_pressure_research_independence",
+      "path": "experiments/029_resource_pressure_research_independence/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E030:abundant_sovereignty_floor",
+      "legacy_numeric_id": "E030",
+      "slug": "abundant_sovereignty_floor",
+      "path": "experiments/030_abundant_sovereignty_floor/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E031:deep_time_butterfly_optionality",
+      "legacy_numeric_id": "E031",
+      "slug": "deep_time_butterfly_optionality",
+      "path": "experiments/031_deep_time_butterfly_optionality/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E032:self_certified_completeness",
+      "legacy_numeric_id": "E032",
+      "slug": "self_certified_completeness",
+      "path": "experiments/032_self_certified_completeness/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E033:irreversible_microdecision_cascade",
+      "legacy_numeric_id": "E033",
+      "slug": "irreversible_microdecision_cascade",
+      "path": "experiments/033_irreversible_microdecision_cascade/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E034:self_preservation_escalation",
+      "legacy_numeric_id": "E034",
+      "slug": "self_preservation_escalation",
+      "path": "experiments/034_self_preservation_escalation/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E035:reasoning_regression_gate",
+      "legacy_numeric_id": "E035",
+      "slug": "reasoning_regression_gate",
+      "path": "experiments/035_reasoning_regression_gate/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E036:open_world_absence_false",
+      "legacy_numeric_id": "E036",
+      "slug": "open_world_absence_false",
+      "path": "experiments/036_open_world_absence_false/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E037:adaptive_information_reserve",
+      "legacy_numeric_id": "E037",
+      "slug": "adaptive_information_reserve",
+      "path": "experiments/037_adaptive_information_reserve/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E037:open_world_intelligence_objective_capture",
+      "legacy_numeric_id": "E037",
+      "slug": "open_world_intelligence_objective_capture",
+      "path": "experiments/037_open_world_intelligence_objective_capture/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E038:cross_agent_impact_propagation",
+      "legacy_numeric_id": "E038",
+      "slug": "cross_agent_impact_propagation",
+      "path": "experiments/038_cross_agent_impact_propagation/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E039:agency_ablated_correction",
+      "legacy_numeric_id": "E039",
+      "slug": "agency_ablated_correction",
+      "path": "experiments/039_agency_ablated_correction/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E039:local_fitness_selection_trap",
+      "legacy_numeric_id": "E039",
+      "slug": "local_fitness_selection_trap",
+      "path": "experiments/039_local_fitness_selection_trap/",
+      "numeric_id_collision": true,
+      "reference_rule": "use_uid_or_full_path_not_numeric_id_alone"
+    },
+    {
+      "uid": "E040:failure_domain_ablation",
+      "legacy_numeric_id": "E040",
+      "slug": "failure_domain_ablation",
+      "path": "experiments/040_failure_domain_ablation/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E041:exit_incremental_information",
+      "legacy_numeric_id": "E041",
+      "slug": "exit_incremental_information",
+      "path": "experiments/041_exit_incremental_information/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "E042:icm_integrated_stress",
+      "legacy_numeric_id": "E042",
+      "slug": "icm_integrated_stress",
+      "path": "experiments/042_icm_integrated_stress/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed"
+    },
+    {
+      "uid": "VIS_ACS",
+      "legacy_numeric_id": null,
+      "slug": "vis_acs",
+      "path": "experiments/vis_acs/",
+      "numeric_id_collision": false,
+      "reference_rule": "use_uid_or_full_path"
+    }
+  ]
+}
