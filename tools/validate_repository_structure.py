@@ -28,6 +28,7 @@ REQUIRED_NAVIGATION_FILES = (
     "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
     "state/DOCS_REGISTRY_v0_1.json",
     "state/THEORY_VERSION_REGISTRY_v0_1.json",
+    "state/PATH_ALIAS_REGISTRY_v0_1.json",
 )
 
 NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
@@ -221,6 +222,54 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                     StructureIssue(
                         "MISSING_ARCHIVED_THEORY",
                         f"theory registry points to missing archived body: {rel}",
+                    )
+                )
+
+    alias_registry_path = root / "state" / "PATH_ALIAS_REGISTRY_v0_1.json"
+    if alias_registry_path.is_file():
+        registry = _load_json(alias_registry_path)
+        seen_legacy: set[str] = set()
+        for alias in registry.get("aliases", []):
+            if not isinstance(alias, dict):
+                issues.append(
+                    StructureIssue(
+                        "INVALID_PATH_ALIAS",
+                        "path alias entry must be a mapping",
+                    )
+                )
+                continue
+            legacy = alias.get("legacy_path")
+            if not isinstance(legacy, str) or not legacy:
+                issues.append(
+                    StructureIssue(
+                        "INVALID_PATH_ALIAS",
+                        f"path alias has invalid legacy_path: {legacy!r}",
+                    )
+                )
+                continue
+            if legacy in seen_legacy:
+                issues.append(
+                    StructureIssue(
+                        "DUPLICATE_PATH_ALIAS",
+                        f"legacy path appears more than once: {legacy}",
+                    )
+                )
+            seen_legacy.add(legacy)
+
+            if not (root / legacy).is_file():
+                issues.append(
+                    StructureIssue(
+                        "MISSING_LEGACY_POINTER",
+                        f"legacy compatibility path missing: {legacy}",
+                    )
+                )
+
+            target = alias.get("target_path")
+            if isinstance(target, str) and target and not (root / target).is_file():
+                issues.append(
+                    StructureIssue(
+                        "BROKEN_PATH_ALIAS",
+                        f"legacy path {legacy} points to missing local target: {target}",
                     )
                 )
 
