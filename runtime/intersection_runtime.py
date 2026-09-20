@@ -8,7 +8,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from engine.live_reasoning_packet import build_packet
-from runtime.node_protocol import NodeRequest, NodeResponse, ReasoningNode, stable_run_id
+from runtime.node_protocol import (\n    NodeRequest,\n    NodeResponse,\n    ReasoningNode,\n    stable_run_id,\n    validate_node_response_for_request,\n)
 
 
 PROMOTABLE = {"KEEP", "MODIFY"}
