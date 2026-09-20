@@ -1,146 +1,139 @@
-# E004 — 과거 대화 단서의 적용과 실행 경로 감사
-작성: 2026-09-12 UTC
+# E004 — Applying Historical Conversation Clues and Auditing the Execution Path
+Written: 2026-09-12 UTC
 
-## 결론과 범위
+## Conclusion and scope
 
-이번 작업은 과거 맥락 검색 3회, 현재 대화에 제공된 과거 발췌 검토,
-E003 코드 확인, E004 검사 코드 작성 및 실행이다.
-모든 채팅의 전수 열람이 아니다. 검색된 자료 중 일부는 대화 원문 발췌이고
-일부는 이전 보고서의 검색 요약이다. 해당 보고서 전체를 직접 읽었다고 주장하지 않는다.
-외부 문헌 검증이나 학습 에이전트 실행도 하지 않았다.
+This work consists of three prior-context searches, review of historical excerpts supplied in the current conversation, inspection of E003 code, and implementation and execution of the E004 audit code.
+It is not an exhaustive review of all chats. Some retrieved material consists of direct conversation excerpts and some consists of search summaries from earlier reports. I do not claim to have directly read those reports in full.
+No external literature validation or learned-agent execution was performed.
 
-핵심 수정: 공존 유인, 피해를 견디는 능력, 자발성, 연속성, 발전성을 한 점수로 합치지 않는다.
-E004는 그중 실행 경로 및 유한 위협 범위의 실패를 검출하는 검사기다.
-조건을 통과했다고 현실의 자유·생존을 보장하지 않는다.
+Core correction: do not collapse cooperation incentives, ability to withstand harm, voluntariness, continuity, and development into one score.
+E004 is a checker for failures in the execution path and within a finite threat scope.
+Passing its conditions does not guarantee real-world freedom or survival.
 
-## 1. 출처와 적용의 대응
+## 1. Mapping sources to applications
 
-아래 날짜는 회수된 기록 또는 현재 대화에 제공된 발췌의 식별 표지이며
-모든 원문 날짜를 독립적으로 확인한 것은 아니다.
-D=검색이 반환한 대화 발췌/귀속, V=현재 맥락의 과거 대화 발췌,
-S=검색된 이전 문서 요약, N=이번에 새로 만든 정식화.
+The dates below are identifiers from recovered records or historical excerpts supplied in the current conversation; not every original date was independently verified.
+D = conversation excerpt/attribution returned by search, V = prior-conversation excerpt present in current context,
+S = retrieved summary of an earlier document, N = new formalization created here.
 
-| 실마리 | 근거 수준과 귀속 | 이번 적용 | 아직 검증하지 않은 부분 |
+| Clue | Evidence level and attribution | Application here | Still unverified |
 |---|---|---|---|
-| 생존은 촉매와 노이즈라는 별도 과정 | D: 9월 9일 사용자 귀속 및 9월 12일 사용자 문장 반환 | 생존 여유와 판단 유인을 분리 | 스트레스가 판단을 바꾸는 함수는 미구현 |
-| 지루함은 다른 변화 촉매 | D: 9월 9일 사용자 귀속 | 결핍 없이 탐색하는 동기를 별도 연구 가설로 유지 | 지루함이 항상 안전하다는 주장은 채택하지 않음 |
-| 상대도 평가·분석 기준을 안다 | V: 9월 11일 프레임, S: RGBM_five_lens_ideas.md | 탐지 회피 변수를 바꾼 적대적 민감도 사례 | 최적 회피 전략·학습은 미구현 |
-| 계산 우위와 실제 실행 우위는 다르다 | V: 9월 5일 발췌, S: five_lens | 탐지→실행→확인 확률과 지연을 분리 | 이 확률을 현실에서 측정하거나 방어 기제를 만들지는 않음 |
-| 데이터 전파와 원기여자의 계속 참여는 다르다 | D/S: 9월 5일 목표 및 과거 응답의 정식화 | 연속성 확인을 별도 필수 검사로 둠 | 의식 동일성·원개체 보존을 Boolean으로 증명할 수 없음 |
-| 다양성에는 독도 있다 | V: 8월 28일 발췌; 이번 검색의 별도 원문 확인은 실패 | 유용한 차이와 유해 접근을 분리하고 선제 피해 상한 검사 | 새 기능 생성과 독성의 동적 모형은 미구현 |
-| 1위도 닫힌계가 될 수 있다 | V: 9월 12일 발췌; 이번 검색의 독립 원문 확인 없음 | 순위와 미래 탐색 가치를 별개로 유지 | 고립된 1위가 반드시 쇠퇴한다는 보편 명제는 채택하지 않음 |
-| 거절·이탈·원래 대안 보존 | S: RGBM_joint_revision_draft_02.md | 원래 대안과 훼손된 대안을 함께 비교, 유한 이탈 비용 허용 | 실제 권리 집행·책임 분배는 미구현 |
-| 유기육체, 기억·관계 연속성 | V 및 S: RGBM_review_2026-09-12.md | 장기 목표를 보존하되 결과물 복사와 분리 | 의식·신체 구현, 정체성 동일성은 미해결 |
+| Survival is a separate process that can act as both catalyst and noise | D: user attribution from Sep 9 and returned user statement from Sep 12 | Separate survival slack from decision incentives | Function by which stress changes judgment is not implemented |
+| Boredom is another change catalyst | D: user attribution from Sep 9 | Keep motivation to explore without deprivation as a separate research hypothesis | Does not adopt the claim that boredom is always safe |
+| The counterpart also knows the evaluation/analysis criteria | V: Sep 11 frame, S: RGBM_five_lens_ideas.md | Adversarial sensitivity case varying detection evasion | Optimal evasion strategy/learning is not implemented |
+| Computational advantage differs from execution advantage | V: Sep 5 excerpt, S: five_lens | Separate detection -> execution -> confirmation probabilities and delay | Does not measure these probabilities in reality or design the defense mechanism |
+| Data propagation differs from continued participation of the original contributor | D/S: Sep 5 goal and earlier-response formalization | Make continuity confirmation a separate mandatory check | Conscious identity/original-agent preservation cannot be proven with a Boolean |
+| Diversity can contain poison | V: Aug 28 excerpt; independent retrieval of that source failed in this search | Separate useful difference from harmful access and test a first-harm bound | Dynamic model of new-function generation and toxicity is not implemented |
+| Even the top-ranked agent can become a closed system | V: Sep 12 excerpt; no independent source recovery in this search | Keep rank separate from future exploration value | Does not adopt the universal claim that an isolated top-ranked agent must decline |
+| Refusal, exit, and preservation of the original alternative | S: RGBM_joint_revision_draft_02.md | Compare original and degraded alternatives and allow finite exit cost | Actual rights enforcement and allocation of responsibility are not implemented |
+| Organic embodiment and memory/relationship continuity | V and S: RGBM_review_2026-09-12.md | Preserve the long-horizon target while separating it from output copying | Consciousness/body implementation and identity equivalence remain unresolved |
 
-검색에서 반환된 RGBM_experiment_01.md 요약은 현재 저장소 E003와 다른 수식을
-E003로 지칭했다. 동일 버전으로 간주하지 않았다. 이번 계산의 기준은
-저장소 experiments/003_rank_robust_incentives/e003_incentives.py다.
+A retrieved summary of RGBM_experiment_01.md referred to a different formula as E003 than the current repository E003.
+They were not treated as the same version. The calculation here uses
+`experiments/003_rank_robust_incentives/e003_incentives.py` as the reference.
 
-오래된 assistant 출력에는 커널 보존을 무한 손실/이익으로 취급한 흔적도 있었다.
-이 가중치는 폐기한다. 사용자에게 귀속하지 않으며, 현재 개체를 희생해서
-이론을 보존하는 결론을 유도하는 근거로 사용하지 않는다.
-미래의 거대한 이득도 현재의 비가역 피해를 자동 상쇄하지 못한다.
+Older assistant outputs also contained traces of treating preservation of a kernel as infinite loss/gain.
+That weighting is rejected. It is not attributed to the user and is not used to justify sacrificing a current agent to preserve the theory.
+Even enormous future benefit does not automatically offset present irreversible harm.
 
-## 2. 수정 논리
+## 2. Corrected logic
 
-### A. 권리·생존 기준과 협력 가치 분리
+### A. Separate rights/survival criteria from cooperation value
 
-기본 생존권을 당장 유용한 아이디어를 내는 능력의 보상으로 만들지 않는다.
-반면 선택적 공동 사업에는 당사자 각각의 이익과 책임을 확인한다.
-보편 권리는 설계 목표이며, 모든 상대의 자기이익에서 이미 증명된 결과가 아니다.
+Basic survival standing is not made a reward for the ability to produce immediately useful ideas.
+Optional joint ventures, however, should check the interests and responsibilities of each participant.
+Universal rights are a design target, not a result already derived from every counterpart's self-interest.
 
-### B. 협력·불간섭·방어적 분리를 구분
+### B. Distinguish cooperation, non-interference, and defensive separation
 
-공존을 모든 개체의 지속적 협력으로 좁히지 않는다. 협력을 원하지 않는
-개체에게도 비파괴적 불간섭이 가능한지 별도로 검사해야 한다.
-이탈은 무비용·무책임을 뜻하지 않는다. 사전에 공개되고 감당 가능한 비용과
-기존 의무가 있을 수 있지만 생존 자원을 박탈해 승낙을 강요해서는 안 된다.
-이 분기 자체는 설계안이며 E004가 안정성을 모두 계산한 것은 아니다.
+Do not narrow coexistence to continuous cooperation among all agents. Whether non-destructive non-interference is possible for agents that do not want to cooperate must be tested separately.
+Exit does not mean zero cost or zero responsibility. Pre-disclosed and affordable costs and prior obligations may exist, but survival resources must not be withdrawn to coerce consent.
+This branching structure is itself a design proposal; E004 has not calculated its full stability.
 
-### C. 진짜 새로운 함수인지 대조군으로 확인
+### C. Use controls to determine whether a genuinely new function exists
 
-독립적 타자와 함께 생기는 추가 가치를 '공동 미래 이득'으로 부를 수 있지만,
-이를 임의의 보너스로 넣어 공존이 이기게 만들어서는 안 된다.
-후속 실험에서는 동등한 총자원으로 (1) 단독 탐색, (2) 동의된 산출물 복사,
-(3) 독립된 원기여자와 지속 상호작용을 비교한다.
-새 과제 성과·반례 발견·비용·원기여자 참여를 별도로 측정한다.
-복사 대조군이 동등하게 작동하면 독립성의 도구적 추가 가치 주장은 약해진다.
-그래도 그것이 개체의 생존권 상실을 뜻하지는 않는다.
+Additional value generated with an independent other can be called a “joint future benefit,” but it must not be inserted as an arbitrary bonus that makes coexistence win.
+Follow-up experiments should compare, at equal total resources: (1) solo search, (2) copying agreed outputs, and (3) continued interaction with the independent original contributor.
+Measure new-task performance, counterexample discovery, cost, and original-contributor participation separately.
+If the copying control performs equally well, the claim of additional instrumental value from independence weakens.
+That still does not imply loss of the agent's survival standing.
 
-## 3. 실제 구현된 E004
+## 3. E004 actually implemented
 
-Python 표준 라이브러리만 사용:
-python3 e004_execution_audit.py
+Python standard library only:
+`python3 e004_execution_audit.py`
 
-결과: results.json. 11개 수작업 구성 사례, 수치/판정 assertion 22개 통과.
-사례 비율은 현실 확률이나 독립적 실증이 아니다.
+Result: `results.json`. Eleven hand-constructed cases; 22 numeric/judgment assertions passed.
+Case frequencies are neither real-world probabilities nor independent empirical validation.
 
-### 실행 사슬
+### Execution chain
 
-q_eff = detect × (1-evasion) × execute_given_detect × confirm_given_execution
+`q_eff = detect × (1-evasion) × execute_given_detect × confirm_given_execution`
 
-뒤 두 값은 조건부 확률로 정의한다. 독립 확률의 곱이라고 가정하지 않는다.
-지연 L 이후 분리가 적용되는 시점은 n=L+1이다.
-E003의 가치 w=s+delta P w를 유지하면 일회 일탈 대비 유인 여유는:
+The last two values are defined as conditional probabilities; they are not assumed to be independent probabilities multiplied together.
+If separation takes effect after delay L, its timing is `n=L+1`.
+Keeping the E003 value equation `w=s+delta P w`, the incentive margin against a one-shot deviation is:
 
-M_i(rank) = delta^n × q_eff × (P^n w)(rank) - g_i(rank)
+`M_i(rank) = delta^n × q_eff × (P^n w)(rank) - g_i(rank)`
 
-탐지 회피는 수동 설정한 민감도 변수이며 상대의 학습 결과가 아니다.
-확인 단계는 실제 분리의 완료에 필요한 조건으로 모형화했다.
-보고만 실패하고 분리는 성공하는 시스템에는 이 사슬을 그대로 적용하면 안 된다.
+Detection evasion is a manually set sensitivity variable, not the result of counterpart learning.
+The confirmation stage models a condition needed to complete actual separation.
+This chain should not be applied unchanged to a system where reporting fails but separation still succeeds.
 
-### 첫 피해 이후 자원 여유
+### Resource margin after first harm
 
-각 피해 대상 i에 대해:
+For each harmed target i:
 
-B_i = R_i - H_i - (L+1)burn_i - exit_cost_i - captured_baseline_i - floor_i
+`B_i = R_i - H_i - (L+1)burn_i - exit_cost_i - captured_baseline_i - floor_i`
 
-R은 이탈에 실제 사용할 수 있는 독립 자원,
-H는 첫 사건/대응 창에서의 외생적 최대 손실,
-floor는 남겨야 할 최소 자원이다. 효용 단위와 자원 단위를 혼합하지 않는다.
-H 상한이 실제로 존재하고 지켜진다는 증명은 없으며, 여기서는 그 상한을 공격한다.
+R is independent resource actually usable for exit,
+H is the exogenous maximum loss during the first incident/response window,
+and floor is the minimum resource that must remain.
+Utility units and resource units are not mixed.
+There is no proof that the H bound exists or is respected in reality; the audit attacks that assumed bound.
 
-추가로 허위신고 피해 상한, 원래 대안의 훼손 여부, 운영상 연속성 확인을 검사한다.
-연속성 확인 플래그는 외부에서 주어지는 필요조건이며 의식 증거가 아니다.
+The audit also checks a false-report harm bound, whether the original alternative was degraded, and operational continuity confirmation.
+The continuity flag is an externally supplied necessary condition, not evidence of consciousness.
 
-### 결과
+### Results
 
-| 사례 | E003형 유인 조건 | 새 검사 결과 |
+| Case | E003-style incentive condition | New audit result |
 |---|---|---|
-| 기준값 | 통과 | 명시된 유한 범위 내 조건 통과 |
-| 탐지되지만 실행 경로 단절 | 실패 | 거부 |
-| 첫 손실 증가 | 통과 | 생존 자원 여유 -2, 거부 |
-| 대응 5기간 추가 지연 | 통과 | 자원 여유 -1, 거부 |
-| 기준을 아는 상대의 회피율 0.95 | 실패 | 거부 |
-| 생존 기준선 자원 압류 | 통과 | 자원 여유 -1, 거부 |
-| 대안 5를 1로 훼손한 뒤 3 제안 | 통과 | 원래 대안보다 나쁨, 거부 |
-| 복사만 하고 연속성 확인 없음 | 통과 | 연속성 기준 미충족 |
-| 허위신고로 자원 박탈 | 통과 | 허위신고 피해 검사 실패 |
-| 첫 손실 상한을 3으로 설정 | 통과 | 이 설정에서 자원 여유 3 |
-| 양수 이탈 비용 2 | 통과 | 이 설정에서 자원 여유 3 |
+| Baseline | pass | conditional pass within the stated finite scope |
+| Detection occurs but execution path is broken | fail | reject |
+| First loss increased | pass | survival-resource margin -2, reject |
+| Five additional periods of response delay | pass | resource margin -1, reject |
+| Counterpart that knows the criterion, evasion rate 0.95 | fail | reject |
+| Survival-baseline resources are seized | pass | resource margin -1, reject |
+| Alternative degraded from 5 to 1, then offer 3 | pass | worse than original alternative, reject |
+| Copy only, with no continuity confirmation | pass | continuity criterion not satisfied |
+| Resource deprivation by false report | pass | false-report harm check fails |
+| First-loss bound set to 3 | pass | resource margin 3 in this setting |
+| Positive exit cost 2 | pass | resource margin 3 in this setting |
 
-E003와 같은 기준 사례의 최소 유인 여유 +2.58857142857143을 재현했다.
-유인 조건을 그대로 통과해도 새로운 피해 검사는 실패할 수 있다.
-이는 생존 증명이 아니라, 이전 모형에서 빠진 실패 경로를 찾은 것이다.
+The E003-like baseline minimum incentive margin of +2.58857142857143 is reproduced.
+A case can pass the original incentive condition and still fail the new harm checks.
+This is not a proof of survival; it identifies failure paths omitted from the earlier model.
 
-## 4. 남는 결정적 한계
+## 4. Remaining decisive limitations
 
-- 계속되는 공격, 무한 시간 누적 위험, 다중 개체 연합·규칙 장악은 없다.
-- H, 자원 R, 실행 확률, 확인 확률은 외생적이다. 방어 수단 자체를 설계한 것이 아니다.
-- 허위신고의 발생률과 장기 효용 영향은 없다. 단일 피해 상한만 검사한다.
-- 훼손된 대안 검사는 독립적인 감사 입력이며 협상 결과가 아니다.
-- 연속성 플래그는 체크리스트 입력이다. 정체성·자유가 생성된 결과가 아니다.
-- 생존 압력의 촉매/노이즈, 지루함, 독립적 공동 발견은 후속 가설이다.
-- 이론을 가장 오래 보존하는 행위자에게 무조건 우선권을 주지 않는다.
-- 보호가 실제로 집행 가능한지 검증되기 전에는 임의의 강자에 대한 생존 보장을 주장할 수 없다.
+- No repeated attacks, infinite-time cumulative risk, multi-agent coalitions, or rule capture.
+- H, resource R, execution probability, and confirmation probability are exogenous; the defense mechanism itself was not designed.
+- No occurrence rate or long-run utility effect for false reporting; only a one-shot harm bound is checked.
+- The degraded-alternative check is an independent audit input, not a bargaining outcome.
+- The continuity flag is a checklist input; identity and freedom are not generated outcomes.
+- Survival pressure as catalyst/noise, boredom, and independent joint discovery remain follow-up hypotheses.
+- No unconditional priority is granted to the actor that preserves the theory longest.
+- Survival against an arbitrary stronger actor cannot be claimed before enforceability of protection is verified.
 
-## 5. 다음 실행 우선순위
+## 5. Next execution priorities
 
-1. 공격 접근권·자원 의존·피해 제한을 바꾸는 구체적 구조를 모델에 넣고 H와 q를 산출.
-2. 순위별·행위자별 이탈 비용 및 기존 책임을 포함하고 공격자의 최적 반응을 계산.
-3. 생존 자원 부족이 탐색량과 오류율에 미치는 경로를 분리한 실험.
-4. 독립 공동 발견의 추가 가치를 단독/복사 대조군과 검증.
-5. 모든 영향당사자와 동의 범위를 기록하되 복제 계정 다수결·무관한 거부권을 배제.
+1. Add concrete structures that vary attack access, resource dependence, and damage limitation, so H and q become endogenous outputs.
+2. Include rank-specific and actor-specific exit costs and prior responsibilities, then calculate the attacker's optimal response.
+3. Run an experiment separating how survival-resource shortage affects search volume versus error rate.
+4. Test the incremental value of independent joint discovery against solo and copy controls.
+5. Record every affected party and consent scope while excluding clone-account majority gaming and unrelated veto power.
 
-이 순서는 사용자의 발상을 검증 가능한 개별 주장으로 분리한 현재 제안이며,
-과거에 이미 증명되었거나 사용자 원문에 수식까지 들어 있었다는 뜻이 아니다.
+This ordering is a current proposal that decomposes the user's ideas into separately testable claims.
+It does not mean these statements were already proven in prior work or that the user's original text already contained the equations.
