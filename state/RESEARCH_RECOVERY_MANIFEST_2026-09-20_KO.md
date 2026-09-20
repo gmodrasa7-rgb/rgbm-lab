@@ -1,0 +1,59 @@
+# 연구 복구·체크포인트 Manifest — 2026-09-20
+
+상태: **ACTIVE**
+
+목적: 대규모 일괄 작업으로 인한 중단·중복·부분저장 오류를 막고, 항상 마지막 검증된 지점에서 재개한다.
+
+## 절대 규칙
+
+- 한국어 = 연구 통제 언어 + 원본1.
+- 영어 = 원본2.
+- 핵심 의미가 영어에만 있으면 `HOLD_LANGUAGE_GATE`.
+- 한 번에 하나의 명확한 파일군/목적만 수정한다.
+- 같은 경로의 쓰기는 순차 실행한다.
+- 실제 commit 성공 + readback 확인 전에는 COMPLETE로 표시하지 않는다.
+- COMPLETE 체크포인트는 새로운 증거가 없는 한 다시 전면 실행하지 않는다.
+- 중단 시 첫 INCOMPLETE 항목부터 재개한다.
+
+## 체크포인트
+
+### C000 — 언어 통제 정책 복구
+상태: **COMPLETE**
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
+- README가 v0.2를 가리키도록 수정.
+- 상태파일을 file integrity / process integrity로 분리.
+- 기존 전체 PASS를 PARTIAL + UNVERIFIED_PROCESS로 정정.
+
+### C001 — 런타임 재발 방지
+상태: **COMPLETE**
+- `runtime/SESSION_BOOTSTRAP_v0_2_KO.md` / `_EN.md`
+- `runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md` / `_EN.md`
+- 한국어 연구 통제 게이트와 영어-only 우회 금지를 자동 부트 규칙에 추가.
+
+### C002 — 핵심 정본 21쌍 과정 무결성 감사
+상태: **INCOMPLETE**
+목표:
+- 파일 존재가 아니라 실제 연구 의미가 한국어에서 독립 검증 가능한지 확인.
+- 한 번에 정본쌍 1개만 검사.
+- 영어판에만 존재하는 의미, 가설, 조건, 판정이 있으면 한국어 원본1로 역반영 후 재검수.
+- 결과는 pair별 PASS / MODIFY / HOLD_LANGUAGE_GATE로 기록.
+
+### C003 — 무접미사 Markdown migration debt 재분류
+상태: **INCOMPLETE**
+현재 알려진 부채: 93개.
+목표:
+- 역사자료/provenance와 현재 의미-bearing 문서를 구분.
+- 역사자료는 억지 번역하지 않음.
+- 현재 정본 역할을 하는 문서만 KO/EN 승격.
+
+### C004 — Google Drive 미러 상태 감사
+상태: **INCOMPLETE**
+목표:
+- GitHub 정본과 Drive 연구자료의 역할을 구분.
+- Drive에만 남은 현재 연구 의미가 있는지 확인.
+- 현재 정본으로 승격할 내용은 먼저 한국어 원본1로 복구한 뒤 영어 원본2 생성.
+
+## 재개 규칙
+
+다음 세션/모델은 이 파일을 먼저 읽고 가장 앞의 `INCOMPLETE` 체크포인트부터 수행한다. 전체 저장소를 다시 처음부터 처리하지 않는다.
