@@ -90,6 +90,13 @@ R0/R1이 언제 실패하는지 공격한다.
 
 R5 내용은 R0~R4로 재승격될 때만 현재 판단에 사용한다.
 
+## 하위 색인
+
+- 이론: `theory/INDEX_KO.md`
+- 실험: `experiments/INDEX_KO.md` + `state/EXPERIMENT_REGISTRY_v0_1.json`
+- 거버넌스: `governance/INDEX_KO.md`
+- 보조문서: `docs/INDEX_KO.md`
+
 ## 2. 디렉터리 역할
 
 | 경로 | 역할 | 읽기 우선순위 |
