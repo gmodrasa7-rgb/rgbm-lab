@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "date": "2026-09-20",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "branch": "research/anti-closure-dual-channel-20260920",
@@ -9,7 +9,11 @@
     "conflict_authority": "ko",
     "human_readable_canon_requires_pair": true,
     "machine_artifacts_language_neutral": true,
-    "preserve_historical_provenance": true
+    "preserve_historical_provenance": true,
+    "research_control_language": "ko",
+    "english_only_decision_path_forbidden": true,
+    "external_english_requires_korean_semantic_review": true,
+    "process_integrity_required_for_overall_pass": true
   },
   "verified_pairs": [
     {
@@ -18,8 +22,8 @@
       "status": "present"
     },
     {
-      "ko": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md",
-      "en": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md",
+      "ko": "governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md",
+      "en": "governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md",
       "status": "present"
     },
     {
@@ -122,7 +126,10 @@
     "verified_pair_count": 21,
     "missing_ko": 0,
     "missing_en": 0,
-    "status": "PASS"
+    "status": "PARTIAL",
+    "file_pair_integrity": "PASS",
+    "process_integrity": "UNVERIFIED_PROCESS",
+    "note_ko": "KO/EN 쌍 존재는 확인되었으나, 과거 연구 과정 전체가 한국어 의미 통제 게이트를 통과했는지는 아직 검증되지 않았다."
   },
   "audit_ko": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
   "audit_en": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md"
