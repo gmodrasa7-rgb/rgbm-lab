@@ -111,7 +111,7 @@ A self-fulfilling low-valuation loop can occur if:
 `current market/social valuation ↓`
 → `income/time/education/health/tools/relationships/research access ↓`
 → `GF ↓`
-→ `future contribution probability ↓`
+→ `future contribution possibility/option space ↓`
 → `low valuation appears retrospectively justified`.
 
 ICM + Generativity Floor should therefore be tested not only as welfare expenditure but as:
@@ -127,14 +127,14 @@ When low LF eliminates an individual's GF, the loss may include not only current
 
 Call this candidate **Intergenerational Search-Space Loss**.
 
-This does not imply every individual has large future value. It means the current EF may be unable to justify assigning that future value exactly zero.
+This does not imply every individual has large future value. In an open world, a current EF with limited observations and model scope may lack justification for assigning that future value exactly zero. In a sufficiently established closed world, demonstrated absence of relevant paths can provide stronger evidence toward a near-zero judgment.
 
 ## 7. System success condition
 
 The goal is not to eliminate local fitness or competition.
 
 A more open system should:
-- maintain multiple failure domains in evaluation;
+- maintain multiple evaluation functions/channels with non-identical failure domains;
 - prevent winners from owning the entire future EF;
 - prevent lowest-ranked individuals from falling below ICM/GF;
 - preserve re-entry after failure;
@@ -149,7 +149,7 @@ In short:
 ## 8. Strong counterexamples
 
 Narrow or reject the theory if:
-- current EFs correlate extremely well with long-run total value;
+- current EFs repeatedly predict a preregistered long-run outcome vector that is evaluated independently of current winners (for example predictive accuracy, irreversible harm, recovery, and affected-party outcomes), including across regime shifts, with performance preserved across plural independent criteria;
 - preserving GF for low-valued agents adds almost no innovation, recovery, or future value;
 - GF costs repeatedly destroy other individuals' ICM;
 - a strong unified evaluator corrects better under regime shift than plural evaluation;
