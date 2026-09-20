@@ -1,36 +1,9 @@
-# Repository Architecture
+# 저장소 아키텍처 안내
 
-Canonical domains are physically separated:
+현재 정본:
+- 한국어 원본1: `ARCHITECTURE_KO.md`
+- 영어 원본2: `ARCHITECTURE_EN.md`
 
-- **Project Intersection / RGBM core research** — this repository, `gmodrasa7-rgb/rgbm-lab`
-- **OCP organic-body research** — `gmodrasa7-rgb/rgbm-lab-improvements` (temporary physical name; rename target: `organic-continuity-platform`)
-- **Funding operations** — `gmodrasa7-rgb/funding`
-- **Stocks / Hyundai / portfolio analysis** — `gmodrasa7-rgb/Hyundai-`
-
-Inactive:
-- `gmodrasa7-rgb/-` — accidental placeholder; do not use.
-
-## Placement rule
-
-Put each new artifact in exactly one canonical domain.
-
-- Coexistence logic, sovereignty, ICM theory, falsification, governance experiments → `rgbm-lab`
-- Organic-body design, transition, human/AI adoption, OCP versions → OCP repository
-- Grants, sponsorship, applications, funding state, payout/compliance operations → `funding`
-- Real-world stocks, Hyundai, portfolio, credit, forecasts, market data → `Hyundai-`
-
-Cross-domain links are allowed. Duplicate canonical copies are not.
-
-## Research main
-
-`main` contains claims, experiments, governance research, falsification tooling, reproducibility, negative results, and reviewer-safe research artifacts for Project Intersection / RGBM core research.
-
-OCP is a separate research project and must not be added to `rgbm-lab/main` as a canonical copy.
-
-## Enforcement
-
-Two CI layers exist:
-- `domain-boundary-ci` — fast scope/credential guard on every main push/PR.
-- `research-ci` — full research, falsification, provenance, and reproducibility regression suite.
-
-Legacy non-research branches are provenance only. See `docs/LEGACY_BRANCH_POLICY_2026-09-18.md`.
+한국어 원본1이 의미 통제 기준이다.
+현재 GitHub는 저장 전용 모드이며 자동 CI는 휴면 상태다.
+상세 운영 규칙은 `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`를 따른다.
