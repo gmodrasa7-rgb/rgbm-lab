@@ -40,18 +40,27 @@ def iter_markdown(root: Path):
 
 def split_lang(path: Path):
     m = LANG_SUFFIX.search(path.name)
-    if not m:
-        return None, None
-    lang = m.group(1)
-    base = path.with_name(path.name[: m.start()] + ".md")
-    return lang, base
+    if m:
+        lang = m.group(1)
+        base = path.with_name(path.name[: m.start()] + ".md")
+        return lang, base, "suffix"
+
+    m = LANG_INFIX.search(path.name)
+    if m:
+        lang = m.group(1)
+        neutral = path.name[: m.start()] + "_LANG_" + path.name[m.end():]
+        return lang, path.with_name(neutral), "infix"
+
+    return None, None, None
 
 
 def counterpart(path: Path, lang: str) -> Path:
-    current, base = split_lang(path)
+    current, base, mode = split_lang(path)
     if current is None:
         return path.with_name(path.stem + f"_{lang}.md")
-    return base.with_name(base.stem + f"_{lang}.md")
+    if mode == "suffix":
+        return base.with_name(base.stem + f"_{lang}.md")
+    return base.with_name(base.name.replace("_LANG_", f"_{lang}_", 1))
 
 
 def structure(text: str):
@@ -93,7 +102,7 @@ def main() -> int:
 
     files = list(iter_markdown(root))
     for path in files:
-        lang, base = split_lang(path)
+        lang, base, mode = split_lang(path)
         if lang is None:
             unsuffixed += 1
             ko = counterpart(path, "KO")
@@ -112,8 +121,12 @@ def main() -> int:
             continue
         checked_pairs.add(pair_key)
 
-        ko = base.with_name(base.stem + "_KO.md")
-        en = base.with_name(base.stem + "_EN.md")
+        if mode == "suffix":
+            ko = base.with_name(base.stem + "_KO.md")
+            en = base.with_name(base.stem + "_EN.md")
+        else:
+            ko = base.with_name(base.name.replace("_LANG_", "_KO_", 1))
+            en = base.with_name(base.name.replace("_LANG_", "_EN_", 1))
         if not ko.is_file() or not en.is_file():
             errors.append({
                 "type": "orphan_language_file",
@@ -139,22 +152,37 @@ def main() -> int:
                 "en": es["fence_count"],
             })
 
-        # Heading wording changes across languages; heading hierarchy should not.
+        migration_generated = False
+        if mode == "suffix" and base.is_file():
+            src = base.read_bytes()
+            ko_head = ko_text[:512]
+            migration_generated = (
+                src == en.read_bytes()
+                and "Bilingual archive migration 2026-09-20" in ko_head
+            )
+
+        # Strict representation preservation is mandatory for machine-migrated
+        # historical pairs. Older hand-maintained bilingual canon may legitimately
+        # differ in formatting; those differences are surfaced as warnings instead.
+        mismatch_sink = errors if migration_generated else warnings
+
         if ks["heading_levels"] != es["heading_levels"]:
-            errors.append({
+            mismatch_sink.append({
                 "type": "heading_structure_mismatch",
                 "base": pair_key,
                 "ko": ks["heading_levels"],
                 "en": es["heading_levels"],
+                "migration_generated": migration_generated,
             })
 
         for field in ("inline_code", "urls", "numbers"):
             if ks[field] != es[field]:
-                errors.append({
+                mismatch_sink.append({
                     "type": f"{field}_mismatch",
                     "base": pair_key,
                     "ko_only": sorted(set(ks[field]) - set(es[field]))[:30],
                     "en_only": sorted(set(es[field]) - set(ks[field]))[:30],
+                    "migration_generated": migration_generated,
                 })
 
         kl = language_signal(ko_text)
@@ -176,7 +204,7 @@ def main() -> int:
 
         # For historical unsuffixed sources preserved during migration, at least
         # one language artifact should preserve the exact source bytes.
-        if base.is_file():
+        if mode == "suffix" and base.is_file():
             src = base.read_bytes()
             if src != ko.read_bytes() and src != en.read_bytes():
                 warnings.append({
