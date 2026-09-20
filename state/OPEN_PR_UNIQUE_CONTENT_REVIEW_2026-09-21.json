@@ -1,0 +1,47 @@
+{
+  "schema_version": "0.1",
+  "authority": "DERIVED_NONCANONICAL_OPERATIONAL_REVIEW",
+  "generated_at": "2026-09-21",
+  "prs": [
+    {
+      "pr": 69,
+      "status": "KEEP_UNIQUE_DELTA_REAPPLY",
+      "finding": "Current main kernel lacks five narrowing clarifications present on the branch: standing-vs-feasibility, unknown-value non-inflation, delay-caused-catastrophe exception to reversibility preference, copy/backup not equal continuity, and power-reversal as diagnostic rather than proof.",
+      "action": "REAPPLY_AS_SMALL_KERNEL_CORRECTION_ON_CURRENT_MAIN_WITH_KO_EN_REVIEW"
+    },
+    {
+      "pr": 72,
+      "status": "PARTIAL_DELTA_REVIEW",
+      "finding": "The standalone ICM draft is older than the current R1 parent operational definition. It contains a broader 15-axis presentation and dynamic technology-access framing, but much of its substance is already subsumed by current ICM layers/axes.",
+      "action": "DO_NOT_MERGE_STANDALONE; EXTRACT_ONLY_NONREDUNDANT_DELTA_AFTER_AXIS_BY_AXIS_COMPARISON"
+    },
+    {
+      "pr": 70,
+      "status": "HOLD_REVERIFY_AND_LANGUAGE_GATE",
+      "finding": "The novelty gate contains potentially useful narrowing and differential-test logic, but it is an unsuffixed/English-only 2026-09-19 external-baseline document and its cited external state must be reverified before canonical promotion.",
+      "action": "REVERIFY_EXTERNAL_BASELINES; WRITE_KO_ORIGINAL1; THEN DECIDE KEEP_MODIFY_KILL"
+    },
+    {
+      "pr": 67,
+      "status": "HISTORICAL_AUDIT_CANDIDATE",
+      "finding": "The integrated logical-validity report is a useful dated synthesis but predates the 2026-09-20/21 repository reclassification, mixes now-separated OCP material, and is not a current canon entrypoint.",
+      "action": "PRESERVE_AS_R4_R5_HISTORICAL_AUDIT_ONLY_AFTER_KO_EN_CLASSIFICATION; DO_NOT_MERGE_AS_CURRENT_VERDICT"
+    },
+    {
+      "pr": 42,
+      "status": "KEEP_DELTA_HOLD_PROMOTION",
+      "finding": "Resource Constitution v0.4 contains nontrivial mechanisms beyond the recovered v0.3 delta (for example candidate/full protected standing split, creator-side provisioning for new persons, emergency capability expiry, strategic-control transition), but remains English-only draft and has an active adversarial attack lineage.",
+      "action": "EXTRACT_KO_ORIGINAL1_DELTA; LINK_TO_CURRENT_ICM/RESOURCE_LINEAGE; KEEP_PROMOTION_HOLD_UNTIL_ATTACK_REVIEW"
+    }
+  ],
+  "cross_issue_notes": [
+    {
+      "issue": 41,
+      "note": "Attack issue targets Resource Constitution v0.3 while PR #42 is v0.4; target-version lineage must be reconciled before closing either."
+    },
+    {
+      "issue": 44,
+      "note": "External novelty benchmark must follow current main + reviewed successor of PR #43, not stale PR #43 alone."
+    }
+  ]
+}
