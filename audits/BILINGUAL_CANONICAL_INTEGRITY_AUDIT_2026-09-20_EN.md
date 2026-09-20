@@ -87,3 +87,25 @@ Within the current Project Intersection / RGBM core canonical layer:
 - historical provenance deletion: **none**
 
 The remaining task is not to rewrite history, but to prevent historical artifacts from being mistaken for current canon.
+
+
+## 6. Storage-wide exhaustive re-audit — 2026-09-20 addendum
+
+Important: the earlier “PASS” applies to the **current core canonical layer**. Under the stricter requirement of “all stored materials without omissions,” the entire default branch was re-counted separately.
+
+- Total files: **434**
+- KO Original 1 paired Markdown: **38**
+- EN Original 2 paired Markdown: **38**
+- Unsuffixed legacy/pointer Markdown with separate KO/EN pairs: **16**
+- Language-neutral machine/data artifacts: **187**
+- Config: **2**
+- Other non-Markdown artifacts: **3**
+- Human-readable unpaired Markdown: **150**
+
+Exhaustive inventory: `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md` / `_EN.md`.
+
+Verdict is therefore split:
+- **Current core canonical layer: PASS**
+- **Repository-wide historical/experimental/support prose layer: NOT COMPLETE (150 unpaired Markdown)**
+
+These unpaired documents are not deleted or overwritten merely to make the audit appear to pass; provenance is preserved.
