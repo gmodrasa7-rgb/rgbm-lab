@@ -1,0 +1,98 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "machine-readable classification of supporting documentation",
+  "categories": {
+    "literature": {
+      "path": "docs/literature/",
+      "role": "external literature and historical cross-checks",
+      "canon_effect": "does_not_automatically_validate_internal_theory",
+      "artifacts": [
+        "docs/literature/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
+        "docs/literature/LITERATURE_CROSSWALK_E026_2026-09-18.md",
+        "docs/literature/LITERATURE_CROSSWALK_E037_2026-09-18.md",
+        "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_EN.md",
+        "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+        "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md",
+        "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md",
+        "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+        "docs/literature/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md"
+      ]
+    },
+    "recovery": {
+      "path": "docs/recovery/",
+      "role": "research continuity, recovery, preservation, and reconstructed context",
+      "canon_effect": "recovery_does_not_override_current_canon_without_promotion",
+      "artifacts": [
+        "docs/recovery/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+        "docs/recovery/CONTINUATION_CHARTER_2026-09-16.md",
+        "docs/recovery/CONTINUITY_CHECKPOINT_README.md",
+        "docs/recovery/CONTINUITY_CHECKPOINT_README_EN.md",
+        "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
+        "docs/recovery/CONTINUITY_SEED_2026-09-16.md",
+        "docs/recovery/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
+        "docs/recovery/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+        "docs/recovery/PRESERVATION_MANIFEST_2026-09-13.json",
+        "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
+        "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_EN.md",
+        "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+        "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
+        "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_EN.md",
+        "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+        "docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md",
+        "docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md"
+      ]
+    },
+    "methods": {
+      "path": "docs/methods/",
+      "role": "research methods, boundaries, release/tracking/falsification and operational support",
+      "canon_effect": "method_artifacts_are_distinct_from_research_conclusions",
+      "artifacts": [
+        "docs/methods/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
+        "docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+        "docs/methods/DOMAIN_BOUNDARY.md",
+        "docs/methods/DOMAIN_BOUNDARY_EN.md",
+        "docs/methods/DOMAIN_BOUNDARY_KO.md",
+        "docs/methods/ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md",
+        "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md",
+        "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
+        "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+        "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
+        "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md",
+        "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+        "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
+        "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md",
+        "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+        "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+        "docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md"
+      ]
+    },
+    "history": {
+      "path": "docs/history/",
+      "role": "dated research updates, root-cause analyses, audits and snapshots",
+      "canon_effect": "historical_snapshots_do_not_define_current_state",
+      "artifacts": [
+        "docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md",
+        "docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md",
+        "docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md",
+        "docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
+        "docs/history/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md",
+        "docs/history/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
+        "docs/history/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md",
+        "docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md"
+      ]
+    }
+  },
+  "compatibility_policy": {
+    "root_legacy_paths": "docs/<historical-filename>",
+    "behavior": "preserve pointer stubs for old links; new references use classified paths",
+    "cross_domain_pointers": [
+      "docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md",
+      "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md"
+    ]
+  }
+}
