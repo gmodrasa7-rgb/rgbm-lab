@@ -1,0 +1,66 @@
+# Theory Index — English Original 2
+### 2026-09-21
+
+Status: **ACTIVE NAVIGATION INDEX**
+
+Purpose: separate current core theory, supporting mechanisms, and historical/recovered material in `theory/` so older versions are not mistaken for current canon.
+
+## T0 — Top-level purpose
+
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+
+v0.7 is the current entry canon. v0.1-v0.6 are historical/provenance.
+
+## T1 — Current core theory and operational definitions
+
+- `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
+- `ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
+- `LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
+- `LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
+- `EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md`
+- `POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md`
+
+This is not a list of proven truths. It is the current high-priority review surface used by the parent research flow.
+
+## T2 — Supporting theory and mechanism candidates
+
+- `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md`
+- `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md`
+- `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md`
+- `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md`
+- `CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md`
+- `CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md`
+- `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md`
+- `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md`
+- `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md`
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
+- `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md`
+- `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md`
+- `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md`
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
+
+Check each file and its linked experiment/review/audit for status and evidence level.
+
+## T3 — Recovered and historical material
+
+Examples:
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md`
+- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md`
+- `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md`
+- `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
+- `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
+- old versions of Final Purpose, Open-World Objective Capture, and Epistemic Non-Closure
+
+T3 cannot override current canon merely by existing. Re-promotion requires new evidence, counterexamples, or changed assumptions under the branch lifecycle protocol.
+
+## Version selection
+
+Prefer the latest semantic version identified by README/research map/audit as current. Korean Original 1 governs semantic conflicts. Preserve old versions as provenance. Current human-readable canon should have a KO/EN pair; historical artifacts may remain unpaired.
+
+## Links
+
+- parent map: `../RESEARCH_MAP_EN.md`
+- experiment identity: `../experiments/INDEX_EN.md`
+- audits: `../audits/`
+- machine state: `../state/REPOSITORY_NAVIGATION_v0_1.json`
