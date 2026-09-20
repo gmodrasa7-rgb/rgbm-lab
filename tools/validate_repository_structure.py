@@ -26,6 +26,7 @@ REQUIRED_NAVIGATION_FILES = (
     "state/REPOSITORY_NAVIGATION_v0_1.json",
     "state/EXPERIMENT_REGISTRY_v0_1.json",
     "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
+    "state/DOCS_REGISTRY_v0_1.json",
 )
 
 NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
@@ -170,6 +171,28 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                         f"private registry points to missing artifact: {rel}",
                     )
                 )
+
+    docs_registry_path = root / "state" / "DOCS_REGISTRY_v0_1.json"
+    if docs_registry_path.is_file():
+        registry = _load_json(docs_registry_path)
+        categories = registry.get("categories", {})
+        for category, spec in categories.items():
+            if not isinstance(spec, dict):
+                issues.append(
+                    StructureIssue(
+                        "INVALID_DOCS_CATEGORY",
+                        f"docs category must be a mapping: {category}",
+                    )
+                )
+                continue
+            for rel in spec.get("artifacts", []):
+                if not isinstance(rel, str) or not (root / rel).is_file():
+                    issues.append(
+                        StructureIssue(
+                            "MISSING_CLASSIFIED_DOC",
+                            f"docs registry points to missing artifact: {rel}",
+                        )
+                    )
 
     canonical_repositories = root / "CANONICAL_REPOSITORIES_KO.md"
     if canonical_repositories.is_file():
