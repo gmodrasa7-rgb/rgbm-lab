@@ -1,9 +1,11 @@
-## Research PR checklist
+# 연구 PR 체크리스트 — 한글 원본1
 
-- [ ] This change is research, research-governance, reproducibility, or reviewer-safe research material.
-- [ ] It does not add live funding/application/payment state.
-- [ ] It does not add non-research personal-operational state.
-- [ ] New claims have falsification/kill conditions or explicitly remain provisional.
-- [ ] Failed/negative prior results are preserved.
-- [ ] CI and domain-boundary checks pass.
-- [ ] No credentials or raw identity/payment artifacts are included.
+- [ ] 이 변경은 연구, 연구 거버넌스, 재현성 또는 검토자 안전 연구자료에 해당한다.
+- [ ] 실시간 펀딩/신청/결제 상태를 추가하지 않는다.
+- [ ] 연구와 무관한 개인 운영 상태를 추가하지 않는다.
+- [ ] 새 주장은 반증/폐기 조건을 가지거나 명시적으로 잠정 상태를 유지한다.
+- [ ] 기존 실패/음성 결과를 보존한다.
+- [ ] 현재 GitHub는 저장 전용 모드임을 반영했다. 자동 CI 성공을 완료 조건으로 요구하지 않는다.
+- [ ] 실행 결과를 주장하면 실제 실행 환경·입력 버전·출력·재현 상태를 기록했다.
+- [ ] 한국어 원본1에서 핵심 의미를 검수했고 영어 원본2를 동기화했다.
+- [ ] 자격증명이나 원시 신원/결제 자료를 포함하지 않는다.
