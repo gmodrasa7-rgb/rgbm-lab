@@ -9,11 +9,14 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from engine.priority_allocation_agent import (  # noqa: E402
+    DependencyCycleError,
     Intervention,
     PriorityImprovementAgent,
     PriorityTrack,
     TrackEvaluation,
     TrackEvaluationValidationError,
+    dependency_depth,
+    dependency_readiness,
     normalize_allocations,
     score_track,
 )
@@ -119,3 +122,84 @@ def test_intervention_nan_gain_is_rejected():
     evaluations = {"a": evaluation(), "b": evaluation()}
     with pytest.raises(ValueError, match="expected_gain"):
         a.propose_interventions(tracks, evaluations)
+
+
+def test_dependency_depth_fails_explicitly_on_cycle():
+    a = PriorityTrack(1, "a", "A", "A objective", dependencies=("b",))
+    b = PriorityTrack(2, "b", "B", "B objective", dependencies=("a",))
+    by_key = {"a": a, "b": b}
+
+    with pytest.raises(DependencyCycleError, match="dependency cycle"):
+        dependency_depth(a, by_key)
+
+
+def test_cycle_blocks_agent_cycle_before_ranking_or_allocation():
+    a = PriorityTrack(1, "a", "A", "A objective", dependencies=("b",))
+    b = PriorityTrack(2, "b", "B", "B objective", dependencies=("a",))
+
+    with pytest.raises(DependencyCycleError, match="block ranking/allocation"):
+        agent().cycle([a, b])
+
+
+def test_dependency_readiness_uses_weakest_dependency_evidence_floor():
+    target = PriorityTrack(
+        1,
+        "target",
+        "Target",
+        "Target objective",
+        dependencies=("strong", "weak"),
+    )
+    evaluations = {
+        "strong": evaluation(evidence_quality=0.9, reproducibility=0.8),
+        "weak": evaluation(evidence_quality=0.2, reproducibility=0.7),
+    }
+
+    assert dependency_readiness(target, evaluations) == pytest.approx(0.2)
+
+
+def test_dependency_count_does_not_create_allocation_bonus_when_dependency_is_fully_ready():
+    independent = PriorityTrack(1, "independent", "Independent", "objective")
+    dependent = PriorityTrack(
+        2,
+        "dependent",
+        "Dependent",
+        "objective",
+        dependencies=("support",),
+    )
+    evaluations = {
+        "independent": evaluation(),
+        "dependent": evaluation(),
+        "support": evaluation(evidence_quality=1.0, reproducibility=1.0),
+    }
+
+    allocation = agent().allocate(
+        [independent, dependent],
+        evaluations,
+        total_budget=1.0,
+    )
+
+    assert allocation["independent"] == pytest.approx(allocation["dependent"])
+
+
+def test_unresolved_dependency_reduces_allocation_instead_of_rewarding_dependency_count():
+    independent = PriorityTrack(1, "independent", "Independent", "objective")
+    dependent = PriorityTrack(
+        2,
+        "dependent",
+        "Dependent",
+        "objective",
+        dependencies=("support",),
+    )
+    evaluations = {
+        "independent": evaluation(),
+        "dependent": evaluation(),
+        "support": evaluation(evidence_quality=0.2, reproducibility=0.8),
+    }
+
+    allocation = agent().allocate(
+        [independent, dependent],
+        evaluations,
+        total_budget=1.0,
+    )
+
+    assert allocation["dependent"] < allocation["independent"]
