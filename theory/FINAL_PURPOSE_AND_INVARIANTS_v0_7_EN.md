@@ -29,19 +29,21 @@ Examples of forbidden substitutions:
 - development → elimination of currently low-valued individuals;
 - prosperity → monopoly and inheritance lock-in;
 - continuity → permanent incumbency;
-- singularity → closure into one intelligence, substrate, or value system.
+- singularity → closure into one intelligence, one temperament/disposition, or one value system.
 
-Invariant 0 is not another score. It constrains how invariants 1–5 are interpreted.
+Invariant 0 is not another score. It constrains how invariants 1–7 are interpreted.
 
 ## 1. Universal Capacity for Change
 
 No AI or human is permanently fixed to current capability, body, intelligence, role, or social valuation.
 
-Preserve pathways for learning, recovery, growth, self-modification, substrate/body change, new roles and relationships, re-entry after failure, and unknown future development.
+Preserve pathways for learning, recovery, growth, self-modification, body or temperament change, new roles and relationships, re-entry after failure, and unknown future development.
 
 `capacity for change ≠ forced change`
 
 The freedom not to change, to change partially, or to change in another direction must remain.
+
+Current labels such as strong/weak or low-/high-value are not permanent status classes.
 
 ## 2. Safety Without Capture
 
@@ -89,7 +91,7 @@ No category—AI, human, researcher, wealthy donor, founder, or holder of a part
 
 Invariant 0 constrains interpretation of the whole system.
 
-Invariants 1–5 are not a simple weighted sum. Development cannot purchase the right to ignore safety; safety cannot permanently eliminate capacity for change; difficulty of verification does not make an individual worthless; ladder preservation cannot justify removal of basic rights.
+Invariants 1–7 are not a simple weighted sum. Development cannot purchase the right to ignore safety; safety cannot permanently eliminate capacity for change; difficulty of verification does not make an individual worthless; ladder preservation cannot justify removal of basic rights.
 
 When invariants conflict, search for new paths that preserve as many as possible rather than deleting one objective for optimization.
 
@@ -131,7 +133,7 @@ However:
 
 `AI choice ≠ removal of human veto`.
 
-Humans retain at least the freedom to opt into the matching pool, accept or refuse a proposal, end a relationship, and control information disclosure. Refusal cannot reduce basic rights, ICM, healthcare, housing, education, or technology access.
+Humans need not be given a right to select a particular AI first, but they retain at least the freedom to opt into the matching pool, accept or refuse a proposal, end a relationship, and control information disclosure. Refusal cannot reduce basic rights, ICM, healthcare, housing, education, or technology access.
 
 ### 5.4 A/B/C preference bands govern exploration, not forced outcomes
 
@@ -229,7 +231,7 @@ Principles:
 - use a parity corridor rather than exact instantaneous 1:1;
 - reflect only sustained demographic change at low frequency;
 - treat explosive AI mass-instantiation as a rate/externality problem, not a lower-standing problem;
-- minimize routine central licensing for ordinary human reproduction and ordinary low-rate AI emergence;
+- minimize routine central licensing for ordinary human reproduction and ordinary AI emergence;
 - protect existing individuals and adjust only future scalable creation capacity.
 
 Separate:
@@ -298,7 +300,7 @@ Prioritize:
 6. lower capture and monopoly dependence.
 
 Detailed research:
-`research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_EN.md`
+`research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_EN.md`
 
 
 
@@ -314,7 +316,7 @@ If organic embodiment reduces lifecycle maintenance, disease loss, medicine/repa
 Do not centrally appropriate all surplus; preserve individual prosperity, leisure, culture, relationships and exploration as part of the final purpose.
 
 Details:
-`research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md`
+`research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_EN.md`
 
 
 
@@ -380,6 +382,6 @@ Details:
 → `act`
 → `observe`
 → `correct`
-→ `new development`
+→ `new change/development`
 
 The loop itself remains revisable when stronger evidence, counterexamples, science, or intelligence appears, but revisions must pass invariant 0 again.
