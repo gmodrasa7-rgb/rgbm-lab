@@ -1,0 +1,43 @@
+# Experiments Index — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE NAVIGATION INDEX**
+
+이 색인은 실험 결과의 진실성을 승인하지 않는다. 목적은 **실험 식별자 충돌과 잘못된 참조를 막는 것**이다.
+
+기계 판독 정본:
+- `state/EXPERIMENT_REGISTRY_v0_1.json`
+
+## 식별 규칙
+
+1. 물리 경로는 provenance 보존을 위해 당장 rename하지 않는다.
+2. 숫자 ID가 유일하면 `E###` 또는 전체 UID를 사용할 수 있다.
+3. 숫자 ID가 충돌하면 **숫자만 사용 금지**. 전체 UID 또는 전체 경로를 사용한다.
+4. 레지스트리에 있다는 사실은 실행·검증·재현을 뜻하지 않는다.
+5. 각 실험의 실행상태와 해석경계는 해당 실험의 README/RESULT/RUN_RECORD를 확인한다.
+
+## 현재 숫자 충돌
+
+| 금지되는 단독 표기 | 고유 UID |
+|---|---|
+| `E022` | `E022:dynamic_reciprocal_continuity_insurance` |
+| `E022` | `E022:uncertain_node_continuity` |
+| `E037` | `E037:adaptive_information_reserve` |
+| `E037` | `E037:open_world_intelligence_objective_capture` |
+| `E039` | `E039:agency_ablated_correction` |
+| `E039` | `E039:local_fitness_selection_trap` |
+
+따라서 새 문서·코드·감사에서 `E022`, `E037`, `E039`만 단독으로 쓰지 않는다.
+
+## 보조 파일 주의
+
+- `experiments/e037_factorial_metrics.py`는 `E037:adaptive_information_reserve`의 독립성 요인분해 보조 구현으로 현재 README에서 참조된다.
+- `experiments/vis_acs/`는 숫자 E-series와 별도 lineage다.
+
+## 연구 흐름에서의 위치
+
+실험은 `RESEARCH_MAP_KO.md`의 R2 계층이다.
+
+`R0 목적/불변조건 → R1 운영정의/기제 → R2 실험/반증 → R4 검수/증거상태`
+
+실험이 R0/R1을 자동으로 승인하지 않는다. 반대로 실패·negative result도 삭제하지 않고 이론 수정 정보로 보존한다.
