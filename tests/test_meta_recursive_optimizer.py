@@ -8,6 +8,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
+from engine.benchmark_registry import (  # noqa: E402
+    BenchmarkCase,
+    BenchmarkPartition,
+    BenchmarkRegistryError,
+    make_registry,
+)
 from engine.meta_recursive_optimizer import (  # noqa: E402
     MetaEvaluation,
     MetaEvaluationValidationError,
@@ -15,6 +21,22 @@ from engine.meta_recursive_optimizer import (  # noqa: E402
     SearchPolicy,
     score_meta,
 )
+
+
+
+
+def benchmark(case_id, partition=BenchmarkPartition.TUNING, *, lineage=None):
+    return BenchmarkCase(
+        case_id=case_id,
+        partition=partition,
+        environment_id=f"env:{case_id}",
+        lineage_id=lineage or f"lineage:{case_id}",
+        source_refs=(f"source:{case_id}",),
+    )
+
+
+def registry(*cases):
+    return make_registry(cases)
 
 
 def good_eval(**changes):
@@ -37,7 +59,10 @@ def test_meta_kill_conditions_are_causally_applied_to_candidate_acceptance():
     def evaluator(policy, heldout_ids):
         return good_eval(leakage_penalty=0.30)
 
-    optimizer = MetaRecursiveOptimizer(evaluator)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(benchmark("holdout-A")),
+    )
     candidate = optimizer.evaluate(SearchPolicy({"x": 1.0}), ["holdout-A"])
     assert candidate.evaluation.killed
     assert candidate.score == float("-inf")
@@ -48,7 +73,10 @@ def test_low_reproducibility_is_killed_even_if_evaluator_does_not_mark_killed():
     def evaluator(policy, heldout_ids):
         return good_eval(reproducibility=0.20)
 
-    optimizer = MetaRecursiveOptimizer(evaluator)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(benchmark("holdout-A")),
+    )
     candidate = optimizer.evaluate(SearchPolicy({"x": 1.0}), ["holdout-A"])
     assert candidate.evaluation.killed
     assert "not reproducible" in candidate.evaluation.kill_reason
@@ -58,7 +86,14 @@ def test_declared_train_holdout_overlap_is_killed_before_selection():
     def evaluator(policy, heldout_ids):
         return good_eval()
 
-    optimizer = MetaRecursiveOptimizer(evaluator)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("train-A", BenchmarkPartition.PROPOSAL),
+            benchmark("shared-X"),
+            benchmark("holdout-B"),
+        ),
+    )
     policy = SearchPolicy({"x": 1.0}, tuned_on_ids=("train-A", "shared-X"))
     candidate = optimizer.evaluate(policy, ["holdout-B", "shared-X"])
     assert candidate.evaluation.killed
@@ -70,7 +105,13 @@ def test_disjoint_train_holdout_policy_can_survive_meta_guard():
     def evaluator(policy, heldout_ids):
         return good_eval()
 
-    optimizer = MetaRecursiveOptimizer(evaluator)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("train-A", BenchmarkPartition.PROPOSAL),
+            benchmark("holdout-B"),
+        ),
+    )
     policy = SearchPolicy({"x": 1.0}, tuned_on_ids=("train-A",))
     candidate = optimizer.evaluate(policy, ["holdout-B"])
     assert not candidate.evaluation.killed
@@ -82,7 +123,16 @@ def test_selected_generation_records_evaluation_ids_as_future_tuning_history():
         robustness = min(1.0, 0.50 + 0.05 * policy.beam_width)
         return good_eval(heldout_robustness=robustness)
 
-    optimizer = MetaRecursiveOptimizer(evaluator, beam_width=2, min_meta_improvement=0.01)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("design-A", BenchmarkPartition.PROPOSAL),
+            benchmark("selection-B"),
+            benchmark("selection-C"),
+        ),
+        beam_width=2,
+        min_meta_improvement=0.01,
+    )
     seed = SearchPolicy({"x": 1.0}, beam_width=2, tuned_on_ids=("design-A",))
     survivors = optimizer.run_generation([seed], ["selection-B", "selection-C"])
     assert survivors
@@ -96,7 +146,12 @@ def test_reusing_a_previous_selection_set_in_next_generation_yields_no_survivor(
         robustness = min(1.0, 0.50 + 0.05 * policy.beam_width)
         return good_eval(heldout_robustness=robustness)
 
-    optimizer = MetaRecursiveOptimizer(evaluator, beam_width=2, min_meta_improvement=0.01)
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(benchmark("reuse-X")),
+        beam_width=2,
+        min_meta_improvement=0.01,
+    )
     first = optimizer.run_generation([SearchPolicy({"x": 1.0}, beam_width=2)], ["reuse-X"])
     assert first
     second = optimizer.run_generation(first, ["reuse-X"])
@@ -135,3 +190,74 @@ def test_nonfinite_meta_weight_is_rejected(bad_weight):
 
     with pytest.raises(MetaEvaluationValidationError, match="must be finite"):
         score_meta(good_eval(), weights)
+
+
+def test_meta_optimizer_rejects_unregistered_selection_case():
+    def evaluator(policy, evaluation_ids):
+        return good_eval()
+
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(benchmark("registered-A")),
+    )
+
+    with pytest.raises(BenchmarkRegistryError, match="unregistered benchmark ids"):
+        optimizer.run_generation(
+            [SearchPolicy({"x": 1.0})],
+            ["unregistered-X"],
+        )
+
+
+def test_meta_optimizer_selection_path_rejects_validation_partition():
+    def evaluator(policy, evaluation_ids):
+        return good_eval()
+
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("validation-A", BenchmarkPartition.VALIDATION),
+        ),
+    )
+
+    with pytest.raises(BenchmarkRegistryError, match="required partition tuning"):
+        optimizer.run_generation(
+            [SearchPolicy({"x": 1.0})],
+            ["validation-A"],
+        )
+
+
+def test_renamed_tuning_case_with_same_lineage_is_killed_as_leakage():
+    def evaluator(policy, evaluation_ids):
+        return good_eval()
+
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("tune-old", lineage="shared-lineage"),
+            benchmark("tune-renamed", lineage="shared-lineage"),
+        ),
+    )
+    policy = SearchPolicy({"x": 1.0}, tuned_on_ids=("tune-old",))
+
+    candidate = optimizer.evaluate(policy, ["tune-renamed"])
+
+    assert candidate.evaluation.killed
+    assert candidate.evaluation.leakage_penalty == 1.0
+    assert "shared-lineage" in candidate.evaluation.kill_reason
+
+
+def test_policy_tuning_history_cannot_reference_validation_case():
+    def evaluator(policy, evaluation_ids):
+        return good_eval()
+
+    optimizer = MetaRecursiveOptimizer(
+        evaluator,
+        benchmark_registry=registry(
+            benchmark("validation-old", BenchmarkPartition.VALIDATION),
+            benchmark("tune-new"),
+        ),
+    )
+    policy = SearchPolicy({"x": 1.0}, tuned_on_ids=("validation-old",))
+
+    with pytest.raises(BenchmarkRegistryError, match="proposal/tuning"):
+        optimizer.evaluate(policy, ["tune-new"])
