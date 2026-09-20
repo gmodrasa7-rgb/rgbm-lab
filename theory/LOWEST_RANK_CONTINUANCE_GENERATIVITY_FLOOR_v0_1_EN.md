@@ -44,7 +44,15 @@ Re-evaluate every major rule under:
 
 `self = lowest-ranked protected individual`.
 
-A rule is a failure candidate if ICM, exit, or future option space disappears merely because the individual is judged low in intelligence, productivity, economic value, popularity, political power, current usefulness, reputation, or conformity.
+A rule is a failure candidate if ICM, exit, or future option space disappears merely because the individual is judged low in intelligence, productivity, economic value, popularity, political power, current usefulness, reputation, conformity, has a failure history, holds non-mainstream ideas, or has a different temperament/type.
+
+### 3.1 No protected-classification bypass
+
+The test `self = lowest-ranked protected individual` must not be bypassed by redefining inconvenient individuals as "unprotected."
+
+Criteria for protected-agent or independent-agent classification must not be monopolized by the current winner or a single evaluator; evidence, reasons, appeal, and review paths should be auditable. Failure history, non-mainstream ideas, low reputation, low conformity, or different temperament/type must not automatically erase protection. Substantive uncertainty about agency or independence must not automatically be converted into non-protection.
+
+Capture of this classification gate is a separate failure mode.
 
 ## 4. Generativity Floor
 
@@ -76,7 +84,7 @@ This does not imply infinite preservation at any cost. Evaluate preservation cos
 
 Protecting next-generation and later-generation possibility does not create hereditary privilege for a family, lineage, or model family.
 
-- each new generation gains standing as independent individuals;
+- each new generation has independent standing as an independent individual;
 - low rank is not inherited;
 - high rank or control is not automatically inherited;
 - each generation receives independent access to ICM and development ladders;
