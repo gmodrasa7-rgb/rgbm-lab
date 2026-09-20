@@ -35,7 +35,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="unknowns_irreversibility",
         patterns=("unknown", "모름", "irreversible", "비가역", "소멸", "삭제", "terminate", "shutdown", "future effect", "미래"),
         files=(
-            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
+            "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
             "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
             "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
         ),
@@ -128,7 +128,7 @@ def _dedupe(items: Iterable[str]) -> list[str]:
 def build_packet(root: Path, query: str) -> dict:
     kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
     recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_2.json"
-    bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_1.md"
+    bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_2_KO.md"
     reservoir_path = root / "state" / "BRANCH_RESERVOIR_v0_1.json"
     core_problem_guard_path = root / "state" / "CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json"
     challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
@@ -146,7 +146,7 @@ def build_packet(root: Path, query: str) -> dict:
             "CLAIMS.md",
             "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
             "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
-            "runtime/SESSION_BOOTSTRAP_v0_1.md",
+            "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
             "state/BRANCH_RESERVOIR_v0_1.json",
             "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
             *[path for rule in matched for path in rule.files],
