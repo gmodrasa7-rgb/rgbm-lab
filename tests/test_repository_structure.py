@@ -1,0 +1,83 @@
+from __future__ import annotations
+
+import json
+from pathlib import Path
+import shutil
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from tools.validate_repository_structure import (  # noqa: E402
+    validate_repository_structure,
+)
+
+
+def codes(issues):
+    return {issue.code for issue in issues}
+
+
+def test_current_repository_navigation_structure_is_internally_consistent():
+    issues = validate_repository_structure(ROOT)
+    assert issues == ()
+
+
+def test_validator_detects_root_readme_drift(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+    (repo / "README.md").write_text("drift", encoding="utf-8")
+
+    assert "ROOT_README_DRIFT" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_unregistered_numbered_experiment(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+    (repo / "experiments" / "777_unregistered_case").mkdir(parents=True)
+
+    assert "UNREGISTERED_EXPERIMENT" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_collision_registry_mismatch(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "EXPERIMENT_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    for collision in data["collisions"]:
+        if collision["legacy_numeric_id"] == "E022":
+            collision["uids"] = ["E022:wrong"]
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "EXPERIMENT_COLLISION_REGISTRY_MISMATCH" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_missing_private_artifact(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "PRIVATE_RESEARCH_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["artifacts"][0]["path"] = "research/private/missing.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "MISSING_PRIVATE_ARTIFACT" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_stale_ocp_pointer(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "CANONICAL_REPOSITORIES_KO.md"
+    text = path.read_text(encoding="utf-8").replace(
+        "OCP_v0_14_KO.md",
+        "OCP_v0_13_KO.md",
+    )
+    path.write_text(text, encoding="utf-8")
+
+    assert "STALE_OCP_CANON_POINTER" in codes(validate_repository_structure(repo))
