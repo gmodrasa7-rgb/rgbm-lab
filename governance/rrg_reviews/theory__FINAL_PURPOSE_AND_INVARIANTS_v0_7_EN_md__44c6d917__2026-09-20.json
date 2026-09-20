@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+  "artifact_git_blob_sha": "44c6d9176410c634caadffb1b54b188c5f306bea",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "The 0–7 structure should be revised or replaced if real deployment turns protected-agent classification, demographic baselines, safety, or ICM allocation into new capture or coercion; if aggregate ICM expansion licenses sacrifice of existing individuals; or if an evidence-backed alternative preserves standing, practical exit, recovery, and independent correction paths better with fewer constraints.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "standing",
+    "practical_exit",
+    "ICM_floor",
+    "population_baseline_B_c",
+    "effective_control_cluster",
+    "creation_rate_externality",
+    "aggregate_ICM_capacity",
+    "lowest_rank_generativity_floor"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "Alternative final-purpose formulations, demographic and creation-rate governance, lower-cost ICM designs, and different anti-capture/recovery architectures remain live falsification branches. The artifact explicitly keeps itself and the 0–7 structure revisable under stronger evidence and counterexamples.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "Project Intersection, researchers, AI systems, founders, and worldview holders receive no permanent categorical priority or self-exception authority. The project and its safety mechanisms remain falsifiable and auditable; this review does not establish normative truth.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Invariant 7 directly stress-tests the lowest-ranked individual by productivity, popularity, power, intelligence rating, economic value, reputation, or current contribution while preserving ICM, refusal, exit, recovery, learning, relationships, exploration, and structurally non-erased future contribution paths.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "No category receives permanent priority; demographic-ceiling violations are not corrected by deleting, forcibly merging, or stripping rights from existing independent individuals; standing of existing individuals is separated from externalities of future creation.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md",
+    "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

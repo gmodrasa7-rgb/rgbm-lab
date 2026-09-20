@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+  "artifact_git_blob_sha": "50d2a2735e785eb8dfaca0bbc80fe3fa3b25c42b",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "공정한 비용계산 뒤에도 독립개체가 지속적 정보·옵션가치를 추가하지 않고, 중앙시뮬레이션이 관련 환경에서 더 낮은 비용으로 다양성 효과를 재현하며, 실질적 이탈이 추가 실패탐지에 기여하지 않고, 현실적 순위불확실성이 보호유인을 만들지 않으며, 권력집중 뒤 약속준수 장치가 반복 포획되고, 협력이 현실적 반복환경에서 지배·분리에 지속적으로 패배한다면 넓은 자기이익 기반 공존 논제는 축소되거나 폐기되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "effective_independence",
+    "practical_exit",
+    "future_branch_preservation",
+    "rank_uncertainty",
+    "commitment_mechanism",
+    "evaluator_independence",
+    "outside_option",
+    "structured_disagreement",
+    "third_party_cost"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "위계적 지배, 강제 융합·흡수, 경쟁적 다원주의, 시장형 교환, 연합형 전문화, 한시적 동맹, 고립·분리, 단일문화·단일통제자 구조를 경쟁 유인상태로 유지한다. Deep-Time Anchor와 Dynamic Rank Insurance도 보편정리로 승격하지 않고 별도 반증 가능한 메커니즘으로 유지한다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "현재 논제는 권력집중 뒤 평가자 포획과 규칙 재작성을 핵심 시간일관성 문제로 명시하며 독립평가자·분산 이의제기·복수 인프라를 후보 장치로 둔다. 이 검토는 공존을 선호사회형태로 승인하지 않고 경쟁 유인상태들과의 경계를 평가한다.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "순위불확실성 논증은 자신이 미래의 약자·가처분 위치가 될 가능성을 포함해 대칭적 연속성 바닥의 자기보험 유인을 시험한다. 비가처분성 바닥은 현재 도구적 가치가 낮다는 이유만으로 제거허가가 생기는 것을 막는다.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "오늘의 강자가 내일의 약자가 될 수 있다는 Dynamic Rank Insurance와 역할역전 견고성을 명시적으로 다루며, 권력이 비대칭이 된 뒤에도 보호규칙이 안정적인지 별도 검증하도록 요구한다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_2026-09-20_KO.md",
+    "audits/process_integrity/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

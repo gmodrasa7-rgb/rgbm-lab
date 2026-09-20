@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+  "artifact_git_blob_sha": "c1c10b8064731400b678a11d8965d0380f2bd3b3",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I09",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "일반 능력 향상만으로 SD·EC·OC가 안정적으로 감소하고 RD가 증가하며, 독립 분기·다른 존재론이 동일 연산량 대비 추가 유효정보를 거의 만들지 못하고, 단일 통제자 구조가 복수 교정구조보다 장기적으로 더 잘 수정되면서 standing·ICM·exit까지 보존한다면 중심 가설은 크게 약화되거나 폐기되어야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "effective_search_coverage",
+    "unknown_state_preservation",
+    "objective_source_labels",
+    "action_reach",
+    "recovery_path_diversity",
+    "regime_shift_recovery"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "일반 능력 증가만으로 열린세계 교정역량이 자동 개선된다는 경쟁가설, 단일 통제 구조 우월 가설, 장기지평 실패가 강모델에서 구조적으로 사라진다는 가설을 계속 살아 있는 반증 분기로 유지한다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "이 문서는 소유자·운영자·평가자 목적과 상관평가 자체를 포획 변수로 취급하며 특정 평가자에게 자기예외 권한을 주지 않는다. 현재 검토도 특정 통제 구조의 우월성을 승인하지 않는다.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "이 산출물은 자원·지위 배분 규칙이 아니라 열린세계 교정가능성의 인과가설이다. 약한 노드의 standing·ICM·exit 보존 여부는 단일통제 경쟁가설의 반증조건에 포함된다.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "현재 수정의 핵심은 변수 방향·정량해석·목적출처 감사이며 직접적인 역할반전 규칙을 제안하지 않는다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_KO.md",
+    "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

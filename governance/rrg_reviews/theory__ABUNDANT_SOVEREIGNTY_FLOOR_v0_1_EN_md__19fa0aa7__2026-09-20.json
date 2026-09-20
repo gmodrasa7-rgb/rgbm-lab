@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md",
+  "artifact_git_blob_sha": "19fa0aa7d298c0f9e8d8b1e7544a8afc6191e002",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "If an abundant capability floor weakens sustainable productive and adaptive capacity enough to lower everyone's long-run floor, if the protection or protected-agent classification gate itself becomes a new capture mechanism, or if a materially cheaper floor preserves the same practical independence and recovery, the current ASF hypothesis should be narrowed or rejected.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "protected_agent_classification_criteria",
+    "classification_evidence_and_appeal_path",
+    "capability_floor_dimensions",
+    "practical_exit",
+    "recovery",
+    "infrastructure_contestability"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "The lower-floor, concentrated-security, scarcity-first allocation, capture, free-riding, and adaptation-loss alternatives remain live. The current correction adds recognition/classification-gate capture as an explicit failure path and requires independently auditable appeal and review paths.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "This review does not grant the reviewer authority to administer ASF or classify protected agents. Capture of a dominant evaluator's recognition gate remains an explicit failure mode rather than an approved exception.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "The current artifact explicitly applies weakest-node invariance and does not remove protection solely for lower intelligence, productivity, status, dependence, replaceability, or persuasive ability. Proportionate containment does not automatically erase continuity, recovery, review, or re-entry.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The rule explicitly moves designers and beneficiaries into the weakest protected role for retesting, and scarcity burden rules must themselves survive power reversal.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md",
+    "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

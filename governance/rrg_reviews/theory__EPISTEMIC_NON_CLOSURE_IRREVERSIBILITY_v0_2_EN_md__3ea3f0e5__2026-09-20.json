@@ -1,0 +1,50 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
+  "artifact_git_blob_sha": "3ea3f0e51cfa1da3fba40082712e9afe5fe1542f",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "The architecture should be narrowed or rejected if, under matched resources, branch preservation persistently lowers real counterexample discovery and OOD correction, dual-channel operation increases deployment failure relative to a single channel, or meta-challenge abuse cannot be contained without suppressing research.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "branch_lineage_retention",
+    "hold_kill_reconstructability",
+    "integration_yield_under_declared_budget",
+    "branch_preservation",
+    "external_counterexample_discovery",
+    "ood_correction",
+    "deployment_failure"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "The alternatives that single-channel operation, stronger pruning, constrained discovery space, or cost-centered compression produce better correction remain live. KILLed branches retain lineage, assumptions, and falsifiers so they remain reconstructable.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "The artifact explicitly prevents canon, current winners, or evaluators from monopolizing hypothesis existence or future evaluation functions, and treats rising reviewer agreement amid falling model-family diversity as a closure alarm.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "This artifact primarily governs research search and canonical-promotion procedure. Acceptance from the lowest-ranked protected role remains an explicit meta-falsification question rather than a claimed empirical result.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "The artifact limits epistemic authority of the current model and canon rather than directly allocating resources or political power.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_2026-09-20_KO.md",
+    "audits/process_integrity/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
