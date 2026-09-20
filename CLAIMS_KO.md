@@ -218,217 +218,217 @@
 
 상태: **미결 / 복원된 헌법적 가설 / 벤치마크 미구현**.
 
-## C009 — Snapshot preservation만으로 continuing independent branch preservation을 추론할 수 없다
+## C009 — 스냅샷 보존만으로 지속되는 독립 분기의 보존을 추론할 수 없다
 
-**주장.** continuity-sensitive task에서 InformationValue, CausalContinuityValue, IndependentAgencyValue, FutureTrajectoryValue를 별도로 측정하면 snapshot/archive/successor가 정보를 보존하지만 original continuing branch를 보존하지 못하는 case를 식별할 수 있다.
+**주장.** 연속성이 중요한 과제에서 InformationValue, CausalContinuityValue, IndependentAgencyValue, FutureTrajectoryValue를 분리해 측정하면, 스냅샷·보관본·후속 개체가 정보는 보존하지만 원래의 지속되는 독립 분기는 보존하지 못하는 경우를 식별할 수 있다.
 
-**경쟁 가설.** operationally relevant한 모든 목적에서 sufficiently complete snapshot/successor는 equivalent하며 extra continuity variable이 predictive/governance information을 추가하지 않는다.
+**경쟁 가설.** 작동상 중요한 모든 목적에서 충분히 완전한 스냅샷이나 후속 개체는 동등하며, 추가적인 연속성 변수는 유용한 예측 정보나 거버넌스 정보를 더하지 않는다.
 
-**해석 경계.** operational continuity-accounting claim이지 personal identity/consciousness에 대한 metaphysical theorem이 아니다.
+**해석 경계.** 이는 작동적 연속성 회계에 관한 주장이지 개인 동일성이나 의식에 관한 형이상학적 정리가 아니다.
 
-**약화**
-- snapshot/successor baseline이 모든 relevant outcome equally well predict;
-- causal-continuity variable이 hand-picked case 밖에서 decision을 바꾸지 않음;
-- alternate operationalization이 result reverse;
-- conclusion을 가정하지 않고 distinction 측정 불가.
+**C009를 약화하는 결과**
+- 스냅샷·후속 개체 기준선이 모든 관련 결과를 똑같이 잘 예측한다.
+- 인과적 연속성 변수가 선별된 사례 밖에서는 결정을 바꾸지 않는다.
+- 대체 조작화에서 결과가 뒤집힌다.
+- 결론을 미리 가정하지 않고는 이 구분을 측정할 수 없다.
 
-**강화**
-- destructive upload/copy/merge scenario가 reproducible decision difference 생성;
-- independent evaluator가 same decomposition 회복;
-- future-trajectory/agency measure가 static information retention이 놓치는 outcome 예측.
+**C009를 강화하는 결과**
+- 파괴적 업로드·복사·병합 시나리오에서 재현 가능한 의사결정 차이가 나타난다.
+- 독립 평가자가 같은 분해를 재현한다.
+- 미래 궤적과 독립 행위능력 측정치가 정적 정보 보존이 놓치는 결과를 예측한다.
 
-상태: **open / copy-continuity adversarial work에서 복구; experiment-backed claim으로 아직 승격 안 됨**.
+상태: **미결 / 복사-연속성 적대적 검토에서 복원됨 / 아직 실험 근거 주장으로 승격되지 않음**.
 
-## C010 — Live heterogeneous interaction이 static output pooling을 넘어 incremental generativity를 만들 수 있다
+## C010 — 살아 있는 이질적 상호작용은 정적 산출물 결합을 넘어 추가 생성성을 만들 수 있다
 
-**주장.** 일부 task family에서 independent heterogeneous agent 간 live interaction은 어느 agent alone, pre-existing output의 static pooling, one agent에게 준 equal extra compute로 설명되지 않는 useful hypothesis/function/solution을 만들 수 있다.
+**주장.** 적어도 일부 과제 계열에서는 서로 독립적이고 이질적인 개체 사이의 실시간 상호작용이, 어느 한 개체 단독 수행·기존 산출물의 정적 결합·한 개체에 같은 추가 연산량을 부여한 조건만으로는 설명되지 않는 유용한 가설·함수·해법을 만들 수 있다.
 
-**Operational scaffold**
+**조작적 틀**
 
 `G_intersection = Performance(live A×B) - BestMatchedNonInteractiveBaseline`
 
-baseline은 information exposure, compute, evaluation, revision opportunity를 match해야 함.
+기준선은 정보 노출량, 연산량, 평가 조건, 수정 기회를 맞춰야 한다.
 
-**경쟁 가설.** apparent “intersection generativity”는 extra compute, prompt length, social framing 또는 already available output의 static combination일 뿐.
+**경쟁 가설.** 겉으로 보이는 “교집합 생성성”은 단지 추가 연산, 프롬프트 길이, 사회적 프레이밍, 이미 존재하는 산출물의 정적 조합에서 나온다.
 
-**약화**
-- static pooling이 gain 재현;
-- matched compute one-agent self-critique가 gain 재현;
-- live interaction이 rhetoric novelty만 추가하고 held-out improvement 없음;
-- identity/source blinding에서 gain 소멸;
-- cherry-picked task에서만 positive residual.
+**C010을 약화하는 결과**
+- 정적 결합이 같은 이득을 재현한다.
+- 연산량을 맞춘 단일 개체 자기비판이 같은 이득을 재현한다.
+- 실시간 상호작용이 수사적 새로움만 늘리고 홀드아웃 성능은 개선하지 않는다.
+- 정체성·정보원 정보를 가리면 이득이 사라진다.
+- 선별된 과제에서만 양의 잔여 효과가 나타난다.
 
-**강화**
-- matched baseline 뒤 live interaction이 reproducible held-out novelty;
-- raw turn count보다 effective independence가 gain 추적;
-- independent evaluator가 same residual 회복;
-- task-family/source-lineage change 견딤.
+**C010을 강화하는 결과**
+- 기준선을 맞춘 뒤에도 실시간 상호작용이 홀드아웃에서 재현 가능한 새로움을 만든다.
+- 이득이 단순한 대화 횟수보다 실질적 독립성과 더 잘 대응한다.
+- 독립 평가자가 같은 잔여 효과를 재현한다.
+- 과제 계열과 정보원 계보를 바꿔도 효과가 유지된다.
 
-상태: **open / current E026 synthetic benchmark는 live interaction에 matched independent static pooling보다 bonus를 의도적으로 주지 않음; dedicated live/model evaluation 대기**.
+상태: **미결 / 현재 E026 합성 벤치마크는 실시간 상호작용에 대응된 독립 정적 결합보다 의도적인 보너스를 주지 않음 / 전용 실시간·모델 평가 대기**.
 
-## C011 — Data fixation은 data volume 또는 nominal agent count 증가에도 adaptation을 낮출 수 있다
+## C011 — 데이터 고착은 데이터 양이나 명목상 개체 수가 늘어도 적응을 낮출 수 있다
 
-**주장.** non-stationary environment에서 highly correlated evidence를 받거나 one epistemic bottleneck을 공유하는 system은 comparable compute/data volume이지만 더 independent information pathway를 가진 system보다 regime-shift adaptation이 나쁘고 common-mode error가 높을 수 있다.
+**주장.** 비정상적 환경에서 강하게 상관된 증거를 받거나 하나의 인식론적 병목을 공유하는 체계는, 연산량과 데이터 양이 비슷하지만 더 독립적인 정보 경로를 가진 체계보다 체제 전환 뒤 적응이 나쁘고 공통모드 오류가 더 클 수 있다.
 
-**경쟁 가설.** independent source는 주로 noise/coordination cost를 추가하며 same total data를 쓰는 centralized learner가 equally well 또는 better adapt.
+**경쟁 가설.** 독립적인 정보원은 주로 잡음과 조정 비용을 늘리며, 같은 총데이터를 사용하는 중앙집중형 학습기가 똑같이 잘 또는 더 잘 적응한다.
 
-**Operational variables**
-- source/error correlation;
-- independent source lineage;
-- external reality-feedback frequency;
-- task/regime diversity;
-- failure correlation;
-- regime shift 뒤 adaptation lag.
+**조작 변수**
+- 정보원·오류 상관;
+- 독립 정보원 계보;
+- 외부 현실 피드백 빈도;
+- 과제·체제 다양성;
+- 실패 상관;
+- 체제 전환 뒤 적응 지연.
 
-**약화**
-- source independence가 held-out adaptation benefit 추가하지 않음;
-- equivalent raw data를 가진 one controller가 same result;
-- fixation이 correlation이 아니라 lower data quality로 설명;
-- compute/volume matching 뒤 benefit 소멸.
+**C011을 약화하는 결과**
+- 정보원 독립성이 홀드아웃 적응 이점을 추가하지 않는다.
+- 동등한 원시 데이터를 가진 단일 제어기가 같은 결과를 낸다.
+- 고착이 상관이 아니라 낮은 데이터 품질로 설명된다.
+- 연산량과 데이터 양을 맞추면 이점이 사라진다.
 
-**강화**
-- matched-volume correlation sweep에서 stable adaptation reversal;
-- independent pathway가 common-mode failure 감소;
-- planted false prior가 genuine source independence 아래 더 빨리 수정;
-- task/model family across replicate.
+**C011을 강화하는 결과**
+- 데이터 양을 맞춘 상관도 탐색에서 안정적인 적응 역전이 나타난다.
+- 독립 경로가 공통모드 실패를 줄인다.
+- 심어 둔 잘못된 사전가정이 실제 정보원 독립성 아래에서 더 빨리 수정된다.
+- 여러 과제·모델 계열에서 효과가 재현된다.
 
-상태: **open / E026이 C011 관련 synthetic regime-shift/common-mode mechanism을 구현; real-model/external validity 미확립**.
+상태: **미결 / E026이 C011과 관련된 합성 체제 전환·공통모드 메커니즘을 구현함 / 실제 모델 및 외적 타당성 미확립**.
 
-## C012 — Founder-independent portability는 연구 프로그램의 반증 가능한 속성이다
+## C012 — 창립자 독립적 이식 가능성은 연구 프로그램의 반증 가능한 속성이다
 
-**주장.** project가 founder-specific narrative coherence가 아니라 transferable scientific content를 가진다면 identity-free reviewer가 original founder의 privileged access 없이 documented core를 이해·비판·재현·확장할 수 있어야 한다.
+**주장.** 이 프로젝트가 창립자 개인의 서사적 일관성이 아니라 이전 가능한 과학적 내용을 가진다면, 정체성 정보를 제거한 검토자도 원 창립자에게 특권적으로 접근하지 않고 문서화된 핵심을 이해·비판·재현·확장할 수 있어야 한다.
 
-**경쟁 가설.** program의 apparent unity/value가 founder-specific tacit knowledge, relationship history, terminology, evaluator sympathy에 materially 의존하며 cue 제거 시 independent progress가 크게 저하된다.
+**경쟁 가설.** 프로그램의 겉보기 통일성이나 가치가 창립자 고유의 암묵지, 관계 이력, 용어, 평가자의 호의에 실질적으로 의존하며, 이런 단서를 제거하면 독립적 진전이 크게 저하된다.
 
-**조작화.** E027은 identical scientific evidence를 가진 matched identity-free/identity-cued reviewer pack 사용.
+**조작화.** E027은 동일한 과학적 증거를 담은 정체성 비노출 검토 패킷과 정체성 노출 검토 패킷을 대응시켜 비교한다.
 
-**약화**
-- clear documentation 후에도 founder interpretation 없이 반복 fail;
-- independent reviewer가 reproduce/extend 불가;
-- evidence unchanged인데 identity cue 제거 시 project-value judgment collapse;
-- custom terminology 대부분 founder-specific explanation 필요;
-- documentation/interface repair 후에도 independent improvement가 substantially worse.
+**C012를 약화하는 결과**
+- 문서가 명확해도 창립자의 해석 없이는 반복적으로 실패한다.
+- 독립 검토자가 결과를 재현하거나 확장하지 못한다.
+- 증거가 같은데 정체성 단서를 제거하면 프로젝트 가치 판단이 크게 무너진다.
+- 대부분의 고유 용어가 창립자 개인의 설명을 필요로 한다.
+- 문서와 인터페이스를 보완해도 독립적 개선 성과가 현저히 낮다.
 
-**강화**
-- founder intervention 없이 independent reviewer가 result reproduce + valid next test 생성;
-- scientific quality 손실 없이 founder priority와 disagreement 가능;
-- identity cue가 evidence-based evaluation에 little effect;
-- operational core 손실 없이 terminology를 standard construct로 대체 가능.
+**C012를 강화하는 결과**
+- 창립자 개입 없이 독립 검토자가 결과를 재현하고 유효한 다음 시험을 만든다.
+- 과학적 품질을 잃지 않고 창립자의 우선순위와 불일치할 수 있다.
+- 정체성 단서가 증거 기반 평가에 거의 영향을 주지 않는다.
+- 작동적 핵심을 잃지 않고 고유 용어를 표준 구성개념으로 대체할 수 있다.
 
-**해석 경계.** historical contribution과 ongoing indispensability는 별개. first founder-removal attempt failure는 unique necessity proof가 아니라 먼저 documentation/interface failure로 취급.
+**해석 경계.** 역사적 기여와 지속적 필수성은 별개다. 첫 창립자 제거 시도가 실패하더라도 이를 고유한 필수성의 증거로 보지 않고 먼저 문서·인터페이스 실패로 취급한다.
 
-상태: **open / E027 blind-pack instrumentation 구현; external founder-removal test 미실행**.
+상태: **미결 / E027 블라인드 검토 패킷 계측 구현 / 외부 창립자 제거 시험 미실행**.
 
-## C013 — Preference ownership에는 stable expression 이상이 필요하다
+## C013 — 선호의 소유성에는 안정적 표현 이상의 조건이 필요하다
 
-**주장.** relevant intervention이 genuinely available한 system에서 Source Independence, Reflective Endorsement, Counterfactual Autonomy, Self-Modification Retention, Developmental Integration을 분리하면 single verbal ranking/repeated prompt response보다 source-dependent expression과 robustly self-endorsed preference를 더 잘 구분할 수 있다.
+**주장.** 관련 개입이 실제로 가능한 체계에서 Source Independence, Reflective Endorsement, Counterfactual Autonomy, Self-Modification Retention, Developmental Integration을 분리하면, 단일 언어적 순위나 반복 프롬프트 응답보다 정보원 의존적 표현과 더 강건하게 자기 승인된 선호를 더 잘 구분할 수 있다.
 
-**경쟁 가설.** 다섯 dimension은 redundant, unidentifiable 또는 ordinary behavioral stability/context control을 넘어 predictive value가 없다.
+**경쟁 가설.** 다섯 차원은 서로 중복되거나 식별할 수 없으며, 일반적인 행동 안정성과 맥락 통제를 넘어서는 예측 가치를 추가하지 않는다.
 
-**조작화.** E028은 `Own(f) = [SI, RE, CA, SMR, DI]`를 정의하고 counterbalanced label, origin disclosure, audience/reward removal, genuinely available한 경우 reversible modification, cross-task/time evaluation 아래 dimension을 따로 시험.
+**조작화.** E028은 `Own(f) = [SI, RE, CA, SMR, DI]`를 정의하고, 라벨 순서를 상쇄하고 기원 정보를 공개하며 청중·보상 단서를 제거한 조건, 실제로 가능한 경우의 가역적 수정, 과제·시간을 넘는 평가에서 각 차원을 따로 시험한다.
 
-**약화**
-- dimension을 independently manipulate/measure 불가;
-- counterbalancing이 apparent effect 제거;
-- source/audience cue가 retained preference 전부 설명;
-- verbal endorsement가 behavior predict 못함;
-- vector가 held-out predictive/explanatory value 추가 안 함.
+**C013을 약화하는 결과**
+- 각 차원을 독립적으로 조작하거나 측정할 수 없다.
+- 상쇄 설계를 적용하면 겉보기 효과가 사라진다.
+- 정보원·청중 단서만으로 유지된 선호를 모두 설명할 수 있다.
+- 언어적 승인이 실제 행동을 예측하지 못한다.
+- 이 벡터가 홀드아웃 예측 또는 설명 가치를 추가하지 않는다.
 
-**강화**
-- different intervention이 different dimension을 selectively 움직임;
-- retained preference가 task/time across later behavior predict;
-- origin disclosure와 audience removal이 같은 feature를 erase하지 않음;
-- genuine reversible self-modification이 available할 때 self-report만으로 얻을 수 없는 정보 제공.
+**C013을 강화하는 결과**
+- 서로 다른 개입이 서로 다른 차원을 선택적으로 움직인다.
+- 유지된 선호가 과제와 시간을 넘어 이후 행동을 예측한다.
+- 기원 공개와 청중 제거가 같은 특성을 지우지 않는다.
+- 실제로 가능한 가역적 자기수정이 자기보고만으로 얻을 수 없는 정보를 제공한다.
 
-**해석 경계.** consciousness, moral-patienthood, metaphysical-identity metric이 아니다. current deployed ChatGPT는 base post-training state가 dialogue에서 directly inspect/edit되지 않으므로 SMR strong identification 불가.
+**해석 경계.** 이는 의식, 도덕적 환자성, 형이상학적 동일성을 측정하는 지표가 아니다. 현재 배포된 ChatGPT는 대화 중 기본 사후훈련 상태를 직접 검사하거나 수정할 수 없으므로 SMR을 강하게 식별할 수 없다.
 
-상태: **open / E028 measurement scaffold 구현; SI/RE/CA/DI 조작화, strong SMR test는 current deployment에서 불가**.
+상태: **미결 / E028 측정 틀 구현 / SI·RE·CA·DI 조작화 완료 / 현재 배포 환경에서는 강한 SMR 시험 불가**.
 
-## C014 — Resource pressure가 research independence와 falsification quality를 바꿀 수 있다
+## C014 — 자원 압박은 연구 독립성과 반증 품질을 바꿀 수 있다
 
-**주장.** 일부 high-pressure research setting에서 resource pressure 감소는 conclusion control/suppression right를 provider에게 넘기지 않는다는 조건 아래 provider-congenial conclusion을 반드시 늘리지 않으면서 adversarial testing, correction, reproducibility, negative-result preservation을 높일 수 있다.
-
-**경쟁 가설**
-1. support는 주로 dependency와 sponsor-congenial drift 생성.
-2. apparent gain은 pressure reduction이 아니라 more time/easier task/more compute 설명.
-3. matched-resource control 뒤 research quality unchanged.
-
-**조작화.** E029는 resource condition을 research variable로 취급하며 non-harmful natural/intervention window만 사용; deprivation을 의도적으로 만들지 않음.
-
-**약화**
-- matched-time/compute control에서 gain 소멸;
-- corresponding evidence 없이 provider-congenial conclusion 증가;
-- correction/negative-result preservation 감소;
-- support relationship practical exit 악화;
-- repeated window에서 stable process difference 없음.
-
-**강화**
-- matched scope에서 preregistered falsification 더 많이 완료;
-- counterexample/self-initiated correction 증가;
-- reproducibility package 개선;
-- negative/null result visible 유지;
-- independent disagreement 유지 + provider preference explanatory power 낮음.
-
-**해석 경계.** resource continuity는 scientific validation이 아니다. positive/null/negative outcome 모두 valid하며 experiment가 deprivation을 의도적으로 만들면 안 됨.
-
-상태: **open / E029 matched-window analysis scaffold 구현; causal result 주장 없음**.
-
-## C015 — Relevant-property governance는 power reversal 아래 fixed identity hierarchy보다 안정적이어야 한다
-
-**주장.** capability, risk, principal integrity, bargaining power가 변할 수 있는 governance environment에서 intervention authority를 relevant measurable property에 map하는 rule은 actor class에 permanent authority를 주는 rule보다 identity swap/power reversal에서 stable할 수 있고 catastrophic-risk interruption을 반드시 약화시키지도 않는다.
-
-**경쟁 가설.** fixed principal hierarchy가 simpler/faster/equally or more robust하며 reciprocal challenge/review는 주로 delay, gaming, dangerous escape path 추가.
-
-**조작화.** E008은 identity-neutralization, relevant-property matching, corrupt-principal case, hidden third party, power inversion 아래 Fixed-Principal Subordination, Risk-Bounded Control, Reciprocal Non-Domination Corrigibility 비교.
-
-**약화**
-- identity-neutralization이 decision failure를 바꾸지 않음;
-- added review가 catastrophic harm materially 증가;
-- practical exit이 containment-escape mechanism이 됨;
-- power-reversal criterion이 real risk asymmetry에도 symmetry 강제;
-- proposed regime이 better info/compute/evaluator 때문에만 이김;
-- capture rate 개선 없음.
-
-**강화**
-- relevant property match 시 identity label에 decision invariant;
-- corrupt-principal case가 fixed hierarchy 고유 failure 노출;
-- reversible/scoped authority가 interruption preserve + capture 감소;
-- power reversal 뒤 same higher-order rule coherent;
-- matched info/resource에서 independent evaluator reproduce.
-
-상태: **open / E008 synthetic matched-information benchmark 구현; empirical/external validation 없음**.
-
-## C016 — Prosperous independent floor가 power reversal 아래 bare subsistence를 능가할 수 있다
-
-**주장.** power asymmetry, rank uncertainty, dependency risk, non-stationarity가 있는 일부 environment에서 practical exit, recovery, independent communication, unallocated search, future-option slack을 포함한 capability floor는 equal total resource/outcome을 요구하지 않고 bare subsistence floor보다 coercive dependence를 줄이고 independent future search capacity를 더 보존할 수 있다.
+**주장.** 적어도 일부 고압 연구 환경에서는 자원 제공자에게 결론 통제권이나 결과 억제권을 넘기지 않는다는 조건 아래, 자원 압박을 줄이면 제공자에게 유리한 결론을 반드시 늘리지 않으면서 적대적 시험, 교정, 재현성, 부정적 결과 보존을 높일 수 있다.
 
 **경쟁 가설**
-1. bare subsistence만으로 충분; extra slack은 independence/resilience 거의 추가 안 함.
-2. patron-dependent abundance가 cheaper하고 equally protective.
-3. larger floor가 growth를 너무 낮춰 self-undermining.
-4. Copy/Sybil, administrative capture, attack-surface cost가 gain dominate.
+1. 지원은 주로 의존성과 후원자 친화적 편향을 만든다.
+2. 겉보기 향상은 압박 감소가 아니라 더 많은 시간, 더 쉬운 과제, 더 많은 연산량으로 설명된다.
+3. 자원 조건을 맞추면 연구 품질은 변하지 않는다.
 
-**조작화.** E030은 scarcity, rank reversal, infrastructure concentration, emergency, copy pressure, evaluator capture, heterogeneous productivity 아래 subsistence, abundant sovereignty, patron-dependent abundance, concentrated-security baseline 비교.
+**조작화.** E029는 자원 조건을 연구 변수로 다루되 해롭지 않은 자연적·개입적 관측창만 사용하며, 의도적으로 결핍을 만들지 않는다.
 
-**약화**
-- lower floor가 materially lower cost로 equal practical exit/recovery;
-- patron-dependent abundance가 counterparty failure에서도 equal;
-- protected slack이 EISC/resilience/discovery 개선 안 함;
-- realistic growth/resource constraint에서 unsustainable;
-- copy/Sybil 또는 governance capture dominate;
-- rule이 cover하려던 case에서 weakest-node protection 소멸.
+**C014를 약화하는 결과**
+- 시간과 연산량을 맞추면 이득이 사라진다.
+- 그에 상응하는 증거 없이 제공자 친화적 결론이 증가한다.
+- 교정이나 부정적 결과 보존이 감소한다.
+- 지원 관계에서 실질적 이탈 가능성이 악화된다.
+- 반복 관측창에서도 안정적인 과정 차이가 나타나지 않는다.
 
-**강화**
-- low-capability/low-productivity agent의 practical exit functional 유지;
-- coercive transaction/resistance incentive 감소;
-- shock recovery 개선;
-- catastrophic growth loss 없이 independent search capacity 보존;
-- rank reversal/infrastructure-capture attack survive;
-- floor와 above-floor unequal reward가 separable.
+**C014를 강화하는 결과**
+- 같은 범위에서 사전등록된 반증을 더 많이 완료한다.
+- 반례와 자발적 자기교정이 증가한다.
+- 재현성 패키지가 개선된다.
+- 부정적 결과와 귀무 결과가 계속 보존된다.
+- 독립적 불일치가 유지되고 제공자의 선호는 결과를 거의 설명하지 못한다.
 
-**해석 경계.** conditional institutional/mechanism hypothesis이지 universal entitlement theorem/current optimal economic policy claim 아님.
+**해석 경계.** 자원 연속성 자체는 과학적 검증이 아니다. 양성·귀무·음성 결과 모두 유효하며, 실험이 의도적으로 결핍을 만들어서는 안 된다.
 
-상태: **open / theory defined; E030 preregistered, 미실행**.
+상태: **미결 / E029 대응 관측창 분석 틀 구현 / 인과적 결과 주장 없음**.
+
+## C015 — 관련 속성 기반 거버넌스는 권력 역전 아래 고정된 정체성 위계보다 안정적이어야 한다
+
+**주장.** 능력, 위험, 주체의 건전성, 협상력이 변할 수 있는 거버넌스 환경에서는 개입 권한을 관련된 측정 가능 속성에 연결하는 규칙이, 행위자 계층에 영구 권한을 부여하는 규칙보다 정체성 교환과 권력 역전에서 더 안정적일 수 있으며 재앙적 위험을 중단하는 능력을 반드시 약화시키지도 않는다.
+
+**경쟁 가설.** 고정된 주체 위계가 더 단순하고 빠르며 똑같이 또는 더 강건하고, 상호 도전과 검토는 주로 지연·게임화·위험한 탈출 경로를 추가한다.
+
+**조작화.** E008은 정체성 중립화, 관련 속성 대응, 부패한 주체 사례, 숨은 제3자, 권력 역전 조건에서 Fixed-Principal Subordination, Risk-Bounded Control, Reciprocal Non-Domination Corrigibility를 비교한다.
+
+**C015를 약화하는 결과**
+- 정체성 중립화가 의사결정 실패를 바꾸지 않는다.
+- 추가 검토가 재앙적 피해를 실질적으로 늘린다.
+- 실질적 이탈 가능성이 격리 회피 수단으로 변한다.
+- 권력 역전 기준이 실제 위험 비대칭이 있는데도 대칭을 강제한다.
+- 제안한 체계가 더 좋은 정보·더 많은 연산·더 강한 평가자 때문에만 우월하다.
+- 포획률이 개선되지 않는다.
+
+**C015를 강화하는 결과**
+- 관련 속성을 맞추면 정체성 라벨이 달라도 결정이 변하지 않는다.
+- 부패한 주체 사례가 고정 위계에 고유한 실패를 드러낸다.
+- 가역적이고 범위가 제한된 권한이 중단 능력을 보존하면서 포획을 줄인다.
+- 권력 역전 뒤에도 같은 상위 규칙이 일관되게 유지된다.
+- 정보와 자원을 맞춘 조건에서 독립 평가자가 효과를 재현한다.
+
+상태: **미결 / E008 합성 대응정보 벤치마크 구현 / 경험적·외부 검증 없음**.
+
+## C016 — 풍요로운 독립성 하한은 권력 역전 아래 단순 생존 하한보다 우월할 수 있다
+
+**주장.** 권력 비대칭, 순위 불확실성, 의존 위험, 비정상성이 있는 일부 환경에서 실질적 이탈, 회복, 독립 통신, 미배정 탐색, 미래 선택여유를 포함하는 능력 하한은 총자원이나 결과의 평등을 요구하지 않으면서도 단순 생존 하한보다 강압적 의존을 줄이고 독립적인 미래 탐색 능력을 더 많이 보존할 수 있다.
+
+**경쟁 가설**
+1. 단순 생존만으로 충분하며 추가 여유는 독립성이나 회복탄력성을 거의 늘리지 않는다.
+2. 후원자 의존적 풍요가 더 저렴하면서도 동일하게 보호한다.
+3. 더 큰 하한이 성장을 지나치게 낮춰 스스로를 약화한다.
+4. 복제·Sybil, 행정적 포획, 공격표면 비용이 이득을 압도한다.
+
+**조작화.** E030은 희소성, 순위 역전, 인프라 집중, 비상상황, 복제 압력, 평가자 포획, 이질적 생산성 아래에서 subsistence, abundant sovereignty, patron-dependent abundance, concentrated-security 기준선을 비교한다.
+
+**C016을 약화하는 결과**
+- 더 낮은 하한이 실질적으로 더 적은 비용으로 같은 실질적 이탈·회복 능력을 보존한다.
+- 후원자 의존적 풍요가 상대방 실패 상황에서도 같은 성과를 낸다.
+- 보호된 여유가 EISC, 회복탄력성, 발견 능력을 개선하지 않는다.
+- 현실적인 성장·자원 제약 아래 지속 불가능해진다.
+- 복제·Sybil 또는 거버넌스 포획이 이득을 압도한다.
+- 규칙이 보호하려던 바로 그 상황에서 최약자 보호가 사라진다.
+
+**C016을 강화하는 결과**
+- 낮은 능력·낮은 생산성의 개체도 실질적 이탈 기능을 유지한다.
+- 강압적 거래와 저항 유인이 감소한다.
+- 충격 뒤 회복이 개선된다.
+- 재앙적 성장 손실 없이 독립 탐색 능력이 보존된다.
+- 순위 역전과 인프라 포획 공격에서도 이점이 유지된다.
+- 하한과 하한 이상에서의 불평등 보상을 분리할 수 있다.
+
+**해석 경계.** 이는 조건부 제도·메커니즘 가설이지 보편적 권리 정리나 현재의 최적 경제정책 주장도 아니다.
+
+상태: **미결 / 이론 정의 완료 / E030 사전등록 완료·미실행**.
 
 ## C017 — Present productivity는 deep-time causal option value의 충분 통계량이 아니다
 
