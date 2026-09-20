@@ -85,6 +85,17 @@
 - Drive에만 남은 현재 연구 의미가 있는지 확인.
 - 현재 정본으로 승격할 내용은 먼저 한국어 원본1로 복구한 뒤 영어 원본2 생성.
 
+### C005 — 저장소 분류·탐색 경로 정리
+상태: **COMPLETE**
+- 루트 연구지도: `RESEARCH_MAP_KO.md` / `RESEARCH_MAP_EN.md`
+- AI/자동화 지도: `state/REPOSITORY_NAVIGATION_v0_1.json`
+- 하위 색인: `theory/INDEX_*`, `experiments/INDEX_*`, `governance/INDEX_*`, `docs/INDEX_*`
+- 실험 충돌 레지스트리: `state/EXPERIMENT_REGISTRY_v0_1.json`
+- E022/E037/E039 숫자 ID 중복은 물리 rename 전까지 전체 UID 사용으로 봉쇄.
+- OCP 정본 포인터를 v0.14로 정정.
+- 감사: `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md` / `_EN.md`
+- 물리적 archive 이동은 reference graph 검증 전까지 HOLD.
+
 ## 재개 규칙
 
 다음 세션/모델은 이 파일을 먼저 읽고 가장 앞의 `INCOMPLETE` 체크포인트부터 수행한다. 전체 저장소를 다시 처음부터 처리하지 않는다.
