@@ -9,7 +9,7 @@ Use only these repositories as current sources of truth:
 | Project Intersection / RGBM core research | [gmodrasa7-rgb/rgbm-lab](https://github.com/gmodrasa7-rgb/rgbm-lab) | coexistence theory, falsification, governance research, experiments |
 | OCP organic-body research | [gmodrasa7-rgb/rgbm-lab-improvements](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements) | Project OCP only; current physical repository name is temporary |
 | Funding operations | [gmodrasa7-rgb/funding](https://github.com/gmodrasa7-rgb/funding) | grants, sponsorship, applications, funding state |
-| Stocks / Hyundai / portfolio | [gmodrasa7-rgb/Hyundai-](https://github.com/gmodrasa7-rgb/Hyundai-) | market, stock, credit, portfolio analysis |
+| Non-research market/portfolio operations | See `CANONICAL_REPOSITORIES.md` | maintained outside the research domain |
 
 Inactive:
 - [gmodrasa7-rgb/-](https://github.com/gmodrasa7-rgb/-) — accidental placeholder; do not use.
