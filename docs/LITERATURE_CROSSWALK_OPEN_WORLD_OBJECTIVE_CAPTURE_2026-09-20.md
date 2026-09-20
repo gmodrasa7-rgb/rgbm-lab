@@ -1,9 +1,9 @@
-# Legacy pointer — Literature Crosswalk
+# Classified documentation pointer
 
-This unsuffixed path is retained for provenance only.
+Status: **LEGACY_PATH_POINTER**
 
-Canonical paired originals:
-- Primary Korean original: `docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md`
-- Secondary English original: `docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md`
+Full content moved to:
+- `docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md`
 
-If semantic conflict occurs, the Korean primary original governs.
+This path remains for old links and Git provenance.
+Use `docs/INDEX_KO.md` / `docs/INDEX_EN.md` for role classification.
