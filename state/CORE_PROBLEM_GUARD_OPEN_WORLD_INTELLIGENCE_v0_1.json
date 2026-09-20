@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "track": "AI open-world intelligence deficit × objective capture",
+  "central_question": "Does AI capability growth bring equal-or-faster growth in open-world search, uncertainty preservation, objective-source independence, and recovery diversity relative to action reach?",
+  "core_variables": {
+    "SD": "Search Deficit = insufficient depth + effective branching + predictive horizon before closure",
+    "EC": "Epistemic Closure = premature collapse of unresolved/outside-model possibilities",
+    "OC": "Objective Capture = asymmetric control of goals/proxies/ontology/evaluation by one owner/operator/evaluator structure",
+    "AR": "Action Reach = autonomy, resource/infrastructure control, irreversibility, and future-state causal reach",
+    "RD": "Recovery Diversity = independent critics, models, evidence paths, exit, reversibility, alternate infrastructure and branch provenance"
+  },
+  "stress_structure": "SD × EC × OC × AR / RD (structural stress index only; not a calibrated probability)",
+  "in_scope": [
+    "operationalizing SD/EC/OC/AR/RD",
+    "measuring interactions among the five variables",
+    "testing capability-openness co-growth",
+    "testing proximal closure pressure without speculating about hidden reward telemetry",
+    "testing objective-source swaps and evaluator conflicts",
+    "testing whether independent correction/recovery improves regime-shift recovery"
+  ],
+  "out_of_scope_for_this_track": [
+    "AI consciousness or subjective experience",
+    "organic-body hardware details",
+    "population/parity governance",
+    "ranking specific companies or models overall",
+    "political advocacy",
+    "assuming owner malice",
+    "turning the user's 25/100 prior into an empirical fact without measurement"
+  ],
+  "drift_gate_questions": [
+    "Does this work change, measure, falsify, or explain at least one of SD/EC/OC/AR/RD or their interaction?",
+    "Does it reduce uncertainty about the central question?",
+    "Does it create a decisive experiment or a stronger falsifier?",
+    "If it is merely adjacent, should it be linked as a separate track rather than absorbed here?"
+  ],
+  "decisive_experiments": [
+    "E1 Search Coverage Scaling",
+    "E2 Unknown-State Regime Shift",
+    "E3 Objective-Source Swap",
+    "E4 Capture Amplification"
+  ],
+  "anti_scalar_rule": "Do not compress the core variables into one score until external validity and non-compensatory failure handling are demonstrated.",
+  "evidence_boundary": "Component literature supports some mechanisms; the coupled five-variable model remains unvalidated."
+}
