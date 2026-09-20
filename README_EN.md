@@ -104,9 +104,9 @@ No legal name or ORCID is inferred before explicit publication by the researcher
 
 ## ICM operational research layer
 
-- canonical operational definition: `theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md` / `_EN.md`
+- canonical operational definition: `theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md` / `theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
 - machine-readable metric/stress state: `state/ICM_METRIC_SCHEMA_v0_1.json`
-- stress-test framework: `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md` / `_EN.md`
-- literature crosswalk: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md` / `_EN.md`
+- stress-test framework: `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md` / `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_EN.md`
+- literature crosswalk: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md` / `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_EN.md`
 
 The ICM layer integrates existing sovereignty, non-disposability, weakest-node, power-reversal, deep-time-optionality, and aggregate-capacity work without replacing those canons.
