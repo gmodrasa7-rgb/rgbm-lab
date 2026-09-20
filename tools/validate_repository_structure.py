@@ -27,6 +27,7 @@ REQUIRED_NAVIGATION_FILES = (
     "state/EXPERIMENT_REGISTRY_v0_1.json",
     "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
     "state/DOCS_REGISTRY_v0_1.json",
+    "state/THEORY_VERSION_REGISTRY_v0_1.json",
 )
 
 NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
@@ -193,6 +194,35 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                             f"docs registry points to missing artifact: {rel}",
                         )
                     )
+
+    theory_registry_path = root / "state" / "THEORY_VERSION_REGISTRY_v0_1.json"
+    if theory_registry_path.is_file():
+        registry = _load_json(theory_registry_path)
+        for family, spec in registry.get("current_entrypoints", {}).items():
+            if not isinstance(spec, dict):
+                issues.append(
+                    StructureIssue(
+                        "INVALID_THEORY_ENTRYPOINT",
+                        f"theory entrypoint must be a mapping: {family}",
+                    )
+                )
+                continue
+            for lang, rel in spec.items():
+                if not isinstance(rel, str) or not (root / rel).is_file():
+                    issues.append(
+                        StructureIssue(
+                            "MISSING_CURRENT_THEORY",
+                            f"{family}.{lang} points to missing current theory: {rel}",
+                        )
+                    )
+        for rel in registry.get("archived_bodies", []):
+            if not isinstance(rel, str) or not (root / rel).is_file():
+                issues.append(
+                    StructureIssue(
+                        "MISSING_ARCHIVED_THEORY",
+                        f"theory registry points to missing archived body: {rel}",
+                    )
+                )
 
     canonical_repositories = root / "CANONICAL_REPOSITORIES_KO.md"
     if canonical_repositories.is_file():
