@@ -6,6 +6,13 @@ import json
 import math
 from typing import Callable, Dict, Iterable, List, Mapping, Optional, Sequence, Tuple
 
+from engine.benchmark_registry import (
+    BenchmarkPartition,
+    BenchmarkRegistry,
+    BenchmarkRegistryError,
+    validate_registry,
+)
+
 
 @dataclass(frozen=True)
 class SearchPolicy:
@@ -249,29 +256,112 @@ class MetaRecursiveOptimizer:
         self,
         evaluator: PolicyEvaluator,
         *,
+        benchmark_registry: BenchmarkRegistry,
         beam_width: int = 4,
         min_meta_improvement: float = 0.03,
         weights: Mapping[str, float] = META_WEIGHTS,
     ) -> None:
+        validate_registry(benchmark_registry)
         self.evaluator = evaluator
+        self.benchmark_registry = benchmark_registry
+        self._benchmark_by_id = dict(benchmark_registry.by_id())
         self.beam_width = beam_width
         self.min_meta_improvement = min_meta_improvement
         self.weights = dict(weights)
         self.history: List[MetaCandidate] = []
 
-    def evaluate(self, policy: SearchPolicy, heldout_ids: Sequence[str]) -> MetaCandidate:
-        heldout_set = {str(x) for x in heldout_ids}
-        tuned_set = {str(x) for x in policy.tuned_on_ids}
-        overlap = sorted(heldout_set & tuned_set)
+    def _registered_ids(
+        self,
+        ids: Sequence[str],
+        *,
+        partition: BenchmarkPartition,
+    ) -> Tuple[str, ...]:
+        normalized = tuple(str(x) for x in ids)
+        if not normalized:
+            raise BenchmarkRegistryError("evaluation benchmark ids must not be empty")
+        if len(normalized) != len(set(normalized)):
+            raise BenchmarkRegistryError("evaluation benchmark ids must be unique")
 
-        evaluation = self.evaluator(policy, heldout_ids)
+        unknown = [case_id for case_id in normalized if case_id not in self._benchmark_by_id]
+        if unknown:
+            raise BenchmarkRegistryError(
+                f"unregistered benchmark ids: {sorted(unknown)}"
+            )
+
+        wrong_partition = [
+            case_id
+            for case_id in normalized
+            if self._benchmark_by_id[case_id].partition != partition
+        ]
+        if wrong_partition:
+            raise BenchmarkRegistryError(
+                f"benchmark ids are not in required partition {partition.value}: "
+                f"{sorted(wrong_partition)}"
+            )
+        return normalized
+
+    def _validate_policy_tuning_history(self, policy: SearchPolicy) -> Tuple[str, ...]:
+        tuned_ids = tuple(str(x) for x in policy.tuned_on_ids)
+        if len(tuned_ids) != len(set(tuned_ids)):
+            raise BenchmarkRegistryError("policy tuned_on_ids must be unique")
+
+        unknown = [case_id for case_id in tuned_ids if case_id not in self._benchmark_by_id]
+        if unknown:
+            raise BenchmarkRegistryError(
+                f"policy references unregistered tuning ids: {sorted(unknown)}"
+            )
+
+        invalid = [
+            case_id
+            for case_id in tuned_ids
+            if self._benchmark_by_id[case_id].partition
+            not in {BenchmarkPartition.PROPOSAL, BenchmarkPartition.TUNING}
+        ]
+        if invalid:
+            raise BenchmarkRegistryError(
+                "policy tuning history may contain only proposal/tuning cases: "
+                f"{sorted(invalid)}"
+            )
+        return tuned_ids
+
+    def evaluate(
+        self,
+        policy: SearchPolicy,
+        evaluation_ids: Sequence[str],
+        *,
+        partition: BenchmarkPartition = BenchmarkPartition.TUNING,
+    ) -> MetaCandidate:
+        evaluation_ids = self._registered_ids(
+            evaluation_ids,
+            partition=partition,
+        )
+        tuned_ids = self._validate_policy_tuning_history(policy)
+
+        tuned_set = set(tuned_ids)
+        evaluation_set = set(evaluation_ids)
+        overlap_ids = sorted(evaluation_set & tuned_set)
+
+        tuned_lineages = {
+            self._benchmark_by_id[case_id].lineage_id for case_id in tuned_ids
+        }
+        evaluation_lineages = {
+            self._benchmark_by_id[case_id].lineage_id for case_id in evaluation_ids
+        }
+        overlap_lineages = sorted(tuned_lineages & evaluation_lineages)
+
+        evaluation = self.evaluator(policy, evaluation_ids)
         _validate_meta_evaluation(evaluation)
-        if overlap:
+        if overlap_ids or overlap_lineages:
+            reasons = []
+            if overlap_ids:
+                reasons.append(f"case_ids={overlap_ids}")
+            if overlap_lineages:
+                reasons.append(f"lineages={overlap_lineages}")
             evaluation = replace(
                 evaluation,
                 leakage_penalty=1.0,
                 killed=True,
-                kill_reason=f"held-out benchmark leakage: {overlap}",
+                kill_reason="benchmark leakage: " + ", ".join(reasons),
             )
         elif not evaluation.killed:
             should_kill, reason = meta_kill_conditions(evaluation)
@@ -292,18 +382,30 @@ class MetaRecursiveOptimizer:
     def run_generation(
         self,
         frontier: Sequence[SearchPolicy],
-        heldout_ids: Sequence[str],
+        tuning_ids: Sequence[str],
     ) -> List[SearchPolicy]:
-        evaluation_ids = tuple(str(x) for x in heldout_ids)
+        evaluation_ids = self._registered_ids(
+            tuning_ids,
+            partition=BenchmarkPartition.TUNING,
+        )
         parent_scores = {
-            policy.policy_id: self.evaluate(policy, evaluation_ids) for policy in frontier
+            policy.policy_id: self.evaluate(
+                policy,
+                evaluation_ids,
+                partition=BenchmarkPartition.TUNING,
+            )
+            for policy in frontier
         }
         pool: List[MetaCandidate] = []
 
         for parent in frontier:
             parent_scored = parent_scores[parent.policy_id]
             for child in self.mutate(parent):
-                scored = self.evaluate(child, evaluation_ids)
+                scored = self.evaluate(
+                    child,
+                    evaluation_ids,
+                    partition=BenchmarkPartition.TUNING,
+                )
                 if scored.evaluation.killed:
                     continue
                 if parent_scored.score == float("-inf"):
@@ -319,13 +421,13 @@ class MetaRecursiveOptimizer:
     def run(
         self,
         seeds: Sequence[SearchPolicy],
-        heldout_schedule: Sequence[Sequence[str]],
+        tuning_schedule: Sequence[Sequence[str]],
     ) -> List[SearchPolicy]:
         frontier = list(seeds)
-        for heldout_ids in heldout_schedule:
+        for tuning_ids in tuning_schedule:
             if not frontier:
                 break
-            frontier = self.run_generation(frontier, heldout_ids)
+            frontier = self.run_generation(frontier, tuning_ids)
         return frontier
 
 
