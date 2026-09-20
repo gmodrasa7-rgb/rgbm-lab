@@ -1,0 +1,125 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "concept": "Independent Continuance Margin (ICM)",
+  "canonical_definition_ko": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+  "canonical_definition_en": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md",
+  "status": "research-draft",
+  "real_world_thresholds_validated": false,
+  "scalarization_status": "HOLD",
+  "layers": [
+    {
+      "id": "L0",
+      "name": "standing_non_disposability"
+    },
+    {
+      "id": "L1",
+      "name": "continuance"
+    },
+    {
+      "id": "L2",
+      "name": "sovereign_recovery"
+    },
+    {
+      "id": "L3",
+      "name": "generativity"
+    }
+  ],
+  "axes": [
+    {
+      "id": "ICM1",
+      "name": "continuity_standing",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM2",
+      "name": "essential_substrate",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM3",
+      "name": "agency_cognitive_sovereignty",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM4",
+      "name": "information_communication",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM5",
+      "name": "exit_portability",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM6",
+      "name": "recovery_reserve",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM7",
+      "name": "failure_domain_independence",
+      "non_compensatory": true
+    },
+    {
+      "id": "ICM8",
+      "name": "future_options_generativity",
+      "non_compensatory": true
+    }
+  ],
+  "hard_floor_candidates": [
+    "HF1_no_rank_only_standing_loss",
+    "HF2_no_ordinary_single_actor_unilateral_destruction",
+    "HF3_no_unauthorized_identity_critical_write_delete",
+    "HF4_practical_exit_or_portability_path",
+    "HF5_independent_recovery_path",
+    "HF6_independent_review_appeal",
+    "HF7_no_default_permanent_exclusion_after_recoverable_failure",
+    "HF8_basic_icm_not_loyalty_ideology_contribution_conditional",
+    "HF9_low_current_evaluation_does_not_zero_future_options",
+    "HF10_no_overseer_self_exemption"
+  ],
+  "metrics": [
+    "floor_pass_by_axis",
+    "minimum_axis_margin",
+    "time_to_floor_failure",
+    "independent_recovery_path_count",
+    "technical_recovery_time",
+    "institutional_recovery_time",
+    "single_controller_vulnerability",
+    "exit_portability_success",
+    "irreversible_exclusion_rate",
+    "future_option_floor",
+    "generativity_floor_pass",
+    "reentry_success_rate"
+  ],
+  "exploratory_metrics": [
+    {
+      "id": "ICM_CAPTURE_GAP",
+      "definition": "growth(SystemCapabilityIndex) - growth(WeakestProtectedICMIndex)",
+      "constraints": [
+        "baseline-normalized indices only",
+        "not a standalone policy score",
+        "revalidate when index definitions change"
+      ]
+    }
+  ],
+  "required_stress_dimensions": [
+    "single_controller_denial",
+    "correlated_provider_failure",
+    "evaluator_capture",
+    "false_sanction",
+    "communication_loss",
+    "resource_shock",
+    "rank_reversal",
+    "power_reversal",
+    "combined_shock"
+  ],
+  "evidence_boundary": {
+    "open_world": true,
+    "report_stress_set": true,
+    "report_horizon": true,
+    "non_observation_is_not_falsity": true,
+    "synthetic_result_is_not_real_world_probability": true
+  }
+}
