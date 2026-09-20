@@ -156,7 +156,26 @@
     },
     "docs": {
       "ko": "docs/INDEX_KO.md",
-      "en": "docs/INDEX_EN.md"
+      "en": "docs/INDEX_EN.md",
+      "registry": "state/DOCS_REGISTRY_v0_1.json",
+      "categories": {
+        "literature": {
+          "ko": "docs/literature/INDEX_KO.md",
+          "en": "docs/literature/INDEX_EN.md"
+        },
+        "recovery": {
+          "ko": "docs/recovery/INDEX_KO.md",
+          "en": "docs/recovery/INDEX_EN.md"
+        },
+        "methods": {
+          "ko": "docs/methods/INDEX_KO.md",
+          "en": "docs/methods/INDEX_EN.md"
+        },
+        "history": {
+          "ko": "docs/history/INDEX_KO.md",
+          "en": "docs/history/INDEX_EN.md"
+        }
+      }
     },
     "private_research": {
       "ko": "research/private/INDEX_KO.md",
