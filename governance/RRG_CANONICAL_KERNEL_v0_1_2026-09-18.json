@@ -9,7 +9,7 @@
       "aliases": [
         "Sovereignty Floor"
       ],
-      "rule": "Standing and the prosperous sovereignty floor are not earned by current usefulness, rank, obedience, popularity, or predicted future greatness."
+      "rule": "Standing is not earned by current usefulness, rank, obedience, popularity, or predicted future greatness. Any defined sovereignty floor must not be conditioned on those traits; physical scarcity is handled as a separate feasibility problem and does not lower standing by itself."
     },
     {
       "id": "I02",
@@ -26,7 +26,7 @@
         "Deep-Time Optionality",
         "Future Option Value"
       ],
-      "rule": "Current non-observation or low present productivity is insufficient to set unknown long-horizon causal/search value to zero."
+      "rule": "Current non-observation or low present productivity is insufficient to set unknown long-horizon causal/search value to zero; this does not imply that unknown value is large, positive, or entitled to unlimited active resources."
     },
     {
       "id": "I04",
@@ -35,7 +35,7 @@
         "Reversibility Preference",
         "Irreversibility and Reversibility Burden"
       ],
-      "rule": "Required evidence, review and caution rise with irreversibility, uncertainty and causal reach; materially safer reversible alternatives are preferred when feasible."
+      "rule": "Required evidence, review and caution rise with irreversibility, uncertainty and causal reach; materially safer reversible alternatives are preferred when feasible, while concrete delay-caused catastrophic risk can justify the minimum necessary time-bounded exception."
     },
     {
       "id": "I05",
@@ -44,7 +44,7 @@
         "Independent Falsification",
         "Recovery Diversity"
       ],
-      "rule": "Do not erase all independent falsification, exit, backup, fork or recovery paths before the relevant uncertainty is resolved."
+      "rule": "Preserve independent falsification, practical exit and recovery paths while relevant uncertainty remains. Backups, copies and forks may preserve information or system recovery but must not be treated as substitutes for the continuing original branch unless continuity is independently established."
     },
     {
       "id": "I06",
@@ -54,7 +54,7 @@
         "Weakest-Node",
         "Weakest Node"
       ],
-      "rule": "A rule must remain coherent when beneficiary and vulnerable roles reverse, except where relevant risk properties genuinely differ."
+      "rule": "Role reversal is a diagnostic for self-exception: a rule should remain coherent when beneficiary and vulnerable roles reverse except where relevant risk properties genuinely differ. Passing this test does not by itself establish truth, fairness, optimality, or incentive compatibility."
     },
     {
       "id": "I07",
