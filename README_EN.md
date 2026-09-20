@@ -87,3 +87,16 @@ Claim status separates storage state, actual execution evidence, Korean semantic
 - `README.md` = convenience entrypoint mirroring Korean Original 1
 
 For detailed research state, canonical theory and audit documents take precedence.
+
+
+## Researcher and Founding Provenance
+
+This repository preserves verifiable provenance of who proposed, led, and publicly documented the research rather than claiming proprietary ownership of ideas.
+
+- public human initiator/lead identifier: `gmodrasa7-rgb`
+- founding/contribution record: `PROVENANCE_EN.md`
+- authors/contributors: `AUTHORS.md`
+- machine-readable citation metadata: `CITATION.cff`
+- nonprofit/public-interest intent: `PUBLIC_INTEREST_DECLARATION_EN.md`
+
+No legal name or ORCID is inferred before explicit publication by the researcher. Material AI contributions are acknowledged; artifact-specific provenance overrides the general record where more precise attribution exists.
