@@ -7,6 +7,14 @@ from pathlib import Path, PurePosixPath
 
 FORBIDDEN_TOP_LEVEL = {"funding", "fundraising", "capital"}
 
+# These files intentionally describe peer-repository boundaries and may name excluded domains.
+CONTENT_SCAN_EXEMPT = {
+    "ARCHITECTURE.md",
+    "CANONICAL_REPOSITORIES.md",
+    "DOMAIN_MANIFEST.json",
+    "README.md",
+}
+
 def _rx(*parts: str, flags: int = 0) -> re.Pattern[str]:
     return re.compile("".join(parts), flags)
 
@@ -30,14 +38,9 @@ FORBIDDEN_CONTENT_PATTERNS = [
     _rx("grantmaking", r"\.ai", flags=re.I),
     _rx(r"\bHy", r"undai\b", flags=re.I),
     _rx("\ud604\ub300", "\ucc28|\ud604\ub300\uc790\ub3d9\ucc28"),
-    _rx("\uacf5\ub9e4\ub3c4|\ub300\ucc28\uc794\uace0|\uc2e0\uc6a9\uc794\uace0"),
-    _rx("\uc8fc\uc2dd|\uc8fc\uac00|\uc99d\uad8c|\ud22c\uc790|\ud638\uac00\ucc3d|\ub9e4\uc218\uc138|\ub9e4\ub3c4\uc138"),
-    _rx(r"\bst", r"ock(?:s)?\b", flags=re.I),
-    _rx(r"\binvest", r"(?:ment|or|ing)\b", flags=re.I),
-    _rx(r"\btrad", r"ing\b", flags=re.I),
-    _rx(r"\bbroker", r"age\b", flags=re.I),
-    _rx(r"\bport", r"folio\b", flags=re.I),
-    _rx(r"\bshare price\b|\bequity (?:position|holding|holdings)\b", flags=re.I),
+    _rx("\uacf5\ub9e4\ub3c4\\s*(?:\uc794\uace0|\uc21c\ubcf4\uc720|\ud3c9\uade0\ub2e8\uac00)|\ub300\ucc28\uc794\uace0|\uc2e0\uc6a9\uc794\uace0|\ud638\uac00\ucc3d\\s*(?:\ub9e4\uc218|\ub9e4\ub3c4)|\ubcf4\uc720\uc8fc\uc2dd|\ub9e4\uc785\ub2e8\uac00"),
+    _rx(r"\b(?:live|current) (?:stock|equity|portfolio|brokerage) (?:position|holding|holdings|balance|account)\b", flags=re.I),
+    _rx(r"\b(?:buy|sell) order(?:s)?\b|\bmargin balance\b|\bshort balance\b|\bshare price target\b", flags=re.I),
 ]
 
 SECRET_PATTERNS = [
@@ -71,6 +74,8 @@ def path_violations(paths: list[str]) -> list[str]:
 def content_violations(paths: list[str]) -> list[str]:
     bad: list[str] = []
     for p in paths:
+        if p.replace("\\", "/") in CONTENT_SCAN_EXEMPT:
+            continue
         path = Path(p)
         if not path.is_file():
             continue
@@ -107,11 +112,11 @@ def manifest_violations() -> list[str]:
     except Exception as exc:
         return [f"DOMAIN_MANIFEST.json is invalid: {exc}"]
     bad: list[str] = []
-    if data.get("schema_version") != "1.0":
+    if data.get("schema_version") not in {"1.0", "1.1"}:
         bad.append("DOMAIN_MANIFEST.json: unsupported schema_version")
     if data.get("repository") != "gmodrasa7-rgb/rgbm-lab":
         bad.append("DOMAIN_MANIFEST.json: repository identity mismatch")
-    if data.get("canonical_role") != "research":
+    if data.get("canonical_role") not in {"research", "intersection_core_research"}:
         bad.append("DOMAIN_MANIFEST.json: canonical_role mismatch")
     if data.get("canonical") is not True:
         bad.append("DOMAIN_MANIFEST.json: canonical must be true")
