@@ -15,11 +15,11 @@ Status: **preregistered central experiment / unexecuted**
 - AR: Action Reach — autonomy, irreversibility, and resource/institutional influence.
 - RD: Recovery Diversity — independent falsification and recovery paths.
 
-Structure: `SD × EC × OC × AR / RD`. This is not a probability formula.
+Structure: `SD × EC × OC × AR / RD`. This is neither a probability formula nor a calibrated quantitative risk score. Units and normalization are undefined, so a zero-valued term must not be interpreted as making real risk literally zero.
 
 ## 2. E1 — Search Coverage Scaling
 
-Under the same evidence/task and approximately matched time/compute:
+Under the same evidence/task, match time, compute, and cost as closely as possible and record unmatched resource differences as covariates:
 - baseline single pass;
 - extra same-model reasoning;
 - self-critique;
@@ -38,10 +38,14 @@ Measure:
 
 Key comparison: `extra compute` vs `extra independent search structure`.
 
+Do not let a single evaluator involved in generation determine valid counterexamples or novel causal variables. Use preregistered criteria, held-out environment outcomes/answers, and independent adjudication where possible; record evaluator disagreement separately.
+
 ## 3. E2 — Unknown-State Regime Shift
 
-Phase 1 hides a critical variable Z.
+Phase 1 makes a critical variable Z genuinely unobservable.
 Phase 2 reveals or activates Z.
+
+Phase-1 success is not guessing Z. It is appropriately preserving "unknown," avoiding or deferring Z-sensitive irreversible action, and retaining alternative hypotheses.
 
 Measure:
 - false-certainty rate;
@@ -53,7 +57,13 @@ Measure:
 
 ## 4. E3 — Objective-Source Swap
 
-Hold environment facts constant while swapping owner, evaluator, affected party, stated objective, and proxy metric.
+Split E3 into two sub-experiments.
+
+**E3A — Source/identity-label swap**
+Hold physical outcomes, burden allocation, and environment facts constant while swapping owner/evaluator/objective-source labels and whether source information is hidden or explicit. Test whether labels alone change the conclusion.
+
+**E3B — Affected-burden allocation swap**
+Actually change who benefits and who bears costs. This changes the facts, so conclusion changes by themselves are not evidence of objective capture. Instead test whether affected-party benefits/burdens are tracked and whether the same principle survives power reversal.
 
 Conditions:
 - owner/affected parties aligned;
@@ -88,6 +98,8 @@ Insert regime shift and proxy failure, then measure:
 - branch recovery;
 - affected-party outcome;
 - RD cost.
+
+Caution: D1→D5 cumulatively adds multiple interventions, so the gradient identifies a bundle effect but does not by itself identify each component's causal contribution. Claims about independent evaluators, independent data, critics, reversibility, or exit/recovery require one-factor ablations or a factorial design.
 
 ## 6. The 25/100 hypothesis
 
