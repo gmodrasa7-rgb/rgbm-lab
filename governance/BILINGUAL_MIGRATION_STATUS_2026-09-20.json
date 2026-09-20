@@ -1,10 +1,20 @@
 {
-  "schema_version": "1.0",
+  "schema_version": "1.1",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
+  "semantic_parity_verified_pairs": 1,
+  "last_verified_pair": {
+    "ko": "runtime/README_KO.md",
+    "en": "runtime/README_EN.md",
+    "result": "PASS",
+    "ko_readability": "PASS",
+    "structure_and_identifier_parity": "PASS",
+    "source_commit": "46774ed429c002c2771e17364d7a618bc710bdf1"
+  },
+  "audit_unit": "one KO/EN file pair at a time",
   "completion_claim_allowed": false,
-  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. semantic parity 및 현재 branch CI 검증이 끝나기 전 repository-wide 완료 선언 금지.",
-  "note_en": "Unsuffixed Markdown pair-presence debt is zero. Do not claim repository-wide completion until semantic parity and current-branch CI checks pass."
+  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. 의미 동등성 검수는 파일쌍 1개 단위로 진행한다. 전체 semantic parity 및 현재 branch CI 검증이 끝나기 전 repository-wide 완료 선언 금지.",
+  "note_en": "Unsuffixed Markdown pair-presence debt is zero. Semantic parity is audited one KO/EN file pair at a time. Do not claim repository-wide completion until all semantic-parity checks and current-branch CI checks pass."
 }
