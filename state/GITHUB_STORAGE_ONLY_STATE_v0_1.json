@@ -1,0 +1,45 @@
+{
+  "schema_version": "1.0",
+  "mode": "storage_only",
+  "effective_date": "2026-09-20",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "observed_head": "9e40be09192978806f05a723a7eabd959e62e4fc",
+  "compute_status": "COMPUTE_UNAVAILABLE",
+  "infrastructure_cause": "UNRESOLVED_INFRA_CAUSE",
+  "github_role": [
+    "canonical_storage",
+    "version_control",
+    "provenance",
+    "bilingual_canonical_preservation",
+    "experiment_preregistration",
+    "result_and_negative_result_storage",
+    "audit_record"
+  ],
+  "automatic_ci": {
+    "enabled": false,
+    "workflows": {
+      "domain-boundary-ci": "workflow_dispatch_only",
+      "research-ci": "workflow_dispatch_only"
+    },
+    "reactivation_requires_independent_smoke_verification": true
+  },
+  "inventory_snapshot": {
+    "total_files": 616,
+    "markdown_files": 400,
+    "ko_tagged_markdown": 118,
+    "en_tagged_markdown": 118,
+    "paired_groups": 118,
+    "syntactic_broken_pair_groups": 0,
+    "unsuffixed_markdown": 164,
+    "note": "Unsuffixed Markdown mixes legacy pointers, historical prose, working documents, and active unpaired prose; it is not itself a migration-debt count."
+  },
+  "claims_register": {
+    "path": "CLAIMS.md",
+    "claim_count": 25,
+    "status": "HOLD_LANGUAGE_GATE",
+    "canonical_control_ko": "governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md",
+    "canonical_control_en": "governance/CLAIMS_LANGUAGE_GATE_2026-09-20_EN.md"
+  },
+  "canonical_operation_ko": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md",
+  "canonical_operation_en": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md"
+}
