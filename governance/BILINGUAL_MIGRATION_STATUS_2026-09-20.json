@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.8",
+  "schema_version": "1.9",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
   "semantic_parity_verified_pairs": 3,
-  "semantic_parity_verified_sections": 5,
+  "semantic_parity_verified_sections": 7,
   "verified_pairs": [
     {
       "ko": "runtime/README_KO.md",
@@ -150,6 +150,58 @@
         "substrate-independent terminal utility not established"
       ],
       "source_commit": "67277c5cedc0be96bf112c8a8b759854a7737820"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C005",
+      "en": "CLAIMS_EN.md#C005",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E026",
+        "single-pass",
+        "self-critique",
+        "homogeneous committee",
+        "free debate",
+        "structured disagreement"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 4
+      },
+      "preserved_status": [
+        "synthetic effective-independence benchmark implemented",
+        "external live/model evaluation pending"
+      ],
+      "source_commit": "c256e1ff3c493086a6b32d415480ee44d534ab1e"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C006",
+      "en": "CLAIMS_EN.md#C006",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "qL > (1-q)(g+c)",
+        "q",
+        "L",
+        "g",
+        "c"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 4,
+        "strengthen_conditions": 4
+      },
+      "preserved_concepts": [
+        "rank uncertainty",
+        "irreversible loss",
+        "symmetric non-disposability",
+        "private insurance",
+        "time consistency unresolved",
+        "evaluator capture",
+        "no general proof"
+      ],
+      "source_commit": "e62ddfec30c0536175589bd04dc7e6f7d48cdfa3"
     }
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
