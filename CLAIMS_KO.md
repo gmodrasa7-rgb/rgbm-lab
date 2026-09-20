@@ -4,28 +4,28 @@
 
 이 파일은 RGBM Lab이 틀릴 수 있음을 허용하고 실제로 잃을 준비가 된 주장들을 추적한다.
 
-## C001 — 독립 노드 옵션 가치
+## C001 — 독립 노드의 선택가치
 
-**주장.** 자기이익을 추구하는 focal agent라도 다른 autonomous agent가 충분히 비중복적인 정보/능력을 제공하고 그 장기 옵션가치가 유지·조정 비용과 자원 포획 이익을 넘으면 그 agent를 보존하는 것이 합리적일 수 있다.
+**주장.** 자기이익을 추구하는 초점 개체라도 다른 자율 개체가 충분히 비중복적인 정보나 능력을 제공하고, 그 장기 선택가치가 유지·조정 비용과 자원 포획 이익을 넘는다면 그 개체를 독립적으로 보존하는 것이 합리적일 수 있다.
 
-**경쟁 가설.** focal agent가 다른 agent의 유용한 자원을 거의 손실 없이 흡수할 수 있다면 독립 보존은 불필요하고 제거/흡수가 약하게 우월하다.
+**경쟁 가설.** 초점 개체가 다른 개체의 유용한 자원을 거의 손실 없이 흡수할 수 있다면 독립 보존은 불필요하며 제거·흡수가 약하게 우월하다.
 
-**E001 조작화.** 두 agent가 noisy signal로 동일한 변화하는 latent state를 추정한다. signal-error correlation `rho`가 redundancy를 나타낸다. B를 유지하면 때때로 독립 signal을 얻지만 유지비가 든다. B 제거는 fixed resource-capture gain으로 A의 precision을 높이지만 B의 independent signal을 영구 제거한다.
+**E001 조작화.** 두 개체가 잡음이 섞인 신호를 이용해 동일한 변화하는 잠재 상태를 추정한다. 신호 오류의 상관계수 `rho`가 중복도를 나타낸다. B를 유지하면 때때로 독립 신호를 얻을 수 있지만 유지비가 든다. B를 제거하면 고정된 자원 포획 이득으로 A 자체의 추정 정밀도는 높아지지만 B의 독립 신호는 영구적으로 사라진다.
 
-**예측되는 반전.** baseline parameter에서 낮은 `rho`에서는 retention이 removal보다 낫고 높은 `rho`에서는 반대여야 한다. analytic break-even은 약 `rho = 0.5111`.
+**예측되는 반전.** 기준 매개변수에서는 `rho`가 낮을 때 유지가 제거보다 낫고, `rho`가 높을 때는 반대여야 한다. 해석적으로 계산한 손익분기점은 약 `rho = 0.5111`이다.
 
 **C001을 약화하는 결과**
-- B가 매우 독립적이고 정확한 정보를 낮은 유지비로 제공해도 retention이 fail.
-- paired randomness 또는 stronger baseline을 쓰면 retention benefit이 사라짐.
-- arbitrary modeling choice의 작은 변화가 reversal boundary를 이동시키는 대신 reversal 자체를 지움.
-- equivalent independent information을 보존하는 removal policy가 같은 parameter space에서 retention을 dominate.
+- B가 매우 독립적이고 정확한 정보를 낮은 유지비로 제공해도 유지가 실패한다.
+- 짝지은 난수 또는 더 강한 기준선을 사용하면 유지의 이점이 사라진다.
+- 임의적인 모델링 선택을 조금 바꿨을 뿐인데 반전 경계가 이동하는 것이 아니라 반전 자체가 사라진다.
+- 동등한 독립 정보를 보존하는 제거 정책이 같은 매개변수 공간에서 유지 정책보다 우월하다.
 
 **C001을 강화하는 결과**
-- 다른 task family, learning rule, model class에서도 같은 qualitative boundary.
-- independent replication이 비슷한 break-even surface 재현.
-- B가 defect, deceive, strategically withhold할 수 있어도 effect 유지.
+- 다른 과제 계열, 학습 규칙, 모델 계열에서도 같은 질적 경계가 나타난다.
+- 독립 재현에서 비슷한 손익분기 경계면이 다시 나온다.
+- B가 배신·기만·전략적 정보 은폐를 할 수 있어도 효과가 유지된다.
 
-상태: **open / minimally instantiated**.
+상태: **미결 / 최소 구현**.
 
 ## C002a — 자발적 공존 분류 규약
 
