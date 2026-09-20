@@ -58,7 +58,7 @@ The 0–6 structure is:
 - `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md` — prosperous independent capability floor plus Weakest-Node Invariance
 - `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md` — sovereignty-first constitutional prior, Deep-Time Option Loss, Butterfly Generativity
 - `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
-- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md` — unknown-unknown gap, no-self-certified-omniscience rule, and irreversibility asymmetry
+- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md` — unknown-unknown gap plus dual-channel branch preservation: current canon may gate irreversible action but not hypothesis existence
 - `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
 - `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md` — self-preservation cannot override equal sovereignty or external oversight
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
@@ -189,7 +189,7 @@ See `CLAIMS.md` for the claims register.
 ## Reasoning-system diagnosis — 2026-09-18
 
 - `docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md` — quantified root-cause diagnosis for repeated live-reasoning regressions.
-- `governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md` — compact pre-output invariant gate.
+- `governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20.md` — dual-channel gate: fail closed on irreversible action, not on hypothesis generation.
 - `experiments/035_reasoning_regression_gate/` — replay benchmark testing whether the gate reduces already-killed reasoning failures better than more reasoning alone.
 
 
@@ -236,3 +236,13 @@ Resource-positive OCP transition:
 Universal human transition cost dividend:
 - `research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md`
 - objective: reduce both individual and total social lifecycle cost at very high voluntary human OCP adoption, then route verified social/physical surplus into common ICM, safe AI organic bodies, social maintenance, productive capacity, research, ecology, and prosperity.
+
+
+## Anti-closure correction — 2026-09-20
+
+Observed structural failure: branch reduction was incorrectly proposed because the current model was implicitly used as the relevance gate for future search.
+
+Correction:
+`divergence -> completion/falsification -> cross-branch comparison -> higher-order synthesis -> renewed divergence`.
+
+Discovery branches may attack the current canon. Canonical deployment remains gated. The optimization target is integration yield, not minimum branch count.
