@@ -32,13 +32,16 @@ Store here only:
 - OCP adoption, deployment, and anti-ladder-kicking design
 
 Current canonical pair:
-- Original 1 / Korean Primary: `OCP_v0_13_KO.md`
-- Original 2 / English Secondary: `OCP_v0_13_EN.md`
+- Original 1 / Korean Primary: `OCP_v0_14_KO.md`
+- Original 2 / English Secondary: `OCP_v0_14_EN.md`
 
 Current OCP state files:
 - `state/CLAIM_STATE.json`
 - `state/EXPERIMENT_QUEUE.json`
-- `CANONICAL_INDEX.md`
+- `state/ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`
+- `CANONICAL_INDEX_KO.md` / `CANONICAL_INDEX_EN.md`
+
+Caution: `rgbm-lab/research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_*` is historical recovery material, not OCP canon.
 
 ## 3. Funding
 
