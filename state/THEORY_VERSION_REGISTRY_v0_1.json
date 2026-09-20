@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "separate current theory entrypoints from superseded historical bodies",
+  "current_entrypoints": {
+    "final_purpose": {
+      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md"
+    },
+    "self_interested_coexistence": {
+      "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+      "en": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md"
+    },
+    "open_world_objective_capture": {
+      "ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+      "en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md"
+    },
+    "epistemic_non_closure": {
+      "ko": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+      "en": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md"
+    },
+    "lowest_rank_generativity": {
+      "ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+      "en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md"
+    },
+    "icm": {
+      "ko": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+      "en": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md"
+    },
+    "local_fitness_trap": {
+      "ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+      "en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md"
+    },
+    "power_reversal": {
+      "ko": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+      "en": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md"
+    },
+    "survival_infrastructure": {
+      "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md"
+    }
+  },
+  "superseded_policy": {
+    "archive_path": "theory/archive/superseded/",
+    "legacy_path_behavior": "old paths remain pointer stubs for compatibility",
+    "promotion_rule": "archived versions cannot override current entrypoints without explicit new evidence and branch-lifecycle promotion"
+  },
+  "archived_bodies": [
+    "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+    "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+    "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+    "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+    "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md"
+  ]
+}
