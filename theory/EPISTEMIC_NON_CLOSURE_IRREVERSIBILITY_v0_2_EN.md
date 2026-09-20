@@ -15,6 +15,8 @@ The problem is not "too many branches" but:
 
 A current model may constrain deployment and irreversible action. It must not monopolize hypothesis generation.
 
+Maintain the distinctions `unobserved ≠ false` and `not represented in the current model ≠ absent from reality`.
+
 ## 2. Two channels
 
 ### A. Discovery
@@ -75,11 +77,20 @@ Forbidden inference:
 - therefore erase the search path;
 - therefore current theory is complete.
 
-## 5. Integration Yield rather than pruning
+## 5. Integration and preservation rather than pruning
 
-Target:
+Retire the ratio
 
-`Integration Yield = useful cross-branch structure discovered / preserved branch complexity`.
+`Integration Yield = useful cross-branch structure discovered / preserved branch complexity`
+
+because placing preserved branch complexity in the denominator creates a perverse incentive to delete branches merely to improve the score.
+
+Track at least two separate axes instead:
+
+- **Integration Yield:** the quantity and quality of useful cross-branch structures, shared variables, contradictions, conditional winner regions, and higher-level model rewrites discovered under a declared review budget.
+- **Branch Preservation:** whether minority/HOLD/KILL lineages, assumptions, and falsification conditions remain reconstructable later.
+
+Increasing Integration Yield by reducing Branch Preservation does not count as progress. Branch complexity is a separate cost/management variable, not a denominator that rewards deletion.
 
 Progress includes shared-variable discovery, contradiction identification, higher-order invariant extraction, conditional winner maps, and compression only after alternatives remain reconstructable.
 
