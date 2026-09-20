@@ -60,6 +60,13 @@ Examples: `RECOVERED`, `HISTORICAL`, `LEGACY`, old checkpoints, `research/privat
 
 R5 material can seed new research but does not override R0-R4 without re-promotion.
 
+## Sub-indexes
+
+- theory: `theory/INDEX_EN.md`
+- experiments: `experiments/INDEX_EN.md` + `state/EXPERIMENT_REGISTRY_v0_1.json`
+- governance: `governance/INDEX_EN.md`
+- supporting docs: `docs/INDEX_EN.md`
+
 ## Directory roles
 
 | Path | Role |
