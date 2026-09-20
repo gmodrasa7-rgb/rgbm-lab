@@ -32,7 +32,7 @@
 - 한국어 연구 통제 게이트와 영어-only 우회 금지를 자동 부트 규칙에 추가.
 
 ### C002 — 핵심 정본 21쌍 과정 무결성 감사
-상태: **INCOMPLETE — 3/21 현재 검토가능성 감사 완료**
+상태: **INCOMPLETE — 4/21 현재 검토가능성 감사 완료**
 완료:
 - 1/21 `FINAL_PURPOSE_AND_INVARIANTS_v0_7`: PASS_AFTER_CORRECTION / 역사적 과정 UNVERIFIED_PROCESS.
 - 감사기록: `audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md` / `_EN.md`.
@@ -40,8 +40,10 @@
 - 감사기록: `audits/process_integrity/CANONICAL_LANGUAGE_POLICY_v0_2_2026-09-20_KO.md` / `_EN.md`.
 - 3/21 `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2`: PASS_AFTER_CORRECTION / 역사적 과정 UNVERIFIED_PROCESS.
 - 감사기록: `audits/process_integrity/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_2026-09-20_KO.md` / `_EN.md`.
+- 4/21 `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1`: PASS_AFTER_CORRECTION / 역사적 과정 UNVERIFIED_PROCESS.
+- 감사기록: `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md` / `_EN.md`.
 다음:
-- 4/21 `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1`.
+- 5/21 `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2`.
 목표:
 - 파일 존재가 아니라 실제 연구 의미가 한국어에서 독립 검증 가능한지 확인.
 - 한 번에 정본쌍 1개만 검사.
