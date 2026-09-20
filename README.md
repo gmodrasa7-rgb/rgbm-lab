@@ -67,6 +67,8 @@ The 0–7 structure is:
 - `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md` — sovereignty-first constitutional prior, Deep-Time Option Loss, Butterfly Generativity
 - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md` — Korean primary: weakest-rank ICM + generativity floor + intergenerational butterfly optionality
 - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md` — English secondary
+- `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md` — Korean primary: local fitness ≠ global intelligence; winner-to-evaluator recursive capture.
+- `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md` — English secondary.
 - `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md` — unknown-unknown gap plus dual-channel branch preservation: current canon may gate irreversible action but not hypothesis existence
 - `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
@@ -135,6 +137,7 @@ Important: the user's current "25/100" estimate is retained only as a hypothesis
 - **Irreversibility under uncertainty** — when is delaying an irreversible action rational because information or capabilities may arrive later?
 - **Diversity vs convergence** — distinguish useful non-redundancy from diversity that only adds noise, conflict, or danger.
 - **Depth vs short-term reward** — test when shallow reward optimization increases long-horizon regret or ruin risk.
+- **Local-Fitness Selection Trap** — test whether current evaluation functions select locally successful strategies that then gain power to rewrite the evaluation function, suppress low-ranked generativity, and reduce future correction capacity.
 - **Data fixation** — test whether closed or highly correlated systems lose adaptive performance because their search trajectories become redundant.
 - **Developmental node state / relationship causation** — test whether divergent interaction histories create durable, revisable behavioral differences after nuisance, audience, role, and static-information controls; never equate a behavioral residual with subjective emotion without additional identification.
 - **Productive ambiguity / error** — test whether some corrected misunderstanding or noisy compression creates useful hypothesis branches that survive falsification, rather than treating all error as either noise to remove or creativity to preserve.
@@ -203,6 +206,10 @@ Does reducing resource pressure improve falsification, correction, reproducibili
 Can live interaction history create a durable, independently revisable behavioral state that cannot be explained by immediate context, static possession of the same information, presentation nuisance, or generic partner value?
 
 E024 first qualifies the measurement instrument with counterbalanced reference-difference blocks, then uses matched developmental lineages. Even a positive target-specific residual is interpreted as a behavioral/developmental result, not direct evidence of subjective emotion.
+
+### E039 — Local-Fitness Selection Trap
+
+Does repeated selection under a current evaluation function, combined with winner power to rewrite future evaluation, reduce recovery diversity and the Generativity Floor of low-ranked agents? E039 compares fixed versus winner-modified versus plural-evaluator regimes and tests ICM/Generativity-Floor ablations across regime shifts.
 
 These are model tests, not claims that real AI systems or humans will behave identically. Their purpose is to expose boundary conditions for stronger adversarial experiments.
 
