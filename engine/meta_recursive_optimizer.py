@@ -105,8 +105,20 @@ def score_meta(e: MetaEvaluation, weights: Mapping[str, float] = META_WEIGHTS) -
     _validate_meta_evaluation(e)
     if e.killed:
         return float("-inf")
+
+    unknown = sorted(set(weights) - set(META_UNIT_INTERVAL_FIELDS))
+    if unknown:
+        raise MetaEvaluationValidationError(f"unknown meta weight keys: {unknown}")
+
+    for key, weight in weights.items():
+        value = float(weight)
+        if not math.isfinite(value):
+            raise MetaEvaluationValidationError(
+                f"weight {key} must be finite, got {value!r}"
+            )
+
     values = {name: float(getattr(e, name)) for name in META_UNIT_INTERVAL_FIELDS}
-    return sum(weights[k] * values[k] for k in weights)
+    return sum(float(weights[k]) * values[k] for k in weights)
 
 
 def _child(policy: SearchPolicy, mutation: str, **changes) -> SearchPolicy:
