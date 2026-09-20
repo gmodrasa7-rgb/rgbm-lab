@@ -5,9 +5,9 @@ import argparse
 import re
 from pathlib import Path
 
-from transformers import MarianMTModel, MarianTokenizer
+from transformers import AutoModelForSeq2SeqLM, AutoTokenizer
 
-MODEL_NAME = "Helsinki-NLP/opus-mt-en-ko"
+MODEL_NAME = "facebook/nllb-200-distilled-600M"
 LANG_TOKEN = re.compile(r"_(KO|EN)(?=_|\.md$)", re.I)
 FENCE_RE = re.compile(r"^\s*(```|~~~)")
 TABLE_SEP_RE = re.compile(r"^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)+\|?\s*$")
@@ -71,18 +71,34 @@ def chunks(text: str, limit: int = 700):
 
 class Translator:
     def __init__(self):
-        self.tokenizer = MarianTokenizer.from_pretrained(MODEL_NAME)
-        self.model = MarianMTModel.from_pretrained(MODEL_NAME)
+        import torch
+        self.torch = torch
+        self.tokenizer = AutoTokenizer.from_pretrained(MODEL_NAME, src_lang="eng_Latn")
+        self.model = AutoModelForSeq2SeqLM.from_pretrained(MODEL_NAME)
+        self.model.eval()
+        self.forced_bos = self.tokenizer.convert_tokens_to_ids("kor_Hang")
+
+    def _translate_parts(self, protected_parts: list[str]) -> list[str]:
+        out = []
+        for i in range(0, len(protected_parts), 16):
+            items = protected_parts[i:i + 16]
+            batch = self.tokenizer(items, return_tensors="pt", padding=True, truncation=True, max_length=512)
+            with self.torch.inference_mode():
+                generated = self.model.generate(
+                    **batch,
+                    forced_bos_token_id=self.forced_bos,
+                    max_new_tokens=512,
+                    num_beams=2,
+                )
+            out.extend(self.tokenizer.batch_decode(generated, skip_special_tokens=True))
+        return out
 
     def translate_plain(self, text: str) -> str:
         if not re.search(r"[A-Za-z]", text):
             return text
         protected, vals = protect(text)
-        rendered = []
-        for part in chunks(protected):
-            batch = self.tokenizer([part], return_tensors="pt", padding=True, truncation=True, max_length=512)
-            generated = self.model.generate(**batch, max_new_tokens=512, num_beams=4)
-            rendered.append(self.tokenizer.batch_decode(generated, skip_special_tokens=True)[0])
+        parts = chunks(protected)
+        rendered = self._translate_parts(parts)
         return restore(" ".join(rendered), vals)
 
     def translate_table(self, line: str) -> str:
