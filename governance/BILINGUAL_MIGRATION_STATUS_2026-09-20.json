@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.13",
+  "schema_version": "1.14",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
@@ -528,8 +528,8 @@
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
   "completion_claim_allowed": false,
-  "note_ko": "무접미사 Markdown의 이중언어 쌍 존재 debt는 0이다. README.md와 CLAIMS.md는 제3정본이 아니라 KO 원본1/EN 원본2로 연결하는 라우팅 포인터로 보정했다. CLAIMS_KO/EN은 머리말과 25개 주장 섹션 전체의 의미 동등성 검수를 완료했다. GitHub는 저장소 전용이며 Actions/hosted runner 검증을 완료 조건으로 사용하지 않는다. 남은 파일의 의미 동등성과 저장소 내부 정합성을 현재 작업 환경에서 직접 검증하고 그 증거를 저장한 뒤에만 repository-wide 완료를 선언할 수 있다.",
-  "note_en": "Unsuffixed Markdown pair-presence debt is zero. README.md and CLAIMS.md are routing pointers to KO Original 1 / EN Original 2, not third canonical sources. CLAIMS_KO/EN has completed semantic-parity review for the preamble and all 25 claim sections. GitHub is storage-only, and Actions/hosted-runner checks are not a completion requirement. Repository-wide completion may be declared only after the remaining file semantic-parity and repository-consistency checks are performed in the active working environment and their evidence is stored.",
+  "note_ko": "루트 무접미사 정본 중복 위험을 단계적으로 제거 중이다. README.md, CLAIMS.md, ARCHITECTURE.md, CANONICAL_REPOSITORIES.md, CONTRIBUTING.md, CODE_OF_CONDUCT.md는 모두 KO 원본1/EN 원본2로 연결하는 비정본 라우팅 포인터로 보정했다. GitHub는 저장소 전용이며 Actions/hosted runner 검증을 완료 조건으로 사용하지 않는다. 남은 파일의 의미 동등성과 저장소 내부 정합성을 현재 작업 환경에서 직접 검증하고 증거를 저장한 뒤에만 repository-wide 완료를 선언한다.",
+  "note_en": "Root unsuffixed third-canonical risk is being removed incrementally. README.md, CLAIMS.md, ARCHITECTURE.md, CANONICAL_REPOSITORIES.md, CONTRIBUTING.md, and CODE_OF_CONDUCT.md are now non-canonical routing pointers to KO Original 1 / EN Original 2. GitHub is storage-only; Actions/hosted-runner checks are not a completion requirement. Repository-wide completion requires remaining semantic-parity and repository-consistency checks in the active working environment with stored evidence.",
   "compute_policy": "GitHub storage-only; no GitHub Actions or GitHub-hosted runner computation",
   "validation_policy": "Run validation in the active working environment and store evidence/checkpoints in GitHub",
   "github_actions_status": "disabled and archived under governance/disabled_github_actions/",
@@ -550,6 +550,38 @@
       "role": "routing pointer only / not canonical content",
       "result": "PASS",
       "source_commit": "1c56301321e30398d4a9da489d4a5a059ed6cc71"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "canonical_ko": "ARCHITECTURE_KO.md",
+      "canonical_en": "ARCHITECTURE_EN.md",
+      "role": "routing pointer only / not canonical content",
+      "result": "PASS",
+      "source_commit": "51ad17e7d6519bb4d49882a7a6c0c5526a2e3e04"
+    },
+    {
+      "path": "CANONICAL_REPOSITORIES.md",
+      "canonical_ko": "CANONICAL_REPOSITORIES_KO.md",
+      "canonical_en": "CANONICAL_REPOSITORIES_EN.md",
+      "role": "routing pointer only / not canonical content",
+      "result": "PASS",
+      "source_commit": "b39829efd3fb5db744f1614277b18307d85a6588"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "canonical_ko": "CONTRIBUTING_KO.md",
+      "canonical_en": "CONTRIBUTING_EN.md",
+      "role": "routing pointer only / not canonical content",
+      "result": "PASS",
+      "source_commit": "05eeecff9a642a4cad57aded2b0ba3f59a4a11f8"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "canonical_ko": "CODE_OF_CONDUCT_KO.md",
+      "canonical_en": "CODE_OF_CONDUCT_EN.md",
+      "role": "routing pointer only / not canonical content",
+      "result": "PASS",
+      "source_commit": "9ddc7564e450a4f30a177b270d8559c71e36a3e1"
     }
   ]
 }
