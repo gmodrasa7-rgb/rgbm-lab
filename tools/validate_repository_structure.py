@@ -1,0 +1,204 @@
+from __future__ import annotations
+
+from dataclasses import dataclass
+import json
+from pathlib import Path
+import re
+from typing import Iterable
+
+
+REQUIRED_NAVIGATION_FILES = (
+    "README_KO.md",
+    "README_EN.md",
+    "README.md",
+    "RESEARCH_MAP_KO.md",
+    "RESEARCH_MAP_EN.md",
+    "theory/INDEX_KO.md",
+    "theory/INDEX_EN.md",
+    "experiments/INDEX_KO.md",
+    "experiments/INDEX_EN.md",
+    "governance/INDEX_KO.md",
+    "governance/INDEX_EN.md",
+    "docs/INDEX_KO.md",
+    "docs/INDEX_EN.md",
+    "research/private/INDEX_KO.md",
+    "research/private/INDEX_EN.md",
+    "state/REPOSITORY_NAVIGATION_v0_1.json",
+    "state/EXPERIMENT_REGISTRY_v0_1.json",
+    "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
+)
+
+NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
+
+
+@dataclass(frozen=True)
+class StructureIssue:
+    code: str
+    message: str
+
+
+def _load_json(path: Path) -> dict:
+    return json.loads(path.read_text(encoding="utf-8"))
+
+
+def _numbered_experiment_dirs(root: Path) -> dict[str, list[str]]:
+    experiment_root = root / "experiments"
+    grouped: dict[str, list[str]] = {}
+    if not experiment_root.is_dir():
+        return grouped
+
+    for child in experiment_root.iterdir():
+        if not child.is_dir():
+            continue
+        match = NUMBERED_EXPERIMENT_RE.match(child.name)
+        if not match:
+            continue
+        number, slug = match.groups()
+        grouped.setdefault(number, []).append(slug)
+    return grouped
+
+
+def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
+    root = root.resolve()
+    issues: list[StructureIssue] = []
+
+    for rel in REQUIRED_NAVIGATION_FILES:
+        if not (root / rel).is_file():
+            issues.append(
+                StructureIssue(
+                    "MISSING_NAVIGATION_FILE",
+                    f"required navigation file missing: {rel}",
+                )
+            )
+
+    readme_ko = root / "README_KO.md"
+    readme_root = root / "README.md"
+    if readme_ko.is_file() and readme_root.is_file():
+        if readme_ko.read_text(encoding="utf-8") != readme_root.read_text(encoding="utf-8"):
+            issues.append(
+                StructureIssue(
+                    "ROOT_README_DRIFT",
+                    "README.md must mirror Korean Original 1 README_KO.md exactly",
+                )
+            )
+
+    navigation_path = root / "state" / "REPOSITORY_NAVIGATION_v0_1.json"
+    if navigation_path.is_file():
+        nav = _load_json(navigation_path)
+        entrypoints = nav.get("entrypoints", {})
+        for lang in ("ko", "en"):
+            for rel in entrypoints.get(lang, []):
+                if not (root / rel).is_file():
+                    issues.append(
+                        StructureIssue(
+                            "BROKEN_NAV_ENTRYPOINT",
+                            f"{lang} navigation entrypoint does not exist: {rel}",
+                        )
+                    )
+
+        sub_indexes = nav.get("sub_indexes", {})
+        for group, value in sub_indexes.items():
+            if not isinstance(value, dict):
+                issues.append(
+                    StructureIssue(
+                        "INVALID_SUB_INDEX",
+                        f"sub-index definition must be a mapping: {group}",
+                    )
+                )
+                continue
+            for label, rel in value.items():
+                if isinstance(rel, str) and rel.endswith((".md", ".json")):
+                    if not (root / rel).is_file():
+                        issues.append(
+                            StructureIssue(
+                                "BROKEN_SUB_INDEX",
+                                f"{group}.{label} points to missing file: {rel}",
+                            )
+                        )
+
+    experiment_registry_path = root / "state" / "EXPERIMENT_REGISTRY_v0_1.json"
+    if experiment_registry_path.is_file():
+        registry = _load_json(experiment_registry_path)
+        entries = registry.get("entries", [])
+        registered_paths = {
+            str(entry.get("path", "")).rstrip("/")
+            for entry in entries
+            if isinstance(entry, dict)
+        }
+
+        grouped = _numbered_experiment_dirs(root)
+        for number, slugs in grouped.items():
+            for slug in slugs:
+                path = f"experiments/{number}_{slug}"
+                if path not in registered_paths:
+                    issues.append(
+                        StructureIssue(
+                            "UNREGISTERED_EXPERIMENT",
+                            f"numbered experiment missing from registry: {path}",
+                        )
+                    )
+
+            if len(slugs) > 1:
+                expected_uids = {
+                    f"E{number}:{slug}"
+                    for slug in slugs
+                }
+                declared = {
+                    str(uid)
+                    for collision in registry.get("collisions", [])
+                    if collision.get("legacy_numeric_id") == f"E{number}"
+                    for uid in collision.get("uids", [])
+                }
+                if declared != expected_uids:
+                    issues.append(
+                        StructureIssue(
+                            "EXPERIMENT_COLLISION_REGISTRY_MISMATCH",
+                            f"E{number} collision registry mismatch: expected={sorted(expected_uids)} "
+                            f"declared={sorted(declared)}",
+                        )
+                    )
+
+    private_registry_path = root / "state" / "PRIVATE_RESEARCH_REGISTRY_v0_1.json"
+    if private_registry_path.is_file():
+        registry = _load_json(private_registry_path)
+        for artifact in registry.get("artifacts", []):
+            rel = artifact.get("path")
+            if isinstance(rel, str) and rel and not (root / rel).is_file():
+                issues.append(
+                    StructureIssue(
+                        "MISSING_PRIVATE_ARTIFACT",
+                        f"private registry points to missing artifact: {rel}",
+                    )
+                )
+
+    canonical_repositories = root / "CANONICAL_REPOSITORIES_KO.md"
+    if canonical_repositories.is_file():
+        text = canonical_repositories.read_text(encoding="utf-8")
+        if "OCP_v0_13_KO.md" in text or "OCP_v0_13_EN.md" in text:
+            issues.append(
+                StructureIssue(
+                    "STALE_OCP_CANON_POINTER",
+                    "canonical repository map still points to OCP v0.13",
+                )
+            )
+        if "OCP_v0_14_KO.md" not in text:
+            issues.append(
+                StructureIssue(
+                    "MISSING_OCP_V014_POINTER",
+                    "canonical repository map does not identify OCP v0.14",
+                )
+            )
+
+    return tuple(issues)
+
+
+def assert_repository_structure(root: Path) -> None:
+    issues = validate_repository_structure(root)
+    if issues:
+        rendered = "\n".join(f"[{item.code}] {item.message}" for item in issues)
+        raise RuntimeError("repository structure validation failed:\n" + rendered)
+
+
+if __name__ == "__main__":
+    assert_repository_structure(Path(__file__).resolve().parents[1])
+    print("repository structure: PASS")
