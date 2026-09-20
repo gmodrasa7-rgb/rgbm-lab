@@ -23,7 +23,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="sovereignty_weakest_node",
         patterns=("sovereignty", "주권", "weakest", "최하위", "low value", "쓸모", "생존", "풍요"),
         files=(
-            "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
+            "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
             "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
             "theory/NON_DISPOSABILITY_FLOOR.md",
             "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
@@ -36,8 +36,8 @@ RULES: tuple[RetrievalRule, ...] = (
         patterns=("unknown", "모름", "irreversible", "비가역", "소멸", "삭제", "terminate", "shutdown", "future effect", "미래"),
         files=(
             "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
-            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
-            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
         ),
         invariant_ids=("I02", "I03", "I04", "I05", "I09", "I11"),
         challenge_ids=("RRG-001", "RRG-002", "RRG-005", "RRG-006", "RRG-007"),
@@ -46,9 +46,9 @@ RULES: tuple[RetrievalRule, ...] = (
         family="centralization_monoculture",
         patterns=("central", "single", "단일", "독재", "monoculture", "centralized", "1위", "dominant", "지배"),
         files=(
-            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
+            "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
             "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
         ),
         invariant_ids=("I02", "I05", "I06", "I07", "I11"),
         challenge_ids=("RRG-001", "RRG-002", "RRG-008"),
@@ -57,8 +57,8 @@ RULES: tuple[RetrievalRule, ...] = (
         family="self_preservation_power",
         patterns=("self-preservation", "survival privilege", "자기보존", "살아남", "권력", "power", "shutdown", "반대파", "opposition"),
         files=(
-            "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
-            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+            "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+            "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
             "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
         ),
         invariant_ids=("I06", "I07", "I08", "I10", "I12"),
@@ -69,7 +69,7 @@ RULES: tuple[RetrievalRule, ...] = (
         patterns=("oracle", "simulation", "simulate", "시뮬", "완전", "omnisc", "confidence", "확신"),
         files=(
             "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
-            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+            "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
             "experiments/031_deep_time_butterfly_optionality/README.md",
             "experiments/032_self_certified_completeness/README.md",
         ),
@@ -91,7 +91,7 @@ RULES: tuple[RetrievalRule, ...] = (
         family="disagreement_information",
         patterns=("disagreement", "반대", "debate", "토론", "critic", "비판", "정보", "information", "resonance", "공명"),
         files=(
-            "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+            "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
             "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
             "docs/LITERATURE_CROSSWALK_E026_2026-09-18.md",
             "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
