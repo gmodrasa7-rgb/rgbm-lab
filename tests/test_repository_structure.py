@@ -117,3 +117,29 @@ def test_validator_detects_missing_archived_theory_body(tmp_path):
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     assert "MISSING_ARCHIVED_THEORY" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_broken_local_path_alias(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "PATH_ALIAS_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    local_alias = next(item for item in data["aliases"] if "target_path" in item)
+    local_alias["target_path"] = "docs/missing-target.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+
+    assert "BROKEN_PATH_ALIAS" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_missing_legacy_pointer(tmp_path):
+    shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
+    repo = tmp_path / "repo"
+
+    path = repo / "state" / "PATH_ALIAS_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    local_alias = next(item for item in data["aliases"] if "target_path" in item)
+    legacy = repo / local_alias["legacy_path"]
+    legacy.unlink()
+
+    assert "MISSING_LEGACY_POINTER" in codes(validate_repository_structure(repo))
