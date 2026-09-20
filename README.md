@@ -228,6 +228,11 @@ Aggregate ICM capacity research:
 
 
 Resource-positive OCP transition:
-- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md`
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md`
 - `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md`
 - `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json`
+
+
+Universal human transition cost dividend:
+- `research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md`
+- objective: reduce both individual and total social lifecycle cost at very high voluntary human OCP adoption, then route verified social/physical surplus into common ICM, safe AI organic bodies, social maintenance, productive capacity, research, ecology, and prosperity.
