@@ -41,5 +41,14 @@
     "E4 Capture Amplification"
   ],
   "anti_scalar_rule": "Do not compress the core variables into one score until external validity and non-compensatory failure handling are demonstrated.",
-  "evidence_boundary": "Component literature supports some mechanisms; the coupled five-variable model remains unvalidated."
+  "evidence_boundary": "Component literature supports some mechanisms; the coupled five-variable model remains unvalidated.",
+  "canonical_documents": {
+    "core_model_ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+    "core_model_en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+    "experiment_ko": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
+    "experiment_en": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md",
+    "literature_ko": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+    "literature_en": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md"
+  },
+  "language_rule": "Korean is the primary canonical original; English is the secondary canonical original. Korean governs semantic conflicts."
 }
