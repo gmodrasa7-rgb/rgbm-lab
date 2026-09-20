@@ -1,23 +1,14 @@
-# Contributing to RGBM Lab
+# RGBM Lab 기여 지침 — 정본 라우팅 포인터
 
-This repository is the **research source of truth**.
+> **이 무접미사 파일 자체는 정본이 아니다.**
 
-## Allowed
+- 한국어 원본1: [CONTRIBUTING_KO.md](CONTRIBUTING_KO.md)
+- 영어 원본2: [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md)
+- 의미 충돌이 생기면 한국어 원본1을 기준으로 영어 원본2를 교정한다.
+- 기여 규칙의 실질적 내용은 정본 파일에서만 유지한다.
+- 이 파일에는 실질적 내용을 복제하지 않는다.
 
-- falsifiable claims
-- experiment implementations and tests
-- negative results and correction lineage
-- research governance mechanisms
-- reproducibility/provenance tooling
-- reviewer-safe research artifacts
-
-
-
-## Research-change discipline
-
-1. Pair claims with kill tests.
-2. Preserve failed and superseded results.
-3. Never relabel synthetic frequencies as real-world probabilities.
-4. Green CI is software/governance consistency, not scientific validation.
-5. Cite immutable external operational evidence by commit/reference; do not copy live operational state into research.
-6. A mixed artifact must be split before merge.
+English navigation:
+- Original 1 / Korean primary: [CONTRIBUTING_KO.md](CONTRIBUTING_KO.md)
+- Original 2 / English secondary: [CONTRIBUTING_EN.md](CONTRIBUTING_EN.md)
+- This unsuffixed file is a routing pointer only, not a third canonical source.
