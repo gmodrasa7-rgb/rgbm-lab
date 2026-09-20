@@ -81,7 +81,7 @@ R5 material can seed new research but does not override R0-R4 without re-promoti
 ## Cross-domain exceptions
 
 - `research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md` / `_EN.md`: **LEGACY_CROSS_DOMAIN_RECOVERY**, not OCP canon. Current OCP canon is `gmodrasa7-rgb/rgbm-lab-improvements/OCP_v0_14_KO.md` / `_EN.md`.
-- `docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md` and `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`: **LEGACY_FUNDING_OPERATION**; current funding operations belong in `gmodrasa7-rgb/funding`.
+- `docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md` and `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`: **LEGACY_FUNDING_POINTER**; current funding operations belong in `gmodrasa7-rgb/funding`.
 - `governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md` / `_EN.md`: **CORE_INTERFACE_GOVERNANCE** and remains here because it governs research independence rather than funding operations.
 
 ## Duplicate/version rules
