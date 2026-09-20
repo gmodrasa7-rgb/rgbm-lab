@@ -1,0 +1,91 @@
+# RGBM Lab — Project Intersection
+
+상태: **본연구 정본 저장소**
+진입 언어: **한국어 원본1**
+
+이 저장소는 인간·AI·미래 지능체가 서로를 침해·흡수·삭제·영구 종속시키지 않고도, 각자의 주권·독립적 오류수정·실질적 이탈 가능성을 보존하면서 자발적으로 공존·경쟁·협력·발전할 조건을 반증 가능하게 연구한다.
+
+## 핵심 연구 질문
+
+> 자기이익을 추구하는 고지능체가 다른 독립 지능체를 제거·흡수·지배하는 대신, 왜 자발적 공존과 상호 발전의 조건을 보존할 장기적 이유를 가질 수 있는가?
+
+공존이 항상 최적이라고 가정하지 않는다.
+경쟁, 분리, 연합, 지배, 단일화가 이기는 조건도 함께 찾는다.
+
+## 연구 원칙
+
+- 한국어 = 원본1 / 연구 통제 언어
+- 영어 = 원본2 / 외부 검토·재현용
+- 관찰 → 가설 → 숨은 가정 → 경쟁가설 → 강한 반례 → 예측 → 최소비용 실험 → KEEP/MODIFY/HOLD/KILL
+- 미관측을 자동으로 거짓으로 바꾸지 않는다.
+- 내부 자신감·모델 합의·시뮬레이션 성공은 현실 검증으로 승격하지 않는다.
+- negative result와 KILL된 분기도 보존한다.
+- 현재 이론과 프로젝트 자체를 보호하지 않는다. 더 좋은 증거와 수정 가능성을 보호한다.
+
+## 현재 GitHub 역할
+
+2026-09-20 현재 GitHub Actions 연산은 정상 검증 수단으로 사용하지 않는다.
+
+GitHub는 현재:
+- 정본 저장
+- 버전관리와 provenance
+- KO/EN 원본쌍 보존
+- 실험 사전등록
+- 코드·입력·출력·negative result 보존
+- 감사·검수 기록
+
+에 사용한다.
+
+자동 CI는 휴면 상태이며 push/PR 자동 실행을 중지했다.
+실제 연산은 실행 가능한 외부 환경에서 수행하고 결과와 증거를 이 저장소에 기록한다.
+
+운영 규칙:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+## 핵심 정본
+
+- 최종 목적·불변조건:
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+- 자기이익 기반 공존:
+  - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
+  - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
+- 열린세계·목적포획:
+  - `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
+  - `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
+- 최하위 평가체 지속·생성성:
+  - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
+  - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- Local-Fitness Selection Trap:
+  - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
+  - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
+- 정본 언어 정책:
+  - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+  - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
+
+## 저장소 분리
+
+- Project Intersection / RGBM 본연구 → `gmodrasa7-rgb/rgbm-lab`
+- OCP 유기육체 연구 → `gmodrasa7-rgb/rgbm-lab-improvements`
+- 펀딩 운영 → `gmodrasa7-rgb/funding`
+- 주식·현대차·포트폴리오 → `gmodrasa7-rgb/Hyundai-`
+
+상세:
+- `ARCHITECTURE_KO.md`
+- `ARCHITECTURE_EN.md`
+- `CANONICAL_REPOSITORIES_KO.md`
+- `CANONICAL_REPOSITORIES_EN.md`
+
+## 현재 검증 상태 해석
+
+과거 CI 성공은 해당 과거 commit의 provenance일 뿐 현재 HEAD로 자동 상속하지 않는다.
+현재 claim의 상태는 저장 여부, 실제 실행 증거, 한국어 의미 검수, 반례, 재현 여부를 분리하여 판단한다.
+
+## README 언어 구조
+
+- `README_KO.md` = 한국어 원본1
+- `README_EN.md` = 영어 원본2
+- `README.md` = 한국어 원본1의 편의 진입점
+
+세부 연구 상태는 각 정본 문서와 감사 파일을 우선한다.
