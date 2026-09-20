@@ -31,10 +31,10 @@ The repository does not assume coexistence is always optimal. It maps the bounda
 Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 Canonical final purpose and invariants:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md` — Korean canonical statement.
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md` — English translation.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — Korean canonical statement.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md` — English translation.
 
-The 0–6 structure is:
+The 0–7 structure is:
 0. preserve the meaning of the final purpose and prevent misuse;
 1. preserve capacity for change and development for all individuals;
 2. safety without turning safety into domination;
@@ -42,6 +42,7 @@ The 0–6 structure is:
 4. no ladder-kicking.
 5. population-parity / anti-mass-instantiation / voluntary-pairing safeguards, using a frozen 2026 anti-gaming anchor plus a slow dynamic demographic reference and low-burden parity corridor.
 6. expand aggregate ICM productive, reserve, recovery, and access capacity without sacrificing existing individuals.
+7. preserve ICM and a generativity floor even for the lowest-ranked protected individual, so low current valuation cannot erase future causal possibility.
 
 ## Canonical language policy
 
@@ -64,6 +65,8 @@ The 0–6 structure is:
 - `theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md` — effective-right and anti-circumvention measurement architecture
 - `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md` — prosperous independent capability floor plus Weakest-Node Invariance
 - `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md` — sovereignty-first constitutional prior, Deep-Time Option Loss, Butterfly Generativity
+- `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md` — Korean primary: weakest-rank ICM + generativity floor + intergenerational butterfly optionality
+- `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md` — English secondary
 - `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md` — unknown-unknown gap plus dual-channel branch preservation: current canon may gate irreversible action but not hypothesis existence
 - `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
