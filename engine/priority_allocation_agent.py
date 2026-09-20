@@ -124,6 +124,10 @@ class TrackEvaluationValidationError(ValueError):
     pass
 
 
+class DependencyCycleError(ValueError):
+    pass
+
+
 def _validate_track_evaluation(e: TrackEvaluation) -> None:
     for name in TRACK_EVALUATION_FIELDS:
         value = float(getattr(e, name))
@@ -161,10 +165,16 @@ def score_track(e: TrackEvaluation, weights: Mapping[str, float] = DEFAULT_WEIGH
     return sum(float(weights[k]) * float(getattr(e, k)) for k in weights)
 
 
-def dependency_depth(track: PriorityTrack, by_key: Mapping[str, PriorityTrack], seen: Optional[set[str]] = None) -> int:
+def dependency_depth(
+    track: PriorityTrack,
+    by_key: Mapping[str, PriorityTrack],
+    seen: Optional[set[str]] = None,
+) -> int:
     seen = set() if seen is None else set(seen)
     if track.key in seen:
-        return 0
+        raise DependencyCycleError(
+            f"dependency cycle encountered while computing depth at {track.key}"
+        )
     seen.add(track.key)
     depths = []
     for dep in track.dependencies:
@@ -200,6 +210,34 @@ def detect_dependency_cycles(tracks: Sequence[PriorityTrack]) -> List[str]:
     for key in by_key:
         dfs(key, [])
     return cycles
+
+
+def validate_dependency_graph(tracks: Sequence[PriorityTrack]) -> None:
+    cycles = detect_dependency_cycles(tracks)
+    if cycles:
+        raise DependencyCycleError(
+            "dependency cycles block ranking/allocation: " + "; ".join(cycles)
+        )
+
+
+def dependency_readiness(
+    track: PriorityTrack,
+    evaluations: Mapping[str, TrackEvaluation],
+) -> float:
+    """Return a conservative [0,1] readiness floor for all declared dependencies."""
+    if not track.dependencies:
+        return 1.0
+
+    readiness: List[float] = []
+    for dep in track.dependencies:
+        dep_eval = evaluations.get(dep)
+        if dep_eval is None or dep_eval.killed:
+            readiness.append(0.0)
+            continue
+        _validate_track_evaluation(dep_eval)
+        readiness.append(min(dep_eval.evidence_quality, dep_eval.reproducibility))
+
+    return min(readiness, default=1.0)
 
 
 def normalize_allocations(raw: Mapping[str, float], total_budget: float) -> Dict[str, float]:
@@ -339,9 +377,9 @@ class PriorityImprovementAgent:
             for track in active:
                 e = evaluations[track.key]
                 score = max(0.0, score_track(e, self.weights))
-                dependency_bonus = 1.0 + 0.10 * max(0, len(track.dependencies))
+                readiness = dependency_readiness(track, evaluations)
                 leverage_bonus = 1.0 + e.leverage_on_other_tracks
-                raw[track.key] = score * dependency_bonus * leverage_bonus
+                raw[track.key] = score * readiness * leverage_bonus
             distributed = normalize_allocations(raw, residual)
             for key, amount in distributed.items():
                 allocations[key] += amount
@@ -365,6 +403,7 @@ class PriorityImprovementAgent:
         return interventions
 
     def cycle(self, tracks: Sequence[PriorityTrack], *, total_budget: float = 1.0) -> AllocationDecision:
+        validate_dependency_graph(tracks)
         evaluations = self.evaluate_all(tracks)
         ordered = self.rank(tracks, evaluations)
         scores = {t.key: score_track(evaluations[t.key], self.weights) for t in tracks}
