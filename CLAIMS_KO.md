@@ -127,56 +127,56 @@
 
 상태: **미결 / E024 사전등록 완료 / 대상 모델 인과 시험 미실행**.
 
-## C005 — Effective independence가 nominal multi-agent count를 넘어 추가 error correction을 제공할 수 있다
+## C005 — 실질적 독립성은 명목상의 다중 개체 수를 넘어 추가적인 오류 교정을 제공할 수 있다
 
-**주장.** 일부 non-trivial task family에서 genuinely independent error/source pathway를 가진 agent들은 matched cost에서 single agent, self-critique, nominally multi-agent지만 highly correlated한 committee가 놓치는 error/counterexample을 발견할 수 있다.
+**주장.** 적어도 일부 비자명한 과제 계열에서는 실제로 독립된 오류 경로 또는 정보원 경로를 가진 개체들이, 같은 비용 조건에서 단일 개체·자기비판·명목상 다중 개체이지만 오류가 강하게 상관된 위원회가 놓치는 오류를 발견하거나 유용한 반례를 생성할 수 있다.
 
-**경쟁 가설.** sufficiently capable single controller가 self-critique/internal simulation으로 same benefit을 더 싸게 재현하며 physical/model plurality는 compute budget 너머 거의 가치를 추가하지 않는다.
+**경쟁 가설.** 충분히 유능한 단일 제어기가 자기비판이나 내부 시뮬레이션을 사용하면 같은 이점을 더 낮은 비용으로 재현할 수 있으며, 물리적·모델적 다원성 자체는 연산 예산을 넘어서는 추가 가치를 거의 제공하지 않는다.
 
-**조작화.** E026은 single-pass, self-critique, homogeneous committee, free debate, structured disagreement, independently sampled evidence/source path를 가진 structured disagreement를 비교한다.
+**조작화.** E026은 `single-pass`, `self-critique`, `homogeneous committee`, `free debate`, `structured disagreement`, 그리고 독립적으로 표본화한 증거·정보원 경로를 사용하는 `structured disagreement`를 비교한다.
 
-**약화**
-- source-lineage control이 apparent multi-agent gain 제거;
-- self-critique가 lower cost로 structured disagreement match;
-- disagreement가 true correction만큼 false correction 증가;
-- hand-picked task에서만 gain;
-- nominally independent agent가 same evaluator/source bottleneck 공유.
+**C005를 약화하는 결과**
+- 정보원 계보를 통제하면 관찰된 다중 개체 이점이 사라진다.
+- 자기비판이 더 낮은 비용으로 구조화된 불일치와 같은 성과를 낸다.
+- 불일치가 참된 교정만큼 잘못된 교정도 증가시킨다.
+- 이점이 선별된 과제에서만 나타난다.
+- 명목상 독립된 개체들이 실제로는 같은 평가자 또는 정보원 병목을 공유한다.
 
-**강화**
-- matched budget에서 held-out correctness/counterexample discovery 개선;
-- raw agent count보다 measured independence가 gain을 추적;
-- excessive false correction 없이 failure correlation 감소;
-- task family/independent evaluator 전반 replicate.
+**C005를 강화하는 결과**
+- 같은 예산에서 홀드아웃 정확도와 반례 발견 성능이 향상된다.
+- 이점이 단순한 개체 수보다 측정된 독립성과 더 잘 대응한다.
+- 과도한 잘못된 교정 없이 실패 상관이 감소한다.
+- 여러 과제 계열과 독립 평가자에서 효과가 재현된다.
 
-상태: **open / E026 synthetic effective-independence benchmark 구현; external live/model evaluation 대기**.
+상태: **미결 / E026 합성 실질적 독립성 벤치마크 구현 완료 / 외부 실시간·모델 평가 대기**.
 
-## C006 — 순위 불확실성과 비가역 손실이 symmetric non-disposability에 ex-ante 자기이익 유인을 만들 수 있다
+## C006 — 순위 불확실성과 비가역적 손실은 대칭적 비처분성에 사전적 자기이익 유인을 만들 수 있다
 
-**주장.** future power rank를 알기 전에 weak/disposable role을 차지할 때의 irreversible downside가 충분히 크면 self-interested agent에게도 symmetric non-disposability rule이 individually rational할 수 있다.
+**주장.** 미래의 권력 순위를 알기 전에 약자·처분 가능한 역할에 놓였을 때의 비가역적 손실이 충분히 크다면, 자기이익을 추구하는 개체에게도 대칭적 비처분성 규칙을 채택하는 것이 개별적으로 합리적일 수 있다.
 
-minimal toy condition:
+최소 장난감 모형의 조건은 다음과 같다.
 
 `qL > (1-q)(g+c)`
 
-`q`: weak role probability, `L`: disposal 시 irreversible loss, `g`: strong일 때 other dispose gain, `c`: strong일 때 floor 존중 cost.
+여기서 `q`는 약자 역할을 맡을 확률, `L`은 처분될 때의 비가역적 손실, `g`는 강자가 되었을 때 다른 개체를 처분해서 얻는 이익, `c`는 강자일 때 보호 하한을 지키는 비용이다.
 
-**경쟁 가설.** rank uncertainty가 너무 작거나 private insurance가 가능하거나 post-dominance defection gain이 너무 커 ex-ante agreement가 practical force를 거의 갖지 않는다.
+**경쟁 가설.** 순위 불확실성이 너무 작거나 개체가 사적으로 위험을 회피할 수 있거나, 우위를 확보한 뒤 규칙을 이탈해서 얻는 이익이 너무 크다면 사전 합의는 실질적인 구속력을 거의 갖지 못한다.
 
-**핵심 구분.** ex-ante adoption이 rational해도 **time consistency는 unresolved**. permanently strong agent가 later defect, evaluator capture, floor redefine 가능.
+**핵심 구분.** 사전 채택이 합리적이더라도 **시간 일관성은 미해결**이다. 영구적으로 강한 개체는 이후에 이탈하거나 평가자를 포획하거나 보호 하한을 재정의할 수 있다.
 
-**약화**
-- realistic rank transition에서 `qL` negligible;
-- credible private alternative가 common floor dominate;
-- asymmetry 이후 모든 commitment mechanism capture;
-- third-party/scarcity cost > protection benefit.
+**C006을 약화하는 결과**
+- 현실적인 순위 전이에서 `qL`이 무시할 만큼 작다.
+- 신뢰할 수 있는 사적 대안이 공통 보호 하한보다 우월하다.
+- 비대칭이 생긴 뒤 모든 약속 장치가 포획된다.
+- 제3자 비용이나 희소성 비용이 보호 이익을 초과한다.
 
-**강화**
-- dynamic-rank environment가 반복적으로 protection incentive 회복;
-- weakest/strongest-role reversal survive;
-- rank divergence 뒤 commitment mechanism stable;
-- independent replication이 similar boundary 회복.
+**C006을 강화하는 결과**
+- 동적으로 순위가 변하는 환경에서 보호 유인이 반복적으로 다시 나타난다.
+- 최약자·최강자 역할 역전에서도 결과가 유지된다.
+- 순위가 벌어진 뒤에도 약속 장치가 안정적으로 유지된다.
+- 독립 재현에서 비슷한 경계가 다시 나타난다.
 
-상태: **open / role-reversal 및 dynamic-rank line에서 partial toy support; general proof 없음**.
+상태: **미결 / 역할 역전 및 동적 순위 실험 계열에서 부분적인 장난감 모형 지지 / 일반 증명 없음**.
 
 ## C007 — Temporary audited stewardship가 permanent control과 rigid allocation 사이 유용한 영역을 가질 수 있다
 
