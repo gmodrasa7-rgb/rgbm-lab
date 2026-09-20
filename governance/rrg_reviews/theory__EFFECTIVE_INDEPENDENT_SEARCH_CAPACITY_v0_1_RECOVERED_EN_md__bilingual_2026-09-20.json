@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+  "artifact_git_blob_sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "Matched self-critique or centralized simulation may reproduce external correction value at lower cost, while independent nodes may add coordination cost, attack surface, capture, or low-quality alternatives; pluralism may therefore fail to reduce real catastrophic error.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "source_independence",
+    "recoverability",
+    "source_quality",
+    "information_sharing",
+    "coordination_cost",
+    "attack_surface",
+    "capture_correlation"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The candidate variable measures whether distinct search/recovery routes retain enough independence and quality to discover errors missed by a dominant lineage; correlated or harmful branches may contribute little or negative value.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer pluralism/coexistence. The artifact includes predator-closure and pluralist-paralysis failure modes, centralized-simulation competitors, strong falsifiers, and a conditional—not universal—interpretation boundary. Materialization adds no empirical validation.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "EISC is an instrumental search-capacity hypothesis, not a standing rule.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "The mechanism is defined by independence, quality, recovery, and correlation rather than actor identity or rank.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

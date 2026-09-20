@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md",
+  "artifact_git_blob_sha": "a8626f660256ff804842989fad4bcb8d67962b4e",
+  "claim_type": "normative_candidate",
+  "relevant_invariants": [
+    "I01",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "A multi-dimensional sovereignty floor can become rigid, costly, capture-prone, or exploitable by dangerous actors; aggregate or simpler baselines may detect the same failures with less governance burden, and emergency containment may require temporary asymmetric restrictions.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "formal_permission",
+    "material_access",
+    "independent_enforcement",
+    "practical_usability",
+    "recoverability",
+    "risk_evidence",
+    "restriction_scope",
+    "expiry",
+    "appeal_availability"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The proposal preserves practical agency, exit, appeal, recovery, and at least one independent challenge path, including for unpopular or low-power nodes, while allowing evidence-bounded temporary containment.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer sovereignty-floor conclusions. The artifact labels its dimensions as proposed rather than established rights, requires testing against simpler baselines, includes dangerous-actor cases and emergency overrides, and remains revisable. Materialization adds no empirical validation.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Adversarial positions explicitly test unproductive, unpopular, weakly persuasive, and resource-dependent targets rather than conditioning the floor on present usefulness.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "The artifact tests when the protected actor is us and when power/infrastructure control is concentrated; exceptions are tied to concrete risk properties rather than identity.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

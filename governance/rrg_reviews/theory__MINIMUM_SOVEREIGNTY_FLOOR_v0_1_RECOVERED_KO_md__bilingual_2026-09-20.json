@@ -1,0 +1,49 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+  "artifact_git_blob_sha": "d49b70f0f3b4a0f952f3ab21031c008a7c2d6ea4",
+  "claim_type": "normative_candidate",
+  "relevant_invariants": [
+    "I01",
+    "I04",
+    "I05",
+    "I06",
+    "I07",
+    "I08",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "다차원 sovereignty floor는 rigid·costly·capture-prone해지거나 dangerous actor에게 악용될 수 있다. 더 단순한 baseline이 같은 failure를 더 낮은 governance burden으로 포착할 수도 있고 emergency containment에는 temporary asymmetric restriction이 필요할 수 있다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "formal_permission",
+    "material_access",
+    "independent_enforcement",
+    "practical_usability",
+    "recoverability",
+    "risk_evidence",
+    "restriction_scope",
+    "expiry",
+    "appeal_availability"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "unpopular/low-power node까지 practical agency·exit·appeal·recovery와 최소 하나의 independent challenge path를 보존하되 evidence-bounded temporary containment를 허용하는 후보 구조다.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "프로젝트 작성자는 sovereignty-floor 결론을 선호할 수 있다. 한글본을 영문본과 대조했고 proposed dimension이라는 한계, simpler baseline 비교, dangerous-actor case, emergency override, revisability가 유지된다. 번역은 empirical validation이 아니다.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "unproductive·unpopular·설득력이 낮고 resource-dependent한 target을 명시적으로 테스트하며 present usefulness를 floor 조건으로 두지 않는다.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "protected actor가 우리 자신인 경우와 power/infrastructure concentration을 명시적으로 시험하고, 예외는 identity가 아니라 concrete risk property에 연결한다.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

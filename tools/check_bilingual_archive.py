@@ -14,12 +14,14 @@ def tracked_markdown() -> list[str]:
     return sorted(line.strip().replace("\\", "/") for line in out.splitlines() if line.strip())
 
 def counterpart(path: str) -> str | None:
-    name = PurePosixPath(path).name
-    if "_KO" in name:
-        return str(PurePosixPath(path).with_name(name.replace("_KO", "_EN", 1)))
-    if "_EN" in name:
-        return str(PurePosixPath(path).with_name(name.replace("_EN", "_KO", 1)))
-    return None
+    p = PurePosixPath(path)
+    match = LANG_TOKEN.search(p.name)
+    if match is None:
+        return None
+    current = match.group(1).upper()
+    replacement = "_EN" if current == "KO" else "_KO"
+    mate = p.name[:match.start()] + replacement + p.name[match.end():]
+    return str(p.with_name(mate))
 
 def standard_pair_for_base(path: str) -> tuple[str, str]:
     p = PurePosixPath(path)
@@ -33,7 +35,8 @@ def is_language_tagged(path: str) -> bool:
     return counterpart(path) is not None
 
 def deceptive_original2_pointer(path: str) -> bool:
-    if "_EN" not in PurePosixPath(path).name:
+    match = LANG_TOKEN.search(PurePosixPath(path).name)
+    if match is None or match.group(1).upper() != "EN":
         return False
     try:
         text = Path(path).read_text(encoding="utf-8")

@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+  "artifact_git_blob_sha": "461c35c1cb743c38dc622dcad05efaf1a4039f20",
+  "claim_type": "logical_limit",
+  "relevant_invariants": [
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "레거시 포인터는 참조하는 v0.2 정본 쌍이 이동·삭제되거나 정본 지위를 잃으면 stale해질 수 있다. provenance metadata를 underlying theory의 과학적 지지로 오해해서는 안 된다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "referenced_canonical_paths",
+    "provenance_status"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "독립 검토자와 복구 경로가 현재 이중언어 정본을 찾는 데 이 포인터를 사용한다. 잘못된 포인터는 복구성을 낮추지만 이론 주장 자체를 변경하지 않는다.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "이 검토는 포인터/provenance 무결성만 평가한다. v0.2의 과학적 주장을 재평가하거나 강화하지 않는다.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "이 산출물은 standing/resource 배분 규칙이 아니라 provenance metadata다.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "포인터가 지정 정본 쌍을 정확히 가리키는지는 역할 반전과 무관하다.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

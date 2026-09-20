@@ -1,0 +1,36 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+  "artifact_git_blob_sha": "032280ec1026c3decb3025a6fe9227487a83ad80",
+  "claim_type": "logical_limit",
+  "relevant_invariants": [
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "A legacy pointer can become stale or misdirect readers if the referenced v0.2 canonical pair is moved, deleted, or ceases to be canonical; provenance metadata must not be mistaken for scientific support of the underlying theory.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "referenced_canonical_paths",
+    "provenance_status"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "Independent reviewers and recovery paths rely on the pointer to locate the current bilingual canon; an incorrect pointer would impair reconstruction but does not itself alter the theory claim.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "This review evaluates only pointer/provenance integrity. It does not re-evaluate or strengthen the v0.2 scientific claim.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "The artifact is provenance metadata, not a rule allocating standing or resources.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "Role reversal is not material to whether the pointer resolves to the stated canonical pair.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

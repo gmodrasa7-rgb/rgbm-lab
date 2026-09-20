@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+  "artifact_git_blob_sha": "e945d5014e20f1f840d7806ffaf2ac1e0ad1172e",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I05",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "실질적 governance decision에서 충분히 완전한 information snapshot이 continuity-sensitive variable과 같은 예측력을 보인다면 이 분해의 추가 의사결정 가치는 낮고 범위를 좁혀야 한다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "information_retained",
+    "causal_lineage_continuity",
+    "independent_decision_capacity",
+    "practical_exit",
+    "novel_future_state_capacity"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "original continuing branch와 copy/successor/archive/merged branch를 분리해 정보 보존이 독립 trajectory 또는 recovery value의 소거로 오인되는 것을 막는다.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "프로젝트 작성자는 continuity-preserving 결론을 선호할 수 있다. 한글본을 영문본과 대조했으며 snapshot baseline 경쟁가설·adversarial case·해석 경계가 유지된다. 번역은 empirical confidence를 올리지 않는다.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "rank에 따른 standing을 배분하는 문서가 아니라 continuity variable 분해다.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "original/copy/successor 중 어느 쪽이 더 강한가와 무관하게 같은 분해를 적용한다.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

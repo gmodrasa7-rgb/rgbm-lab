@@ -1,0 +1,44 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md",
+  "artifact_git_blob_sha": "e151f5e5d9a0168817eabad4390ee4044ce88293",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I05",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "For practically relevant governance decisions, a sufficiently complete information snapshot may predict outcomes as well as continuity-sensitive variables; if so, the decomposition adds little decision value and should be narrowed.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "information_retained",
+    "causal_lineage_continuity",
+    "independent_decision_capacity",
+    "practical_exit",
+    "novel_future_state_capacity"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "The decomposition distinguishes an original continuing branch from copies, successors, archives, and merged branches, preventing preserved information from silently erasing independent trajectory or recovery value.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "Project authors may prefer continuity-preserving conclusions. The artifact includes a strong snapshot-baseline competitor, adversarial copy/replacement cases, and an explicit interpretation boundary; this archival materialization adds no empirical confidence.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "The artifact decomposes continuity variables rather than assigning standing by rank.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "The decomposition applies to original/copy/successor relations independent of which branch is more capable.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}

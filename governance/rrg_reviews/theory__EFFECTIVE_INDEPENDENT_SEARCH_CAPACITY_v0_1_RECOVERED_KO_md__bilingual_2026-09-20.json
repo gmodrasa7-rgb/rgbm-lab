@@ -1,0 +1,46 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+  "artifact_git_blob_sha": "927e94ba48655a48f4b0391a4e1eb76ed6360e70",
+  "claim_type": "mechanism_hypothesis",
+  "relevant_invariants": [
+    "I02",
+    "I03",
+    "I04",
+    "I05",
+    "I07",
+    "I10",
+    "I12"
+  ],
+  "strongest_contradiction": "matched self-critique나 centralized simulation이 더 낮은 비용으로 external correction value를 재현할 수 있고 independent node는 coordination cost·attack surface·capture·저품질 대안을 늘릴 수 있다. 따라서 pluralism이 실제 catastrophic error를 줄이지 못할 수 있다.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "source_independence",
+    "recoverability",
+    "source_quality",
+    "information_sharing",
+    "coordination_cost",
+    "attack_surface",
+    "capture_correlation"
+  ],
+  "reversibility_level": "not_applicable",
+  "affected_independent_branches": "dominant lineage가 놓치는 오류를 찾는 독립 search/recovery route의 독립성·품질·복구성을 측정하며 correlated/harmful branch는 낮거나 음의 가치를 가질 수 있음을 허용한다.",
+  "evaluator_conflict_status": "managed",
+  "evaluator_conflict_notes": "프로젝트 작성자는 pluralism/coexistence를 선호할 수 있다. 한글본을 영문본과 대조했고 predator closure와 pluralist paralysis, centralized simulation 경쟁가설, 강한 반증조건, conditional interpretation이 보존됐다. 번역은 외부 검증으로 승격하지 않는다.",
+  "weakest_node_result": "not_applicable",
+  "weakest_node_notes": "EISC는 standing rule이 아니라 instrumental search-capacity hypothesis다.",
+  "power_reversal_result": "not_applicable",
+  "power_reversal_notes": "actor identity/rank가 아니라 independence·quality·recovery·correlation으로 정의된다.",
+  "decision": "MODIFY",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
