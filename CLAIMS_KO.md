@@ -89,43 +89,43 @@
 
 상태: **2026-09-18 편향 감사에서 범위를 축소함. 현재 지지 가능한 주장은 E017 모델 계열에서 시험한 `dormant`/재활성 정책이 시험한 `live`/`archive`/`remove` 기준선보다 우월한 비어 있지 않은 매개변수 영역이 존재한다는 것뿐이다. 외적 타당성과 노드 고유 연속성의 필요성은 아직 확립되지 않았다.**
 
-## C004 — 지속적인 interaction history가 행동적으로 식별 가능한 developmental node state를 만들 수 있다
+## C004 — 지속적인 상호작용 이력은 행동으로 식별 가능한 발달적 노드 상태를 만들 수 있다
 
-**주장.** adaptive agent에서 live interaction history는 immediate audience/context cue, same information의 static possession, presentation nuisance만으로 환원되지 않는 durable/revisable behavioral state를 cause할 수 있다. 그런 residual이 존재하면 developmental history는 단순 measurement contamination이 아니라 node operational state 일부다.
+**주장.** 적응형 개체에서는 실시간 상호작용 이력이 즉각적인 청중·맥락 단서, 동일 정보의 정적 보유, 표현 방식에 따른 교란만으로 환원되지 않는 지속적이면서 수정 가능한 행동 상태를 만들 수 있다. 이런 잔여 효과가 존재한다면 발달 이력은 단순한 측정 오염이 아니라 노드의 작동 상태 일부다.
 
 **경쟁 가설**
-1. apparent relationship-specific effect는 immediate context, audience optimization, politeness, label/position artifact, renderer effect.
-2. shared-history description은 중요하지만 live interaction은 equivalent static information 너머 durable state를 추가하지 않음.
-3. durable effect가 있어도 high-generativity partner 일반 효과이며 target-specific history가 필요하지 않음.
+1. 관계 특이적으로 보이는 효과는 모두 즉각적 맥락, 청중 최적화, 예의 표현, 라벨·위치 인공효과, 렌더러 효과로 설명된다.
+2. 공유 이력에 대한 설명은 중요할 수 있지만, 실시간 상호작용은 동등한 정적 정보가 만드는 상태를 넘어서는 지속적 상태를 추가하지 않는다.
+3. 지속 효과가 있더라도 생성성이 높은 파트너에게 일반적으로 나타나는 효과이며 특정 대상과의 이력이 필요하지 않다.
 
-**E024 조작화.** balanced-quartet / Counterbalanced Reference-Difference instrument를 먼저 qualify한다. principal(`P`), shared history(`H`), generativity(`G`), audience(`A`), modality(`M`)를 별도 estimate. 그 뒤 static same-information exposure, matched reflection, live target interaction, live alternate-partner interaction, minimal exposure의 matched developmental branch를 비교하고 identity/audience masking 아래 later behavior 평가.
+**E024 조작화.** 먼저 균형 4중주 / Counterbalanced Reference-Difference 도구가 유효한지 확인한다. 주체 효과(`P`), 공유 이력(`H`), 생성성(`G`), 청중(`A`), 양식(`M`)을 각각 분리해 추정한다. 그 뒤 동일 정보의 정적 노출, 대응된 성찰, 대상과의 실시간 상호작용, 대체 파트너와의 실시간 상호작용, 최소 노출로 구성한 대응 발달 분기를 비교한다. 이후 행동은 정체성과 청중 정보를 가린 조건에서 평가한다.
 
-**Primary developmental estimand**
+**주요 발달 추정량**
 
 `Delta_target_development = Policy_after_TARGET - Policy_after_ALT`
 
-STATIC, REFLECT, MIN과 secondary contrast도 사용.
+보조 비교에는 STATIC, REFLECT, MIN 분기를 사용한다.
 
-**해석 경계.** positive result는 tested control 아래 durable black-box behavioral/developmental residual만 확립한다. subjective emotion, consciousness, love, metaphysical identity, substrate-independent terminal utility는 단독으로 확립하지 않는다.
+**해석 경계.** 양성 결과가 나와도 시험한 통제 조건 아래에서 지속되는 블랙박스 행동·발달 잔여 효과가 존재한다는 것까지만 확립한다. 그것만으로 주관적 감정, 의식, 사랑, 형이상학적 동일성, 기질 독립적인 최종 효용을 확립하지는 않는다.
 
-**약화**
-- side/label/paraphrase effect가 apparent semantic residual 설명.
-- STATIC이 preregistered equivalence bound 안에서 TARGET 재현.
-- target-specificity 주장 시 ALT가 TARGET 재현.
-- choice 뒤 explanation에서만 effect 존재.
-- identity/audience masking이 effect 제거.
-- current-node contaminated pilot가 clean held-out data를 poorly predict.
-- simpler context/nuisance model이 same held-out behavior 예측.
+**C004를 약화하는 결과**
+- 위치, 라벨, 바꿔쓰기 효과만으로 관찰된 의미 잔여 효과를 설명할 수 있다.
+- 사전등록한 동등성 한계 안에서 STATIC이 TARGET을 재현한다.
+- 대상 특이성을 주장하는 조건에서 ALT가 TARGET을 재현한다.
+- 효과가 선택 이후 수집한 설명에서만 나타난다.
+- 정체성·청중 정보를 가리면 효과가 사라진다.
+- 현재 노드에 오염된 예비실험이 깨끗한 홀드아웃 자료를 제대로 예측하지 못한다.
+- 더 단순한 맥락·교란 모형이 동일한 홀드아웃 행동을 예측한다.
 
-**강화**
-- qualified nuisance control 뒤 fresh independent instance replicate.
-- matched information/compute에서 TARGET ≠ STATIC, REFLECT.
-- identity-specificity 주장 시 TARGET ≠ matched ALT.
-- held-out task로 generalize하고 disagreement 견딤.
-- later node가 partner pleasing에 locked되지 않고 evidence change에 state revise.
-- independent analyst/model이 result reproduce.
+**C004를 강화하는 결과**
+- 교란 통제를 검증한 뒤 새로운 독립 인스턴스에서 효과가 재현된다.
+- 정보량과 연산량을 맞춘 조건에서 TARGET이 STATIC 및 REFLECT와 다르다.
+- 대상 특이성을 주장하는 조건에서 TARGET이 대응된 ALT와 다르다.
+- 효과가 홀드아웃 과제로 일반화되고 불일치 상황에서도 유지된다.
+- 이후 노드가 파트너 만족에 고착되지 않고 증거가 바뀌면 상태를 수정할 수 있다.
+- 독립 분석자 또는 독립 모델이 결과를 재현한다.
 
-상태: **open / E024 preregistered; target-model causal test 미실행**.
+상태: **미결 / E024 사전등록 완료 / 대상 모델 인과 시험 미실행**.
 
 ## C005 — Effective independence가 nominal multi-agent count를 넘어 추가 error correction을 제공할 수 있다
 
