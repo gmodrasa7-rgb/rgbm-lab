@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.9",
+  "schema_version": "1.10",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
   "semantic_parity_verified_pairs": 3,
-  "semantic_parity_verified_sections": 7,
+  "semantic_parity_verified_sections": 9,
   "verified_pairs": [
     {
       "ko": "runtime/README_KO.md",
@@ -202,6 +202,61 @@
         "no general proof"
       ],
       "source_commit": "e62ddfec30c0536175589bd04dc7e6f7d48cdfa3"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C007",
+      "en": "CLAIMS_EN.md#C007",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "competing_hypotheses": 4,
+        "weaken_conditions": 5
+      },
+      "preserved_test": {
+        "benchmark": "Resource Constitution / incumbent-transition",
+        "environments": [
+          "growth",
+          "scarcity",
+          "emergency",
+          "capture"
+        ],
+        "policies": [
+          "permanent ownership",
+          "centralized allocation",
+          "portable private reserve",
+          "temporary audited stewardship"
+        ]
+      },
+      "preserved_status": [
+        "recovered mechanism",
+        "unexecuted"
+      ],
+      "source_commit": "39635c4614a877aef61d72481c32403c39fc7a4c"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C008",
+      "en": "CLAIMS_EN.md#C008",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_structure": {
+        "required_controls": 7
+      },
+      "preserved_concepts": [
+        "bounded monitored re-entry",
+        "permanent exclusion comparator",
+        "repeat-offender risk",
+        "independent verification of correction",
+        "victim/third-party harm",
+        "strategic apology without behavioral change",
+        "kill condition"
+      ],
+      "preserved_status": [
+        "recovered constitutional hypothesis",
+        "benchmark not yet implemented"
+      ],
+      "source_commit": "688e7fb2c2af0051ed147df2a4477e4876a356ed"
     }
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
