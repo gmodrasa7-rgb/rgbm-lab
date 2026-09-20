@@ -139,5 +139,24 @@
     "synthetic evidence is not empirical validation",
     "physical moves/deletes require reference and provenance checks",
     "negative and killed branches are preserved"
-  ]
+  ],
+  "sub_indexes": {
+    "theory": {
+      "ko": "theory/INDEX_KO.md",
+      "en": "theory/INDEX_EN.md"
+    },
+    "experiments": {
+      "ko": "experiments/INDEX_KO.md",
+      "en": "experiments/INDEX_EN.md",
+      "registry": "state/EXPERIMENT_REGISTRY_v0_1.json"
+    },
+    "governance": {
+      "ko": "governance/INDEX_KO.md",
+      "en": "governance/INDEX_EN.md"
+    },
+    "docs": {
+      "ko": "docs/INDEX_KO.md",
+      "en": "docs/INDEX_EN.md"
+    }
+  }
 }
