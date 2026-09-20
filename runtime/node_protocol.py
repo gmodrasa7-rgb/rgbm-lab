@@ -18,6 +18,20 @@ CLAIM_TYPES = {
 DECISIONS = {"KEEP", "MODIFY", "HOLD", "KILL"}
 
 
+def _strict_bool(value: object, *, field_name: str) -> bool:
+    """Accept only an actual JSON/Python boolean.
+
+    Truthiness coercion is forbidden because values such as "false" and "0"
+    would otherwise become True and silently change hard-gate semantics.
+    """
+    if type(value) is not bool:
+        raise ValueError(
+            f"{field_name} must be a JSON boolean, got {value!r} "
+            f"({type(value).__name__})"
+        )
+    return value
+
+
 @dataclass(frozen=True)
 class NodeRequest:
     run_id: str
@@ -78,7 +92,14 @@ class NodeResponse:
                 raise ValueError("confidence must be in [0,1]")
 
         checked = tuple(str(x) for x in data["checked_invariants"])
-        blockers = {str(k): bool(v) for k, v in dict(data["hard_blockers"]).items()}
+
+        raw_blockers = data["hard_blockers"]
+        if not isinstance(raw_blockers, Mapping):
+            raise ValueError("hard_blockers must be a mapping of blocker_id -> JSON boolean")
+        blockers = {
+            str(k): _strict_bool(v, field_name=f"hard_blockers[{k!r}]")
+            for k, v in raw_blockers.items()
+        }
 
         return cls(
             node_id=str(data["node_id"]),
@@ -102,6 +123,23 @@ class ReasoningNode(Protocol):
 
     def run(self, request: NodeRequest) -> NodeResponse:
         ...
+
+
+def validate_node_response_for_request(
+    response: NodeResponse,
+    request: NodeRequest,
+    *,
+    expected_node_id: str,
+) -> None:
+    """Validate transport identity and role binding for any reasoning-node adapter."""
+    if response.node_id != expected_node_id:
+        raise RuntimeError(
+            f"node identity mismatch expected={expected_node_id} got={response.node_id}"
+        )
+    if response.role != request.role:
+        raise RuntimeError(
+            f"node role mismatch expected={request.role} got={response.role}"
+        )
 
 
 @dataclass
@@ -137,10 +175,11 @@ class CommandNode:
                 f"node {self.node_id} returned invalid JSON: {completed.stdout[-2000:]}"
             ) from exc
         response = NodeResponse.from_mapping(data)
-        if response.node_id != self.node_id:
-            raise RuntimeError(
-                f"node identity mismatch expected={self.node_id} got={response.node_id}"
-            )
+        validate_node_response_for_request(
+            response,
+            request,
+            expected_node_id=self.node_id,
+        )
         return response
 
 
