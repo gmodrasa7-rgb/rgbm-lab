@@ -111,3 +111,27 @@ def test_nonfinite_metric_is_rejected_not_silently_clamped():
 def test_out_of_range_metric_is_rejected_not_silently_clamped():
     with pytest.raises(MetaEvaluationValidationError, match=r"\[0, 1\]"):
         score_meta(good_eval(transfer=1.7))
+
+
+def test_unknown_meta_weight_key_is_rejected():
+    with pytest.raises(MetaEvaluationValidationError, match="unknown meta weight keys"):
+        score_meta(good_eval(), {"heldout_robustness": 1.0, "unknown_weight": 1.0})
+
+
+@pytest.mark.parametrize("bad_weight", [float("nan"), float("inf"), float("-inf")])
+def test_nonfinite_meta_weight_is_rejected(bad_weight):
+    weights = dict({
+        "heldout_robustness": 2.0,
+        "counterexample_discovery": 2.0,
+        "calibration": 1.5,
+        "transfer": 1.5,
+        "lineage_diversity": 0.75,
+        "reproducibility": 1.5,
+        "complexity_cost": -0.75,
+        "compute_cost": -0.75,
+        "leakage_penalty": -2.0,
+    })
+    weights["heldout_robustness"] = bad_weight
+
+    with pytest.raises(MetaEvaluationValidationError, match="must be finite"):
+        score_meta(good_eval(), weights)
