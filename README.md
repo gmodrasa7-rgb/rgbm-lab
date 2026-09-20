@@ -46,8 +46,10 @@ The 0–7 structure is:
 
 ## Canonical language policy
 
-- `governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md` — Korean Primary Canonical Original.
-- `governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md` — English Secondary Canonical Original.
+Korean is not only the storage primary but the **research-control language**. Core observations, hypotheses, counterexamples, falsifiers, evidence judgments, and canonical state changes must be independently reviewable in Korean before they can be treated as canonical. English-only reasoning cannot bypass Korean review.
+
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md` — Korean Primary Canonical Original.
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md` — English Secondary Canonical Original.
 - New canonical documents and major revisions should use matched `_KO` / `_EN` files at the same version.
 - If semantic conflict appears, the Korean primary original governs and the English secondary original is corrected.
 
