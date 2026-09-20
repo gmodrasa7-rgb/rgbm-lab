@@ -1,36 +1,14 @@
-# Repository Architecture
+# 저장소 아키텍처 — 정본 라우팅 포인터
 
-Canonical domains are physically separated:
+> **이 무접미사 파일 자체는 정본이 아니다.**
 
-- **Project Intersection / RGBM core research** — this repository, `gmodrasa7-rgb/rgbm-lab`
-- **OCP organic-body research** — `gmodrasa7-rgb/rgbm-lab-improvements` (temporary physical name; rename target: `organic-continuity-platform`)
-- **Funding operations** — `gmodrasa7-rgb/funding`
-- **Stocks / Hyundai / portfolio analysis** — `gmodrasa7-rgb/Hyundai-`
+- 한국어 원본1: [ARCHITECTURE_KO.md](ARCHITECTURE_KO.md)
+- 영어 원본2: [ARCHITECTURE_EN.md](ARCHITECTURE_EN.md)
+- 의미 충돌이 생기면 한국어 원본1을 기준으로 영어 원본2를 교정한다.
+- 저장소 구조의 실질적 내용은 정본 파일에서만 유지한다.
+- 이 파일에는 실질적 내용을 복제하지 않는다.
 
-Inactive:
-- `gmodrasa7-rgb/-` — accidental placeholder; do not use.
-
-## Placement rule
-
-Put each new artifact in exactly one canonical domain.
-
-- Coexistence logic, sovereignty, ICM theory, falsification, governance experiments → `rgbm-lab`
-- Organic-body design, transition, human/AI adoption, OCP versions → OCP repository
-- Grants, sponsorship, applications, funding state, payout/compliance operations → `funding`
-- Real-world stocks, Hyundai, portfolio, credit, forecasts, market data → `Hyundai-`
-
-Cross-domain links are allowed. Duplicate canonical copies are not.
-
-## Research main
-
-`main` contains claims, experiments, governance research, falsification tooling, reproducibility, negative results, and reviewer-safe research artifacts for Project Intersection / RGBM core research.
-
-OCP is a separate research project and must not be added to `rgbm-lab/main` as a canonical copy.
-
-## Enforcement
-
-Two CI layers exist:
-- `domain-boundary-ci` — fast scope/credential guard on every main push/PR.
-- `research-ci` — full research, falsification, provenance, and reproducibility regression suite.
-
-Legacy non-research branches are provenance only. See `docs/LEGACY_BRANCH_POLICY_2026-09-18.md`.
+English navigation:
+- Original 1 / Korean primary: [ARCHITECTURE_KO.md](ARCHITECTURE_KO.md)
+- Original 2 / English secondary: [ARCHITECTURE_EN.md](ARCHITECTURE_EN.md)
+- This unsuffixed file is a routing pointer only, not a third canonical source.
