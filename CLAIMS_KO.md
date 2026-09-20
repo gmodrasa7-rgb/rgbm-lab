@@ -29,15 +29,15 @@
 
 ## C002a — 자발적 공존 분류 규약
 
-**유형.** 경험 법칙이 아니라 operational classification convention.
+**유형.** 경험 법칙이 아니라 조작적 분류 규약이다.
 
-**정의.** 이 project에서 outcome을 `voluntary coexistence`라고 부르려면 모든 participating agent가 (1) 생존하고, (2) meaningful autonomy와 practical exit를 유지하며, (3) 최소한 자기 outside-option value를 받아야 한다.
+**정의.** 이 프로젝트에서 어떤 결과를 `voluntary coexistence`(자발적 공존)라고 부르려면 모든 참여 개체가 (1) 생존하고, (2) 의미 있는 자율성과 실질적 이탈 가능성을 유지하며, (3) 최소한 자신의 외부선택지 가치 이상을 받아야 한다.
 
-이 규약은 aggregate welfare 또는 단순 physical survival이 domination, lock-in, 실질적 이탈 불가능을 자발적 참여로 조용히 계산하는 것을 막는다.
+이 규약은 총복지나 단순한 물리적 생존만으로 지배, 고착, 실질적 이탈 불가능 상태를 자발적 참여로 잘못 계산하는 것을 막는다.
 
-**중요 경계.** experiment가 이 정의를 “증명”하지 않는다. 실험이 시험할 수 있는 것은 이 정의가 분리한 변수들이 simpler baseline이 놓치는 failure를 실제로 식별하는지다.
+**중요 경계.** 실험이 이 정의 자체를 “증명”하는 것은 아니다. 실험이 시험할 수 있는 것은 이 정의가 분리한 변수들이 더 단순한 기준선이 놓치는 실패를 실제로 식별하는지 여부다.
 
-상태: **active measurement convention / empirical claim으로 TruthScore 승격 불가**.
+상태: **활성 측정 규약 / 경험적 주장으로 TruthScore 승격 불가**.
 
 ## C002b — Practical-exit 및 autonomy 변수가 단순 baseline을 넘어 추가 정보를 제공한다
 
