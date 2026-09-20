@@ -117,12 +117,12 @@
     },
     {
       "path": "docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md",
-      "status": "LEGACY_FUNDING_OPERATION",
+      "status": "LEGACY_FUNDING_POINTER",
       "canonical_home": "gmodrasa7-rgb/funding"
     },
     {
       "path": "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
-      "status": "LEGACY_FUNDING_OPERATION",
+      "status": "LEGACY_FUNDING_POINTER",
       "canonical_home": "gmodrasa7-rgb/funding"
     },
     {
