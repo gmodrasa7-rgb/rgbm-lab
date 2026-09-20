@@ -5,58 +5,54 @@
 
 `docs/`는 보조 자료실이다. 파일이 `docs/`에 있다는 이유만으로 정본·현재상태·실증증거가 되지 않는다.
 
-## D0 — 외부문헌·교차검증
+## 현재 물리 구조
 
-우선 분류:
-- `LITERATURE_CROSSWALK_*.md`
-- `HISTORICAL_TRANSFER_*.md`
+### D0 — 외부문헌·교차검증
+경로: `docs/literature/`
+색인: `literature/INDEX_KO.md` / `INDEX_EN.md`
 
-역할: 내부 이론과 외부 연구/역사 사례의 연결. 원 이론의 실증적 검증과 동일하지 않다.
+역할: 내부 이론과 외부 연구·역사 사례의 연결.
+외부 문헌이 내부 이론 전체를 실증했다고 해석하지 않는다.
 
-## D1 — 복구·연속성·보존
+### D1 — 복구·연속성·보존
+경로: `docs/recovery/`
+색인: `recovery/INDEX_KO.md` / `INDEX_EN.md`
 
-대표:
-- `CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
-- `CONTINUATION_CHARTER_2026-09-16.md`
-- `CONTINUITY_CHECKPOINT_README*.md`
-- `CONTINUITY_SEED_2026-09-16.md`
-- `CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md`
-- `RECOVERED_RESEARCH_BACKLOG_2026-09-18_*.md`
-- `RECOVERED_UNVERIFIED_LEADS_2026-09-18_*.md`
-- `SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
-- `TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
+역할: 대화·연구상태·연속성 복구와 provenance 보존.
+회수자료는 현재 theory canon을 자동으로 덮어쓰지 않는다.
 
-복구 문서는 새 가설 원천이 될 수 있지만 현재 theory canon을 자동으로 덮어쓰지 않는다.
+### D2 — 연구방법·경계·운영 보조
+경로: `docs/methods/`
+색인: `methods/INDEX_KO.md` / `INDEX_EN.md`
 
-## D2 — 연구방법·경계·운영 보조
+역할: 도메인 경계, 공개·추적·반증·교차모델·운영 프로토콜.
+연구결론과 방법론을 분리한다.
 
-대표:
-- `DOMAIN_BOUNDARY_KO.md` / `_EN.md`
-- `OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md` / `_EN.md`
-- `REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md` / `_EN.md`
-- `OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md` / `_EN.md`
-- `WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md`
-- `ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md`
+### D3 — 역사적 업데이트·분석 snapshot
+경로: `docs/history/`
+색인: `history/INDEX_KO.md` / `INDEX_EN.md`
 
-## D3 — 역사적 업데이트·분석 기록
+역할: 날짜별 연구 업데이트·원인분석·과거 감사·가설 snapshot.
+현재 상태 판정에서는 theory/research/reviews/state가 우선한다.
 
-예:
-- `DAILY_RESEARCH_AUDIT_*.md`
-- `RESEARCH_UPDATE_*.md`
-- `INTEGRITY_AUDIT_*.md`
-- `REASONING_STAGNATION_ROOT_CAUSE_REPORT_*.md`
-- `HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_*.md`
-
-날짜가 붙은 기록은 해당 시점의 snapshot으로 읽는다.
-
-## D4 — 외부도메인 역사 포인터
-
+### D4 — 외부도메인 역사 포인터
+호환 경로:
 - `CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md`
 - `RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`
 
-두 파일은 본문 중복이 아니라 `gmodrasa7-rgb/funding`의 KO/EN 정본을 가리키는 provenance pointer다. 본연구 증거로 사용하지 않는다.
+둘 다 본문 중복이 아니라 `gmodrasa7-rgb/funding` 정본을 가리키는 provenance pointer다.
+
+## 루트 호환 포인터
+
+2026-09-21 이전의 `docs/<filename>` 경로는 오래된 링크를 깨지 않기 위해 남겨 두었다.
+분류 완료 파일의 루트 내용은 `LEGACY_PATH_POINTER`이며 실제 본문은 위 하위 폴더에 있다.
+
+새 문서와 새 cross-reference는 **분류된 새 경로**를 사용한다.
+구 포인터를 새 정본 경로로 재사용하지 않는다.
 
 ## 연결
 
 - 전체 연구지도: `../RESEARCH_MAP_KO.md`
+- 이론: `../theory/INDEX_KO.md`
+- 실험: `../experiments/INDEX_KO.md`
 - 정본 저장소 경계: `../CANONICAL_REPOSITORIES_KO.md`
