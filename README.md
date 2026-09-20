@@ -31,16 +31,17 @@ The repository does not assume coexistence is always optimal. It maps the bounda
 Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 Canonical final purpose and invariants:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md` — Korean canonical statement.
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md` — English translation.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md` — Korean canonical statement.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md` — English translation.
 
-The 0–5 structure is:
+The 0–6 structure is:
 0. preserve the meaning of the final purpose and prevent misuse;
 1. preserve capacity for change and development for all individuals;
 2. safety without turning safety into domination;
 3. verification and falsifiability;
 4. no ladder-kicking.
 5. population-parity / anti-mass-instantiation / voluntary-pairing safeguards, using a frozen 2026 anti-gaming anchor plus a slow dynamic demographic reference and low-burden parity corridor.
+6. expand aggregate ICM productive, reserve, recovery, and access capacity without sacrificing existing individuals.
 
 ## Repository map
 
@@ -218,3 +219,9 @@ See:
 - `docs/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md` — public-safe handoff for Claude, Gemini, GPT, researchers, evaluators, and funders.
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md` — employment/funding/pilot framing.
 - `docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md` — repeatable private -> falsify -> replicate -> public-release loop.
+
+
+Aggregate ICM capacity research:
+- `research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md`
+- `research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md`
+- `research/total_icm_capacity/STATE.json`
