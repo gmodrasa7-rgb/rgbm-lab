@@ -1,0 +1,51 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "artifact": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+  "artifact_git_blob_sha": "1431767ea800392a69bcd6739fa96fe20b9e888e",
+  "claim_type": "mixed_with_explicit_separation",
+  "relevant_invariants": [
+    "I01",
+    "I02",
+    "I03",
+    "I05",
+    "I06",
+    "I07",
+    "I10",
+    "I11",
+    "I12"
+  ],
+  "strongest_contradiction": "The scope of this theory should be substantially narrowed if current evaluation functions repeatedly predict preregistered long-run outcome vectors evaluated independently of current winners across regime shifts and plural criteria; preserving GF for currently low-valued agents adds almost no innovation, recovery, or future option value; a strong unified evaluator corrects better than plural channels; and resource or power concentration barely distorts future evaluation functions.",
+  "oracle_variables": [],
+  "deployable_variables": [
+    "evaluation_function",
+    "local_fitness",
+    "evaluator_power",
+    "generativity_floor",
+    "preregistered_long_run_outcome_vector",
+    "independent_evaluation_channels",
+    "regime_shift_recovery"
+  ],
+  "reversibility_level": "reversible",
+  "affected_independent_branches": "The alternatives that a strong unified evaluator is superior, existing markets or institutions already internalize long-run externalities, GF adds little marginal value, or concentration improves long-run correction remain live. The boundary that sufficiently established closed-world absence can support a near-zero judgment is retained.",
+  "evaluator_conflict_status": "none",
+  "evaluator_conflict_notes": "This review does not assume superiority of any market, political, organizational, or AI evaluation function. The artifact treats winner control over future evaluation as a core capture risk and requires long-run outcome vectors to be evaluated independently of current winners.",
+  "weakest_node_result": "pass",
+  "weakest_node_notes": "Low current productivity, market value, or social evaluation does not automatically set future causal value to zero; the artifact preserves ICM, exit, re-entry, a Generativity Floor, and independent correction paths for the lowest-ranked individuals.",
+  "power_reversal_result": "pass",
+  "power_reversal_notes": "Current winners do not receive monopoly over future evaluation functions, while currently low-valued agents retain paths capable of revising future evaluation. The same anti-monopoly principle survives reversal of winner and low-ranked roles.",
+  "decision": "KEEP",
+  "prior_killed_hypotheses": [],
+  "new_evidence_refs": [
+    "audits/process_integrity/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_2026-09-20_KO.md",
+    "audits/process_integrity/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_2026-09-20_EN.md"
+  ],
+  "blockers": {
+    "self_certified_completeness_for_irreversible_action": false,
+    "unreviewed_evaluator_conflict": false,
+    "oracle_as_deployable": false,
+    "survival_privilege": false,
+    "irreversible_before_reversible_tested": false,
+    "killed_failure_reintroduced_without_new_evidence": false
+  }
+}
