@@ -1,0 +1,42 @@
+# Research Index — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE NAVIGATION INDEX**
+
+`research/`는 theory를 실제 연구 프로그램·스트레스 테스트·확장 연구로 연결하는 계층이다.
+
+## R-A — ICM 스트레스 연구
+
+- `ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md`
+- `ICM_STRESS_TEST_FRAMEWORK_v0_1_EN.md`
+
+역할: ICM 운영정의를 공격 가능한 스트레스 조건으로 연결한다.
+
+## R-B — 총 ICM 용량 / 자원양성 전환
+
+경로:
+- `total_icm_capacity/`
+
+현재 우선 버전:
+- `total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md` / `_EN.md`
+- `total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md` / `_EN.md`
+- `total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md` / `_EN.md`
+
+현재 v0.1만 존재하는 별도 연구:
+- `RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md` / `_EN.md`
+- `UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md` / `_EN.md`
+
+구 v0.1 본문 중 v0.2에 대체된 family는 `total_icm_capacity/archive/`에 보존하고 옛 경로는 포인터로 유지한다.
+
+## R-C — 비공개 장기연구
+
+- `private/INDEX_KO.md`
+- 기계 상태: `../state/PRIVATE_RESEARCH_REGISTRY_v0_1.json`
+
+private 자료는 현재 theory canon과 분리한다.
+
+## 승격 흐름
+
+`theory/operational definition → research framework → experiment → review/audit → theory revision`
+
+research 문서 자체는 실험결과가 아니며, 실험결과도 자동으로 현실 경험검증이 아니다.
