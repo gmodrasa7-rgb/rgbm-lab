@@ -12,6 +12,16 @@ This repository studies falsifiable conditions under which humans, AI systems, a
 The project does not assume coexistence is always optimal.
 It also maps conditions under which competition, separation, federation, domination, or monoculture may win.
 
+## Repository reading order
+
+Do not treat every file as equally authoritative.
+
+1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md` — final purpose and invariants
+2. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
+3. `state/REPOSITORY_NAVIGATION_v0_1.json` — machine-readable classification for AI/automation
+
+Read in this order: canon → operational definitions → falsification/experiments → governance/execution → review/audit → historical material.
+
 ## Research rules
 
 - Korean = Original 1 / research-control language
