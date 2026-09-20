@@ -10,7 +10,11 @@ FORBIDDEN_TOP_LEVEL = {"funding", "fundraising", "capital"}
 # These files intentionally describe peer-repository boundaries and may name excluded domains.
 CONTENT_SCAN_EXEMPT = {
     "ARCHITECTURE.md",
+    "ARCHITECTURE_KO.md",
+    "ARCHITECTURE_EN.md",
     "CANONICAL_REPOSITORIES.md",
+    "CANONICAL_REPOSITORIES_KO.md",
+    "CANONICAL_REPOSITORIES_EN.md",
     "DOMAIN_MANIFEST.json",
     "README.md",
 }
