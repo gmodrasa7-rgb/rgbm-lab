@@ -1,11 +1,11 @@
 {
-  "schema_version": "1.6",
+  "schema_version": "1.7",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
   "semantic_parity_verified_pairs": 3,
-  "semantic_parity_verified_sections": 3,
+  "semantic_parity_verified_sections": 4,
   "verified_pairs": [
     {
       "ko": "runtime/README_KO.md",
@@ -89,6 +89,33 @@
         "empirical incremental value unestablished"
       ],
       "source_commit": "c296c1b45398a9b62f883de2f8d6977afdd1c038"
+    },
+    {
+      "ko": "CLAIMS_KO.md#C003",
+      "en": "CLAIMS_EN.md#C003",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "semantic_parity": "PASS",
+      "preserved_identifiers": [
+        "E017",
+        "live",
+        "dormant",
+        "archive",
+        "remove",
+        "p=0.002",
+        "0.9417"
+      ],
+      "preserved_structure": {
+        "weaken_conditions": 5,
+        "strengthen_conditions": 3
+      },
+      "preserved_status": [
+        "NARROWED by 2026-09-18 bias audit",
+        "E017 model class only",
+        "external validity unestablished",
+        "node-specific necessity unestablished"
+      ],
+      "source_commit": "60072adbfc60cbbc085b51f511ebd0eb8d220529"
     }
   ],
   "audit_unit": "one KO/EN file pair or one explicitly bounded section at a time",
