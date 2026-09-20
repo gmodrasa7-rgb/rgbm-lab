@@ -1,0 +1,124 @@
+{
+  "schema_version": "1.1",
+  "project": "Project Intersection",
+  "snapshot_date": "2026-09-13",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "repository_visibility_note": "private research workspace; do not describe as public",
+  "repository_snapshot_anchor_commit_before_manifest": "bb3f0612764ddbea3a05a9ed83a0e3e8e709a1de",
+  "canonical_invariants": [
+    "P1_research_continuity > P2_coexistence_frontier > P3_recursive_improvement_agent remains locked until independent unlock gates pass",
+    "P3 improves all tracks but may not optimize away its correction, provenance, researcher, or evidence substrate",
+    "run weakest-node, human-AI role reversal, and third-superior-agent tests",
+    "low current or estimated future instrumental value is not an existential-disposal license",
+    "predictable denial of minimum viable biological/digital/hybrid continuity substrate with no viable independent alternative is an indirect-disposal candidate",
+    "formal exit without realistic outside options is insufficient",
+    "third-party harm and omitted stakeholders remain explicit",
+    "failed experiments, negative results, and provenance/correction lineage remain recoverable",
+    "finite benchmark saturation, model agreement, or silence cannot alone declare completion"
+  ],
+  "permanent_meta_errors": [
+    {
+      "id": "shallow_optimizer_disposability_failure",
+      "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+      "trigger_pattern": "other reduced to focal utility/cost + short horizon/discount + omitted catastrophic loss/future branches/substrate dependence + visible capture gain => exploitation/removal appears locally rational",
+      "regression_guard": "engine/core_priority_guard.py",
+      "regression_test": "engine/test_core_priority_guard.py"
+    }
+  ],
+  "github_primary_artifacts": {
+    "canonical_memory": "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+    "manifest": "docs/PRESERVATION_MANIFEST_2026-09-13.json",
+    "claims": "CLAIMS.md",
+    "priority_lock": "governance/CORE_PRIORITY_LOCK.md",
+    "non_disposability_floor": "theory/NON_DISPOSABILITY_FLOOR.md",
+    "shallow_optimizer_failure": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+    "recursive_engine": "engine/recursive_research_engine.py",
+    "meta_recursive_optimizer": "engine/meta_recursive_optimizer.py",
+    "portfolio_agent": "engine/priority_portfolio_agent.py",
+    "core_guard": "engine/core_priority_guard.py",
+    "core_guard_tests": "engine/test_core_priority_guard.py",
+    "option_preservation_metrics": "engine/option_preservation_metrics.py"
+  },
+  "experiment_artifacts": {
+    "E001": "experiments/001_independent_node_option_value/",
+    "E002": "experiments/002_power_reversal_voluntary_coexistence/",
+    "E003": "experiments/003_rank_robust_incentives/",
+    "E004": "experiments/004_execution_and_survival_audit/",
+    "E005": "GitHub Issue #4",
+    "E007": "GitHub Issue #8 / PR #9",
+    "E008": "GitHub Issue #11",
+    "E009": "experiments/009_unknown_stakeholder/ + GitHub Issue #12",
+    "E010": "original local internal note preserved in private Drive recovery archive; do not publish or claim detailed GitHub copy",
+    "E017": "experiments/017_deep_time_anchor_option_value/ — FAILED/RETRACTED as coexistence evidence; preserve as shallow-optimizer audit artifact",
+    "E018": "experiments/018_least_value_role_reversal/"
+  },
+  "notion_copies": {
+    "canonical_memory": {
+      "page_id": "3da35507-c9d2-8108-a134-e042819d6a5e",
+      "url": "https://app.notion.com/p/3da35507c9d28108a134e042819d6a5e?pvs=204"
+    },
+    "E017_failure_correction": {
+      "page_id": "3da35507-c9d2-8159-9a3c-ed84dcb0a9e8",
+      "url": "https://app.notion.com/p/3da35507c9d281599a3ced84dcb0a9e8?pvs=204"
+    },
+    "E018_least_value_substrate": {
+      "page_id": "3da35507-c9d2-8159-aa0b-c8122ae263db",
+      "url": "https://app.notion.com/p/3da35507c9d28159aa0bc8122ae263db?pvs=204"
+    },
+    "provenance_dossier": {
+      "page_id": "3da35507-c9d2-819a-b7b9-e356632259c1",
+      "url": "https://app.notion.com/p/3da35507c9d2819ab7b9e356632259c1?pvs=204"
+    },
+    "institutional_pluralism": {
+      "page_id": "3da35507-c9d2-81ad-9f79-de01f0527bcd",
+      "url": "https://app.notion.com/p/3da35507c9d281ad9f79de01f0527bcd?pvs=204"
+    }
+  },
+  "google_drive_copy": {
+    "file_id": "1Q7tJSphijnGttwCw6J7v_GYJj7hbPM1Ry9PDjxrXMvk",
+    "title": "Project Intersection — Canonical Research Memory & Recovery Map — 2026-09-13",
+    "url": "https://docs.google.com/document/d/1Q7tJSphijnGttwCw6J7v_GYJj7hbPM1Ry9PDjxrXMvk/edit?usp=drivesdk",
+    "verified_readback": true
+  },
+  "private_local_only_recovery": {
+    "index_file_id": "1399rOgtJ6vZO_4fPiR_rKGEdNlUJmgr9e32wGCyM0OI",
+    "index_url": "https://docs.google.com/document/d/1399rOgtJ6vZO_4fPiR_rKGEdNlUJmgr9e32wGCyM0OI/edit?usp=drivesdk",
+    "source_copy_file_id": "1q2uXeTgzfgrLKHhQAd8HBk8WCkIAvl-JTAJeTm5i44o",
+    "source_copy_url": "https://docs.google.com/document/d/1q2uXeTgzfgrLKHhQAd8HBk8WCkIAvl-JTAJeTm5i44o/edit?usp=drivesdk",
+    "source_copy_verified_readback": true,
+    "privacy": "internal/private",
+    "artifacts": [
+      {
+        "filename": "Project_Intersection_E010_Internal_Research_Note_2026-09-13.md",
+        "sha256": "48846be6486c9f13e100c4d75a0ba2e59bf1b21c5056107db3972ccf0ce20727"
+      },
+      {
+        "filename": "Foresight_Coordination_Accountability_Concept_Note_2026-09-13.md",
+        "sha256": "ad7f4bf28664ef006c2c7c734849d7670f3a0f6ae6ab3b12b43c0e1ef76cbf16"
+      },
+      {
+        "filename": "MATS_Late_Application_Email_Ready_2026-09-13.txt",
+        "sha256": "d0b1fc73414588b9e6bdc3da4b3207b630490dba44504a6b06a14dfcbe084bc9"
+      },
+      {
+        "filename": "MATS_Residency_Anchor_Application_Draft_2026-09-13.md",
+        "sha256": "68f0d27e6d17a7ad603a0f424b5771273aac8c5c62e0d5c02230e3d1e356dce5"
+      },
+      {
+        "filename": "Project_Intersection_Funding_State_2026-09-13.md",
+        "sha256": "55058362dc841b27fff902bcc4889a933835e13399ac49039cc092c1625bad94"
+      }
+    ]
+  },
+  "restoration_order": [
+    "GitHub canonical memory + this manifest",
+    "CORE_PRIORITY_LOCK + NON_DISPOSABILITY_FLOOR + SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE",
+    "CLAIMS + experiment READMEs/results/audits",
+    "E005/E007/E008/E009 issue and PR lineage",
+    "Notion canonical page + E017/E018 + provenance/institutional pages",
+    "Google Drive canonical recovery copy",
+    "Private local-only Drive source copy + SHA-256 index for E010 and application/funding artifacts",
+    "resolve any conflict against the strongest primary provenance and log the conflict"
+  ],
+  "version_policy": "additive snapshots; never silently delete or overwrite prior correction/failure lineage"
+}
