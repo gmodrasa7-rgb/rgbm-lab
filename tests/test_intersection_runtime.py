@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 from pathlib import Path
 import sys
 
@@ -8,7 +9,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from runtime.intersection_runtime import IntersectionRuntime  # noqa: E402
-from runtime.node_protocol import NodeResponse  # noqa: E402
+from runtime.node_protocol import NodeResponse, stable_run_id  # noqa: E402
 
 
 class FakeNode:
@@ -181,3 +182,57 @@ def test_runtime_rejects_response_role_mismatch():
         assert "node role mismatch" in str(exc)
     else:
         raise AssertionError("expected response-role mismatch rejection")
+
+
+def test_failed_critic_preserves_append_only_event_log(tmp_path):
+    query = "실패 provenance 검증"
+    nonce = "critic-failure"
+
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+
+    class RaisingNode:
+        node_id = "c"
+
+        def run(self, request):
+            raise RuntimeError("synthetic critic failure")
+
+    judge = FakeNode("j", lambda r, n: _response(r, n))
+    runtime = IntersectionRuntime(
+        ROOT,
+        generator=gen,
+        critics=(RaisingNode(),),
+        judge=judge,
+        log_dir=tmp_path,
+    )
+
+    try:
+        runtime.run(query, nonce=nonce)
+    except RuntimeError as exc:
+        assert "synthetic critic failure" in str(exc)
+    else:
+        raise AssertionError("expected critic failure")
+
+    run_id = stable_run_id(query, nonce)
+    event_path = tmp_path / f"{run_id}.events.jsonl"
+    assert event_path.is_file()
+
+    events = [
+        json.loads(line)
+        for line in event_path.read_text(encoding="utf-8").splitlines()
+        if line.strip()
+    ]
+    assert any(
+        event["event"] == "node_completed"
+        and event.get("role") == "generator"
+        for event in events
+    )
+    assert any(
+        event["event"] == "node_failed"
+        and event.get("role") == "critic"
+        for event in events
+    )
+    assert any(
+        event["event"] == "run_aborted"
+        and event.get("phase") == "critic"
+        for event in events
+    )
