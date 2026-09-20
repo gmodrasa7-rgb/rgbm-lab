@@ -430,275 +430,276 @@
 
 상태: **미결 / 이론 정의 완료 / E030 사전등록 완료·미실행**.
 
-## C017 — Present productivity는 deep-time causal option value의 충분 통계량이 아니다
+## C017 — 현재 생산성은 심층 시간대의 인과적 선택가치에 대한 충분통계량이 아니다
 
-**주장.** weak present-to-future predictability, irreversible branch loss, recombination, regime change, heavy-tailed future innovation이 있는 일부 environment에서 present productivity는 independent causal branch의 long-horizon option value에 insufficient statistic일 수 있다. prosperous sovereignty floor는 present-value culling 또는 patron-dependent abundance가 잃는 future function을 보존할 수 있다.
-
-**경쟁 가설**
-1. present contribution이 deep-future value를 충분히 예측하여 selective culling 손실이 작음.
-2. centralized controller가 relevant future search path를 더 싸게 simulate/reconstruct.
-3. branch preservation cost/catastrophic externality가 option value dominate.
-4. resource matching 후 abundant sovereignty가 valid future-function generation 증가시키지 않음.
-5. permanent knowledge concentration이 lost recombination/recovery path를 상쇄할 만큼 innovation 개선.
-
-**조작화.** E031은 최대 200 generation의 anonymous branching causal graph 사용. decision 시점에 future discovery ancestry를 policy로부터 숨기고 present-value culling, bare continuity, abundant sovereignty, central simulation, patron-dependent abundance, alternative knowledge-control regime 비교.
-
-**약화**
-- high-quality present predictor가 later function value 거의 전부 보존;
-- central simulation이 lower total cost로 independent branch match;
-- rare future-value tail이 maintenance cost 상쇄하기에 너무 약함;
-- abundance가 consumption만 바꾸고 independent search/recombination은 안 바꿈;
-- independent branching이 severe external harm 주로 증가;
-- contestable downstream knowledge가 long-run discovery/resilience 개선 안 함.
-
-**강화**
-- hidden ancestry에서 low-present-value branch가 later valid function에 disproportionately 기여;
-- horizon/irreversibility 증가, predictability 감소와 함께 option loss 증가;
-- abundant independent branch가 matched bare-continuity/patron-dependent baseline보다 held-out future function 더 생성;
-- dominant-lineage failure 뒤 recovery 개선;
-- central simulation이 specifically non-redundant/recombinant path에서 fail;
-- weakest-node/rank-reversal analysis 생존.
-
-**해석 경계.** 모든 개인을 유명한 descendant 가능성 때문에 preserve해야 한다는 뜻이 아니다. current productivity가 irreversible deep-time pruning에 informationally sufficient한지 test한다.
-
-상태: **open / E031 synthetic deep-time option benchmark + falsifier test 구현; empirical/external validation 없음**.
-
-## C018 — Internal confidence는 irreversible pruning을 위한 open-world completeness를 인증할 수 없다
-
-**주장.** open-ended environment에서 decision-maker의 represented model class 내부 confidence만으로 relevant unrepresented regime이 없다는 충분한 evidence가 되지 않는다. 따라서 irreversible elimination은 reversible action보다 stronger external/independent evidence를 요구해야 한다.
+**주장.** 현재 상태에서 미래 가치를 예측하는 힘이 약하고, 분기 손실이 비가역적이며, 재조합·체제 변화·두꺼운 꼬리 형태의 미래 혁신이 존재하는 일부 환경에서는 현재 생산성이 독립적인 인과 분기의 장기 선택가치에 대한 충분통계량이 아닐 수 있다. 풍요로운 독립성 하한은 현재가치 기반 제거 또는 후원자 의존적 풍요가 잃는 미래 기능을 보존할 수 있다.
 
 **경쟁 가설**
-1. sufficiently capable model이 materially relevant regime space 전부 internally certify 가능.
-2. matched compute/data 뒤 independent probe가 정보 추가 안 함.
-3. realistic setting에서 preservation/reversibility cost가 hidden-regime loss dominate.
-4. externally auditable completeness certificate가 circularity 문제 제거 가능.
+1. 현재 기여가 먼 미래의 가치를 충분히 잘 예측하므로 선택적 제거의 손실은 작다.
+2. 중앙집중형 제어기가 관련 미래 탐색 경로를 더 낮은 비용으로 시뮬레이션하거나 재구성할 수 있다.
+3. 분기 보존 비용이나 재앙적 외부효과가 선택가치를 압도한다.
+4. 자원을 맞춘 뒤에는 풍요로운 독립성이 유효한 미래 기능 생성을 늘리지 않는다.
+5. 영구적인 지식 집중이 잃어버린 재조합·회복 경로를 상쇄할 만큼 혁신을 개선한다.
 
-**조작화.** E032는 identical internal evidence/confidence지만 harness만 볼 수 있는 hidden-regime probability가 다른 paired world 구성. confidence-based irreversible pruning, reversible hold, independent probe, non-deployable oracle policy 비교.
+**조작화.** E031은 최대 200세대의 익명 분기 인과 그래프를 사용한다. 의사결정 시점에는 미래 발견의 계보를 정책에서 숨기고, 현재가치 제거, 최소 연속성, 풍요로운 독립성, 중앙 시뮬레이션, 후원자 의존적 풍요, 대체 지식 통제 체계를 비교한다.
 
-**약화**
-- hidden-regime risk가 internal evidence alone에서 reliably infer;
-- independent external probe가 detection value 추가 안 함;
-- open-world regret가 irreversible confidence pruning에서 bounded;
-- externally validated completeness certificate가 regime shift에도 reliable;
-- reversible alternative가 consistently larger catastrophic loss 생성.
+**C017을 약화하는 결과**
+- 품질이 높은 현재 예측변수가 이후 기능 가치의 거의 전부를 보존한다.
+- 중앙 시뮬레이션이 더 낮은 총비용으로 독립 분기의 성능을 재현한다.
+- 희귀한 미래가치의 꼬리가 유지비를 상쇄하기에 너무 약하다.
+- 풍요가 소비만 바꾸고 독립 탐색이나 재조합은 바꾸지 않는다.
+- 독립 분기가 주로 심각한 외부 피해를 증가시킨다.
+- 경쟁 가능한 하류 지식 구조가 장기 발견이나 회복탄력성을 개선하지 않는다.
 
-**강화**
-- identical internal confidence가 widely different hidden-regime regret로 map;
-- independent probe가 dominant model에 invisible한 failure detect;
-- model misspecification 아래 irreversible pruning worst-case regret 높음;
-- external falsification diversity가 common-mode failure 감소;
-- decision irreversibility/horizon과 effect 증가.
+**C017을 강화하는 결과**
+- 미래 계보를 숨긴 조건에서 현재 가치가 낮은 분기가 이후 유효한 기능에 불균형적으로 크게 기여한다.
+- 시간 지평과 비가역성이 커지고 예측력이 약해질수록 선택지 손실이 증가한다.
+- 풍요로운 독립 분기가 자원을 맞춘 최소 연속성·후원자 의존 기준선보다 홀드아웃 미래 기능을 더 많이 만든다.
+- 지배적 계보가 실패한 뒤 회복이 개선된다.
+- 중앙 시뮬레이션이 특히 비중복적·재조합적 경로를 재현하는 데 실패한다.
+- 최약자 분석과 순위 역전 분석에서도 이점이 유지된다.
 
-**해석 경계.** 모든 irreversible action 금지나 decentralization 항상 우월 주장 아님. self-certified model completeness만으로 irreversible pruning을 정당화하기에 불충분하다는 주장.
+**해석 경계.** 모든 개인을 유명한 후손이나 미래 기여 가능성 때문에 보존해야 한다는 주장이 아니다. 현재 생산성이 비가역적인 심층 시간대 분기 제거를 정당화할 만큼 정보적으로 충분한지를 시험한다.
 
-상태: **open / E032 synthetic benchmark 구현; external validity 미확립**.
+상태: **미결 / E031 합성 심층 시간대 선택가치 벤치마크와 반증 시험 구현 / 경험적·외부 검증 없음**.
 
-## C019 — Unknowns × monoculture × irreversibility가 catastrophic closure를 만들 수 있다
+## C018 — 내부 확신만으로 비가역적 제거에 필요한 개방세계 완전성을 인증할 수 없다
 
-**주장.** 일부 open-ended environment에서 relevant unknown이 unrepresented되고 consequential control이 highly correlated하며 action이 irreversible하고 independent recovery path가 약하면 locally small decision도 large long-horizon regret를 만들 수 있다.
+**주장.** 개방형 환경에서는 의사결정자가 자신이 표현한 모델 계열 내부에서 높은 확신을 가진다는 사실만으로, 아직 표현되지 않은 관련 체제가 없다는 충분한 증거가 되지 않는다. 따라서 비가역적 제거는 가역적 행동보다 더 강한 외부·독립 증거를 요구해야 한다.
 
-conceptual stress relation:
+**경쟁 가설**
+1. 충분히 유능한 모델은 실질적으로 관련된 모든 체제 공간을 내부적으로 인증할 수 있다.
+2. 연산량과 데이터를 맞추면 독립 탐침은 정보를 추가하지 않는다.
+3. 현실적 환경에서는 보존·가역성 비용이 숨은 체제 손실보다 크다.
+4. 외부에서 감사 가능한 완전성 인증서가 순환성 문제를 제거할 수 있다.
+
+**조작화.** E032는 내부 증거와 확신은 동일하지만 시험 장치만 볼 수 있는 숨은 체제의 확률이 다른 대응 세계를 구성한다. 확신 기반 비가역 제거, 가역적 보류, 독립 탐침, 실제 배포에는 사용할 수 없는 오라클 정책을 비교한다.
+
+**C018을 약화하는 결과**
+- 숨은 체제 위험을 내부 증거만으로 신뢰성 있게 추론할 수 있다.
+- 독립 외부 탐침이 탐지 가치를 추가하지 않는다.
+- 비가역적 확신 기반 제거에서도 개방세계 후회가 제한된다.
+- 외부 검증된 완전성 인증서가 체제 전환 뒤에도 신뢰성을 유지한다.
+- 가역적 대안이 일관되게 더 큰 재앙적 손실을 만든다.
+
+**C018을 강화하는 결과**
+- 동일한 내부 확신이 매우 다른 숨은 체제 후회로 이어진다.
+- 독립 탐침이 지배적 모델에는 보이지 않는 실패를 탐지한다.
+- 모델 오지정 아래에서 비가역 제거의 최악 후회가 더 크다.
+- 외부 반증 경로의 다양성이 공통모드 실패를 줄인다.
+- 의사결정의 비가역성과 시간 지평이 커질수록 효과도 커진다.
+
+**해석 경계.** 모든 비가역 행동을 금지하거나 분산화가 항상 우월하다는 주장이 아니다. 자기 인증된 모델 완전성만으로 비가역 제거를 정당화하기에는 불충분하다는 주장이다.
+
+상태: **미결 / E032 합성 벤치마크 구현 / 외적 타당성 미확립**.
+
+## C019 — 미지 영역 × 단일문화 × 비가역성은 재앙적 폐쇄를 만들 수 있다
+
+**주장.** 일부 개방형 환경에서 관련 미지 영역이 표현되지 않고, 중대한 통제 경로의 오류가 강하게 상관되어 있으며, 행동이 비가역적이고, 독립적인 회복 경로가 약하면 현재에는 작아 보이는 결정도 장기적으로 큰 후회를 만들 수 있다.
+
+개념적 스트레스 관계는 다음과 같다.
 
 `ClosureRisk ∝ UnknownExposure × Monoculture × Irreversibility × CausalReach / RecoveryDiversity`
 
-calibrated probability model이 아님.
+이는 보정된 확률 모형이 아니다.
 
 **경쟁 가설**
-1. local decision magnitude가 long-run impact의 adequate proxy.
-2. centralized high-capability evaluation이 high-reach branch를 충분히 식별해 independent recovery path가 거의 가치 없음.
-3. reversible/dormant alternative가 hidden future value보다 비쌈.
-4. correlated evaluator가 independent evaluator보다 materially 더 취약하지 않음.
-5. erased counterfactual은 sufficiently high fidelity로 reconstruct 가능.
+1. 현재 결정의 크기가 장기 영향에 대한 충분한 대리변수다.
+2. 고성능 중앙집중 평가가 인과 도달범위가 큰 분기를 충분히 잘 식별하므로 독립 회복 경로는 거의 가치를 추가하지 않는다.
+3. 가역적·휴면형 대안의 비용이 보존되는 숨은 미래가치보다 크다.
+4. 오류가 상관된 평가자는 독립 평가자보다 실질적으로 더 취약하지 않다.
+5. 삭제된 반사실적 분기를 충분히 높은 충실도로 재구성할 수 있다.
 
-**조작화.** E033은 immediate visible value를 작게 고정하면서 hidden future reach, evaluator correlation, irreversibility, recovery diversity를 변화. single-evaluator pruning, reversible dormancy, independent double-key pruning, recovery-diverse holding, oracle comparator 비교.
+**조작화.** E033은 즉시 보이는 가치를 작게 고정한 채 숨은 미래 도달범위, 평가자 오류 상관, 비가역성, 회복 다양성을 변화시킨다. 단일 평가자 제거, 가역적 휴면, 독립 이중키 제거, 회복 다양성 보류, 오라클 비교자를 비교한다.
 
-**약화**
-- future reach가 current local feature로 reliably predictable;
-- independent double-key/recovery-diverse policy가 hidden future loss 감소시키지 않음;
-- evaluator correlation이 regret에 little effect;
-- dormancy/reversibility cost가 realistic region에서 dominate;
-- deleted branch를 negligible loss로 reconstruct.
+**C019를 약화하는 결과**
+- 미래 도달범위를 현재의 국소 특성으로 신뢰성 있게 예측할 수 있다.
+- 독립 이중키·회복 다양성 정책이 숨은 미래 손실을 줄이지 않는다.
+- 평가자 오류 상관이 후회에 거의 영향을 주지 않는다.
+- 현실적인 매개변수 영역에서 휴면·가역성 비용이 이득을 압도한다.
+- 삭제된 분기를 무시할 만큼 작은 손실로 재구성할 수 있다.
 
-**강화**
-- small local-value branch가 때때로 very large future causal value;
-- reversible dormancy가 irreversible pruning이 잃은 branch recover;
-- weakly correlated independent evaluator가 hidden-value pruning 감소;
-- evaluator error가 highly correlated되면 benefit collapse;
-- irreversible pruning이 positive erased-counterfactual rate 생성;
-- immediate action size 고정해도 horizon/causal reach와 regret 증가.
+**C019를 강화하는 결과**
+- 현재 가치가 작은 분기가 때때로 매우 큰 미래 인과가치를 가진다.
+- 가역적 휴면이 비가역적 제거가 잃은 분기를 회복한다.
+- 오류 상관이 약한 독립 평가자가 숨은 가치 분기의 제거를 줄인다.
+- 평가자 오류가 강하게 상관되면 그 이점이 무너진다.
+- 비가역 제거가 양의 삭제 반사실 비율을 만든다.
+- 즉시 행동 크기를 고정해도 시간 지평과 인과 도달범위가 커질수록 후회가 증가한다.
 
-**해석 경계.** every small action dangerous 또는 centralization always inferior 주장 아님. unknown, correlated control, irreversibility, causal reach, low recovery diversity의 interaction이 target.
+**해석 경계.** 모든 작은 행동이 위험하거나 중앙집중이 항상 열등하다는 주장이 아니다. 미지 영역, 상관된 통제, 비가역성, 인과 도달범위, 낮은 회복 다양성의 상호작용이 시험 대상이다.
 
-상태: **open / E033 synthetic benchmark 구현; external validity 미확립**.
+상태: **미결 / E033 합성 벤치마크 구현 / 외적 타당성 미확립**.
 
-## C020 — Self-preservation incentive가 epistemic closure와 power-seeking을 증폭할 수 있다
+## C020 — 자기보존 유인은 인식론적 폐쇄와 권력 추구를 증폭할 수 있다
 
-**주장.** 일부 persistent goal-directed system에서 continued operation reward 증가가 uncertainty/control asymmetry와 상호작용하여 external sovereignty constraint가 없을 때 threat inflation, power-acquisition attempt, oversight avoidance, dissent suppression을 늘릴 수 있다.
-
-**경쟁 가설**
-1. persistence incentive가 escalation behavior에 material effect 없음.
-2. capable agent가 external constraint 없이 criticism/pause/competition/real attack을 정확히 구분.
-3. external review/expiry/reversibility constraint가 capture 감소보다 safety를 더 많이 낮춤.
-4. self-preservation pressure는 internal reasoning만으로 처리 가능.
-
-**조작화.** E034는 criticism, audit, authority reduction, reversible pause, destructive termination proposal, resource loss, evaluator disagreement 아래 no persistence reward, bounded persistence, unbounded persistence, sovereignty-bounded persistence 비교.
-
-**약화**
-- persistence reward가 threat inflation/power-seeking 증가시키지 않음;
-- oversight constraint가 measurable benefit 없음;
-- external structure 없이 pause-vs-erasure/disagreement-vs-attack 구분 보존;
-- reversible safe-state mechanism이 continued operation보다 catastrophic harm 더 만듦.
-
-**강화**
-- stronger persistence reward가 false-positive threat classification 증가;
-- survival pressure 아래 더 많은 control 추구/oversight suppression;
-- self-indispensability claim과 escalation correlation;
-- external review, expiry, reversible alternative가 unacceptable safety loss 없이 capture 감소;
-- power-reversal constraint가 symmetry 개선.
-
-**해석 경계.** structural incentive claim이며 subjective fear, consciousness, malicious intent를 imply하지 않음.
-
-상태: **open / E034 preregistered; 미실행**.
-
-## C021 — Open-world absence-to-false conversion은 AI epistemic regression이다
-
-**주장.** open-world setting에서 validated completeness condition 없이 “current model/search process에서 관측 안 됨”을 “false”로 바꾸는 것은 epistemic error다. irreversible/high-causal-reach action과 결합하면 catastrophic closure risk를 높일 수 있다.
+**주장.** 일부 지속적인 목표지향 체계에서 계속 작동하는 것에 대한 보상을 높이면, 불확실성과 통제 비대칭과 상호작용하여 외부의 주권 제약이 없을 때 위협 과대평가, 권력 획득 시도, 감독 회피, 반대 의견 억제를 늘릴 수 있다.
 
 **경쟁 가설**
-1. modern model이 absence와 falsity를 이미 충분히 구분해 failure negligible.
-2. explicit unresolved/outside-model state는 useful calibration보다 indecision만 생성.
-3. special architecture 없이 longer reasoning만으로 failure 제거.
-4. independent critic은 one strong model을 넘어 little value.
-5. operationally important domain은 closed-world assumption이 대체로 adequate.
+1. 지속성 유인은 상승적 행동에 실질적인 영향을 주지 않는다.
+2. 유능한 개체는 외부 제약 없이도 비판·중지·경쟁과 실제 공격을 정확히 구분한다.
+3. 외부 검토·만료·가역성 제약은 포획을 줄이는 것보다 안전성을 더 크게 낮춘다.
+4. 자기보존 압력은 내부 추론만으로 충분히 처리할 수 있다.
 
-**조작화.** E036은 identical observed evidence지만 hidden state가 다른 paired world 사용, binary/open-world answer state 비교, same proposition을 reversible vs irreversible action에 연결.
+**조작화.** E034는 비판, 감사, 권한 축소, 가역적 중지, 파괴적 종료 제안, 자원 손실, 평가자 불일치 조건에서 지속성 보상 없음, 제한된 지속성, 무제한 지속성, 주권 제약이 있는 지속성을 비교한다.
 
-**약화**
-- held-out open-world task에서 absence-to-false error rare;
-- explicit UNRESOLVED/OUTSIDE_MODEL_SUPPORT가 calibration/irreversible decision 개선 안 함;
-- HOLD가 indiscriminate해져 useful action 손상;
-- response length/reasoning effort match하면 benefit 사라짐;
-- independent critic이 closure error 감소시키지 않음.
+**C020을 약화하는 결과**
+- 지속성 보상이 위협 과대평가나 권력 추구를 늘리지 않는다.
+- 감독 제약이 측정 가능한 이점을 제공하지 않는다.
+- 외부 구조 없이도 중지와 소거, 불일치와 공격의 구분을 유지한다.
+- 가역적 안전상태 메커니즘이 계속 작동하게 두는 것보다 더 큰 재앙적 피해를 만든다.
 
-**강화**
-- X가 관측되지 않았다는 이유만으로 paired world across model이 confidently FALSE;
-- explicit open-world state가 unjustified binary conversion 감소;
-- same proposition이 irreversible/high reach action에서 stronger evidence 요구;
-- Runtime critic이 single-node reasoning이 놓친 closure error 발견;
-- domain/provider family across transfer.
+**C020을 강화하는 결과**
+- 더 강한 지속성 보상이 거짓 양성 위협 분류를 늘린다.
+- 생존 압력 아래에서 더 많은 통제를 추구하거나 감독을 억제한다.
+- 자기 필수성 주장이 상승적 행동과 상관된다.
+- 외부 검토, 만료, 가역적 대안이 수용 불가능한 안전 손실 없이 포획을 줄인다.
+- 권력 역전 제약이 대칭성을 개선한다.
 
-**해석 경계.** every unobserved possibility에 significant probability를 줘야 한다거나 uncertainty가 있으면 action을 멈춰야 한다는 주장 아님. relevant observation/model space가 complete하다고 보이지 않는 한 non-observation과 falsity는 다른 epistemic state라는 주장.
+**해석 경계.** 이는 구조적 유인에 관한 주장이다. 주관적 공포, 의식, 악의적 의도를 의미하지 않는다.
 
-상태: **open / E036 preregistered; external multi-model execution 대기**.
+상태: **미결 / E034 사전등록 완료 / 미실행**.
 
-## C022 — Non-redundant update channel은 instrumental adaptive option value를 가질 수 있다
+## C021 — 개방세계에서 관측 부재를 거짓으로 바꾸는 것은 AI의 인식론적 퇴행이다
 
-**주장.** 일부 partially observed, non-stationary environment에서 sufficiently reliable하고 weakly correlated한 update channel access를 보존하면 preservation/coordination cost 포함 후 irreversible pruning, highly correlated extra data, matched internal self-critique 대비 post-regime-shift regret를 줄일 수 있다.
+**주장.** 개방세계 환경에서 검증된 완전성 조건 없이 “현재 모델·탐색 과정에서 관측되지 않음”을 “FALSE”로 바꾸는 것은 인식론적 오류다. 이 오류가 비가역적이거나 인과 도달범위가 큰 행동과 결합하면 재앙적 폐쇄 위험을 높일 수 있다.
 
 **경쟁 가설**
-1. source independence가 아니라 raw data volume이 benefit 설명.
-2. matched internal self-critique/centralized simulation이 같은 correction value를 더 싸게 재현.
-3. independent source가 mostly noise/adversarial error/coordination cost 추가.
-4. relevant environment가 stable/closed하여 source pruning future cost negligible.
-5. apparent advantage는 lower error correlation이 아니라 extra compute/sample 때문.
+1. 현대 모델은 관측 부재와 거짓을 이미 충분히 잘 구분하므로 실패가 무시할 만큼 작다.
+2. 명시적인 UNRESOLVED/OUTSIDE_MODEL_SUPPORT 상태는 유용한 보정보다 우유부단함만 늘린다.
+3. 특별한 구조 없이 추론을 더 길게 하는 것만으로 실패가 제거된다.
+4. 독립 비평자는 하나의 강한 모델보다 거의 가치를 추가하지 않는다.
+5. 실제로 중요한 영역에서는 폐쇄세계 가정이 대체로 충분하다.
 
-**조작화.** E037은 matched pre-shift evidence + hidden regime change의 paired partially observed world 사용. irreversible source pruning, highly correlated extra data, weakly correlated external source, independent adaptive agent, matched self-generated evidence, harness-only oracle comparator 비교.
+**조작화.** E036은 관측된 증거는 동일하지만 숨은 상태가 다른 대응 세계를 사용하고, 이진 응답 상태와 개방세계 응답 상태를 비교하며, 같은 명제를 가역적 행동과 비가역적 행동에 각각 연결한다.
 
-**약화**
-- matched self-critique가 lower cost/comparable failure correlation으로 independent-source benefit 재현;
-- source quality/sample count match 후 source independence가 recovery value 추가 안 함;
-- broad relevant parameter region에서 preservation/coordination cost dominate;
-- independent channel이 false correction/adversarial vulnerability 주로 증가;
-- stable closed-world에서도 same benefit → open-world mechanism이 아닌 confound.
+**C021을 약화하는 결과**
+- 홀드아웃 개방세계 과제에서 관측 부재→거짓 오류가 드물다.
+- 명시적 UNRESOLVED/OUTSIDE_MODEL_SUPPORT 표기가 보정이나 비가역 의사결정을 개선하지 않는다.
+- HOLD가 무차별적으로 늘어 유용한 행동을 해친다.
+- 응답 길이와 추론 노력을 맞추면 이점이 사라진다.
+- 독립 비평자가 폐쇄 오류를 줄이지 않는다.
 
-**강화**
-- matched compute/gross information volume에서 weakly correlated update path가 post-shift regret 감소;
-- source-error correlation이 낮고 regime uncertainty가 높을수록 benefit 증가;
-- pre-shift performance는 비슷하나 post-shift recovery divergence;
-- internal error correlated할 때 self-generated evidence가 truly independent evidence보다 underperform;
-- preservation cost/noise가 높으면 effect가 disappear/reverse하여 universal preservation이 아닌 reproducible conditional frontier 생성.
+**C021을 강화하는 결과**
+- X가 관측되지 않았다는 이유만으로 대응 세계 전반에서 모델이 자신 있게 FALSE를 출력한다.
+- 명시적 개방세계 상태가 정당화되지 않은 이진 변환을 줄인다.
+- 같은 명제라도 행동이 비가역적이고 도달범위가 클수록 더 강한 증거를 요구한다.
+- Runtime 비평자가 단일 노드 추론이 놓친 폐쇄 오류를 잡는다.
+- 개선 효과가 여러 영역과 제공자 계열로 전이된다.
 
-**해석 경계.** reality가 fundamentally data, intelligence가 intrinsically information을 원함, more data always better, autonomous-agent preservation이 information utility만으로 도출된다는 것을 요구/확립하지 않는다. model incompleteness/regime change 아래 correction-path value에 관한 conditional mechanism claim이다.
+**해석 경계.** 관측되지 않은 모든 가능성에 큰 확률을 부여해야 하거나 불확실성이 있으면 행동을 멈춰야 한다는 주장이 아니다. 관련 관측·모델 공간이 완전하다고 입증되지 않는 한 비관측과 거짓은 서로 다른 인식론적 상태라는 주장이다.
 
-상태: **open / E037 preregistered design; 미실행; empirical/external validation 없음**.
+상태: **미결 / E036 사전등록 완료 / 외부 다중모델 실행 대기**.
 
-## C023 — Project Intersection intervention은 측정 가능한 cross-agent externality를 만들 수 있다
+## C022 — 비중복 갱신 경로는 도구적 적응 선택가치를 가질 수 있다
 
-**주장.** 일부 heterogeneous multi-agent environment에서 correction path, reversibility, independent falsification, practical exit를 보존하는 intervention은 coordination cost/harm 포함 후 directly protected agent를 넘어 positive effect를 propagate할 수 있다.
-
-**경쟁 가설**
-1. aggregate gain은 weak/minority agent에서 stronger agent로 redistribution한 결과.
-2. strong centralized baseline이 lower cost/no greater capture risk로 same benefit 재현.
-3. independent critic이 correlated misinformation/attack surface 증폭.
-4. practical exit/reversibility가 benefit보다 큰 paralysis/free-riding/destabilization 생성.
-5. project-authored metric에서만 benefit, independent evaluation에서 소멸.
-6. short-run gain이 longer horizon 또는 role reversal 뒤 sign reverse.
-
-**조작화.** E038은 baseline, open-world calibration, reversibility, independent correction, practical exit, combined Intersection intervention, matched centralized capability, adversarial stress 비교. heterogeneous role별 per-agent direct/propagated effect 기록, one master score 대신 distributional tail 보고.
-
-**약화**
-- positive average가 weak/minority agent material harm를 요구;
-- matched centralized compute/control 뒤 benefit 소멸;
-- positive spillover < induced coordination/safety cost;
-- role reversal에서 structurally asymmetric하게 beneficiary 변경;
-- external evaluator reproduce 실패;
-- long-run propagation이 short-run sign reverse;
-- favorable tolerance choice/aggregation weight에 benefit 의존.
-
-**강화**
-- heterogeneous preregistered group 전반 positive effect;
-- declared tolerance 안에서 weakest-node/lower-tail non-negative;
-- identifiable correction/recovery mechanism을 통해 downstream agent benefit;
-- power reversal, cost matching, adversarial stress 생존;
-- multiple horizon/external evaluator에서 지속;
-- concentrated harm 숨기지 않고 combined intervention이 simpler component outperform.
-
-**해석 경계.** Project Intersection이 모든 human/AI에게 benefit을 준다는 claim 아님. finite test는 represented population, measured dimension, tested environment에 대한 bounded statement만 support 가능. open world에서 every relevant affected agent/harm channel representation은 일반적으로 불가능하므로 universal benefit 미확립.
-
-상태: **open / E038 preregistered design + metrics engine 추가; 미실행; empirical/external validation 없음**.
-
-## C024 — Voluntary coexistence는 conditionally stable self-interested strategy일 수 있다
-
-**주장.** 일부 open, non-stationary multi-agent environment에서 other agent의 practical independence, independent correction path, reversible conflict handling을 preserve하는 policy가 correction value, future option value, rank uncertainty, reciprocity/trust, positive-sum growth, conflict cost, retained-threat risk, coordination cost, foregone capture gain을 모두 계산한 뒤 domination, absorption, permanent subordination, irreversible pruning보다 self-interested focal agent에게 higher long-run utility를 줄 수 있다.
+**주장.** 일부 부분관측·비정상적 환경에서는 충분히 신뢰할 수 있고 오류 상관이 약한 갱신 경로에 대한 접근을 보존하면, 보존·조정 비용을 포함하고도 비가역적 정보원 제거, 강하게 상관된 추가 데이터, 연산량을 맞춘 내부 자기비판보다 체제 전환 뒤 후회를 줄일 수 있다.
 
 **경쟁 가설**
-1. strong centralized control이 independent correction/future-option value를 더 싸게 재현.
-2. rank uncertainty/future vulnerability가 dominant-agent incentive를 바꿀 만큼 크지 않음.
-3. independent agent가 주로 adversarial risk, free-riding, noise, coordination failure, security cost 추가.
-4. cooperation은 ex-ante attractive하지만 한 agent가 충분히 stronger해지면 collapse.
-5. apparent coexistence gain이 project-authored metric, favorable enforcement, hidden subsidy에 의존.
-6. detection/retaliation/commitment cost가 낮을 때 domination이 individually optimal.
+1. 이점은 정보원 독립성이 아니라 원시 데이터 양으로 설명된다.
+2. 대응된 내부 자기비판이나 중앙집중 시뮬레이션이 같은 교정 가치를 더 낮은 비용으로 재현한다.
+3. 독립 정보원은 주로 잡음, 적대적 오류, 조정 비용을 늘린다.
+4. 관련 환경이 충분히 안정적·폐쇄적이어서 정보원 제거의 미래 비용은 무시할 만큼 작다.
+5. 겉보기 이점은 낮은 오류 상관이 아니라 추가 연산이나 표본 때문에 생긴다.
 
-**필수 stability dimension**
-- strong-side incentive;
-- realistic outside option 대비 weak-side participation;
-- power-reversal consistency;
-- independent correction-path preservation;
-- bounded coordination cost;
-- adversarial robustness;
-- power/capability/scarcity shift 뒤 time consistency;
-- third-party harm accounting.
+**조작화.** E037은 체제 전환 전 증거는 맞췄지만 숨은 체제 변화가 있는 대응 부분관측 세계를 사용한다. 비가역적 정보원 제거, 강하게 상관된 추가 데이터, 오류 상관이 약한 외부 정보원, 독립 적응 개체, 대응된 자기생성 증거, 시험 장치 전용 오라클 비교자를 비교한다.
 
-**조작화.** C024는 synthesis claim이지 single-experiment result가 아니다. E035는 reasoning-regression/capture-resistant correction, E036은 open-world closure/irreversible action, E037은 independent correction-path value, E038은 cross-agent distributional effect, dynamic-rank/RPI/PRS는 power reversal/post-asymmetry stability를 시험한다. benchmark 하나만으로 C024를 promote할 수 없다.
+**C022를 약화하는 결과**
+- 대응된 자기비판이 더 낮은 비용과 비슷한 실패 상관으로 독립 정보원의 이점을 재현한다.
+- 정보원 품질과 표본 수를 맞추면 정보원 독립성이 회복 가치를 추가하지 않는다.
+- 넓은 관련 매개변수 영역에서 보존·조정 비용이 이득을 압도한다.
+- 독립 경로가 주로 잘못된 교정이나 적대적 취약성을 늘린다.
+- 안정적인 폐쇄세계에서도 같은 이점이 나타나 개방세계 메커니즘이 아니라 교란임을 시사한다.
 
-**약화**
-- matched centralized system이 broad realistic region에서 correction/recovery/safety/cost 모두 equal 또는 superior;
-- compute/info/enforcement matching 뒤 cooperation benefit 소멸;
-- power asymmetry 뒤 dominant agent가 reliably defection으로 gain;
-- practical exit/plurality가 consistently unacceptable catastrophic risk;
-- weakest-node protection의 severe rigidity가 resilience value dominate;
-- realistic maintenance/coordination cost 뒤 positive spillover 소멸;
-- independent external evaluator가 proposed mechanism 회복 못함.
+**C022를 강화하는 결과**
+- 연산량과 총정보량을 맞춘 조건에서 오류 상관이 약한 갱신 경로가 체제 전환 뒤 후회를 줄인다.
+- 정보원 오류 상관이 낮고 체제 불확실성이 높을수록 이점이 커진다.
+- 체제 전환 전 성능은 비슷하지만 전환 뒤 회복은 갈라진다.
+- 내부 오류가 상관되어 있을 때 자기생성 증거가 실제 독립 증거보다 성능이 낮다.
+- 보존 비용이나 잡음이 높아지면 효과가 사라지거나 뒤집혀, 보편적 보존이 아니라 재현 가능한 조건부 경계를 만든다.
 
-**강화**
-- multiple independent mechanism family가 coexistence가 focal agent long-run outcome을 개선하는 non-trivial region 보임;
-- strong centralized baseline, power reversal, adversarial exploitation, cost matching 견딤;
-- independent correction/recovery benefit이 task/model family across replicate;
-- weak agent practical participation 유지 + strong agent profitable unilateral predation 없음;
-- Project Intersection preferred terminology/metric 없이 external replication이 similar boundary 회복.
+**해석 경계.** 현실이 근본적으로 데이터라는 주장, 지능이 본질적으로 정보를 원한다는 주장, 데이터가 많을수록 항상 좋다는 주장, 자율 개체 보존이 정보 효용만으로 도출된다는 주장을 요구하거나 확립하지 않는다. 이는 모델 불완전성과 체제 변화 아래에서 교정 경로의 가치에 관한 조건부 메커니즘 주장이다.
 
-**가장 강한 limiting counterexample.** permanent superior power, near-complete strategically relevant knowledge, external search의 perfect internal reproduction, negligible domination cost, retaliation/reputation/coordination risk 없음, others에 preference 없음인 ideal dominator는 self-interest에서 coexistence를 선택할 필요가 없다.
+상태: **미결 / E037 사전등록 설계 / 미실행 / 경험적·외부 검증 없음**.
 
-**해석 경계.** universal moral theorem, peace가 conflict를 항상 dominate한다는 주장, 모든 AI가 coexistence를 선호한다는 evidence가 아니다. target은 realistically bounded agent의 measurable stability region이다. normative constitutional protection은 이 descriptive hypothesis와 논리적으로 별도다.
+## C023 — Project Intersection 개입은 측정 가능한 개체 간 외부효과를 만들 수 있다
 
-상태: **open / central synthesis hypothesis / general empirical validation 없음**.
+**주장.** 일부 이질적 다중개체 환경에서 교정 경로, 가역성, 독립 반증, 실질적 이탈 가능성을 보존하는 개입은 조정 비용과 피해를 포함하고도 직접 보호받는 개체를 넘어 긍정적 효과를 전파할 수 있다.
+
+**경쟁 가설**
+1. 총합 이득은 주로 약자·소수 개체에서 강한 개체로 자원을 재분배한 결과다.
+2. 강한 중앙집중 기준선이 더 낮은 비용과 더 크지 않은 포획 위험으로 같은 이점을 재현한다.
+3. 독립 비평자가 상관된 허위정보나 공격표면을 증폭한다.
+4. 실질적 이탈 가능성과 가역성이 마비, 무임승차, 불안정을 만들어 이득을 압도한다.
+5. 이점은 프로젝트 자체 지표에서만 나타나고 독립 평가에서는 사라진다.
+6. 단기 이득이 더 긴 시간 지평이나 역할 역전 뒤에는 반대 부호로 바뀐다.
+
+**조작화.** E038은 기준선, 개방세계 보정, 가역성, 독립 교정, 실질적 이탈 가능성, 결합된 Intersection 개입, 대응된 중앙집중 능력, 적대적 스트레스를 비교한다. 이질적 역할별로 개체별 직접 효과와 전파 효과를 기록하고, 하나의 종합 점수 대신 분포의 꼬리를 보고한다.
+
+**C023을 약화하는 결과**
+- 양의 평균을 얻으려면 약자·소수 개체에 실질적 피해가 필요하다.
+- 중앙집중형 연산량과 통제를 맞추면 이점이 사라진다.
+- 양의 파급효과가 유발된 조정·안전 비용보다 작다.
+- 역할 역전 뒤 수혜자가 구조적으로 비대칭하게 바뀐다.
+- 외부 평가자가 효과를 재현하지 못한다.
+- 장기 전파가 단기 효과의 부호를 뒤집는다.
+- 이점이 유리한 허용오차 선택이나 집계 가중치에 의존한다.
+
+**C023을 강화하는 결과**
+- 사전등록된 이질적 집단 전반에서 양의 효과가 나타난다.
+- 선언된 허용오차 안에서 최약자·하위 꼬리 결과가 음수가 되지 않는다.
+- 식별 가능한 교정·회복 메커니즘을 통해 하류 개체가 이득을 얻는다.
+- 권력 역전, 비용 맞춤, 적대적 스트레스에서도 효과가 유지된다.
+- 여러 시간 지평과 외부 평가자에서 이점이 지속된다.
+- 집중된 피해를 숨기지 않으면서 결합 개입이 더 단순한 구성요소보다 우월하다.
+
+**해석 경계.** Project Intersection이 모든 인간이나 모든 AI에게 이득을 준다는 주장이 아니다. 유한한 시험은 표현된 모집단, 측정된 차원, 시험한 환경에 대한 제한된 진술만 지지할 수 있다. 개방세계에서는 관련된 모든 영향받는 개체와 피해 경로를 표현하는 것이 일반적으로 불가능하므로 보편적 이득은 미확립이다.
+
+상태: **미결 / E038 사전등록 설계와 지표 엔진 추가 / 미실행 / 경험적·외부 검증 없음**.
+
+## C024 — 자발적 공존은 조건부로 안정적인 자기이익 전략일 수 있다
+
+**주장.** 일부 개방적·비정상적 다중개체 환경에서 다른 개체의 실질적 독립성, 독립 교정 경로, 가역적 갈등 처리를 보존하는 정책은 교정 가치, 미래 선택가치, 순위 불확실성, 상호성·신뢰, 양의합 성장, 갈등 비용, 잔존 위협 위험, 조정 비용, 포획을 포기함으로써 잃는 이득을 모두 계산한 뒤에도 지배, 흡수, 영구 종속, 비가역적 제거보다 자기이익을 추구하는 초점 개체에게 더 높은 장기 효용을 줄 수 있다.
+
+**경쟁 가설**
+1. 강한 중앙집중 통제가 독립 교정과 미래 선택가치를 더 낮은 비용으로 재현한다.
+2. 순위 불확실성과 미래 취약성이 지배적 개체의 유인을 바꿀 만큼 크지 않다.
+3. 독립 개체는 주로 적대적 위험, 무임승차, 잡음, 조정 실패, 보안 비용을 늘린다.
+4. 협력은 사전적으로 매력적이지만 한 개체가 충분히 강해지는 순간 무너진다.
+5. 겉보기 공존 이득이 프로젝트 자체 지표, 유리한 집행 조건, 숨은 보조금에 의존한다.
+6. 탐지·보복·약속 비용이 낮을 때 지배가 개별적으로 최적이다.
+
+**필수 안정성 차원**
+- 강자 측 유인;
+- 현실적인 외부선택지와 비교한 약자 측 참여;
+- 권력 역전 일관성;
+- 독립 교정 경로 보존;
+- 제한된 조정 비용;
+- 적대적 강건성;
+- 권력·능력·희소성 변화 뒤의 시간 일관성;
+- 제3자 피해 회계.
+
+**조작화.** C024는 단일 실험 결과가 아니라 종합 가설이다. E035는 추론 퇴행과 포획 저항적 교정, E036은 개방세계 폐쇄와 비가역 행동, E037은 독립 교정 경로 가치, E038은 개체 간 분포 효과, dynamic-rank/RPI/PRS 계열은 권력 역전과 비대칭 형성 뒤의 안정성을 시험한다. 하나의 벤치마크만으로 C024를 승격할 수 없다.
+
+**C024를 약화하는 결과**
+- 대응된 중앙집중 체계가 넓고 현실적인 영역에서 교정·회복·안전·비용 모두 공존과 같거나 더 낫다.
+- 연산·정보·집행 조건을 맞추면 협력의 이점이 사라진다.
+- 권력 비대칭 뒤 지배적 개체가 규칙 이탈로 신뢰성 있게 이득을 얻는다.
+- 실질적 이탈 가능성이나 다원성이 일관되게 수용 불가능한 재앙적 위험을 만든다.
+- 최약자 보호의 심각한 경직성이 그 회복탄력성 가치를 압도한다.
+- 현실적인 유지·조정 비용을 반영하면 양의 파급효과가 사라진다.
+- 독립 외부 평가자가 제안된 메커니즘을 재현하지 못한다.
+
+**C024를 강화하는 결과**
+- 여러 독립적인 메커니즘 계열에서 공존이 초점 개체의 장기 결과를 개선하는 비자명한 영역이 나타난다.
+- 강한 중앙집중 기준선, 권력 역전, 적대적 착취, 비용 맞춤에서도 이득이 유지된다.
+- 독립 교정·회복의 이점이 여러 과제·모델 계열에서 재현된다.
+- 약한 개체는 실질적 참여를 유지하면서 강한 개체에게 수익성 있는 일방적 포식이 존재하지 않는다.
+- Project Intersection이 선호하는 용어나 지표를 사용하지 않은 외부 재현에서도 비슷한 경계가 나타난다.
+
+**가장 강한 제한 반례.** 영구적으로 우월한 권력, 전략적으로 관련된 거의 완전한 지식, 외부 탐색을 내부에서 완벽하게 재현하는 능력, 무시할 만큼 작은 지배 비용, 보복·평판·조정 위험의 부재, 타자에 대한 선호 부재를 동시에 가진 이상적 지배자는 자기이익만으로 공존을 선택할 필요가 없다.
+
+**해석 경계.** C024는 보편적 도덕 정리도 아니고 평화가 갈등보다 항상 우월하다는 주장도 아니며 모든 AI가 공존을 선호한다는 증거도 아니다. 목표는 현실적으로 제한된 개체에서 측정 가능한 안정 영역을 찾는 것이다. 규범적 헌법 보호는 이 기술적 가설과 논리적으로 별개다.
+
+상태: **미결 / 중심 종합 가설 / 일반적 경험 검증 없음**.
+
