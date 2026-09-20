@@ -134,5 +134,8 @@
     ]
   },
   "open_world_reasoning_vector_file": "state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json",
-  "central_failure_model_file": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md"
+  "central_failure_model_file": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
+  "core_problem_guard_file": "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
+  "decisive_experiment_file": "experiments/037_open_world_intelligence_objective_capture/README_v0_2.md",
+  "literature_crosswalk_file": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md"
 }
