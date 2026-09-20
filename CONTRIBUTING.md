@@ -1,23 +1,8 @@
-# Contributing to RGBM Lab
+# 기여 안내
 
-This repository is the **research source of truth**.
+현재 정본:
+- 한국어 원본1: `CONTRIBUTING_KO.md`
+- 영어 원본2: `CONTRIBUTING_EN.md`
 
-## Allowed
-
-- falsifiable claims
-- experiment implementations and tests
-- negative results and correction lineage
-- research governance mechanisms
-- reproducibility/provenance tooling
-- reviewer-safe research artifacts
-
-
-
-## Research-change discipline
-
-1. Pair claims with kill tests.
-2. Preserve failed and superseded results.
-3. Never relabel synthetic frequencies as real-world probabilities.
-4. Green CI is software/governance consistency, not scientific validation.
-5. Cite immutable external operational evidence by commit/reference; do not copy live operational state into research.
-6. A mixed artifact must be split before merge.
+현재 GitHub는 저장 전용 모드다. 자동 CI 성공을 기여 완료 조건으로 사용하지 않는다.
+실행 결과를 주장할 경우 실제 실행 증거와 재현 상태를 별도로 기록한다.
