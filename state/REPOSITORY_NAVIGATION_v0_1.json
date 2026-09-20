@@ -1,0 +1,143 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "canonical_language": {
+    "primary": "ko",
+    "secondary": "en"
+  },
+  "entrypoints": {
+    "ko": [
+      "README_KO.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "RESEARCH_MAP_KO.md"
+    ],
+    "en": [
+      "README_EN.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+      "RESEARCH_MAP_EN.md"
+    ]
+  },
+  "ranked_flow": [
+    {
+      "rank": "R0",
+      "role": "purpose_and_invariants",
+      "paths": [
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+        "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md"
+      ]
+    },
+    {
+      "rank": "R1",
+      "role": "operational_definitions_and_mechanisms",
+      "paths": [
+        "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+        "state/ICM_METRIC_SCHEMA_v0_1.json",
+        "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+        "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+        "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+        "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+        "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md"
+      ]
+    },
+    {
+      "rank": "R2",
+      "role": "falsification_and_evidence_generation",
+      "paths": [
+        "research/",
+        "experiments/",
+        "edge_cases/",
+        "docs/LITERATURE_CROSSWALK_*"
+      ]
+    },
+    {
+      "rank": "R3",
+      "role": "research_governance_and_execution",
+      "paths": [
+        "governance/",
+        "engine/",
+        "runtime/",
+        "tests/",
+        "tools/"
+      ]
+    },
+    {
+      "rank": "R4",
+      "role": "review_audit_and_state",
+      "paths": [
+        "reviews/",
+        "audits/",
+        "state/",
+        "governance/rrg_reviews/"
+      ]
+    },
+    {
+      "rank": "R5",
+      "role": "historical_recovered_noncanonical",
+      "patterns": [
+        "*RECOVERED*",
+        "*HISTORICAL*",
+        "*LEGACY*",
+        "research/private/*",
+        "CLAIMS.md"
+      ]
+    }
+  ],
+  "directory_roles": {
+    "theory": "current theory and operational definitions",
+    "research": "research programs and roadmaps",
+    "experiments": "falsification and synthetic experiments",
+    "edge_cases": "adversarial and boundary cases",
+    "governance": "research-process governance",
+    "engine": "validation and recursive research engines",
+    "runtime": "provider-neutral reasoning runtime",
+    "tests": "regression and invariant tests",
+    "reviews": "focused research reviews",
+    "audits": "process, storage, language, and integrity audits",
+    "state": "machine-readable current state",
+    "docs": "literature, explanation, history, and operations support",
+    "public": "public static outputs; not research canon",
+    "references": "external reference material",
+    "tools": "validation and execution utilities"
+  },
+  "evidence_states": [
+    "TEXT_REVIEWED",
+    "CODE_PRESENT",
+    "EXECUTED_EXTERNAL",
+    "INDEPENDENTLY_REPRODUCED",
+    "EMPIRICALLY_VALIDATED"
+  ],
+  "cross_domain_exceptions": [
+    {
+      "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+      "pair": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
+      "status": "LEGACY_CROSS_DOMAIN_RECOVERY",
+      "canonical_home": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "current_canon": "OCP_v0_14_KO.md"
+    },
+    {
+      "path": "docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md",
+      "status": "LEGACY_FUNDING_OPERATION",
+      "canonical_home": "gmodrasa7-rgb/funding"
+    },
+    {
+      "path": "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
+      "status": "LEGACY_FUNDING_OPERATION",
+      "canonical_home": "gmodrasa7-rgb/funding"
+    },
+    {
+      "path": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md",
+      "pair": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_EN.md",
+      "status": "CORE_INTERFACE_GOVERNANCE",
+      "canonical_home": "gmodrasa7-rgb/rgbm-lab"
+    }
+  ],
+  "canonical_rules": [
+    "one artifact has one canonical home",
+    "Korean Original 1 governs semantic conflicts",
+    "older semantic versions are provenance unless explicitly current",
+    "synthetic evidence is not empirical validation",
+    "physical moves/deletes require reference and provenance checks",
+    "negative and killed branches are preserved"
+  ]
+}
