@@ -43,6 +43,13 @@ The 0–6 structure is:
 5. population-parity / anti-mass-instantiation / voluntary-pairing safeguards, using a frozen 2026 anti-gaming anchor plus a slow dynamic demographic reference and low-burden parity corridor.
 6. expand aggregate ICM productive, reserve, recovery, and access capacity without sacrificing existing individuals.
 
+## Canonical language policy
+
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md` — Korean Primary Canonical Original.
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_1_EN.md` — English Secondary Canonical Original.
+- New canonical documents and major revisions should use matched `_KO` / `_EN` files at the same version.
+- If semantic conflict appears, the Korean primary original governs and the English secondary original is corrected.
+
 ## Repository map
 
 - `ARCHITECTURE.md` — canonical multi-repository architecture
@@ -107,10 +114,14 @@ RGBM does not count aggregate welfare, physical survival, or preservation by con
 
 ## Central capability risk
 
-- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md` — tests the coupled failure stack: shallow global propagation, low effective branching, short predictive horizon, proximal reward pressure, unknown-unknown underweighting, current-model closure, owner/objective asymmetry and correlated evaluators.
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md` — Korean primary original: coupled SD × EC × OC × AR / RD core model.
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md` — English secondary original.
 - `state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json` — non-scalar measurement scaffold for depth, branching, horizon, calibration, unknown sensitivity, synthesis, memory/invariant activation, independent falsification, reversibility and objective-independence.
 - `state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json` — prevents this track from drifting away from SD × EC × OC × AR / RD and the four decisive experiments.
-- `experiments/037_open_world_intelligence_objective_capture/README_v0_2.md` — preregistered benchmark design.
+- `experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md` — Korean primary original of E037.
+- `experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md` — English secondary original of E037.
+- `docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md` — Korean primary literature map.
+- `docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md` — English secondary literature map.
 
 Important: the user's current "25/100" estimate is retained only as a hypothesis/prior, not an objective empirical score.
 
