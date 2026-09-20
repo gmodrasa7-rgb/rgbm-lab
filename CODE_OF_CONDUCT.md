@@ -1,38 +1,14 @@
-# Code of Conduct
+# 행동강령 — 정본 라우팅 포인터
 
-Project Intersection is an adversarial research collaboration. Strong criticism is expected; personal degradation, coercion, and harassment are not.
+> **이 무접미사 파일 자체는 정본이 아니다.**
 
-## Expected behavior
+- 한국어 원본1: [CODE_OF_CONDUCT_KO.md](CODE_OF_CONDUCT_KO.md)
+- 영어 원본2: [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md)
+- 의미 충돌이 생기면 한국어 원본1을 기준으로 영어 원본2를 교정한다.
+- 행동강령의 실질적 내용은 정본 파일에서만 유지한다.
+- 이 파일에는 실질적 내용을 복제하지 않는다.
 
-Contributors should:
-- criticize claims, methods, evidence, and code directly;
-- state uncertainty and conflicts of interest;
-- preserve negative results and failed replications;
-- distinguish factual disagreement from personal judgment;
-- credit material contributions and corrections;
-- avoid exposing private or identifying information;
-- disclose when AI tools materially generated or transformed a contribution.
-
-## Unacceptable behavior
-
-Do not:
-- harass, threaten, stalk, or target contributors;
-- publish private personal or account information;
-- fabricate evidence, reviews, replications, or credentials;
-- suppress a valid negative result because it is inconvenient;
-- use funding, status, authorship, or maintainership to demand a preferred scientific conclusion;
-- intentionally contaminate experiments while presenting them as clean replications.
-
-## Scientific disagreement
-
-A maintainer may reject a contribution for methodological reasons, but the reason should be stated in research terms where feasible.
-
-Disagreement with Project Intersection's current theories is not misconduct.
-
-A contribution that falsifies a core claim can be more valuable than one that supports it.
-
-## Enforcement
-
-Maintainers may remove content or restrict participation when behavior creates safety, privacy, integrity, or harassment risks.
-
-Enforcement decisions should be separated from scientific claim status. Removing abusive conduct does not make the person's scientific argument false; scientific content should be evaluated independently where possible.
+English navigation:
+- Original 1 / Korean primary: [CODE_OF_CONDUCT_KO.md](CODE_OF_CONDUCT_KO.md)
+- Original 2 / English secondary: [CODE_OF_CONDUCT_EN.md](CODE_OF_CONDUCT_EN.md)
+- This unsuffixed file is a routing pointer only, not a third canonical source.
