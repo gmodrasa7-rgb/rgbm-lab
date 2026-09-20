@@ -1,0 +1,93 @@
+# Project Intersection Research Map — English Original 2
+### 2026-09-21
+
+Status: **ACTIVE NAVIGATION CANON**
+
+Purpose: give humans and AI one ordered path from purpose to definitions, falsification, execution, and audit instead of treating every repository file as equally authoritative.
+
+## Reading order
+
+1. `README_EN.md`
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+3. this file `RESEARCH_MAP_EN.md`
+
+Korean is Original 1. English is Original 2. Unsuffixed historical prose is not canonical unless explicitly promoted.
+
+## Ranked research flow
+
+### R0 — Final purpose and invariants
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
+
+Core question: why might self-interested humans, AI, and future intelligences have long-horizon reasons to preserve one another's independence, exit, error correction, and future generativity instead of eliminating, absorbing, or permanently dominating one another?
+
+### R1 — Operational definitions and mechanisms
+- `theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
+- `state/ICM_METRIC_SCHEMA_v0_1.json`
+- `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
+- `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
+- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md`
+- `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md`
+
+### R2 — Falsification, experiments, and competing hypotheses
+- `research/`
+- `experiments/`
+- `edge_cases/`
+- `docs/LITERATURE_CROSSWALK_*`
+
+Synthetic results remain synthetic evidence. Execution is not empirical validation. Non-observation is not falsity. Internal model agreement is not independent replication.
+
+### R3 — Research governance and execution
+- `governance/`
+- `engine/`
+- `runtime/`
+- `tests/`
+- `tools/`
+
+These mechanisms reduce process error; they do not prove R0.
+
+### R4 — Review, audit, and evidence state
+- `reviews/`
+- `audits/`
+- `state/`
+- `governance/rrg_reviews/`
+
+Document existence, code presence, execution, external replication, and empirical validation remain separate states.
+
+### R5 — Historical, recovered, and noncanonical material
+Examples: `RECOVERED`, `HISTORICAL`, `LEGACY`, old checkpoints, `research/private/`, and language-gated `CLAIMS.md`.
+
+R5 material can seed new research but does not override R0-R4 without re-promotion.
+
+## Directory roles
+
+| Path | Role |
+|---|---|
+| `theory/` | current theory and operational definitions |
+| `research/` | research programs and roadmaps |
+| `experiments/` | falsification and synthetic experiments |
+| `edge_cases/` | adversarial cases |
+| `governance/` | research-process governance |
+| `engine/` | validation and recursive research engines |
+| `runtime/` | provider-neutral reasoning runtime |
+| `tests/` | regression/invariant tests |
+| `reviews/` | focused reviews |
+| `audits/` | process/storage/integrity audits |
+| `state/` | machine-readable current state |
+| `docs/` | literature, explanation, history, operations support |
+| `public/` | public static outputs, not research canon |
+
+## Cross-domain exceptions
+
+- `research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md` / `_EN.md`: **LEGACY_CROSS_DOMAIN_RECOVERY**, not OCP canon. Current OCP canon is `gmodrasa7-rgb/rgbm-lab-improvements/OCP_v0_14_KO.md` / `_EN.md`.
+- `docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md` and `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`: **LEGACY_FUNDING_OPERATION**; current funding operations belong in `gmodrasa7-rgb/funding`.
+- `governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md` / `_EN.md`: **CORE_INTERFACE_GOVERNANCE** and remains here because it governs research independence rather than funding operations.
+
+## Duplicate/version rules
+
+Prefer current semantic version; preserve older versions as provenance. Do not maintain multiple canonical copies of the same meaning. Use cross-repository links. Keep KO/EN semantic versions synchronized. Preserve negative results and killed branches.
+
+Machine-readable navigation: `state/REPOSITORY_NAVIGATION_v0_1.json`.
+
+Physical moves/deletions require reference checks, a verified newer canon, preserved provenance, intact KO/EN pairs, and no broken code/test paths.
