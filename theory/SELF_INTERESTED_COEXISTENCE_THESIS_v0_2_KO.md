@@ -34,7 +34,7 @@
 
 1. **비중복 정보** — 다른 증거·모델·오류발견. 핵심은 개체수보다 실질적 독립성(effective independence)이다.
 2. **탐색공간 확장** — 독립개체는 상충 가설을 병렬탐색한다. 흡수·강제수렴은 미래 탐색폭을 줄일 수 있다.
-3. **미래 옵션가치 — 회복된 Deep-Time Anchor Principle(심층시간 앵커 원칙)** — 현재 낮은 측정가치는 비정상·비정상성 환경에서 미래 인과·영감·교정·분기(branch)·관계망(network)·보험가치의 신뢰할 상한이 아니다.
+3. **미래 옵션가치 — 회복된 Deep-Time Anchor Principle(심층시간 앵커 원칙)** — 현재 낮은 측정가치는 비정상성(non-stationary) 환경에서 미래 인과·영감·교정·분기(branch)·관계망(network)·보험가치의 신뢰할 상한이 아니다.
 
    회복된 핵심은 다음과 같다.
    > 현재의 낮은 측정가치는 비정상적·변화하는 환경에서 아직 알려지지 않은 미래의 인과·영감·교정·분기·관계망·보험가치의 신뢰할 상한을 제공하지 않는다.
@@ -114,7 +114,7 @@ ROSI 계열 선행아이디어는 타자의 가능한 상태를 재귀적으로 
 - 동의·피해(consent/harm) 제약
 - 결과 뒤 업데이트
 
-현재는 측정가능한 변수인 실질적 독립성(effective independence), 구조화된 불일치(구조화된 불일치(structured disagreement)), 실질적 이탈(실질적 이탈(practical exit)), 평가자 독립성(평가자 독립성(evaluator independence)), 미사용 현실검사(held-out reality check)로 치환한다.
+현재는 측정가능한 변수인 실질적 독립성(effective independence), 구조화된 불일치(structured disagreement), 실질적 이탈(practical exit), 평가자 독립성(evaluator independence), 분리된 현실검사(held-out reality check)로 치환한다.
 
 이 명칭들은 역사적 용어다. 현재 저장소에서는 이론 브랜드명보다 측정 가능한 메커니즘을 우선한다.
 
@@ -150,8 +150,8 @@ ROSI 계열 선행아이디어는 타자의 가능한 상태를 재귀적으로 
 
 필요한 후보장치:
 - 독립평가자;
-- 분산 veto/appeal;
-- portable 외부선택지(outside option);
+- 분산 거부권·이의제기(veto/appeal);
+- 이동 가능한 외부선택지(portable outside option);
 - 한시적 고영향 권한;
 - 감사 가능한 관리권(stewardship);
 - 재진입·이탈(exit);
@@ -172,21 +172,21 @@ ROSI 계열 선행아이디어는 타자의 가능한 상태를 재귀적으로 
 - 평가자 독립성(evaluator independence);
 - 불일치 후 재선택.
 
-## 9. 경쟁 attractor
+## 9. 경쟁 유인상태(attractor)
 
 공존과 비교할 것:
-hierarchical domination, forced fusion/absorption, 경쟁적 다원주의(competitive pluralism), 시장형 교환(market-style exchange), 연합형 전문화(federated specialization), temporary alliance, isolated separation, 단일문화·단일통제자(monoculture/single-controller).
+위계적 지배(hierarchical domination), 강제 융합·흡수(forced fusion/absorption), 경쟁적 다원주의(competitive pluralism), 시장형 교환(market-style exchange), 연합형 전문화(federated specialization), 한시적 동맹(temporary alliance), 고립·분리(isolated separation), 단일문화·단일통제자(monoculture/single-controller).
 
 목표는 선호사회형태를 방어하는 것이 아니라 경계를 찾는 것이다.
 
-## 10. 강한 KILL 조건
+## 10. 강한 폐기(KILL) 조건
 
 공정한 비용계산 뒤 다음이 반복적으로 확인되면 넓은 논제를 축소/폐기:
 1. 독립개체가 지속적 정보/옵션가치를 추가하지 않음;
 2. 중앙시뮬레이션이 관련 환경에서 더 낮은 비용으로 다양성효과 재현;
 3. 실질적 이탈(practical exit)가 추가 실패탐지에 기여하지 않음;
-4. realistic transition에서 순위불확실성이 안정적 보호유인을 만들지 않음;
-5. 권력집중 뒤 commitment 기관이 반복 포획;
+4. 현실적 전환(realistic transition)에서 순위불확실성이 안정적 보호유인을 만들지 않음;
+5. 권력집중 뒤 약속준수(commitment) 기관이 반복 포획;
 6. 현실적 반복환경에서 협력이 지배/분리에 지속적으로 패배;
 7. 구조화된 불일치(structured disagreement)가 비용통제 뒤 진실탐색(truth-finding)을 악화;
 8. 제3자·희소성 비용이 상호이득을 압도.
@@ -195,18 +195,18 @@ hierarchical domination, forced fusion/absorption, 경쟁적 다원주의(compet
 
 긍정결과가 지지하는 것은 좁은 문장뿐이다:
 
-> **비사소한 일부 환경에서 다른 개체의 독립agency, 실질적 이탈(practical exit), future branches를 보존하는 것이 자기이익 개체에게 도구적으로 유리하고, 명시된 commitment mechanism 아래 안정적일 수 있다.**
+> **비사소한 일부 환경에서 다른 개체의 독립 행위주체성(independent agency), 실질적 이탈(practical exit), 미래 분기(future branches)를 보존하는 것이 자기이익 개체에게 도구적으로 유리하고, 명시된 약속준수 장치(commitment mechanism) 아래 안정적일 수 있다.**
 
 도덕적 진리, 의식, 보편권리, 필연성, 최종 정치헌법을 증명하지 않는다.
 
 ## 12. 즉시 경험프로그램
 
 - C001/E001 — 비중복 정보·옵션가치
-- E018/E021–E023 — 순위불확실성·보험·portability·상관충격
+- E018/E021–E023 — 순위불확실성·보험·이동가능성(portability)·상관충격
 - E025 — 평가자 포획(evaluator capture) 아래 실질적 이탈(practical exit)
-- E026 — 구조화된 불일치(structured disagreement) vs correlated agreement
-- E011 — preference shaping / epistemic capture
-- E009 — hidden third parties
+- E026 — 구조화된 불일치(structured disagreement) 대 상관된 합의(correlated agreement)
+- E011 — 선호형성(preference shaping) / 인식론적 포획(epistemic capture)
+- E009 — 숨은 제3자(hidden third parties)
 - 미래 기존권력자 전환 벤치마크(incumbent-transition benchmark) — 한시적 관리권과 영구통제를 비교
 - 미래 재진입 벤치마크(re-entry benchmark) — 처벌·격리와 교정·복귀를 비교
 
