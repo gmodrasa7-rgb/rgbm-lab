@@ -1,10 +1,10 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "as_of": "2026-09-20",
   "policy": "Korean Original 1 / English Original 2",
   "strict_pair_integrity": true,
   "max_unpaired_markdown": 0,
-  "semantic_parity_verified_pairs": 2,
+  "semantic_parity_verified_pairs": 3,
   "verified_pairs": [
     {
       "ko": "runtime/README_KO.md",
@@ -21,6 +21,14 @@
       "ko_readability": "PASS",
       "structure_and_identifier_parity": "PASS",
       "source_commit": "4093fb48917a2328830f49d6df845f8fac898447"
+    },
+    {
+      "ko": "engine/README_KO.md",
+      "en": "engine/README_EN.md",
+      "result": "PASS",
+      "ko_readability": "PASS",
+      "structure_and_identifier_parity": "PASS",
+      "source_commit": "b2eae2bb7b250f86b95e23510dbf13d626fc5195"
     }
   ],
   "audit_unit": "one KO/EN file pair at a time",
