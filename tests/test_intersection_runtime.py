@@ -150,3 +150,34 @@ def test_runtime_requires_at_least_one_critic():
         assert "at least one independent critic" in str(exc)
     else:
         raise AssertionError("expected no-critic rejection")
+
+
+def test_runtime_rejects_response_role_mismatch():
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+
+    def wrong_role(request, node_id):
+        base = _response(request, node_id)
+        return NodeResponse(
+            node_id=base.node_id,
+            role="judge",
+            conclusion=base.conclusion,
+            claim_type=base.claim_type,
+            strongest_contradiction=base.strongest_contradiction,
+            checked_invariants=base.checked_invariants,
+            hard_blockers=base.hard_blockers,
+            decision=base.decision,
+            confidence=base.confidence,
+            notes=base.notes,
+        )
+
+    critic = FakeNode("c", wrong_role)
+    judge = FakeNode("j", lambda r, n: _response(r, n))
+
+    runtime = IntersectionRuntime(ROOT, generator=gen, critics=(critic,), judge=judge)
+
+    try:
+        runtime.run("역할 바인딩 검증", nonce="role-mismatch")
+    except RuntimeError as exc:
+        assert "node role mismatch" in str(exc)
+    else:
+        raise AssertionError("expected response-role mismatch rejection")
