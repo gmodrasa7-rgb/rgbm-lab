@@ -1,4 +1,4 @@
-# Repository Architecture
+# Repository Architecture — English Original 2
 
 Canonical domains are physically separated:
 
@@ -27,10 +27,31 @@ Cross-domain links are allowed. Duplicate canonical copies are not.
 
 OCP is a separate research project and must not be added to `rgbm-lab/main` as a canonical copy.
 
-## Enforcement
+## Current GitHub role — storage-only mode
 
-Two CI layers exist:
-- `domain-boundary-ci` — fast scope/credential guard on every main push/PR.
-- `research-ci` — full research, falsification, provenance, and reproducibility regression suite.
+As of 2026-09-20, GitHub Actions compute cannot be used as a normal verification mechanism.
+
+GitHub is therefore currently used for:
+- canonical storage
+- version control and provenance
+- preservation of KO Original 1 / EN Original 2
+- experiment preregistration and storage of results/negative results
+- preservation of code and reproduction procedures
+
+GitHub Actions status is not used to approve current canon or decide research validity.
+Actual computation and execution verification occur in an executable environment outside GitHub, and the resulting evidence is written back into the repository.
+
+Detailed rule:
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+
+## Dormant validation specifications
+
+The two workflows are retained as future-recovery validation specifications rather than deleted:
+- `domain-boundary-ci`
+- `research-ci`
+
+Automatic push/PR triggers are removed and they are `workflow_dispatch` only.
+They must not be automatically re-enabled until runner/compute recovery is independently confirmed.
 
 Legacy non-research branches are provenance only. See `docs/LEGACY_BRANCH_POLICY_2026-09-18.md`.
