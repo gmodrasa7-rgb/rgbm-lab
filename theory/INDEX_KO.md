@@ -62,6 +62,17 @@
 
 T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증거·새 가정이 있을 때 분기 생애주기 규칙으로 재승격한다.
 
+## 물리 archive
+
+명시적으로 대체된 구버전 본문은:
+- `archive/superseded/`
+
+에 보존한다.
+기계 판독 버전 상태:
+- `../state/THEORY_VERSION_REGISTRY_v0_1.json`
+
+구 경로는 기존 링크 호환을 위한 포인터만 유지한다.
+
 ## 버전 선택 규칙
 
 1. 같은 family에서 최신 semantic version을 먼저 확인한다.
