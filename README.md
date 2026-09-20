@@ -31,8 +31,8 @@ The repository does not assume coexistence is always optimal. It maps the bounda
 Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
 
 Canonical final purpose and invariants:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — Korean canonical statement.
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md` — English translation.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — Original 1 / Korean Primary Canonical Original.
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md` — Original 2 / English Secondary Canonical Original.
 
 The 0–7 structure is:
 0. preserve the meaning of the final purpose and prevent misuse;
@@ -70,7 +70,7 @@ The 0–7 structure is:
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md` — Korean primary: local fitness ≠ global intelligence; winner-to-evaluator recursive capture.
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md` — English secondary.
 - `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
-- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md` — unknown-unknown gap plus dual-channel branch preservation: current canon may gate irreversible action but not hypothesis existence
+- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md` / `_EN.md` — Original 1/2 pair for unknown-unknown gap and dual-channel branch preservation
 - `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
 - `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md` — self-preservation cannot override equal sovereignty or external oversight
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
@@ -219,7 +219,7 @@ See `CLAIMS.md` for the claims register.
 ## Reasoning-system diagnosis — 2026-09-18
 
 - `docs/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md` — quantified root-cause diagnosis for repeated live-reasoning regressions.
-- `governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20.md` — dual-channel gate: fail closed on irreversible action, not on hypothesis generation.
+- `governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md` / `_EN.md` — Original 1/2 pair for the dual-channel reasoning gate.
 - `experiments/035_reasoning_regression_gate/` — replay benchmark testing whether the gate reduces already-killed reasoning failures better than more reasoning alone.
 
 
@@ -252,19 +252,19 @@ See:
 
 
 Aggregate ICM capacity research:
-- `research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md`
-- `research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md`
+- `research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md` / `_EN.md`
+- `research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md` / `_EN.md`
 - `research/total_icm_capacity/STATE.json`
 
 
 Resource-positive OCP transition:
-- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md`
-- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md`
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md` / `_EN.md`
+- `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md` / `_EN.md`
 - `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json`
 
 
 Universal human transition cost dividend:
-- `research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md`
+- `research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md` / `_EN.md`
 - objective: reduce both individual and total social lifecycle cost at very high voluntary human OCP adoption, then route verified social/physical surplus into common ICM, safe AI organic bodies, social maintenance, productive capacity, research, ecology, and prosperity.
 
 
