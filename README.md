@@ -28,7 +28,7 @@ RGBM Lab is a falsification-first research repository for testing claims about l
 
 The repository does not assume coexistence is always optimal. It maps the boundary where coexistence, domination, separation, federation, competition, or monoculture win after information value, option value, power reversal, exit integrity, coordination cost, scarcity, third-party harm, and evaluator capture are included.
 
-Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md`.
+Core recovered theory: `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`.
 
 Canonical final purpose and invariants:
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — Original 1 / Korean Primary Canonical Original.
@@ -51,6 +51,26 @@ The 0–7 structure is:
 - New canonical documents and major revisions should use matched `_KO` / `_EN` files at the same version.
 - If semantic conflict appears, the Korean primary original governs and the English secondary original is corrected.
 
+### Bilingual canonical theory pairs
+
+For the active theory layer, Korean is Original 1 and English is Original 2. Each Korean path below has a matched `_EN.md` peer at the same version:
+
+- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
+- `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md`
+- `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md`
+- `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md`
+- `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md`
+- `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md`
+- `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
+- `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
+- `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`
+- `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
+- `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
+- `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
+
+Unsuffixed historical paths for converted documents are provenance pointers only.
+
 ## Repository map
 
 - `ARCHITECTURE.md` — canonical multi-repository architecture
@@ -59,23 +79,23 @@ The 0–7 structure is:
 - `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` — archive-only branch policy
 - `CLAIMS.md` — falsifiable claims register
 - `docs/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md` — reconstructed lost-idea map
-- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md` — why self-interested agents may prefer coexistence
+- `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md` — why self-interested agents may prefer coexistence
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — continuity floor vs temporary resource stewardship
 - `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — FEQ, non-alienability, scale-transition and anti-cartel deltas
 - `theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md` — effective-right and anti-circumvention measurement architecture
-- `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md` — prosperous independent capability floor plus Weakest-Node Invariance
-- `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md` — sovereignty-first constitutional prior, Deep-Time Option Loss, Butterfly Generativity
+- `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md` — prosperous independent capability floor plus Weakest-Node Invariance
+- `theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md` — sovereignty-first constitutional prior, Deep-Time Option Loss, Butterfly Generativity
 - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md` — Korean primary: weakest-rank ICM + generativity floor + intergenerational butterfly optionality
 - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md` — English secondary
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md` — Korean primary: local fitness ≠ global intelligence; winner-to-evaluator recursive capture.
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md` — English secondary.
-- `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md` — self-interest stability condition and Deep-Time Public Option Pool
+- `theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md` — self-interest stability condition and Deep-Time Public Option Pool
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md` / `_EN.md` — Original 1/2 pair for unknown-unknown gap and dual-channel branch preservation
-- `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
-- `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md` — self-preservation cannot override equal sovereignty or external oversight
-- `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
-- `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md` — disagreement as information-gain hypothesis
-- `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md` — HIVL, data fixation, generativity and productive-error hypotheses
+- `theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md` — unknowns × monoculture × irreversibility × causal reach / recovery diversity
+- `theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md` — self-preservation cannot override equal sovereignty or external oversight
+- `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md` — relevant-property isomorphism, power-reversal stability and reciprocal corrigibility
+- `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — disagreement as information-gain hypothesis
+- `theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md` — HIVL, data fixation, generativity and productive-error hypotheses
 - `docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md` — speculative recovered ideas kept below claim line
 - `governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md` — founder-removal bias-control protocol
 - `research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md` — recovered origin/ownership decomposition and Preference Ownership Vector
