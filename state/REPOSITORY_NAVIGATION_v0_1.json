@@ -143,7 +143,12 @@
   "sub_indexes": {
     "theory": {
       "ko": "theory/INDEX_KO.md",
-      "en": "theory/INDEX_EN.md"
+      "en": "theory/INDEX_EN.md",
+      "registry": "state/THEORY_VERSION_REGISTRY_v0_1.json",
+      "superseded_archive": {
+        "ko": "theory/archive/superseded/INDEX_KO.md",
+        "en": "theory/archive/superseded/INDEX_EN.md"
+      }
     },
     "experiments": {
       "ko": "experiments/INDEX_KO.md",
