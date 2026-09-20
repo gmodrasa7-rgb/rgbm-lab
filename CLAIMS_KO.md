@@ -39,31 +39,31 @@
 
 상태: **활성 측정 규약 / 경험적 주장으로 TruthScore 승격 불가**.
 
-## C002b — Practical-exit 및 autonomy 변수가 단순 baseline을 넘어 추가 정보를 제공한다
+## C002b — 실질적 이탈 가능성과 자율성 변수는 단순 기준선을 넘어 추가 정보를 제공한다
 
-**주장.** 적어도 일부 non-trivial power-reversal/evaluator 조건에서 explicit practical-exit/autonomy variable은 aggregate-welfare + individual-rationality baseline이 놓치는 failure를 식별한다.
+**주장.** 적어도 일부 비자명한 권력 역전 및 평가자 조건에서는 실질적 이탈 가능성과 자율성을 명시적으로 측정하는 변수가 총복지와 개인 합리성만을 사용하는 기준선이 놓치는 실패를 식별한다.
 
-**경쟁 가설.** individual rationality와 realized harm을 정확히 측정하면 separate practical-exit/autonomy variable은 predictive/classificatory information을 거의 추가하지 않는다.
+**경쟁 가설.** 개인 합리성과 실제 발생한 피해를 정확히 측정한다면, 실질적 이탈 가능성과 자율성을 별도 변수로 추가해도 예측 또는 분류 정보는 거의 늘어나지 않는다.
 
-**현재 증거.** E002/E003은 aggregate-positive outcome이 project classification을 fail하는 내부 사례를 보이지만, broad parameter range에서 practical-exit variable이 robust incremental information을 준다는 것은 확립하지 못했다.
+**현재 증거.** E002/E003은 총합 지표가 긍정적인 결과라도 프로젝트의 분류 기준을 통과하지 못할 수 있는 내부 사례를 보여준다. 그러나 현재 증거만으로는 실질적 이탈 가능성 변수가 넓은 매개변수 범위에서 강건한 추가 정보를 제공한다고 확립할 수 없다.
 
-**약화**
-- nominal permission이 practical-exit measure와 같은 outcome 예측;
-- hand-picked case 밖에서는 practical-exit variable 추가가 분류를 바꾸지 않음;
-- reasonable alternate operationalization이 effect 반전;
-- role reversal이 hidden asymmetry를 드러내지 않음;
-- effect가 preferred equilibrium selection에 의존;
-- independent evaluator가 추가 변수 없이 같은 case를 분류.
+**C002b를 약화하는 결과**
+- 명목상 이탈 허용 여부만으로도 실질적 이탈 가능성 측정치와 같은 결과를 예측한다.
+- 선별된 사례 밖에서는 실질적 이탈 가능성 변수를 추가해도 분류가 바뀌지 않는다.
+- 합리적인 대체 조작화에서 효과의 방향이 뒤집힌다.
+- 역할 역전에서도 숨은 비대칭이 드러나지 않는다.
+- 관찰된 효과가 선호된 균형 선택에 의존한다.
+- 독립 평가자가 추가 변수 없이도 같은 사례를 동일하게 분류한다.
 
-**강화**
-- broad parameter sweep에서 practical-exit variable이 failure detection 개선;
-- role reversal 및 outside-option degradation control을 견딤;
-- independent evaluator가 같은 distinction을 회복;
-- hidden-third-party/evaluator-capture condition에서 simpler baseline이 놓치는 failure 발생.
+**C002b를 강화하는 결과**
+- 넓은 매개변수 탐색에서 실질적 이탈 가능성 변수가 실패 탐지를 개선한다.
+- 역할 역전과 외부선택지 악화 통제를 거쳐도 효과가 유지된다.
+- 독립 평가자가 같은 구분을 재현한다.
+- 숨은 제3자 또는 평가자 포획 조건에서 단순 기준선이 놓치는 실패가 발생한다.
 
-**다음 primary test.** E025 practical-exit × evaluator-capture benchmark.
+**다음 1차 시험.** E025 실질적 이탈 가능성 × 평가자 포획 벤치마크.
 
-상태: **open / project-wide bias audit에서 former C002를 분리; empirical incremental value 미확립**.
+상태: **미결 / 프로젝트 전체 편향 감사에서 기존 C002를 분리함 / 경험적 추가 정보 가치는 미확립**.
 
 ## C003 — 재활성 가능한 연속성이 성급한 제거를 능가할 수 있다
 
