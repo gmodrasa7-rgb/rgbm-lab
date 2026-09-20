@@ -84,6 +84,11 @@
       "id": "K16",
       "name": "Capability–Openness Co-Growth",
       "rule": "Treat capability growth as incomplete progress if depth, branching, horizon, calibration, independent falsification, reversibility awareness, or objective-independence lag materially behind causal reach."
+    },
+    {
+      "id": "K17",
+      "name": "Lowest-Rank Generativity",
+      "rule": "Stress-test major rules with self placed in the lowest-ranked protected role. Low current valuation must not erase ICM, exit, re-entry, or a minimum generativity path through which the individual or later generations can still create future causal difference."
     }
   ],
   "recursive_loop": [
@@ -153,5 +158,13 @@
   "literature_crosswalk": {
     "canonical_ko": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
     "canonical_en": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md"
+  },
+  "final_purpose_invariants": {
+    "canonical_ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+    "canonical_en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md"
+  },
+  "lowest_rank_generativity": {
+    "canonical_ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+    "canonical_en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md"
   }
 }
