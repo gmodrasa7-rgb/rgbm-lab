@@ -107,9 +107,10 @@ RGBM does not count aggregate welfare, physical survival, or preservation by con
 
 ## Central capability risk
 
-- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md` — tests the coupled failure stack: shallow global propagation, low effective branching, short predictive horizon, proximal reward pressure, unknown-unknown underweighting, current-model closure, owner/objective asymmetry and correlated evaluators.
+- `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md` — tests the coupled failure stack: shallow global propagation, low effective branching, short predictive horizon, proximal reward pressure, unknown-unknown underweighting, current-model closure, owner/objective asymmetry and correlated evaluators.
 - `state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json` — non-scalar measurement scaffold for depth, branching, horizon, calibration, unknown sensitivity, synthesis, memory/invariant activation, independent falsification, reversibility and objective-independence.
-- `experiments/037_open_world_intelligence_objective_capture/README.md` — preregistered benchmark design.
+- `state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json` — prevents this track from drifting away from SD × EC × OC × AR / RD and the four decisive experiments.
+- `experiments/037_open_world_intelligence_objective_capture/README_v0_2.md` — preregistered benchmark design.
 
 Important: the user's current "25/100" estimate is retained only as a hypothesis/prior, not an objective empirical score.
 
