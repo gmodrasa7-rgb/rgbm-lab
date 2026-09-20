@@ -12,6 +12,16 @@
 공존이 항상 최적이라고 가정하지 않는다.
 경쟁, 분리, 연합, 지배, 단일화가 이기는 조건도 함께 찾는다.
 
+## 자료실 읽기 순서
+
+전체 파일을 같은 무게로 읽지 않는다.
+
+1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` — 최종 목적·불변조건
+2. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
+3. `state/REPOSITORY_NAVIGATION_v0_1.json` — AI/자동화용 기계 판독 분류
+
+정본 → 운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
+
 ## 연구 원칙
 
 - 한국어 = 원본1 / 연구 통제 언어
@@ -57,6 +67,12 @@ GitHub는 현재:
 - 최하위 평가체 지속·생성성:
   - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md`
   - `theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
+- 자립존속여력(ICM) 운영정의:
+  - `theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md`
+  - `theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
+  - 기계지표: `state/ICM_METRIC_SCHEMA_v0_1.json`
+  - 스트레스 테스트: `research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md`
+  - 외부문헌 교차검증: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md`
 - Local-Fitness Selection Trap:
   - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
   - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
@@ -89,3 +105,24 @@ GitHub는 현재:
 - `README.md` = 한국어 원본1의 편의 진입점
 
 세부 연구 상태는 각 정본 문서와 감사 파일을 우선한다.
+
+
+## 연구자·창시 provenance
+
+이 저장소는 연구 아이디어의 독점권보다 **누가 언제 무엇을 제안·주도·공개했는지 검증 가능한 provenance**를 보존한다.
+
+- 인간 연구 시작자·주도자 공개 식별자: `gmodrasa7-rgb`
+- 창시·기여 기록: `PROVENANCE_KO.md`
+- Authors/Contributors: `AUTHORS.md`
+- 기계 판독 인용정보: `CITATION.cff`
+- 비영리·공익 연구 의도: `PUBLIC_INTEREST_DECLARATION_KO.md`
+
+법적 실명·ORCID는 연구자가 명시적으로 공개 연결하기 전까지 추정하지 않는다. AI 시스템의 실질 기여도 숨기지 않으며 artifact별 기록이 일반 provenance보다 우선한다.
+
+
+## ICM 최초 통합 스트레스 실험
+
+- `experiments/042_icm_integrated_stress/`
+- 최하위 보호개체 + 단일통제자 배신 + 오판제재 + 상관공급실패 + 복구/권력역전/재진입을 한 모델에서 결합한다.
+- hard floor와 weakest-node 판정이 aggregate/scalar 진단보다 우선한다.
+- 결과는 synthetic identification evidence이며 현실 확률추정이 아니다.
