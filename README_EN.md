@@ -110,3 +110,11 @@ No legal name or ORCID is inferred before explicit publication by the researcher
 - literature crosswalk: `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md` / `docs/LITERATURE_CROSSWALK_ICM_2026-09-20_EN.md`
 
 The ICM layer integrates existing sovereignty, non-disposability, weakest-node, power-reversal, deep-time-optionality, and aggregate-capacity work without replacing those canons.
+
+
+## First integrated ICM stress experiment
+
+- `experiments/042_icm_integrated_stress/`
+- combines weakest protected node, controller betrayal, false sanction, correlated provider failure, recovery, power reversal, and re-entry
+- hard floors and weakest-node status dominate aggregate/scalar diagnostics
+- synthetic identification evidence only; no real-world probability inference
