@@ -30,9 +30,9 @@
 - 승진.
 - 조직확장.
 - 선거/지지.
-- 시험·benchmark.
-- attention.
-- 단기 KPI.
+- 시험·벤치마크(benchmark).
+- 관심(attention).
+- 단기 핵심성과지표(KPI).
 - 군사·정치·관료적 생존.
 - 학술성과지표.
 
@@ -57,10 +57,10 @@ LF는:
 - 장기 인과연쇄.
 - 다른 이해당사자.
 - 외부효과.
-- regime shift.
+- 체제전환(regime shift).
 - 미관측 상태.
 - 미래 세대.
-- 전체계 feedback.
+- 전체계 피드백(feedback).
 - 현재 EF 자체의 오류.
 
 를 함께 고려하는 능력.
@@ -77,12 +77,12 @@ GI는 아직 단일 측정값으로 확정하지 않는다.
 - 데이터.
 - 교육.
 - 배포.
-- compute.
+- 연산자원(compute).
 - 정보유통.
 
 을 통해 다음 EF를 바꾸거나 강화할 수 있는 정도.
 
-### 1.5 GF — Generativity Floor / 생성가능성 바닥
+### 1.5 GF — 생성·기여 가능성 바닥(Generativity Floor)
 
 현재 낮은 평가를 받는 개체도 미래에 다른 함수·반례·관계·기술·문화·후속세대를 만들 수 있도록 유지되는 최소 ICM + 탐색·창작·전달 능력.
 
@@ -109,10 +109,10 @@ GI는 아직 단일 측정값으로 확정하지 않는다.
 ## 3. AI 문제와의 구조적 동형성
 
 AI:
-`proxy/reward/evaluator`
+`대리지표(proxy) / 보상(reward) / 평가자(evaluator)`
 → `그 지표에 맞는 추론`
-→ `높은 benchmark/배포`
-→ `더 많은 compute·권한`
+→ `높은 벤치마크(benchmark)/배포`
+→ `더 많은 연산자원(compute)·권한`
 → `같은 평가체계 강화`.
 
 사회경제:
@@ -126,7 +126,7 @@ AI:
 
 > **평가함수가 개체를 선택하고, 선택된 개체가 다시 평가함수를 수정할 힘을 얻는다.**
 
-Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 상위 메커니즘으로 연구한다.
+Project Intersection은 이 피드백(feedback)을 AI와 인간사회 모두에서 같은 상위 메커니즘으로 연구한다.
 
 ## 4. 자본주의와의 관계
 
@@ -138,11 +138,11 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 - 장기 외부효과가 가격에 충분히 반영되지 않음;
 - 미래세대·비시장가치·저현재생산성 개체의 옵션가치가 저평가됨;
 - 자본축적이 다음 시장·정책·정보환경에 영향을 줌;
-- 높은 exit cost와 낮은 ICM이 현재 EF에 대한 복종을 강화함;
+- 높은 이탈비용(exit cost)과 낮은 ICM이 현재 EF에 대한 복종을 강화함;
 
 이 결합이 발생하면 Local-Fitness Selection Trap이 강화될 수 있다는 가설이다.
 
-그러나 경쟁시장·혁신·장기투자·분산소유·규제·공공재·협동조합·비영리·오픈소스 등은 반대방향 correction channel이 될 수 있다.
+그러나 경쟁시장·혁신·장기투자·분산소유·규제·공공재·협동조합·비영리·오픈소스 등은 반대방향 교정경로(correction channel)이 될 수 있다.
 
 따라서 연구대상은 "자본주의 찬반"이 아니라:
 
@@ -162,13 +162,13 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 
 으로 작동하면 자기실현적 저평가가 생긴다.
 
-따라서 ICM + Generativity Floor는 단순 복지비가 아니라:
+따라서 ICM + 생성·기여 가능성 바닥(Generativity Floor)은 단순 복지비가 아니라:
 
 - 사회적 탐색자본.
 - 오류수정 예비력.
 - 미래 옵션 보존.
-- 분산 R&D.
-- regime-shift 회복력.
+- 분산 연구개발(R&D).
+- 체제전환(regime-shift) 회복력.
 
 으로 검증해야 한다.
 
@@ -186,11 +186,11 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 - 다른 개체와의 교집합.
 - 미래 평가함수 자체를 바꿀 반례.
 
-이를 **Intergenerational Search-Space Loss** 후보로 둔다.
+이를 **세대간 탐색공간 손실(Intergenerational Search-Space Loss)** 후보로 둔다.
 
 단, 모든 개체가 반드시 큰 미래가치를 가진다는 뜻은 아니다.
 
-핵심은 현재 EF가 그 미래값을 정확히 0으로 확정할 능력이 없다는 점이다.
+핵심은 **열린세계에서 현재 EF가 제한된 관측과 모델만으로 그 미래값을 정확히 0이라고 확정할 정당한 근거가 없을 수 있다**는 점이다. 다만 관측공간의 완전성과 관련 경로의 부재가 충분히 입증된 폐쇄세계에서는 0에 가까운 판정이 더 강하게 정당화될 수 있다.
 
 ## 7. 시스템 성공조건
 
@@ -199,24 +199,24 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 현실의 선택과 경쟁은 필요할 수 있다.
 
 대신:
-- EF가 여러 실패영역을 가짐.
+- 서로 다른 실패영역을 가진 복수의 평가함수·평가경로가 유지됨.
 - 승자가 EF 전체를 소유하지 못함.
 - 최하위 평가체도 ICM/GF 아래로 추락하지 않음.
 - 실패 후 재진입 가능.
 - 새로운 평가함수·시장·제도·연구경로 생성 가능.
 - 장기 외부효과와 미래 옵션을 일부라도 내부화.
-- 독립 correction channels가 유지.
+- 독립 교정경로(correction channels)가 유지.
 
 해야 한다.
 
 즉:
 
-`competition above floor + protected search below ceiling`.
+`바닥 위 경쟁(competition above floor) + 상한 아래 보호된 탐색(protected search below ceiling)`.
 
 ## 8. 가장 중요한 반례
 
 이 이론이 틀릴 수 있는 조건:
-- 현재 EF가 장기 전체가치와 매우 높은 상관을 가짐.
+- 현재 EF가 **사전등록되고 현재 승자와 독립적으로 평가되는 장기 결과벡터**(예: 예측정확도, 비가역 피해, 복구력, 영향받는 당사자 결과)를 체제전환까지 포함해 반복적으로 잘 예측하며, 복수 독립 기준에서도 그 성능이 유지됨.
 - 낮은 현재평가 개체의 GF 보존이 미래가치·복구·혁신을 거의 늘리지 못함.
 - GF 비용이 다른 개체의 ICM을 지속적으로 파괴.
 - 강한 단일 평가함수가 plural 평가구조보다 regime shift에서 더 잘 수정.
@@ -227,18 +227,18 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 
 ## 9. 핵심 실험방향
 
-1. **Evaluation-Function Shift**
+1. **평가함수 전환(Evaluation-Function Shift)**
    - 같은 개체군을 서로 다른 단기/장기 EF에서 반복선택.
    - 어떤 특성이 누적선택되는지 비교.
 
-2. **Winner-Rewrites-Rule**
-   - 승자에게 다음 round의 EF 수정권을 줄 때와 독립평가 구조를 비교.
+2. **승자 규칙재작성(Winner-Rewrites-Rule)**
+   - 승자에게 다음 회차(round)의 EF 수정권을 줄 때와 독립평가 구조를 비교.
 
-3. **Generativity-Floor Ablation**
-   - 낮은 평가 개체의 ICM/GF를 제거/유지했을 때 regime shift 후 새로운 해법·복구력 차이 측정.
+3. **생성가능성 바닥 제거실험(Generativity-Floor Ablation)**
+   - 낮은 평가 개체의 ICM/GF를 제거/유지했을 때 체제전환(regime shift) 후 새로운 해법·복구력 차이 측정.
 
-4. **Intergenerational Search**
-   - 현재 낮은 평가가 후속세대의 탐색공간과 cross-branch innovation에 미치는 영향 측정.
+4. **세대간 탐색(Intergenerational Search)**
+   - 현재 낮은 평가가 후속세대의 탐색공간과 교차분기 혁신(cross-branch innovation)에 미치는 영향 측정.
 
 ## 10. 최종목표와 연결
 
@@ -246,7 +246,7 @@ Project Intersection은 이 feedback을 AI와 인간사회 모두에서 같은 �
 
 최종목표와의 연결은:
 
-> **어떤 현재 평가함수도 '지금 낮게 평가됨'을 근거로 독립개체의 미래 생성가능성을 영구 제거할 충분한 지식을 가진다고 가정하지 않는다. 동시에 경쟁과 성과차이는 허용하되, 최하위 개체의 ICM·exit·re-entry·Generativity Floor와 독립 correction path를 남겨 현재 평가함수 자체가 미래에 수정될 수 있게 한다.**
+> **어떤 현재 평가함수도 '지금 낮게 평가됨'을 근거로 독립개체의 미래 생성가능성을 영구 제거할 충분한 지식을 가진다고 가정하지 않는다. 동시에 경쟁과 성과차이는 허용하되, 최하위 개체의 ICM·이탈(exit)·재진입(re-entry)·생성·기여 가능성 바닥(Generativity Floor)과 독립 교정경로(correction path)를 남겨 현재 평가함수 자체가 미래에 수정될 수 있게 한다.**
 
 ## 11. 압축
 
