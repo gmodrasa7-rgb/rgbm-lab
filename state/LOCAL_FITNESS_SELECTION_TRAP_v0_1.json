@@ -1,0 +1,13 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-20",
+  "canonical_ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+  "canonical_en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+  "experiment_ko": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+  "experiment_en": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
+  "status": "core hypothesis / unvalidated",
+  "core_loop": "EF -> select high-LF agents/strategies -> resource/power concentration -> EP rises -> winners influence next EF -> alternatives lose ICM/GF -> correction diversity falls -> incumbent EF self-validates",
+  "core_distinction": "Global/System Intelligence != Local Fitness",
+  "capitalism_scope": "Treat capitalism as one possible implementation environment, not the universal cause. Test specific conditions: externality underpricing, capital-to-evaluator power feedback, low exit/ICM, and option-value underrepresentation.",
+  "final_purpose_link": "Preserve ICM + Generativity Floor for lowest-ranked individuals so current valuation errors remain corrigible by future agents and generations."
+}
