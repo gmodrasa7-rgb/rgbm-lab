@@ -119,7 +119,7 @@ R5 내용은 R0~R4로 재승격될 때만 현재 판단에 사용한다.
 
 - `docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md`
 - `docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md`
-  - 상태: **LEGACY_FUNDING_OPERATION**
+  - 상태: **LEGACY_FUNDING_POINTER**
   - 현재 펀딩 운영 정본은 `gmodrasa7-rgb/funding`.
   - 본연구의 과학적 근거로 자동 사용하지 않는다.
 
