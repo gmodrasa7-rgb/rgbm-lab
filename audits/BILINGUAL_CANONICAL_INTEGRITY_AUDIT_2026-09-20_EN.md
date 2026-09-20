@@ -88,24 +88,24 @@ Within the current Project Intersection / RGBM core canonical layer:
 
 The remaining task is not to rewrite history, but to prevent historical artifacts from being mistaken for current canon.
 
+## 6. Storage-wide exhaustive re-audit — current post-repair state
 
-## 6. Storage-wide exhaustive re-audit — 2026-09-20 addendum
+Audited tree HEAD: `5f94ae36e471957254001c183e12071adfc26be6`
 
-Important: the earlier “PASS” applies to the **current core canonical layer**. Under the stricter requirement of “all stored materials without omissions,” the entire default branch was re-counted separately.
+- Total files: **560**
+- Total Markdown: **358**
+- KO-tagged Markdown: **97**
+- EN-tagged Markdown: **97**
+- Broken KO/EN pairs: **0**
+- Unsuffixed Markdown not yet migrated into canonical pairs: **93**
+- English Original 2 normalization: **47 pointer materializations + 1 missing EN recovery**
+- domain-boundary-ci: **SUCCESS** (run 35488420366)
+- research-ci: **SUCCESS** (run 35488420386; all validation stages passed)
 
-- Total files: **434**
-- KO Original 1 paired Markdown: **38**
-- EN Original 2 paired Markdown: **38**
-- Unsuffixed legacy/pointer Markdown with separate KO/EN pairs: **16**
-- Language-neutral machine/data artifacts: **187**
-- Config: **2**
-- Other non-Markdown artifacts: **3**
-- Human-readable unpaired Markdown: **150**
+The exhaustive path-level classification is stored in `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md` / `_EN.md`.
 
-Exhaustive inventory: `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md` / `_EN.md`.
+Verdict:
+- **Core canon and current KO/EN pair integrity: PASS**
+- **Storage-wide prose bilingualization: NOT COMPLETE (93 migration debt)**
 
-Verdict is therefore split:
-- **Current core canonical layer: PASS**
-- **Repository-wide historical/experimental/support prose layer: NOT COMPLETE (150 unpaired Markdown)**
-
-These unpaired documents are not deleted or overwritten merely to make the audit appear to pass; provenance is preserved.
+Historical artifacts are not deleted, fake-translated, or replaced with misleading pointers merely to make the audit appear complete.

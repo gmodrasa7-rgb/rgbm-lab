@@ -88,24 +88,24 @@
 
 남는 과제는 "과거 역사자료의 번역"이 아니라, 과거자료가 현재정본으로 오인되지 않도록 상태를 계속 유지하는 것이다.
 
+## 6. 저장소 전체 전수 재검수 — 복구 후 최신 상태
 
-## 6. 저장소 전체 전수 재검수 — 2026-09-20 추가
+감사 기준 HEAD: `5f94ae36e471957254001c183e12071adfc26be6`
 
-주의: 위의 “통과”는 **현재 핵심 정본층**에 대한 판정이다. 사용자의 “모든 저장자료 누락없이” 기준으로 기본 브랜치 전체를 다시 계수한 결과는 별도다.
+- 전체 파일: **560**
+- 전체 Markdown: **358**
+- KO-tagged Markdown: **97**
+- EN-tagged Markdown: **97**
+- KO/EN broken pair: **0**
+- 아직 정본쌍으로 마이그레이션되지 않은 무접미사 Markdown: **93**
+- 영문 원본2 정규화: **47개 pointer 전문화 + 1개 누락 EN 복구**
+- domain-boundary-ci: **SUCCESS** (run 35488420366)
+- research-ci: **SUCCESS** (run 35488420386; 전체 검증 단계 통과)
 
-- 전체 파일: **434**
-- KO 원본1 paired Markdown: **38**
-- EN 원본2 paired Markdown: **38**
-- 대응 KO/EN 쌍이 별도 존재하는 unsuffixed legacy/pointer Markdown: **16**
-- 언어중립 machine/data artifact: **187**
-- config: **2**
-- 기타 비-Markdown artifact: **3**
-- 사람이 읽는 Markdown 미쌍: **150**
+전수 경로와 현재 분류는 `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md` / `_EN.md`에 기록한다.
 
-전수목록: `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md` / `_EN.md`.
+판정:
+- **핵심 정본층 및 현재 KO/EN 쌍 무결성: PASS**
+- **저장소 전체 prose 이중언어화: NOT COMPLETE (93 migration debt)**
 
-따라서 판정은 다음처럼 분리한다.
-- **현재 핵심 정본층: PASS**
-- **저장소 전체 역사·실험·지원 prose 층: NOT COMPLETE (150 unpaired Markdown)**
-
-이 미쌍 문서를 삭제하거나 기존 provenance를 덮어써서 통과로 보이게 하지 않는다.
+과거 자료를 삭제하거나 가짜 번역·포인터로 완료를 위장하지 않는다.
