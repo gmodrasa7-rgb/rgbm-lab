@@ -1,62 +1,62 @@
-# Intersection Reasoning Runtime v0.2
+# Intersection 추론 런타임 v0.2
 
 날짜: 2026-09-18  
-상태: **minimal executable orchestrator / provider-neutral / model credential 미포함**
+상태: **최소 실행형 오케스트레이터 / 제공자 중립 / 모델 인증정보 미포함**
 
 ## 목표
 
-Project Intersection의 research state, invariant, provenance, promotion logic을 어떤 단일 AI model 밖으로 이동한다.
+Project Intersection의 연구 상태, 불변조건, 출처 추적 정보, 승격 판단 로직을 어느 하나의 AI 모델 밖으로 이동한다.
 
-model은 replaceable reasoning node가 된다.
+모델은 교체 가능한 추론 노드가 된다.
 
-runtime이 다음 sequence를 소유한다.
+런타임이 다음 순서를 소유한다.
 
-`natural-language query
- -> Live Reasoning Packet
- -> canonical retrieval
- -> generator
- -> independent critics
- -> judge proposal
- -> deterministic hard gate
- -> logged result`
+`자연어 질의
+ -> 실시간 추론 패킷
+ -> 정본 검색
+ -> 생성기
+ -> 독립 비평가
+ -> 판정 제안
+ -> 결정론적 하드 게이트
+ -> 기록된 결과`
 
-judge는 **final authority가 아니다**.
-deterministic hard gate는 proposed KEEP/MODIFY decision을 HOLD로 demote할 수 있다.
+판정기는 **최종 권한자가 아니다**.
+결정론적 하드 게이트는 KEEP/MODIFY 승격 제안을 HOLD로 강등할 수 있다.
 
-## Provider-neutral인 이유
+## 제공자 중립인 이유
 
-runtime에는 OpenAI-, Anthropic-, Google-specific SDK가 없다.
+런타임에는 OpenAI, Anthropic, Google에 종속된 SDK가 없다.
 
-각 external node는 단순히:
-1. stdin에서 JSON request 하나를 받고;
-2. stdout으로 JSON response 하나를 반환하는 command다.
+각 외부 노드는 단순히 다음을 수행하는 명령이다.
+1. 표준 입력(stdin)으로 JSON 요청 하나를 받는다.
+2. 표준 출력(stdout)으로 JSON 응답 하나를 반환한다.
 
-따라서 core orchestration logic을 바꾸지 않고 OpenAI, Claude, Gemini, local model, future model을 연결할 수 있다.
+따라서 핵심 오케스트레이션 로직을 바꾸지 않고 OpenAI, Claude, Gemini, 로컬 모델, 미래 모델을 연결할 수 있다.
 
-## Node role
+## 노드 역할
 
-- **Generator** — strongest bounded claim을 구성하고 strongest contradiction을 반드시 명시.
-- **Critic(s)** — generator를 독립 공격. critic은 generator는 보지만 서로를 보지 않음.
-- **Judge** — disagreement를 synthesize하고 KEEP/MODIFY/HOLD/KILL 제안.
-- **Hard Gate** — deterministic code; 12 invariant와 canonical hard blocker 전부 검사.
+- **생성기(Generator)** — 가장 강하면서도 범위가 제한된 주장을 구성하고, 그 주장에 대한 가장 강한 반례를 반드시 명시한다.
+- **비평가(Critic)** — 생성기의 주장을 서로 독립적으로 공격한다. 각 비평가는 생성기의 출력은 보지만 다른 비평가의 출력은 보지 않는다.
+- **판정기(Judge)** — 불일치를 종합하고 KEEP/MODIFY/HOLD/KILL 중 하나를 제안한다.
+- **하드 게이트(Hard Gate)** — 결정론적 코드로 12개 불변조건과 정본의 모든 하드 블로커를 검사한다.
 
-최소 하나의 critic이 필수다.
-모든 node ID는 서로 달라야 한다.
+최소 하나의 비평가가 필수다.
+모든 노드 ID는 서로 달라야 한다.
 
-## Fail-closed property
+## 실패 시 폐쇄 특성
 
-다음이면 runtime이 promotion을 HOLD로 demote한다.
-- judge가 12 canonical invariant 전부를 검사하지 않음;
-- judge가 canonical blocker field를 누락;
-- canonical hard blocker 중 하나라도 active;
-- strongest contradiction이 비어 있음.
+다음 조건에서는 런타임이 승격 결과를 HOLD로 강등한다.
+- 판정기가 정본의 12개 불변조건을 모두 검사하지 않은 경우
+- 판정기가 정본 블로커 필드를 누락한 경우
+- 정본의 하드 블로커 중 하나라도 활성 상태인 경우
+- 가장 강한 반례가 비어 있는 경우
 
-이것이 resulting claim의 truth를 증명하지 않는다.
-알려진 silent regression 경로 여러 개를 제거한다.
+이 검사는 최종 주장이 참임을 증명하지 않는다.
+다만 알려진 여러 무음 회귀 경로를 제거한다.
 
-## Natural-language entrypoint
+## 자연어 진입점
 
-model-node command가 연결되면:
+모델 노드 명령이 연결되면 다음처럼 실행할 수 있다.
 
 ```bash
 python tools/run_intersection.py "지능체 주권과 모름의 역설을 반증해봐" \
@@ -66,74 +66,74 @@ python tools/run_intersection.py "지능체 주권과 모름의 역설을 반증
   --judge "YOUR_JUDGE_COMMAND"
 ```
 
-user-facing goal은 결국 이러한 command detail도 simple front end 뒤로 숨기는 것이다. v0.1은 먼저 runtime contract를 확립한다.
+최종 사용자 목표는 이런 명령 세부사항조차 단순한 프런트엔드 뒤로 숨기는 것이다. v0.1은 먼저 런타임 계약을 확립한다.
 
-## 현재 limitation
+## 현재 한계
 
-이 repository에는 external model credential이 저장되어 있지 않다.
+이 저장소에는 외부 모델 인증정보가 저장되어 있지 않다.
 
-따라서 v0.1은:
-- canonical context를 deterministically build;
-- connected command node를 orchestrate;
-- hard gate enforce;
-- run log;
-- fake independent node를 사용한 full CI test 수행;
+따라서 v0.1은 다음을 수행할 수 있다.
+- 정본 문맥을 결정론적으로 구성
+- 연결된 명령형 노드를 오케스트레이션
+- 하드 게이트 적용
+- 실행 기록 저장
+- 가짜 독립 노드를 사용한 전체 CI 테스트 수행
 
-할 수 있지만 provider adapter와 authorized credential이 연결되기 전에는 paid external model을 호출할 수 없다.
+하지만 제공자 어댑터와 승인된 인증정보가 연결되기 전에는 유료 외부 모델을 호출할 수 없다.
 
-이 separation은 의도적이다. research authority는 어느 한 provider에 의존하지 않는다.
+이 분리는 의도적이다. 연구 권한이 특정 제공자 하나에 종속되지 않도록 하기 위함이다.
 
-## Open-recursive bootstrap — v0.2
+## 개방형 재귀 부트스트랩 — v0.2
 
-모든 run은 이제 자동으로 다음을 load한다.
+모든 실행은 이제 다음 파일을 자동으로 불러온다.
 - `runtime/OPEN_RECURSIVE_KERNEL_v0_2.json`
 - `runtime/SESSION_BOOTSTRAP_v0_1.md`
 - `state/BRANCH_RESERVOIR_v0_1.json`
 
-runtime은 두 channel을 구분해 보존한다.
+런타임은 서로 다른 두 채널을 구분하여 보존한다.
 
-`Discovery`
-- current canon은 반박될 수 있음;
-- raw idea는 formalization 전에 보존;
-- 최소 하나의 noncanonical branch가 살아남을 수 있음;
-- 하나의 older minority/HOLD/meta-challenge branch를 deterministically resurface.
+`탐색(Discovery)`
+- 현재 정본은 반박될 수 있다.
+- 원시 아이디어는 형식화 전에 보존한다.
+- 최소 하나의 비정본 분기가 살아남을 수 있다.
+- 과거의 소수의견/HOLD/메타 반론 분기 중 하나를 결정론적으로 다시 노출한다.
 
-`Canonical Action`
-- current safeguard가 promotion 및 irreversible action을 계속 gate;
-- unresolved blocker는 promotion을 HOLD로 demote.
+`정본 행동(Canonical Action)`
+- 현재 안전장치는 승격과 비가역적 행동을 계속 제한한다.
+- 미해결 블로커가 있으면 승격 결과를 HOLD로 강등한다.
 
-의도한 reasoning cycle:
+의도한 추론 순환은 다음과 같다.
 
-`PRESERVE_RAW -> DIVERGE -> COMPLETE -> FALSIFY -> CROSS_COMPARE -> PRODUCTIVE_TENSION/SYNTHESIS -> MODEL_REWRITE -> RESURFACE -> REPEAT`.
+`PRESERVE_RAW -> DIVERGE -> COMPLETE -> FALSIFY -> CROSS_COMPARE -> PRODUCTIVE_TENSION/SYNTHESIS -> MODEL_REWRITE -> RESURFACE -> REPEAT`
 
-이는 의도적으로 "branch 최소화" 시스템이 아니다. target은 더 높은 integration yield와 더 나은 out-of-model correction이다.
+이 시스템은 의도적으로 "분기 수 최소화"를 목표로 하지 않는다. 목표는 더 높은 통합 수율과 모델 바깥에서의 더 나은 오류수정이다.
 
-### Mutual-gain audit
+### 상호이익 감사
 
-open-recursive kernel은 각 major proposal에서 묻는다.
-- 누가 benefit을 얻는가;
-- 누가 cost를 부담하는가;
-- burdened party 중 standing, ICM, exit, future option space를 잃는 자가 있는가;
-- surplus가 하나의 controller에 capture되는가;
-- change가 productive capacity와 later-entry opportunity를 확장하는가.
+개방형 재귀 커널은 모든 주요 제안에서 다음을 묻도록 요구한다.
+- 누가 이익을 얻는가
+- 누가 비용을 부담하는가
+- 부담을 지는 당사자 중 지위(standing), ICM, 이탈 가능성, 미래 선택공간을 잃는 존재가 있는가
+- 잉여가 하나의 통제자에게 포획되는가
+- 변화가 생산 역량과 후발 참여 기회를 확장하는가
 
-aggregate benefit은 protected individual floor의 파괴를 보상할 수 없다.
+총편익이 보호된 개별 최저선을 파괴한 것을 상쇄할 수는 없다.
 
-### Durability boundary
+### 지속성 경계
 
-이 runtime은 kernel이 어느 한 model 밖에 존재하고 매번 reload되므로 method를 **Project Intersection run 내부에서** persistent하게 만들 수 있다.
+이 런타임은 커널이 어느 한 모델 바깥에 존재하고 매 실행마다 다시 불러와지므로, 방법론을 **Project Intersection 실행 내부에서** 지속적으로 유지할 수 있다.
 
-provider의 base weight를 변경하지 않으며, 이 runtime 밖의 unrelated chat이 kernel을 자동 load한다고 보장할 수도 없다. durable solution은 repository + runtime auto-load + regression corpus + branch reservoir + account/session bootstrap의 redundant externalization이다.
+하지만 모델 제공자의 기본 가중치를 변경하지 않으며, 이 런타임 밖의 무관한 채팅이 커널을 자동으로 불러온다고 보장할 수도 없다. 지속 가능한 해법은 저장소 + 런타임 자동 로드 + 회귀 코퍼스 + 분기 저장고 + 계정/세션 부트스트랩을 통한 중복 외부화다.
 
-## Capability–Openness 검사
+## 역량–개방성 검사
 
-v0.2는 모든 major run에 다음도 검사하도록 요구한다.
-- global implication depth;
-- paraphrase count가 아닌 effective hypothesis branching;
-- predictive horizon 및 delayed externality;
-- explicit UNRESOLVED / OUTSIDE_MODEL state;
-- 누구의 objective/proxy가 optimize되는가;
-- owner/operator/evaluator conflict 및 unintentional capture;
-- general capability가 openness/correction competence보다 빠르게 증가하는가.
+v0.2는 모든 주요 실행에서 다음 항목도 검사하도록 요구한다.
+- 전역적 함의의 깊이
+- 단순 표현 바꾸기 횟수가 아니라 실질적인 가설 분기 수
+- 예측 시간지평과 지연된 외부효과
+- 명시적인 UNRESOLVED / OUTSIDE_MODEL 상태
+- 누구의 목적함수 또는 대리목표가 최적화되고 있는가
+- 소유자/운영자/평가자 간 이해충돌과 비의도적 포획
+- 일반 역량이 개방성·오류수정 역량보다 더 빠르게 증가하는가
 
-stronger model이 frontier task에서 더 잘 수행한다는 이유만으로 더 safe하거나 open하다고 가정하지 않는다.
+더 강한 모델이 최전선 과제에서 더 잘 수행한다는 이유만으로 더 안전하거나 더 개방적이라고 가정하지 않는다.
