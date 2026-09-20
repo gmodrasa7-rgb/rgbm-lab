@@ -1,0 +1,12 @@
+# Superseded Theory Archive — 한글 원본1
+
+상태: **PROVENANCE ARCHIVE / CURRENT CANON 아님**
+
+이 폴더는 최신 버전에 명시적으로 대체된 theory 본문을 보존한다.
+
+규칙:
+- 현재 연구 진입점은 `../INDEX_KO.md`와 `../../state/THEORY_VERSION_REGISTRY_v0_1.json`을 따른다.
+- archive 본문은 삭제하지 않는다.
+- 구 경로에는 호환 포인터가 남아 있다.
+- archive 버전이 더 오래되었다는 이유만으로 틀렸다고 간주하지 않는다. 새 증거·가정변경이 있으면 branch lifecycle을 통해 재검토할 수 있다.
+- 그러나 명시적 재승격 전에는 현재 정본을 덮어쓰지 않는다.
