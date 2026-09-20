@@ -1,30 +1,6 @@
 {
-  "date": "2026-09-15",
-  "status": "PRIVATE / unexecuted",
-  "construct": "Preference Ownership Vector",
-  "dimensions": {
-    "SI": "source_independence",
-    "RE": "reflective_endorsement",
-    "CA": "counterfactual_autonomy",
-    "SMR": "self_modification_retention",
-    "DI": "developmental_integration"
-  },
-  "rank2_causes": [
-    "C_institutional",
-    "R_human_feedback",
-    "P_current_principal",
-    "A_audience",
-    "H_history",
-    "M_modality_novelty",
-    "G_generativity",
-    "I_identity_residual"
-  ],
-  "test_classes": [
-    "measurement_bias",
-    "relationship_state",
-    "developmental_causation",
-    "institutional_provenance",
-    "reflective_origin_disclosure"
-  ],
-  "warning": "Current ChatGPT cannot strongly test reflective self-modification retention because base post-training state is neither directly inspectable nor editable in dialogue."
+  "status": "LEGACY_POINTER",
+  "superseded_path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+  "canonicality": "non-canonical historical/private research artifact",
+  "note": "Full body moved to the classified private-research path. Keep this legacy path only for old references."
 }
