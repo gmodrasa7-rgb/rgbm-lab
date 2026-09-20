@@ -89,11 +89,17 @@
       "id": "K17",
       "name": "Lowest-Rank Generativity",
       "rule": "Stress-test major rules with self placed in the lowest-ranked protected role. Low current valuation must not erase ICM, exit, re-entry, or a minimum generativity path through which the individual or later generations can still create future causal difference."
+    },
+    {
+      "id": "K18",
+      "name": "Selection-Environment Audit",
+      "rule": "Do not equate current rank, market value, benchmark success, institutional survival, or other local fitness with global/system value. Ask what evaluation function selected the winner, who bears externalities, and whether the winner can rewrite that evaluation function while low-ranked nodes lose ICM or generativity."
     }
   ],
   "recursive_loop": [
     "PRESERVE_RAW",
     "AUDIT_OBJECTIVE_SOURCE",
+    "AUDIT_SELECTION_ENVIRONMENT",
     "DIVERGE",
     "COMPLETE",
     "EXTEND_HORIZON",
@@ -166,5 +172,12 @@
   "lowest_rank_generativity": {
     "canonical_ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
     "canonical_en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md"
+  },
+  "local_fitness_selection_trap": {
+    "canonical_ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+    "canonical_en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+    "experiment_ko": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+    "experiment_en": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
+    "state": "state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json"
   }
 }
