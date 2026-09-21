@@ -1,13 +1,13 @@
 # Master TOC 5단계 복구 작업 계획 — 2026-09-21 — 한글 원본1
 
-상태: ACTIVE / SMALL-BATCH / FAIL-CLOSED
+상태: ACTIVE / PASS3_CORRECTED / PASS4_REOPENED / FAIL-CLOSED
 
 목적: Master TOC의 의미론적 누락을 줄이되, 대규모 일괄수정으로 인한 중단·충돌·잘못된 승격을 피한다.
 
 ## 5단계
 1. 현재 정본·다면색인·coverage·기존 R1~R5 감사와 전체 tree를 읽기 전용으로 대조한다. **완료.**
 2. 기존 GAP A~Z와 다면색인 F0~F16에 환원되지 않는 후보만 1차 선별한다. 새 이론으로 승격하지 않는다. **완료.**
-3. 선별 후보를 실제 artifact 내용과 역대조하여 KEEP / MERGE / HOLD / KILL 판정한다.
+3. 선별 후보를 실제 artifact 내용과 역대조하여 KEEP / MERGE / HOLD / KILL 판정한다. **완료(정정본).**
 4. KEEP/MERGE만 Master TOC·Facet Index·Coverage Matrix에 최소 수정으로 반영하고 한글 원본1→영어 원본2 순서로 동기화한다.
 5. 최종 역감사: 중복, 링크, 버전, 한영 의미보존, 목차→실제 파일 도달성, 미승격 RAW 보존을 검수한다.
 
@@ -66,8 +66,8 @@
 
 판정: PASS 2/5 COMPLETE.
 
-## 단계 3 결과 — 원출처 역대조
-상태: **PASS 3/5 COMPLETE / THREE WITHIN-AXIS RESIDUALS SURVIVE**
+## [STALE CONCURRENT RESULT — SUPERSEDED] 단계 3 결과 — 원출처 역대조
+상태: **STALE — PASS 2 FINAL SHORTLIST 불일치로 비권위**
 
 직접 대조:
 - 역사 hypothesis reservoir ↔ VIS/ACS bias-gradient protocol
@@ -92,8 +92,8 @@
 판정: **PASS 3/5 COMPLETE.**
 
 
-## 단계 4 결과 — 최소 통합
-상태: **PASS 4/5 COMPLETE**
+## [STALE — REVALIDATION REQUIRED] 단계 4 결과 — 최소 통합
+상태: **REOPENED — corrected PASS 3 기준 재검증 필요**
 
 - 새 최상위 GAP 추가: 0.
 - LC-010 / LC-017 / LC-023을 Master TOC v0.2, Facet Index, Coverage Matrix에 기존 축 내부 하위후보로만 연결.
@@ -101,8 +101,8 @@
 - 한국어 원본1을 먼저 수정한 뒤 영어 원본2를 동기화.
 - 기존 Master TOC v0.1, latent reservoir, bottom-up queue는 삭제·덮어쓰기 없이 보존.
 
-## 단계 5 결과 — 최종 역감사
-상태: **PASS 5/5 COMPLETE FOR RECOVERY PASS / MASTER SEMANTIC COMPLETENESS STILL OPEN**
+## [STALE — REVALIDATION REQUIRED] 단계 5 결과 — 최종 역감사
+상태: **REOPENED — PASS 4 재검증 후 다시 수행**
 
 검수결과:
 - 현재 path set: **976**
@@ -117,3 +117,15 @@
 - **5분할 구조 coverage: COMPLETE at current 976-path snapshot**
 - **전체 의미론적 mapping/관계그래프: IN_PROGRESS**
 - 따라서 v0.2를 semantic-coverage complete 또는 연구완성으로 승격하지 않는다.
+
+
+## PASS 3 정정본 — 최종 권위
+- 원인: PASS 2 직후 동시커밋이 중간 shortlist로 PASS 3~5를 선행 기록.
+- 올바른 PASS 2 최종 shortlist: LC-002 / LC-005 / LC-017 / LC-023.
+- MERGE: LC-002, LC-005.
+- KEEP_SUBAXIS + HOLD: LC-017, LC-023.
+- 신규 최상위 GAP/FACET: 0.
+- 기존 동시 PASS 4/5 완료판정은 재개방.
+- 상세: audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_KO.md
+
+판정: PASS 3/5 CORRECTED COMPLETE. PASS 4 PENDING REVALIDATION.
