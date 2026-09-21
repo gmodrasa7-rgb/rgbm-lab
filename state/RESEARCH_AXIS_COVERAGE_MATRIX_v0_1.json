@@ -252,6 +252,24 @@
       "name": "Erased-Counterfactual / Self-Justifying Pruning",
       "status": "P0_EPISTEMIC_CAUSAL_GAP",
       "type": "EPISTEMIC_CAUSAL_MECHANISM_GAP"
+    },
+    {
+      "id": "GAP-X",
+      "name": "Bargaining / Credible Commitment / Outside-Option Dynamics",
+      "status": "P0_INTEGRATION_EXPERIMENT_GAP",
+      "type": "BARGAINING_COMMITMENT_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-Y",
+      "name": "Hidden Information / Hidden Action / Incentive Compatibility",
+      "status": "P0_INFORMATION_ASYMMETRY_MECHANISM_DESIGN_GAP",
+      "type": "MECHANISM_DESIGN_INFORMATION_ASYMMETRY_GAP"
+    },
+    {
+      "id": "GAP-Z",
+      "name": "Coalition Formation / Collusion / Coalition-Proof Stability",
+      "status": "P0_DYNAMICAL_INSTITUTIONAL_GAP",
+      "type": "COALITION_DYNAMICS_GAP"
     }
   ],
   "anti_promotion_rules": [
