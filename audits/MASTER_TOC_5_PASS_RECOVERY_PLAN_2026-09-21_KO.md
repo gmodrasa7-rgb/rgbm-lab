@@ -26,3 +26,33 @@
 - 현재 GAP A~Z는 모두 확정 이론이 아니라 서로 다른 gap type의 후보/통합/측정/실행 부채가 섞여 있으므로 다음 단계에서 신규성·환원가능성을 먼저 공격한다.
 
 판정: PASS 1/5 COMPLETE.
+
+## 단계 2 결과 — 기존 축 환원성 공격
+상태: **PASS 2/5 COMPLETE / NO NEW TOP-LEVEL GAP PROMOTED**
+
+검사대상:
+- 기존 GAP A–Z
+- 다면색인 F0–F16
+- 잠재개념 LC-001~LC-024
+- bottom-up omission queue의 한국어 78개 + 무접미사 134개 disposition
+- graph isolation audit
+
+핵심 판정:
+1. **새 최상위 GAP 승격: 0개.** 현재 LC 후보를 새 알파벳 GAP로 늘릴 정보증분은 확인되지 않았다.
+2. LC 후보 대부분은 기존 §축/GAP/facet/experiment에 환원 가능하므로 MERGE 유지.
+3. 다만 아래 6개는 기존 축의 하위 연구후보로 stage 3 실제 원문 역대조를 유지한다.
+   - LC-005 Productive Affect Signal — F14/§7 내부의 기능적 신호 식별 후보.
+   - LC-010 Declarative–Causal Coupling Failure — F4/F10 내부의 강한 실행실패 후보.
+   - LC-015 Incumbent Release Threshold — GAP-J/X 내부 측정후보.
+   - LC-016 Predation Return Ratio — §1/§9/GAP-X 내부 측정후보.
+   - LC-017 Coexistence Basin — §1/GAP-X/Z 내부 동역학 통합후보.
+   - LC-023 Universal-policy vs Individualized-node Collision — F14/F3 내부 측정혼입 후보.
+4. LC-012는 LC-010의 subtype으로 병합 유지. LC-018 등 다른 metric 후보는 Generative Slack/ICM/기존 축의 operational child로 유지한다.
+5. v0.1에서 GAP A–H는 본문 정의는 있으나 I–Z처럼 heading node가 아니어서 **navigation defect**가 확인됐다. v0.2 상위 색인에서 A–Z를 동일 수준으로 명시한다.
+
+경계:
+- 이 단계는 후보의 참/거짓 판정이 아니다.
+- “기존 축으로 환원됨”은 삭제가 아니라 해당 축에서 provenance와 반례를 보존한다는 뜻이다.
+- stage 3에서는 위 6개 원출처를 실제 내용과 다시 대조해 KEEP / MERGE / HOLD / KILL을 판정한다.
+
+판정: **PASS 2/5 COMPLETE.**
