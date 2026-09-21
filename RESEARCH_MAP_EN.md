@@ -54,6 +54,7 @@ These mechanisms reduce process error; they do not prove R0.
 - `reviews/`
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md`
 - `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md`
+- `reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_EN.md` — disposition audit mapping fourth-pass recovered ideas to existing canon, RAW candidates, or OCP without redundant promotion
 - `audits/`
 - `state/`
 - `governance/rrg_reviews/`
