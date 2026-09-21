@@ -311,5 +311,36 @@ Status: **13 SEMANTIC UNITS REVIEWED / CONTENT-LEVEL FIRST PASS**
 
 The v0.1 relation graph is not rebuilt yet. Verified S01 relations are staged in `state/SEMANTIC_MAPPING_QUEUE_v0_2.json` until enough content-level units are reviewed for a coherent rebuild.
 
+## Phase 1B semantic review — PART 1 / S02 open-world closure and objective-capture family
+
+Status: **9 SEMANTIC UNITS REVIEWED / CUMULATIVE 22**
+
+| Semantic unit | Disposition | Main boundary |
+|---|---|---|
+| AI Open-World Deficit × Objective Capture v0.2 | KEEP | Retain SD/EC/OC/AR/RD interaction family; do not treat the unified function or growth relation as a calibrated law |
+| Epistemic Non-Closure v0.2 | KEEP | Separate discovery/branch existence from irreversible action authority; preservation is not truth |
+| EOA/ECS/ECTS v0.2 | HOLD | Useful observation/type distinctions; FCS causality and distinct-subtype value still require tests |
+| HAC/ETS v0.1 | HISTORICAL | Cause-presupposing terminology; superseded by the cause-neutral EOA/ECS/ECTS v0.2 |
+| Catastrophic Closure v0.1 | HOLD | Unknown×Monoculture×Irreversibility×Reach/Recovery Diversity remains an interaction hypothesis, not a calibrated risk equation |
+| FAEA v0.1 | HOLD | Test whether filter/retrieval/provenance visibility adds failures not already captured by UFER/EISC |
+| Local-Fitness × Evaluator-Recursion v0.1 | KEEP | Evaluator→winner→evaluator-rewrite mechanism is testable; broad historical/economic generalization remains unvalidated |
+| Unknown Paradox/Open Development v0.1 | MODIFY | Preserve as a living synthesis parent; U001–U011 now span multiple descendants and are not one validated theory object |
+| AI Development for Open-World Sovereignty v0.1 | KEEP | Retain as reasoning/scaffold evaluation program; capability growth does not automatically imply openness competence |
+
+### Relations confirmed in S02
+- Unknown Paradox → AI Open-World Objective Capture: upstream self-sealing idea → AI causal model.
+- Unknown Paradox → Epistemic Non-Closure: upstream problem → discovery/action dual-channel architecture.
+- AI Open-World risk → AI Development: risk hypothesis → competence/evaluation program.
+- HAC/ETS v0.1 → EOA/ECS/ECTS v0.2: terminology succession removing a causal presupposition.
+- Catastrophic Closure overlaps the high-reach/irreversibility/correlated-control specialization of Objective Capture but is not merged yet.
+- Local-Fitness evaluator recursion is a structural analog of objective/evaluator capture; social examples are not causal evidence for the AI mechanism.
+- FAEA separates “what is unknown” from “what may be hidden by the agent's own filters.”
+
+### Structural cleanup
+1. `HALLUCINATION_AVERSION...` is preserved as **HISTORICAL terminology provenance**, not deleted.
+2. `UNKNOWN_PARADOX...` is constrained to an upstream synthesis/claim-family parent rather than a replacement for the final-purpose canon.
+3. Theory-index entrypoints for `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY` and `CATASTROPHIC_CLOSURE...` are corrected from unsuffixed pointers to direct KO/EN originals.
+4. Relation graph v0.1 remains unchanged; verified relations continue to stage in the semantic queue.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
