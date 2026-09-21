@@ -438,5 +438,32 @@ The substantive current/recovered theory families under theory/ have now receive
 
 The next batch is **S06 version-lineage cleanup**, not new theory generation. It should resolve root-level old-version ambiguity, archive/pointer consistency, and KO/EN entrypoint reachability before deciding whether the staged relation graph is ready to rebuild.
 
+## Phase 1B semantic review — PART 1 / S06 version lineage, archive, and pointer cleanup
+
+Status: **VERSION-LINEAGE CLEANUP COMPLETE / 18 ROOT KO PATHS CLASSIFIED / +0 NEW SEMANTIC UNITS**
+
+This batch adds no new theory judgment. It prevents older filenames from silently overriding the semantic dispositions established in S01–S05.
+
+### Concrete defect found
+Final Purpose v0.1–v0.6 root compatibility pointers still targeted **v0.7** rather than the current v0.9 canon. All 12 KO/EN pointers were corrected to v0.9.
+
+### Lineage dispositions
+- Final Purpose: v0.9 current; v0.1–v0.6 POINTER; v0.7–v0.8 HISTORICAL/SUPERSEDED BODY.
+- Open-World Objective Capture: v0.2 current; v0.1 POINTER + archived body.
+- CSCOD: v0.2 current; v0.1 HISTORICAL.
+- Dominance Successor: v0.3 current; v0.1/v0.2 HISTORICAL.
+- ELC/GSC: v0.3 current; v0.1/v0.2 HISTORICAL.
+- RECA: v0.2 current; v0.1 HISTORICAL.
+- UFER/UCP: v0.3 current; v0.1/v0.2 HISTORICAL.
+- Theory Index: NAVIGATION/POINTER artifact, not an independent theory unit.
+
+Visible **SUPERSEDED VERSION NOTICE** banners were added to Final Purpose v0.7/v0.8 and the older root bodies in these families for both KO/EN. Bodies were preserved rather than deleted.
+
+### Interpretation boundary
+`SUPERSEDED/HISTORICAL` is not a false/KILL judgment. It means the artifact is not the current family entrypoint. If a legacy body contains a distinct unmatched idea, that residue can be re-reviewed explicitly.
+
+### Relation-graph decision
+The 44 substantive theory units and staged verified relations from S01–S05 are now separated from version ambiguity. The next step can therefore rebuild a **staged core semantic relation graph v0.2**. It must remain explicitly partial: it covers the reviewed core-theory subset, not semantic completeness over all 980 artifacts.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
