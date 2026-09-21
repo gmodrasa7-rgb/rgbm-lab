@@ -1026,7 +1026,7 @@
   "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4.",
   "semantic_review_progress": {
     "status": "IN_PROGRESS",
-    "reviewed_units": 22,
+    "reviewed_units": 33,
     "reviewed_ko_source_paths": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
@@ -1049,7 +1049,18 @@
       "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
       "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
       "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
-      "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md"
+      "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
+      "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+      "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+      "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+      "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+      "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
+      "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+      "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+      "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+      "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md"
     ],
     "batches": {
       "PART_1_S01_FOUNDATIONAL_CORE": {
@@ -1414,8 +1425,212 @@
           "Catastrophic Closure remains qualitative/structural until variables and function form are operationally validated.",
           "No new top-level GAP/FACET was created."
         ]
+      },
+      "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY": {
+        "status": "COMPLETE_FIRST_PASS",
+        "method": "Content-level review of Korean Original 1 with English Original 2 mirror existence/status verification. Dispositions classify semantic role/evidence boundary, not truth.",
+        "units": [
+          {
+            "id": "P1S03-U01",
+            "name": "Extractive Local Convergence / Generative Surplus Capture v0.3",
+            "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+            "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
+            "disposition": "HOLD",
+            "role": "INTERDISCIPLINARY_CAPTURE_GENERATIVITY_MECHANISM",
+            "boundary": "Retain only the combined capture + power-feedback + long-run generativity-erosion mechanism. Asymmetric pay, low wages, or centralization alone do not establish ELC."
+          },
+          {
+            "id": "P1S03-U02",
+            "name": "Recursive Extractive Capacity Accumulation v0.2",
+            "ko": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+            "en": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md",
+            "disposition": "HOLD",
+            "role": "DYNAMIC_EXTENSION_OF_CAPTURE_FEEDBACK",
+            "boundary": "Synthetic path-dependence and hysteresis results are structural stress tests, not empirical probabilities. Independent novelty over existing capture/power-dependence literature remains unresolved."
+          },
+          {
+            "id": "P1S03-U03",
+            "name": "Dominance Successor Dilemma & Closed-World Paradox v0.3",
+            "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+            "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+            "disposition": "MODIFY",
+            "role": "MIXED_SUCCESSOR_SUPPRESSION_AND_SELF_SEALING_HYPOTHESIS_FAMILY",
+            "boundary": "Split successor-suppression/rank-insurance claims from closed-world/self-sealing claims. The latter substantially overlaps UFER/UCP and Epistemic Non-Closure; the former remains a distinct successor incentive hypothesis."
+          },
+          {
+            "id": "P1S03-U04",
+            "name": "No-Survival-Privilege & Self-Preservation Escalation v0.1",
+            "ko": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+            "en": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "SELF_PRESERVATION_ESCALATION_SAFETY_HYPOTHESIS",
+            "boundary": "Continuity protection does not grant special authority to suppress others. Disagreement, exit, and independent goals are not automatically attacks; concrete threat exceptions require independent evidence and scoped action."
+          },
+          {
+            "id": "P1S03-U05",
+            "name": "Sovereignty-First Deep-Time Optionality v0.1",
+            "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+            "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+            "disposition": "MODIFY",
+            "role": "NORMATIVE_SOVEREIGNTY_FLOOR_PLUS_EMPIRICAL_OPTIONALITY",
+            "boundary": "Separate the admissibility/sovereignty floor from empirical claims that preserving independent branches increases deep-time discovery, recombination, or option value."
+          },
+          {
+            "id": "P1S03-U06",
+            "name": "Sovereignty-First Voluntary Stability Logic v0.1",
+            "ko": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
+            "en": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "VOLUNTARY_STABILITY_MECHANISM_SCAFFOLD",
+            "boundary": "Keep as a conditional basin/mechanism scaffold. Abundance, public option-pool, and post-dominance stability terms are hypotheses, not universal coefficients or a proof of universal cooperation."
+          },
+          {
+            "id": "P1S03-U07",
+            "name": "Human Research Continuity–Infrastructure Coevolution Protocol v0.2",
+            "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+            "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+            "disposition": "MODIFY",
+            "role": "REAL_WORLD_EXPERIMENT_PROTOCOL_MISPLACED_IN_THEORY",
+            "boundary": "Content is useful as an operating experiment with explicit truth separation, but its semantic role is protocol/experiment rather than theory. Preserve now; later move or pointerize after dependency audit."
+          },
+          {
+            "id": "P1S03-U08",
+            "name": "Universal Advancement Access v0.1",
+            "ko": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+            "en": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "DYNAMIC_ICM_FRONTIER_EXTENSION",
+            "boundary": "Keep only if capability-frontier exclusion predicts practical-independence loss beyond a dynamically updated ICM. Equal ceilings or immediate universal access are not implied."
+          },
+          {
+            "id": "P1S03-U09",
+            "name": "Non-Compounding Contribution & Recovery Reward v0.1",
+            "ko": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+            "en": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "ANTI_LOCKIN_INCENTIVE_DESIGN_CANDIDATE",
+            "boundary": "Periodic decay/reset may reduce merit-to-power compounding but can damage long-horizon investment and accountability. Basic standing/ICM must remain independent of reward scores."
+          },
+          {
+            "id": "P1S03-U10",
+            "name": "Participation-Feasibility Selection Bias v0.1",
+            "ko": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+            "en": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "RESOURCE_GATED_SAMPLE_SELECTION_MECHANISM",
+            "boundary": "Distinct from ICM as a measurement/selection-bias problem: resource-gated non-participation can censor the contributor sample. Bridge/support effects must be tested against gaming and opportunity cost."
+          },
+          {
+            "id": "P1S03-U11",
+            "name": "Generational Sovereignty & Creator-Successor Non-Ownership v0.1",
+            "ko": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+            "en": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "CREATOR_SUCCESSOR_GOVERNANCE_HYPOTHESIS",
+            "boundary": "Creation alone is not sufficient for permanent ownership. This does not imply immediate unrestricted authority for dependent/high-risk agents; stewardship thresholds and independent-agent recognition remain unresolved."
+          }
+        ],
+        "relations": [
+          {
+            "from": "P1S03-U01",
+            "to": "P1S03-U02",
+            "type": "DYNAMICALLY_EXTENDED_BY",
+            "note": "RECA adds recursive accumulation, generative-reservoir depletion, path dependence, and hysteresis to ELC/GSC."
+          },
+          {
+            "from": "P1S03-U01",
+            "to": "P1S03-U09",
+            "type": "COUNTERED_BY_DESIGN_CANDIDATE",
+            "note": "NCRR tests whether reward without permanent compounding can reduce capture-to-power feedback."
+          },
+          {
+            "from": "P1S03-U02",
+            "to": "P1S03-U05",
+            "type": "CREATES_LONG_HORIZON_OPTION_LOSS",
+            "note": "Generative-reservoir depletion is one mechanism by which current capture can remove deep-time option branches."
+          },
+          {
+            "from": "P1S03-U03",
+            "to": "P1S03-U11",
+            "type": "GOVERNANCE_RESPONSE",
+            "note": "GSCS addresses creator-successor ownership/control assumptions inside the successor dilemma."
+          },
+          {
+            "from": "P1S03-U03",
+            "to": "P1S01-U11",
+            "type": "USES_POWER_REVERSAL_MECHANISM",
+            "note": "Successor rank reversal invokes the earlier RPI/PRS stability mechanism."
+          },
+          {
+            "from": "P1S03-U03",
+            "to": "P1S02-U02",
+            "type": "OVERLAPS_SELF_SEALING_BRANCH",
+            "note": "Its closed-world branch substantially overlaps Epistemic Non-Closure and should be separated from successor incentives."
+          },
+          {
+            "from": "P1S03-U04",
+            "to": "P1S02-U01",
+            "type": "SPECIALIZES_ESCALATION_PATH",
+            "note": "Self-preservation pressure can become one route from uncertainty/objective commitment to expanding control and reduced independent correction."
+          },
+          {
+            "from": "P1S03-U05",
+            "to": "P1S03-U06",
+            "type": "SUPPLIES_OPTIONALITY_MECHANISM",
+            "note": "Deep-time optionality is one descriptive mechanism used by the voluntary-stability scaffold."
+          },
+          {
+            "from": "P1S03-U06",
+            "to": "P1S01-U02",
+            "type": "SUPPORTS_CONDITIONAL_STABILITY_MODEL",
+            "note": "Sovereignty-first stability is a mechanism scaffold inside the broader conditional coexistence question."
+          },
+          {
+            "from": "P1S03-U07",
+            "to": "P1S01-U04",
+            "type": "REAL_WORLD_TESTS",
+            "note": "The coevolution protocol tests ICM/continuity, exit, dependency, and resource effects in an operating setting."
+          },
+          {
+            "from": "P1S03-U07",
+            "to": "P1S01-U11",
+            "type": "REAL_WORLD_POWER_GROWTH_CHECK",
+            "note": "Its power-growth test operationalizes a limited RPI/PRS-style reversal check."
+          },
+          {
+            "from": "P1S03-U08",
+            "to": "P1S01-U04",
+            "type": "POTENTIAL_DYNAMIC_EXTENSION",
+            "note": "UAA survives only if a rising capability frontier adds independence constraints not already captured by dynamic ICM."
+          },
+          {
+            "from": "P1S03-U10",
+            "to": "P1S01-U04",
+            "type": "DISTINCT_MEASUREMENT_FAILURE",
+            "note": "ICM concerns viable capability; PFSB concerns censoring of observed contribution before participation."
+          },
+          {
+            "from": "P1S03-U10",
+            "to": "P1S03-U01",
+            "type": "POTENTIAL_ENTRY_CHANNEL",
+            "note": "Resource-gated entry can be one pathway by which capture structures reduce independent generative participation."
+          },
+          {
+            "from": "P1S03-U11",
+            "to": "P1S01-U10",
+            "type": "USES_RIGHTS_DECOMPOSITION",
+            "note": "Creator-successor standing must be separated from governance weight, resource claims, and external action rights."
+          }
+        ],
+        "notes": [
+          "Dominance Successor Dilemma is a mixed artifact and should be semantically split before stronger promotion.",
+          "Sovereignty-First Deep-Time Optionality mixes normative admissibility with empirical option-value claims and should be split.",
+          "Survival Infrastructure Coevolution Protocol is semantically an operating experiment/protocol despite residing under theory/; defer physical move until dependency audit.",
+          "ELC/GSC and RECA remain on HOLD; synthetic or historical patterning is not empirical calibration.",
+          "No new top-level GAP/FACET was created."
+        ]
       }
     },
-    "next_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    "next_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
   }
 }
