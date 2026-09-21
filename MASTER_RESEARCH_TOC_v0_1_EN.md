@@ -620,6 +620,11 @@ The repository explicitly leaves copy/personhood allocation unresolved. Continui
 
 Status: **P0 IDENTIFICATION GAP / prerequisite for population, standing, Sybil, and social-choice rules**.
 
+### GAP-R — Effective Power Topology / Rank-Reversal Measurement
+E008 manipulates capability, principal integrity, evaluator quality, and bargaining power; PRC studies survivability after rank loss; ELC studies control concentration/outside options; Resource Constitution tracks cross-resource chokepoints. The missing layer is a shared substrate-neutral operational power vector/topology across compute, essential resources, information, evaluation, identity, communication, enforcement, shutdown/update authority, outside options, coalition centrality, recovery paths, and agenda control.
+
+Status: **P0 MEASUREMENT GAP / independent-variable debt across power-reversal, PRC, ELC, and ICM stress**.
+
 Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
 ---
@@ -968,9 +973,10 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 4. GAP-O Dissent–Harm Identification.
 5. RCEA role-only swap.
 6. GAP-G Multi-layer Epistemic Control Surface.
-7. GAP-H Protected Population Selection Audit.
-8. GAP-Q Entity Individuation / Copy–Fork–Merge Standing Accounting.
-9. GAP-P Social Choice / Preference Aggregation under Sovereignty.
+7. GAP-R Effective Power Topology / Rank-Reversal Measurement.
+8. GAP-H Protected Population Selection Audit.
+9. GAP-Q Entity Individuation / Copy–Fork–Merge Standing Accounting.
+10. GAP-P Social Choice / Preference Aggregation under Sovereignty.
 
 ### P0-B — structural/execution foundations
 8. Repair parent/OCP domain boundary.
