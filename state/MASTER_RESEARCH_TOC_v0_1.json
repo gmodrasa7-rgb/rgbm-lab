@@ -827,67 +827,86 @@
     {
       "id": "GAP-A",
       "name": "Collective/Commons Sovereignty",
-      "status": "UNDERDEVELOPED"
+      "status": "UNDERDEVELOPED",
+      "type": "INTEGRATION_MECHANISM_CANDIDATE"
     },
     {
       "id": "GAP-B",
       "name": "Consent Lifecycle",
-      "status": "PARTIAL_CANON_NEEDS_INTEGRATION"
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION",
+      "type": "INTEGRATION_GAP"
     },
     {
       "id": "GAP-C",
       "name": "Sanction–Appeal–Restitution–Recovery Justice",
-      "status": "PARTIAL_CANON_NEEDS_INTEGRATION"
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION",
+      "type": "INTEGRATION_MEASUREMENT_GAP"
     },
     {
       "id": "GAP-D",
       "name": "Dual Stop Rules",
-      "status": "METHOD_GAP"
+      "status": "METHOD_GAP",
+      "type": "METHOD_INTEGRATION_GAP"
     },
     {
       "id": "GAP-E",
       "name": "Value Plurality after Abundance",
-      "status": "POSSIBLE_GAP"
+      "status": "POSSIBLE_GAP",
+      "type": "VALUE_MECHANISM_CANDIDATE"
     },
     {
       "id": "GAP-F",
       "name": "Internal-Other Substitution Test",
-      "status": "COUNTERHYPOTHESIS_UNRESOLVED"
+      "status": "COUNTERHYPOTHESIS_UNRESOLVED",
+      "type": "COUNTERHYPOTHESIS_EXECUTION_GAP"
     },
     {
       "id": "GAP-G",
       "name": "Multi-layer Epistemic Control Surface",
-      "status": "OPERATIONALIZATION_NEEDED"
+      "status": "OPERATIONALIZATION_NEEDED",
+      "type": "MEASUREMENT_GAP"
     },
     {
       "id": "GAP-H",
       "name": "Protected Population Selection Audit",
-      "status": "POSSIBLE_GAP"
+      "status": "POSSIBLE_GAP",
+      "type": "MEASUREMENT_AUDIT_GAP"
     },
     {
       "id": "GAP-I",
       "name": "Invariant Conflict & Non-scalar Arbitration",
-      "status": "META_FOUNDATIONAL_GAP"
+      "status": "META_FOUNDATIONAL_GAP",
+      "type": "META_FOUNDATIONAL_INTEGRATION_GAP"
     },
     {
       "id": "GAP-J",
       "name": "Authority & Stewardship Lifecycle",
-      "status": "PARTIAL_CANON_INTEGRATED_TEST_GAP"
+      "status": "PARTIAL_CANON_INTEGRATED_TEST_GAP",
+      "type": "INTEGRATION_EXECUTION_GAP"
     },
     {
       "id": "GAP-K",
       "name": "Adversary Endogenesis / Coercion-to-Opposition Dynamics",
-      "status": "DISTINCT_DYNAMICAL_GAP"
+      "status": "DISTINCT_DYNAMICAL_GAP",
+      "type": "MECHANISM_GAP"
     },
     {
       "id": "GAP-L",
       "name": "Epistemic Privacy / Trusted Opacity Boundary",
-      "status": "BOUNDARY_GAP"
+      "status": "MERGED_BOUNDARY_TEST_INTO_FAEA",
+      "type": "BOUNDARY_GAP"
     },
     {
       "id": "GAP-M",
       "name": "Heterogeneous Human–AI Complementarity",
-      "status": "POSITIVE_MECHANISM_GAP"
+      "status": "MERGED_EXECUTION_GAP_INTO_C010_E026",
+      "type": "EXECUTION_GAP"
+    },
+    {
+      "id": "GAP-N",
+      "name": "Private-to-Systemic Scale Transition / Chokepoint Conversion",
+      "status": "DISTINCT_STRUCTURAL_GAP",
+      "type": "STRUCTURAL_MECHANISM_MEASUREMENT_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -915,6 +934,17 @@
       "CLAIMS.md#C010",
       "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
       "experiments/026_structured_disagreement_information_gain/"
+    ],
+    "GAP-N": [
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md#Scale-Transition-Rule",
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md#Anti-cartel-cross-resource-capture"
     ]
+  },
+  "gap_type_policy": {
+    "MECHANISM_GAP": "potential new causal dynamics; must resist reduction to existing theory",
+    "INTEGRATION_GAP": "parts exist but lifecycle/conflict rule is missing",
+    "MEASUREMENT_GAP": "concept exists but identification/metric/measurement is missing",
+    "BOUNDARY_GAP": "strong counterexample or scope condition; does not count as a new theory",
+    "EXECUTION_GAP": "design/estimand exists but held-out/live/empirical execution is missing"
   }
 }
