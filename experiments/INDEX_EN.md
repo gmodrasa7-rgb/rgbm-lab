@@ -41,3 +41,5 @@ Experiments are R2 in `RESEARCH_MAP_EN.md`:
 `R0 purpose/invariants → R1 definitions/mechanisms → R2 falsification/experiments → R4 review/evidence state`
 
 Experiments do not automatically validate R0/R1. Failed and negative results remain evidence for theory revision.
+
+- `E043:recursive_extractive_future_dynamics` — RECA future-branch, generative-reservoir and dual-acceleration synthetic stress test

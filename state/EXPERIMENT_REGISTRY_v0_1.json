@@ -336,6 +336,16 @@
       "path": "experiments/vis_acs/",
       "numeric_id_collision": false,
       "reference_rule": "use_uid_or_full_path"
+    },
+    {
+      "uid": "E043:recursive_extractive_future_dynamics",
+      "legacy_numeric_id": "E043",
+      "slug": "recursive_extractive_future_dynamics",
+      "path": "experiments/043_recursive_extractive_future_dynamics/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "NOT_EMPIRICALLY_CALIBRATED"
     }
   ]
 }

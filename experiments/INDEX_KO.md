@@ -41,3 +41,5 @@
 `R0 목적/불변조건 → R1 운영정의/기제 → R2 실험/반증 → R4 검수/증거상태`
 
 실험이 R0/R1을 자동으로 승인하지 않는다. 반대로 실패·negative result도 삭제하지 않고 이론 수정 정보로 보존한다.
+
+- `E043:recursive_extractive_future_dynamics` — RECA 미래분기·생성저수지·AI 이중가속 synthetic stress test

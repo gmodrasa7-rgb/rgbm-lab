@@ -7,3 +7,5 @@ Rules: separate source evidence from project claims, preserve population/time/co
 Parent index: `../INDEX_EN.md`
 
 - `ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_EN.md` — interdisciplinary crosswalk for ELC/GSC
+
+- `RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_EN.md` — RECA crosswalk with cumulative advantage, increasing returns, resource dependence, AI market power and deep uncertainty

@@ -18,7 +18,7 @@ v0.9 is the current entry canon. v0.1-v0.8 are historical/provenance.
 - `EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md` — EOA/ECS/FCS/ECTS current terminology candidate separating observation, mechanism, causal hypothesis, and design principle
 - `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 - `EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md` — ELC/GSC candidate linking asymmetric risk-reward, capture, and control feedback
-- `RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md` — RECA cross-domain feedback where captured surplus is reinvested into future capture capacity
+- `RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md` — RECA cross-domain feedback where captured surplus is reinvested into future capture capacity
 - `ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
 - `LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
 - `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`

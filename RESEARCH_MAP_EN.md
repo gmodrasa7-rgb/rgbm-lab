@@ -19,7 +19,7 @@ Korean is Original 1. English is Original 2. Unsuffixed historical prose is not 
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 - `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md` — ELC/GSC candidate linking generative risk, capture, and power feedback
-- `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md` — RECA upstream feedback converting captured surplus into stronger future capture capacity
+- `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md` — RECA upstream feedback converting captured surplus into stronger future capture capacity
 
 Core question: why might self-interested humans, AI, and future intelligences have long-horizon reasons to preserve one another's independence, exit, error correction, and future generativity instead of eliminating, absorbing, or permanently dominating one another?
 
@@ -126,3 +126,6 @@ All remain HOLD and each has a dedicated adversarial branch BR-008~011.
 
 - `research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md` — ELC mechanism falsification program.
 - `docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_EN.md` — literature boundary crosswalk.
+
+- `experiments/043_recursive_extractive_future_dynamics/` — executed synthetic RECA future-branch stress test.
+- `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md` — deep-uncertainty branch exploration method.

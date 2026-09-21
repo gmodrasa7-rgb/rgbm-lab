@@ -10,3 +10,5 @@
 상위 색인: `../INDEX_KO.md`
 
 - `ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md` — ELC/GSC와 exploration-exploitation, hold-up, monopsony, voice, rent/power-feedback 문헌 교차검토
+
+- `RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md` — RECA와 cumulative advantage, increasing returns, resource dependence, AI market power, deep uncertainty 교차검토

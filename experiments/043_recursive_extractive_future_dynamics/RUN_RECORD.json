@@ -1,0 +1,60 @@
+{
+  "experiment_uid": "E043:recursive_extractive_future_dynamics",
+  "date": "2026-09-21",
+  "execution_environment": "ChatGPT Python analysis runtime",
+  "status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "Not empirically calibrated; no real-world probabilities.",
+  "seeds": {
+    "baseline": 20260921,
+    "ai_acceleration": 20260922
+  },
+  "ensemble_runs": {
+    "baseline": 20000,
+    "ai_acceleration": 20000
+  },
+  "horizon_steps": {
+    "ensemble": 120,
+    "reservoir_scenarios": 140
+  },
+  "model_versions": [
+    "RECA v0.2 draft",
+    "ELC v0.3"
+  ],
+  "key_outputs": {
+    "baseline_regime_share": {
+      "open_growth": 0.575,
+      "centralized_growth": 0.263,
+      "mixed": 0.15,
+      "overshoot_collapse": 0.008,
+      "extractive_lockin": 0.004
+    },
+    "ai_regime_share": {
+      "centralized_growth": 0.538,
+      "open_growth": 0.226,
+      "mixed": 0.19,
+      "overshoot_collapse": 0.031,
+      "extractive_lockin": 0.016
+    },
+    "reservoir_scenarios": {
+      "extractive_ai": {
+        "final_G": 0.144,
+        "final_H": 0.055,
+        "final_Y": 0.253,
+        "peak_Y": 4.515,
+        "min_H": 0.026
+      },
+      "early_open": {
+        "final_G": 5.899,
+        "final_H": 0.942,
+        "final_Y": 11.017,
+        "min_H": 0.914
+      },
+      "late_open": {
+        "final_G": 4.338,
+        "final_H": 0.501,
+        "final_Y": 8.123,
+        "min_H": 0.031
+      }
+    }
+  }
+}
