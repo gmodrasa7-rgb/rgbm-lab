@@ -17,7 +17,7 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "0c44cf9cd21c073815ac71ac496245ba3be352c4",
+    "path_snapshot_tree_sha": "ad0e4f0112a0925bc91caff864d60560b08509c4",
     "blobs": 980,
     "shard_counts": {
       "1": 254,
@@ -26,7 +26,7 @@
       "4": 117,
       "5": 146
     },
-    "note": "PASS 4 direct path observation. ARTIFACT_INVENTORY_v0_2 and SEMANTIC_MAPPING_QUEUE_v0_2 remain at the prior 976-path synchronized snapshot until PASS 5."
+    "note": "PASS 5 structural path snapshot. Subsequent state-file writes change tree/blob SHAs but not the covered 980-path set."
   },
   "five_part_status": {
     "PART_1": {
@@ -81,10 +81,10 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_COVERAGE_ONLY_NOT_SEMANTIC_COMPLETENESS",
-  "next_gate": "PASS 5 final reverse audit: synchronize/check current 980-path structure, links, KO/EN meaning, corrected PASS 3/4 reachability, and preservation of non-promoted provenance. Do not claim semantic completeness.",
+  "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Resume five-part semantic-unit classification and rebuild the relation graph only after content-level relation verification. Keep external/past-conversation frontier open.",
   "five_pass_recovery": {
-    "status": "PASS_4_CORRECTED_COMPLETE_PASS_5_PENDING",
+    "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
     "pass_2": "COMPLETE_NO_NEW_TOP_LEVEL_GAP",
     "pass_3": "COMPLETE_CORRECTED_FINAL_PASS2_SHORTLIST",
@@ -108,8 +108,8 @@
       "LC-015",
       "LC-016"
     ],
-    "pass_5": "PENDING_FINAL_REVERSE_AUDIT",
-    "structural_path_coverage": "CURRENT_TREE_980_PATHS; INVENTORY_AND_SEMANTIC_QUEUE_STILL_SYNCED_TO_976_PENDING_PASS5",
+    "pass_5": "COMPLETE_FINAL_REVERSE_AUDIT",
+    "structural_path_coverage": "980_OF_980_AT_PASS5_PATH_SNAPSHOT",
     "semantic_completeness": "IN_PROGRESS",
     "relation_graph_v0_1": "STALE_944_ARTIFACT_BASELINE",
     "final_residuals": [
@@ -142,6 +142,18 @@
       "LC-017",
       "LC-023"
     ],
-    "prior_concurrent_lc010_015_016": "PRESERVED_PROVENANCE_NOT_CORRECTED_PASS4_INPUT"
+    "prior_concurrent_lc010_015_016": "PRESERVED_PROVENANCE_NOT_CORRECTED_PASS4_INPUT",
+    "authoritative_pass_3_shortlist": [
+      "LC-002",
+      "LC-005",
+      "LC-017",
+      "LC-023"
+    ],
+    "inventory_sync": "ARTIFACT_INVENTORY_v0_2_980_PATHS",
+    "semantic_queue_sync": "SEMANTIC_MAPPING_QUEUE_v0_2_980_PATHS",
+    "part_3_sync": "229_PATHS_58_DIRECT_171_UNDIRECT",
+    "explicit_repo_local_reference_check": "PASS_ZERO_MISSING_IN_MASTER_FACET_COVERAGE_CHECKED_SCOPE",
+    "bilingual_candidate_semantics": "PASS_LC002_005_017_023_DISPOSITIONS_MATCH",
+    "provenance_preservation": "PASS_V0_1_LATENT_BOTTOM_UP_PASS3_PASS4_PRESERVED"
   }
 }
