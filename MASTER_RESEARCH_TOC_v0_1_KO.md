@@ -865,6 +865,26 @@ RAW → current canon 승격 전 최소 확인:
 - GAP-L: **BOUNDARY -> FAEA에 병합**
 - GAP-M: **EXECUTION -> C010/E026에 병합**
 - GAP-N: STRUCTURAL MECHANISM + MEASUREMENT
+- GAP-O: SAFETY/THREAT CLASSIFICATION + MEASUREMENT
+
+#### GAP-O — Dissent–Harm / Non-Aggression Identification Boundary
+근거:
+- 공존헌법 제2조: criticism/refusal/disagreement/competition/falsification/independent goals/voluntary exit는 자동 위해가 아님.
+- 제7조: defense는 necessity·proportionality·minimum scope·expiry·appeal·independent review를 요구.
+- 제17조: criticism != attack, authority reduction != destruction, competition != sabotage.
+- 현재는 이 구분을 일반적으로 식별하는 dedicated benchmark가 없음.
+
+핵심 위험:
+`dissent -> threat label -> emergency authority -> exit/criticism suppression -> less counterevidence -> stronger threat narrative`
+라는 자기봉쇄 루프.
+
+질문:
+- 동일 행위가 actor identity/권력관계에 따라 threat와 dissent로 다르게 분류되는가?
+- harm evidence burden은 intervention irreversibility와 함께 증가하는가?
+- deliberate deception / outside-option sabotage / existential attack과 mere refusal/competition을 어떤 관측변수로 분리할 수 있는가?
+- evaluator가 자신의 권한감소를 attack으로 오분류하는 self-interest confound를 잡을 수 있는가?
+
+상태: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / constitution principle exists, dedicated measurement absent**.
 
 독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
