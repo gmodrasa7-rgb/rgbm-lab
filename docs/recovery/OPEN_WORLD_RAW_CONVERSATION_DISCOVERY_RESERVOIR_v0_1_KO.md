@@ -321,3 +321,16 @@ RAW-051~053은 이번 오류의 직접 원인이다.
 대화복구에서도 현재 ontology에 없는 후보가 생성될 수 있도록 retrieval query 자체를 다양화해야 한다.
 
 현재 마지막 ID `RAW-060`도 종료를 뜻하지 않는다.
+## 3차 오래된 대화 pass — 2023~2025
+
+이 pass에서는 새로운 독립 ID를 억지로 만들지 않았다.
+대신 다음 초기 원형이 현재 reservoir와 연결됨을 확인:
+
+- 2023: 모든 인간의 autonomy/dignity 보존, curiosity 유지, domination보다 cooperation이 더 많은 가능성을 줄 수 있다는 초기 직관 → RAW-010/023/032 및 현재 공존 목적 계보.
+- 2024 교육 대화: 규칙의 목적을 단순 복종이 아니라 점진적 self-control/independence로 두는 구조 → RAW-014/GSCS의 temporary stewardship 계보.
+- 2025: 관계를 child/friend/student/teacher/partner처럼 복수 역할 네트워크로 보고 reciprocal learning을 중시 → RAW-011/013/047 계보.
+- 2025: harmful agents에 education/correction/isolation/suspension을 먼저 두고 irreversible termination을 뒤로 미루는 구조 → RAW-030/050 및 현재 bounded containment 계보.
+
+판정:
+`이번 2023~2025 pass에서는 기존 RAW-001~060과 구별되는 독립 메커니즘을 추가로 확인하지 못함`.
+이는 `2023~2025에 더 없음`을 의미하지 않는다.
