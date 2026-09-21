@@ -40,6 +40,16 @@ When indexes conflict, check the latest Korean Original 1 canon, version registr
 - During phases 0–4, weak evidence alone cannot KILL a discovery candidate. Semantic duplicates may be quarantined after provenance is preserved.
 - Master TOC v1.0 completion is defined within the declared source universe while OPEN_FRONTIER remains active.
 
+### 0.4 Multi-facet index — preventing single-hierarchy omissions
+- `MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md`
+- `state/MASTER_RESEARCH_FACET_INDEX_v0_1.json`
+- `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
+
+Orthogonal facets:
+F0 conceptual/theory; F1 evidence lifecycle; F2 research continuity/integrity/capital; F3 human–AI research role division; F4 runtime authority/security/node trust; F5 physical extension; F6 release/reproducibility/external impact; F7 generative slack; F8 temporal/longitudinal/generational/successor; F9 contribution/provenance/contributor continuity; F10 error genesis/validation semantics/regression repair; F11 automation/compute/task reserve capacity.
+
+Multiple facet membership is expected and is not duplicate storage.
+
 ### 0.2 Fast version/alias supersession map
 Old files may remain for provenance; prefer the current family below.
 
