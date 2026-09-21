@@ -15,3 +15,13 @@ Parent index: `../INDEX_EN.md`
 - `UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md` — unknown-to-branch exploratory simulation protocol
 
 - `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md` — GitHub persistence protocol using atomic fast-forward transactions and post-write rereads to prevent stale SHA, moving-main, partial-write, orchestration, and cross-file semantic conflicts
+
+
+## S09B Reclassified Active Methods — before physical migration
+
+These artifacts semantically belong to the methods layer. Their current theory paths are compatibility paths for dependency preservation and do not imply theory-truth status.
+
+- `../../theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **KEEP_AS_METHOD**; method specification directly evaluated by E026.
+- `../../theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **KEEP_AS_METHOD_PROTOCOL**; operating experiment for research continuity, infrastructure, dependency, and power-growth checks.
+
+`RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is not promoted as method canon; it is a mixed legacy container that must be split against current overlapping artifacts first.

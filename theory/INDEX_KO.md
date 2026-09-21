@@ -44,11 +44,11 @@
 - `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — MODIFY: 단일 영문 legacy; Conditional Coexistence/현실 공동진화 protocol과 중복 및 founder-specific 운영루프 혼재, KO/EN pair debt
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S09B: 비활성 mixed legacy container / SPLIT REQUIRED**. Conditional Coexistence, Cross-Reasoning method, 현실 공동진화 protocol·E029, Physical Extension Protocol과 중복. residual 분리 전 current KO/EN pair로 승격하지 않음
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md` — S05 KEEP: E017 유래 재발방지 모델링 실패패턴; 공존원칙 자체가 아님
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md`
-- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md` — **S09B: 의미도메인은 METHOD_PROTOCOL**. 현재 theory 경로는 compatibility 경로이며 구조 snapshot 갱신 뒤 안전 이동 대상
 
 상태·증거등급은 각 파일과 관련 experiment/review/audit를 확인한다.
 
@@ -86,7 +86,7 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
 
 대표:
-- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — S04 기준 active method candidate / MODIFY; theory→method 재분류 후보
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **S09B: KEEP_AS_METHOD**. E026이 직접 검증하는 structured-disagreement 방법; 현재 theory 경로는 compatibility 경로이며 snapshot 갱신 뒤 안전 이동 대상
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md` — recovered lineage지만 S04 기준 active KEEP 하위축; 단순 다양성이 아닌 실효 독립탐색역량
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md`
 - `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — S05 HISTORICAL: LR/PR·전환·anti-cartel·Coexistence Basin의 회수 parent reservoir

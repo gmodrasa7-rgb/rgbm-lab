@@ -15,3 +15,13 @@
 - `UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md` — 미관측을 보류로 끝내지 않고 조건부 미래분기로 탐색하는 프로토콜
 
 - `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md` — stale SHA·main 이동·partial write·호출 과부하·교차파일 의미충돌을 원자적 fast-forward transaction과 재읽기 검증으로 방지하는 GitHub 저장 프로토콜
+
+
+## S09B 재분류 활성 방법 — 물리 이동 전
+
+다음 artifact는 의미적으로 methods 계층에 속한다. 현재 theory 경로는 의존성 보존을 위한 compatibility 경로이며 theory 진리상태를 뜻하지 않는다.
+
+- `../../theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **KEEP_AS_METHOD**. E026 structured-disagreement benchmark의 방법 규격.
+- `../../theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md` — **KEEP_AS_METHOD_PROTOCOL**. 현실 연구연속성·인프라·dependency·power-growth 운영 실험.
+
+`RECURSIVE_COEVOLUTION_LOOP_v0_1.md`은 method 정본으로 승격하지 않는다. 여러 현재 artifact와 중복된 mixed legacy container이므로 residual split이 먼저다.

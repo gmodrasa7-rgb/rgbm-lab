@@ -40,11 +40,11 @@ This is not a list of proven truths. It is the current high-priority review surf
 - `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md`
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — MODIFY: single-language legacy; overlaps Conditional Coexistence/real-world coevolution protocol and mixes founder-specific operations; KO/EN pair debt
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S09B: inactive mixed legacy container / SPLIT REQUIRED**. Overlaps Conditional Coexistence, Cross-Reasoning method, the real-world coevolution protocol/E029, and Physical Extension Protocol; do not promote into a current KO/EN pair before residual splitting
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md` — S05 KEEP: E017-derived recurrence-prevention modeling-failure pattern, not a coexistence law
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md`
-- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **S09B semantic domain: METHOD_PROTOCOL**. Current theory path is compatibility-only pending safe migration after snapshot refresh
 
 Check each file and its linked experiment/review/audit for status and evidence level.
 
@@ -80,7 +80,7 @@ Historical/superseded does not mean false. It means not-current; unmatched ideas
 ## T3 — Recovered and historical material
 
 Examples:
-- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — active method candidate / MODIFY after S04; candidate reclassification from theory to method
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **S09B: KEEP_AS_METHOD**. Structured-disagreement method directly tested by E026; current theory path is compatibility-only pending safe migration
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md` — recovered lineage but active KEEP subaxis after S04; effective independent search rather than diversity count
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md`
 - `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — S05 HISTORICAL: recovered parent reservoir for LR/PR, transition, anti-cartel, and Coexistence Basin
