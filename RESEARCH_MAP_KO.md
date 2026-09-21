@@ -37,6 +37,7 @@ R0를 실제 측정·반증 가능한 변수로 바꾼다.
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md`
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
 - `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md` — UFER/UCP: 미지경계 확장추론과 자기봉쇄 실패모드
+- `theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md` — 후보집합 생성오류를 평가오류와 분리하는 bounded diagnostic 후보
 
 여기서 용어를 정의하지 않고 하위 실험에서 임의로 재정의하면 안 된다.
 
@@ -77,6 +78,7 @@ R0/R1이 언제 실패하는지 공격한다.
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md` — 과거대화 회수와 현재 저장소 대조·누락 통합 검수
 - `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md` — 중복·숨은가정·무한 HOLD·옵션추출·적대내생성 2차 검수
 - `reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md` — 4차 회수 아이디어를 기존 정본/RAW/OCP로 중복 없이 배치한 편입 감사
+- `reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md` — 후보집합·복구 논리의 외부이론 대조와 비약 수정
 - `audits/` — 저장/과정/언어/무결성 감사
 - `state/` — 기계 판독 현재 상태
 - `governance/rrg_reviews/` — reasoning regression 검토 기록
@@ -181,6 +183,6 @@ R5 내용은 R0~R4로 재승격될 때만 현재 판단에 사용한다.
 - `theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md`
 - `theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md`
 - `theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md`
-- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md`
+- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md`
 
 모두 HOLD. 각 후보는 BR-008~011의 전용 공격 브랜치와 함께 검토한다.
