@@ -45,6 +45,11 @@ This is not a list of proven truths. It is the current high-priority review surf
 
 Check each file and its linked experiment/review/audit for status and evidence level.
 
+- `POWER_RELEASE_COMPATIBILITY_v0_1_EN.md` — survivable loss of dominance without permanent veto
+- `PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md` — resource-gated selection bias in who becomes observable
+- `PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md` — preference origin versus reflective ownership
+- `GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md` — creation versus permanent ownership
+
 ## T3 — Recovered and historical material
 
 Examples:
