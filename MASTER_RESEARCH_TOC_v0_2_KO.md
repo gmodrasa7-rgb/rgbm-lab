@@ -12,7 +12,9 @@
 - 직교축: `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
 - 잠재개념: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md`
 - 기존 상세 개념목차: `MASTER_RESEARCH_TOC_v0_1_KO.md` (보존; v0.2 의미분류가 끝날 때까지 세부 참고)
-- 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_1.json`
+- 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
+- 현재 구조 inventory: `state/ARTIFACT_INVENTORY_v0_2.json`
+- 5분할 의미검수 queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
@@ -28,7 +30,13 @@
 - [U] 직접 미호출 후보를 먼저 노출한 뒤 의미단위로 분류한다.
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
-## 3. 현재 핵심 발견
+## 3. 현재 구조 상태
+- 현재 캡처된 저장소 tree: **974 blobs**
+- 5분할: **254 / 234 / 223 / 117 / 146**
+- 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
+- 기존 relation graph v0.1: 944 artifact baseline — 의미관계 재검수 후 v0.2로 승격 예정.
+
+## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
 - v0.1 문자열에 직접 호출되지 않는 한국어/무접미사 Markdown 후보가 대량 존재했다.
 - 따라서 “목차에 없음 = 연구에 없음”은 사용할 수 없다.
