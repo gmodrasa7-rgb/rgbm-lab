@@ -1107,16 +1107,24 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 2. 기존 선행 baseline vs Intersection residual held-out test.
 3. RCEA role-only swap 실험.
 4. failure-domain independence live test.
-5. RAW-063 closure ↔ pluralist paralysis 경계실험.
-6. candidate-generation vs evaluation vs rendering omission 실험.
-7. generative reservoir의 현실 proxy와 장기 사례 검증.
+5. **GAP-D Dual Stop Rules** — discovery stop과 action/deployment stop 분리.
+6. **GAP-G Multi-layer Epistemic Control Surface** — model/memory/retrieval/source/instruction/evaluation/institution의 실효독립 측정.
+7. **GAP-H Protected Population Selection Audit** — selected sample로 전체 standing을 대체하는 포획 방지.
+8. **GAP-F Internal-Other Substitution Test** — singleton 내부 독립분기가 외부 독립타자를 대체하는 조건.
+9. RAW-063 closure ↔ pluralist paralysis 경계실험.
+10. candidate-generation vs evaluation vs rendering omission 실험.
+11. generative reservoir의 현실 proxy와 장기 사례 검증.
 
 ### P1
-8. successor-dilemma prior-art + 실험.
-9. future-self authorship / preference ownership.
-10. positive-sum reward + noncompounding contribution.
-11. standing/population/resource/action 분리의 Sybil stress.
-12. OCP X1–X6 P0 gaps.
+12. **GAP-A Collective/Commons Sovereignty** — fork·소수집단·공유기반·미래당사자.
+13. **GAP-B Consent Lifecycle** — 범위·버전·재동의·철회·재진입.
+14. **GAP-C Restitution & Recovery Debt** — 잘못된 제한 후 복구·배상·신뢰재구축.
+15. **GAP-E Value Plurality after Abundance** — 문화·놀이·비배정시간의 독립가치.
+16. successor-dilemma prior-art + 실험.
+17. future-self authorship / preference ownership.
+18. positive-sum reward + noncompounding contribution.
+19. standing/population/resource/action 분리의 Sybil stress.
+20. OCP X1–X6 P0 gaps.
 
 ---
 
