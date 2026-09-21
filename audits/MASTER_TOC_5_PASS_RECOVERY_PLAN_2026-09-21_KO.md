@@ -9,7 +9,7 @@
 2. 기존 GAP A~Z와 다면색인 F0~F16에 환원되지 않는 후보만 1차 선별한다. 새 이론으로 승격하지 않는다. **완료.**
 3. 선별 후보를 실제 artifact 내용과 역대조하여 KEEP / MERGE / HOLD / KILL 판정한다. **완료(정정본).**
 4. KEEP/MERGE만 Master TOC·Facet Index·Coverage Matrix에 최소 수정으로 반영하고 한글 원본1→영어 원본2 순서로 동기화한다. **완료(정정 PASS 3 기준).**
-5. 최종 역감사: 중복, 링크, 버전, 한영 의미보존, 목차→실제 파일 도달성, 미승격 RAW 보존을 검수한다.
+5. 최종 역감사: 중복, 링크, 버전, 한영 의미보존, 목차→실제 파일 도달성, 미승격 RAW 보존을 검수한다. **완료(정정 의존사슬 기준).**
 
 ## 단계별 중지 규칙
 - 각 사용자 지시당 한 단계만 진행한다.
@@ -142,3 +142,26 @@
 - 상세: audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_KO.md
 
 판정: PASS 4/5 COMPLETE. PASS 5 PENDING.
+
+
+## PASS 5 정정 최종 역감사 — 최종 권위
+상태: **PASS 5/5 COMPLETE / STRUCTURAL RECOVERY CLOSED / SEMANTIC MAPPING OPEN**
+
+검수:
+- corrected PASS 3→4 의존사슬: LC-002/005 MERGE, LC-017/023 KEEP_SUBAXIS+HOLD로 일치.
+- Master/Facet/Coverage의 repo-local 명시 참조: 확인 범위에서 누락 0.
+- 한글 원본1/영어 원본2의 네 후보 판정과 경계 의미 일치.
+- v0.1 KO/EN, latent concept reservoir KO/EN, bottom-up omission queue, corrected PASS 3/4 감사기록 보존.
+- 현재 구조 path set: **980 = 254 / 234 / 229 / 117 / 146**.
+- Part 3는 **229 paths = [R] 58 / [U] 171**로 재생성.
+- ARTIFACT_INVENTORY_v0_2와 SEMANTIC_MAPPING_QUEUE_v0_2는 이 980-path 집합으로 재동기화한다.
+- relation graph v0.1은 여전히 944-artifact baseline이므로 semantic-complete 판정 금지.
+
+최종 판정:
+- **5단계 복구 작업: PASS**
+- **현재 path-set 구조 coverage: COMPLETE (980/980)**
+- **전체 semantic mapping / relation graph: IN_PROGRESS**
+- 새 최상위 GAP/FACET: 0
+- 현실/외부 실증 승격: 0
+
+즉, 목차 복구 절차는 닫지만 연구공간 자체를 닫지 않는다.
