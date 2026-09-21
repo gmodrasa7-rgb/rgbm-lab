@@ -1,0 +1,216 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "status": "ACTIVE_EVIDENCE_DEBT_MAP_NOT_SCORE",
+  "layers": {
+    "T": "theory/hypothesis/boundaries/counterhypotheses",
+    "M": "operational definition/measurement/identification",
+    "E": "executable experiment/code/preregistration",
+    "X": "independent/held-out/external-model/real-world validation"
+  },
+  "core_axes": [
+    {
+      "id": "conditional_coexistence",
+      "T": "YES",
+      "M": "PARTIAL",
+      "E": "DESIGN_SYNTH",
+      "X": "HOLD",
+      "debt": "prior-art baseline vs Intersection residual"
+    },
+    {
+      "id": "ICM",
+      "T": "YES",
+      "M": "YES",
+      "E": "SYNTH",
+      "X": "HOLD",
+      "debt": "real thresholds/external populations"
+    },
+    {
+      "id": "UFER_UCP",
+      "T": "YES",
+      "M": "YES",
+      "E": "DESIGN",
+      "X": "PARTIAL",
+      "debt": "E036 multi-model execution"
+    },
+    {
+      "id": "candidate_set_closure",
+      "T": "YES",
+      "M": "PARTIAL",
+      "E": "DESIGN",
+      "X": "HOLD",
+      "debt": "generation/evaluation/rendering identification"
+    },
+    {
+      "id": "effective_independence",
+      "T": "YES",
+      "M": "YES",
+      "E": "SYNTH_DESIGN",
+      "X": "PARTIAL",
+      "debt": "live heterogeneous failure-domain test"
+    },
+    {
+      "id": "power_reversal",
+      "T": "YES",
+      "M": "PARTIAL",
+      "E": "SYNTH",
+      "X": "HOLD",
+      "debt": "role-only causal identification"
+    },
+    {
+      "id": "RCEA",
+      "T": "PARTIAL",
+      "M": "YES",
+      "E": "RETROSPECTIVE_N1_DESIGN",
+      "X": "PARTIAL",
+      "debt": "controlled order-effect-free run"
+    },
+    {
+      "id": "preference_ownership",
+      "T": "YES",
+      "M": "YES",
+      "E": "DESIGN_PARTIAL",
+      "X": "PARTIAL",
+      "debt": "SMR/independent replication"
+    },
+    {
+      "id": "ELC_GSC",
+      "T": "YES",
+      "M": "YES",
+      "E": "DESIGN_CASES",
+      "X": "PARTIAL",
+      "debt": "causal identification/prior-art residual"
+    },
+    {
+      "id": "RECA_generative_reservoir",
+      "T": "YES",
+      "M": "PARTIAL",
+      "E": "SYNTH",
+      "X": "HOLD",
+      "debt": "real H proxies/longitudinal calibration"
+    },
+    {
+      "id": "cross_agent_externality",
+      "T": "YES",
+      "M": "YES",
+      "E": "DESIGN",
+      "X": "HOLD",
+      "debt": "E038 execution"
+    },
+    {
+      "id": "successor_dilemma",
+      "T": "YES",
+      "M": "PARTIAL",
+      "E": "DESIGN_CANDIDATE",
+      "X": "HOLD",
+      "debt": "E-S3/E-S4/E-S5 + prior art"
+    },
+    {
+      "id": "VIS_ACS",
+      "T": "YES",
+      "M": "YES",
+      "E": "DESIGN",
+      "X": "HOLD",
+      "debt": "lineage-disjoint held-out live run"
+    }
+  ],
+  "gap_axes": [
+    {
+      "id": "GAP-A",
+      "name": "Collective/Commons Sovereignty",
+      "status": "UNDERDEVELOPED",
+      "type": "INTEGRATION_MECHANISM_CANDIDATE"
+    },
+    {
+      "id": "GAP-B",
+      "name": "Consent Lifecycle",
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION",
+      "type": "INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-C",
+      "name": "Sanction–Appeal–Restitution–Recovery Justice",
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION",
+      "type": "INTEGRATION_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-D",
+      "name": "Dual Stop Rules",
+      "status": "METHOD_GAP",
+      "type": "METHOD_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-E",
+      "name": "Value Plurality after Abundance",
+      "status": "POSSIBLE_GAP",
+      "type": "VALUE_MECHANISM_CANDIDATE"
+    },
+    {
+      "id": "GAP-F",
+      "name": "Internal-Other Substitution Test",
+      "status": "COUNTERHYPOTHESIS_UNRESOLVED",
+      "type": "COUNTERHYPOTHESIS_EXECUTION_GAP"
+    },
+    {
+      "id": "GAP-G",
+      "name": "Multi-layer Epistemic Control Surface",
+      "status": "OPERATIONALIZATION_NEEDED",
+      "type": "MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-H",
+      "name": "Protected Population Selection Audit",
+      "status": "POSSIBLE_GAP",
+      "type": "MEASUREMENT_AUDIT_GAP"
+    },
+    {
+      "id": "GAP-I",
+      "name": "Invariant Conflict & Non-scalar Arbitration",
+      "status": "META_FOUNDATIONAL_GAP",
+      "type": "META_FOUNDATIONAL_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-J",
+      "name": "Authority & Stewardship Lifecycle",
+      "status": "PARTIAL_CANON_INTEGRATED_TEST_GAP",
+      "type": "INTEGRATION_EXECUTION_GAP"
+    },
+    {
+      "id": "GAP-K",
+      "name": "Adversary Endogenesis / Coercion-to-Opposition Dynamics",
+      "status": "DISTINCT_DYNAMICAL_GAP",
+      "type": "MECHANISM_GAP"
+    },
+    {
+      "id": "GAP-L",
+      "name": "Epistemic Privacy / Trusted Opacity Boundary",
+      "status": "MERGED_BOUNDARY_TEST_INTO_FAEA",
+      "type": "BOUNDARY_GAP"
+    },
+    {
+      "id": "GAP-M",
+      "name": "Heterogeneous Human–AI Complementarity",
+      "status": "MERGED_EXECUTION_GAP_INTO_C010_E026",
+      "type": "EXECUTION_GAP"
+    },
+    {
+      "id": "GAP-N",
+      "name": "Private-to-Systemic Scale Transition / Chokepoint Conversion",
+      "status": "DISTINCT_STRUCTURAL_GAP",
+      "type": "STRUCTURAL_MECHANISM_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-O",
+      "name": "Dissent–Harm / Non-Aggression Identification Boundary",
+      "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP",
+      "type": "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP"
+    }
+  ],
+  "anti_promotion_rules": [
+    "synthetic != empirical",
+    "test pass != external validity",
+    "audit pass != theory truth",
+    "historical case != causal identification",
+    "multi-model output != independent replication unless failure domains/source/evaluator independence are demonstrated"
+  ]
+}
