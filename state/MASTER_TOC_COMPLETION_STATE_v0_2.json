@@ -95,7 +95,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_REFRESHED_FOR_CURRENT_991_PATH_SET__S09C1_METHOD_MIGRATION_REGISTERED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Resume PART 1 semantic review at S10; keep Recursive Coevolution Loop as a non-active mixed legacy container until residual split.",
+  "next_gate": "Run PART 1 S11: review EISC recovered-lineage placement so active current semantics are separated from recovered provenance without duplicating the theory.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S09B_COMPLETE_PROTOCOL_METHOD_DEPENDENCY_AUDIT",
+      "status": "S10_COMPLETE_RECURSIVE_COEVOLUTION_RESIDUAL_ABSORPTION",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S09B_PROTOCOL_METHOD_DEPENDENCY_AUDIT",
+      "latest_batch": "PART_1_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -210,7 +210,6 @@
         ]
       },
       "structural_debt": [
-        "RECURSIVE_COEVOLUTION_LOOP_v0_1 is a single-language legacy artifact; split generic coexistence model from founder-specific operations before KO/EN pairing.",
         "EISC recovered lineage is semantically active; version/placement should eventually distinguish provenance from current role.",
         "Resource Constitution v0.1/v0.3 remain historical provenance reservoirs; re-promote only unmatched testable residuals.",
         "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
@@ -233,10 +232,10 @@
         "stored_edges": 74,
         "active_reviewed_edges": 55,
         "provenance_only_edges": 19,
-        "validation": "PASS_S09B_DEPENDENCY_AUDIT",
+        "validation": "PASS_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT",
         "scope": "PARTIAL_CORE_ONLY",
         "semantic_completeness": false,
-        "semantic_container_nodes": 3,
+        "semantic_container_nodes": 2,
         "pointer_nodes": 1,
         "active_method_protocol_units": 2
       },
@@ -262,7 +261,8 @@
         "S09A_RESOLVED: DOMINANCE_SUCCESSOR mixed successor/self-sealing source split into distinct active successor hypothesis plus non-active overlap pointer.",
         "S09A_RESOLVED: SOVEREIGNTY_FIRST_DEEP_TIME mixed normative/empirical source split into independent normative floor and empirical optionality units.",
         "S09B_RESOLVED_SEMANTIC_DOMAIN: SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is method/protocol, not theory; physical move deferred safely.",
-        "S09B_RESOLVED_SEMANTIC_DOMAIN: CROSS_REASONING_RESONANCE_LOOP is a structured-disagreement method candidate directly tested by E026; physical move deferred safely."
+        "S09B_RESOLVED_SEMANTIC_DOMAIN: CROSS_REASONING_RESONANCE_LOOP is a structured-disagreement method candidate directly tested by E026; physical move deferred safely.",
+        "S10_RESOLVED: RECURSIVE_COEVOLUTION_LOOP_v0_1 has no unmatched active residual; useful relationship-state vector absorbed into current method, legacy body retained as historical provenance."
       ],
       "s09b_dependency_audit": {
         "status": "COMPLETE",
@@ -347,6 +347,18 @@
           "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
           "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
         ]
+      },
+      "s10_recursive_coevolution_residual_audit": {
+        "status": "COMPLETE",
+        "result": "HISTORICAL_ABSORBED_NO_UNMATCHED_ACTIVE_RESIDUAL",
+        "absorbed_into": [
+          "Conditional Coexistence",
+          "Cross-Reasoning method",
+          "Survival-Infrastructure Coevolution Protocol",
+          "Physical Extension Protocol"
+        ],
+        "legacy_cvi_scalar": "REJECTED_AS_VALIDATED_METRIC",
+        "semantic_units_added": 0
       }
     }
   },
@@ -362,6 +374,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S09C2_CURRENT_991_PATH_STRUCTURAL_SNAPSHOT_REFRESH"
+    "last_verified_stage": "PART_1_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT"
   }
 }

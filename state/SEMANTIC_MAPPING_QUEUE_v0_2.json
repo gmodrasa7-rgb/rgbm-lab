@@ -1849,20 +1849,26 @@
             "name": "Recursive Coevolution Loop v0.1",
             "ko": null,
             "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-            "disposition": "MODIFY_SPLIT_PARENT",
-            "role": "LEGACY_MIXED_CONTAINER_GENERIC_COEXISTENCE_LOOP_PLUS_FOUNDER_OPERATIONS",
-            "boundary": "S09B dependency audit: generic voluntary reselection overlaps Conditional Coexistence; independent reasoning overlaps Cross-Reasoning; capital/infrastructure recursion overlaps the real-world continuity protocol and E029; physical extension overlaps the dedicated Physical Extension Protocol. Placeholder CVI weights are unvalidated. Split before creating any current KO/EN pair.",
+            "disposition": "HISTORICAL",
+            "role": "LEGACY_MIXED_PROVENANCE_ABSORBED_BY_CURRENT_DESCENDANTS",
+            "boundary": "S10 residual audit found no unmatched active theory object. Generic coexistence/stability is covered by Conditional Coexistence; structured disagreement by Cross-Reasoning; continuity/capital-infrastructure recursion and the useful longitudinal relationship vector by the current Survival-Infrastructure Coevolution Protocol; physical extension by the dedicated Physical Extension Protocol. Legacy CVI scalar weights are rejected as validated weights.",
             "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
             "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version.",
             "semantic_domain": "MIXED_LEGACY",
             "active_semantic_unit": false,
-            "placement_status": "SPLIT_REQUIRED_BEFORE_ANY_CURRENT_KO_EN_PAIR",
+            "placement_status": "HISTORICAL_BODY_RETAINED_IN_THEORY_FOR_PROVENANCE",
             "overlap_targets": [
               "P1S01-U02",
               "P1S03-U07",
               "P1S04-U07",
               "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
               "experiments/029_resource_pressure_research_independence/"
+            ],
+            "absorption_targets": [
+              "P1S01-U02",
+              "P1S03-U07",
+              "P1S04-U07",
+              "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md"
             ]
           }
         ],
@@ -1960,7 +1966,8 @@
           "EISC remains active despite RECOVERED lineage; it is a distinct effective-independence subaxis, not a calibrated scalar.",
           "Cross-Reasoning Resonance Loop is semantically a research method and is a move/reclassification candidate rather than a theory claim.",
           "Recursive Coevolution Loop is single-language and mixed-scope; do not canonicalize until split/merge and KO/EN pairing are resolved.",
-          "No new top-level GAP/FACET was created."
+          "No new top-level GAP/FACET was created.",
+          "S10: Recursive Coevolution Loop residual audit found no unmatched active theory object; useful longitudinal relationship variables were absorbed into the current Survival-Infrastructure method, and legacy CVI scalar weights were rejected."
         ]
       },
       "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY": {
@@ -2079,7 +2086,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S08_CORE_GRAPH_ATTACK_DUPLICATION_AND_MISSING_RELATION_AUDIT",
+    "next_batch": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT_REVIEW",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2227,5 +2234,12 @@
       "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
     ],
     "next": "PART_1_S10_RESUME_SEMANTIC_REVIEW"
+  },
+  "s10_recursive_coevolution_residual_audit": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "unit": "P1S04-U08",
+    "result": "HISTORICAL_ABSORBED_NO_UNMATCHED_ACTIVE_RESIDUAL",
+    "next": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT_REVIEW"
   }
 }

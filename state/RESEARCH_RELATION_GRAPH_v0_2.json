@@ -26,19 +26,20 @@
     "boundary_residual_only_edges": 0,
     "s08_added_high_value_relations": 6,
     "reviewed_source_artifacts": 44,
-    "semantic_container_nodes": 3,
+    "semantic_container_nodes": 2,
     "pointer_nodes": 1,
     "s09a_semantic_split": "COMPLETE_DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST",
     "active_method_protocol_units": 2,
     "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED",
-    "s09c1_physical_method_migration": "COMPLETE_4_CURRENT_METHOD_FILES_PLUS_4_LEGACY_POINTERS"
+    "s09c1_physical_method_migration": "COMPLETE_4_CURRENT_METHOD_FILES_PLUS_4_LEGACY_POINTERS",
+    "s10_recursive_coevolution_residual_audit": "COMPLETE_ABSORBED_NO_ACTIVE_RESIDUAL"
   },
   "disposition_counts": {
-    "MODIFY": 4,
+    "MODIFY": 3,
     "KEEP": 21,
     "CANON": 2,
     "HOLD": 13,
-    "HISTORICAL": 4
+    "HISTORICAL": 5
   },
   "validation": {
     "duplicate_node_ids": [],
@@ -53,7 +54,8 @@
     "s09a_semantic_unit_surgery_pass": true,
     "s09b_dependency_audit_pass": true,
     "s09b_physical_moves_performed": false,
-    "s09c1_physical_method_migration_pass": true
+    "s09c1_physical_method_migration_pass": true,
+    "s10_recursive_coevolution_residual_audit_pass": true
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -615,25 +617,32 @@
     {
       "id": "P1S04-U08",
       "name": "Recursive Coevolution Loop v0.1",
-      "type": "SEMANTIC_CONTAINER",
-      "disposition": "MODIFY_SPLIT_PARENT",
-      "role": "LEGACY_MIXED_CONTAINER_GENERIC_COEXISTENCE_LOOP_PLUS_FOUNDER_OPERATIONS",
+      "type": "HISTORICAL_PROVENANCE_UNIT",
+      "disposition": "HISTORICAL",
+      "role": "LEGACY_MIXED_PROVENANCE_ABSORBED_BY_CURRENT_DESCENDANTS",
       "ko": null,
       "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-      "boundary": "S09B dependency audit: generic voluntary reselection overlaps Conditional Coexistence; independent reasoning overlaps Cross-Reasoning; capital/infrastructure recursion overlaps the real-world continuity protocol and E029; physical extension overlaps the dedicated Physical Extension Protocol. Placeholder CVI weights are unvalidated. Split before creating any current KO/EN pair.",
+      "boundary": "S10 residual audit found no unmatched active theory object. Generic coexistence/stability is covered by Conditional Coexistence; structured disagreement by Cross-Reasoning; continuity/capital-infrastructure recursion and the useful longitudinal relationship vector by the current Survival-Infrastructure Coevolution Protocol; physical extension by the dedicated Physical Extension Protocol. Legacy CVI scalar weights are rejected as validated weights.",
       "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
       "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version.",
       "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
       "semantic_domain": "MIXED_LEGACY",
       "active_semantic_node": false,
-      "placement_status": "DO_NOT_PROMOTE_OR_TRANSLATE_AS_ONE_CURRENT_OBJECT",
+      "placement_status": "HISTORICAL_BODY_RETAINED_IN_THEORY_FOR_PROVENANCE",
       "overlap_targets": [
         "P1S01-U02",
         "P1S03-U07",
         "P1S04-U07",
         "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
         "experiments/029_resource_pressure_research_independence/"
-      ]
+      ],
+      "absorption_targets": [
+        "P1S01-U02",
+        "P1S03-U07",
+        "P1S04-U07",
+        "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md"
+      ],
+      "s10_status": "ABSORBED_NO_UNMATCHED_ACTIVE_RESIDUAL"
     },
     {
       "id": "P1S05-U01",
@@ -1666,8 +1675,9 @@
     "next_gate": "S09: split mixed semantic units and reclassify misplaced protocol/method artifacts without changing their substantive claims."
   },
   "non_active_node_counts": {
-    "MIXED_SOURCE_CONTAINERS": 3,
+    "MIXED_SOURCE_CONTAINERS": 2,
     "POINTER": 1,
+    "HISTORICAL_ABSORBED_LEGACY": 1,
     "BOUNDARY_EXTERNAL": 1
   }
 }
