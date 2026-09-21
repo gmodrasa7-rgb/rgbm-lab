@@ -20,6 +20,7 @@
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
 - `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md` — 생성위험·보상비대칭·포획·권력피드백의 착취적 국소수렴 후보
+- `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md` — 착취잉여가 금융·제도·정보·강제·연산 자산으로 전환되어 다음 착취능력을 키우는 상위 피드백
 
 질문:
 **자기이익을 추구하는 인간·AI·미래 지능체가 왜 서로의 독립성·이탈·오류수정·미래 기여 가능성을 파괴하지 않고 공존할 장기적 이유를 가질 수 있는가?**

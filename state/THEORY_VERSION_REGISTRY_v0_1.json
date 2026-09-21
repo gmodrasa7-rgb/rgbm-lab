@@ -117,6 +117,12 @@
       "private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
       "publication_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
       "status": "HOLD_INTERDISCIPLINARY_TESTABLE_REVISED"
+    },
+    "recursive_extractive_capacity_accumulation": {
+      "ko": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+      "en": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+      "upstream_of": "extractive_local_convergence",
+      "status": "HOLD_CROSS_DOMAIN_DYNAMIC_MECHANISM_CANDIDATE"
     }
   },
   "superseded_policy": {
