@@ -379,5 +379,38 @@ Status: **11 SEMANTIC UNITS REVIEWED / CUMULATIVE 33**
 3. `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL...` resides under theory but semantically functions as a real-world experiment protocol. It is marked MOVE_CANDIDATE only; physical movement is deferred to avoid breaking dependencies/provenance.
 4. Relation graph v0.1 remains unchanged; verified S01–S03 relations continue to stage in the semantic queue.
 
+## Phase 1B semantic review — PART 1 / S04 preference, standing, externality, contribution, and coevolution
+
+Status: **8 SEMANTIC UNITS REVIEWED / CUMULATIVE 41**
+
+| Semantic unit | Disposition | Main boundary |
+|---|---|---|
+| PSRCI v0.1 | KEEP | Separate external preference origin from present reflective ownership; origin alone proves neither autonomy nor non-autonomy |
+| Cross-Agent Benefit & Externality Measurement | CANON | Canonical project-level measurement interface, not evidence of universal benefit; separates aggregate, distribution, non-harm, weakest-node, and outside-model states |
+| Continuity Value Decomposition | KEEP | Preserve non-equivalence among information, relational value, causal continuity, independent agency, and future trajectory; not metaphysical identity theory |
+| Adaptive Information Option Value | KEEP | Retain only conditional instrumental value of non-redundant update paths without data ontology |
+| Minimum Sovereignty Floor recovered | HISTORICAL | Precursor substantially absorbed by ICM + Non-Disposability + SGRAS; retain Effective Right/anti-circumvention provenance |
+| EISC recovered | KEEP | Active subaxis measuring quality, independence, recoverability, and correlated-failure structure rather than node count; formula remains uncalibrated |
+| Cross-Reasoning Resonance Loop recovered | MODIFY | Surviving content is a structured-disagreement research method; candidate for move/reclassification out of theory |
+| Recursive Coevolution Loop v0.1 | MODIFY | Overlaps Conditional Coexistence + operating coevolution protocol; mixes generic relation model with founder-specific resource loop and lacks KO/EN pair |
+
+### Relations confirmed in S04
+- PSRCI → GSCS: where a creator shapes a successor's preference environment, preference origin and reflective ownership must be separated.
+- Cross-Agent Benefit Measurement → Final Purpose/ICM: measures who gains, pays, and is harmed rather than relying on aggregate performance.
+- Continuity Decomposition → Non-Disposability/GSCS: preserving information in a copy is not sufficient evidence that the original branch was preserved.
+- Adaptive Information Option Value → EISC → UFER: update-path value depends on effective independence, recoverability, and action relevance, not count.
+- Adaptive Information Option Value narrows the broad Information Diversity thesis into a conditional decision-value mechanism.
+- Minimum Sovereignty Floor → ICM + Non-Disposability + SGRAS: better retained as provenance than as a separate current theory.
+- Cross-Reasoning → EISC: structured disagreement is a method for directly testing marginal correction from purportedly independent nodes.
+- Recursive Coevolution → Conditional Coexistence + real-world coevolution protocol: do not canonicalize unless independent predictions remain.
+
+### Structural cleanup
+1. `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT` is promoted only as a **CANONICAL MEASUREMENT INTERFACE**. It is explicitly designed to falsify or narrow the project, not confirm it.
+2. `MINIMUM_SOVEREIGNTY_FLOOR_RECOVERED` is downgraded to historical precursor status because current ICM-family artifacts absorb most of its operational content.
+3. `EISC_RECOVERED` remains an active subaxis despite recovered lineage; provenance status and current semantic role are separated.
+4. `CROSS_REASONING_RESONANCE_LOOP` is method-like rather than theory-like; physical relocation is deferred until dependency audit.
+5. `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is a single-language legacy artifact without Korean Original 1 / English Original 2 pairing. Split generic theory from founder-specific operations before deciding whether to rebuild a paired current version.
+6. Relation graph v0.1 remains unchanged; verified S01–S04 relations continue to stage in the semantic queue.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
