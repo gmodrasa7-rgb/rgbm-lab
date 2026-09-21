@@ -31,16 +31,16 @@ This is not a list of proven truths. It is the current high-priority review surf
 ## T2 — Supporting theory and mechanism candidates
 
 - `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md`
-- `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md`
+- `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md`
 - `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md`
 - `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md`
 - `CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md`
 - `CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md`
 - `DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md` — successor suppression, rank-reversal insurance, and singleton self-sealing hypothesis family
-- `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md`
+- `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md`
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — MODIFY: single-language legacy; overlaps Conditional Coexistence/real-world coevolution protocol and mixes founder-specific operations; KO/EN pair debt
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md`
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md`
@@ -62,8 +62,8 @@ Check each file and its linked experiment/review/audit for status and evidence l
 ## T3 — Recovered and historical material
 
 Examples:
-- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md`
-- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md`
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — active method candidate / MODIFY after S04; candidate reclassification from theory to method
+- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md` — recovered lineage but active KEEP subaxis after S04; effective independent search rather than diversity count
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md`
 - `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
 - `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
