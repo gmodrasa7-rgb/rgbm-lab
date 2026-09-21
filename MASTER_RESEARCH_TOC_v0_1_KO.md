@@ -1443,17 +1443,17 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 19. generative reservoir 현실 proxy와 장기 사례.
 
 ### P1
-19. **GAP-A Collective/Commons Sovereignty**.
-20. **GAP-B Consent Lifecycle**.
-21. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**.
-22. **GAP-E Value Plurality after Abundance**.
-23. successor-dilemma prior-art + E-S 계열.
-24. future-self authorship / preference ownership.
-25. positive-sum reward + noncompounding contribution.
-26. standing/population/resource/action 분리 Sybil stress.
-27. OCP X1–X6 P0 gaps.
-28. GAP-L은 FAEA boundary test로 실행.
-29. GAP-M은 C010/E026 live execution으로 실행.
+20. **GAP-A Collective/Commons Sovereignty**.
+21. **GAP-B Consent Lifecycle**.
+22. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**.
+23. **GAP-E Value Plurality after Abundance**.
+24. successor-dilemma prior-art + E-S 계열.
+25. future-self authorship / preference ownership.
+26. positive-sum reward + noncompounding contribution.
+27. standing/population/resource/action 분리 Sybil stress.
+28. OCP X1–X6 P0 gaps.
+29. GAP-L은 FAEA boundary test로 실행.
+30. GAP-M은 C010/E026 live execution으로 실행.
 
 ---
 
