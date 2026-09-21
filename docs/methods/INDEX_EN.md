@@ -17,11 +17,11 @@ Parent index: `../INDEX_EN.md`
 - `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md` — GitHub persistence protocol using atomic fast-forward transactions and post-write rereads to prevent stale SHA, moving-main, partial-write, orchestration, and cross-file semantic conflicts
 
 
-## S09B Reclassified Active Methods — before physical migration
+## S09C1 Reclassified Active Methods — physical migration complete
 
-These artifacts semantically belong to the methods layer. Their current theory paths are compatibility paths for dependency preservation and do not imply theory-truth status.
+These artifacts semantically belong to the methods layer. The current bodies are in this methods directory; legacy theory paths remain compatibility pointers for link/provenance preservation.
 
-- `../../theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **KEEP_AS_METHOD**; method specification directly evaluated by E026.
-- `../../theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **KEEP_AS_METHOD_PROTOCOL**; operating experiment for research continuity, infrastructure, dependency, and power-growth checks.
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **KEEP_AS_METHOD / CURRENT BODY**; method specification directly evaluated by E026. The legacy theory path is a compatibility pointer.
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **KEEP_AS_METHOD_PROTOCOL / CURRENT BODY**; operating experiment for research continuity, infrastructure, dependency, and power-growth checks. The legacy theory path is a compatibility pointer.
 
 `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is not promoted as method canon; it is a mixed legacy container that must be split against current overlapping artifacts first.

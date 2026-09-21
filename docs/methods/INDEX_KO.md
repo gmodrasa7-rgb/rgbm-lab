@@ -17,11 +17,11 @@
 - `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md` — stale SHA·main 이동·partial write·호출 과부하·교차파일 의미충돌을 원자적 fast-forward transaction과 재읽기 검증으로 방지하는 GitHub 저장 프로토콜
 
 
-## S09B 재분류 활성 방법 — 물리 이동 전
+## S09C1 재분류 활성 방법 — 물리 이동 완료
 
-다음 artifact는 의미적으로 methods 계층에 속한다. 현재 theory 경로는 의존성 보존을 위한 compatibility 경로이며 theory 진리상태를 뜻하지 않는다.
+다음 artifact는 의미적으로 methods 계층에 속한다. 현재 본문은 이 폴더에 있고, 과거 theory 경로는 링크·provenance 보존용 compatibility pointer다.
 
-- `../../theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **KEEP_AS_METHOD**. E026 structured-disagreement benchmark의 방법 규격.
-- `../../theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md` — **KEEP_AS_METHOD_PROTOCOL**. 현실 연구연속성·인프라·dependency·power-growth 운영 실험.
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **KEEP_AS_METHOD / CURRENT BODY**. E026 structured-disagreement benchmark의 방법 규격. legacy theory 경로는 compatibility pointer.
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md` — **KEEP_AS_METHOD_PROTOCOL / CURRENT BODY**. 현실 연구연속성·인프라·dependency·power-growth 운영 실험. legacy theory 경로는 compatibility pointer.
 
 `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`은 method 정본으로 승격하지 않는다. 여러 현재 artifact와 중복된 mixed legacy container이므로 residual split이 먼저다.

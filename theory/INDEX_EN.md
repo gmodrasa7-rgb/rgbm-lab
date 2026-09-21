@@ -44,7 +44,7 @@ This is not a list of proven truths. It is the current high-priority review surf
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md` — S05 KEEP: E017-derived recurrence-prevention modeling-failure pattern, not a coexistence law
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md`
-- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **S09B semantic domain: METHOD_PROTOCOL**. Current theory path is compatibility-only pending safe migration after snapshot refresh
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **S09C1: MOVED / compatibility pointer** → current METHOD_PROTOCOL body is `../docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
 
 Check each file and its linked experiment/review/audit for status and evidence level.
 
@@ -80,7 +80,7 @@ Historical/superseded does not mean false. It means not-current; unmatched ideas
 ## T3 — Recovered and historical material
 
 Examples:
-- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **S09B: KEEP_AS_METHOD**. Structured-disagreement method directly tested by E026; current theory path is compatibility-only pending safe migration
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **S09C1: MOVED / compatibility pointer** → current KEEP_AS_METHOD body is `../docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md`
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md` — recovered lineage but active KEEP subaxis after S04; effective independent search rather than diversity count
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md`
 - `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — S05 HISTORICAL: recovered parent reservoir for LR/PR, transition, anti-cartel, and Coexistence Basin
