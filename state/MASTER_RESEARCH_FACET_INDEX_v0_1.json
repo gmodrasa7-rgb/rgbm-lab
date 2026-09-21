@@ -15,7 +15,8 @@
       "entrypoints": [
         "MASTER_RESEARCH_TOC_v0_1_KO.md",
         "theory/INDEX_KO.md",
-        "research/INDEX_KO.md"
+        "research/INDEX_KO.md",
+        "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
       ],
       "note_ko": "기존 1~12절의 주제축. 이것만으로 전체 색인을 대표하지 않음."
     },
