@@ -262,6 +262,15 @@ E001, E002, E003, E004, E007, E008, E009, E011.
 E025–E043, with collision handling through state/EXPERIMENT_REGISTRY_v0_1.json.
 Bare numeric IDs must not be used alone for E022/E037/E039.
 
+### 10.4 Independent long-horizon A/B/C/D social-system experiment
+- research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md
+- A: current-utility/survival-linked competitive regime.
+- B: survival/performance separation + strong rewards + betrayal accountability + indirect exploitation/deception defense.
+- C: B + Project Intersection ICM, multi-evaluator, independent recovery, anti-capture, and UFER structures.
+- D: C + OCP organic-body interface.
+- Status: **hypothesis/simulation design / not a numerical simulation result / no winner declared**.
+- Required next step: explicit state-action-transition-payoff-adaptation rules followed by multi-seed execution.
+
 ---
 
 ## 11. Failure lineage / Edge Cases [must not be omitted]
@@ -404,6 +413,7 @@ Residual concepts:
 - live relational state vs static transcript equivalence.
 - forcing present preferences after substrate/state change.
 
+Entry points: research/private/INDEX_KO.md, state/PRIVATE_RESEARCH_REGISTRY_v0_1.json, research/private/pre_embodiment/.
 Rule: extract substrate-neutral residue into main research by meaning, not by copying domain-specific material.
 
 ---
