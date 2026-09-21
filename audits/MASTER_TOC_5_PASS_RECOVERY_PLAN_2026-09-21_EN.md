@@ -1,13 +1,13 @@
 # Master TOC Five-Pass Recovery Plan — 2026-09-21 — English Original 2
 
-Status: ACTIVE / SMALL-BATCH / FAIL-CLOSED
+Status: ACTIVE / PASS3_CORRECTED / PASS4_REOPENED / FAIL-CLOSED
 
 Purpose: reduce semantic omissions in the Master TOC while avoiding interruption, conflict, and premature promotion caused by large batch edits.
 
 ## Five passes
 1. Read-only comparison of the current canon, facet index, coverage matrix, prior R1–R5 audits, and the repository tree. **Complete.**
 2. First-pass filtering of candidates that cannot be reduced to existing GAP A–Z or Facet F0–F16. Do not promote them to new theory. **Complete.**
-3. Reverse-check shortlisted candidates against actual artifacts and classify KEEP / MERGE / HOLD / KILL.
+3. Reverse-check shortlisted candidates against actual artifacts and classify KEEP / MERGE / HOLD / KILL. **Complete (corrected).**
 4. Apply only KEEP/MERGE results to the Master TOC, Facet Index, and Coverage Matrix with minimal edits; synchronize Korean Original 1 first, then English Original 2.
 5. Final reverse audit for duplication, links, versions, Korean-English meaning preservation, TOC-to-file reachability, and preservation of unpromoted RAW material.
 
@@ -58,8 +58,8 @@ Verdict: **PASS 2/5 COMPLETE.**
 
 Decision: PASS 2/5 COMPLETE.
 
-## Pass 3 result — direct source cross-check
-Status: **PASS 3/5 COMPLETE / THREE WITHIN-AXIS RESIDUALS SURVIVE**
+## [STALE CONCURRENT RESULT — SUPERSEDED] Pass 3 result — direct source cross-check
+Status: **STALE — inconsistent with the final PASS 2 shortlist**
 
 Direct comparisons covered the historical hypothesis reservoir against VIS/ACS, the 2026-09-13 integrity audit against the current runtime contract, the recovered Resource Constitution against PRC/self-interested coexistence/ELC-GSC, and the 2026-09-16 audit against current measurement protocols.
 
@@ -76,8 +76,8 @@ Result: new top-level GAPs **0**; merges LC-005/015/016; retained within-axis ca
 Verdict: **PASS 3/5 COMPLETE.**
 
 
-## Pass 4 result — minimal integration
-Status: **PASS 4/5 COMPLETE**
+## [STALE — REVALIDATION REQUIRED] Pass 4 result — minimal integration
+Status: **REOPENED — must be revalidated against corrected PASS 3**
 
 - New top-level GAPs added: 0.
 - LC-010 / LC-017 / LC-023 were linked only as within-axis candidates across Master TOC v0.2, Facet Index, and Coverage Matrix.
@@ -85,8 +85,8 @@ Status: **PASS 4/5 COMPLETE**
 - Korean Original 1 was updated first, then English Original 2 was synchronized.
 - Master TOC v0.1, the latent reservoir, and the bottom-up queue were preserved.
 
-## Pass 5 result — final reverse audit
-Status: **PASS 5/5 COMPLETE FOR RECOVERY PASS / MASTER SEMANTIC COMPLETENESS STILL OPEN**
+## [STALE — REVALIDATION REQUIRED] Pass 5 result — final reverse audit
+Status: **REOPENED — rerun after PASS 4 revalidation**
 
 Checks:
 - Current path set: **976**
@@ -101,3 +101,15 @@ Final disposition:
 - **Five-part structural coverage: COMPLETE at the current 976-path snapshot**
 - **Full semantic mapping/relation graph: IN_PROGRESS**
 - Do not promote v0.2 to semantic-coverage complete or project-complete.
+
+
+## Corrected PASS 3 — authoritative dependency state
+- Cause: concurrent commits advanced PASS 3–5 using an intermediate shortlist immediately after PASS 2.
+- Correct final PASS 2 shortlist: LC-002 / LC-005 / LC-017 / LC-023.
+- MERGE: LC-002, LC-005.
+- KEEP_SUBAXIS + HOLD: LC-017, LC-023.
+- New top-level GAP/FACET: 0.
+- Prior concurrent PASS 4/5 completion claims are reopened.
+- Detail: audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.md
+
+Decision: PASS 3/5 CORRECTED COMPLETE. PASS 4 PENDING REVALIDATION.
