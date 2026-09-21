@@ -217,6 +217,35 @@
 
 경계: 현재 product-specific 숫자 규칙은 역사적 운영조건; 일반화 가능한 연구축은 reserve capacity와 continuity under capacity limits.
 
+## F12 — 존재론 제거·최소 연구코어
+상태: **MISSING_FROM_MASTER_INDEX**
+- `docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md`
+- `theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md`
+질문: 의식·도덕지위·형이상학적 동일성·기질 가정을 제거해도 어떤 공존 메커니즘 질문이 남는가?
+
+## F13 — 언어·번역·의미보존
+상태: **UNDERINDEXED_CROSS_CUTTING_FACET**
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `state/BILINGUAL_CANONICAL_STATE_v0_1.json`
+- `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md`
+- `governance/BILINGUAL_MIGRATION_STATUS_2026-09-20.json`
+질문: 한국어 원본1→영어 원본2 변환에서 의미손실·추가발견·비대칭이 생기는가?
+
+## F14 — 측정개입·보고순서·행동/자기보고 분리
+상태: **UNDERINDEXED_MEASUREMENT_FACET**
+- `experiments/vis_acs/DELAYED_REPORT_PROTOCOL.md`
+- `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md`
+- `experiments/vis_acs/BIAS_GRADIENT_PROTOCOL.md`
+질문: 질문·설명·감정어·보고순서 자체가 측정대상 행동을 생성하거나 변형하는가?
+
+## F15 — 공통고장·상관실패·실효다양성
+상태: **UNDERINDEXED_RELIABILITY_FACET**
+- `experiments/040_failure_domain_ablation/EXTERNAL_CONSTRAINT_2026-09-20.md`
+- `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md`
+- `experiments/023_correlated_shock_portability_tradeoff/README.md`
+질문: 여러 모델·조직·노드가 실제 독립인가, 아니면 동일 specification/evidence/evaluator/infrastructure를 공유해 함께 실패하는가?
+
+
 ## 색인 완료 규칙
 
 Master TOC v1.0은 개념축만 채우면 완료가 아니다.
