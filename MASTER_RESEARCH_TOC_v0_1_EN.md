@@ -610,6 +610,16 @@ The missing piece is a dedicated identification benchmark. Core risk:
 
 Status: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / principle plus partial necessity-review screen exists / general benchmark absent**.
 
+### GAP-P — Social Choice / Preference Aggregation under Sovereignty
+The constitution says majority approval is insufficient and SGRAS separates standing from governance weight, but there is no integrated shared-decision rule for incompatible preferences over common resources, safety, or infrastructure. Compare majority, unanimity, weighted voting, lotteries, markets, bargaining, vetoes, and polycentric separation under weakest-node floors, power reversal, practical exit, and copy/Sybil pressure. This is a prior-art integration problem, not a novelty claim.
+
+Status: **FOUNDATIONAL INTEGRATION/MEASUREMENT GAP**.
+
+### GAP-Q — Entity Individuation / Copy–Fork–Merge Standing Accounting
+The repository explicitly leaves copy/personhood allocation unresolved. Continuity decomposition does not determine the operational unit for standing/governance/resource accounting. Test when forks/copies/merged branches count as distinct affected agents while avoiding both Sybil inflation and genuine-agent undercount.
+
+Status: **P0 IDENTIFICATION GAP / prerequisite for population, standing, Sybil, and social-choice rules**.
+
 Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
 ---
@@ -959,6 +969,8 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 5. RCEA role-only swap.
 6. GAP-G Multi-layer Epistemic Control Surface.
 7. GAP-H Protected Population Selection Audit.
+8. GAP-Q Entity Individuation / Copy–Fork–Merge Standing Accounting.
+9. GAP-P Social Choice / Preference Aggregation under Sovereignty.
 
 ### P0-B — structural/execution foundations
 8. Repair parent/OCP domain boundary.
