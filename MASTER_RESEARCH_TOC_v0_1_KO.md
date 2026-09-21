@@ -1043,6 +1043,21 @@ RAW → current canon 승격 전 최소 확인:
 판정: **18/18 COVERED**.
 규칙: BR coverage는 해당 반례가 해결됐다는 뜻이 아니라, 현재 목차에서 반드시 다시 호출될 경로가 있다는 뜻.
 
+### 13.11 Foundational Logic Gap Registry 10개 coverage
+- PRC → §6 + GAP-J
+- PFSB → §8
+- PSRCI → §7 + GAP-B
+- GSCS → §7 + GAP-H/N
+- UAA → §8 + GAP-E boundary
+- SGRAS → §2 + GAP-H/N
+- NCRR → §8
+- CSCOD → §4 + GAP-D
+- FAEA → §4 + GAP-L(boundary 병합)
+- EOA_ECTS → §4 + GAP-D
+
+판정: **10/10 COVERED**.
+주의: FOUNDATIONAL_CANDIDATE_HOLD는 “중요 후보”이지 정본 진리나 독립 신규성 승인이 아님.
+
 ---
 
 ## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
@@ -1220,7 +1235,17 @@ gmodrasa7-rgb/rgbm-lab-improvements
 - 핵심: OCP가 parent 목적에 실제 기여하는지 X1~X6로 추적하고, 존재/주권·비착취·모름/비가역·폐쇄계·적대 내생화·제재/복구 공백을 명시.
 - OCP 가설 보호보다 반증·기질경쟁·비채택자 ICM·failure diversity를 우선.
 
-### 16.6 Main 저장소에 남은 OCP-coupled 경계부채
+### 16.6 OCP X1–X6 → Parent 연구축 coverage
+- X1 존재·주권·미래 가능성 → §2·§3·GAP-H
+- X2 비착취·비포획 → §8·§9·GAP-N
+- X3 모름·비가역성·국소확산 → §4·E033·GAP-D
+- X4 정점·폐쇄계·고립 → §5·§6·§9·GAP-F/G
+- X5 적대세력 내생성 → **GAP-K**
+- X6 제재·복구·재진입 정당성 → **GAP-C/J/O**
+
+판정: **6/6 COVERED**, 그러나 X5는 직접 main claim/experiment가 특히 약함.
+
+### 16.7 Main 저장소에 남은 OCP-coupled 경계부채
 - research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
 - research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md
 - 두 문서는 aggregate ICM/resource-positive 논리와 OCP 전환 구현을 함께 포함.
