@@ -7,9 +7,9 @@ Purpose: separate current core theory, supporting mechanisms, and historical/rec
 
 ## T0 — Top-level purpose
 
-- `FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md`
 
-v0.7 is the current entry canon. v0.1-v0.6 are historical/provenance.
+v0.8 is the current entry canon. v0.1-v0.7 are historical/provenance.
 
 ## T1 — Current core theory and operational definitions
 
