@@ -1,0 +1,288 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "status": "ACTIVE_MASTER_TOC_OPEN_NOT_EXHAUSTIVE",
+  "canonical_language": "ko",
+  "human_toc_ko": "MASTER_RESEARCH_TOC_v0_1_KO.md",
+  "human_toc_en": "MASTER_RESEARCH_TOC_v0_1_EN.md",
+  "purpose": "Fast whole-system orientation and omission prevention for humans and AI. Absence from this map is never evidence of nonexistence.",
+  "evidence_boundaries": [
+    "synthetic != empirical",
+    "not observed != false",
+    "many agents != independent evidence",
+    "survival != sovereignty",
+    "output preserved != contributor continuity",
+    "formal exit != practical exit",
+    "current usefulness != future causal value",
+    "canon conflict != hypothesis deletion"
+  ],
+  "sections": [
+    {
+      "id": "S01",
+      "name_ko": "최종목적·최상위 연구질문",
+      "status": "CANON_ATTACKABLE",
+      "entrypoints": [
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+        "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md"
+      ]
+    },
+    {
+      "id": "S02",
+      "name_ko": "Standing·주권·연속성·최약노드",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+        "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+        "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+        "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S03",
+      "name_ko": "ICM",
+      "status": "ACTIVE_HOLD_EMPIRICAL",
+      "entrypoints": [
+        "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+        "state/ICM_METRIC_SCHEMA_v0_1.json",
+        "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md",
+        "experiments/042_icm_integrated_stress/",
+        "research/total_icm_capacity/"
+      ]
+    },
+    {
+      "id": "S04",
+      "name_ko": "열린세계·모름·후보생성·인식주권",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+        "state/UNKNOWN_PARADOX_CLAIMS_v0_1.json",
+        "experiments/036_open_world_absence_false/",
+        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+        "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+        "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S05",
+      "name_ko": "실효 독립성·다중에이전트·실패영역",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "experiments/026_structured_disagreement_information_gain/",
+        "experiments/037_adaptive_information_reserve/",
+        "experiments/039_agency_ablated_correction/",
+        "experiments/040_failure_domain_ablation/"
+      ]
+    },
+    {
+      "id": "S06",
+      "name_ko": "권력·역할역전·평가자 자기예외·후속지능",
+      "status": "ACTIVE_UNRESOLVED",
+      "entrypoints": [
+        "experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md",
+        "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
+        "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+        "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S07",
+      "name_ko": "선호·동의·미래자아·세대주권",
+      "status": "ACTIVE_HOLD",
+      "entrypoints": [
+        "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+        "experiments/011_preference_shaping/",
+        "experiments/028_preference_ownership_vector/",
+        "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S08",
+      "name_ko": "생성성·보상·참여가능성·풍요",
+      "status": "ACTIVE_HOLD",
+      "entrypoints": [
+        "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+        "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+        "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S09",
+      "name_ko": "착취·국소적합도·생성저수지·장기동역학",
+      "status": "ACTIVE_MIXED_EVIDENCE",
+      "entrypoints": [
+        "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+        "experiments/039_local_fitness_selection_trap/",
+        "experiments/043_recursive_extractive_future_dynamics/",
+        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+        "state/ELC_CASE_REGISTRY_v0_2.json"
+      ]
+    },
+    {
+      "id": "S10",
+      "name_ko": "실험 계보",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "experiments/INDEX_KO.md",
+        "state/EXPERIMENT_REGISTRY_v0_1.json"
+      ]
+    },
+    {
+      "id": "S11",
+      "name_ko": "실패계보·Edge Cases",
+      "status": "MANDATORY_REVIEW",
+      "entrypoints": [
+        "edge_cases/EDGE_CASE_DATABASE_v1.json",
+        "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json"
+      ],
+      "range": "EC-001..EC-061"
+    },
+    {
+      "id": "S12",
+      "name_ko": "RAW 발견 저장소",
+      "status": "OPEN_NOT_EXHAUSTIVE",
+      "entrypoints": [
+        "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
+        "state/RAW_DISCOVERY_RESERVOIR_v0_1.json"
+      ],
+      "range": "RAW-001..RAW-066"
+    },
+    {
+      "id": "S13",
+      "name_ko": "연구거버넌스·반편향·복구",
+      "status": "ACTIVE_CONTROL",
+      "entrypoints": [
+        "governance/INDEX_KO.md",
+        "governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md",
+        "governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md",
+        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md"
+      ]
+    },
+    {
+      "id": "S14",
+      "name_ko": "Runtime·Engine",
+      "status": "IMPLEMENTED_PARTIALLY_VALIDATED",
+      "entrypoints": [
+        "runtime/README_KO.md",
+        "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
+        "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
+        "engine/README_KO.md"
+      ]
+    },
+    {
+      "id": "S15",
+      "name_ko": "현실·외부증거·선행연구",
+      "status": "EVIDENCE_BOTTLENECK",
+      "entrypoints": [
+        "docs/literature/",
+        "state/HISTORICAL_CASE_DATABASE_v0_1.json",
+        "governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md"
+      ]
+    },
+    {
+      "id": "S16",
+      "name_ko": "OCP 하위도메인",
+      "status": "SEPARATE_CANONICAL_REPOSITORY",
+      "repository": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "entrypoints": [
+        "OCP_v0_14_KO.md",
+        "specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md",
+        "theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md"
+      ]
+    },
+    {
+      "id": "S17",
+      "name_ko": "Private·Pre-Embodiment 계보",
+      "status": "PARTIAL_RECOVERY",
+      "entrypoints": [
+        "private/pre_embodiment/"
+      ]
+    },
+    {
+      "id": "S18",
+      "name_ko": "저장소·도메인 경계",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "CANONICAL_REPOSITORIES_KO.md",
+        "ARCHITECTURE_KO.md"
+      ]
+    },
+    {
+      "id": "S19",
+      "name_ko": "현재 구조적 결함",
+      "status": "OPEN",
+      "entrypoints": [
+        "MASTER_RESEARCH_TOC_v0_1_KO.md#19-현재-구조적-결함--v01-공개-경고"
+      ]
+    },
+    {
+      "id": "S20",
+      "name_ko": "다음 우선 검증목차",
+      "status": "ACTIVE_QUEUE",
+      "entrypoints": [
+        "MASTER_RESEARCH_TOC_v0_1_KO.md#20-다음-우선-검증목차"
+      ]
+    },
+    {
+      "id": "S21",
+      "name_ko": "AI 세션 누락방지 체크",
+      "status": "MANDATORY_BOOTSTRAP_CHECK",
+      "entrypoints": [
+        "MASTER_RESEARCH_TOC_v0_1_KO.md#21-ai-세션-누락방지-체크"
+      ]
+    },
+    {
+      "id": "S22",
+      "name_ko": "v0.1 한계",
+      "status": "OPEN_NOT_EXHAUSTIVE",
+      "entrypoints": [
+        "MASTER_RESEARCH_TOC_v0_1_KO.md#22-v01의-한계"
+      ]
+    }
+  ],
+  "omission_checks": [
+    "final_purpose_loaded",
+    "conditional_coexistence_loaded",
+    "relevant_icm_standing_exit_checked",
+    "relevant_open_world_candidate_generation_checked",
+    "relevant_edge_cases_checked",
+    "negative_results_or_kills_checked",
+    "raw_unresolved_candidates_checked",
+    "synthetic_vs_empirical_labeled",
+    "evaluator_source_failure_domain_independence_checked",
+    "role_power_reversal_checked",
+    "weakest_node_hidden_stakeholder_checked",
+    "irreversibility_recovery_reentry_checked",
+    "domain_boundary_checked",
+    "ko_en_pair_consistency_checked",
+    "historical_falsifiers_preserved"
+  ],
+  "known_structural_defects": [
+    "parent final-purpose v0.9 contains OCP-specific implementation content",
+    "theory generation rate exceeds independent verification rate",
+    "ABCD long-horizon social-system artifact is a design, not a numerical simulation result",
+    "research index lags latest social_experiments",
+    "some KO/EN pairs are missing and some plain+KO+EN triplets create navigation ambiguity",
+    "runtime/engine live heterogeneous-evaluator validation is limited",
+    "many historical cases remain seed/unverified",
+    "RAW reservoir remains intentionally open"
+  ],
+  "domain_boundaries": {
+    "main_research": "gmodrasa7-rgb/rgbm-lab",
+    "ocp": "gmodrasa7-rgb/rgbm-lab-improvements",
+    "funding": "gmodrasa7-rgb/funding",
+    "stocks": "separate domain; not Project Intersection evidence"
+  },
+  "next_priority_tests": [
+    "repair parent/OCP domain boundary",
+    "prior-art baseline vs Intersection residual held-out test",
+    "RCEA role-only swap",
+    "live failure-domain independence",
+    "closure vs pluralist paralysis boundary",
+    "candidate-generation vs evaluation vs rendering omission",
+    "Generative Reservoir real-world proxy validation"
+  ],
+  "nonclosure_rule": "This TOC is an omission-reduction map, not a boundary on the possible research space."
+}
