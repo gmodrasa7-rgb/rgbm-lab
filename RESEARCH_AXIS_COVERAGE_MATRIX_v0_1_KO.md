@@ -60,7 +60,7 @@
 | L Epistemic Privacy / Trusted Opacity | boundary | YES via FAEA | PARTIAL | NO | HOLD | **FAEA로 병합** |
 | M Human–AI Complementarity | execution | YES | YES | DESIGN | HOLD | **C010/E026로 병합** |
 | N Scale Transition / Chokepoint Conversion | structural mechanism | PARTIAL recovered | NO | NO | HOLD | coalition-control threshold metric 없음 |
-| O Dissent–Harm Identification | safety/measurement | PARTIAL constitutional | NO | NO | HOLD | safety-capture 핵심 식별실험 없음 |
+| O Dissent–Harm Identification | safety/measurement | PARTIAL constitutional | PARTIAL | code screen / no benchmark | HOLD | necessity review는 있으나 일반 dissent-vs-harm 식별실험 없음 |
 
 ## 가장 위험한 "겉보기 완성" 오류
 
@@ -80,7 +80,7 @@
 1. prior-art baseline vs Intersection residual held-out
 2. GAP-F internal-other substitution
 3. GAP-I invariant conflict arbitration
-4. GAP-O dissent–harm identification
+4. GAP-O dissent–harm identification — necessity-review screen을 일반 분류 benchmark로 확장
 5. RCEA role-only controlled run
 6. GAP-G control-surface measurement
 7. GAP-H protected-population selection audit
