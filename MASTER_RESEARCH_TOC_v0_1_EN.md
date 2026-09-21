@@ -691,6 +691,11 @@ Founder-dependence testing:
 1→§2; 2→GAP-O; 3→§2+GAP-C; 4→§4/7; 5→§3/8; 6→§6; 7→GAP-J/O/C; 8→§6/13; 9→§8; 10→GAP-J/N; 11→GAP-A/H/§8; 12→GAP-N/§8/9; 13→§5; 14→§2; 15→§13; 16→GAP-C; 17→§6/GAP-O; 18→§8/GAP-A/C.
 All 18 are connected to the TOC; connection does not mean experimental validation.
 
+### 13.10 Branch Reservoir BR-001~018 attack coverage
+BR-001→§3; BR-002→§16; BR-003→§1; BR-004→GAP-I; BR-005→§4/GAP-D; BR-006→GAP-M merged into §5/C010/E026; BR-007→§12; BR-008→§6/GAP-J; BR-009→§8; BR-010→§7; BR-011→§7/GAP-H/N; BR-012→§8; BR-013→§2/GAP-H; BR-014→§8; BR-015→§4/GAP-D; BR-016→§4/FAEA boundary; BR-017→§4; BR-018→§9.
+
+Decision: **18/18 COVERED**. Coverage means the challenge will be resurfaced, not that it has been resolved.
+
 ---
 
 ## 14. Runtime / Engine — connecting research logic to actual reasoning
