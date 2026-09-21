@@ -30,6 +30,7 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md`
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md`
 - `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md` — UFER/UCP: unknown-frontier expansion reasoning and self-sealing unknown closure
+- `theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md` — bounded diagnostic separation of candidate-generation and evaluation failures
 
 ### R2 — Falsification, experiments, and competing hypotheses
 - `research/`
@@ -55,6 +56,7 @@ These mechanisms reduce process error; they do not prove R0.
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md`
 - `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md`
 - `reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_EN.md` — disposition audit mapping fourth-pass recovered ideas to existing canon, RAW candidates, or OCP without redundant promotion
+- `reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md` — external-theory cross-check and logical qualification of candidate-set/recovery reasoning
 - `audits/`
 - `state/`
 - `governance/rrg_reviews/`
@@ -112,6 +114,6 @@ Physical moves/deletions require reference checks, a verified newer canon, prese
 - `theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md`
 - `theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md`
 - `theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md`
-- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_EN.md`
+- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_EN.md`
 
 All remain HOLD and each has a dedicated adversarial branch BR-008~011.
