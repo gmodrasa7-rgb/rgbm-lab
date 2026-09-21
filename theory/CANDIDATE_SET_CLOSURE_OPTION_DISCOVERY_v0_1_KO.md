@@ -1,4 +1,7 @@
 # 후보집합 폐쇄와 선택지발견 v0.1
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 이 family의 진입점은 `theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md`이다. 아래 과거 상태표현은 현재 판정을 덮어쓰지 않는다.
+
 ### Candidate-Set Closure & Option Discovery (CSCOD)
 ### 2026-09-21
 
