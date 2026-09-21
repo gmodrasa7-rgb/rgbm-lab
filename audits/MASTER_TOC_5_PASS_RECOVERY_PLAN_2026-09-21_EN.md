@@ -26,3 +26,25 @@ Purpose: reduce semantic omissions in the Master TOC while avoiding interruption
 - Existing GAP A–Z mix candidate theory, integration, measurement, boundary, and execution debt; pass 2 will attack novelty and reducibility before adding anything.
 
 Decision: PASS 1/5 COMPLETE.
+
+## Pass 2 result — reducibility attack against existing axes
+Status: **PASS 2/5 COMPLETE / NO NEW TOP-LEVEL GAP PROMOTED**
+
+Reviewed against GAP A–Z, facets F0–F16, latent concepts LC-001–LC-024, completed bottom-up omission dispositions, and the graph-isolation audit.
+
+Findings:
+1. **New top-level GAP promotions: 0.** No latent item currently shows enough non-redundant information gain to justify extending the GAP alphabet.
+2. Most LC items reduce to existing sections, GAPs, facets, or experiment lineages and remain MERGE candidates with provenance preserved.
+3. Six items remain as within-axis candidates for direct source verification in pass 3:
+   - LC-005 Productive Affect Signal
+   - LC-010 Declarative–Causal Coupling Failure
+   - LC-015 Incumbent Release Threshold
+   - LC-016 Predation Return Ratio
+   - LC-017 Coexistence Basin
+   - LC-023 Universal-policy vs Individualized-node Collision
+4. LC-012 remains a subtype of LC-010. Other metric-like items such as LC-018 remain operational children of existing axes rather than new top-level gaps.
+5. A navigation defect was confirmed: GAP A–H exist in v0.1 prose but are not heading nodes at the same level as GAP I–Z. v0.2 must expose A–Z uniformly.
+
+Boundary: this pass does not decide truth. Reducibility means merge-with-provenance, not deletion. Pass 3 must inspect the six retained candidates against their source artifacts and issue KEEP / MERGE / HOLD / KILL dispositions.
+
+Verdict: **PASS 2/5 COMPLETE.**
