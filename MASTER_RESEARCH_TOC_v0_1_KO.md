@@ -520,6 +520,11 @@ gmodrasa7-rgb/rgbm-lab-improvements
 - live relation state와 static transcript equivalence 문제.
 - substrate 변화 후 현재 선호 재현 강제 문제.
 
+진입점:
+- research/private/INDEX_KO.md
+- state/PRIVATE_RESEARCH_REGISTRY_v0_1.json
+- research/private/pre_embodiment/
+
 규칙: private/domain-specific 자료에서 substrate-neutral residue가 나오면 본연구에 **복사하지 말고 의미를 분리해 승격**.
 
 ---
