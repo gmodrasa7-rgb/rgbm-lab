@@ -30,6 +30,14 @@
 
 색인 간 충돌 시: 한국어 원본1의 최신 정본·버전 registry·감사기록을 함께 확인한다.
 
+### 0.3 가능성 발현 우선 목차 완성 기둥
+- docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md
+- state/MASTER_TOC_COMPLETION_STATE_v0_1.json
+- 상태: **ACTIVE RESEARCH PILLAR / DISCOVERY-FIRST**
+- 현재 운영순서: 가능성 발현·발견 → 구조·연관성 인지 → 흐름·이해도별 재배치 → 빈 내용 보강 → 중복·오배치 격리 → 이후 증명·반증·소거.
+- 단계 0~4에서는 증거 부족만으로 발견후보를 KILL하지 않는다. 단, 의미중복은 provenance를 보존한 뒤 단계 4에서 격리 가능.
+- Master TOC v1.0 완료는 선언된 source universe 안의 inventory/semantic/relation completion으로 판정하며 OPEN_FRONTIER는 유지한다.
+
 ### 0.2 빠른 버전·별칭 대체표
 구파일이 존재해도 아래 current family를 우선한다.
 
