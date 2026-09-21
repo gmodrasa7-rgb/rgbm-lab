@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Resume five-part semantic-unit classification and rebuild the relation graph only after content-level relation verification. Keep external/past-conversation frontier open.",
+  "next_gate": "Continue PART 1 semantic review with S02: open-world closure/objective-capture family; keep relation-graph rebuild deferred until several content-level batches are verified.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -155,5 +155,36 @@
     "explicit_repo_local_reference_check": "PASS_ZERO_MISSING_IN_MASTER_FACET_COVERAGE_CHECKED_SCOPE",
     "bilingual_candidate_semantics": "PASS_LC002_005_017_023_DISPOSITIONS_MATCH",
     "provenance_preservation": "PASS_V0_1_LATENT_BOTTOM_UP_PASS3_PASS4_PRESERVED"
+  },
+  "semantic_review": {
+    "status": "IN_PROGRESS",
+    "PART_1": {
+      "status": "S01_COMPLETE",
+      "reviewed_semantic_units": 13,
+      "latest_batch": "PART_1_S01_FOUNDATIONAL_CORE",
+      "findings": {
+        "modify": [
+          "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
+          "NON_DISPOSABILITY_FLOOR_v0_1",
+          "LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1"
+        ],
+        "canon": [
+          "ICM_OPERATIONAL_DEFINITION_v0_1"
+        ],
+        "keep": [
+          "CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1",
+          "SELF_INTERESTED_COEXISTENCE_THESIS_v0_2",
+          "INFORMATION_DIVERSITY_GENERATIVITY_v0_1",
+          "POWER_REVERSAL_STABILITY_RPI_PRS_v0_1"
+        ],
+        "hold": [
+          "UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3",
+          "CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2",
+          "ABUNDANT_SOVEREIGNTY_FLOOR_v0_1",
+          "STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1",
+          "POWER_RELEASE_COMPATIBILITY_v0_1"
+        ]
+      }
+    }
   }
 }
