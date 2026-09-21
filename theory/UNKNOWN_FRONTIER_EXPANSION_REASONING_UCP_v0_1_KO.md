@@ -1,4 +1,7 @@
 # 미지경계 확장추론(UFER)과 미지폐쇄 역설(UCP) — 이론 정본 후보 v0.1
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 이 family의 진입점은 `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md`이다. 아래 과거 상태표현은 현재 판정을 덮어쓰지 않는다.
+
 ### 2026-09-21
 
 상태: **CORE THEORY CANDIDATE / PROPOSED TERMINOLOGY / HOLD**
