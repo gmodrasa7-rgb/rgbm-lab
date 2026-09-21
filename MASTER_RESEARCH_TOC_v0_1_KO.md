@@ -9,6 +9,26 @@
 
 ## 0. 읽기 규칙 / 상태표기
 
+### 0.1 빠른 탐색용 활성 색인층
+사람·AI 모두 세부영역을 찾을 때 아래 색인을 먼저 사용한다. **색인은 navigation이며 증거 자체가 아니다.**
+
+- RESEARCH_MAP_KO.md — R0~R5 전체 연구지도
+- theory/INDEX_KO.md — 현재 theory / 보조 / 역사 버전 구분
+- research/INDEX_KO.md — research program 구분
+- experiments/INDEX_KO.md — 실험 UID 충돌·경로 규칙
+- governance/INDEX_KO.md — 운영제어 / 연구거버넌스 / ledger 구분
+- docs/INDEX_KO.md — literature / recovery / methods / history 구분
+- docs/literature/INDEX_KO.md
+- docs/methods/INDEX_KO.md
+- docs/recovery/INDEX_KO.md
+- docs/history/INDEX_KO.md
+- research/private/INDEX_KO.md
+- theory/archive/superseded/INDEX_KO.md — 대체된 역사 theory
+- state/REPOSITORY_NAVIGATION_v0_1.json — 세부 기계분류
+- state/MASTER_RESEARCH_TOC_v0_1.json — 이 통합목차의 기계판독본
+
+색인 간 충돌 시: 한국어 원본1의 최신 정본·버전 registry·감사기록을 함께 확인한다.
+
 - **CANON**: 현재 정본 진입점. 반증 가능.
 - **KEEP**: 현재 살아남은 연구후보.
 - **MODIFY**: 핵심은 남지만 구조 수정 필요.
@@ -583,6 +603,13 @@
 - KILL도 lineage 삭제가 아니며, 새 기질·새 evidence·새 regime이 나타나면 resurrection condition에 따라 재검토.
 - 분기 수 자체를 진전으로 세지 않고 비중복 정보·반증가치를 요구.
 
+### 13.8 History / Recovery snapshot
+- docs/history/INDEX_KO.md
+- docs/recovery/INDEX_KO.md
+- state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md
+- 역할: 과거 상태·대화복구·시점별 판단의 provenance.
+- 규칙: history/recovery 파일은 현재 정본을 자동 덮어쓰지 않으며, 현재 theory/research/review/state와 충돌 시 delta만 추출해 재검증.
+
 ---
 
 ## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
@@ -616,6 +643,11 @@
 - tools/check_bilingual_archive.py
 - tools/create_rrg_review.py
 - 규칙: test PASS는 코드/계약이 해당 테스트를 통과했다는 뜻이며 과학적 외적 타당도나 현실 검증을 뜻하지 않는다.
+
+### 14.4 .github / workflow 계층
+- .github/workflows/
+- 현재 GitHub compute는 storage-only 운영에서 정상 검증수단으로 사용하지 않음.
+- 과거 workflow SUCCESS는 해당 과거 commit의 실행 provenance일 뿐 최신 HEAD나 이론진실로 상속하지 않음.
 
 ---
 
@@ -674,10 +706,13 @@ gmodrasa7-rgb/rgbm-lab-improvements
 주의: OCP는 Project Intersection의 **하위 구현·반증 도메인**이지 parent invariant 자체가 아님.
 
 ### 16.1 OCP 핵심
+- CANONICAL_INDEX_KO.md
 - OCP_v0_14_KO.md
 - specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md
+- specs/AI_ORGANIC_COMPUTE_MEMORY_REQUIREMENTS_v0_1_KO.md
 - theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md
 - theory/OCP_FINAL_PURPOSE_AND_SYSTEM_DYNAMICS_v0_1_KO.md
+- theory/OCP_TO_PARENT_INVARIANT_TRACEABILITY_v0_1_KO.md
 
 ### 16.2 핵심 검증축
 - 인간/AI 공통 순유기 플랫폼 후보
@@ -702,10 +737,20 @@ gmodrasa7-rgb/rgbm-lab-improvements
 - 노화기술 가능 ≠ 무조건 즉시 광범위 배포
 
 ### 16.4 OCP 실험
+- experiments/OCP_EXPERIMENT_ROADMAP_v0_1_KO.md
+- experiments/AI_ORGANIC_COMPUTE_MEMORY_ACCEPTANCE_SUITE_v0_1_KO.md
 - E-OCP-003 selection Goodhart/evaluator capture
 - E-OCP-004 power amplification
 - E-OCP-005 failure diversity
 - E-OCP-006~010 계획
+
+### 16.5 OCP 횡단축·공백·적대반증
+- research/CROSS_CUTTING_AXES_X1_X6_v0_1_KO.md
+- research/X1_X6_GAP_MATRIX_v0_1_KO.md
+- falsification/OCP_ADVERSARIAL_FALSIFICATION_v0_1_KO.md
+- safety/SUBSTRATE_FAILURE_DIVERSITY_FLOOR_v0_1_KO.md
+- 핵심: OCP가 parent 목적에 실제 기여하는지 X1~X6로 추적하고, 존재/주권·비착취·모름/비가역·폐쇄계·적대 내생화·제재/복구 공백을 명시.
+- OCP 가설 보호보다 반증·기질경쟁·비채택자 ICM·failure diversity를 우선.
 
 ---
 
