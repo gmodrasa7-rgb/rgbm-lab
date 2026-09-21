@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Continue PART 1 semantic review with S05: Resource Constitution, shallow-optimizer/disposability, remaining recovered/current theory families, then decide when the staged relation graph is dense enough for rebuild.",
+  "next_gate": "Run PART 1 S06 version-lineage cleanup: classify superseded root versions, check archive/pointer reachability and bilingual entrypoints, then decide whether to rebuild the staged relation graph.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -159,9 +159,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S04_COMPLETE",
-      "reviewed_semantic_units": 41,
-      "latest_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
+      "status": "S05_COMPLETE_SUBSTANTIVE_THEORY_FIRST_PASS",
+      "reviewed_semantic_units": 44,
+      "latest_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -186,21 +186,12 @@
         ]
       },
       "latest_findings": {
-        "canon": [
-          "CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1"
-        ],
         "keep": [
-          "PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1",
-          "CONTINUITY_VALUE_DECOMPOSITION_v0_1",
-          "ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1",
-          "EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED"
-        ],
-        "modify": [
-          "CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED",
-          "RECURSIVE_COEVOLUTION_LOOP_v0_1"
+          "SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1"
         ],
         "historical": [
-          "MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED"
+          "RESOURCE_CONSTITUTION_v0_1_RECOVERED",
+          "RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA"
         ]
       },
       "structural_debt": [
@@ -209,8 +200,12 @@
         "SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is a MOVE_CANDIDATE from theory/ to an experiment/protocol location after dependency audit.",
         "CROSS_REASONING_RESONANCE_LOOP is method-like and a MOVE/RECLASSIFY candidate after dependency audit.",
         "RECURSIVE_COEVOLUTION_LOOP_v0_1 is a single-language legacy artifact; split generic coexistence model from founder-specific operations before KO/EN pairing.",
-        "EISC recovered lineage is semantically active; version/placement should eventually distinguish provenance from current role."
-      ]
+        "EISC recovered lineage is semantically active; version/placement should eventually distinguish provenance from current role.",
+        "Resource Constitution v0.1/v0.3 remain historical provenance reservoirs; re-promote only unmatched testable residuals.",
+        "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
+      ],
+      "substantive_theory_first_pass": "COMPLETE",
+      "remaining_scope": "SUPERSEDED_VERSION_LINEAGES_AND_NAVIGATION_ARTIFACTS"
     }
   }
 }
