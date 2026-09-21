@@ -11,6 +11,7 @@ Priority entrypoints:
 - `CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
 - `BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_EN.md`
 - `GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md`
+- `GITHUB_BATCH_WRITE_PROTOCOL_v0_1_EN.md`
 - `REASONING_REGRESSION_GATE_v0_2_2026-09-20_EN.md`
 - `LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md`
 - `CORE_PRIORITY_LOCK_EN.md`
@@ -31,8 +32,6 @@ Examples:
 - `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_EN.md`
 - `FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_EN.md`
 
-These are research objects/candidates and are not equivalent in authority to G0 controls.
-
 ## G2 — State, ledgers, checkpoints
 
 Machine-state families:
@@ -44,17 +43,13 @@ Machine-state families:
 - `RRG_BASELINE_v0_1_2026-09-18.json`
 - `RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json`
 
-These are dated state/provenance records, not natural-language theory canon.
-
 ## G3 — Reasoning Regression Review records
 
 - `rrg_reviews/`
 
-Each record reviews a particular artifact/version/time and does not automatically validate later revisions.
-
 ## G4 — Historical/superseded versions
 
-Examples include v0.1 policies replaced by v0.2, recovered constitutional versions, and historical completion/evaluation deltas. Preserve them as provenance but do not use them as the default entrypoint.
+Preserve replaced files as provenance; do not use them as the default entrypoint.
 
 ## Links
 

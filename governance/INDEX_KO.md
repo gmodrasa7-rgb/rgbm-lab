@@ -11,6 +11,7 @@
 - `CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
 - `BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md`
 - `GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md`
+- `GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md`
 - `REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md`
 - `LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md`
 - `CORE_PRIORITY_LOCK_KO.md`
@@ -53,13 +54,6 @@ JSON 중심:
 개별 JSON은 특정 문서·시점의 검토기록이다. 최신 문서 전체를 자동 승인하지 않는다.
 
 ## G4 — 역사·대체 버전
-
-예:
-- `CANONICAL_LANGUAGE_POLICY_v0_1_*`
-- `REASONING_REGRESSION_GATE_v0_1_*`
-- `PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_1.md`
-- `COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md`
-- 과거 completion/evaluation delta
 
 최신 버전에 대체된 파일은 provenance로 보존하되 새 판단의 첫 진입점으로 쓰지 않는다.
 
