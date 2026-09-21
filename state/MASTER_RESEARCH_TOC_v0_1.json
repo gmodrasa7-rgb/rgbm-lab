@@ -89,7 +89,8 @@
         "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
         "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
         "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-        "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md"
+        "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+        "experiments/e037_factorial_metrics.py"
       ]
     },
     {
@@ -379,7 +380,8 @@
         "governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md",
         "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
         "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
-        "state/TERM_REGISTRY_UFER_UCP_v0_1.json"
+        "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
+        "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md"
       ],
       "note": "Operational control plus methods, claim/branch/version state, reviews, and audits. Audit PASS is scope-specific and not theory truth."
     },
@@ -397,7 +399,10 @@
         ".github/workflows/",
         "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md",
         "governance/GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md",
-        "state/GITHUB_STORAGE_ONLY_STATE_v0_1.json"
+        "state/GITHUB_STORAGE_ONLY_STATE_v0_1.json",
+        "governance/MEMORY_PLATFORM_MANIFEST_2026-09-15.json",
+        "governance/RRG_BASELINE_v0_1_2026-09-18.json",
+        "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
       ],
       "note": "Runtime/engine/tests/tools. Code regression PASS is not empirical validation."
     },
@@ -420,7 +425,8 @@
         "public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md",
         "governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md",
         "governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md",
-        "governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md"
+        "governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md",
+        "governance/RESEARCH_IMPACT_LEDGER_2026-09-18.json"
       ],
       "note": "Prior art, empirical crosswalks, external evidence maps, and public reviewer surfaces; public artifacts may be stale."
     },
@@ -454,7 +460,11 @@
       "entrypoints": [
         "research/private/INDEX_KO.md",
         "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
-        "research/private/pre_embodiment/"
+        "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+        "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+        "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md"
       ]
     },
     {
