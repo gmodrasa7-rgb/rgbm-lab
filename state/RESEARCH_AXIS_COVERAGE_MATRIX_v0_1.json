@@ -204,6 +204,18 @@
       "name": "Dissent–Harm / Non-Aggression Identification Boundary",
       "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP_PARTIAL_NECESSITY_SCREEN",
       "type": "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-P",
+      "name": "Social Choice / Preference Aggregation under Sovereignty",
+      "status": "FOUNDATIONAL_INTEGRATION_MEASUREMENT_GAP",
+      "type": "INTEGRATION_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-Q",
+      "name": "Entity Individuation / Copy–Fork–Merge Standing Accounting",
+      "status": "P0_IDENTIFICATION_GAP",
+      "type": "IDENTIFICATION_GAP"
     }
   ],
   "anti_promotion_rules": [
@@ -222,5 +234,10 @@
     "dependency_priority": "cycles block; weakest dependency readiness",
     "meta_optimizer": "shared-lineage/renamed holdout reuse counts as leakage",
     "evaluation_ledger": "general promotion requires external replication, independent external lineage, cross-environment evidence"
+  },
+  "core_dependency_notes": {
+    "GAP-Q": "entity/accounting unit is upstream of population, standing, resource claims, Sybil defense and social choice",
+    "GAP-P": "shared decision aggregation is downstream of standing/governance-weight definition and upstream of collective action",
+    "GAP-O": "threat classification is upstream of bounded-defense authorization"
   }
 }
