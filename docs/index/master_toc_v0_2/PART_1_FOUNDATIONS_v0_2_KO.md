@@ -438,5 +438,32 @@
 
 다음은 새 이론 생성이 아니라 **S06 version-lineage cleanup**이다. root 구버전, archive/pointer 정합성, KO/EN entrypoint를 닫은 뒤 relation graph 재구축 여부를 판단한다.
 
+## Phase 1B 의미검수 — PART 1 / S06 버전계보·archive·pointer 정리
+
+상태: **VERSION-LINEAGE CLEANUP COMPLETE / 18 ROOT KO PATHS CLASSIFIED / +0 NEW SEMANTIC UNITS**
+
+이번 단계는 새 이론 판정이 아니라 S01–S05에서 정리한 의미를 **구버전 파일명이 다시 뒤집지 못하게 하는 구조 정리**다.
+
+### 확인된 실제 오류
+Final Purpose v0.1–v0.6의 root 호환 pointer가 현재 정본 v0.9가 아니라 **v0.7을 계속 가리키고 있었다.** KO/EN 12개 pointer를 v0.9로 교정했다.
+
+### 계보 판정
+- Final Purpose: v0.9 current; v0.1–v0.6 POINTER, v0.7–v0.8 HISTORICAL/SUPERSEDED BODY.
+- Open-World Objective Capture: v0.2 current; v0.1 POINTER + archived body.
+- CSCOD: v0.2 current; v0.1 HISTORICAL.
+- Dominance Successor: v0.3 current; v0.1/v0.2 HISTORICAL.
+- ELC/GSC: v0.3 current; v0.1/v0.2 HISTORICAL.
+- RECA: v0.2 current; v0.1 HISTORICAL.
+- UFER/UCP: v0.3 current; v0.1/v0.2 HISTORICAL.
+- Theory Index: NAVIGATION/POINTER artifact, 독립 이론단위가 아님.
+
+v0.7/v0.8 Final Purpose와 위 family의 root 구본문 KO/EN에는 **SUPERSEDED VERSION NOTICE**를 추가했다. 본문은 삭제하지 않아 provenance와 아이디어 손실을 막았다.
+
+### 해석 경계
+`SUPERSEDED/HISTORICAL`은 거짓·KILL이 아니다. 현재 family 진입점이 아니라는 뜻이다. 구본문의 특정 아이디어가 현행본에서 사라졌고 독립 가치가 있으면 별도 residual로 재심사한다.
+
+### Relation graph 판단
+S01–S05의 실질 이론 44개와 검증관계는 이제 버전혼동에서 분리됐다. 따라서 다음 단계부터는 **staged core semantic relation graph v0.2**를 재구축할 수 있다. 다만 이는 전체 980 artifact의 semantic completeness가 아니라, 검수된 core theory subset의 관계그래프다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
