@@ -76,6 +76,7 @@ R0/R1이 언제 실패하는지 공격한다.
 - `reviews/` — 특정 주장·실험 검토
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md` — 과거대화 회수와 현재 저장소 대조·누락 통합 검수
 - `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md` — 중복·숨은가정·무한 HOLD·옵션추출·적대내생성 2차 검수
+- `reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md` — 4차 회수 아이디어를 기존 정본/RAW/OCP로 중복 없이 배치한 편입 감사
 - `audits/` — 저장/과정/언어/무결성 감사
 - `state/` — 기계 판독 현재 상태
 - `governance/rrg_reviews/` — reasoning regression 검토 기록
