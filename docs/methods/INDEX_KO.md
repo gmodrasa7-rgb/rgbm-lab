@@ -13,3 +13,5 @@
 - `CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md` — 큰 주장을 원자화하고 역사·기술·조직 사례와 반례를 DB화한 뒤 실험으로 승격하는 프로토콜
 
 - `UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md` — 미관측을 보류로 끝내지 않고 조건부 미래분기로 탐색하는 프로토콜
+
+- `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md` — stale SHA·main 이동·partial write·호출 과부하·교차파일 의미충돌을 원자적 fast-forward transaction과 재읽기 검증으로 방지하는 GitHub 저장 프로토콜

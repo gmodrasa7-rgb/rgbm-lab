@@ -13,3 +13,5 @@ Parent index: `../INDEX_EN.md`
 - `CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_EN.md` — decompose large claims, build case/countercase databases, then promote discriminating claims to experiments
 
 - `UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md` — unknown-to-branch exploratory simulation protocol
+
+- `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md` — GitHub persistence protocol using atomic fast-forward transactions and post-write rereads to prevent stale SHA, moving-main, partial-write, orchestration, and cross-file semantic conflicts
