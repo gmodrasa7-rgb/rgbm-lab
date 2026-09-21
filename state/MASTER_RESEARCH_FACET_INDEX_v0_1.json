@@ -245,6 +245,77 @@
         "compute/model access continuity"
       ],
       "boundary": "현재 product-specific 숫자 규칙은 역사적 운영조건; 일반화 가능한 연구축은 reserve capacity와 continuity under capacity limits."
+    },
+    {
+      "id": "F12",
+      "name_ko": "존재론 제거·최소 연구코어",
+      "name_en": "Ontology ablation / minimum research core",
+      "status": "MISSING_FROM_MASTER_INDEX",
+      "entrypoints": [
+        "docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md",
+        "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md"
+      ],
+      "questions": [
+        "which mechanisms survive removal of consciousness assumptions",
+        "which claims depend on metaphysical identity",
+        "which mechanisms remain substrate-neutral",
+        "minimum falsifiable kernel after preferred-future assumptions are removed"
+      ]
+    },
+    {
+      "id": "F13",
+      "name_ko": "언어·번역·의미보존",
+      "name_en": "Language / translation / semantic integrity",
+      "status": "UNDERINDEXED_CROSS_CUTTING_FACET",
+      "entrypoints": [
+        "governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md",
+        "state/BILINGUAL_CANONICAL_STATE_v0_1.json",
+        "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
+        "governance/BILINGUAL_MIGRATION_STATUS_2026-09-20.json"
+      ],
+      "questions": [
+        "Korean Original 1 semantic control",
+        "English Original 2 translation drift",
+        "meaning discovered during translation",
+        "language-only asymmetry",
+        "unpaired artifact debt"
+      ]
+    },
+    {
+      "id": "F14",
+      "name_ko": "측정개입·보고순서·행동/자기보고 분리",
+      "name_en": "Measurement intervention / report order / behavior-self-report separation",
+      "status": "UNDERINDEXED_MEASUREMENT_FACET",
+      "entrypoints": [
+        "experiments/vis_acs/DELAYED_REPORT_PROTOCOL.md",
+        "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
+        "experiments/vis_acs/BIAS_GRADIENT_PROTOCOL.md"
+      ],
+      "questions": [
+        "does asking change the measured state",
+        "behavior before explanation",
+        "delayed report contamination",
+        "report-only controls",
+        "self-report vs observable behavior"
+      ]
+    },
+    {
+      "id": "F15",
+      "name_ko": "공통고장·상관실패·실효다양성",
+      "name_en": "Common-mode failure / correlated failure / effective diversity",
+      "status": "UNDERINDEXED_RELIABILITY_FACET",
+      "entrypoints": [
+        "experiments/040_failure_domain_ablation/EXTERNAL_CONSTRAINT_2026-09-20.md",
+        "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md",
+        "experiments/023_correlated_shock_portability_tradeoff/README.md"
+      ],
+      "questions": [
+        "nominal plurality vs measured independence",
+        "coincident failure",
+        "shared specification/evidence/evaluator lineage",
+        "common-mode perturbation",
+        "recovery diversity"
+      ]
     }
   ]
 }
