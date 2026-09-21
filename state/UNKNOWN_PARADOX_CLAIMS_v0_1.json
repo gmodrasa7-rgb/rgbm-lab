@@ -81,5 +81,25 @@
       "status": "HOLD",
       "statement": "미래를 완전히 알 수 없을 때 단일 미래 최적화보다 여러 좋은 미래가 출현할 경로를 보존·확장하는 전략이 장기적으로 우세한 영역이 있을 수 있다."
     }
-  ]
+  ],
+  "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
+  "concept_report": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
+  "framework_tags": {
+    "UFER": [
+      "U001",
+      "U005",
+      "U006",
+      "U007",
+      "U009",
+      "U010",
+      "U011"
+    ],
+    "UCP": [
+      "U002",
+      "U003",
+      "U004",
+      "U008",
+      "U010"
+    ]
+  }
 }
