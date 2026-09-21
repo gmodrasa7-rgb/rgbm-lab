@@ -9,6 +9,26 @@ This TOC is not a research conclusion. It is a **top-level map for discovery, re
 
 ## 0. Reading rules / status labels
 
+### 0.1 Active navigation indexes for fast orientation
+Humans and AI should use these indexes to locate detail. **Indexes are navigation, not evidence.**
+
+- RESEARCH_MAP_KO.md — R0–R5 whole-research map
+- theory/INDEX_KO.md — current/supporting/historical theory separation
+- research/INDEX_KO.md — research-program separation
+- experiments/INDEX_KO.md — experiment UID collision/path rules
+- governance/INDEX_KO.md — operating controls vs governance hypotheses vs ledgers
+- docs/INDEX_KO.md — literature / recovery / methods / history
+- docs/literature/INDEX_KO.md
+- docs/methods/INDEX_KO.md
+- docs/recovery/INDEX_KO.md
+- docs/history/INDEX_KO.md
+- research/private/INDEX_KO.md
+- theory/archive/superseded/INDEX_KO.md — superseded historical theory
+- state/REPOSITORY_NAVIGATION_v0_1.json — detailed machine classification
+- state/MASTER_RESEARCH_TOC_v0_1.json — machine-readable form of this TOC
+
+When indexes conflict, check the latest Korean Original 1 canon, version registry, and audit record together.
+
 - **CANON**: current canonical entry point; still falsifiable.
 - **KEEP**: current surviving research candidate.
 - **MODIFY**: core survives but structure requires revision.
@@ -500,6 +520,13 @@ Founder-dependence testing:
 - KILL preserves lineage; new substrates, evidence, or regimes can trigger resurrection conditions.
 - Branch count is not progress without nonredundant information or falsification value.
 
+### 13.8 History / Recovery snapshots
+- docs/history/INDEX_KO.md
+- docs/recovery/INDEX_KO.md
+- state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md
+- These preserve historical state, conversation recovery, and time-indexed judgments.
+- History/recovery does not overwrite current canon; extract deltas and revalidate against current theory/research/review/state.
+
 ---
 
 ## 14. Runtime / Engine — connecting research logic to actual reasoning
@@ -529,6 +556,11 @@ Current status: harnesses exist, but live heterogeneous-model external validatio
 - tools/check_bilingual_archive.py
 - tools/create_rrg_review.py
 - Test PASS means the code/contract passed that test; it is not scientific external validation.
+
+### 14.4 .github / workflow layer
+- .github/workflows/
+- GitHub compute is not currently treated as the normal validation mechanism under storage-only operations.
+- Historical workflow SUCCESS is provenance for that historical commit, not evidence for current HEAD or theory truth.
 
 ---
 
@@ -582,10 +614,13 @@ gmodrasa7-rgb/rgbm-lab-improvements
 OCP is a **child implementation/falsification domain**, not the parent invariant itself.
 
 ### 16.1 Core OCP entry points
+- CANONICAL_INDEX_KO.md
 - OCP_v0_14_KO.md
 - specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md
+- specs/AI_ORGANIC_COMPUTE_MEMORY_REQUIREMENTS_v0_1_KO.md
 - theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md
 - theory/OCP_FINAL_PURPOSE_AND_SYSTEM_DYNAMICS_v0_1_KO.md
+- theory/OCP_TO_PARENT_INVARIANT_TRACEABILITY_v0_1_KO.md
 
 ### 16.2 Main validation axes
 shared pure-organic platform; gradual Theseus conversion; cognition/memory/autonomy hard gates; aging and involuntary-death elimination; local/offline independence; memory/body/preference sovereignty; family/reproduction/successor generations; non-adopter standing; population/Sybil; capability amplification; supply chokepoints; substrate failure diversity.
@@ -599,7 +634,17 @@ shared pure-organic platform; gradual Theseus conversion; cognition/memory/auton
 - technical feasibility of aging removal != unconditional immediate mass deployment.
 
 ### 16.4 OCP experiments
-E-OCP-003, E-OCP-004, E-OCP-005; E-OCP-006~010 planned.
+- experiments/OCP_EXPERIMENT_ROADMAP_v0_1_KO.md
+- experiments/AI_ORGANIC_COMPUTE_MEMORY_ACCEPTANCE_SUITE_v0_1_KO.md
+- E-OCP-003, E-OCP-004, E-OCP-005; E-OCP-006~010 planned.
+
+### 16.5 OCP cross-cutting axes, gaps, and adversarial falsification
+- research/CROSS_CUTTING_AXES_X1_X6_v0_1_KO.md
+- research/X1_X6_GAP_MATRIX_v0_1_KO.md
+- falsification/OCP_ADVERSARIAL_FALSIFICATION_v0_1_KO.md
+- safety/SUBSTRATE_FAILURE_DIVERSITY_FLOOR_v0_1_KO.md
+- Track whether OCP actually advances parent objectives across X1–X6: existence/sovereignty, non-extraction, unknown/irreversibility, closure/singleton risk, adversary endogenesis, sanctions/recovery.
+- Prioritize falsification, substrate competition, non-adopter ICM, and failure diversity over protecting the OCP hypothesis.
 
 ---
 
