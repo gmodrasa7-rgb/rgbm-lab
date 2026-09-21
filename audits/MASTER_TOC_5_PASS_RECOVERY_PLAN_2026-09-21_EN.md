@@ -9,7 +9,7 @@ Purpose: reduce semantic omissions in the Master TOC while avoiding interruption
 2. First-pass filtering of candidates that cannot be reduced to existing GAP A–Z or Facet F0–F16. Do not promote them to new theory. **Complete.**
 3. Reverse-check shortlisted candidates against actual artifacts and classify KEEP / MERGE / HOLD / KILL. **Complete (corrected).**
 4. Apply only KEEP/MERGE results to the Master TOC, Facet Index, and Coverage Matrix with minimal edits; synchronize Korean Original 1 first, then English Original 2. **Complete against corrected PASS 3.**
-5. Final reverse audit for duplication, links, versions, Korean-English meaning preservation, TOC-to-file reachability, and preservation of unpromoted RAW material.
+5. Final reverse audit for duplication, links, versions, Korean-English meaning preservation, TOC-to-file reachability, and preservation of unpromoted RAW material. **Complete against the corrected dependency chain.**
 
 ## Stop rules per pass
 - One pass per user instruction.
@@ -126,3 +126,26 @@ Decision: PASS 3/5 CORRECTED COMPLETE. PASS 4 PENDING REVALIDATION.
 - Detail: audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_EN.md
 
 Decision: PASS 4/5 COMPLETE. PASS 5 PENDING.
+
+
+## Corrected PASS 5 final reverse audit — authoritative state
+Status: **PASS 5/5 COMPLETE / STRUCTURAL RECOVERY CLOSED / SEMANTIC MAPPING OPEN**
+
+Checks:
+- Corrected PASS 3→4 dependency is consistent: LC-002/005 MERGE; LC-017/023 KEEP_SUBAXIS+HOLD.
+- Explicit repository-local references in Master/Facet/Coverage resolve within the checked scope with zero missing paths.
+- Korean Original 1 and English Original 2 preserve the same dispositions and interpretation boundaries for all four candidates.
+- v0.1 KO/EN, latent-concept reservoir KO/EN, bottom-up omission queue, and corrected PASS 3/4 audit records remain preserved.
+- Current structural path set: **980 = 254 / 234 / 229 / 117 / 146**.
+- Part 3 regenerated as **229 paths = [R] 58 / [U] 171**.
+- ARTIFACT_INVENTORY_v0_2 and SEMANTIC_MAPPING_QUEUE_v0_2 are resynchronized to this 980-path set.
+- relation graph v0.1 remains a 944-artifact baseline; semantic-complete status is prohibited.
+
+Final disposition:
+- **Five-pass recovery: PASS**
+- **Current path-set structural coverage: COMPLETE (980/980)**
+- **Full semantic mapping / relation graph: IN_PROGRESS**
+- New top-level GAP/FACET: 0
+- External/real-world evidence promotions: 0
+
+The recovery procedure closes; the research space does not.
