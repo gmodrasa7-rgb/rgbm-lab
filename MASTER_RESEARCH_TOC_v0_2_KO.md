@@ -23,6 +23,36 @@
 4. [런타임·엔진·테스트·도구·공개재현](docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_KO.md) — runtime/engine/tests/tools/.github/public
 5. [문서·회수·역사·방법·선행연구](docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_KO.md) — docs
 
+## 1.1 GAP A–Z 빠른 색인 — 동일 수준 노드
+v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정 이론이 아니라 검증부채/통합후보/측정문제다.**
+
+- GAP-A — Collective/Commons Sovereignty
+- GAP-B — Consent Lifecycle
+- GAP-C — Sanction–Appeal–Restitution–Recovery Justice
+- GAP-D — Dual Stop Rules
+- GAP-E — Value Plurality after Abundance
+- GAP-F — Internal-Other Substitution Test
+- GAP-G — Multi-layer Epistemic Control Surface
+- GAP-H — Protected Population Selection Audit
+- GAP-I — Invariant Conflict & Non-scalar Arbitration
+- GAP-J — Authority & Stewardship Lifecycle
+- GAP-K — Adversary Endogenesis / Coercion-to-Opposition Dynamics
+- GAP-L — Epistemic Privacy / Trusted Opacity Boundary
+- GAP-M — Heterogeneous Human–AI Complementarity
+- GAP-N — Private-to-Systemic Scale Transition / Chokepoint Conversion
+- GAP-O — Dissent–Harm / Non-Aggression Identification Boundary
+- GAP-P — Social Choice / Preference Aggregation under Sovereignty
+- GAP-Q — Entity Individuation / Copy–Fork–Merge Standing Accounting
+- GAP-R — Effective Power Topology / Rank-Reversal Measurement
+- GAP-S — Agent Recognition / Functional Agency Scope Boundary
+- GAP-T — Evaluator Genesis / Authority Bootstrap
+- GAP-U — Measurement / Representation / Nuisance Invariance
+- GAP-V — Causal Reach × Irreversibility × Recovery Burden
+- GAP-W — Erased-Counterfactual / Self-Justifying Pruning
+- GAP-X — Bargaining / Credible Commitment / Outside-Option Dynamics
+- GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
+- GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
+
 ## 2. 이 구조가 바꾸는 것
 - 단일 거대 TOC를 계속 팽창시키지 않는다.
 - 각 분할은 파일경로 전수 coverage와 semantic discovery queue를 동시에 가진다.
