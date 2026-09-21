@@ -17,16 +17,16 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "5c78bad742975bc2e072a5ffcea66f71c13fdb28",
-    "blobs": 976,
+    "path_snapshot_tree_sha": "0c44cf9cd21c073815ac71ac496245ba3be352c4",
+    "blobs": 980,
     "shard_counts": {
       "1": 254,
       "2": 234,
-      "3": 225,
+      "3": 229,
       "4": 117,
       "5": 146
     },
-    "note": "Path snapshot is complete at write time; state-file content updates change tree SHA without changing the path set."
+    "note": "PASS 4 direct path observation. ARTIFACT_INVENTORY_v0_2 and SEMANTIC_MAPPING_QUEUE_v0_2 remain at the prior 976-path synchronized snapshot until PASS 5."
   },
   "five_part_status": {
     "PART_1": {
@@ -82,9 +82,9 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_COVERAGE_ONLY_NOT_SEMANTIC_COMPLETENESS",
-  "next_gate": "Revalidate PASS 4 integration against corrected PASS 3 shortlist before any final reverse audit.",
+  "next_gate": "PASS 5 final reverse audit: synchronize/check current 980-path structure, links, KO/EN meaning, corrected PASS 3/4 reachability, and preservation of non-promoted provenance. Do not claim semantic completeness.",
   "five_pass_recovery": {
-    "status": "PASS_3_CORRECTED_PASS_4_REOPENED",
+    "status": "PASS_4_CORRECTED_COMPLETE_PASS_5_PENDING",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
     "pass_2": "COMPLETE_NO_NEW_TOP_LEVEL_GAP",
     "pass_3": "COMPLETE_CORRECTED_FINAL_PASS2_SHORTLIST",
@@ -97,7 +97,7 @@
       "LC-023"
     ],
     "navigation_defect": "GAP_A_H_DEFINED_IN_PROSE_NOT_EQUAL_HEADING_NODES_IN_V0_1",
-    "pass_4": "REOPENED_REVALIDATION_REQUIRED",
+    "pass_4": "COMPLETE_REVALIDATED_CORRECTED_PASS3",
     "retained_stage_4_candidates": [
       "LC-010",
       "LC-017",
@@ -108,19 +108,17 @@
       "LC-015",
       "LC-016"
     ],
-    "pass_5": "REOPENED_DEPENDS_ON_PASS4",
-    "structural_path_coverage": "976_OF_976_AT_CURRENT_PATH_SNAPSHOT",
+    "pass_5": "PENDING_FINAL_REVERSE_AUDIT",
+    "structural_path_coverage": "CURRENT_TREE_980_PATHS; INVENTORY_AND_SEMANTIC_QUEUE_STILL_SYNCED_TO_976_PENDING_PASS5",
     "semantic_completeness": "IN_PROGRESS",
     "relation_graph_v0_1": "STALE_944_ARTIFACT_BASELINE",
     "final_residuals": [
-      "LC-010",
       "LC-017",
       "LC-023"
     ],
     "merged_with_provenance": [
-      "LC-005",
-      "LC-015",
-      "LC-016"
+      "LC-002",
+      "LC-005"
     ],
     "new_top_level_gaps": 0,
     "corrected_pass_3_shortlist": [
@@ -137,6 +135,13 @@
       "LC-017",
       "LC-023"
     ],
-    "prior_concurrent_pass_3_5": "STALE_PRESERVED_FOR_PROVENANCE"
+    "prior_concurrent_pass_3_5": "STALE_PRESERVED_FOR_PROVENANCE",
+    "authoritative_pass_4_input": [
+      "LC-002",
+      "LC-005",
+      "LC-017",
+      "LC-023"
+    ],
+    "prior_concurrent_lc010_015_016": "PRESERVED_PROVENANCE_NOT_CORRECTED_PASS4_INPUT"
   }
 }
