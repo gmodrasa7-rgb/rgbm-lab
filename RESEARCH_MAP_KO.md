@@ -36,6 +36,7 @@ R0를 실제 측정·반증 가능한 변수로 바꾼다.
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md`
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
+- `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md` — UFER/UCP: 미지경계 확장추론과 자기봉쇄 실패모드
 
 여기서 용어를 정의하지 않고 하위 실험에서 임의로 재정의하면 안 된다.
 
@@ -43,6 +44,7 @@ R0를 실제 측정·반증 가능한 변수로 바꾼다.
 R0/R1이 언제 실패하는지 공격한다.
 
 - `research/` — 연구 프레임·실험 로드맵
+- `research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md` — UFER/UCP 개념 제안·경계·반증조건·사례DB 프로그램
 - `experiments/` — 합성/코드 실험
 - `edge_cases/` — 공격 사례·극단 조건
 - `docs/LITERATURE_CROSSWALK_*` — 외부 문헌 교차검증
