@@ -68,6 +68,17 @@ Core boundaries:
 - Compare coexistence / competition / separation / alliance / domination / absorption / integration.
 - Goal: identify winning and failure conditions without assuming coexistence must win.
 
+### 1.4 v0.9 invariants 0–7 quick map
+- **0 Meaning Integrity** — no local metric/rule may silently invert the final purpose.
+- **1 Universal Capacity for Change** — humans, AI, and future entities retain capacity for change, recovery, and development.
+- **2 Safety Without Capture** — safety authority must not become permanent domination or self-exemption.
+- **3 Verification and Falsifiability** — important claims, selection, safety judgments, and technical effects must remain testable.
+- **4 No Ladder-Kicking** — early winners must not destroy later access, exit, or independent correction paths.
+- **5 Population Parity / Voluntary Pairing** — currently mixes population/pairing/OCP implementation into parent v0.9; **MODIFY via parent/child separation**.
+- **6 Expand Aggregate ICM Capacity** — increase total continuance/recovery/productive capacity rather than only divide a fixed pie.
+- **7 Lowest-Rank Continuance & Generativity Floor** — lowest-ranked entities retain nonzero continuance/recovery/future-contribution paths.
+- 0–7 is not exhaustive; new failure modes may add or revise invariants, but meaning-integrity must be rechecked.
+
 ---
 
 ## 2. Standing, sovereignty, continuity, weakest node
@@ -112,6 +123,13 @@ Core boundaries:
 - Do not infer success for protected population P from a sample S that preselects only easy/coexistence-compatible entities.
 - Separate standing / activity eligibility / deployment / matching.
 - Status: **POSSIBLE_GAP / no dedicated experiment yet**.
+
+### 2.9 Shallow Optimizer Disposability Failure
+- theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md
+- Origin: E017 interpretation failure.
+- Objectives limited to current utility/direct observable contribution can omit continuity, substrate dependency, future branches, and third-party effects, making removal locally optimal.
+- Mandatory recurrence: self-as-weakest / human-AI swap / stronger third party / zero-current-value / indirect removal / long horizon / scarcity / real threat.
+- Status: **recurrence-prevention failure pattern / mechanism hypothesis; not itself a coexistence principle**.
 
 ---
 
@@ -211,6 +229,12 @@ Core boundaries:
 - Target nonredundant information/counterexamples/new-function generation rather than maximum diversity.
 - Status: includes recovered lineage; no broad empirical generalization.
 
+### 5.7 Adaptive Information Option Value / AIR
+- theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md
+- Test adaptive option value of weakly correlated update channels under regime shift without relying on a "reality is data" ontology.
+- If equivalent evidence paths can be preserved more cheaply without independent agents, broad agency claims weaken.
+- Status: **mechanism hypothesis / unvalidated / ontology-independent**.
+
 ---
 
 ## 6. Power, role reversal, evaluator self-exception, successor intelligence
@@ -309,6 +333,11 @@ Core boundaries:
 - Separate aggregate-positive, broad-benefit, benchmark non-harm, and weakest-node-preserving claims.
 - A positive mean cannot erase a harmful tail.
 - Status: **measurement framework / E038 unexecuted**.
+
+### 8.8 Recursive Coevolution Loop
+- theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md
+- Links mutual gain, exit integrity, correction reciprocity, power-asymmetry robustness, dependency concentration, permission discipline, voluntary reselection, and diversity retention as longitudinal relation variables.
+- Status: **single-language supporting theory without KO Original 1 / EN Original 2 pair → HOLD_LANGUAGE_GATE / not promotable to current canon**.
 
 ---
 
@@ -646,6 +675,13 @@ shared pure-organic platform; gradual Theseus conversion; cognition/memory/auton
 - Track whether OCP actually advances parent objectives across X1–X6: existence/sovereignty, non-extraction, unknown/irreversibility, closure/singleton risk, adversary endogenesis, sanctions/recovery.
 - Prioritize falsification, substrate competition, non-adopter ICM, and failure diversity over protecting the OCP hypothesis.
 
+### 16.6 OCP-coupled boundary debt remaining in the main repository
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
+- research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md
+- These mix substrate-neutral aggregate-ICM/resource-positive logic with OCP transition implementation.
+- Substrate-neutral residue may remain in main; human/OCP transition costs, AI organic bodies, and universal-human-transition scenarios require child-domain split review.
+- Status: **DOMAIN_SPLIT_REVIEW_NEEDED**.
+
 ---
 
 ## 17. Private / Pre-Embodiment lineage
@@ -692,6 +728,8 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 7. Many historical cases remain seed/unverified.
 8. RAW reservoir is intentionally open; current ontology may still miss important ideas.
 9. state/EXPERIMENT_REGISTRY_v0_1.json tracks E-series/VIS_ACS but RCEA and A/B/C/D social-experiment lineages remain outside the registry.
+10. theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md is listed by theory navigation but lacks KO Original 1 / EN Original 2 pair and remains under HOLD_LANGUAGE_GATE.
+11. Some total_icm_capacity documents mix substrate-neutral ICM with OCP transition implementation and require domain-split review.
 
 ---
 
