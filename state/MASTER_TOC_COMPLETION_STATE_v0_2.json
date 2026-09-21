@@ -83,10 +83,10 @@
   "completion_claim": "STRUCTURAL_COVERAGE_ONLY_NOT_SEMANTIC_COMPLETENESS",
   "next_gate": "Read and classify semantic units shard by shard; update relation graph only after content-level relation verification.",
   "five_pass_recovery": {
-    "status": "PASS_2_COMPLETE",
+    "status": "PASS_3_COMPLETE",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
     "pass_2": "COMPLETE_NO_NEW_TOP_LEVEL_GAP",
-    "pass_3": "NEXT_DIRECT_SOURCE_VERIFICATION",
+    "pass_3": "COMPLETE_DIRECT_SOURCE_VERIFICATION",
     "retained_stage_3_candidates": [
       "LC-005",
       "LC-010",
@@ -95,6 +95,17 @@
       "LC-017",
       "LC-023"
     ],
-    "navigation_defect": "GAP_A_H_DEFINED_IN_PROSE_NOT_EQUAL_HEADING_NODES_IN_V0_1"
+    "navigation_defect": "GAP_A_H_DEFINED_IN_PROSE_NOT_EQUAL_HEADING_NODES_IN_V0_1",
+    "pass_4": "NEXT_MINIMAL_CANON_INDEX_INTEGRATION",
+    "retained_stage_4_candidates": [
+      "LC-010",
+      "LC-017",
+      "LC-023"
+    ],
+    "merged_in_pass_3": [
+      "LC-005",
+      "LC-015",
+      "LC-016"
+    ]
   }
 }
