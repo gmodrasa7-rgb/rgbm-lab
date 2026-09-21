@@ -1,0 +1,806 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "PASS_1_CLASSIFIED",
+  "starting_isolated_count": 93,
+  "method": "Artifact nodes with no informative relation after general KO-EN inheritance were classified by explicit artifact role/path semantics. This is navigation classification, not scientific validation.",
+  "dispositions": [
+    {
+      "path": "README.md",
+      "disposition": "TOP_LEVEL_ENTRYPOINT"
+    },
+    {
+      "path": ".gitignore",
+      "disposition": "NO_RESEARCH_SEMANTIC_CONTENT",
+      "reason": "repository/runtime deployment or ignore configuration"
+    },
+    {
+      "path": "render.yaml",
+      "disposition": "NO_RESEARCH_SEMANTIC_CONTENT",
+      "reason": "repository/runtime deployment or ignore configuration"
+    },
+    {
+      "path": "runtime/.gitignore",
+      "disposition": "NO_RESEARCH_SEMANTIC_CONTENT",
+      "reason": "repository/runtime deployment or ignore configuration"
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/EDGE_CASE_DATABASE_v1.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/benchmark_registry.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "engine/completion_gate.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/constitutional_allocation_controller.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4"
+      ]
+    },
+    {
+      "path": "engine/continuity_checkpoint.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "engine/core_priority_guard.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4"
+      ]
+    },
+    {
+      "path": "engine/cross_agent_impact_metrics.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "engine/edge_case_attack_planner.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/edge_case_db.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/evaluation_ledger.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "engine/evaluation_ledger_chain.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F2",
+        "F1"
+      ]
+    },
+    {
+      "path": "engine/invariant_errors.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/live_reasoning_packet.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4"
+      ]
+    },
+    {
+      "path": "engine/memory_integrity.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "engine/meta_recursive_optimizer.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/necessity_review.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4"
+      ]
+    },
+    {
+      "path": "engine/option_preservation_metrics.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "engine/priority_allocation_agent.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4"
+      ]
+    },
+    {
+      "path": "engine/reasoning_regression_gate.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/recursive_research_engine.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/test_constitutional_allocation_controller.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4",
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/test_core_priority_guard.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4",
+        "F10"
+      ]
+    },
+    {
+      "path": "engine/test_recursive_research_engine.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/COMPLETION_GATE_STATUS_2026-09-13.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/COMPLETION_GATE_STATUS_2026-09-13_v2.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/COMPLETION_GATE_STATUS_2026-09-13_v3.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/EVALUATION_LEDGER_2026-09-13.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "governance/EVALUATION_LEDGER_2026-09-15_DELTA.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "governance/EVALUATION_LEDGER_2026-09-15_DELTA_E023.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "governance/EVALUATION_LEDGER_2026-09-15_DELTA_TRANSFER.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/CLAIMS_md__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/CLAIMS_md__C022__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/CLAIMS_md__C023__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/CLAIMS_md__C024__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/README.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/README_EN.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/README_KO.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/REASONING_REGRESSION_GATE_v0_1_2026-09-18__7f73584a.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/WORKFLOW.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/WORKFLOW_EN.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/WORKFLOW_KO.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN_md__19fa0aa7__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO_md__17ff8d78__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_md__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_md__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN_md__37591ce0__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO_md__c1c10b80__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_md__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_md__2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN_md__3ea3f0e5__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO_md__367d299a__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN_md__44c6d917__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO_md__0064cf62__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN_md__1431767e__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO_md__63ab3965__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN_md__bcdfb66a__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO_md__b7dacc2d__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_1_RECOVERED_md__finance_boundary_cleanup_2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA_md__finance_boundary_cleanup_2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1",
+        "F10"
+      ]
+    },
+    {
+      "path": "public/E007_ONE_PAGE_TECHNICAL_PITCH.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_DISCLOSURE_PROTOCOL.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_LICENSE_DECISION_2026-09-15.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_LICENSE_DECISION_2026-09-15_EN.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_LICENSE_DECISION_2026-09-15_KO.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_PROGRESS.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_PROGRESS_EN.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_PROGRESS_KO.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/index.html",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "public/reviewer_safe_work_sample.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6"
+      ]
+    },
+    {
+      "path": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F6",
+        "F9"
+      ]
+    },
+    {
+      "path": "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20.md",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F10"
+      ]
+    },
+    {
+      "path": "runtime/OPEN_RECURSIVE_KERNEL_v0_1.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4",
+        "F10"
+      ]
+    },
+    {
+      "path": "runtime/intersection_runtime.py",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F4",
+        "F10"
+      ]
+    },
+    {
+      "path": "state/DOCS_REGISTRY_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/MASTER_RESEARCH_TOC_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/MASTER_TOC_COVERAGE_STATUS_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/PATH_ALIAS_REGISTRY_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/REPOSITORY_NAVIGATION_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json",
+      "disposition": "INDEX_INFRASTRUCTURE",
+      "facets": [
+        "F2"
+      ]
+    },
+    {
+      "path": "state/ELC_CASE_REGISTRY_v0_1.json",
+      "disposition": "ADD_TO_EXISTING_FACET",
+      "facets": [
+        "F1"
+      ]
+    },
+    {
+      "path": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_1.json",
+      "disposition": "HISTORICAL_DISCOVERY_REGISTRY",
+      "facets": [
+        "F0"
+      ]
+    }
+  ]
+}
