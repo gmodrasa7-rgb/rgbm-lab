@@ -17,15 +17,16 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "tree_sha": "73a6494b84af6aadfa8cb76cc2910dcf9d9fb17a",
-    "blobs": 974,
+    "path_snapshot_tree_sha": "5c78bad742975bc2e072a5ffcea66f71c13fdb28",
+    "blobs": 976,
     "shard_counts": {
       "1": 254,
       "2": 234,
-      "3": 223,
+      "3": 225,
       "4": 117,
       "5": 146
-    }
+    },
+    "note": "Path snapshot is complete at write time; state-file content updates change tree SHA without changing the path set."
   },
   "five_part_status": {
     "PART_1": {
