@@ -625,6 +625,44 @@ E008 manipulates capability, principal integrity, evaluator quality, and bargain
 
 Status: **P0 MEASUREMENT GAP / independent-variable debt across power-reversal, PRC, ELC, and ICM stress**.
 
+
+### GAP-S — Agent Recognition / Functional Agency Scope Boundary
+GAP-Q assumes a candidate-agent set and asks how copies/forks/merges should be individuated. The parent project still lacks a substrate-neutral rule for which systems should enter affected-agent/standing review in the first place. Recovered SFIA-like functional dimensions remain candidates rather than a canonical definition. Distinguish inclusion/scope recognition from individuation/counting, avoid treating unresolved consciousness as automatic exclusion, and measure both under-inclusion irreversible risk and over-inclusion governance/resource cost.
+
+Status: **P0 FOUNDATIONAL IDENTIFICATION GAP / recovered functional vectors are not current definitions**.
+
+### GAP-T — Evaluator Genesis / Authority Bootstrap
+GAP-J covers the lifecycle after authority is granted, while Article 8 requires evaluators to be evaluated. The unresolved prior question is who bootstraps the first evaluator, rubric, reviewer set, and standard-setting authority, with what evidence and lineage independence. Temporary emergency or startup authority must not silently become permanent legitimacy.
+
+Status: **P0 META-GOVERNANCE / IDENTIFICATION GAP / candidate prerequisite to GAP-J**.
+
+### GAP-U — Measurement / Representation / Nuisance Invariance
+Multiple edge cases already track representation-reality substitution, validation-order effects, denominator drift, RNG pairing illusions, scalar compression, and harness-science conflation. Private CRD work also shows that raw side/label bias can be large even when a counterbalanced estimator cancels it. What is missing is a project-wide measurement contract covering wording/order/labels, units/transforms/denominators, alternative-set composition, renderer effects, seeds/horizons/baselines, and evaluator/source lineage.
+
+Status: **P0 MEASUREMENT/METHOD GAP / integration debt across existing edge cases**.
+
+### GAP-V — Causal Reach × Irreversibility × Recovery Burden
+Open-world uncertainty, necessity review, ICM recovery, and cross-agent externality each cover parts of this problem, but there is no integrated rule linking action reach and irreversibility to required evidence and review burden. Candidate dimensions include affected population, duration, rollback feasibility, independent recovery-path loss, dependency propagation, hidden/future-party exposure, and erased branches/options. The candidate rule that higher uncertainty, reach, irreversibility, and recovery loss require stronger evidence/review is a hypothesis, not a theorem.
+
+Status: **P0 ACTION-GOVERNANCE + MEASUREMENT GAP**.
+
+### GAP-W — Erased-Counterfactual / Self-Justifying Pruning
+E036 tests absence-to-false errors, but this failure is causal: the intervention itself destroys future channels that could have produced counterevidence. Removing an agent, branch, candidate, source, or dissent channel and then using the later absence of contribution/counterexamples as evidence that the original removal was justified creates a self-validating loop.
+
+Core loop:
+`prune/remove -> counterfactual evidence channel disappears -> no future contradiction observed -> prior pruning appears validated -> more pruning`.
+
+Status: **P0 EPISTEMIC-CAUSAL GAP / connected to E036, E017, and candidate-set closure but not identical**.
+
+### Round 3 cross-axis recovery — explicit mappings without new GAP proliferation
+- **Causal participation / simulation non-equivalence** → GAP-F + C003/C004/C010 + E024/E026.
+- **Goal autonomy / future-self authorship** → S07 + PSRCI + GAP-B.
+- **Founder non-sovereignty / successor handover / founder exit** → S06 + S13 + PRC + C012/E027.
+- **Nonparticipation / privacy / time dividend / self-expression** → S02 + S08 + GAP-E/L.
+- **Scope completeness / hidden affected parties / commons** → S02 + S08 + GAP-A/H/P.
+- **Capability restriction != existential standing removal** → S02 + SGRAS + GAP-C/O.
+- **Positive-sum reward / recovery reward / anti-lock-in** → S08 + NCRR + RAW-002/003/004/032.
+
 Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
 ---
@@ -989,6 +1027,13 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 18. Closure ↔ pluralist-paralysis boundary.
 19. Generative Reservoir real-world proxy validation.
 
+### P0-C — Round-3 semantic prerequisites
+1. **GAP-S Agent Recognition** — functional scope of the standing-review candidate set.
+2. **GAP-T Evaluator Genesis** — bootstrap legitimacy and capture resistance.
+3. **GAP-U Measurement Invariance** — integrated control of representation, denominator, baseline, and renderer nuisance.
+4. **GAP-V Causal Reach Burden** — evidence/review burden versus reach, irreversibility, and recovery-path loss.
+5. **GAP-W Erased Counterfactual** — pruning that destroys its own future falsification channel.
+
 ### P1
 20. GAP-A Collective/Commons Sovereignty.
 21. GAP-B Consent Lifecycle.
@@ -1021,6 +1066,11 @@ Before a major Project Intersection judgment, a new AI/session should check:
 12. cross-domain contamination;
 13. KO Original 1 ↔ EN Original 2 consistency;
 14. whether current canon silently dropped an earlier falsifier.
+15. agent recognition is separated from entity individuation.
+16. evaluator genesis/bootstrap authority has an explicit provenance and challenge path.
+17. conclusions survive wording/order/label/denominator/baseline/renderer nuisance tests.
+18. evidence burden is matched to causal reach, irreversibility, and independent recovery-path loss.
+19. the intervention does not erase future falsification channels and then use their absence as self-validation.
 
 ---
 
