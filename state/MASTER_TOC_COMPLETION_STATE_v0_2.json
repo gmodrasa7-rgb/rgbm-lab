@@ -1,6 +1,6 @@
 {
   "schema_version": "0.2",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "status": "ACTIVE_DISCOVERY_FIRST_FIVE_PART",
   "canonical_language": "ko",
   "master_toc": {
@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "54a01e640be77986d40cbc7af93b06507a28a119",
-    "blobs": 981,
+    "path_snapshot_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
+    "path_snapshot_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
+    "blobs": 987,
     "shard_counts": {
       "1": 254,
       "2": 234,
-      "3": 230,
+      "3": 234,
       "4": 117,
-      "5": 146
+      "5": 148
     },
-    "note": "S07 981-path anchor after registering RESEARCH_RELATION_GRAPH_v0_2. The commit SHA and Git tree SHA are stored separately; later state-only writes do not change the covered path set.",
-    "path_snapshot_commit_sha": "8b131ed6b4f0c6fbe4f6a651d883a210b6976446",
-    "observed_current_blob_paths": 985,
-    "snapshot_refresh_required": true,
-    "observation_note": "S09B direct current-main tree observation: 985 blobs. Existing 981-path anchor predates four conflict-incident/method artifacts added afterward."
+    "note": "S09C0 refreshed structural anchor from current main. Later state-only writes may change tree/blob SHAs without changing this covered path set.",
+    "observed_current_blob_paths": 987,
+    "snapshot_refresh_required": false,
+    "observation_note": "Current path set synchronized at 987 blobs; six additions since the 981-path anchor are incorporated."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_981_PATH_ANCHOR__CURRENT_MAIN_OBSERVED_985_BLOBS__SNAPSHOT_REFRESH_REQUIRED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S09C0 structural snapshot refresh from the current 985-blob main tree before any physical theory-to-method migration.",
+  "completion_claim": "STRUCTURAL_RECOVERY_REFRESHED_FOR_CURRENT_987_PATH_SET__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Run PART 1 S09C1: physically migrate the two S09B-reclassified KO/EN method pairs from theory to docs/methods in one dependency-safe transaction, leaving compatibility pointers at legacy theory paths.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -293,6 +293,26 @@
           ]
         },
         "safety_decision": "DEFER_PHYSICAL_MOVE_UNTIL_CURRENT_PATH_INVENTORY_IS_REFRESHED"
+      },
+      "s09c0_structural_refresh": {
+        "status": "COMPLETE",
+        "blob_paths": 987,
+        "shard_counts": {
+          "1": 254,
+          "2": 234,
+          "3": 234,
+          "4": 117,
+          "5": 148
+        },
+        "new_paths": [
+          "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_EN.md",
+          "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_KO.md",
+          "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md",
+          "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md",
+          "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md",
+          "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md"
+        ],
+        "physical_moves_performed": false
       }
     }
   },
@@ -308,6 +328,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S09B_PROTOCOL_METHOD_DEPENDENCY_AUDIT"
+    "last_verified_stage": "PART_1_S09C0_CURRENT_987_PATH_STRUCTURAL_SNAPSHOT_REFRESH"
   }
 }

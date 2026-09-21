@@ -1,11 +1,11 @@
 {
   "schema_version": "0.2",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "4c6141a1c01a6c56d4cba649a47e0b0396a459e6",
+  "path_snapshot_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 981,
+  "total_entries": 987,
   "batches": {
     "PART_1": {
       "count": 254,
@@ -506,7 +506,7 @@
       ]
     },
     "PART_3": {
-      "count": 230,
+      "count": 234,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -550,6 +550,8 @@
         "audits/process_integrity/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_2026-09-20_KO.md",
         "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_EN.md",
         "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md",
+        "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_EN.md",
+        "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_KO.md",
         "audits/process_integrity/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_2026-09-20_EN.md",
         "audits/process_integrity/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_2026-09-20_KO.md",
         "audits/process_integrity/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_2026-09-20_EN.md",
@@ -609,6 +611,8 @@
         "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md",
         "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md",
         "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
+        "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md",
+        "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md",
         "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_EN.md",
         "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
         "governance/EVALUATION_LEDGER_2026-09-13.json",
@@ -863,7 +867,7 @@
       ]
     },
     "PART_5": {
-      "count": 146,
+      "count": 148,
       "paths": [
         "docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
         "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
@@ -946,6 +950,8 @@
         "docs/methods/DOMAIN_BOUNDARY_KO.md",
         "docs/methods/DOMAIN_BOUNDARY.md",
         "docs/methods/ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md",
+        "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md",
+        "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md",
         "docs/methods/INDEX_EN.md",
         "docs/methods/INDEX_KO.md",
         "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
@@ -2115,8 +2121,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
-  "path_snapshot_note": "981-path anchor created with RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change this covered path set.",
+  "path_snapshot_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
+  "path_snapshot_note": "987-path anchor refreshed at S09C0; queue inclusion is structural and does not imply semantic promotion.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2153,5 +2159,28 @@
       "refresh_required": true
     },
     "next": "PART_1_S09C0_REFRESH_STRUCTURAL_985_PATH_SNAPSHOT_BEFORE_PHYSICAL_MIGRATION"
+  },
+  "s09c0_structural_snapshot_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
+    "anchor_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
+    "blob_paths": 987,
+    "shard_counts": {
+      "1": 254,
+      "2": 234,
+      "3": 234,
+      "4": 117,
+      "5": 148
+    },
+    "new_paths": [
+      "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_EN.md",
+      "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_KO.md",
+      "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md",
+      "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md",
+      "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md",
+      "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md"
+    ],
+    "next": "PART_1_S09C1_PHYSICAL_METHOD_MIGRATION_WITH_COMPATIBILITY_POINTERS"
   }
 }

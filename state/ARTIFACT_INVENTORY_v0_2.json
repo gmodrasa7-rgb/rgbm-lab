@@ -1,25 +1,25 @@
 {
   "schema_version": "0.2",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "4c6141a1c01a6c56d4cba649a47e0b0396a459e6",
-  "path_snapshot_note": "981-path structural anchor after creating RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change the covered path set.",
+  "path_snapshot_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
+  "path_snapshot_note": "987-path structural anchor refreshed at S09C0 from current main. Self-referential state writes can change state-file blob/tree SHAs after the anchor without changing the covered path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 981,
+    "blobs": 987,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 56,
-      "docs": 146,
+      "audits": 58,
+      "docs": 148,
       "edge_cases": 9,
       "engine": 28,
       "experiments": 204,
-      "governance": 134,
+      "governance": 136,
       "public": 13,
       "references": 2,
       "research": 56,
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 254,
       "2": 234,
-      "3": 230,
+      "3": 234,
       "4": 117,
-      "5": 146
+      "5": 148
     },
     "by_language_suffix": {
       "UNSUFFIXED": 471,
-      "EN": 254,
-      "KO": 256
+      "EN": 257,
+      "KO": 259
     }
   },
   "warnings": [
@@ -754,6 +754,34 @@
       "path": "audits/process_integrity/FINAL_PURPOSE_AND_INVARIANTS_v0_7_2026-09-20_KO.md",
       "sha": "19b35a1d7949639f808bacff1d453ec501d5aa8e",
       "size": 1989,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_EN.md",
+      "sha": "2dfecdfc5e25a2368767cd832d1f49a80ec03b31",
+      "size": 5040,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_KO.md",
+      "sha": "f698c5c2088d59a5ebdf69da566c09c3f19dfb4a",
+      "size": 6887,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -1564,8 +1592,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md",
-      "sha": "ae12f6f8b56bee694d78d08ebf54c77081bf17d2",
-      "size": 35622,
+      "sha": "5a2afe990d44113b44aec656e98c54cb08bbdc6a",
+      "size": 41822,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -1578,8 +1606,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md",
-      "sha": "d54cea309ab26ea4371f4d773b23ddf723322df1",
-      "size": 35613,
+      "sha": "a433bc20d7aa137cbcb1991fee7488b65fddd6ea",
+      "size": 41878,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -1620,8 +1648,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_EN.md",
-      "sha": "a70ae6212b084183907ded505a5f65a721892f55",
-      "size": 17342,
+      "sha": "26d3b073101fe4994e5c925f8131daa3d57ee60b",
+      "size": 17598,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -1634,8 +1662,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md",
-      "sha": "902870496410e264cd7a11f992ac6b1cdeea1270",
-      "size": 17364,
+      "sha": "7a8265cad3523f5969ce393b6e283d1c05867764",
+      "size": 17621,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -2263,9 +2291,37 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md",
+      "sha": "7e5adfea867af795accc0e8800c0d7292789e189",
+      "size": 6150,
+      "top_level": "docs",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "DOCS",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 5,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md",
+      "sha": "eea0b228b75ab59ce266125cafc794db25c0c21f",
+      "size": 7393,
+      "top_level": "docs",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "DOCS",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 5,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "docs/methods/INDEX_EN.md",
-      "sha": "d0f3b1b5424a9026e3ec3d40c86d839dbe39df06",
-      "size": 910,
+      "sha": "c643816bccc40bb87e0e3eaaefdcfccd32cd3aa9",
+      "size": 1917,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -2278,8 +2334,8 @@
     },
     {
       "path": "docs/methods/INDEX_KO.md",
-      "sha": "f31548775cc1a1cbeeed2de3c46f5928253c712e",
-      "size": 993,
+      "sha": "cb6bfb1d09335c5a9e76744a91e9f3aea7c446ce",
+      "size": 1997,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -7191,6 +7247,34 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md",
+      "sha": "5dc4641d60be76594cb055931bc8fb340561e8a9",
+      "size": 7924,
+      "top_level": "governance",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "GOVERNANCE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md",
+      "sha": "3596d53396fb5a971df9897706f2296ac4011c90",
+      "size": 9331,
+      "top_level": "governance",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "GOVERNANCE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_EN.md",
       "sha": "973a4ccb99a441f496452573cd94731853a30952",
       "size": 912,
@@ -7402,8 +7486,8 @@
     },
     {
       "path": "governance/INDEX_EN.md",
-      "sha": "cc034257a1b94201d11c6cba6acada6f233afaab",
-      "size": 2063,
+      "sha": "9cc5e5daffee0462dcca28e077e38fa987d12845",
+      "size": 2316,
       "top_level": "governance",
       "extension": ".md",
       "language_suffix": "EN",
@@ -7416,8 +7500,8 @@
     },
     {
       "path": "governance/INDEX_KO.md",
-      "sha": "2482db8aaeca8c5d8b61e74db65c9b5875456911",
-      "size": 2489,
+      "sha": "010ab93c48516da5ae931f2c030e66304d6b20db",
+      "size": 2759,
       "top_level": "governance",
       "extension": ".md",
       "language_suffix": "KO",
@@ -10286,8 +10370,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "8f66757d61be65180ad444305bf487c549301d5a",
-      "size": 489949,
+      "sha": "1d548ee85724c96a3db84c0f9b5b2b908c1a3aad",
+      "size": 490552,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10580,8 +10664,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "e44ee1c1b57dbafbadb451d66b3997516b245b84",
-      "size": 7666,
+      "sha": "a4e2dd590729f5c42502388d4b9f4c58796c01e8",
+      "size": 11584,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10748,8 +10832,8 @@
     },
     {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
-      "sha": "67ecc244b541c0ce0542f77053de13a9a4421a1d",
-      "size": 57762,
+      "sha": "732a945d9164d8e3308708636f0783e65aff2af0",
+      "size": 80445,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10776,8 +10860,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "547783b9cd6fab61a9e2da324273a6f693fcc432",
-      "size": 122435,
+      "sha": "280a4c2e355479f25c922d538cb0ceaeb12a7729",
+      "size": 129774,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -12820,8 +12904,8 @@
     },
     {
       "path": "theory/INDEX_EN.md",
-      "sha": "b57de4a4ef70d87120976c7914b21435e398cfe2",
-      "size": 7195,
+      "sha": "08b4a057690bc3b1b9c9f9cefc5bc92da2a3b03f",
+      "size": 7492,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
@@ -12834,8 +12918,8 @@
     },
     {
       "path": "theory/INDEX_KO.md",
-      "sha": "b642d4ff1f035b32e325081779807c7752826c08",
-      "size": 8003,
+      "sha": "cb43265802812bbc23c986b92eef500810af9687",
+      "size": 8348,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
@@ -13785,5 +13869,20 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e"
+  "path_snapshot_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
+  "s09c0_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
+    "anchor_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
+    "blob_paths": 987,
+    "new_paths_since_981": [
+      "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_EN.md",
+      "audits/process_integrity/GITHUB_CONFLICT_STALL_INCIDENT_2026-09-22_KO.md",
+      "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_EN.md",
+      "docs/methods/GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md",
+      "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md",
+      "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md"
+    ]
+  }
 }
