@@ -53,7 +53,7 @@ Check each file and its linked experiment/review/audit for status and evidence l
 - `UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md` — dynamic access ladder against hereditary capability caste
 - `STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_EN.md` — separate standing, governance, resource claims and external action
 - `NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_EN.md` — reward contribution/recovery without permanent compounding sovereignty
-- `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md` — identify candidate-generation suppression and forced-menu closure
+- `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md` — identify candidate-generation suppression and forced-menu closure
 - `FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md` — awareness and cross-checking of memory/retrieval/filter limits
 
 ## T3 — Recovered and historical material
