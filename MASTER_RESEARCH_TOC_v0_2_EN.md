@@ -71,8 +71,8 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Captured repository tree: **974 blobs**
-- Five shards: **254 / 234 / 223 / 117 / 146**
+- Captured repository tree: **976 blobs**
+- Five shards: **254 / 234 / 225 / 117 / 146**
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.1 is also a 944-artifact baseline and requires semantic revalidation before promotion.
 
