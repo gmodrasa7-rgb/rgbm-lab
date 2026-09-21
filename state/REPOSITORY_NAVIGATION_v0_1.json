@@ -9,11 +9,13 @@
   "entrypoints": {
     "ko": [
       "README_KO.md",
+      "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "RESEARCH_MAP_KO.md"
     ],
     "en": [
       "README_EN.md",
+      "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
       "RESEARCH_MAP_EN.md"
     ]
@@ -226,5 +228,19 @@
   "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
   "named_entity_case_publication_risk_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
   "elc_private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
-  "elc_measurement_vector": "state/ELC_MEASUREMENT_VECTOR_v0_1.json"
+  "elc_measurement_vector": "state/ELC_MEASUREMENT_VECTOR_v0_1.json",
+  "discovery_first_pillar": {
+    "status": "ACTIVE",
+    "roadmap_ko": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
+    "roadmap_en": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
+    "state": "state/MASTER_TOC_COMPLETION_STATE_v0_1.json",
+    "priority_order": [
+      "possibility_emergence_and_discovery",
+      "structure_and_relation_mapping",
+      "flow_and_comprehension_rearrangement",
+      "content_gap_completion",
+      "duplicate_and_misplacement_quarantine",
+      "verification_and_falsification_after_completion"
+    ]
+  }
 }
