@@ -3,6 +3,8 @@
 
 상태: **CASE SYNTHESIS / SUPPORT + COUNTERCASES**
 언어: **한국어 원본1**
+> 공개 안전 원칙: 이 문서의 실명 국가·기업·기관은 공개자료로 확인되는 관측을 제공하는 사례다. ELC/GSC는 그 관측을 설명할 수 있는 경쟁가설 중 하나이며, 해당 실명 주체 자체를 '착취적', 'ELC', '포식적'이라고 판정하지 않는다. 사실과 해석을 분리하고 경쟁설명을 유지한다.
+
 
 사례는 증명이 아니다. 생성자/통제자, 위험·보상 배분, exit/mobility, 평가·자원 통제, 단기이익, 장기 생성손실로 분해한다.
 
@@ -11,7 +13,7 @@
 
 Bennedsen et al.은 가족 CEO 승계가 외부 CEO 승계보다 성과를 악화시키는 인과효과를 추정했다. 영업자산수익률은 CEO 교체 전후 최소 4%p 하락했고, 효과는 빠르게 성장하는 산업·고숙련 산업·대기업에서 더 컸다.
 
-ELC 해석: 후계 candidate set의 폐쇄, 외부 talent competition 감소, 통제권 보존이 조직적응보다 우위.
+이론적 연결 후보: 후계 candidate set의 폐쇄, 외부 talent competition 감소, 통제권 보존이 조직적응보다 우위.
 
 출처: QJE 2007, DOI 10.1162/qjec.122.2.647; AER 2006, DOI 10.1257/aer.96.5.1559.
 
@@ -32,14 +34,14 @@ de la Croix, Doepke, Mokyr는 확장가족·클랜 내부 전승보다 guild/jou
 출처: QJE 2018, NBER w22131.
 
 ## C004 — Nokia
-관계: **폐쇄 피드백 지지 / 착취요소 약함**
+관계: **MECHANISM-RELEVANT OBSERVATION / 공개 사례연구 기반**
 
 INSEAD 연구는 상층의 경쟁공포, 중간관리자의 상사공포, 부정적 정보 공유 억제가 잘못된 낙관과 temporal myopia를 만들었다고 기술한다.
 
 이 사례는 GSC보다는 closure-feedback 사례다.
 
 ## C005 — 일본 1990s~2020s
-관계: **강한 복합 지지**
+관계: **MECHANISM-CONSISTENT OBSERVATIONS / CAUSAL ATTRIBUTION UNRESOLVED**
 
 ### 임금·노동시장
 OECD는 일본이 수십 년간 임금정체를 겪었다고 평가한다.
@@ -80,7 +82,7 @@ OECD 2026:
 ### 판정
 일본은:
 `저보상/이중성 + 낮은 이동성 + 주변부 훈련부족 + 연구고용 불안정 + 신규기업 자본제약 + 높은 R&D 투입 대비 약한 frontier output/productivity conversion`
-이 함께 나타나는 **ELC 강한 복합 후보사례**다.
+이 함께 관측되는 사례군이다. 이 조합은 ELC의 일부 예측과 정합적일 수 있으나, **일본 자체를 ELC 또는 착취적이라고 판정하지 않는다.** 인구구조, 거시환경, 산업구성, 정책변화 등 경쟁설명도 유지한다.
 
 ## C006 — 나치 독일의 유대계 과학자 추방
 관계: **강한 지지 / 생성능력 외부유출**

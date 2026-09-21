@@ -120,3 +120,5 @@ Physical moves/deletions require reference checks, a verified newer canon, prese
 - `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_EN.md`
 
 All remain HOLD and each has a dedicated adversarial branch BR-008~011.
+
+- `governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_EN.md` — separates source-backed named-entity facts from theory interpretation and public labeling.

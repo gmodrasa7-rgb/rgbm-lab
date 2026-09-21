@@ -73,7 +73,8 @@
         "engine/",
         "runtime/",
         "tests/",
-        "tools/"
+        "tools/",
+        "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md"
       ]
     },
     {
@@ -216,5 +217,6 @@
   "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
   "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
   "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_1.json"
+  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_1.json",
+  "named_entity_case_publication_risk_gate": "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md"
 }

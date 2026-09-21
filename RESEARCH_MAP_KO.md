@@ -67,6 +67,7 @@ R0/R1이 언제 실패하는지 공격한다.
 연구가 자기결론을 보호하거나 평가를 조작하지 못하도록 한다.
 
 - `governance/` — 언어, 분기, 회귀, provenance, release gate
+- `governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md` — 국가·기업·기관 실명 사례의 사실/해석 분리와 공개 리스크 게이트
 - `engine/` — 반증·우선순위·benchmark·재귀 연구 엔진
 - `runtime/` — generator/critic/judge + deterministic hard gate
 - `tests/` — 회귀·불변조건 테스트

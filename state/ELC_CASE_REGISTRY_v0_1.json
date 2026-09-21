@@ -35,16 +35,17 @@
     {
       "id": "ELC-C004",
       "domain": "corporate_nokia",
-      "relation": "SUPPORT_CLOSURE_NOT_EXTRACTION",
+      "relation": "MECHANISM_RELEVANT_OBSERVATION",
       "causal_strength": "QUALITATIVE_CASE",
       "sources": [
         "INSEAD_NOKIA"
-      ]
+      ],
+      "causal_attribution": "UNRESOLVED"
     },
     {
       "id": "ELC-C005",
       "domain": "japan_national_innovation_system",
-      "relation": "SUPPORT_COMPOSITE",
+      "relation": "MECHANISM_CONSISTENT_OBSERVATIONS",
       "causal_strength": "MULTI_SOURCE_OBSERVATIONAL_MECHANISTIC",
       "sources": [
         "OECD_JAPAN_2019",
@@ -53,7 +54,9 @@
         "NISTEP_2024",
         "IMF_WP_2024_246",
         "NATURE_2017_JAPAN"
-      ]
+      ],
+      "causal_attribution": "UNRESOLVED",
+      "public_label_prohibited": true
     },
     {
       "id": "ELC-C006",
@@ -138,5 +141,7 @@
     "NBER_W35491": {
       "url": "https://www.nber.org/papers/w35491"
     }
-  }
+  },
+  "publication_risk_gate": "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md",
+  "named_entity_policy": "Named entities provide source-backed observations; ELC/GSC mapping is interpretive and does not classify the entity itself."
 }
