@@ -2,7 +2,7 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
+  "path_snapshot_tree_sha": "4c6141a1c01a6c56d4cba649a47e0b0396a459e6",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
   "total_entries": 981,
@@ -1279,7 +1279,7 @@
         ],
         "notes": [
           "No new top-level GAP/FACET was created.",
-          "RESEARCH_RELATION_GRAPH_v0_1 remains stale; verified relations are staged here until enough content-level units are reviewed for graph rebuild.",
+          "RESEARCH_RELATION_GRAPH_v0_2 is now the active partial-core semantic graph for reviewed PART 1 units; v0_1 is provenance only. Further relations remain staged until S08 graph attack audit and additional semantic review.",
           "FINAL_PURPOSE v0.9 and LOWEST_RANK contain mixed normative/empirical or parent/domain layers and therefore require semantic splitting rather than wholesale promotion."
         ]
       },
@@ -1991,5 +1991,7 @@
       "scope": "PART_1_S01_TO_S05_ONLY",
       "repository_semantic_completeness": false
     }
-  }
+  },
+  "path_snapshot_commit_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
+  "path_snapshot_note": "981-path anchor created with RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change this covered path set."
 }

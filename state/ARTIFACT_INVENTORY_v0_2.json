@@ -2,8 +2,8 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
-  "path_snapshot_note": "S07 current-path snapshot after creating RESEARCH_RELATION_GRAPH_v0_2. State-file writes change tree/blob SHAs but not this covered path set.",
+  "path_snapshot_tree_sha": "4c6141a1c01a6c56d4cba649a47e0b0396a459e6",
+  "path_snapshot_note": "981-path structural anchor after creating RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change the covered path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
@@ -13784,5 +13784,6 @@
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
     }
-  ]
+  ],
+  "path_snapshot_commit_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e"
 }
