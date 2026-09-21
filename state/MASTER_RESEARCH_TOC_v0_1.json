@@ -125,8 +125,10 @@
       "status": "ACTIVE",
       "entrypoints": [
         "experiments/INDEX_KO.md",
-        "state/EXPERIMENT_REGISTRY_v0_1.json"
-      ]
+        "state/EXPERIMENT_REGISTRY_v0_1.json",
+        "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md"
+      ],
+      "note": "ABCD is a long-horizon simulation design, not a numerical simulation result; no system winner is declared."
     },
     {
       "id": "S11",
@@ -197,7 +199,9 @@
       "name_ko": "Private·Pre-Embodiment 계보",
       "status": "PARTIAL_RECOVERY",
       "entrypoints": [
-        "private/pre_embodiment/"
+        "research/private/INDEX_KO.md",
+        "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
+        "research/private/pre_embodiment/"
       ]
     },
     {
