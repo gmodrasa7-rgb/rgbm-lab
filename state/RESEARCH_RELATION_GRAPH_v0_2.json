@@ -30,7 +30,8 @@
     "pointer_nodes": 1,
     "s09a_semantic_split": "COMPLETE_DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST",
     "active_method_protocol_units": 2,
-    "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED"
+    "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED",
+    "s09c1_physical_method_migration": "COMPLETE_4_CURRENT_METHOD_FILES_PLUS_4_LEGACY_POINTERS"
   },
   "disposition_counts": {
     "MODIFY": 4,
@@ -51,7 +52,8 @@
     "s08_attack_audit_pass": true,
     "s09a_semantic_unit_surgery_pass": true,
     "s09b_dependency_audit_pass": true,
-    "s09b_physical_moves_performed": false
+    "s09b_physical_moves_performed": false,
+    "s09c1_physical_method_migration_pass": true
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -443,15 +445,15 @@
       "type": "METHOD_PROTOCOL_UNIT",
       "disposition": "KEEP",
       "role": "REAL_WORLD_RESEARCH_CONTINUITY_EXPERIMENT_PROTOCOL",
-      "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
-      "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "ko": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "en": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
       "boundary": "S09B dependency audit: operating research/experiment protocol, not a theory truth claim. It operationalizes continuity, exit, dependency and power-growth checks while separating support outcomes from coexistence-theory truth.",
       "strongest_counterexample": null,
       "minimum_test": null,
       "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
       "semantic_domain": "METHOD_PROTOCOL",
       "active_semantic_node": true,
-      "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__PHYSICAL_MOVE_DEFERRED",
+      "placement_status": "CURRENT_METHOD_PATH__LEGACY_THEORY_COMPATIBILITY_POINTER",
       "linked_experiments": [
         "experiments/029_resource_pressure_research_independence/"
       ],
@@ -596,15 +598,15 @@
       "type": "METHOD_PROTOCOL_UNIT",
       "disposition": "KEEP",
       "role": "STRUCTURED_DISAGREEMENT_RESEARCH_METHOD_CANDIDATE",
-      "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
-      "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+      "ko": "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "en": "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
       "boundary": "S09B dependency audit: structured independent precommitment, disagreement extraction, falsification, reality checking and feedback. E026 is the direct validation program; not an independent coexistence theorem.",
       "strongest_counterexample": "Structured disagreement adds no held-out correction or hypothesis value beyond cheaper single-model/self-critique baselines after cost and false-correction are counted.",
       "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation.",
       "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
       "semantic_domain": "METHOD",
       "active_semantic_node": true,
-      "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__PHYSICAL_MOVE_DEFERRED",
+      "placement_status": "CURRENT_METHOD_PATH__LEGACY_THEORY_COMPATIBILITY_POINTER",
       "linked_experiments": [
         "experiments/026_structured_disagreement_information_gain/"
       ],

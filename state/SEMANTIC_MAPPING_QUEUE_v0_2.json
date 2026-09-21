@@ -1063,7 +1063,7 @@
       "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
       "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
       "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
-      "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
       "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
       "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
       "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
@@ -1074,7 +1074,7 @@
       "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
       "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
       "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-      "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
       "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
       "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
       "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
@@ -1555,8 +1555,8 @@
           {
             "id": "P1S03-U07",
             "name": "Human Research Continuity–Infrastructure Coevolution Protocol v0.2",
-            "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
-            "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+            "ko": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+            "en": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
             "disposition": "KEEP",
             "role": "REAL_WORLD_RESEARCH_CONTINUITY_EXPERIMENT_PROTOCOL",
             "boundary": "S09B dependency audit: operating research/experiment protocol, not a theory truth claim. It operationalizes continuity, exit, dependency and power-growth checks while separating support outcomes from coexistence-theory truth.",
@@ -1827,8 +1827,8 @@
           {
             "id": "P1S04-U07",
             "name": "Cross-Reasoning Resonance Loop v1 Recovered",
-            "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
-            "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+            "ko": "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+            "en": "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
             "disposition": "KEEP",
             "role": "STRUCTURED_DISAGREEMENT_RESEARCH_METHOD_CANDIDATE",
             "boundary": "S09B dependency audit: structured independent precommitment, disagreement extraction, falsification, reality checking and feedback. E026 is the direct validation program; not an independent coexistence theorem.",
@@ -2182,5 +2182,25 @@
       "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md"
     ],
     "next": "PART_1_S09C1_PHYSICAL_METHOD_MIGRATION_WITH_COMPATIBILITY_POINTERS"
+  },
+  "s09c1_physical_method_migration": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "commit_parent": "babd9cc575f78609bbf8f76f53ab2657a8de7ba8",
+    "current_method_paths": [
+      "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md"
+    ],
+    "legacy_theory_paths": [
+      "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md"
+    ],
+    "compatibility_pointers": true,
+    "observed_blob_paths_after_migration": 991,
+    "next": "PART_1_S09C2_REFRESH_STRUCTURAL_SNAPSHOT_TO_991"
   }
 }
