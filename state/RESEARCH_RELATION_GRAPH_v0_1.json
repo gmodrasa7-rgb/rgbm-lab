@@ -11,7 +11,7 @@
   },
   "totals": {
     "nodes": 1137,
-    "edges": 2544,
+    "edges": 2702,
     "artifact_nodes": 944,
     "facet_nodes": 17,
     "latent_nodes": 24
@@ -24897,6 +24897,1112 @@
       "to": "ARTIFACT:theory/archive/superseded/INDEX_EN.md",
       "type": "BILINGUAL_MIRROR_OF",
       "semantic_authority": "KO_ORIGINAL_1"
+    },
+    {
+      "from": "ARTIFACT:README.md",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "repository human entrypoint"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/EDGE_CASE_DATABASE_v1.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "edge-case/error-genesis corpus and lineage"
+    },
+    {
+      "from": "ARTIFACT:engine/benchmark_registry.py",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "evidence measurement/promotion lifecycle"
+    },
+    {
+      "from": "ARTIFACT:engine/completion_gate.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:engine/constitutional_allocation_controller.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/continuity_checkpoint.py",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "continuity/integrity infrastructure"
+    },
+    {
+      "from": "ARTIFACT:engine/core_priority_guard.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/cross_agent_impact_metrics.py",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "evidence measurement/promotion lifecycle"
+    },
+    {
+      "from": "ARTIFACT:engine/edge_case_db.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:engine/evaluation_ledger.py",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "evidence measurement/promotion lifecycle"
+    },
+    {
+      "from": "ARTIFACT:engine/evaluation_ledger_chain.py",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "continuity/integrity infrastructure"
+    },
+    {
+      "from": "ARTIFACT:engine/evaluation_ledger_chain.py",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "evidence measurement/promotion lifecycle"
+    },
+    {
+      "from": "ARTIFACT:engine/live_reasoning_packet.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/memory_integrity.py",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "continuity/integrity infrastructure"
+    },
+    {
+      "from": "ARTIFACT:engine/meta_recursive_optimizer.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:engine/necessity_review.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/option_preservation_metrics.py",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "evidence measurement/promotion lifecycle"
+    },
+    {
+      "from": "ARTIFACT:engine/priority_allocation_agent.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/reasoning_regression_gate.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:engine/recursive_research_engine.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:engine/test_constitutional_allocation_controller.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/test_constitutional_allocation_controller.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "engine regression tests"
+    },
+    {
+      "from": "ARTIFACT:engine/test_core_priority_guard.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "authority/gate/runtime control"
+    },
+    {
+      "from": "ARTIFACT:engine/test_core_priority_guard.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "engine regression tests"
+    },
+    {
+      "from": "ARTIFACT:engine/test_recursive_research_engine.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "validation/regression/falsification machinery"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "project maturity/evidence gate state"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "gate regression lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v2.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "project maturity/evidence gate state"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v2.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "gate regression lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v3.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "project maturity/evidence gate state"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v3.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "gate regression lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "project maturity/evidence gate state"
+    },
+    {
+      "from": "ARTIFACT:governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "gate regression lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/EVALUATION_LEDGER_2026-09-13.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "claim/evidence promotion ledger"
+    },
+    {
+      "from": "ARTIFACT:governance/EVALUATION_LEDGER_2026-09-15_DELTA.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "claim/evidence promotion ledger"
+    },
+    {
+      "from": "ARTIFACT:governance/EVALUATION_LEDGER_2026-09-15_DELTA_E023.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "claim/evidence promotion ledger"
+    },
+    {
+      "from": "ARTIFACT:governance/EVALUATION_LEDGER_2026-09-15_DELTA_TRANSFER.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "claim/evidence promotion ledger"
+    },
+    {
+      "from": "ARTIFACT:governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "continuity quorum/hash-chain checkpoint"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C022__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C022__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C023__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C023__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C024__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/CLAIMS_md__C024__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README_EN.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README_EN.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README_KO.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/README_KO.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/REASONING_REGRESSION_GATE_v0_1_2026-09-18__7f73584a.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/REASONING_REGRESSION_GATE_v0_1_2026-09-18__7f73584a.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW_EN.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW_EN.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW_KO.md",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/WORKFLOW_KO.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN_md__19fa0aa7__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN_md__19fa0aa7__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO_md__17ff8d78__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO_md__17ff8d78__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_md__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_md__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_md__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_md__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN_md__37591ce0__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN_md__37591ce0__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO_md__c1c10b80__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO_md__c1c10b80__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_md__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_md__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_md__2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_md__2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN_md__3ea3f0e5__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN_md__3ea3f0e5__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO_md__367d299a__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO_md__367d299a__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN_md__44c6d917__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN_md__44c6d917__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO_md__0064cf62__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO_md__0064cf62__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN_md__1431767e__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN_md__1431767e__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO_md__63ab3965__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO_md__63ab3965__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN_md__bcdfb66a__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN_md__bcdfb66a__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO_md__b7dacc2d__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO_md__b7dacc2d__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO_md__bilingual_2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_1_RECOVERED_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_1_RECOVERED_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "review/promotion evidence lineage"
+    },
+    {
+      "from": "ARTIFACT:governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "reasoning regression review layer"
+    },
+    {
+      "from": "ARTIFACT:public/E007_ONE_PAGE_TECHNICAL_PITCH.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_DISCLOSURE_PROTOCOL.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_LICENSE_DECISION_2026-09-15.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_LICENSE_DECISION_2026-09-15_EN.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_LICENSE_DECISION_2026-09-15_KO.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_PROGRESS.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_PROGRESS_EN.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_PROGRESS_KO.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/index.html",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:public/reviewer_safe_work_sample.md",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "public release/reviewer-safe dissemination surface"
+    },
+    {
+      "from": "ARTIFACT:research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "to": "FACET:F6",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "private identity/source map supporting safe anonymized publication"
+    },
+    {
+      "from": "ARTIFACT:research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "to": "FACET:F9",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "provenance and entity-source lineage"
+    },
+    {
+      "from": "ARTIFACT:reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20.md",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "anti-closure review and regression layer"
+    },
+    {
+      "from": "ARTIFACT:runtime/OPEN_RECURSIVE_KERNEL_v0_1.json",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "runtime reasoning/authority infrastructure"
+    },
+    {
+      "from": "ARTIFACT:runtime/OPEN_RECURSIVE_KERNEL_v0_1.json",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "recursive reasoning/regression infrastructure"
+    },
+    {
+      "from": "ARTIFACT:runtime/intersection_runtime.py",
+      "to": "FACET:F4",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "runtime reasoning/authority infrastructure"
+    },
+    {
+      "from": "ARTIFACT:runtime/intersection_runtime.py",
+      "to": "FACET:F10",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "recursive reasoning/regression infrastructure"
+    },
+    {
+      "from": "ARTIFACT:state/DOCS_REGISTRY_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/DOCS_REGISTRY_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/MASTER_RESEARCH_TOC_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/MASTER_RESEARCH_TOC_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/MASTER_TOC_COVERAGE_STATUS_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/MASTER_TOC_COVERAGE_STATUS_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/PATH_ALIAS_REGISTRY_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/PATH_ALIAS_REGISTRY_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/REPOSITORY_NAVIGATION_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/REPOSITORY_NAVIGATION_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "machine-readable index/navigation state"
+    },
+    {
+      "from": "ARTIFACT:state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json",
+      "to": "FACET:F2",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "research continuity/index integrity"
+    },
+    {
+      "from": "ARTIFACT:state/ELC_CASE_REGISTRY_v0_1.json",
+      "to": "FACET:F1",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "case evidence registry"
+    },
+    {
+      "from": "ARTIFACT:state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_1.json",
+      "to": "FACET:F0",
+      "type": "INDEXED_BY_FACET",
+      "via": "graph_isolation_audit",
+      "reason": "historical foundational-gap registry"
+    },
+    {
+      "from": "ARTIFACT:state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_1.json",
+      "to": "M0:DISCOVERY_FIRST",
+      "type": "INDEXED_BY_RESEARCH_PILLAR",
+      "via": "graph_isolation_audit",
+      "reason": "historical discovery registry"
     }
   ],
   "layers": {
@@ -24904,6 +26010,7 @@
     "bottom_up_disposition": "COMPLETE_FOR_KO78_AND_UNSUFFIXED134",
     "latent_concepts": "24_RECOVERED",
     "full_semantic_unit_extraction": "IN_PROGRESS",
-    "bilingual_relation_inheritance": "241_KO_EN_pairs_generalized"
+    "bilingual_relation_inheritance": "241_KO_EN_pairs_generalized",
+    "graph_isolation_audit": "PASS_1_CLASSIFIED_STRUCTURAL_INFRASTRUCTURE"
   }
 }
