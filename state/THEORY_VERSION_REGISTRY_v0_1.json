@@ -73,9 +73,17 @@
       "raw_reservoir_ko": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
       "raw_reservoir_en": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_EN.md",
       "raw_state": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
-      "recovery_protocol_ko": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md",
-      "recovery_protocol_en": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_EN.md",
-      "status": "OPEN_NOT_EXHAUSTIVE"
+      "recovery_protocol_ko": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+      "recovery_protocol_en": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_EN.md",
+      "status": "OPEN_NOT_EXHAUSTIVE",
+      "raw_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json"
+    },
+    "candidate_set_closure": {
+      "ko": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "en": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
+      "logical_audit_ko": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
+      "logical_audit_en": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md",
+      "status": "HOLD_KEEP_WITH_QUALIFICATION"
     }
   },
   "superseded_policy": {
