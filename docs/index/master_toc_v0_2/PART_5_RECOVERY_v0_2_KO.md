@@ -6,9 +6,9 @@
 이 문서는 단일 95KB 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `docs`
-- 현재 경로 수: **136**
+- 현재 경로 수: **146**
 - [R] v0.1에서 직접 경로가 호출됨: **18**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **118**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **128**
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -51,6 +51,16 @@
 [U] `docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md`
 [U] `docs/INDEX_EN.md`
 [R] `docs/INDEX_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_KO.md`
 [U] `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
 [U] `docs/LEGACY_BRANCH_POLICY_2026-09-18_EN.md`
 [U] `docs/LEGACY_BRANCH_POLICY_2026-09-18_KO.md`
