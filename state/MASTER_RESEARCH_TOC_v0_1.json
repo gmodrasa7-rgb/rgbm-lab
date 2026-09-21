@@ -1476,5 +1476,13 @@
       "GAP-G",
       "GAP-U"
     ]
+  },
+  "discovery_first_completion_pillar": {
+    "status": "ACTIVE",
+    "roadmap_ko": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
+    "roadmap_en": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
+    "state": "state/MASTER_TOC_COMPLETION_STATE_v0_1.json",
+    "current_phase": 1,
+    "rule": "Complete possibility discovery, structure, relations, comprehension flow, content gaps, and quarantine before proof/pruning becomes the main queue."
   }
 }
