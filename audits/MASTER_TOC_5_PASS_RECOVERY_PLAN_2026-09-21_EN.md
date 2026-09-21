@@ -57,3 +57,20 @@ Verdict: **PASS 2/5 COMPLETE.**
 - New GAP/FACET labels: 0; canonical TOC edits: 0.
 
 Decision: PASS 2/5 COMPLETE.
+
+## Pass 3 result — direct source cross-check
+Status: **PASS 3/5 COMPLETE / THREE WITHIN-AXIS RESIDUALS SURVIVE**
+
+Direct comparisons covered the historical hypothesis reservoir against VIS/ACS, the 2026-09-13 integrity audit against the current runtime contract, the recovered Resource Constitution against PRC/self-interested coexistence/ELC-GSC, and the 2026-09-16 audit against current measurement protocols.
+
+Dispositions:
+- **LC-005 → MERGE.** The historical source forbids inferring subjective experience, while VIS/ACS already operationalizes a staged proto-affect candidate from observable valence/salience/action-control signatures.
+- **LC-010 → KEEP_SUBAXIS.** The integrity audit contains repeated concrete declarative-versus-causal failures, and the current runtime still explicitly separates repository presence from actual loading/execution. Keep as a recurrent F4/F10 failure mode.
+- **LC-015 → MERGE_WITH_PRC / HOLD_METRIC.** PRC already captures survivable rank loss. IRT remains an unresolved threshold metric beneath PRC.
+- **LC-016 → MERGE_WITH_SELF_INTERESTED_COEXISTENCE_AND_ELC / HOLD_METRIC.** The predation-versus-cooperation comparison is already represented by the self-interest decomposition and ELC/GSC; the recovered source explicitly says the exact formula was not recovered.
+- **LC-017 → KEEP_SUBAXIS / HOLD_MODEL.** Existing canon lists competing attractors and conditions but does not model a state-space basin boundary or stability criterion. A non-redundant dynamic-model residue remains.
+- **LC-023 → KEEP_SUBAXIS / HOLD_MEASUREMENT.** The source reports an observable policy-interaction pattern without claiming a hidden mechanism. VIS/ACS does not identify universal-policy override itself, so a dedicated measurement problem remains.
+
+Result: new top-level GAPs **0**; merges LC-005/015/016; retained within-axis candidates **LC-010/017/023**; externally validated promotions **0**.
+
+Verdict: **PASS 3/5 COMPLETE.**
