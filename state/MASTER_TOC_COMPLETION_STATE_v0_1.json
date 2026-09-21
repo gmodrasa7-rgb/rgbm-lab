@@ -31,7 +31,7 @@
     {
       "id": 1,
       "name": "artifact_structure_and_relation_mapping",
-      "status": "IN_PROGRESS_PHASE_1A_COMPLETE"
+      "status": "IN_PROGRESS"
     },
     {
       "id": 2,
@@ -115,8 +115,17 @@
   "phase_1_progress": {
     "phase_1A_structural_inventory": "COMPLETE",
     "artifact_inventory": "state/ARTIFACT_INVENTORY_v0_1.json",
-    "phase_1B_semantic_units": "PENDING",
-    "phase_1C_relation_graph": "PENDING",
-    "phase_1D_orphan_unclassified": "PENDING"
+    "phase_1B_semantic_units": "IN_PROGRESS",
+    "semantic_mapping_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
+    "phase_1C_relation_graph": "STRUCTURAL_BOOTSTRAP_COMPLETE_SEMANTIC_EDGES_PENDING",
+    "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
+    "phase_1D_orphan_unclassified": "PENDING_AFTER_SEMANTIC_MAPPING"
+  },
+  "current_counts": {
+    "tracked_blobs": 944,
+    "semantic_mapping_queue": 938,
+    "relation_graph_nodes": 1095,
+    "relation_graph_edges": 1681,
+    "unsuffixed_markdown": 209
   }
 }
