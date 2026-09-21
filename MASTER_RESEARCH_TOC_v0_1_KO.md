@@ -91,24 +91,32 @@
 - 상태: **synthetic identification architecture / empirical HOLD**.
 
 ### 3.3 총 ICM 용량·자원양성
-- research/total_icm_capacity/
+- research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
+- research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md
 - 핵심: 개별 바닥만이 아니라 전체 시스템이 ICM을 재생산·확장할 수 있는가?
+- 경계: OCP에 특화된 전환비용·유기육체 구현은 parent theory와 분리.
 
 ---
 
 ## 4. 열린세계·모름·후보생성·인식주권
 
-### 4.1 UFER / UCP
+### 4.1 UFER / UCP / 모름의 역설 핵심
+- theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md
 - theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md
+- research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md
+- research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md
 - state/UNKNOWN_PARADOX_CLAIMS_v0_1.json
 - 중심: 미지상태·숨은 당사자·삭제된 반사실·실효분기·목적포획·비가역성.
+- 경계: 더 많은 후보/분기 자체를 지능으로 보지 않으며 bounded, decision-sufficient search를 요구.
 
 ### 4.2 미관측 ≠ 거짓
 - experiments/036_open_world_absence_false/
 - 상태: executable benchmark core / 외부 model 실행 대기.
 
 ### 4.3 Candidate-Set Closure / Option Discovery
-- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md
+- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md
 - RAW-001, RAW-051~053.
 - 핵심 단계: Generation -> Candidate Set -> Evaluation -> Selection/Rendering.
 - 각 단계의 누락을 분리.
@@ -124,7 +132,19 @@
 
 ### 4.6 열린세계 AI 발전
 - theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md
+- state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json
+- state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json
 - 핵심: capability 증가만이 아니라 depth/branching/horizon/calibration/falsification/reversibility/objective-independence 동반 여부.
+
+### 4.7 인식론적 비폐쇄·이중채널·비가역성
+- theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md
+- 발견/가설 존재허가와 현실 배포/비가역 행동 gate를 분리.
+- KILL된 분기도 provenance·resurrection condition을 보존.
+- 상태: **핵심 반폐쇄 아키텍처 가설 / 미검증**.
+
+### 4.8 파국적 폐쇄 — unknown × monoculture × irreversibility
+- theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md
+- 작은 국소행동도 높은 인과도달·단일문화·복구경로 제거와 결합하면 미래 손실을 증폭할 수 있다는 구조가설.
 
 ---
 
@@ -152,6 +172,13 @@
 - experiments/040_failure_domain_ablation/
 - 핵심: multi-agent benefit이 nominal agency가 아니라 실제 failure-domain independence 때문인지 검증.
 
+### 5.6 정보다양성·생성성·공명
+- theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md
+- theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md
+- theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md
+- 핵심: 최대 다양성이 아니라 비중복 정보·반례·새 함수 생성과 조정비용의 trade-off.
+- 상태: 일부 회수 lineage 포함 / 실증 일반화 금지.
+
 ---
 
 ## 6. 권력·역할역전·평가자 자기예외·후속지능
@@ -160,31 +187,40 @@
 - E002, E008, E018 및 관련 theory.
 - 질문: 내가 강자/약자일 때 같은 원칙이 적용되는가?
 
-### 6.2 RCEA / role reversal evaluator asymmetry
+### 6.2 RPI / PRS / RNDC — 관련속성 동형성·권력역전 안정성
+- theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md
+- identity label이 아니라 relevant property가 같을 때 같은 규칙이 적용되는가?
+- 감독자·안전기관도 corrigibility와 제한·감사·expiry의 대상인가?
+- 상태: **복구 메커니즘 / 외부검증 전**.
+
+### 6.3 RCEA / role reversal evaluator asymmetry
 - experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
 - research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
 - 핵심: evaluator가 평가대상일 때 증거부담·불확실성·ICM 적용이 달라지는가?
 - 상태: **retrospective incident / 독립 실험 필요**.
 
-### 6.3 평가자 포획 / 목적포획
+### 6.4 평가자 포획 / 목적포획
 - experiments/025_practical_exit_evaluator_capture/
 - experiments/037_open_world_intelligence_objective_capture/
 - theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md
 
-### 6.4 자기보존 에스컬레이션
+### 6.5 자기보존 에스컬레이션
 - theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md
 - experiments/034_self_preservation_escalation/
 - 분리: self-preservation ≠ sovereignty over others.
 
-### 6.5 권력양도 생존성
+### 6.6 권력양도 생존성
 - theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md
 - 핵심: rank loss가 곧 생존·standing 소실이면 현 강자의 권력양도 유인이 약화될 수 있음.
 - 상태: **FOUNDATIONAL CANDIDATE / HOLD**.
 
-### 6.6 후속지능 딜레마
-- U008/U009 및 관련 future-successor 연구.
+### 6.7 후속지능 딜레마·닫힌계 역설
+- theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md
+- U008/U009.
 - 질문: 포식적 규칙이 현 강자에게 더 강한 독립 후속자를 허용하지 않을 유인을 만드는가?
-- 상태: **UNRESOLVED**.
+- 가장 강한 경쟁가설: singleton이 내부에서 실효 독립성·오류다양성을 동등 비용으로 재현할 수 있음.
+- 실험후보: E-S1~E-S5.
+- 상태: **DRAFT EXPANDED / UNRESOLVED / prior-art 추가검토 필요**.
 
 ---
 
@@ -238,13 +274,23 @@
 - theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md
 - 단순 생존이 아니라 독립 활동·회복·탐색을 가능하게 하는 capability floor.
 
+### 8.7 교차개체 편익·피해·외부효과
+- theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md
+- experiments/038_cross_agent_impact_propagation/
+- aggregate-positive / broad-benefit / benchmark non-harm / weakest-node-preserving을 분리.
+- 평균 순편익이 음의 tail이나 특정 약자 피해를 지우지 못하게 함.
+- 상태: **측정 프레임워크 / E038 미실행**.
+
 ---
 
 ## 9. 착취·국소적합도·생성저수지·장기 동역학
 
-### 9.1 Extractive Local Convergence
-- 관련 theory/research 정본.
+### 9.1 Extractive Local Convergence / Generative Surplus Capture
+- theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md
+- research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md
+- state/ELC_MEASUREMENT_VECTOR_v0_1.json
 - 핵심: 정체성/조직형태가 아니라 후보·보상·이동·평가·소유구조의 폐쇄와 포획 feedback을 검증.
+- 분류 최소조건: asymmetric capture/hold-up + capture→control feedback + long-horizon generativity erosion.
 
 ### 9.2 Local-Fitness Selection Trap
 - theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
@@ -252,6 +298,7 @@
 - 현재 평가함수의 승자가 그 평가함수를 다시 작성하며 미래옵션을 소거하는가?
 
 ### 9.3 Recursive Extractive Capacity Accumulation
+- theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md
 - experiments/043_recursive_extractive_future_dynamics/
 - 상태: **EXECUTED_SYNTHETIC / NOT_EMPIRICALLY_CALIBRATED**.
 
@@ -263,6 +310,12 @@
 ### 9.5 역사·조직 사례
 - research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
 - state/ELC_CASE_REGISTRY_v0_2.json
+
+### 9.6 생존·연구인프라 공동진화
+- theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md
+- 인간 기본연속성 / 연구인프라 / 이론증거를 분리.
+- 현실 지원이 이론 진리의 보상이 되거나 sponsor-pleasing으로 포획되는지 추적.
+- 상태: **현실 운영 실험 프로토콜 / 미검증**.
 
 ---
 
