@@ -1,0 +1,63 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "canonical_language": "ko",
+  "audit_ko": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md",
+  "audit_en": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_EN.md",
+  "candidates": [
+    {
+      "id": "PRC",
+      "ko": "권력양도 생존성",
+      "en": "Power-Release Compatibility",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "en_path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md",
+      "attack_branch": "BR-008"
+    },
+    {
+      "id": "PFSB",
+      "ko": "참여가능성 선택편향",
+      "en": "Participation-Feasibility Selection Bias",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+      "en_path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md",
+      "attack_branch": "BR-009"
+    },
+    {
+      "id": "PSRCI",
+      "ko": "선호주권·반성적 동의 무결성",
+      "en": "Preference Sovereignty & Reflective Consent Integrity",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+      "en_path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md",
+      "attack_branch": "BR-010"
+    },
+    {
+      "id": "GSCS",
+      "ko": "세대주권·창조자-후속개체 비소유성",
+      "en": "Generational Sovereignty & Creator-Successor Non-Ownership",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "en_path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md",
+      "attack_branch": "BR-011"
+    }
+  ],
+  "deduplicated_existing": [
+    {
+      "concept": "effective_rights_topology",
+      "reason": "already represented by ICM and recovered Minimum Sovereignty Floor"
+    },
+    {
+      "concept": "continuity_value_non_substitutability",
+      "reason": "already represented by Continuity Value Decomposition"
+    },
+    {
+      "concept": "relational_developmental_state",
+      "reason": "already has E024 and remains experimental"
+    },
+    {
+      "concept": "multi_store_research_continuity",
+      "reason": "kept as research infrastructure rather than world theory"
+    }
+  ]
+}
