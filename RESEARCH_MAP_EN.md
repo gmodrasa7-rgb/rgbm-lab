@@ -7,6 +7,11 @@ Purpose: give humans and AI one ordered path from purpose to definitions, falsif
 
 ## Reading order
 
+### Multi-facet index
+- `MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md`
+- Use orthogonal facets to find evidence lifecycle, continuity infrastructure, role division, physical extension, release/reproducibility, temporal structure, error repair, and reserve-capacity work that a single conceptual flow can hide.
+
+
 1. `README_EN.md`
 2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 3. this file `RESEARCH_MAP_EN.md`
