@@ -26,6 +26,7 @@
 - theory/archive/superseded/INDEX_KO.md — 대체된 역사 theory
 - state/REPOSITORY_NAVIGATION_v0_1.json — 세부 기계분류
 - state/MASTER_RESEARCH_TOC_v0_1.json — 이 통합목차의 기계판독본
+- RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md — 각 축의 Theory/Measurement/Experiment/External 4층 증거부채 지도
 
 색인 간 충돌 시: 한국어 원본1의 최신 정본·버전 registry·감사기록을 함께 확인한다.
 
@@ -1254,6 +1255,12 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 ---
 
 ## 19. 현재 구조적 결함 / v0.1 공개 경고
+
+### 19.0 성숙도/증거부채 진입점
+- RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md
+- 같은 축의 문서 수보다 T/M/E/X 중 어느 층이 비어 있는지 우선 확인한다.
+- Theory가 증가하고 External이 HOLD인 상태를 연구완성으로 오인하지 않는다.
+
 
 1. FINAL_PURPOSE_AND_INVARIANTS_v0_9에 OCP 구현규칙 혼입 — parent/child 경계 수정 필요.
 2. theory 생성속도 > 독립 검증속도.
