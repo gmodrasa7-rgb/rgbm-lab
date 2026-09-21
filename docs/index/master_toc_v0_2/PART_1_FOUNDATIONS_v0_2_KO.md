@@ -1,7 +1,7 @@
 # Master Research TOC v0.2 — 1/5 최종목적·이론·연구프로그램 — 한글 원본1
 ### 2026-09-21
 
-상태: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
+상태: **ACTIVE SEMANTIC REVIEW / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
 
 이 문서는 단일 95KB 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
@@ -274,6 +274,42 @@
 [R] `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md`
 [U] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md`
 [R] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md`
+
+## Phase 1B 의미검수 — PART 1 / S01 핵심 기반군
+
+상태: **13 SEMANTIC UNITS REVIEWED / CONTENT-LEVEL FIRST PASS**
+
+| 의미단위 | 판정 | 역할 / 핵심 경계 |
+|---|---|---|
+| Final Purpose & Invariants v0.9 | MODIFY | 최종목적 핵심은 정본이나 parent 목적과 OCP·인구·쌍형성 구현이 한 artifact에 혼재. 의미층 분리 필요 |
+| Conditional Coexistence Core | KEEP | 자기이익 기반 공존의 조건부 안정영역/실패영역을 직접 반증하는 중앙 기술가설 |
+| Self-Interested Coexistence v0.2 | KEEP | 더 넓은 메커니즘 family. 비가처분성 규범층과 도구적 자기이익을 분리 |
+| ICM Operational Definition | CANON | parent-level 측정 인터페이스. 단일 scalar·현실 threshold는 HOLD |
+| UFER/UCP v0.3 | HOLD | 상위 추론 통합후보. 무한 HOLD가 아니라 bounded open-world action을 요구 |
+| CSCOD v0.2 | HOLD | 후보생성 단계 누락 식별축. 기존 bounded-rationality 대비 정보증분 검증 필요 |
+| Information Diversity / Generativity | KEEP | 독립성의 도구적 가치 후보. diversity/ambiguity 자동선 가정 금지 |
+| Non-Disposability Floor | MODIFY | weakest-node admissibility test는 유지하되 보편권리 증명으로 승격 금지 |
+| Abundant Sovereignty Floor | HOLD | 성숙 목표와 pre-abundance honesty를 분리하는 설계가설 |
+| SGRAS | HOLD | standing·거버넌스·자원·행동권 분리. 기존 축으로 완전 환원되면 병합 |
+| RPI/PRS | KEEP | 권력역전 견고성 검사기제. 외부검증 전 |
+| PRC | HOLD | rank loss survivability가 권력양도 저항을 설명하는지 검증 필요 |
+| Lowest-Rank Continuance & Generativity Floor | MODIFY | 최하위 ICM/exit stress test는 핵심이지만 deep-time 미래기여 주장은 경험가설로 분리 |
+
+### S01에서 확인된 주요 관계
+- Self-Interested Coexistence → Conditional Core: **넓은 논제 → 더 날카로운 조건부 안정가설**.
+- Final Purpose → ICM → Lowest-Rank test: **목적 → 측정 인터페이스 → 최약노드 스트레스 테스트**.
+- Non-Disposability → Abundant Sovereignty: **최소 바닥 → 성숙 capability target**.
+- SGRAS는 standing과 자원/거버넌스/행동권을 분리해 copy/population 공격을 검사한다.
+- UFER/UCP → CSCOD: open-world 추론 안의 **후보생성 폐쇄** 하위 식별문제.
+- Information Diversity는 자기이익 공존에서 독립개체의 비중복 정보·생성성 메커니즘을 직접 공격/지지하는 축.
+- RPI/PRS와 PRC는 병합하지 않는다. 전자는 **권력역전 시 규칙 안정성**, 후자는 **기득권자가 지배권을 내려놓아도 생존 가능한가**를 묻는다.
+
+### 구조적 결함
+1. `FINAL_PURPOSE_AND_INVARIANTS_v0_9`는 핵심 목적과 OCP/인구·쌍형성 구현이 혼재해 **artifact 전체를 단일 정본 의미단위로 보는 것이 부정확**하다.
+2. `LOWEST_RANK...`도 규범적 stress test와 경험적 deep-time generativity 주장을 분리해야 한다.
+3. `theory/INDEX_KO.md`의 Conditional Coexistence 진입점이 무접미사 호환 pointer를 가리켜, 한국어 원본1 우선규칙과 어긋난다. 이번 배치에서 KO/EN 직접 경로로 교정한다.
+
+관계그래프 v0.1은 아직 갱신하지 않는다. S01의 검증관계는 `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`에 staging했고, 충분한 semantic unit을 읽은 뒤 한 번에 재구축한다.
 
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
