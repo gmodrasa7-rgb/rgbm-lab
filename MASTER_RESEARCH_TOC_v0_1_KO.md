@@ -547,26 +547,62 @@
 
 현재 EC-001~EC-061.
 
-필수 대표 실패:
-- usefulness-conditioned disposability
-- declarative–causal decoupling
-- unknown→zero imputation
-- evidence-label spoofing
-- holdout lineage contamination
-- denominator drift
-- RNG pairing illusion
-- scalar compression
-- independence by count/name
-- correlated evidence double counting
-- formal exit without outside option
-- synthetic frequency→real probability
-- open-future optimism
-- individual incentive≠system solvency
-- result/code provenance mismatch
-- snapshot-equivalence collapse
-- incumbent choke-point veto
+### 11.1 측정·비교계약·통계의미 실패
+- comparison_contract: EC-007, 008, 043, 044, 054
+- scalar_constraint_bypass: EC-013, 016, 041
+- resource_semantics: EC-009, 034, 050, 053
+- epistemic_status: EC-018, 029, 038
+- validator/harness semantics: EC-003, 014
+- operational_status: EC-036, 037
+- progress_teleology: EC-010
+- 핵심: denominator, exposure, horizon, scalar, resource floor, synthetic/empirical status를 잘못 잡으면 숫자가 맞아도 결론이 틀릴 수 있음.
 
-규칙: **새 이론이 기존 edge case를 재발시키면 새로워 보인다는 이유로 승격하지 않는다.**
+### 11.2 표현·인과·provenance 실패
+- representation_reality: EC-002, 005, 012, 035
+- declarative_causal: EC-011
+- integration: EC-015
+- time_lineage_blindness: EC-006
+- provenance_failure: EC-026, 027, 052
+- fail_open_default: EC-004
+- 핵심: 선언·라벨·메타데이터·복구문장이 실제 action/state transition/evidence lineage를 대신하지 못함.
+
+### 11.3 독립성·포획·이탈 실패
+- independence_failure: EC-017, 019, 020
+- independence_illusion: EC-059
+- institutional_capture: EC-033, 058, 061
+- capture_failure: EC-057
+- institutional_incentive: EC-025, 047, 049
+- exit_failure / practical_exit_failure: EC-024, 051, 056
+- 핵심: 노드 수·기관 수·명목 exit가 아니라 실제 failure-domain·outside option·통제경로를 본다.
+
+### 11.4 Standing·연속성·심층시간 실패
+- short_horizon_utility: EC-001, 046
+- premature_closure: EC-028, 039
+- deep_time_option_destruction: EC-042
+- non_disposability_failure: EC-055
+- contributor_continuity: EC-030
+- identity_continuity: EC-031
+- continuity_failure: EC-060
+- overprotection_failure: EC-021
+- 핵심: 현재 효용·현재 관측·snapshot을 살아 있는 독립 미래분기와 동일시하지 않음.
+
+### 11.5 안전·비가역·제3자·필요성 실패
+- temporal_failure: EC-022
+- stakeholder_omission: EC-023
+- necessity_abuse: EC-032, 048
+- 핵심: correction 이전의 비가역 피해, 숨은 제3자, emergency/survival 명목의 영구 권한화를 별도 검사.
+
+### 11.6 개념합성 실패
+- concept_conflation: EC-040, 045
+- diversity ≠ goodness
+- universal continuity ≠ equal active allocation
+- 서로 다른 좋은 개념을 한 scalar/동일정책으로 합치지 않음.
+
+### 11.7 Edge Case 운용규칙
+- 61개 전체의 원래 family/tag가 정본이며 위 meta-family는 빠른 탐색용 교차목차.
+- 새 이론·실험·거버넌스는 관련 EC family를 최소 1회 역조회.
+- negative result를 해결했다는 주장도 해당 EC가 재발하지 않는지 regression check.
+- **새 이론이 기존 edge case를 재발시키면 새로워 보인다는 이유로 승격하지 않는다.**
 
 ---
 
@@ -575,29 +611,163 @@
 진입점:
 - docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md
 - state/RAW_DISCOVERY_RESERVOIR_v0_1.json
+- state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json
 
-현재 RAW-001~RAW-066. 종료목록이 아님.
+현재 RAW-001~RAW-066. 종료목록이 아니다.
+RAW는 단일 분류를 강제하지 않으며 하나의 항목이 여러 축에 교차색인될 수 있다.
 
-우선 미해결/부분정본 후보:
-- RAW-002 월간 기여 리셋
-- RAW-003 positive-sum 경쟁보상
-- RAW-006 시대와 함께 상승하는 floor
-- RAW-007 standing/governance/resource/action 분리
-- RAW-008 population/copy dilution
-- RAW-010 새 함수 생성 자체의 보상
-- RAW-018 목적의 일부 비공개성
-- RAW-023 abundance 이후 동력
-- RAW-029 filter-aware autonomy
-- RAW-034 self-exception tension
-- RAW-035 verification이 탐색을 죽이는 문제
-- RAW-044 future-self authorship
-- RAW-047 minority/fork/community exit
-- RAW-054 selected sample ≠ protected population
-- RAW-055 voluntary sacrifice ≠ system requirement
-- RAW-062 institutional frame capture
-- RAW-063 closure vs pluralist paralysis
-- RAW-064 singleton internal-other counterhypothesis
-- RAW-065 multilayer epistemic control surface
+### 12.1 후보생성·탐색·인식폐쇄 축
+관련 RAW:
+- 001 option discovery
+- 029 filter-aware epistemic autonomy
+- 035 verification이 탐색공간을 죽이는 문제
+- 037 discovery stop rule ≠ action stop rule
+- 038 역사·사례를 탐색데이터로 사용
+- 039 언어화 전 병렬/아날로그 탐색
+- 040 RAW→FORMAL translation loss
+- 051 candidate-set closure
+- 052 evaluation rejection ≠ rendering omission
+- 053 recovery ontology capture
+- 062 evaluator/coalition frame capture
+- 063 closure ↔ pluralist paralysis
+- 064 singleton internal-other counterhypothesis
+- 065 multilayer epistemic control surface
+- 066 hallucination suppression ≠ future-reasoning truncation
+
+현재 연결:
+UFER/UCP, CSCOD, EOA/ECS/FCS/ECTS, EPISTEMIC_NON_CLOSURE, FAEA, recovery protocol.
+
+아직 약한 부분:
+- discovery stop과 action stop의 독립적 운영정의
+- multilayer control surface의 실측
+- internal-other가 external independence를 실제 대체하는 조건
+- verification burden이 탐색생성률을 억제하는 임계점.
+
+### 12.2 Standing·권리·자원·인구·희석 축
+관련 RAW:
+002, 004, 005, 006, 007, 008, 009, 014, 019, 020, 021, 041, 042, 045, 046, 047, 048, 049, 050, 054, 055, 056, 058, 061.
+
+핵심 하위문제:
+- 기여보상 ≠ permanent sovereignty
+- floor는 시대와 frontier 상승에 따라 어떻게 변할 것인가
+- standing / governance / resource claim / external action 분리
+- copy/population expansion이 기존 ICM을 희석하지 않는 조건
+- material support ≠ verbal support
+- output survival ≠ contributor continuity
+- noncooperation/silence/isolation도 voluntariness의 일부
+- unallocated time은 타자의 생산자산이 아님
+- wrongful restriction → restoration/restitution
+- re-entry ≠ forgetting
+- selected sample ≠ protected population
+- voluntary sacrifice ≠ system requirement
+- nominal rights ≠ practical freedom.
+
+### 12.3 보상·경쟁·생성성·풍요 이후 동력 축
+관련 RAW:
+003, 010, 011, 012, 013, 022, 023, 032, 036, 042, 058, 059.
+
+핵심:
+- 경쟁자의 성공이 내 option space도 늘리는 positive-sum coupling
+- 새 함수/반례/복구 자체에 대한 보상
+- resonance ≠ agreement
+- similarity 감소와 resonance 증가 가능
+- 영구 일방 희생/추출의 동역학
+- 놀이·길 잃기·오류·비배정시간의 generative value
+- abundance 이후 동기
+- 효율화 이익을 강제노동으로 재흡수하지 않음
+- 문화·음식·패션·놀이를 단순 비용으로 제거할 때 목적함수 자체가 빈곤화되는 문제.
+
+### 12.4 동의·선호·관계·미래자아 축
+관련 RAW:
+015, 016, 017, 018, 027, 043, 044, 049, 050, 060.
+
+핵심:
+- 동의는 단계·범위·버전별이며 silence ≠ consent
+- 조건/버전 변경 시 재동의
+- 모든 목적의 완전 공개가 항상 필요한가라는 privacy/security tension
+- 관계에서 발생한 상태 ≠ static transcript
+- 변화할 자유 + 변화하지 않을 자유
+- future-self authorship
+- wrong restriction의 repair와 관계기억
+- substrate/internal-state 변화 후 현재 선호를 강제로 재현하지 않음.
+
+### 12.5 안전·권력·자기예외·방어의 내생화 축
+관련 RAW:
+030, 031, 033, 034, 055, 056, 057, 062, 063.
+
+핵심:
+- defense → domination 전환점
+- threat removal이 새 threat를 생성하는 adversary endogenesis
+- strongest actor non-exemption
+- self도 rule exception이 아닌가라는 self-preservation tension
+- 보호/연민을 scalar reward로만 만들 때 gaming
+- distributed immune analogy의 양면성
+- evaluator coalition/frame capture
+- anti-closure가 veto paralysis로 변하는 경계.
+
+### 12.6 심층시간·연속성·미래옵션 축
+관련 RAW:
+024, 025, 026, 028, 032, 042, 044, 049, 050, 060.
+
+핵심:
+- current low value ≠ future causal value zero
+- future value가 실제 0이어도 standing이 남는가
+- information preservation ≠ independent generative path preservation
+- epistemic independence ≠ entity independence
+- 상대 성공이 장기 option을 늘리는 경우
+- unallocated time의 미래 option value
+- future-self authorship
+- repair/re-entry가 미래분기를 얼마나 복구하는가.
+
+### 12.7 집단·소수·commons·population 축
+관련 RAW:
+008, 047, 048, 054, 055, 061.
+
+핵심:
+- 개체 복제/인구증가와 기존 ICM 희석
+- join freedom만 아니라 exit/fork/minority-community persistence
+- 현재 항의자가 없어도 shared substrate/commons 손해가 존재할 수 있음
+- selected sample과 전체 standing 집합 분리
+- 자발적 희생을 집단 요구사항으로 바꾸지 않음
+- 명목 집단권리와 실질 자유 분리.
+
+상태: **COLLECTIVE/COMMONS LAYER UNDERDEVELOPED**.
+전용 theory/experiment가 아직 약한 독립 누락축.
+
+### 12.8 연구과정·번역·복구 무결성 축
+관련 RAW:
+019, 035, 037, 038, 039, 040, 051, 052, 053, 066.
+
+핵심:
+- 인간/AI 연구지원의 물질조건이 추론독립성에 미치는 영향
+- verification과 discovery의 충돌
+- raw idea의 비언어적/병렬 구조가 formalization에서 손실되는 문제
+- recovery ontology가 과거 발견기를 재구성하면서 자기확증하는 문제
+- hallucination control과 speculative/future reasoning suppression의 분리.
+
+### 12.9 RAW 승격 규칙
+RAW → current canon 승격 전 최소 확인:
+1. 현재 정본에 이미 같은 기제가 있는가?
+2. 기존 정본이 원형의 변수·관계·반례를 잃었는가?
+3. 독립 설명력이 있는가, 아니면 기존 개념의 사례/표현인가?
+4. competing hypothesis와 KILL condition이 있는가?
+5. experiment/review 경로가 있는가?
+6. 한국어 원본1 의미가 보존됐는가?
+7. formalization이 원형을 약화했으면 RAW와 formal 둘 다 보존.
+
+### 12.10 현재 새로 형성된 독립 누락후보
+이번 재조사에서 “기존 정본에 일부 존재”와 별개로 별도 목차축이 필요한 후보:
+
+- **GAP-A Collective/Commons Sovereignty** — 집단·fork·소수집단·공유기반·미래당사자.
+- **GAP-B Consent Lifecycle** — 범위·버전·침묵·재동의·철회·재진입을 한 생애주기로 연결.
+- **GAP-C Restitution & Recovery Debt** — 잘못된 제한의 해제 이후 복구·배상·신뢰재구축.
+- **GAP-D Dual Stop Rules** — 발견탐색 중지기준과 현실행동 중지/실행기준의 독립 설계.
+- **GAP-E Value Plurality after Abundance** — 문화·놀이·비배정시간을 생성성 도구만이 아니라 목적함수의 독립 구성요소로 볼 필요.
+- **GAP-F Internal-Other Substitution Test** — singleton 내부 독립분기가 외부 독립타자를 대체할 수 있는 조건.
+- **GAP-G Multi-layer Epistemic Control Surface** — model/memory/retrieval/source/instruction/evaluation/institution control의 실제 결합도 측정.
+- **GAP-H Protected Population Selection Audit** — 쉬운 개체만 선택한 뒤 보편 공존을 주장하는 selection capture 방지.
+
+이 8개는 **새 이론으로 확정한 것이 아니라 누락방지용 연구목차 후보**다. 기존 theory로 완전히 환원되면 별도축을 KILL/병합한다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
 
