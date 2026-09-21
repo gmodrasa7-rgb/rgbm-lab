@@ -32,6 +32,11 @@ O Dissent–Harm Identification — P0 safety-capture identification gap; partia
 P Social Choice/Preference Aggregation — foundational integration/measurement gap; majority-insufficient is stated but no shared-decision rule is integrated.
 Q Entity Individuation/Copy-Fork-Merge Accounting — P0 identification gap; operational standing/accounting unit remains unresolved.
 R Effective Power Topology — P0 measurement gap; shared operational power/rank vector is missing across E008/PRC/ELC/ICM.
+S Agent Recognition/Functional Agency Scope — P0 foundational identification gap; inclusion into the affected-agent review set remains unresolved.
+T Evaluator Genesis/Authority Bootstrap — P0 meta-governance gap; initial evaluator/rubric authority lacks a bootstrap model.
+U Measurement/Representation/Nuisance Invariance — P0 method gap; no project-wide contract spans wording, labels, denominators, baselines, renderers, horizons, and lineage.
+V Causal Reach × Irreversibility × Recovery Burden — P0 action-governance/measurement gap; evidence burden is not yet mapped to reach and recovery loss.
+W Erased-Counterfactual/Self-Justifying Pruning — P0 epistemic-causal gap; interventions can erase their future falsification channels.
 
 Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
 
