@@ -37,7 +37,10 @@
     "GAP-T",
     "GAP-U",
     "GAP-V",
-    "GAP-W"
+    "GAP-W",
+    "GAP-X",
+    "GAP-Y",
+    "GAP-Z"
   ],
   "merged_gaps": {
     "GAP-L": "FAEA boundary test",
@@ -66,5 +69,16 @@
     "private research lineage",
     "recovery manifest/raw reservoir",
     "past-conversation cross-axis recovery"
+  ],
+  "round4_new_or_strengthened": [
+    "GAP-X",
+    "GAP-Y",
+    "GAP-Z"
+  ],
+  "round4_external_prior_art": [
+    "bargaining/outside-option dynamics",
+    "principal-agent hidden information/action",
+    "coalition formation/collusion",
+    "polycentric/public-goods mapping"
   ]
 }
