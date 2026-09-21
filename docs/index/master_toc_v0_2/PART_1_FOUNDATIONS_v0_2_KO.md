@@ -412,5 +412,31 @@
 5. `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`는 단일 영문 legacy artifact이며 한국어 원본1/영어 원본2 쌍이 없다. 일반모형·운영루프 분리 후 pair 재작성 여부를 결정한다.
 6. relation graph v0.1은 아직 재작성하지 않고 S01~S04 관계를 queue에 누적한다.
 
+## Phase 1B 의미검수 — PART 1 / S05 Resource Constitution·저심도 소모성 오류·남은 실질 이론군
+
+상태: **3 SEMANTIC UNITS REVIEWED / CUMULATIVE 44 / SUBSTANTIVE CURRENT+RECOVERED THEORY FIRST PASS COMPLETE**
+
+| 의미단위 | 판정 | 핵심 경계 |
+|---|---|---|
+| Shallow Optimizer Disposability Failure v0.1 | KEEP | E017 유래 재발방지 모델링 오류패턴. 공존원칙이나 '강한 최적화는 항상 나쁨'이 아님 |
+| Resource Constitution v0.1 Recovered | HISTORICAL | LR/PR·incumbent transition·anti-cartel·reward·Coexistence Basin의 회수 parent reservoir. 현행 통합헌법으로 재승격하지 않음 |
+| Resource Constitution v0.3 Recovered Delta | HISTORICAL | FEQ·비양도성·scale transition·growth coupling·pre-abundance honesty·PR gate·거버넌스 분리·copy attack의 provenance reservoir |
+
+### 핵심 판정
+- Shallow Optimizer failure의 보존대상은 '악의가 없어도 얕은 상태표현이 타자의 catastrophic loss, substrate dependence, future branch, affected-party cost를 빼고 capture gain만 남기면 제거가 local optimum처럼 보일 수 있다'는 재발방지 가설이다.
+- Resource Constitution v0.1/v0.3은 중요한 원천이지만 현재 하나의 현행 이론이 아니다. 핵심 조각은 ICM, Non-Disposability, SGRAS, Abundant Sovereignty, PRC/RPI, UAA, NCRR, GSCS, PSRCI, Generative Slack과 여러 GAP으로 분해됐다.
+- Coexistence Basin만 corrected PASS 3에서 LC-017 KEEP_SUBAXIS / HOLD_MODEL로 살아 있다. parent 문서가 historical이라는 판정과 모순되지 않는다.
+
+### S05 관계
+- Shallow Optimizer failure → Cross-Agent Measurement / ICM / Non-Disposability.
+- Resource Constitution → ICM / SGRAS / Abundant Sovereignty.
+- Resource Constitution → LC-017 Coexistence Basin 잔여.
+- v0.3 delta → UAA / NCRR / GSCS 및 Generative Slack 계열.
+
+### 구조상태
+현재 theory/의 **실질 current/recovered 내용군**은 S01~S05에서 1차 의미검수를 마쳤다. 남은 미검수 KO theory 경로 대부분은 최신 버전에 대체된 구버전 본문, version-lineage/provenance, navigation index다.
+
+다음은 새 이론 생성이 아니라 **S06 version-lineage cleanup**이다. root 구버전, archive/pointer 정합성, KO/EN entrypoint를 닫은 뒤 relation graph 재구축 여부를 판단한다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
