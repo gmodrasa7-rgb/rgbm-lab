@@ -8,3 +8,8 @@
 3. 검증 후 theory/research로 재승격
 
 상위 색인: `../INDEX_KO.md`
+
+현재 open-world raw-first 진입점:
+- `OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md`
+- machine coverage: `../../state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
+- active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md`
