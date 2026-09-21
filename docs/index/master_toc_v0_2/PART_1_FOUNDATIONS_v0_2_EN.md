@@ -538,3 +538,16 @@ Invariant: **normative choice and empirical mechanism do not share one truth sta
 Relation graph: 49 nodes / 74 edges, active 57 / provenance 17. Active atomic semantic units 45, source containers 2, pointer 1, boundary 1. Duplicate node/edge, dangling edge, and self-edge counts are all zero.
 
 Next gate: **S09B protocol/method dependency audit** — verify actual dependencies of Survival Infrastructure Coevolution Protocol, Cross-Reasoning Resonance Loop, and Recursive Coevolution Loop before move/pointerize/reclassify operations.
+
+
+## S09B Protocol/Method Dependency Audit and Semantic Reclassification
+
+Status: **COMPLETE / physical moves intentionally deferred**
+
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2` → **KEEP / METHOD_PROTOCOL**. It is an operating experiment for research continuity, infrastructure, exit, dependency, and power-growth checks, explicitly separated from theory truth; it connects to E029 and real-world impact tracking.
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED` → **KEEP / METHOD**. It is a structured independent-precommitment → disagreement → falsification → reality-check → feedback method directly evaluated by E026, not a separate coexistence theorem.
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1` → **MODIFY_SPLIT_PARENT / inactive mixed legacy container**. It overlaps Conditional Coexistence, Cross-Reasoning, the real-world coevolution protocol/E029, and Physical Extension Protocol. Placeholder CVI weights are not validated metrics. Do not promote it into a current KO/EN pair before residual splitting.
+
+Critical structural observation: current main has **985 blob paths**, while the existing structural anchor/semantic queue covers **981 paths**. Physical theory→method migration is therefore deferred until the snapshot is refreshed.
+
+Next gate: **S09C0 — refresh the current 985-path structural snapshot**.

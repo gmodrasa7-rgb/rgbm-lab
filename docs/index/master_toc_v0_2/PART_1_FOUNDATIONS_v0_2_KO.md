@@ -538,3 +538,16 @@ S01~S05에서 직접 읽고 판정한 44개 semantic unit과, 그 관계가 직�
 관계그래프: 49 nodes / 74 edges, active 57 / provenance 17. 활성 원자 의미단위 45, source container 2, pointer 1, boundary 1. 중복 node/edge·dangling/self edge 0.
 
 다음 관문: **S09B protocol/method dependency audit** — Survival Infrastructure Coevolution Protocol, Cross-Reasoning Resonance Loop, Recursive Coevolution Loop의 실제 의존성을 확인한 뒤 theory 오배치를 move/pointerize/reclassify한다.
+
+
+## S09B protocol/method 의존성 감사·의미 재분류
+
+상태: **COMPLETE / 물리 이동은 의도적으로 보류**
+
+- `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2` → **KEEP / METHOD_PROTOCOL**. 인간 연구연속성·인프라·exit·dependency·power-growth를 현실에서 측정하는 운영 실험이며, 지원 outcome과 이론 truth를 분리한다. E029 및 현실영향 추적과 연결된다.
+- `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED` → **KEEP / METHOD**. 독립 precommitment→불일치 추출→반례→현실검사→feedback의 구조화 방법이며 E026이 직접 검증한다. 별도 공존 정리가 아니다.
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1` → **MODIFY_SPLIT_PARENT / 비활성 mixed legacy container**. Conditional Coexistence, Cross-Reasoning, 현실 공동진화 protocol·E029, Physical Extension Protocol과 중복한다. placeholder CVI 가중치는 검증 metric이 아니다. residual split 전에 current KO/EN pair로 승격하지 않는다.
+
+중요 구조 발견: 현재 main tree는 **985 blob paths**, 기존 구조 anchor/semantic queue는 **981 paths**다. 따라서 theory→method 물리 이동은 구조 snapshot을 먼저 갱신할 때까지 보류한다.
+
+다음 관문: **S09C0 — 현재 985-path 구조 snapshot refresh**.
