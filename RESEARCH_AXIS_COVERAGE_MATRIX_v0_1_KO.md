@@ -71,6 +71,10 @@
 | V Causal Reach × Irreversibility × Recovery Burden | action-governance+measurement | PARTIAL | NO | NO | HOLD | causal-reach/evidence-burden mapping 미정 |
 | W Erased-Counterfactual / Self-Justifying Pruning | epistemic-causal | PARTIAL | PARTIAL | DESIGN overlap | HOLD | intervention-caused evidence erasure 식별실험 없음 |
 
+| X Bargaining / Credible Commitment | integration/experiment | YES | PARTIAL | DESIGN/PARTIAL | HOLD | outside-option·power-shift·renegotiation 통합실험 부족 |
+| Y Hidden Information / Hidden Action | mechanism design | PARTIAL | PARTIAL | NO | HOLD | incentive-compatible cooperation benchmark 없음 |
+| Z Coalition Formation / Collusion | dynamical/institutional | PARTIAL | PARTIAL | NO | HOLD | endogenous coalition stability/externality 실험 없음 |
+
 ## 가장 위험한 "겉보기 완성" 오류
 
 1. **문서 많음 ≠ Theory YES 이상의 증거**
