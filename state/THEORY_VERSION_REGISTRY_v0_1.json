@@ -58,7 +58,9 @@
       "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
       "claim_registry": "state/UNKNOWN_PARADOX_CLAIMS_v0_1.json",
       "case_database": "state/HISTORICAL_CASE_DATABASE_v0_1.json",
-      "status": "HOLD_CORE_THEORY_CANDIDATE"
+      "status": "HOLD_CORE_THEORY_CANDIDATE",
+      "synthesis_review_ko": "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md",
+      "synthesis_review_en": "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md"
     }
   },
   "superseded_policy": {
