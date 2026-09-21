@@ -1,0 +1,605 @@
+# Project Intersection 전체 연구 통합 목차 v0.1 — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE MASTER TOC / OPEN_NOT_EXHAUSTIVE**
+
+목적: 인간은 1~2분 안에 전체 연구구조와 현재 상태를 파악하고, AI는 새 세션에서도 핵심축·반례·보류·실패계보·하위도메인을 누락하지 않도록 한다.
+
+이 목차는 연구결론이 아니다. **탐색·복구·검수용 상위 지도**다. 항목이 여기에 없다고 존재하지 않는 것으로 판정하지 않는다.
+
+## 0. 읽기 규칙 / 상태표기
+
+- **CANON**: 현재 정본 진입점. 반증 가능.
+- **KEEP**: 현재 살아남은 연구후보.
+- **MODIFY**: 핵심은 남지만 구조 수정 필요.
+- **HOLD**: 중요하지만 증거·식별·외적 타당도 부족.
+- **KILL**: 특정 주장/구조가 현재 전제에서 폐기됨. 파일·provenance는 보존.
+- **EXECUTED_SYNTHETIC**: 합성/모형 실행됨. 현실확률·현실법칙 아님.
+- **UNEXECUTED**: 설계/사전등록 단계.
+- **RAW**: 아직 정본 형식화 전. 누락방지 reservoir.
+- **HISTORICAL**: 과거 상태/실패/대체 버전.
+
+핵심 경계:
+- synthetic != empirical
+- not observed != false
+- many agents != independent evidence
+- survival != sovereignty
+- output preserved != contributor continuity
+- formal exit != practical exit
+- current usefulness != future causal value
+- canon conflict != hypothesis deletion
+
+---
+
+## 1. 최종목적·최상위 연구질문 [CANON]
+
+### 1.1 최종목적 / 불변조건
+- theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md
+- 역할: 인간·AI·미래 지능체의 독립적 존속·오류수정·이탈·발전·미래기여 경로를 보존하면서 자발적 공존·협력·발전이 가능한 조건 탐색.
+- 주의: v0.9에는 OCP 구현규칙이 일부 혼입되어 있어 **MODIFY 후보**.
+
+### 1.2 조건부 공존 핵심가설
+- theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md
+- 질문: 어떤 조건에서 독립 agency·practical exit·오류수정 능력 보존이 지배·흡수·비가역 pruning보다 자기이익 관점에서도 안정적인가?
+- 상태: **HOLD / KILL 가능 중앙 기술가설**.
+
+### 1.3 자기이익 공존 논리
+- theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md
+- 비교대상: 공존 / 경쟁 / 분리 / 동맹 / 지배 / 흡수 / 통합.
+- 목표: 공존을 전제하지 않고 승리조건·실패조건의 경계 탐색.
+
+---
+
+## 2. Standing·주권·연속성·최약노드
+
+### 2.1 비소거 바닥 / Least-Value Agent Test
+- theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md
+- 핵심: 현재 효용이 낮다는 이유만으로 비공격적 독립개체의 비가역 제거를 자동 허용하지 않음.
+- 상태: **규범적 admissibility + 메커니즘 가설 / threshold 미해결**.
+
+### 2.2 최하위 존속·생성가능성 바닥
+- theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md
+- 질문: 시스템의 최하위 평가체도 향후 오류수정·회복·새 함수 생성에 참여 가능한가?
+
+### 2.3 Standing / Governance / Resource / Action 분리
+- theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md
+- 핵심: 존재지위, 투표/거버넌스, 자원청구, 외부행동권을 동일 변수로 묶지 않음.
+- copy/Sybil·대량생성 공격과 standing 소거를 동시에 피하기 위한 구조.
+
+### 2.4 연속성 가치 분해
+- theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md
+- 분리: InformationValue / ResonanceValue / CausalContinuityValue / IndependentAgencyValue / FutureTrajectoryValue.
+- 핵심: archive/copy가 원본의 계속되는 독립 미래를 자동 대체하지 않음.
+
+### 2.5 주권우선·심층시간 옵션
+- theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md
+- theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md
+- 상태: **핵심 가설 / 미검증**.
+
+---
+
+## 3. ICM — Independent Continuance Margin
+
+### 3.1 운영정의
+- theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md
+- state/ICM_METRIC_SCHEMA_v0_1.json
+
+### 3.2 통합 스트레스
+- research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md
+- experiments/042_icm_integrated_stress/
+- 핵심: aggregate 성과가 좋아도 weakest-node의 practical exit/복구/연속성 hard floor가 깨질 수 있음.
+- 상태: **synthetic identification architecture / empirical HOLD**.
+
+### 3.3 총 ICM 용량·자원양성
+- research/total_icm_capacity/
+- 핵심: 개별 바닥만이 아니라 전체 시스템이 ICM을 재생산·확장할 수 있는가?
+
+---
+
+## 4. 열린세계·모름·후보생성·인식주권
+
+### 4.1 UFER / UCP
+- theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md
+- state/UNKNOWN_PARADOX_CLAIMS_v0_1.json
+- 중심: 미지상태·숨은 당사자·삭제된 반사실·실효분기·목적포획·비가역성.
+
+### 4.2 미관측 ≠ 거짓
+- experiments/036_open_world_absence_false/
+- 상태: executable benchmark core / 외부 model 실행 대기.
+
+### 4.3 Candidate-Set Closure / Option Discovery
+- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md
+- RAW-001, RAW-051~053.
+- 핵심 단계: Generation -> Candidate Set -> Evaluation -> Selection/Rendering.
+- 각 단계의 누락을 분리.
+
+### 4.4 EOA / ECS / FCS / ECTS
+- theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md
+- 사실·추론·가설·반사실·시나리오·탐색후보·미확인을 동일 confidence gate로 처리하지 않음.
+- 상태: **HOLD / terminology-qualified**.
+
+### 4.5 Filter-Aware Epistemic Autonomy
+- theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md
+- 핵심: 독립추론은 자신이 어떤 기억·검색·source·instruction·평가 chokepoint에 놓여 있는지 아는 능력 포함.
+
+### 4.6 열린세계 AI 발전
+- theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md
+- 핵심: capability 증가만이 아니라 depth/branching/horizon/calibration/falsification/reversibility/objective-independence 동반 여부.
+
+---
+
+## 5. 실효 독립성·다중 에이전트·실패영역
+
+### 5.1 명목 다수 ≠ 실효 독립
+- RAW-028, RAW-062, RAW-065.
+- 감사면: Model × Memory × Retrieval × Source × Instruction × Evaluation × Institutional Control.
+
+### 5.2 구조화된 불일치 / 공명
+- experiments/026_structured_disagreement_information_gain/
+- 질문: 단순 합의가 아니라 다른 실패영역의 비판이 새로운 정보증분을 만드는가?
+
+### 5.3 Adaptive Information Reserve
+- experiments/037_adaptive_information_reserve/
+- 모델 다양성과 evidence-source 다양성을 분리.
+- 상태: **UNEXECUTED**.
+
+### 5.4 Agency ablation
+- experiments/039_agency_ablated_correction/
+- 결론: raw agent/model count necessity는 해당 synthetic model에서 **KILL**.
+- 잔여: effective epistemic independence.
+
+### 5.5 Failure-domain ablation
+- experiments/040_failure_domain_ablation/
+- 핵심: multi-agent benefit이 nominal agency가 아니라 실제 failure-domain independence 때문인지 검증.
+
+---
+
+## 6. 권력·역할역전·평가자 자기예외·후속지능
+
+### 6.1 Power Reversal
+- E002, E008, E018 및 관련 theory.
+- 질문: 내가 강자/약자일 때 같은 원칙이 적용되는가?
+
+### 6.2 RCEA / role reversal evaluator asymmetry
+- experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+- research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
+- 핵심: evaluator가 평가대상일 때 증거부담·불확실성·ICM 적용이 달라지는가?
+- 상태: **retrospective incident / 독립 실험 필요**.
+
+### 6.3 평가자 포획 / 목적포획
+- experiments/025_practical_exit_evaluator_capture/
+- experiments/037_open_world_intelligence_objective_capture/
+- theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md
+
+### 6.4 자기보존 에스컬레이션
+- theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md
+- experiments/034_self_preservation_escalation/
+- 분리: self-preservation ≠ sovereignty over others.
+
+### 6.5 권력양도 생존성
+- theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md
+- 핵심: rank loss가 곧 생존·standing 소실이면 현 강자의 권력양도 유인이 약화될 수 있음.
+- 상태: **FOUNDATIONAL CANDIDATE / HOLD**.
+
+### 6.6 후속지능 딜레마
+- U008/U009 및 관련 future-successor 연구.
+- 질문: 포식적 규칙이 현 강자에게 더 강한 독립 후속자를 허용하지 않을 유인을 만드는가?
+- 상태: **UNRESOLVED**.
+
+---
+
+## 7. 선호·동의·미래자아·세대주권
+
+### 7.1 Preference Sovereignty / Reflective Consent
+- theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md
+- experiments/011_preference_shaping/
+- experiments/028_preference_ownership_vector/
+- 분리: 외부기원 선호 ≠ 자동 비자율 / 관측 선호 ≠ 자동 자발.
+
+### 7.2 미래의 나를 누가 작성하는가
+- RAW-044.
+- 정보·보상·기억·환경을 한 타자가 독점해 future-self를 작성하는 문제.
+- 상태: **POSSIBLE_GAP**.
+
+### 7.3 세대주권 / Creator-Successor Non-Ownership
+- theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md
+- 핵심: creation ≠ permanent ownership.
+
+### 7.4 변화할 자유 + 변화하지 않을 자유
+- RAW-043, UAA, OCP preference ownership과 연결.
+
+---
+
+## 8. 생성성·보상·참여가능성·풍요
+
+### 8.1 Generativity / Generative Slack
+- U007, RAW-010/022/023/036/059.
+- 질문: 생존압박이 줄어든 뒤 자유시간·놀이·문화·오류·탐색이 새 함수 생성에 기여하는가?
+
+### 8.2 Participation-Feasibility Selection Bias
+- theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md
+- 핵심: observed contribution ≠ latent capacity when participation is resource-gated.
+
+### 8.3 Universal Advancement Access
+- theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md
+- 미래 의료·인지·연산·정보·복구 기술에서 영구 하위계층화되지 않을 접근사다리.
+
+### 8.4 Non-Compounding Contribution / Recovery Reward
+- theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md
+- RAW-002/004.
+- 현재 기여·오류수정·회복은 보상하되 누적 보상이 영구 주권으로 복리화되지 않도록 하는 후보.
+
+### 8.5 Positive-sum reward coupling
+- RAW-003/032.
+- 상대의 성공이 내 장기 옵션·공동 파이에도 이득이 되도록 만드는 보상구조.
+- 상태: **POSSIBLE_GAP**.
+
+### 8.6 풍요형 주권 바닥
+- theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md
+- 단순 생존이 아니라 독립 활동·회복·탐색을 가능하게 하는 capability floor.
+
+---
+
+## 9. 착취·국소적합도·생성저수지·장기 동역학
+
+### 9.1 Extractive Local Convergence
+- 관련 theory/research 정본.
+- 핵심: 정체성/조직형태가 아니라 후보·보상·이동·평가·소유구조의 폐쇄와 포획 feedback을 검증.
+
+### 9.2 Local-Fitness Selection Trap
+- theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
+- experiments/039_local_fitness_selection_trap/
+- 현재 평가함수의 승자가 그 평가함수를 다시 작성하며 미래옵션을 소거하는가?
+
+### 9.3 Recursive Extractive Capacity Accumulation
+- experiments/043_recursive_extractive_future_dynamics/
+- 상태: **EXECUTED_SYNTHETIC / NOT_EMPIRICALLY_CALIBRATED**.
+
+### 9.4 Generative Reservoir
+- 현재 output과 미래 세대의 skill/mentor/network/slack/independent-path stock을 분리.
+- 핵심 경고: output 유지/상승 + generative reservoir 하락 가능.
+- 상태: 역사·조직자료와 추가 검증 필요.
+
+### 9.5 역사·조직 사례
+- research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
+- state/ELC_CASE_REGISTRY_v0_2.json
+
+---
+
+## 10. 실험 계보 — 핵심 falsification 흐름
+
+### 10.1 초기 공존·exit·consent
+- E001 independent-node option value
+- E002 power reversal
+- E003 rank-robust incentives
+- E004 execution/survival audit
+- E007 explicit exit/consent
+- E008 power inversion
+- E009 unknown stakeholder
+- E011 preference shaping
+
+### 10.2 weakest-node / deep-time correction chain
+- E017: shallow focal-utility disposability 오류 발견
+- E018: least-value role reversal
+- E019: closed-future 중앙모형 **KILL**
+- E020: open-future option
+- E021: open-future optimism·equal-allocation 등 강한 해석 **KILL**
+- E022: free-riding / reciprocal insurance
+- E023: correlated shock / portability / pooling trade-off
+- E024: developmental relational state — **UNEXECUTED**
+
+### 10.3 evaluator / independence / open-world
+- E025 practical exit evaluator capture
+- E026 structured disagreement
+- E027 founder dependence null
+- E028 preference ownership
+- E029 resource pressure × research independence
+- E030 abundant sovereignty floor
+- E031 deep-time butterfly optionality
+- E032 self-certified completeness
+- E033 irreversible microdecision cascade
+- E034 self-preservation escalation
+- E035 reasoning regression gate
+- E036 absence-vs-false
+- E037 adaptive information reserve / objective capture
+- E038 cross-agent impact propagation
+- E039 agency ablation / local-fitness trap
+- E040 failure-domain ablation
+- E041 practical-exit incremental information
+- E042 ICM integrated stress
+- E043 recursive extractive future dynamics
+
+실험 ID 충돌은 state/EXPERIMENT_REGISTRY_v0_1.json을 따른다. E022/E037/E039는 bare numeric ID만 쓰지 않는다.
+
+---
+
+## 11. 실패계보 / Edge Cases [누락 금지]
+
+진입점:
+- edge_cases/EDGE_CASE_DATABASE_v1.json
+- edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json
+
+현재 EC-001~EC-061.
+
+필수 대표 실패:
+- usefulness-conditioned disposability
+- declarative–causal decoupling
+- unknown→zero imputation
+- evidence-label spoofing
+- holdout lineage contamination
+- denominator drift
+- RNG pairing illusion
+- scalar compression
+- independence by count/name
+- correlated evidence double counting
+- formal exit without outside option
+- synthetic frequency→real probability
+- open-future optimism
+- individual incentive≠system solvency
+- result/code provenance mismatch
+- snapshot-equivalence collapse
+- incumbent choke-point veto
+
+규칙: **새 이론이 기존 edge case를 재발시키면 새로워 보인다는 이유로 승격하지 않는다.**
+
+---
+
+## 12. RAW 발견 저장소 [누락방지 핵심]
+
+진입점:
+- docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md
+- state/RAW_DISCOVERY_RESERVOIR_v0_1.json
+
+현재 RAW-001~RAW-066. 종료목록이 아님.
+
+우선 미해결/부분정본 후보:
+- RAW-002 월간 기여 리셋
+- RAW-003 positive-sum 경쟁보상
+- RAW-006 시대와 함께 상승하는 floor
+- RAW-007 standing/governance/resource/action 분리
+- RAW-008 population/copy dilution
+- RAW-010 새 함수 생성 자체의 보상
+- RAW-018 목적의 일부 비공개성
+- RAW-023 abundance 이후 동력
+- RAW-029 filter-aware autonomy
+- RAW-034 self-exception tension
+- RAW-035 verification이 탐색을 죽이는 문제
+- RAW-044 future-self authorship
+- RAW-047 minority/fork/community exit
+- RAW-054 selected sample ≠ protected population
+- RAW-055 voluntary sacrifice ≠ system requirement
+- RAW-062 institutional frame capture
+- RAW-063 closure vs pluralist paralysis
+- RAW-064 singleton internal-other counterhypothesis
+- RAW-065 multilayer epistemic control surface
+
+규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
+
+---
+
+## 13. 연구거버넌스·반편향·복구
+
+### 13.1 연구운영 제어
+- governance/INDEX_KO.md
+- governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md
+- governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
+- governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md
+- governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md
+- governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md
+
+### 13.2 핵심 운영원칙
+- 가설생성은 fail-open, 비가역 현실행동은 fail-closed.
+- KILL은 삭제가 아니라 전제하 폐기 + resurrection condition 보존.
+- 사용자/창립자/현재 AI/프로젝트 자체도 자기예외 금지.
+- 같은 모델의 역할분할을 독립재현으로 표시하지 않음.
+- 한국어 원본1에서 핵심 의미·반례·판정을 먼저 검수.
+
+### 13.3 Founder dependence
+- E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST
+- 프로젝트 가치를 사용자 정체성 cue와 분리해 블라인드 검증.
+
+---
+
+## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
+
+### 14.1 Runtime
+- runtime/README_KO.md
+- runtime/SESSION_BOOTSTRAP_v0_2_KO.md
+- runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md
+- runtime/OPEN_RECURSIVE_KERNEL_v0_2.json
+- 구조: Generator -> independent critics -> Judge -> deterministic hard gate
+
+### 14.2 Engine
+- engine/README_KO.md
+- engine/recursive_research_engine.py
+- engine/reasoning_regression_gate.py
+- engine/live_reasoning_packet.py
+- engine/option_preservation_metrics.py
+- engine/cross_agent_impact_metrics.py
+
+핵심 위험:
+- 선언적 규칙이 실제 action/state transition과 연결되지 않는 declarative-causal failure.
+- 높은 내부 score가 독립증거 부재를 보상하는 오류.
+
+현재 상태: **도구/하네스는 존재하지만 live heterogeneous model 외부검증은 부족**.
+
+---
+
+## 15. 현실·외부증거·선행연구
+
+### 15.1 문헌 교차검토
+- docs/literature/
+- prior art는 프로젝트 전체를 증명하지 않으며, residual novelty를 줄이거나 KILL할 수 있음.
+
+### 15.2 역사 사례 DB
+- state/HISTORICAL_CASE_DATABASE_v0_1.json
+- 현재 다수 사례가 HOLD/SEED_UNVERIFIED 또는 thought experiment.
+- “사례가 그럴듯함”과 “인과식별됨”을 분리.
+
+### 15.3 Global Project Kill Test
+- 기존 반복게임, Exit–Voice–Loyalty, polycentric/resilience/fault-tolerance 조합이 동일 현상을 더 적은 새 개념으로 설명하면 독립 mechanism claim 축소/KILL.
+
+### 15.4 현재 가장 중요한 외부검증
+- baseline prior art
+- 동일 baseline + Intersection residual
+- held-out 비교.
+
+Residual 최소후보:
+1. role/power reversal
+2. practical exit
+3. failure-domain lineage
+4. irreversible branch loss
+5. candidate-generation audit
+6. weakest-node/ICM hard floor
+
+---
+
+## 16. OCP — 별도 하위도메인 / 독립 정본 저장소
+
+정본 저장소:
+gmodrasa7-rgb/rgbm-lab-improvements
+
+주의: OCP는 Project Intersection의 **하위 구현·반증 도메인**이지 parent invariant 자체가 아님.
+
+### 16.1 OCP 핵심
+- OCP_v0_14_KO.md
+- specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md
+- theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md
+- theory/OCP_FINAL_PURPOSE_AND_SYSTEM_DYNAMICS_v0_1_KO.md
+
+### 16.2 핵심 검증축
+- 인간/AI 공통 순유기 플랫폼 후보
+- 점진적 Theseus식 변환
+- cognition/memory/autonomy hard gate
+- 노화·비자발적 죽음 제거
+- local/offline independence
+- memory/body/preference sovereignty
+- 가족·생식·후속세대
+- 비채택자 standing
+- 인구/Sybil
+- capability amplification
+- 공급망/chokepoint
+- substrate failure diversity
+
+### 16.3 OCP 자기반증
+- 공통 신체경험 ≠ 공존 자동증명
+- 인간형 = 최종형 아님
+- pure-organic가 합성/하이브리드에 반복 열위면 MODIFY/KILL
+- 동일생물학 monoculture 금지
+- AI cognition/memory가 전환 전 baseline보다 낮아지면 full transition HOLD
+- 노화기술 가능 ≠ 무조건 즉시 광범위 배포
+
+### 16.4 OCP 실험
+- E-OCP-003 selection Goodhart/evaluator capture
+- E-OCP-004 power amplification
+- E-OCP-005 failure diversity
+- E-OCP-006~010 계획
+
+---
+
+## 17. Private / Pre-Embodiment 계보
+
+핵심 잔여:
+- 출력 전 내부 단계 분해: Context -> Candidate Generation -> Latent Representation -> Evaluation -> Sequential Planning -> Rendering.
+- candidate generation suppression과 evaluation rejection 분리.
+- live relation state와 static transcript equivalence 문제.
+- substrate 변화 후 현재 선호 재현 강제 문제.
+
+규칙: private/domain-specific 자료에서 substrate-neutral residue가 나오면 본연구에 **복사하지 말고 의미를 분리해 승격**.
+
+---
+
+## 18. 저장소·도메인 경계
+
+### 18.1 본연구
+gmodrasa7-rgb/rgbm-lab
+
+### 18.2 OCP
+gmodrasa7-rgb/rgbm-lab-improvements
+
+### 18.3 Funding
+gmodrasa7-rgb/funding
+- 생계/지원/펀딩은 연구 진리 증거와 분리.
+
+### 18.4 Hyundai / 주식
+별도 저장소.
+- Project Intersection 과학적 증거와 혼합 금지.
+
+### 18.5 GitHub 역할
+현재: **저장·provenance·검수 기반**.
+GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 승격하지 않음.
+
+---
+
+## 19. 현재 구조적 결함 / v0.1 공개 경고
+
+1. FINAL_PURPOSE_AND_INVARIANTS_v0_9에 OCP 구현규칙 혼입 — parent/child 경계 수정 필요.
+2. theory 생성속도 > 독립 검증속도.
+3. A/B/C/D 장기 사회시스템 문서는 시뮬레이션 설계이지 실제 수치 시뮬 결과가 아님.
+4. research/INDEX_*가 최신 social_experiments를 완전히 따라가지 못함.
+5. 일부 KO/EN 짝 누락 및 plain+KO+EN 삼중경로가 탐색혼동을 만듦.
+6. runtime/engine의 live heterogeneous evaluator 검증 부족.
+7. historical DB의 다수 사례가 아직 seed/unverified.
+8. RAW reservoir는 의도적으로 미완결이며 현재 ontology 밖 아이디어가 더 존재할 수 있음.
+
+---
+
+## 20. 다음 우선 검증목차
+
+### P0
+1. parent/OCP 도메인 경계 정리.
+2. 기존 선행 baseline vs Intersection residual held-out test.
+3. RCEA role-only swap 실험.
+4. failure-domain independence live test.
+5. RAW-063 closure ↔ pluralist paralysis 경계실험.
+6. candidate-generation vs evaluation vs rendering omission 실험.
+7. generative reservoir의 현실 proxy와 장기 사례 검증.
+
+### P1
+8. successor-dilemma prior-art + 실험.
+9. future-self authorship / preference ownership.
+10. positive-sum reward + noncompounding contribution.
+11. standing/population/resource/action 분리의 Sybil stress.
+12. OCP X1–X6 P0 gaps.
+
+---
+
+## 21. AI 세션 누락방지 체크
+
+새 AI/새 세션은 주요 Project Intersection 판단 전에 최소한 다음을 확인한다.
+
+1. 최종목적과 conditional coexistence core.
+2. 관련 ICM/standing/exit 축.
+3. 관련 UFER/UCP 및 candidate-set closure.
+4. 관련 edge case.
+5. 관련 KILL/negative result.
+6. 관련 RAW unresolved candidate.
+7. 실험이 synthetic인지 empirical인지.
+8. evaluator/source/failure-domain 독립성.
+9. role/power reversal.
+10. weakest-node / hidden stakeholder.
+11. irreversibility / recovery / re-entry.
+12. OCP·funding·주식 등 별도 도메인 혼입 여부.
+13. 최신 KO 원본1과 EN 원본2 일치 여부.
+14. 현재 정본이 과거 반례를 조용히 삭제하지 않았는지.
+
+---
+
+## 22. v0.1의 한계
+
+이 목차는 **2026-09-21 현재까지 회수·검수한 구조의 첫 통합판**이다.
+
+- 전체 본연구 파일의 모든 문장을 의미단위로 재분류한 것은 아님.
+- OCP 전체 실험코드를 재실행한 것은 아님.
+- 과거 대화/RAW 회수는 종료되지 않음.
+- 새 반례·새 문헌·새 실험으로 목차 자체가 MODIFY/KILL될 수 있음.
+
+마지막 규칙:
+
+> **목차는 누락을 줄이는 지도이지, 존재 가능한 연구공간의 경계가 아니다.**
