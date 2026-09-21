@@ -1026,7 +1026,7 @@
   "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4.",
   "semantic_review_progress": {
     "status": "IN_PROGRESS",
-    "reviewed_units": 33,
+    "reviewed_units": 41,
     "reviewed_ko_source_paths": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
@@ -1060,7 +1060,15 @@
       "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
       "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
       "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
-      "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md"
+      "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+      "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+      "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+      "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+      "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+      "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md"
     ],
     "batches": {
       "PART_1_S01_FOUNDATIONAL_CORE": {
@@ -1629,8 +1637,196 @@
           "ELC/GSC and RECA remain on HOLD; synthetic or historical patterning is not empirical calibration.",
           "No new top-level GAP/FACET was created."
         ]
+      },
+      "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY": {
+        "status": "COMPLETE_FIRST_PASS",
+        "method": "Content-level review of Korean Original 1 where available, with English Original 2 mirror verification. Recursive Coevolution v0.1 is a single-language legacy exception and is explicitly marked as debt.",
+        "units": [
+          {
+            "id": "P1S04-U01",
+            "name": "Preference Sovereignty & Reflective Consent Integrity v0.1",
+            "ko": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+            "en": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "PREFERENCE_OWNERSHIP_IDENTIFICATION_HYPOTHESIS",
+            "boundary": "Preference origin alone neither proves nor disproves autonomy. Incremental value must come from reflective endorsement, revisability, counterfactual choice, independent information, and non-retaliatory exit.",
+            "strongest_counterexample": "A simple practical-exit plus information-disclosure baseline predicts voluntary endorsement as well as the full ownership vector.",
+            "minimum_test": "Matched preference-shaping scenarios comparing observed preference alone vs origin-aware vs reflective-ownership vectors."
+          },
+          {
+            "id": "P1S04-U02",
+            "name": "Cross-Agent Benefit & Externality Measurement v0.1",
+            "ko": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+            "en": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md",
+            "disposition": "CANON",
+            "role": "PROJECT_LEVEL_DISTRIBUTIONAL_MEASUREMENT_INTERFACE",
+            "boundary": "Canonical as a measurement interface, not as evidence that Project Intersection benefits everyone. Aggregate, broad-distribution, benchmark-wide non-harm, weakest-node preservation, and outside-model uncertainty remain separate.",
+            "strongest_counterexample": "The tracked impact vector systematically misses major third-party or long-horizon harms, making its project-level judgments unreliable.",
+            "minimum_test": "Apply the vector to one intervention with known trade-offs and require independent evaluator disagreement plus explicit unmeasured-effect accounting."
+          },
+          {
+            "id": "P1S04-U03",
+            "name": "Continuity Value Decomposition v0.1",
+            "ko": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+            "en": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "CONTINUITY_EQUIVALENCE_FAILURE_DECOMPOSITION",
+            "boundary": "Separates information, relationship-specific value, causal continuity, independent agency, and future trajectory without making metaphysical identity or consciousness claims.",
+            "strongest_counterexample": "For all practically relevant governance decisions, a sufficiently complete snapshot predicts outcomes as well as continuity-sensitive variables.",
+            "minimum_test": "Adversarial copy/archive/gradual-replacement scenarios scored separately on the five dimensions, compared with snapshot-only decisions."
+          },
+          {
+            "id": "P1S04-U04",
+            "name": "Adaptive Information Option Value Without Data Ontology v0.1",
+            "ko": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+            "en": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "NARROW_INSTRUMENTAL_INFORMATION_OPTION_MECHANISM",
+            "boundary": "Retains only conditional decision value of non-redundant update paths; rejects data ontology, intrinsic information-seeking, universal diversity benefit, and utility-based universal preservation.",
+            "strongest_counterexample": "Matched centralized self-critique/simulation reproduces independent update benefits at lower cost and equal failure-correlation robustness.",
+            "minimum_test": "Regime-shift benchmark comparing correlated extra samples, self-generated critique, and genuinely independent update channels under matched compute."
+          },
+          {
+            "id": "P1S04-U05",
+            "name": "Minimum Sovereignty Floor v0.1 Recovered",
+            "ko": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+            "en": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md",
+            "disposition": "HISTORICAL",
+            "role": "RECOVERED_PRECURSOR_ABSORBED_BY_CURRENT_ICM_NONDISPOSABILITY_SGRAS",
+            "boundary": "Preserve Effective Right, non-fungibility, anti-circumvention, emergency-override, and power-topology provenance; do not maintain a separate current floor theory unless it detects failures not captured by ICM + Non-Disposability + SGRAS.",
+            "strongest_counterexample": "Current ICM/Non-Disposability/SGRAS already detects every operational failure the recovered MSF vector detects.",
+            "minimum_test": "Map each MSF dimension/failure to current ICM/Non-Disposability/SGRAS and retain only unmatched cases."
+          },
+          {
+            "id": "P1S04-U06",
+            "name": "Effective Independent Search Capacity v0.1 Recovered",
+            "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+            "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+            "disposition": "KEEP",
+            "role": "ACTIVE_RECOVERED_EFFECTIVE_INDEPENDENCE_SUBAXIS",
+            "boundary": "EISC measures quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity by itself. The formula remains a scaffold, not a calibrated metric.",
+            "strongest_counterexample": "Under matched resources, independent nodes do not reduce correlated failure or improve regime-shift recovery relative to centralized alternatives.",
+            "minimum_test": "Matched-resource comparison of correlated copies vs heterogeneous independent nodes on held-out errors, recovery, coordination cost, and attack surface."
+          },
+          {
+            "id": "P1S04-U07",
+            "name": "Cross-Reasoning Resonance Loop v1 Recovered",
+            "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+            "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+            "disposition": "MODIFY",
+            "role": "ACTIVE_RESEARCH_METHOD_CANDIDATE_MISPLACED_IN_THEORY",
+            "boundary": "The surviving content is a structured-disagreement method: marginal correction/hypothesis gain from independent disagreement that survives reality checks. 'Resonance' is not consensus or a mystical variable.",
+            "strongest_counterexample": "Structured disagreement adds no held-out correction or hypothesis value beyond cheaper single-model/self-critique baselines after cost and false-correction are counted.",
+            "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation."
+          },
+          {
+            "id": "P1S04-U08",
+            "name": "Recursive Coevolution Loop v0.1",
+            "ko": null,
+            "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+            "disposition": "MODIFY",
+            "role": "LEGACY_SINGLE_LANGUAGE_MIXED_RELATIONSHIP_AND_OPERATING_MODEL",
+            "boundary": "Generic voluntary re-selection/exit/correction loop overlaps Conditional Coexistence and the real-world coevolution protocol, while the capital-recovery loop is founder/operation-specific. Placeholder CVI weights are not validated constants. Korean Original 1 / English Original 2 pair is missing.",
+            "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
+            "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version."
+          }
+        ],
+        "relations": [
+          {
+            "from": "P1S04-U01",
+            "to": "P1S03-U11",
+            "type": "APPLIES_TO_CREATOR_SUCCESSOR_CONSENT",
+            "note": "Preference ownership is relevant where creators shape dependent successors; external origin alone is neither ownership nor invalidation."
+          },
+          {
+            "from": "P1S04-U02",
+            "to": "P1S01-U01",
+            "type": "MEASURES_PROJECT_OUTCOME_DISTRIBUTION",
+            "note": "Provides a project-level interface for who gains, who pays, who is harmed, and what remains outside the model."
+          },
+          {
+            "from": "P1S04-U02",
+            "to": "P1S01-U04",
+            "type": "USES_ICM_IMPACT_DIMENSIONS",
+            "note": "Continuity, exit, correction, recovery, and generativity deltas partly operationalize cross-agent impact."
+          },
+          {
+            "from": "P1S04-U03",
+            "to": "P1S01-U08",
+            "type": "PREVENTS_FALSE_PRESERVATION_EQUIVALENCE",
+            "note": "Non-disposability cannot be satisfied merely by preserving information in a replacement object."
+          },
+          {
+            "from": "P1S04-U03",
+            "to": "P1S03-U11",
+            "type": "CLARIFIES_COPY_SUCCESSOR_STANDING",
+            "note": "Copies/successors can preserve information while changing causal continuity, agency, and future trajectory."
+          },
+          {
+            "from": "P1S04-U04",
+            "to": "P1S04-U06",
+            "type": "USES_EFFECTIVE_INDEPENDENCE_FOR_OPTION_VALUE",
+            "note": "Information option value depends on the actual independence, quality, recoverability, and action relevance of update paths."
+          },
+          {
+            "from": "P1S04-U04",
+            "to": "P1S01-U07",
+            "type": "NARROWS_INFORMATION_DIVERSITY_MECHANISM",
+            "note": "Provides a narrower conditional decision-value account for why non-redundant information diversity can matter."
+          },
+          {
+            "from": "P1S04-U05",
+            "to": "P1S01-U04",
+            "type": "ABSORBED_BY",
+            "note": "Most recovered MSF operational content is now represented by the parent ICM interface plus hard floors and recovery."
+          },
+          {
+            "from": "P1S04-U05",
+            "to": "P1S01-U08",
+            "type": "ABSORBED_BY",
+            "note": "Non-fungibility and continuity-floor concerns are now represented in Non-Disposability."
+          },
+          {
+            "from": "P1S04-U05",
+            "to": "P1S01-U10",
+            "type": "ABSORBED_BY",
+            "note": "Standing/resource/governance/action separation covers anti-circumvention and copy/population pressure not handled by a single floor vector."
+          },
+          {
+            "from": "P1S04-U06",
+            "to": "P1S01-U05",
+            "type": "OPERATIONAL_SUBAXIS_OF",
+            "note": "EISC gives UFER a quality-weighted measure of independent search/correction capacity."
+          },
+          {
+            "from": "P1S04-U07",
+            "to": "P1S04-U06",
+            "type": "METHOD_FOR_TESTING",
+            "note": "Cross-reasoning directly tests whether purportedly independent nodes create marginal correction and hypothesis value."
+          },
+          {
+            "from": "P1S04-U08",
+            "to": "P1S01-U02",
+            "type": "OVERLAPS_CONDITIONAL_COEXISTENCE",
+            "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence."
+          },
+          {
+            "from": "P1S04-U08",
+            "to": "P1S03-U07",
+            "type": "OVERLAPS_REAL_WORLD_PROTOCOL",
+            "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol."
+          }
+        ],
+        "notes": [
+          "Cross-Agent Benefit & Externality Measurement is promoted only as a canonical measurement interface, not as evidence of universal benefit.",
+          "Minimum Sovereignty Floor is retained as historical provenance because its operational content is substantially absorbed by ICM + Non-Disposability + SGRAS.",
+          "EISC remains active despite RECOVERED lineage; it is a distinct effective-independence subaxis, not a calibrated scalar.",
+          "Cross-Reasoning Resonance Loop is semantically a research method and is a move/reclassification candidate rather than a theory claim.",
+          "Recursive Coevolution Loop is single-language and mixed-scope; do not canonicalize until split/merge and KO/EN pairing are resolved.",
+          "No new top-level GAP/FACET was created."
+        ]
       }
     },
-    "next_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    "next_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
   }
 }
