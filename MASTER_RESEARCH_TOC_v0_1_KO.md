@@ -334,8 +334,10 @@
 
 ### 8.4 Non-Compounding Contribution / Recovery Reward
 - theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md
+- governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md
 - RAW-002/004.
 - 현재 기여·오류수정·회복은 보상하되 누적 보상이 영구 주권으로 복리화되지 않도록 하는 후보.
+- attribution/reward/continued participation과 permanent veto/sovereignty를 분리.
 
 ### 8.5 Positive-sum reward coupling
 - RAW-003/032.
@@ -371,6 +373,7 @@
 
 ### 9.2 Local-Fitness Selection Trap
 - theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
+- state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json
 - experiments/039_local_fitness_selection_trap/
 - 현재 평가함수의 승자가 그 평가함수를 다시 작성하며 미래옵션을 소거하는가?
 
@@ -387,11 +390,16 @@
 ### 9.5 역사·조직 사례
 - research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
 - state/ELC_CASE_REGISTRY_v0_2.json
+- governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md
+- governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md
+- 실명/익명 여부보다 mechanism fidelity·근거·법적/평판 위험을 분리 관리.
 
 ### 9.6 생존·연구인프라 공동진화
 - theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md
+- governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md
 - 인간 기본연속성 / 연구인프라 / 이론증거를 분리.
 - 현실 지원이 이론 진리의 보상이 되거나 sponsor-pleasing으로 포획되는지 추적.
+- funding/resource provider가 결론·claim status를 통제하지 못하게 firewall 유지.
 - 상태: **현실 운영 실험 프로토콜 / 미검증**.
 
 ---
@@ -578,7 +586,10 @@
 
 ### 13.1 연구운영 제어
 - governance/INDEX_KO.md
+- governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md
+- governance/CORE_PRIORITY_LOCK_KO.md
 - governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md
+- governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_KO.md
 - governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
 - governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md
 - governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md
@@ -607,6 +618,7 @@
 
 ### 13.5 Claim / Branch / Version / Gap 상태층
 - CLAIMS.md — **HOLD_LANGUAGE_GATE인 역사/작업 claim register; 단독 정본 아님**
+- governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md
 - state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json
 - state/BRANCH_RESERVOIR_v0_1.json
 - state/THEORY_VERSION_REGISTRY_v0_1.json
@@ -617,6 +629,7 @@
 
 ### 13.6 Review / Audit — 현재 해석을 바꾸는 검수층
 - reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md
+- governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md
 - reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md
 - reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md
 - reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md
@@ -635,7 +648,10 @@
 ### 13.8 History / Recovery snapshot
 - docs/history/INDEX_KO.md
 - docs/recovery/INDEX_KO.md
+- governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md
 - state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md
+- state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json
+- state/TERM_REGISTRY_UFER_UCP_v0_1.json
 - 역할: 과거 상태·대화복구·시점별 판단의 provenance.
 - 규칙: history/recovery 파일은 현재 정본을 자동 덮어쓰지 않으며, 현재 theory/research/review/state와 충돌 시 delta만 추출해 재검증.
 
@@ -675,6 +691,9 @@
 
 ### 14.4 .github / workflow 계층
 - .github/workflows/
+- governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md
+- governance/GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md
+- state/GITHUB_STORAGE_ONLY_STATE_v0_1.json
 - 현재 GitHub compute는 storage-only 운영에서 정상 검증수단으로 사용하지 않음.
 - 과거 workflow SUCCESS는 해당 과거 commit의 실행 provenance일 뿐 최신 HEAD나 이론진실로 상속하지 않음.
 
@@ -691,8 +710,11 @@
 - 현재 다수 사례가 HOLD/SEED_UNVERIFIED 또는 thought experiment.
 - “사례가 그럴듯함”과 “인과식별됨”을 분리.
 
-### 15.3 Global Project Kill Test
+### 15.3 Global Project Kill Test / Prior-Art Residual
+- governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
+- governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md
 - 기존 반복게임, Exit–Voice–Loyalty, polycentric/resilience/fault-tolerance 조합이 동일 현상을 더 적은 새 개념으로 설명하면 독립 mechanism claim 축소/KILL.
+- 새 용어가 아니라 **기존 baseline을 넘는 반복 가능한 정보증분**이 residual의 판정기준.
 
 ### 15.4 현재 가장 중요한 외부검증
 - baseline prior art
@@ -719,11 +741,19 @@ Residual 최소후보:
 - 역할: prior art·인접 실증·반례로 내부 claim의 잔여를 좁힘. 선행연구 존재 자체가 Intersection 전체를 지지하지 않음.
 
 ### 15.6 Public / Reviewer 인터페이스
+- governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md
 - public/PUBLIC_PROGRESS_KO.md
 - public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md
 - public/reviewer_safe_work_sample.md
 - 공개/채용/펀딩용 요약은 빠른 이해용이지만 **현재 정본보다 우선하지 않음**.
 - 날짜가 오래된 public packet은 현재 claim 상태와 반드시 대조.
+
+### 15.7 Reality Influence / 현실영향
+- governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md
+- docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
+- visibility / response / resource change / sustained outcome을 분리.
+- reach·조회·회신 자체를 benefit 또는 이론검증으로 승격하지 않음.
+- 누가 이익·비용·위험을 부담하는지 cross-agent distribution과 연결.
 
 ---
 
