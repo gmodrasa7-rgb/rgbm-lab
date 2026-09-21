@@ -36,7 +36,8 @@
         "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
         "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
         "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
-        "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md"
+        "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md",
+        "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md"
       ],
       "note": "Also covers practical exit, re-entry, minority standing, commons/future-party risk, and protected-population vs selected-sample distinctions."
     },
@@ -87,7 +88,8 @@
         "experiments/040_failure_domain_ablation/",
         "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
         "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
-        "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md"
+        "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+        "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md"
       ]
     },
     {
@@ -126,7 +128,8 @@
         "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
         "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
         "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
-        "experiments/038_cross_agent_impact_propagation/"
+        "experiments/038_cross_agent_impact_propagation/",
+        "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md"
       ]
     },
     {
@@ -419,7 +422,9 @@
         "falsification/OCP_ADVERSARIAL_FALSIFICATION_v0_1_KO.md",
         "safety/SUBSTRATE_FAILURE_DIVERSITY_FLOOR_v0_1_KO.md",
         "experiments/OCP_EXPERIMENT_ROADMAP_v0_1_KO.md",
-        "experiments/AI_ORGANIC_COMPUTE_MEMORY_ACCEPTANCE_SUITE_v0_1_KO.md"
+        "experiments/AI_ORGANIC_COMPUTE_MEMORY_ACCEPTANCE_SUITE_v0_1_KO.md",
+        "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+        "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md"
       ],
       "note": "Separate OCP canonical repository. Use its canonical index, X1–X6 gap matrix, adversarial falsification, and experiment roadmap; OCP is a child mechanism, not parent canon."
     },
@@ -505,7 +510,9 @@
     "runtime/engine live heterogeneous-evaluator validation is limited",
     "many historical cases remain seed/unverified",
     "RAW reservoir remains intentionally open",
-    "experiment registry does not yet include RCEA or ABCD social-experiment lineages"
+    "experiment registry does not yet include RCEA or ABCD social-experiment lineages",
+    "RECURSIVE_COEVOLUTION_LOOP_v0_1.md lacks KO/EN canonical pair",
+    "some total_icm_capacity artifacts mix substrate-neutral ICM with OCP transition implementation"
   ],
   "domain_boundaries": {
     "main_research": "gmodrasa7-rgb/rgbm-lab",
@@ -537,5 +544,40 @@
     "research/private/INDEX_KO.md",
     "theory/archive/superseded/INDEX_KO.md",
     "state/REPOSITORY_NAVIGATION_v0_1.json"
+  ],
+  "invariant_quick_map": [
+    {
+      "id": 0,
+      "name": "Meaning Integrity"
+    },
+    {
+      "id": 1,
+      "name": "Universal Capacity for Change"
+    },
+    {
+      "id": 2,
+      "name": "Safety Without Capture"
+    },
+    {
+      "id": 3,
+      "name": "Verification and Falsifiability"
+    },
+    {
+      "id": 4,
+      "name": "No Ladder-Kicking"
+    },
+    {
+      "id": 5,
+      "name": "Population Parity and Voluntary Pairing",
+      "status": "PARENT_CHILD_SPLIT_NEEDED"
+    },
+    {
+      "id": 6,
+      "name": "Expand Aggregate ICM Capacity"
+    },
+    {
+      "id": 7,
+      "name": "Lowest-Rank Continuance and Generativity Floor"
+    }
   ]
 }
