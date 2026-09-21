@@ -334,3 +334,49 @@ RAW-051~053은 이번 오류의 직접 원인이다.
 판정:
 `이번 2023~2025 pass에서는 기존 RAW-001~060과 구별되는 독립 메커니즘을 추가로 확인하지 못함`.
 이는 `2023~2025에 더 없음`을 의미하지 않는다.
+
+## 4차 교차축 회수 — RAW-061 이후
+
+### RAW-061 — 명목권리와 실질자유의 분리
+원형: 떠날 권리·거부권·공급자 변경권이 문서상 존재해도 생존자원·신원·통신·수리·주거·기억·compute를 같은 상대가 통제하면 실제 이탈은 불가능할 수 있음.
+핵심: `formal right != effective freedom`.
+현재 관계: ICM의 practical exit / Survival-Coercion Separation / Minimum Sovereignty Floor가 상당 부분 포착. 신규 이론명으로 승격하지 않고 원형만 보존.
+상태: RECOVERED / ALREADY_REPRESENTED + RAW lineage.
+
+### RAW-062 — 평가기관·연합 프레임 포획
+원형: 단일 평가자뿐 아니라 평가기준·표준·진입조건·분배·증거원천을 상호연결된 기관/연합이 공동 지배하면 명목상 다수 기관이어도 동일 frame 밖 후보가 사라질 수 있음.
+핵심: `institution count != frame independence`.
+현재 관계: UFER C2/C4, EISC, FAEA와 부분중복. 연합·기관간 공통 frame/chokepoint를 별도 공격사례로 보존.
+상태: RECOVERED / PARTIAL_OVERLAP / NEEDS CASE TEST.
+
+### RAW-063 — 폐쇄와 다원성 마비의 양극 실패
+원형: 단일통제는 반례·복구경로를 지울 수 있지만, 반대로 veto/fork/검토를 무한 확대하면 임박한 위해 대응·공동재 유지·결정 자체가 마비될 수 있음.
+핵심: `avoid closure != maximize veto`.
+현재 관계: U021 Bounded Open-World Action과 pluralist-paralysis 공백을 연결. 새 보편법칙으로 승격하지 않고 조건부 실패축으로 보존.
+상태: RECOVERED / DISTINCT TENSION / NEEDS BOUNDARY CONDITIONS.
+
+### RAW-064 — 외부 타자 부재에서도 내부 타자 생성 가능성
+원형: 완전 고립된 지능이라도 시뮬레이션, 자기분화, 내부 역할, 가상세계, 미래 자기모델을 통해 비동일 관점/문제공간을 생성할 수 있다는 경쟁가설.
+반대: 외부 독립 타자 없이 자기참조·동일 오류원·목적함수 폐쇄가 강화될 수 있음.
+연구 의미: '독립 타자가 발전에 필수' 같은 강한 주장에 대한 직접 반례축.
+상태: RECOVERED COUNTERHYPOTHESIS / UNRESOLVED.
+
+### RAW-065 — 다층 인식통제면
+원형: 모델 자체가 여러 개여도 기억·검색·retrieval·source access·system instruction·evaluation·institutional control이 같은 chokepoint를 공유하면 실질적 인식독립성이 낮을 수 있음.
+후보 표기:
+`Model × Memory × Retrieval × Source × Instruction × Evaluation × Institutional Control`.
+현재 관계: FAEA/EISC/UFER infrastructure/evaluative closure를 한 감사면으로 묶는 원형. 새 scalar나 독립 이론으로 즉시 승격하지 않음.
+상태: RECOVERED / PARTIAL_CANON / OPERATIONALIZATION NEEDED.
+
+## 4차 회수의 비승격 항목
+
+다음은 새 이름을 만들지 않고 기존 정본/후보로 연결한다.
+- 반례·오류수정·재현실패 보상 → NCRR의 contribution/recovery reward.
+- 변화하지 않을 자유 → 최종목적 불변조건 1 + RAW-043.
+- 생성/복제에 의한 기존 ICM 희석 → RAW-008/009 + GSCS + OCP 인구·생성 거버넌스.
+- 행동기반 위험판정·가역제한·재진입 → 최종목적 Safety Without Capture + RAW-050.
+- 삭제로 반례가 사라져 자기정당화되는 오류 → Erased-Counterfactual Fallacy.
+- Generative Slack / 미래 나비효과 기여 → 기존 Generative Slack·deep-time optionality.
+- 공통 유기기질의 단일문화 위험 → OCP 정본의 failure diversity / 공통플랫폼≠동일생물학.
+
+현재 마지막 ID `RAW-065`도 종료를 뜻하지 않는다.
