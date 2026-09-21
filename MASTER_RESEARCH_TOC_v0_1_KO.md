@@ -814,33 +814,59 @@ RAW → current canon 승격 전 최소 확인:
 상태: **DISTINCT DYNAMICAL GAP / main 직접 claim·실험 부족**.
 
 #### GAP-L — Epistemic Privacy / Trusted Opacity Boundary
-근거:
-- RAW-018: 목적 일부 비공개성.
-- BR-016: filter-aware autonomy가 privacy/security leakage·overload·불필요한 불신을 만들 수 있음.
-- FAEA는 filter awareness를 요구하지만 완전투명성을 요구해야 하는지는 미해결.
-
-질문:
-- 어떤 filter/provenance는 반드시 보이고, 어떤 내부정보는 비공개여도 되는가?
-- trusted intermediary / cryptographic proof / selective disclosure가 autonomy와 security를 동시에 보존할 수 있는가?
-- transparency 자체가 manipulation surface가 되는 조건은?
-
-상태: **BOUNDARY GAP / FAEA의 강한 반례축**.
+판정: **MERGE_AS_BOUNDARY_TEST -> FAEA**.
+- FAEA 자체가 이미 “모든 필터 공개는 보안·프라이버시·품질을 악화할 수 있음”을 강한 반례로 명시.
+- 따라서 독립 theory gap이 아니라 FAEA의 boundary experiment로 유지.
+- selective disclosure / trusted filtering / privacy-preserving provenance 비교가 후속과제.
 
 #### GAP-M — Heterogeneous Human–AI Complementarity
+판정: **MERGE_AS_EXECUTION_GAP -> C010 / Information Diversity / E026**.
+- Information Diversity theory가 이미 `G_intersection = live A×B - best matched noninteractive baseline`을 정의.
+- E026도 현재 synthetic structured arm이 static pooling과 같아서 **live-interaction generativity는 아직 검증하지 못했다**고 명시.
+- 따라서 새 개념보다 dedicated held-out live execution 부족으로 분류.
+
+#### GAP-N — Private-to-Systemic Scale Transition / Chokepoint Conversion
 근거:
-- BR-006: divergent human search × AI completion.
-- C010 live heterogeneous interaction.
-- Recursive Coevolution Loop.
-- structured disagreement / resonance lineage.
+- Resource Constitution recovered delta의 Scale-Transition Rule.
+- 개인에게 정당한 자원·자율권이 voluntary pooling/accumulation을 통해 critical chokepoint 통제로 변할 수 있음.
+- effective coalition control은 법적 소유권 하나로 측정되지 않음.
+
+핵심루프:
+`independent floor -> voluntary accumulation/pooling -> critical chokepoint control -> others' practical exit/ICM loss -> floor self-undermining`.
 
 질문:
-- 인간과 AI의 차이가 단순 중복보다 새 가설·반례·압축·검증을 실제로 늘리는가?
-- live interaction의 증분가치가 static pooling/self-critique를 넘는가?
-- 어느 조건에서는 인간-AI 상보성이 오히려 shared-bias·persuasion·dependency를 키우는가?
+- 어느 threshold에서 private resource right가 high-impact shared-control governance 대상이 되는가?
+- related-party / reciprocal allocation / copy-Sybil / recursive sublease를 포함한 effective coalition control을 어떻게 측정하는가?
+- scale transition rule이 재산권·개인주권을 과도하게 침해하지 않으면서 chokepoint capture를 막는가?
 
-상태: **POSITIVE-MECHANISM GAP / dedicated held-out live test 부족**.
+상태: **DISTINCT STRUCTURAL GAP / recovered precursor만 존재 / current dedicated experiment 없음**.
 
-이 5개 역시 별도 이론으로 승인된 것이 아니다. 기존 theory/실험으로 환원되면 병합하며, 환원되지 않고 반복적 정보증분을 보일 때만 독립축으로 승격한다.
+### 12.12 GAP 타입 규칙
+목차가 다시 “새 용어 수집”으로 변하지 않도록 후보를 다섯 종류로 구분한다.
+
+- **MECHANISM GAP**: 기존 이론에 환원되지 않는 인과동역학 후보.
+- **INTEGRATION GAP**: 구성요소는 있으나 전체 lifecycle/충돌규칙이 없음.
+- **MEASUREMENT GAP**: 개념은 있으나 식별·지표·실측방법이 없음.
+- **BOUNDARY GAP**: 기존 이론의 강한 반례/적용경계. 새 이론으로 세지 않음.
+- **EXECUTION GAP**: 설계·지표는 있으나 실제 held-out/live/empirical 실행이 없음.
+
+현재 재분류:
+- GAP-A: INTEGRATION/MECHANISM candidate
+- GAP-B: INTEGRATION
+- GAP-C: INTEGRATION + MEASUREMENT
+- GAP-D: METHOD/INTEGRATION
+- GAP-E: VALUE/MECHANISM candidate
+- GAP-F: COUNTERHYPOTHESIS EXECUTION
+- GAP-G: MEASUREMENT
+- GAP-H: MEASUREMENT/AUDIT
+- GAP-I: META-FOUNDATIONAL INTEGRATION
+- GAP-J: INTEGRATION/EXECUTION
+- GAP-K: MECHANISM
+- GAP-L: **BOUNDARY -> FAEA에 병합**
+- GAP-M: **EXECUTION -> C010/E026에 병합**
+- GAP-N: STRUCTURAL MECHANISM + MEASUREMENT
+
+독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
 
