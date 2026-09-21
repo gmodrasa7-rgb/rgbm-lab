@@ -316,6 +316,24 @@
         "common-mode perturbation",
         "recovery diversity"
       ]
+    },
+    {
+      "id": "F16",
+      "name_ko": "연구협업·기여·과학적 불일치·집행 경계",
+      "name_en": "Research collaboration / contribution / scientific disagreement / enforcement boundary",
+      "status": "NEW_FACET_FROM_BOTTOM_UP_AUDIT",
+      "entrypoints": [
+        "CODE_OF_CONDUCT_KO.md",
+        "CONTRIBUTING_KO.md",
+        ".github/pull_request_template_KO.md"
+      ],
+      "questions": [
+        "how to permit strong scientific disagreement without harassment or coercion",
+        "how contribution and falsification duties are enforced without purchasing scientific conclusions",
+        "how behavioral enforcement is separated from claim truth",
+        "how negative results and failed replications remain protected",
+        "how reviewer-safe contribution rules preserve privacy and provenance"
+      ]
     }
   ]
 }
