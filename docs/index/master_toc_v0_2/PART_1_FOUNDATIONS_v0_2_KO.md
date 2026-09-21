@@ -6,9 +6,9 @@
 이 문서는 단일 95KB 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `(root)`, `theory`, `research`
-- 현재 경로 수: **252**
+- 현재 경로 수: **254**
 - [R] v0.1에서 직접 경로가 호출됨: **72**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **180**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **182**
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -41,6 +41,8 @@
 [R] `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
 [U] `MASTER_RESEARCH_TOC_v0_1_EN.md`
 [U] `MASTER_RESEARCH_TOC_v0_1_KO.md`
+[U] `MASTER_RESEARCH_TOC_v0_2_EN.md`
+[U] `MASTER_RESEARCH_TOC_v0_2_KO.md`
 [U] `PROVENANCE_EN.md`
 [R] `PROVENANCE_KO.md`
 [U] `PUBLIC_INTEREST_DECLARATION_EN.md`
