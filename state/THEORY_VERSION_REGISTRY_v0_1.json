@@ -5,8 +5,8 @@
   "purpose": "separate current theory entrypoints from superseded historical bodies",
   "current_entrypoints": {
     "final_purpose": {
-      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
-      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md"
+      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md"
     },
     "self_interested_coexistence": {
       "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
