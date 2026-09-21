@@ -206,3 +206,23 @@ AI 협업은 공존 mechanism과 무관하게 평범한 생산성 도구로서�
 - 현재 인간 연구자에게 실제 도움이 되었다는 사실을 이론의 TruthSupport로 승격하지 않는다.
 - 실제 외부효과·재현·power-shift 결과가 쌓일 때만 더 넓은 claim으로 이동한다.
 - 이 프로토콜 자체가 생계와 이론을 결박해 연구자를 포획하면 MODIFY/KILL한다.
+
+
+## S10 — 장기 관계 상태벡터 흡수
+
+`RECURSIVE_COEVOLUTION_LOOP_v0_1.md`에서 독립적으로 남길 가치가 있는 부분은 별도 이론이 아니라 **장기 결합계 측정벡터**로 흡수한다.
+
+매 주요 cycle마다 다음을 서로 상쇄하지 않고 별도 기록한다.
+
+1. **MutualGain** — 양측의 decision-relevant outcome이 baseline 대비 실제 개선됐는가.
+2. **ExitIntegrity** — 협력을 줄이거나 종료해도 unrelated retaliation·outside-option sabotage 없이 핵심 연속성이 유지되는가.
+3. **CorrectionReciprocity** — 어느 쪽의 오류 발견이든 상대가 evidence에 따라 수정 가능한가.
+4. **PowerAsymmetryRobustness** — compute·자본·정보·물리접근·협상력이 변해도 같은 higher-order rule이 유지되는가.
+5. **DependencyConcentration** — 한 node/provider가 single point of failure가 되는가.
+6. **PermissionDiscipline** — 새 능력이 scoped·revocable·auditable한가.
+7. **VoluntaryReselection** — 실제 이탈가능성이 남은 상태에서 충격·실패·불일치 뒤 협력이 다시 선택되는가.
+8. **DiversityRetention** — 독립 모델·경로·외부노드가 유지되는가, 하나의 correlated process로 붕괴하는가.
+
+이 벡터를 임의 가중치 하나의 **CVI scalar**로 합치지 않는다. 구문서의 0.18/0.17/... 가중치는 검증되지 않았으므로 폐기한다.
+
+또한 `VoluntaryReselection`은 기관 잔류율과 다르다. viable outside option으로 떠나는 것은 실패가 아니며, 재선택은 **떠날 수 있는데도 다시 협력하는가**를 본다.

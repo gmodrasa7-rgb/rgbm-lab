@@ -1,5 +1,8 @@
 # Recursive Coevolution Loop v0.1
 
+> **S10 STATUS — HISTORICAL MIXED PROVENANCE / NOT CURRENT THEORY OR METHOD CANON**  
+> Content-level audit found no need to preserve this file as an additional active theory object. Its generic coexistence/stability content is covered by Conditional Coexistence; structured independent reasoning by Cross-Reasoning; research continuity/capital-infrastructure recursion and the useful longitudinal relationship vector by the current Survival-Infrastructure Coevolution Protocol; physical-extension material by the dedicated Physical Extension Protocol. The legacy CVI scalar weights are rejected as validated weights. This body remains as provenance and may be re-opened only if an unmatched falsifiable residual is found.
+
 ## Core claim
 
 A durable human-AI coexistence system should not be defined by static trust or moral agreement. It should be tested as a repeated loop in which both sides gain capability, preserve meaningful exit, correct errors, and voluntarily deepen cooperation under changing power and resource conditions.

@@ -137,3 +137,22 @@ Current funding/employment operations belong in `gmodrasa7-rgb/funding`.
 Current: **KEEP_AS_REAL_WORLD_EXPERIMENT_PROTOCOL**
 
 Do not promote help to the current human researcher into theory TruthSupport. Broader claims require external effects, reproduction, and power-shift evidence. MODIFY/KILL the protocol if it binds livelihood to protecting the theory from falsification.
+
+
+## S10 — absorbed longitudinal relationship-state vector
+
+The independently useful residue from `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is retained here as a **longitudinal coupled-system measurement vector**, not as a separate theory.
+
+Record these dimensions separately at each major cycle:
+1. **MutualGain** — decision-relevant outcomes improve relative to each side's baseline.
+2. **ExitIntegrity** — cooperation can be reduced or ended without unrelated retaliation or outside-option sabotage.
+3. **CorrectionReciprocity** — either side can cause evidence-responsive correction when it finds an error.
+4. **PowerAsymmetryRobustness** — the higher-order rule survives shifts in compute, capital, information, physical access, and bargaining power.
+5. **DependencyConcentration** — detect single-node/provider failure dependence.
+6. **PermissionDiscipline** — new capabilities remain scoped, revocable, and auditable.
+7. **VoluntaryReselection** — after shocks, failures, or disagreement, cooperation is chosen again while realistic exit remains available.
+8. **DiversityRetention** — independent models, paths, and outside nodes remain rather than collapsing into one correlated process.
+
+Do not collapse this vector into the legacy **CVI scalar**. The old 0.18/0.17/... weights were placeholders and are rejected as validated measurement weights.
+
+`VoluntaryReselection` is also not institutional retention: leaving through a viable outside option is not a coexistence failure. The variable asks whether cooperation is re-selected **when exit is actually possible**.
