@@ -24,4 +24,4 @@ These artifacts semantically belong to the methods layer. The current bodies are
 - `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md` — **KEEP_AS_METHOD / CURRENT BODY**; method specification directly evaluated by E026. The legacy theory path is a compatibility pointer.
 - `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md` — **KEEP_AS_METHOD_PROTOCOL / CURRENT BODY**; operating experiment for research continuity, infrastructure, dependency, and power-growth checks. The legacy theory path is a compatibility pointer.
 
-`RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is not promoted as method canon; it is a mixed legacy container that must be split against current overlapping artifacts first.
+`RECURSIVE_COEVOLUTION_LOOP_v0_1.md` was **closed as HISTORICAL provenance in S10**. No unmatched active theory residual remained; the useful eight-dimension longitudinal relationship-state vector was absorbed into `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`. Legacy CVI scalar weights are not used.

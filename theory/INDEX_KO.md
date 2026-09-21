@@ -44,7 +44,7 @@
 - `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S09B: 비활성 mixed legacy container / SPLIT REQUIRED**. Conditional Coexistence, Cross-Reasoning method, 현실 공동진화 protocol·E029, Physical Extension Protocol과 중복. residual 분리 전 current KO/EN pair로 승격하지 않음
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S10 HISTORICAL / absorbed mixed provenance**. 독립 활성 이론 잔여 없음. generic coexistence→Conditional Coexistence, structured disagreement→Cross-Reasoning, 연구연속성·장기관계 벡터→Survival-Infrastructure Protocol, physical extension→전용 protocol로 흡수. legacy CVI scalar 가중치는 검증 metric으로 폐기
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md` — S05 KEEP: E017 유래 재발방지 모델링 실패패턴; 공존원칙 자체가 아님
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md`

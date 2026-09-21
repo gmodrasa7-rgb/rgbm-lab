@@ -40,7 +40,7 @@ This is not a list of proven truths. It is the current high-priority review surf
 - `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md`
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S09B: inactive mixed legacy container / SPLIT REQUIRED**. Overlaps Conditional Coexistence, Cross-Reasoning method, the real-world coevolution protocol/E029, and Physical Extension Protocol; do not promote into a current KO/EN pair before residual splitting
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S10 HISTORICAL / absorbed mixed provenance**. No unmatched active theory residual. Generic coexistence maps to Conditional Coexistence; structured disagreement to Cross-Reasoning; research-continuity/longitudinal relationship vector to the Survival-Infrastructure Protocol; physical extension to its dedicated protocol. Legacy CVI scalar weights are rejected as validated metrics.
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md` — S05 KEEP: E017-derived recurrence-prevention modeling-failure pattern, not a coexistence law
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md`

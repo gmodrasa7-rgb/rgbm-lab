@@ -24,4 +24,4 @@
 - `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **KEEP_AS_METHOD / CURRENT BODY**. E026 structured-disagreement benchmark의 방법 규격. legacy theory 경로는 compatibility pointer.
 - `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md` — **KEEP_AS_METHOD_PROTOCOL / CURRENT BODY**. 현실 연구연속성·인프라·dependency·power-growth 운영 실험. legacy theory 경로는 compatibility pointer.
 
-`RECURSIVE_COEVOLUTION_LOOP_v0_1.md`은 method 정본으로 승격하지 않는다. 여러 현재 artifact와 중복된 mixed legacy container이므로 residual split이 먼저다.
+`RECURSIVE_COEVOLUTION_LOOP_v0_1.md`은 **S10에서 HISTORICAL provenance로 닫혔다.** 독립 잔여이론은 없었고, 유효한 장기 관계 상태벡터 8축만 `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`에 흡수했다. legacy CVI scalar 가중치는 사용하지 않는다.
