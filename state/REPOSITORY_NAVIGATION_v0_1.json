@@ -49,7 +49,7 @@
         "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
         "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
         "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md"
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md"
       ]
     },
     {
@@ -62,7 +62,7 @@
         "docs/LITERATURE_CROSSWALK_*",
         "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
         "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
-        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md"
+        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md"
       ]
     },
     {
@@ -74,7 +74,7 @@
         "runtime/",
         "tests/",
         "tools/",
-        "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md"
+        "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md"
       ]
     },
     {
@@ -217,6 +217,7 @@
   "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
   "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
   "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_1.json",
-  "named_entity_case_publication_risk_gate": "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md"
+  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
+  "named_entity_case_publication_risk_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
+  "elc_private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json"
 }

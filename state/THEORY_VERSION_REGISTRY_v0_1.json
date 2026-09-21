@@ -104,13 +104,14 @@
       "attack_branch": "BR-017"
     },
     "extractive_local_convergence": {
-      "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
-      "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
-      "cases_ko": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "cases_en": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "case_registry": "state/ELC_CASE_REGISTRY_v0_1.json",
-      "status": "HOLD_CASE_SUPPORTED_MECHANISM_CANDIDATE",
-      "attack_branch": "BR-018"
+      "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+      "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+      "cases_ko": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+      "cases_en": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
+      "public_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
+      "private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "publication_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
+      "status": "HOLD_CASE_SUPPORTED_PUBLIC_ANONYMIZED"
     }
   },
   "superseded_policy": {

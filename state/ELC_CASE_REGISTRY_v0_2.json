@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.2",
+  "effective_date": "2026-09-21",
+  "status": "PUBLIC_ANONYMIZED_CASE_REGISTRY",
+  "theory": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+  "cases_document": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+  "identity_policy": "Entity identities are anonymized in public artifacts. Mechanism labels remain explicit.",
+  "private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+  "cases": [
+    {
+      "id": "ELC-C001",
+      "alias": "F-01",
+      "relation": "MECHANISM_CONSISTENT",
+      "source_codes": [
+        "SRC-FAM-001",
+        "SRC-FAM-002"
+      ]
+    },
+    {
+      "id": "ELC-C002",
+      "alias": "F-02",
+      "relation": "COUNTEREXAMPLE_BOUNDARY",
+      "source_codes": [
+        "SRC-FAM-003"
+      ]
+    },
+    {
+      "id": "ELC-C003",
+      "alias": "K-01",
+      "relation": "MECHANISM_CONSISTENT",
+      "source_codes": [
+        "SRC-KNOW-001"
+      ]
+    },
+    {
+      "id": "ELC-C004",
+      "alias": "C-01",
+      "relation": "CLOSURE_FEEDBACK_OBSERVATION",
+      "source_codes": [
+        "SRC-CORP-001"
+      ]
+    },
+    {
+      "id": "ELC-C005",
+      "alias": "N-01",
+      "relation": "COMPOSITE_MECHANISM_TEST_CASE",
+      "source_codes": [
+        "SRC-NAT-001",
+        "SRC-NAT-002",
+        "SRC-NAT-003",
+        "SRC-NAT-004",
+        "SRC-NAT-005",
+        "SRC-NAT-006"
+      ]
+    },
+    {
+      "id": "ELC-C006",
+      "alias": "R-01",
+      "relation": "GENERATIVE_CAPACITY_EXODUS",
+      "source_codes": [
+        "SRC-REG-001"
+      ]
+    },
+    {
+      "id": "ELC-C007",
+      "alias": "R-02",
+      "relation": "KNOWLEDGE_SUPPRESSION_CLOSURE",
+      "source_codes": [
+        "SRC-REG-002"
+      ]
+    },
+    {
+      "id": "ELC-C008",
+      "alias": "R-03",
+      "relation": "HUMAN_CAPITAL_GENERATION_SHOCK",
+      "source_codes": [
+        "SRC-REG-003"
+      ]
+    },
+    {
+      "id": "ELC-C009",
+      "alias": "N-02",
+      "relation": "BOUNDARY_NON_EXTRACTIVE_EROSION",
+      "source_codes": [
+        "SRC-NAT-007"
+      ]
+    }
+  ]
+}

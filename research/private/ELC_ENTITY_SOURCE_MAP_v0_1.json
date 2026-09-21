@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "status": "PRIVATE_DO_NOT_PUBLISH",
+  "purpose": "Exact identity and source mapping for anonymized ELC public cases.",
+  "public_release": false,
+  "warning": "Do not copy this file or its identifying fields into public artifacts.",
+  "aliases": {
+    "F-01": {
+      "identity": "Denmark family-firm succession sample",
+      "sources": [
+        "QJE 2007 DOI 10.1162/qjec.122.2.647",
+        "AER 2006 DOI 10.1257/aer.96.5.1559"
+      ]
+    },
+    "F-02": {
+      "identity": "Japan family firms with adult-adopted heirs",
+      "sources": [
+        "NBER w16874 / JFE 2013"
+      ]
+    },
+    "K-01": {
+      "identity": "European clan/guild/journeymanship historical comparison",
+      "sources": [
+        "NBER w22131 / QJE 2018"
+      ]
+    },
+    "C-01": {
+      "identity": "Nokia",
+      "sources": [
+        "INSEAD case: Nokia, The Inside Story of the Rise and Fall of a Technology Giant"
+      ]
+    },
+    "N-01": {
+      "identity": "Japan",
+      "sources": [
+        "OECD Economic Surveys Japan 2019/2024/2026",
+        "OECD Employment Outlook Japan",
+        "NISTEP Science and Technology Indicators 2024",
+        "IMF WP 2024/246",
+        "Nature 2017 Japan academic budget article"
+      ]
+    },
+    "R-01": {
+      "identity": "Nazi Germany / German-Jewish scientist expulsion",
+      "sources": [
+        "NBER w19962"
+      ]
+    },
+    "R-02": {
+      "identity": "Soviet Union / Lysenkoism",
+      "sources": [
+        "Nature Reviews Genetics 2001, Soyfer"
+      ]
+    },
+    "R-03": {
+      "identity": "China / Cultural Revolution higher-education disruption",
+      "sources": [
+        "NBER w27107"
+      ]
+    },
+    "N-02": {
+      "identity": "United States / 1970s DoD university research funding decline",
+      "sources": [
+        "NBER w35491"
+      ]
+    }
+  },
+  "source_codes": {
+    "SRC-FAM-001": "QJE 2007 family succession",
+    "SRC-FAM-002": "AER 2006 inherited control",
+    "SRC-FAM-003": "NBER w16874 / JFE 2013",
+    "SRC-KNOW-001": "NBER w22131 / QJE 2018",
+    "SRC-CORP-001": "INSEAD Nokia case",
+    "SRC-NAT-001": "OECD Japan 2019",
+    "SRC-NAT-002": "OECD Japan 2024",
+    "SRC-NAT-003": "OECD Japan 2026",
+    "SRC-NAT-004": "NISTEP 2024",
+    "SRC-NAT-005": "IMF WP 2024/246",
+    "SRC-NAT-006": "Nature 2017 academic budget article",
+    "SRC-REG-001": "NBER w19962",
+    "SRC-REG-002": "Nature Reviews Genetics 2001 Soyfer",
+    "SRC-REG-003": "NBER w27107",
+    "SRC-NAT-007": "NBER w35491"
+  }
+}

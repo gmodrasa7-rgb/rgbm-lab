@@ -98,5 +98,13 @@
         "OCP_feasibility"
       ]
     }
+  ],
+  "items": [
+    {
+      "path": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "status": "PRIVATE_DO_NOT_PUBLISH",
+      "purpose": "Identity and source map for anonymized ELC public cases",
+      "public_release": false
+    }
   ]
 }
