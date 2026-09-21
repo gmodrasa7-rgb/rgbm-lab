@@ -53,6 +53,20 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
 - GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
 
+## 1.2 5단계 복구 Pass 3 잔여 하위축
+상태: **WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
+
+- **LC-010 Declarative–Causal Coupling Failure — KEEP_SUBAXIS** → F4 Runtime 권한·보안 + F10 오류수리. 선언·진단·gate 존재가 실제 action/state transition을 인과적으로 제한하는지 검사.
+- **LC-017 Coexistence Basin — HOLD_MODEL** → §1 조건부 공존 + GAP-X 협상/커밋 + GAP-Z coalition dynamics. state-space 안정영역·경계·복원력 모델은 아직 없음.
+- **LC-023 Universal-policy vs Individualized-node Collision — HOLD_MEASUREMENT** → F14 측정개입 + F3 역할/개별화. 보편 정책층이 과제관련 개별상태를 덮어쓰는 observable interaction을 별도 식별.
+
+병합 provenance:
+- LC-005 → VIS/ACS proto-affect measurement 계보로 MERGE.
+- LC-015 IRT → PRC의 unresolved threshold metric으로 MERGE.
+- LC-016 PRR → Self-Interested Coexistence + ELC/GSC의 unresolved comparison metric으로 MERGE.
+
+원출처 검수: `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`.
+
 ## 2. 이 구조가 바꾸는 것
 - 단일 거대 TOC를 계속 팽창시키지 않는다.
 - 각 분할은 파일경로 전수 coverage와 semantic discovery queue를 동시에 가진다.
