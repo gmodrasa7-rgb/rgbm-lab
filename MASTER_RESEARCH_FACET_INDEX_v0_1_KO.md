@@ -17,7 +17,8 @@
 상태: **ACTIVE**
 
 진입점:
-- MASTER_RESEARCH_TOC_v0_1_KO.md
+- MASTER_RESEARCH_TOC_v0_2_KO.md
+- MASTER_RESEARCH_TOC_v0_1_KO.md — 세부 역사/참조판
 - theory/INDEX_KO.md
 - research/INDEX_KO.md
 
@@ -260,6 +261,21 @@
 - 행동제재와 scientific claim의 참/거짓 판정을 어떻게 분리하는가?
 - negative result·failed replication·material AI contribution을 어떻게 보존·공개하는가?
 - reviewer-safe contribution과 privacy/provenance를 어떻게 함께 지키는가?
+
+## Pass 3 잔여후보 교차색인
+
+| 후보 | 판정 | 기존 facet/축 | 현재 부채 |
+|---|---|---|---|
+| LC-010 Declarative–Causal Coupling Failure | KEEP_SUBAXIS | F4 + F10 | 선언된 gate가 실제 action/state transition에 결합됐는지 일반화된 검증 필요 |
+| LC-017 Coexistence Basin | HOLD_MODEL | F0 + F8 + GAP-X/Z | state variables·basin boundary·stability criterion 미정 |
+| LC-023 Universal-policy vs Individualized-node Collision | HOLD_MEASUREMENT | F14 + F3 | universal override와 task-relevant individualized state의 전용 식별실험 없음 |
+
+병합 추적:
+- LC-005 → F14 / VIS-ACS proto-affect 단계
+- LC-015 → PRC / GAP-J/X의 threshold metric
+- LC-016 → Self-Interested Coexistence + ELC/GSC / GAP-X의 comparison metric
+
+규칙: 이 표는 새 facet이나 새 최상위 GAP를 추가하지 않는다. 기존 facet 내부에서 비중복 검증부채를 잃지 않기 위한 cross-index다.
 
 ## 색인 완료 규칙
 
