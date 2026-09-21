@@ -1232,6 +1232,82 @@
     ]
   },
   "coverage_assertions": {
-    "branch_reservoir": "18/18 mapped; mapping does not imply resolution"
+    "branch_reservoir": "18/18 mapped; mapping does not imply resolution",
+    "foundational_gap_registry": "10/10 mapped",
+    "ocp_x1_x6": "6/6 mapped"
+  },
+  "foundational_gap_to_toc": {
+    "PRC": [
+      "S06",
+      "GAP-J"
+    ],
+    "PFSB": [
+      "S08"
+    ],
+    "PSRCI": [
+      "S07",
+      "GAP-B"
+    ],
+    "GSCS": [
+      "S07",
+      "GAP-H",
+      "GAP-N"
+    ],
+    "UAA": [
+      "S08",
+      "GAP-E_BOUNDARY"
+    ],
+    "SGRAS": [
+      "S02",
+      "GAP-H",
+      "GAP-N"
+    ],
+    "NCRR": [
+      "S08"
+    ],
+    "CSCOD": [
+      "S04",
+      "GAP-D"
+    ],
+    "FAEA": [
+      "S04",
+      "GAP-L_MERGED"
+    ],
+    "EOA_ECTS": [
+      "S04",
+      "GAP-D"
+    ]
+  },
+  "ocp_cross_axis_to_parent_toc": {
+    "X1": [
+      "S02",
+      "S03",
+      "GAP-H"
+    ],
+    "X2": [
+      "S08",
+      "S09",
+      "GAP-N"
+    ],
+    "X3": [
+      "S04",
+      "E033",
+      "GAP-D"
+    ],
+    "X4": [
+      "S05",
+      "S06",
+      "S09",
+      "GAP-F",
+      "GAP-G"
+    ],
+    "X5": [
+      "GAP-K"
+    ],
+    "X6": [
+      "GAP-C",
+      "GAP-J",
+      "GAP-O"
+    ]
   }
 }
