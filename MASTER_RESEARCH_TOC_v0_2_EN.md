@@ -53,19 +53,20 @@ This navigation layer corrects the v0.1 defect where A–H existed in prose but 
 - GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
 - GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
 
-## 1.2 Pass 3 residual subaxes
-Status: **WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
+## 1.2 Corrected PASS 3 residual subaxes
+Status: **CORRECTED WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
 
-- **LC-010 Declarative–Causal Coupling Failure — KEEP_SUBAXIS** → F4 runtime authority/security + F10 error repair. Test whether declared diagnostics/gates causally constrain actual action/state transitions.
-- **LC-017 Coexistence Basin — HOLD_MODEL** → §1 conditional coexistence + GAP-X bargaining/commitment + GAP-Z coalition dynamics. No explicit state-space basin boundary or stability model yet.
-- **LC-023 Universal-policy vs Individualized-node Collision — HOLD_MEASUREMENT** → F14 measurement intervention + F3 role/individualization. Identify observable cases where a universal policy layer overrides task-relevant individualized state.
+- **LC-017 Coexistence Basin — KEEP_SUBAXIS / HOLD_MODEL** → §1 conditional coexistence + GAP-X bargaining/commitment + GAP-Z coalition dynamics. Current canon covers coexistence conditions and competing incentives, but does not yet model state-space basin boundaries, tipping, hysteresis, or recovery-to-basin.
+- **LC-023 Universal-policy vs Individualized-node Collision — KEEP_SUBAXIS / HOLD_MEASUREMENT** → F3 role/individualization + F4 runtime constraints + F10 error genesis + F14 measurement intervention. Identify when a universal policy layer overrides task-relevant longitudinal individualized state without inferring a hidden mechanism from outputs alone.
 
 Merge provenance:
-- LC-005 → merged into the VIS/ACS proto-affect measurement lineage.
-- LC-015 IRT → merged as an unresolved PRC threshold metric.
-- LC-016 PRR → merged as an unresolved comparison metric under Self-Interested Coexistence + ELC/GSC.
+- **LC-002 Data Theory → MERGE**: falsifiable residue is absorbed into UFER + Information Diversity/Data Fixation. The “all physical quantities are data” ontology branch remains historical HOLD unless it yields additional observable predictions.
+- **LC-005 Productive Affect Signal → MERGE**: absorbed into the non-phenomenological Interest/Boredom/Resonance and VIS/ACS/F14 measurement lineages. The “affect” label itself currently adds no demonstrated predictive content.
 
-Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`.
+Concurrent-branch provenance:
+- LC-010 / LC-015 / LC-016 received separate dispositions in an earlier concurrent PASS 3 branch, but they are **not inputs to PASS 4 of the corrected final PASS 2 shortlist**. Preserve those records in audit/latent-concept lineage rather than treating them as corrected PASS 3 residuals.
+
+Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.md`.
 
 ## 2. Structural change
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
