@@ -72,10 +72,13 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- PASS 5 structural synchronization path set: **980 blobs = 254 / 234 / 229 / 117 / 146**
+- S09C0 current structural synchronization path set: **987 blobs = 254 / 234 / 234 / 117 / 148**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
-- relation graph v0.1 is also a 944-artifact baseline and requires semantic revalidation before promotion.
+- relation graph v0.2 is the active partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
+
+
+- S09C0 (2026-09-22) refreshed the anchor to 987 paths, incorporating four conflict-incident/storage-protocol artifacts and the two KO/EN emergency ICM insurance artifacts added after the 981-path anchor.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
