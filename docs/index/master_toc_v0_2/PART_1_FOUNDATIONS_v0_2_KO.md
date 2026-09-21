@@ -465,5 +465,32 @@ v0.7/v0.8 Final Purpose와 위 family의 root 구본문 KO/EN에는 **SUPERSEDED
 ### Relation graph 판단
 S01–S05의 실질 이론 44개와 검증관계는 이제 버전혼동에서 분리됐다. 따라서 다음 단계부터는 **staged core semantic relation graph v0.2**를 재구축할 수 있다. 다만 이는 전체 980 artifact의 semantic completeness가 아니라, 검수된 core theory subset의 관계그래프다.
 
+## Phase 1B 의미검수 — PART 1 / S07 부분 핵심 Semantic Relation Graph v0.2
+
+상태: **CORE GRAPH BUILT / 44 REVIEWED UNITS + 1 BOUNDARY NODE / 63 VERIFIED RELATIONS / PARTIAL ONLY**
+
+S01~S05에서 직접 읽고 판정한 44개 semantic unit과, 그 관계가 직접 가리키는 경계잔여 `LC-017 Coexistence Basin` 1개를 이용해 `state/RESEARCH_RELATION_GRAPH_v0_2.json`을 재구축했다.
+
+### 검증
+- reviewed semantic units: **44**
+- boundary node: **1**
+- total nodes: **45**
+- reviewed relations: **63**
+- duplicate node ID: **0**
+- dangling edge: **0**
+- disposition: CANON 2 / KEEP 17 / HOLD 12 / MODIFY 9 / HISTORICAL 4
+- v0.1 graph는 삭제하지 않고 구조/bootstrap provenance로 유지.
+
+### 해석
+그래프의 edge는 “관계가 검수되었다”는 뜻이지 인과가 증명됐다는 뜻이 아니다. 특히 `ABSORBED_BY`, `COMPLEMENTS`, `USES_MECHANISM`, `STRUCTURAL_ANALOG`는 서로 다른 증거강도를 가지며 역방향 추론을 허용하지 않는다.
+
+현재 연결도 기준으로 ICM이 9개 relation endpoint를 받는 가장 큰 허브지만, 이것은 **중요도 점수나 참의 확률이 아니다**. 현재 44개 검수표본에서 다른 개념들이 ICM 측정인터페이스를 많이 참조했다는 기술통계다.
+
+### S07 결론
+- v0.1의 944-artifact-era graph를 현행 semantic ground truth로 쓰지 않는다.
+- v0.2는 **PARTIAL_CORE_ONLY**다.
+- 981개 현재 path 전체의 semantic completeness를 주장하지 않는다.
+- 다음은 그래프를 더 키우기 전에 **S08 공격감사**: 중복 edge, 방향 오류, 누락관계, 과도한 허브화, historical node의 잘못된 영향, LC-017 같은 boundary node의 dangling 의미를 공격한다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
