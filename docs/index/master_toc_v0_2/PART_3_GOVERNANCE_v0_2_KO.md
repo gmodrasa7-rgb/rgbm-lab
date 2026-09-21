@@ -6,9 +6,9 @@
 이 문서는 단일 95KB 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `governance`, `audits`, `state`
-- 현재 경로 수: **218**
+- 현재 경로 수: **223**
 - [R] v0.1에서 직접 경로가 호출됨: **58**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **160**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **165**
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -34,6 +34,8 @@
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R3_2026-09-21_KO.md`
 [U] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_EN.md`
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_KO.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
 [R] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md`
@@ -203,6 +205,7 @@
 [U] `governance/rrg_reviews/WORKFLOW_KO.md`
 [U] `governance/rrg_reviews/WORKFLOW.md`
 [U] `state/ARTIFACT_INVENTORY_v0_1.json`
+[U] `state/ARTIFACT_INVENTORY_v0_2.json`
 [R] `state/BILINGUAL_CANONICAL_STATE_v0_1.json`
 [U] `state/BOTTOM_UP_OMISSION_QUEUE_v0_1.json`
 [R] `state/BRANCH_RESERVOIR_v0_1.json`
@@ -223,6 +226,7 @@
 [R] `state/MASTER_RESEARCH_FACET_INDEX_v0_1.json`
 [R] `state/MASTER_RESEARCH_TOC_v0_1.json`
 [R] `state/MASTER_TOC_COMPLETION_STATE_v0_1.json`
+[U] `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
 [U] `state/MASTER_TOC_COVERAGE_STATUS_v0_1.json`
 [R] `state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json`
 [R] `state/PATH_ALIAS_REGISTRY_v0_1.json`
@@ -235,6 +239,7 @@
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_1.json`
+[U] `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 [R] `state/TERM_REGISTRY_UFER_UCP_v0_1.json`
 [R] `state/THEORY_VERSION_REGISTRY_v0_1.json`
 [R] `state/UNKNOWN_PARADOX_CLAIMS_v0_1.json`
