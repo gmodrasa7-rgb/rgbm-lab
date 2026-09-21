@@ -246,6 +246,21 @@
 질문: 여러 모델·조직·노드가 실제 독립인가, 아니면 동일 specification/evidence/evaluator/infrastructure를 공유해 함께 실패하는가?
 
 
+## F16 — 연구협업·기여·과학적 불일치·집행 경계
+상태: **NEW_FACET_FROM_BOTTOM_UP_AUDIT**
+
+진입점:
+- `CODE_OF_CONDUCT_KO.md`
+- `CONTRIBUTING_KO.md`
+- `.github/pull_request_template_KO.md`
+
+핵심 색인 질문:
+- 강한 과학적 불일치를 허용하면서 괴롭힘·강압과 어떻게 분리하는가?
+- funding/status/authorship/maintainership이 연구결론 강요 수단으로 변하는 것을 어떻게 막는가?
+- 행동제재와 scientific claim의 참/거짓 판정을 어떻게 분리하는가?
+- negative result·failed replication·material AI contribution을 어떻게 보존·공개하는가?
+- reviewer-safe contribution과 privacy/provenance를 어떻게 함께 지키는가?
+
 ## 색인 완료 규칙
 
 Master TOC v1.0은 개념축만 채우면 완료가 아니다.
