@@ -556,6 +556,7 @@
     "P0A GAP-O Dissent–Harm Identification",
     "P0A RCEA role-only swap",
     "P0A GAP-G Multi-layer Epistemic Control Surface",
+    "P0A GAP-R Effective Power Topology measurement",
     "P0A GAP-H Protected Population Selection Audit",
     "P0A GAP-Q Entity Individuation",
     "P0A GAP-P Social Choice / Preference Aggregation",
@@ -929,6 +930,12 @@
       "name": "Entity Individuation / Copy–Fork–Merge Standing Accounting",
       "status": "P0_IDENTIFICATION_GAP",
       "type": "IDENTIFICATION_GAP"
+    },
+    {
+      "id": "GAP-R",
+      "name": "Effective Power Topology / Rank-Reversal Measurement",
+      "status": "P0_MEASUREMENT_GAP",
+      "type": "MEASUREMENT_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -977,6 +984,13 @@
       "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
       "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md#uncertain-entityhood"
+    ],
+    "GAP-R": [
+      "experiments/008_power_inversion_governance/README_KO.md",
+      "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+      "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
     ]
   },
   "gap_type_policy": {
