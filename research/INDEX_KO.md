@@ -40,3 +40,10 @@ private 자료는 현재 theory canon과 분리한다.
 `theory/operational definition → research framework → experiment → review/audit → theory revision`
 
 research 문서 자체는 실험결과가 아니며, 실험결과도 자동으로 현실 경험검증이 아니다.
+
+## R-D — 미지경계 확장추론(UFER) / 미지폐쇄 역설(UCP)
+
+- `UFER_UCP_CONCEPT_REPORT_v0_1_KO.md`
+- `UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
+
+역할: 모름의 역설을 능동 추론방식(UFER)과 자기봉쇄 실패모드(UCP)로 분리하고, 기존 학술개념과의 경계·반증조건·사례DB 연구순서를 정의한다.
