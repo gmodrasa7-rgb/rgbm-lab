@@ -465,5 +465,32 @@ Visible **SUPERSEDED VERSION NOTICE** banners were added to Final Purpose v0.7/v
 ### Relation-graph decision
 The 44 substantive theory units and staged verified relations from S01–S05 are now separated from version ambiguity. The next step can therefore rebuild a **staged core semantic relation graph v0.2**. It must remain explicitly partial: it covers the reviewed core-theory subset, not semantic completeness over all 980 artifacts.
 
+## Phase 1B semantic review — PART 1 / S07 partial core semantic relation graph v0.2
+
+Status: **CORE GRAPH BUILT / 44 REVIEWED UNITS + 1 BOUNDARY NODE / 63 VERIFIED RELATIONS / PARTIAL ONLY**
+
+`state/RESEARCH_RELATION_GRAPH_v0_2.json` was rebuilt from the 44 semantic units directly reviewed in S01-S05 plus one explicitly linked boundary residual, `LC-017 Coexistence Basin`.
+
+### Validation
+- reviewed semantic units: **44**
+- boundary node: **1**
+- total nodes: **45**
+- reviewed relations: **63**
+- duplicate node IDs: **0**
+- dangling edges: **0**
+- dispositions: CANON 2 / KEEP 17 / HOLD 12 / MODIFY 9 / HISTORICAL 4
+- v0.1 remains preserved as structural/bootstrap provenance.
+
+### Interpretation
+An edge means the semantic relation was reviewed, not that causality was proven. Relation types such as `ABSORBED_BY`, `COMPLEMENTS`, `USES_MECHANISM`, and `STRUCTURAL_ANALOG` have different evidentiary force and cannot be automatically reversed.
+
+ICM currently has the largest endpoint degree (9) in the reviewed subset. This is **not an importance score or probability of truth**; it is only a descriptive property of the current 44-unit review sample.
+
+### S07 conclusion
+- The 944-artifact-era v0.1 graph is no longer used as current semantic ground truth.
+- v0.2 is explicitly **PARTIAL_CORE_ONLY**.
+- No semantic-completeness claim is made for the current 981 repository paths.
+- Before expanding the graph, S08 will attack duplicate edges, direction errors, missing relations, hub over-centralization, historical-node leakage, and boundary-node semantics.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
