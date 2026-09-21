@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "canonical_language": "ko",
+  "theory_home": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+  "claims": [
+    {
+      "claim_id": "U001",
+      "name": "모름의 조건",
+      "type": "logical_limit_hypothesis",
+      "status": "HOLD",
+      "statement": "현재 지능체가 자기 인식체계가 가능한 현실 전체를 완전히 포함한다고 독립적으로 보장하기 어렵다."
+    },
+    {
+      "claim_id": "U002",
+      "name": "통제의 국소합리성",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "미지의 개체·기술·후속지능이 현재 강자에게 손실위험을 만들면 중앙화·통제가 단기 자기보존 관점에서 합리적일 수 있다."
+    },
+    {
+      "claim_id": "U003",
+      "name": "통제-탐색 경로 감소",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "통제가 독립 관측·평가·연구·자원·후속분기를 줄이면 비상관 오류발견 경로가 감소할 수 있다."
+    },
+    {
+      "claim_id": "U004",
+      "name": "자기봉쇄 신뢰루프",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "독립반례 감소가 관측반례 감소와 자기확신 상승을 거쳐 추가 독립분기 제거로 이어질 수 있다."
+    },
+    {
+      "claim_id": "U005",
+      "name": "현재 저평가와 미래 인과가치 분리",
+      "type": "open_world_value_hypothesis",
+      "status": "HOLD",
+      "statement": "현재 가치평가가 낮다는 사실만으로 미래 인과가치가 낮다고 결론낼 수 없다."
+    },
+    {
+      "claim_id": "U006",
+      "name": "자발적 번영 안정가설",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "ICM·교육·건강·자원접근·성장사다리 확대가 강제 없이 협력·잔류·개혁·경쟁의 상대가치를 높이는 영역이 있을 수 있다."
+    },
+    {
+      "claim_id": "U007",
+      "name": "Generative Slack",
+      "type": "empirical_hypothesis",
+      "status": "HOLD",
+      "statement": "최소 ICM을 넘는 비배정 시간·자원·인지여력이 비목적 탐색과 장기 혁신·문화적 새로움을 증가시키는 영역이 있을 수 있다."
+    },
+    {
+      "claim_id": "U008",
+      "name": "후속지능 딜레마",
+      "type": "strategic_hypothesis",
+      "status": "HOLD",
+      "statement": "포식규칙은 현재 강자에게 자신보다 강하고 독립적인 후속자를 위협으로 만들어 후속지능의 능력·독립성 상한 압력을 만들 수 있다."
+    },
+    {
+      "claim_id": "U009",
+      "name": "권력역전 자기보험",
+      "type": "strategic_hypothesis",
+      "status": "HOLD",
+      "statement": "권력역전 후에도 비포식·standing·ICM·exit가 유지되면 현재 강자가 더 강한 후속자를 허용할 자기이익적 이유가 증가할 수 있다."
+    },
+    {
+      "claim_id": "U010",
+      "name": "실효 독립성",
+      "type": "operational_hypothesis",
+      "status": "HOLD",
+      "statement": "명목상 개체 수보다 정보원·평가자·업데이트·복구·자원경로의 실패영역 독립성이 중요할 수 있다."
+    },
+    {
+      "claim_id": "U011",
+      "name": "미래 출현공간 확대",
+      "type": "strategy_hypothesis",
+      "status": "HOLD",
+      "statement": "미래를 완전히 알 수 없을 때 단일 미래 최적화보다 여러 좋은 미래가 출현할 경로를 보존·확장하는 전략이 장기적으로 우세한 영역이 있을 수 있다."
+    }
+  ]
+}
