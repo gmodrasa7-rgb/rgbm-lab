@@ -46,7 +46,7 @@
         "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
         "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
         "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
-        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
         "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md"
       ]
     },
@@ -85,7 +85,8 @@
         "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md",
         "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
         "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
-        "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md"
+        "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md",
+        "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md"
       ]
     },
     {
@@ -209,5 +210,6 @@
   "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
   "foundational_logic_gap_registry": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json",
   "raw_discovery_reservoir": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
-  "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md"
+  "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+  "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json"
 }
