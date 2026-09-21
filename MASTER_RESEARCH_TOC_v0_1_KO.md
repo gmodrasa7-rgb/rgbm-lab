@@ -1020,6 +1020,29 @@ RAW → current canon 승격 전 최소 확인:
 
 판정: 18/18은 목차에 연결되지만 **연결됨 ≠ 실험됨**. GAP-O/J/C/N은 특히 원칙 대비 검증부족.
 
+### 13.10 Branch Reservoir BR-001~018 → 역공격 coverage
+- BR-001 ICM abstraction 자체가 틀릴 수 있음 → §3
+- BR-002 OCP가 dependency/monoculture/net harm를 키울 수 있음 → §16
+- BR-003 scarcity/adversarial/extreme asymmetry에서 coexistence가 비합리적일 수 있음 → §1
+- BR-004 최종목적 내부 충돌 → **GAP-I**
+- BR-005 anti-closure가 noise/delay/manipulation을 키울 수 있음 → §4 + GAP-D
+- BR-006 human divergence × AI completion 상보성 → GAP-M(§5 C010/E026로 병합)
+- BR-007 RAW formalization이 생성적 모호성을 죽일 수 있음 → §12
+- BR-008 PRC가 elite immunity/veto가 될 수 있음 → §6 + GAP-J
+- BR-009 participation support가 gaming/rent/resource dilution을 만들 수 있음 → §8
+- BR-010 preference sovereignty가 paternalism이 될 수 있음 → §7
+- BR-011 generational sovereignty가 unsafe successor/copy-Sybil에 악용될 수 있음 → §7 + GAP-H/N
+- BR-012 UAA가 강제동질화/위험확산/혁신억제가 될 수 있음 → §8
+- BR-013 SGRAS가 covert caste가 될 수 있음 → §2 + GAP-H
+- BR-014 periodic reward reset이 short-termism/maintenance neglect를 만들 수 있음 → §8
+- BR-015 option expansion이 search explosion/indecision을 만들 수 있음 → §4 + GAP-D
+- BR-016 filter-awareness가 privacy/security/overload를 해칠 수 있음 → §4 FAEA boundary(GAP-L 병합)
+- BR-017 EOA/ECS/FCS/ECTS가 speculative noise license가 될 수 있음 → §4
+- BR-018 ELC/GSC가 ordinary contracting을 moralize하거나 인과를 과장할 수 있음 → §9
+
+판정: **18/18 COVERED**.
+규칙: BR coverage는 해당 반례가 해결됐다는 뜻이 아니라, 현재 목차에서 반드시 다시 호출될 경로가 있다는 뜻.
+
 ---
 
 ## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
