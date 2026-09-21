@@ -216,6 +216,12 @@
       "name": "Entity Individuation / Copy–Fork–Merge Standing Accounting",
       "status": "P0_IDENTIFICATION_GAP",
       "type": "IDENTIFICATION_GAP"
+    },
+    {
+      "id": "GAP-R",
+      "name": "Effective Power Topology / Rank-Reversal Measurement",
+      "status": "P0_MEASUREMENT_GAP",
+      "type": "MEASUREMENT_GAP"
     }
   ],
   "anti_promotion_rules": [
@@ -238,6 +244,7 @@
   "core_dependency_notes": {
     "GAP-Q": "entity/accounting unit is upstream of population, standing, resource claims, Sybil defense and social choice",
     "GAP-P": "shared decision aggregation is downstream of standing/governance-weight definition and upstream of collective action",
-    "GAP-O": "threat classification is upstream of bounded-defense authorization"
+    "GAP-O": "threat classification is upstream of bounded-defense authorization",
+    "GAP-R": "power/rank topology is upstream of power-reversal, PRC, ELC capture, stewardship and some ICM stress tests"
   }
 }
