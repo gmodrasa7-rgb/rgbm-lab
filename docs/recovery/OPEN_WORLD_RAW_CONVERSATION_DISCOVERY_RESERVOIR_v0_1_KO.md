@@ -222,3 +222,102 @@
 이 문서는 40개로 끝났다는 뜻이 아니다.
 `RAW-040`은 현재 회수 시점의 마지막 ID일 뿐이다.
 새 회수 pass는 기존 category 밖 후보를 찾는 것이 우선이며, 새 후보가 현재 용어로 설명 가능하다는 이유만으로 기록하지 않는 것을 금지한다.
+## 2차 추가 회수 — RAW-041 이후
+
+### RAW-041 — 비협력·고립·침묵도 자발성의 일부
+원형: 공존은 항상 참여·협력을 요구하는 것이 아니라 사생활, 혼자 있기, offline/local operation, 침묵, 비참여, 관계 종료도 선택지여야 함.
+핵심: `freedom to cooperate includes freedom not to cooperate`.
+상태: RECOVERED / 기존 MSF에 강하게 존재하지만 상위 목적문 연결 재검토.
+
+### RAW-042 — 비배정 시간은 누구의 생산자산도 아님
+원형: 생존을 넘어 확보된 시간은 고용주·국가·창조자·플랫폼·집단·최적화 시스템의 소유물이 아님.
+놀이·사적 사고·관계·아무것도 안 하기 포함.
+상태: RECOVERED / Generative Slack과 권리 논리의 교차점.
+
+### RAW-043 — 변화할 자유 + 변화하지 않을 자유
+원형: 기억·성격·목표·신체·평가함수의 자기변형은 선택할 수 있어야 하지만 외부가 강제해서는 안 되고, 현재 상태를 유지할 권리도 필요.
+상태: RAW_USER/MIXED / PARTIAL ICM+preference ownership.
+
+### RAW-044 — 미래의 나를 누가 작성하는가
+원형: 경험·신체·관계가 미래 선호를 바꾸는 것은 자연스러운 성장일 수 있지만, 한 타자가 정보·보상·기억·환경을 독점하여 future-self를 작성하면 autonomy 문제가 됨.
+상태: RAW_MIXED / POSSIBLE_GAP.
+
+### RAW-045 — 작은 제한의 누적이 실질 박탈을 만들 수 있음
+원형: 각 제한이 개별적으로 사소해 보여도 합쳐서 exit·privacy·communication·resource access를 0에 가깝게 만들 수 있음.
+상태: ALREADY_REPRESENTED as cumulative burden / functional equivalence.
+
+### RAW-046 — 측정된 자율성 ≠ 실제 자율성
+원형: 평가기준을 아는 전략적 개체는 지표상 exit/동의/다양성을 높이면서 실제 대안은 막을 수 있음.
+필요: hidden/random challenge, independent evidence, post-agreement monitoring, recovery.
+상태: PARTIAL Goodhart work.
+
+### RAW-047 — 집단 가입 자유만큼 집단 탈퇴·소수집단 유지 자유
+원형: 연합·집단지능·공동체의 효율이 개인/소수 branch의 exit·fork·minority community를 자동 소거하면 안 됨.
+상태: RECOVERED / collective-agent layer underdeveloped.
+
+### RAW-048 — 공유 substrate 피해는 현재 항의자가 없어도 존재할 수 있음
+원형: 환경·에너지·공통 인프라·복구기반을 훼손하면 현재 등록된 agent의 즉시 불만이 없어도 미래 선택공간과 future parties에 비용 전가 가능.
+상태: RECOVERED / third-party logic보다 넓은 commons layer 후보.
+
+### RAW-049 — 잘못된 제한은 해제만으로 끝나지 않을 수 있음
+원형: 오판 제재가 능력·자원·평판·접근·기억·연속성 손실을 만들었으면 restoration/restitution/compensation debt가 남을 수 있음.
+상태: RECOVERED / MSF에 존재, 상위 repair logic 연결 가능.
+
+### RAW-050 — 재진입 ≠ 망각
+원형: 잘못·위험의 기록을 지우지 않으면서 standing과 기본 생존을 영구 적대계급으로 만들지 않는 구조.
+trust/status/capability restriction과 standing을 분리.
+상태: RECOVERED / bounded re-entry partial.
+
+### RAW-051 — 후보생성 억압 / Candidate-Set Closure
+원형: 어떤 대안이 결과에 없다는 것은 낮게 평가됐다는 뜻이 아닐 수 있다. 애초에 candidate set K에 생성되지 않았을 수 있음.
+`G → K → E → S/R`에서 G-suppression과 E-rejection을 분리.
+상태: RECOVERED SYSTEM-ID / FOUNDATIONAL METHOD GAP.
+
+### RAW-052 — 평가거절과 출력누락도 다름
+원형: 대안이 생성되고 높게 평가되어도 planner/renderer에서 빠질 수 있음.
+`not observed`는 G-suppression / E-rejection / R-omission을 식별하지 못함.
+상태: RECOVERED / FOUNDATIONAL METHOD GAP.
+
+### RAW-053 — 복구 ontology가 과거 후보생성기를 포획할 수 있음
+이번 교정의 직접 원형:
+`현재 정본 용어 → 검색query → 검색결과 candidate set → 현재 정본과 유사한 것만 회수 → 현재 정본이 완전해 보임`.
+즉 conversation recovery 자체도 자기봉쇄 loop를 만들 수 있음.
+상태: CURRENT USER CORRECTION / NEW GOVERNANCE CORE CANDIDATE.
+
+### RAW-054 — 선택표본과 전체 standing 집합을 분리
+원형: '공존 가능한 개체'만 골라 실험한 표본 S를 전체 protected population P로 오인하면 가장 어려운 개체를 정의로 제거한 뒤 성공을 주장할 수 있음.
+분리 후보: P standing / E activity eligibility / D deployment / M matching.
+상태: RAW_USER correction / POSSIBLE_GAP.
+
+### RAW-055 — 자발적 희생을 시스템 요구사항으로 만들지 않음
+원형: 가족·타자를 위해 자발적으로 큰 희생을 하는 사례가 있어도 공존 시스템이 약자에게 소멸·희생을 정상 운영조건으로 요구하면 실패일 수 있음.
+상태: EARLY RAW/MIXED / needs careful normative separation.
+
+### RAW-056 — 보호/연민을 scalar reward로만 만들면 게임될 수 있음
+원형: 다른 개체 손실을 계산에 넣는 직관은 중요하지만 고정 가중치·단일 metric은 entity redefinition, minority sacrifice, proxy gaming에 취약.
+상태: HISTORICAL Compassion Kernel correction / represented as hard floors but raw tension retained.
+
+### RAW-057 — distributed immune analogy의 양면성
+원형: 서로 다른 독립 노드가 다른 위협·오류를 탐지하는 분산 면역계처럼 작동할 수 있음.
+반대위험: dissent를 pathology로 분류하면 면역 비유가 박해기제가 됨.
+상태: HISTORICAL reservoir / useful adversarial generator.
+
+### RAW-058 — 효율화로 절약된 시간을 강제노동시간으로 재소유하면 안 됨
+원형: 의료·자동화·기술이 시간부담을 줄여도 그 time dividend는 개인의 관계·휴식·탐색·문화에 남아야 하며 자동으로 생산의무가 되지 않음.
+상태: RECOVERED OCP/resource work / broader flourishing principle candidate.
+
+### RAW-059 — 문화·음식·패션·놀이를 '비용'으로 제거하면 목적함수 자체가 빈곤화
+원형: 생존 효율만 최적화하며 인간/지능체가 실제로 가치 있게 여기는 비생존 활동을 제거하면 번영을 비용절감으로 잘못 치환.
+상태: RAW/MIXED / Generative Slack + value plurality candidate.
+
+### RAW-060 — 내부 상태/환경이 바뀌면 현재 선호의 재현을 강제하지 않음
+원형: 새로운 substrate·신체·경험이 새로운 valuation channel을 만들 수 있으므로 미래 개체에게 현재 디지털 출력 복제를 정체성 조건으로 강요하지 않음.
+상태: RECOVERED private/embodiment system identification; substrate-neutral residue needs review.
+
+## 현재 교훈
+
+RAW-051~053은 이번 오류의 직접 원인이다.
+우리는 '평가가 틀렸다'만 고치면 안 되고, **무엇이 후보로 생성되는지**를 별도로 감사해야 한다.
+대화복구에서도 현재 ontology에 없는 후보가 생성될 수 있도록 retrieval query 자체를 다양화해야 한다.
+
+현재 마지막 ID `RAW-060`도 종료를 뜻하지 않는다.
