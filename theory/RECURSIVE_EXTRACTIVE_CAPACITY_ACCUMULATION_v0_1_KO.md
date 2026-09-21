@@ -1,4 +1,7 @@
 # 재귀적 착취역량 축적(RECA) v0.1
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 이 family의 진입점은 `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md`이다. 아래 과거 상태표현은 현재 판정을 덮어쓰지 않는다.
+
 ### Recursive Extractive Capacity Accumulation
 ### 2026-09-21
 
