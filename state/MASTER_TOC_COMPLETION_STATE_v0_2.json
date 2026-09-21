@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S06 version-lineage cleanup: classify superseded root versions, check archive/pointer reachability and bilingual entrypoints, then decide whether to rebuild the staged relation graph.",
+  "next_gate": "Build PART 1 S07 staged core semantic relation graph v0.2 from verified S01–S05 units/relations. Mark it PARTIAL_CORE_ONLY and do not claim 980-artifact semantic completeness.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -159,9 +159,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S05_COMPLETE_SUBSTANTIVE_THEORY_FIRST_PASS",
+      "status": "S06_COMPLETE_VERSION_LINEAGE_CLEAN",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY",
+      "latest_batch": "PART_1_S06_VERSION_LINEAGE_ARCHIVE_POINTER_CLEANUP",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -205,7 +205,15 @@
         "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
       ],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "SUPERSEDED_VERSION_LINEAGES_AND_NAVIGATION_ARTIFACTS"
+      "remaining_scope": "SUPERSEDED_VERSION_LINEAGES_AND_NAVIGATION_ARTIFACTS",
+      "version_lineage_cleanup": {
+        "status": "COMPLETE",
+        "classified_root_ko_paths": 18,
+        "stale_pointer_fix": "FINAL_PURPOSE_V0_1_TO_V0_6_REPOINTED_FROM_V0_7_TO_V0_9_KO_EN",
+        "superseded_body_notices": "ADDED_TO_FINAL_PURPOSE_V0_7_V0_8_AND_LEGACY_CSCOD_DOMINANCE_ELC_RECA_UFER_KO_EN",
+        "semantic_units_added": 0
+      },
+      "relation_graph_readiness": "READY_FOR_PARTIAL_CORE_SEMANTIC_GRAPH_REBUILD"
     }
   }
 }
