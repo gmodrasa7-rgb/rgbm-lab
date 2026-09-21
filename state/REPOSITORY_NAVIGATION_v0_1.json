@@ -37,7 +37,8 @@
         "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
         "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
         "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
-        "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md"
+        "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md"
       ]
     },
     {
@@ -47,7 +48,8 @@
         "research/",
         "experiments/",
         "edge_cases/",
-        "docs/LITERATURE_CROSSWALK_*"
+        "docs/LITERATURE_CROSSWALK_*",
+        "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md"
       ]
     },
     {
@@ -188,5 +190,6 @@
       "registry": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json"
     }
   },
-  "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json"
+  "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json",
+  "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json"
 }
