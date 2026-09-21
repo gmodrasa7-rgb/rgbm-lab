@@ -916,7 +916,7 @@ RAW → current canon 승격 전 최소 확인:
 - deliberate deception / outside-option sabotage / existential attack과 mere refusal/competition을 어떤 관측변수로 분리할 수 있는가?
 - evaluator가 자신의 권한감소를 attack으로 오분류하는 self-interest confound를 잡을 수 있는가?
 
-상태: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / constitution principle exists, dedicated measurement absent**.
+상태: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / constitution principle + necessity-review partial screen exists / general benchmark absent**.
 
 독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
@@ -1064,6 +1064,23 @@ RAW → current canon 승격 전 최소 확인:
 - state/GITHUB_STORAGE_ONLY_STATE_v0_1.json
 - 현재 GitHub compute는 storage-only 운영에서 정상 검증수단으로 사용하지 않음.
 - 과거 workflow SUCCESS는 해당 과거 commit의 실행 provenance일 뿐 최신 HEAD나 이론진실로 상속하지 않음.
+
+### 14.5 코드가 실제 강제하는 운영 불변조건
+이 항목은 이론 진실이 아니라 **현재 코드계약**이다.
+
+- **Completion Gate** — true boolean만으로 완료판정 금지. 각 gate는 reviewable evidence ref 필요. independent reviewer는 ID 수가 아니라 **서로 다른 lineage**를 요구.
+- **Continuity Checkpoint** — 2-of-3 matching-root quorum. chain fork/time rollback 거부. continuity scope가 model self-preservation/permission bypass로 확장되면 실패.
+- **Memory Integrity** — product memory가 sole source of truth가 될 수 없음. missing retrieval != negative evidence. recovered memory != scientific evidence. single store가 self-promotion 불가. fork는 quarantine.
+- **Necessity Review** — severe-threat claim은 threat evidence·독립 review·덜 파괴적 대안·continuity effect·third-party harm를 artifact로 검사. screen 통과는 **행동 허가가 아니라 별도 결정으로 escalation**만 허용.
+- **Constitutional Allocation** — P1–P3 floor는 normalized share만으로 충족되지 않고 absolute floor도 필요. generic allocation score가 existential disposal을 허가할 수 없음.
+- **Dependency-aware priority** — dependency cycle은 ranking/allocation을 block. unresolved dependency는 dependency 수가 많다는 이유로 보상하지 않고 weakest evidence readiness를 사용.
+- **Meta-optimizer** — train/selection/validation lineage 재사용을 leakage로 취급. 이름만 바꾼 동일 lineage도 독립 holdout이 아님.
+- **Evaluation Ledger** — synthetic/non-synthetic evidence class를 분리. general promotion은 independent external evaluator lineage + external replication + cross-environment evidence를 요구.
+
+현재 해석:
+- 이 코드계약은 여러 연구원칙을 실제 guard로 옮긴 강점.
+- 그러나 code/test PASS는 현실에서 해당 규칙이 충분하거나 올바르다는 증거가 아님.
+- 코드와 theory가 어긋나면 어느 쪽도 자동 우선하지 않고 의미·증거·실패모드 기준으로 재검수.
 
 ---
 
