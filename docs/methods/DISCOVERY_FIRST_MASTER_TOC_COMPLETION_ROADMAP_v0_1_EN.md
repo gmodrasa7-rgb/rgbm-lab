@@ -11,6 +11,24 @@ Priority:
 
 Discovery permission is distinct from truth promotion. TOC inclusion is distinct from canonical adoption. Quarantine is distinct from deletion.
 
+## Master TOC as an index
+
+The Master TOC is also the **top-level index of the entire research space**, not just explanatory prose.
+
+Each TOC node should directly expose:
+- current Korean canon
+- English Original 2
+- child and related research axes
+- competing hypotheses and strongest counterexamples
+- experiments, results, and negative results
+- related edge cases / RAW / GAP entries
+- prior art / external references
+- superseded and historical lineage
+- current content/evidence state
+
+Expected navigation path:
+`axis -> canon -> related axes -> counterexamples -> experiments -> results -> history/supersession`.
+
 ## Completion target
 The target is **Master TOC v1.0 Discovery-Complete within a declared source universe**, not a proof of absolute completeness in the open world.
 
