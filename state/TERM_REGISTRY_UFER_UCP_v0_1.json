@@ -10,7 +10,7 @@
       "status": "PROPOSED_PROJECT_INTERSECTION_TERM",
       "definition": "현재 지식·센서·존재론·평가함수의 경계를 현실 전체로 닫지 않고 미지 분기를 능동 생성하여 이득·손실·위험·기회·장기파급과 현재 선택이 미래 탐색능력 자체에 주는 영향을 재귀적으로 추론하는 방식.",
       "novelty_status": "LIMITED_SEARCH_NO_EXACT_ESTABLISHED_MATCH; NOT_A_PRIORITY_CLAIM",
-      "canonical_theory": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+      "canonical_theory": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
       "report": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md"
     },
     {
@@ -20,7 +20,7 @@
       "status": "PROPOSED_PROJECT_INTERSECTION_TERM",
       "definition": "미래를 모르기 때문에 통제로 불확실성을 줄이려다 독립 탐지·반증·후속분기를 제거해 무엇을 모르는지 발견할 능력까지 줄이는 자기봉쇄 현상.",
       "novelty_status": "LIMITED_SEARCH_NO_EXACT_ESTABLISHED_MATCH; NOT_A_PRIORITY_CLAIM",
-      "canonical_theory": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+      "canonical_theory": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
       "report": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md"
     },
     {
@@ -38,5 +38,5 @@
       "reason": "The phrase appears in independent recent theoretical literature; use descriptively or with a project-specific operational definition without novelty claim."
     }
   ],
-  "current_semantic_version": "0.2"
+  "current_semantic_version": "0.3"
 }
