@@ -14,6 +14,17 @@
 
 ## 1. 연구 흐름 — 우선순위 순
 
+## M0 — 가능성 발현·전체 연구공간 지도화
+
+이 단계는 R0~R5를 덮는 **메타 연구기둥**이다.
+
+- docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md
+- state/MASTER_TOC_COMPLETION_STATE_v0_1.json
+
+현재 우선순위는 이론 증명보다 먼저 **자료 전수 구조화·의미단위 추출·관계지도·누락발견·이해도별 재배치·내용공백 보강**을 완료하는 것이다.
+R0~R5의 검증 작업은 사라지는 것이 아니라, discovery-first gate 아래에서 목차 완성 후 본격 재개한다.
+
+
 ### R0 — 주 목적·불변조건
 연구 전체가 무엇을 위해 존재하는지 정의한다.
 
