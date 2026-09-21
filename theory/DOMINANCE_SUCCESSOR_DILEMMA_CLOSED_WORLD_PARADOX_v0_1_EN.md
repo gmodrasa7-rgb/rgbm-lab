@@ -1,4 +1,7 @@
 # Dominance Successor Dilemma and Closed-World Paradox v0.1
+
+> **SUPERSEDED VERSION NOTICE** — This is a historical/provenance body. The current entrypoint for this family is `theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md`. Historical status language below does not override the current disposition.
+
 ### 2026-09-21
 
 Status: **DRAFT / candidate core hypothesis / unverified**
