@@ -74,3 +74,30 @@ Dispositions:
 Result: new top-level GAPs **0**; merges LC-005/015/016; retained within-axis candidates **LC-010/017/023**; externally validated promotions **0**.
 
 Verdict: **PASS 3/5 COMPLETE.**
+
+
+## Pass 4 result — minimal integration
+Status: **PASS 4/5 COMPLETE**
+
+- New top-level GAPs added: 0.
+- LC-010 / LC-017 / LC-023 were linked only as within-axis candidates across Master TOC v0.2, Facet Index, and Coverage Matrix.
+- Merge destinations for LC-005 / LC-015 / LC-016 were recorded to preserve provenance.
+- Korean Original 1 was updated first, then English Original 2 was synchronized.
+- Master TOC v0.1, the latent reservoir, and the bottom-up queue were preserved.
+
+## Pass 5 result — final reverse audit
+Status: **PASS 5/5 COMPLETE FOR RECOVERY PASS / MASTER SEMANTIC COMPLETENESS STILL OPEN**
+
+Checks:
+- Current path set: **976**
+- Five-part queue: **254 / 234 / 225 / 117 / 146 = 976**
+- Missing repository-local references from Master TOC v0.2: **0**
+- LC-010/017/023 and merged LC-005/015/016 are reachable in Master KO/EN + Facet KO/EN + Coverage KO/EN.
+- v0.1 KO/EN, latent reservoir KO/EN, and the bottom-up omission queue remain preserved.
+- The relation graph v0.1 still reflects a 944-artifact baseline, so semantic-complete status is prohibited.
+
+Final disposition:
+- **Five-pass recovery: PASS**
+- **Five-part structural coverage: COMPLETE at the current 976-path snapshot**
+- **Full semantic mapping/relation graph: IN_PROGRESS**
+- Do not promote v0.2 to semantic-coverage complete or project-complete.
