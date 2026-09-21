@@ -1,7 +1,7 @@
 # Master Research TOC v0.2 — Part 1/5: Purpose, Theory, and Research Programs — English Original 2
 ### 2026-09-21
 
-Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
+Status: **ACTIVE SEMANTIC REVIEW / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
@@ -274,6 +274,42 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md`
 [U] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md`
 [R] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md`
+
+## Phase 1B semantic review — PART 1 / S01 foundational core
+
+Status: **13 SEMANTIC UNITS REVIEWED / CONTENT-LEVEL FIRST PASS**
+
+| Semantic unit | Disposition | Role / main boundary |
+|---|---|---|
+| Final Purpose & Invariants v0.9 | MODIFY | Core purpose is canonical, but parent purpose is mixed with OCP/population/pairing implementation; split semantic layers |
+| Conditional Coexistence Core | KEEP | Central killable descriptive hypothesis for conditional stability/failure regions |
+| Self-Interested Coexistence v0.2 | KEEP | Broader mechanism family separating instrumental self-interest from non-disposability |
+| ICM Operational Definition | CANON | Parent-level measurement interface; scalar and real-world thresholds remain HOLD |
+| UFER/UCP v0.3 | HOLD | Meta-reasoning integrator; open-world uncertainty does not imply infinite abstention |
+| CSCOD v0.2 | HOLD | Candidate-generation omission axis; incremental value over bounded-rationality baselines still requires evidence |
+| Information Diversity / Generativity | KEEP | Instrumental value hypothesis for independence; diversity/ambiguity is not automatically beneficial |
+| Non-Disposability Floor | MODIFY | Retain weakest-node admissibility test without promoting it to a proven universal right |
+| Abundant Sovereignty Floor | HOLD | Design hypothesis separating mature target from pre-abundance honesty |
+| SGRAS | HOLD | Separates standing, governance, resource claims, and external action; merge if existing axes fully subsume it |
+| RPI/PRS | KEEP | Power-reversal stability test mechanism; not externally validated |
+| PRC | HOLD | Tests whether survivable rank loss predicts willingness to release control |
+| Lowest-Rank Continuance & Generativity Floor | MODIFY | Lowest-rank ICM/exit stress test is core; deep-time future-contribution claims remain empirical |
+
+### Main relations confirmed in S01
+- Self-Interested Coexistence → Conditional Core: broader thesis → sharper conditional stability hypothesis.
+- Final Purpose → ICM → Lowest-Rank test: purpose → measurement interface → weakest-node stress test.
+- Non-Disposability → Abundant Sovereignty: minimum floor → mature capability target.
+- SGRAS separates standing from resource/governance/action rights for copy/population attacks.
+- UFER/UCP → CSCOD: candidate-generation closure is a concrete identification problem inside open-world reasoning.
+- Information Diversity directly tests one instrumental mechanism behind preserving independent agents.
+- RPI/PRS and PRC remain distinct: power-reversal rule stability vs survivable release of dominance.
+
+### Structural defects
+1. `FINAL_PURPOSE_AND_INVARIANTS_v0_9` mixes canonical parent purpose with OCP/population/pairing implementation, so the whole artifact should not be treated as one semantic unit.
+2. `LOWEST_RANK...` mixes a normative stress test with empirical deep-time generativity claims and needs semantic separation.
+3. The Conditional Coexistence entry in `theory/INDEX_EN.md` points to the unsuffixed compatibility pointer rather than English Original 2. This batch corrects KO/EN indexes to their direct canonical language paths.
+
+The v0.1 relation graph is not rebuilt yet. Verified S01 relations are staged in `state/SEMANTIC_MAPPING_QUEUE_v0_2.json` until enough content-level units are reviewed for a coherent rebuild.
 
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
