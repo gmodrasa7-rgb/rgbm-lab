@@ -1,4 +1,7 @@
 # Project Intersection 최종목적과 0–7 불변조건 v0.8
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 정본 진입점은 `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`이다. 아래 과거 상태표현이 현재 판정을 덮어쓰지 않는다.
+
 ### 2026-09-21
 
 ## 최종목적
