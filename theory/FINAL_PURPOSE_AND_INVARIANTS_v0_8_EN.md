@@ -1,4 +1,7 @@
 # Project Intersection Final Purpose and Invariants 0–7 v0.8
+
+> **SUPERSEDED VERSION NOTICE** — This is a historical/provenance body. The current canonical entrypoint is `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`. Historical status language below does not override the current disposition.
+
 ### 2026-09-21
 
 ## Final purpose
