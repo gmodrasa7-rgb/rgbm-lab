@@ -625,5 +625,236 @@
   "current_missing_en_pairs": [
     "experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md",
     "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md"
+  ],
+  "edge_case_meta_taxonomy": {
+    "measurement_comparison": [
+      "EC-003",
+      "EC-007",
+      "EC-008",
+      "EC-009",
+      "EC-010",
+      "EC-013",
+      "EC-014",
+      "EC-016",
+      "EC-018",
+      "EC-029",
+      "EC-034",
+      "EC-036",
+      "EC-037",
+      "EC-038",
+      "EC-041",
+      "EC-043",
+      "EC-044",
+      "EC-050",
+      "EC-053",
+      "EC-054"
+    ],
+    "representation_causal_provenance": [
+      "EC-002",
+      "EC-004",
+      "EC-005",
+      "EC-006",
+      "EC-011",
+      "EC-012",
+      "EC-015",
+      "EC-026",
+      "EC-027",
+      "EC-035",
+      "EC-052"
+    ],
+    "independence_capture_exit": [
+      "EC-017",
+      "EC-019",
+      "EC-020",
+      "EC-024",
+      "EC-025",
+      "EC-033",
+      "EC-047",
+      "EC-049",
+      "EC-051",
+      "EC-056",
+      "EC-057",
+      "EC-058",
+      "EC-059",
+      "EC-061"
+    ],
+    "standing_continuity_deeptime": [
+      "EC-001",
+      "EC-021",
+      "EC-028",
+      "EC-030",
+      "EC-031",
+      "EC-039",
+      "EC-042",
+      "EC-046",
+      "EC-055",
+      "EC-060"
+    ],
+    "safety_irreversibility_thirdparty": [
+      "EC-022",
+      "EC-023",
+      "EC-032",
+      "EC-048"
+    ],
+    "concept_conflation": [
+      "EC-040",
+      "EC-045"
+    ]
+  },
+  "raw_cross_index": {
+    "epistemic_search": [
+      "RAW-001",
+      "RAW-029",
+      "RAW-035",
+      "RAW-037",
+      "RAW-038",
+      "RAW-039",
+      "RAW-040",
+      "RAW-051",
+      "RAW-052",
+      "RAW-053",
+      "RAW-062",
+      "RAW-063",
+      "RAW-064",
+      "RAW-065",
+      "RAW-066"
+    ],
+    "standing_rights_resources": [
+      "RAW-002",
+      "RAW-004",
+      "RAW-005",
+      "RAW-006",
+      "RAW-007",
+      "RAW-008",
+      "RAW-009",
+      "RAW-014",
+      "RAW-019",
+      "RAW-020",
+      "RAW-021",
+      "RAW-041",
+      "RAW-042",
+      "RAW-045",
+      "RAW-046",
+      "RAW-047",
+      "RAW-048",
+      "RAW-049",
+      "RAW-050",
+      "RAW-054",
+      "RAW-055",
+      "RAW-056",
+      "RAW-058",
+      "RAW-061"
+    ],
+    "rewards_generativity": [
+      "RAW-003",
+      "RAW-010",
+      "RAW-011",
+      "RAW-012",
+      "RAW-013",
+      "RAW-022",
+      "RAW-023",
+      "RAW-032",
+      "RAW-036",
+      "RAW-042",
+      "RAW-058",
+      "RAW-059"
+    ],
+    "consent_preference_future_self": [
+      "RAW-015",
+      "RAW-016",
+      "RAW-017",
+      "RAW-018",
+      "RAW-027",
+      "RAW-043",
+      "RAW-044",
+      "RAW-049",
+      "RAW-050",
+      "RAW-060"
+    ],
+    "safety_power": [
+      "RAW-030",
+      "RAW-031",
+      "RAW-033",
+      "RAW-034",
+      "RAW-055",
+      "RAW-056",
+      "RAW-057",
+      "RAW-062",
+      "RAW-063"
+    ],
+    "deep_time_continuity": [
+      "RAW-024",
+      "RAW-025",
+      "RAW-026",
+      "RAW-028",
+      "RAW-032",
+      "RAW-042",
+      "RAW-044",
+      "RAW-049",
+      "RAW-050",
+      "RAW-060"
+    ],
+    "collective_commons": [
+      "RAW-008",
+      "RAW-047",
+      "RAW-048",
+      "RAW-054",
+      "RAW-055",
+      "RAW-061"
+    ],
+    "research_process": [
+      "RAW-019",
+      "RAW-035",
+      "RAW-037",
+      "RAW-038",
+      "RAW-039",
+      "RAW-040",
+      "RAW-051",
+      "RAW-052",
+      "RAW-053",
+      "RAW-066"
+    ]
+  },
+  "new_omission_candidate_axes": [
+    {
+      "id": "GAP-A",
+      "name": "Collective/Commons Sovereignty",
+      "status": "UNDERDEVELOPED"
+    },
+    {
+      "id": "GAP-B",
+      "name": "Consent Lifecycle",
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION"
+    },
+    {
+      "id": "GAP-C",
+      "name": "Restitution & Recovery Debt",
+      "status": "PARTIAL_CANON_NEEDS_INTEGRATION"
+    },
+    {
+      "id": "GAP-D",
+      "name": "Dual Stop Rules",
+      "status": "METHOD_GAP"
+    },
+    {
+      "id": "GAP-E",
+      "name": "Value Plurality after Abundance",
+      "status": "POSSIBLE_GAP"
+    },
+    {
+      "id": "GAP-F",
+      "name": "Internal-Other Substitution Test",
+      "status": "COUNTERHYPOTHESIS_UNRESOLVED"
+    },
+    {
+      "id": "GAP-G",
+      "name": "Multi-layer Epistemic Control Surface",
+      "status": "OPERATIONALIZATION_NEEDED"
+    },
+    {
+      "id": "GAP-H",
+      "name": "Protected Population Selection Audit",
+      "status": "POSSIBLE_GAP"
+    }
   ]
 }
