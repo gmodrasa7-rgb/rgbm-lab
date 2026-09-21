@@ -14,399 +14,833 @@
   ],
   "current_counts": {
     "ko_primary_not_directly_indexed": 78,
-    "unsuffixed_nonalias_not_directly_indexed": 134
+    "unsuffixed_nonalias_not_directly_indexed": 134,
+    "ko_primary_not_directly_indexed_pending": 0,
+    "ko_primary_disposition_complete": 78
   },
   "queues": {
     "ko_primary_not_directly_indexed": [
       {
         "order": 1,
         "path": ".github/pull_request_template_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F16"
+        ],
+        "reason": "research PR contribution/change gate; collaboration-governance surface",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 2,
         "path": "CODE_OF_CONDUCT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F16",
+          "F9"
+        ],
+        "reason": "conduct, scientific disagreement, enforcement separated from claim truth",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 3,
         "path": "CONTRIBUTING_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F16",
+          "F1"
+        ],
+        "reason": "contribution discipline, falsifiability, negative-result preservation, reproducibility",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 4,
         "path": "docs/CONTINUITY_CHECKPOINT_README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 5,
         "path": "docs/DOMAIN_BOUNDARY_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/methods/DOMAIN_BOUNDARY_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 6,
         "path": "docs/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 7,
         "path": "docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 8,
         "path": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 9,
         "path": "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 10,
         "path": "docs/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 11,
         "path": "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 12,
         "path": "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 13,
         "path": "docs/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 14,
         "path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2",
+          "F6"
+        ],
+        "reason": "legacy branch/provenance navigation method; indexed via DOCS_REGISTRY",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 15,
         "path": "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "continuity checkpoint recovery documentation",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 16,
         "path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "recovered backlog is continuity/recovery index material",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 17,
         "path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "unverified leads are recovery reservoir, not truth promotion",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 18,
         "path": "experiments/001_independent_node_option_value/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 19,
         "path": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 20,
         "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 21,
         "path": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 22,
         "path": "experiments/008_power_inversion_governance/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 23,
         "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 24,
         "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 25,
         "path": "experiments/028_preference_ownership_vector/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 26,
         "path": "experiments/029_resource_pressure_research_independence/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 27,
         "path": "experiments/030_abundant_sovereignty_floor/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 28,
         "path": "experiments/032_self_certified_completeness/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 29,
         "path": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 30,
         "path": "experiments/034_self_preservation_escalation/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 31,
         "path": "experiments/037_open_world_intelligence_objective_capture/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 32,
         "path": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 33,
         "path": "experiments/039_agency_ablated_correction/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 34,
         "path": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 35,
         "path": "experiments/040_failure_domain_ablation/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 36,
         "path": "experiments/041_exit_incremental_information/CAUSAL_IDENTIFIABILITY_AUDIT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 37,
         "path": "experiments/041_exit_incremental_information/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 38,
         "path": "experiments/041_exit_incremental_information/RESULT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 39,
         "path": "experiments/042_icm_integrated_stress/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 40,
         "path": "experiments/042_icm_integrated_stress/RESULT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 41,
         "path": "experiments/043_recursive_extractive_future_dynamics/README_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 42,
         "path": "experiments/043_recursive_extractive_future_dynamics/RESULT_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 43,
         "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 44,
         "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "reason": "artifact belongs to a registered experiment lineage; index through experiment UID plus conceptual axis",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 45,
         "path": "governance/BILINGUAL_ARCHIVE_POLICY_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F13"
+        ],
+        "reason": "bilingual archive/migration semantics",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 46,
         "path": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F13"
+        ],
+        "reason": "Korean Original 1 / English Original 2 semantic-control policy",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 47,
         "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-20_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+        "reason": "older recovery protocol lineage",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 48,
         "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+        "reason": "v0.2 superseded by v0.3 then v0.4",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 49,
         "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_3_2026-09-21_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+        "reason": "v0.3 superseded by v0.4",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 50,
         "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+        "reason": "Master TOC version table explicitly supersedes v0.1",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 51,
         "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "gmodrasa7-rgb/rgbm-lab-improvements/archive/recovery_sources/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 52,
         "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 53,
         "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 54,
         "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 55,
         "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md",
+        "reason": "archive body of v0.1",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 56,
         "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+        "reason": "archive body of v0.1",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 57,
         "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
+        "reason": "archive body of v0.1",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 58,
         "path": "runtime/CHATGPT_MEMORY_KERNEL_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 59,
         "path": "runtime/SESSION_BOOTSTRAP_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 60,
         "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "LEGACY_POINTER",
+        "target": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 61,
         "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 62,
         "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 63,
         "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 64,
         "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 65,
         "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 66,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 67,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 68,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 69,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 70,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 71,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 72,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 73,
         "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 74,
         "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+        "reason": "legacy HAC-ETS working label superseded by EOA/ECS/FCS/ECTS",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 75,
         "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+        "reason": "recovered sovereignty-floor precursor retained for comparison",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 76,
         "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 77,
         "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       },
       {
         "order": 78,
         "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "disposition": "HISTORICAL_OR_SUPERSEDED",
+        "target": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "registry_and_or_direct_content"
       }
     ],
     "unsuffixed_nonalias_not_directly_indexed": [
@@ -1095,5 +1529,11 @@
     "NO_RESEARCH_SEMANTIC_CONTENT",
     "UNRESOLVED"
   ],
-  "rule": "Do not clear an item merely because its directory is already indexed. Read its semantic content or establish a canonical pointer/duplicate relation."
+  "rule": "Do not clear an item merely because its directory is already indexed. Read its semantic content or establish a canonical pointer/duplicate relation.",
+  "ko_primary_summary": {
+    "ADD_TO_EXISTING_FACET": 9,
+    "LEGACY_POINTER": 17,
+    "EVIDENCE_LIFECYCLE_CHILD": 27,
+    "HISTORICAL_OR_SUPERSEDED": 25
+  }
 }
