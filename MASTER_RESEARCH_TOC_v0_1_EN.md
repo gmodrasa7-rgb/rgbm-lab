@@ -29,6 +29,25 @@ Humans and AI should use these indexes to locate detail. **Indexes are navigatio
 
 When indexes conflict, check the latest Korean Original 1 canon, version registry, and audit record together.
 
+### 0.2 Fast version/alias supersession map
+Old files may remain for provenance; prefer the current family below.
+
+- FINAL_PURPOSE_AND_INVARIANTS v0.1–v0.8 → **v0.9**
+- UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP v0.1/v0.2 → **v0.3**
+- CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY v0.1 → **v0.2**
+- EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE v0.1/v0.2 → **v0.3**
+- RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION v0.1 → **v0.2**
+- DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX v0.1/v0.2 → **v0.3**
+- EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES v0.1 → **v0.2**
+- TOTAL_ICM_CAPACITY v0.1 → **v0.2**
+- RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT v0.1 → **v0.2**
+- total_icm_capacity EXPERIMENT_ROADMAP v0.1 → **v0.2**
+- HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION v0.1 / HAC-ETS → **legacy working label for EOA/ECS/FCS/ECTS v0.2**
+- MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md → historical/recovered precursor; compare against current ICM, Non-disposability, and Abundant Sovereignty
+- research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_* → legacy pointer to OCP archive/recovery source
+
+Machine version state: state/THEORY_VERSION_REGISTRY_v0_1.json and state/PATH_ALIAS_REGISTRY_v0_1.json.
+
 - **CANON**: current canonical entry point; still falsifiable.
 - **KEEP**: current surviving research candidate.
 - **MODIFY**: core survives but structure requires revision.
@@ -753,7 +772,10 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 2. Theory-generation rate exceeds independent verification rate.
 3. A/B/C/D long-horizon social-system document is a simulation design, not a numerical simulation result.
 4. research/INDEX_* does not fully surface the latest social_experiments.
-5. Some KO/EN pairs are missing and plain+KO+EN triplets can confuse navigation.
+5. Current direct KO/EN missing pairs confirmed:
+   - experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+   - research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
+   Other plain+KO+EN triplets and legacy pointers are disambiguated through version/alias registries.
 6. Runtime/engine lacks enough live heterogeneous-evaluator validation.
 7. Many historical cases remain seed/unverified.
 8. RAW reservoir is intentionally open; current ontology may still miss important ideas.
