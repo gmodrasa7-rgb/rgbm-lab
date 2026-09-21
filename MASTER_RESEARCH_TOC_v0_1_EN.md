@@ -595,6 +595,13 @@ Covers material research conditions, verification–discovery conflict, pre-verb
 ### 12.9 RAW promotion rule
 Before RAW→canon promotion: check current-canon overlap; lost variables/relations; independent explanatory value; competing hypothesis/KILL condition; experiment/review path; Korean Original 1 semantic preservation; and retain RAW+formal forms when formalization loses content.
 
+### 12.9.1 Latent-concept candidate reservoir
+- `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_EN.md`
+- `state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json`
+- Current range: **LC-001~LC-024**.
+- Purpose: preserve concepts that existed in historical/failure/recovery material but became absent or thin in current canon **before proof or pruning**.
+- Inclusion is not truth, novelty, or promotion. Partial overlap with current axes does not erase source lineage when distinct variables remain.
+
 ### 12.10 Newly formed omission-candidate axes
 - **GAP-A Collective/Commons Sovereignty**
 - **GAP-B Consent Lifecycle**
