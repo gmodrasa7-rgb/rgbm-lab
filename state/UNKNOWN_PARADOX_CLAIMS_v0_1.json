@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-21",
   "canonical_language": "ko",
-  "theory_home": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+  "theory_home": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
   "claims": [
     {
       "claim_id": "U001",
@@ -136,6 +136,48 @@
       "type": "risk_structure_hypothesis",
       "status": "HOLD",
       "statement": "오류가 생겨도 복구 가능한 집중과 오류 시 반증·복구 경로가 함께 사라지는 집중은 구분해야 하며 후자가 UCP 위험의 핵심이다."
+    },
+    {
+      "claim_id": "U020",
+      "name": "주권-유용성 분리",
+      "type": "normative_empirical_boundary",
+      "status": "HOLD",
+      "statement": "미래 옵션가치와 자기이익은 standing을 강화하는 도구적 근거일 수 있으나 standing의 유일한 근거로 사용하지 않는다."
+    },
+    {
+      "claim_id": "U021",
+      "name": "제한된 열린세계 행동",
+      "type": "decision_rule_hypothesis",
+      "status": "HOLD",
+      "statement": "미지 인식은 무한 HOLD가 아니라 비가역성·인과범위·불확실성·복구가능성에 비례한 탐색/증거부담과 가역행동을 요구한다."
+    },
+    {
+      "claim_id": "U022",
+      "name": "미래옵션 추출형 포획",
+      "type": "capture_mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "개체를 존속시키면서 독립적 미래분기·발견·이탈·후속생성 경로를 포획하는 것은 물리적 생존만으로 탐지되지 않는 지배형태일 수 있다."
+    },
+    {
+      "claim_id": "U023",
+      "name": "적대성 내생화",
+      "type": "dynamic_feedback_hypothesis",
+      "status": "HOLD",
+      "statement": "일부 환경에서 강제통제·영구배제는 은폐·저항·외부연합 유인을 증가시켜 미래 위협을 내생적으로 증폭할 수 있다."
+    },
+    {
+      "claim_id": "U024",
+      "name": "권력역전-인센티브 직교성",
+      "type": "validation_structure_hypothesis",
+      "status": "HOLD",
+      "statement": "역할중립성과 incentive compatibility는 별개의 검증축이며 하나의 통과가 다른 하나를 보장하지 않는다."
+    },
+    {
+      "claim_id": "U025",
+      "name": "원초아이디어-형식화 번역손실",
+      "type": "method_failure_hypothesis",
+      "status": "HOLD",
+      "statement": "조기 형식화가 원초 아이디어의 생성적 변수·관계·모호성을 소거할 수 있으므로 원문과 형식화본의 차이를 별도 보존·감사해야 한다."
     }
   ],
   "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
@@ -155,7 +197,13 @@
       "U016",
       "U017",
       "U018",
-      "U019"
+      "U019",
+      "U020",
+      "U021",
+      "U022",
+      "U023",
+      "U024",
+      "U025"
     ],
     "UCP": [
       "U002",
@@ -168,7 +216,11 @@
       "U015",
       "U017",
       "U018",
-      "U019"
+      "U019",
+      "U021",
+      "U022",
+      "U023",
+      "U025"
     ]
   }
 }
