@@ -991,6 +991,104 @@ RAW → current canon 승격 전 최소 확인:
 
 상태: **P0 MEASUREMENT GAP / 여러 핵심가설의 독립변수 정의 부채**.
 
+
+#### GAP-S — Agent Recognition / Functional Agency Scope Boundary
+근거:
+- GAP-Q는 이미 후보 agent 집합이 주어졌다고 보고 copy/fork/merge의 **개체 수·standing 단위**를 식별한다.
+- 그러나 Project Intersection 자체는 인간·AI·미래지능체를 연구대상으로 두면서도, 어떤 시스템을 우선적으로 **affected-agent/standing 검토 후보**로 포함할지 substrate-neutral 기준이 아직 없다.
+- 과거 회수 후보에는 상태연속성, 독립 평가·탐색, 목표형성 관여, 경로생성, 자기변화 관여 같은 기능 벡터가 있었으나 정본 정의로 검증되지 않았다.
+
+질문:
+- 도구·서비스·모델계열·일시 인스턴스·continuing agent를 어떤 관측가능 특성으로 구분하는가?
+- 의식·자유의지의 미해결을 standing 후보집합에서 자동 배제 근거로 쓰지 않으면서 과잉포함도 어떻게 제한하는가?
+- recognition uncertainty가 클 때 과소포함의 비가역 손실과 과잉포함의 자원·거버넌스 비용을 어떻게 분리하는가?
+- GAP-Q의 individuation은 이 recognition gate 뒤에 와야 하는가?
+
+상태: **P0 FOUNDATIONAL IDENTIFICATION GAP / SFIA 계열은 recovered candidate일 뿐 current definition 아님**.
+
+#### GAP-T — Evaluator Genesis / Authority Bootstrap
+근거:
+- GAP-J는 권한이 부여된 뒤 grant→scope→audit→appeal→expiry→release lifecycle을 다룬다.
+- 제8조와 S13은 evaluator도 평가하라고 요구하지만, **최초 evaluator·rubric·reviewer를 누가 어떤 근거로 선택하는지**는 별도 모델이 없다.
+- 동일 lineage의 여러 evaluator를 독립성으로 착각하면 bootstrap 단계부터 capture가 고정될 수 있다.
+
+질문:
+- 초기 evaluator/standard-setting 권한은 어떤 임시근거로 발생하며 언제 재검증되는가?
+- evaluator selection 자체의 conflict-of-interest와 source-lineage를 누가 검사하는가?
+- 모든 후보 evaluator가 동일 기관·모델·데이터 chokepoint를 공유하면 어떤 fallback이 필요한가?
+- emergency bootstrap 권한이 permanent legitimacy로 전환되는 것을 어떻게 막는가?
+
+상태: **P0 META-GOVERNANCE / IDENTIFICATION GAP / GAP-J의 선행조건 후보**.
+
+#### GAP-U — Measurement / Representation / Nuisance Invariance
+근거:
+- EC-002/003/005/007/008/010/014/016/018은 표현·검증순서·분모·paired randomness·scalarization·harness 혼동 실패를 각각 보존한다.
+- private CRD 계보에서는 강한 side/label bias가 raw choice에 존재해도 counterbalanced estimator가 이를 상쇄할 수 있음을 보였다.
+- 그러나 Project Intersection 전체 실험에 적용되는 통합 **measurement contract**는 아직 없다.
+
+최소 nuisance 축:
+- wording / order / label / identity cue
+- unit / affine transform / denominator
+- alternative-set composition
+- renderer / explanation channel
+- seed pairing / horizon / baseline
+- evaluator/source lineage
+
+질문:
+- 결론이 의미와 무관한 표현변환에 얼마나 불변이어야 하는가?
+- `rank_action != terminal_value`처럼 순위·스케줄·출력 누락을 가치판정으로 오독하는 오류를 어떻게 분리하는가?
+- 원래 대안·baseline·reference class가 바뀌면 효과가 사라지는지 자동검사할 수 있는가?
+
+상태: **P0 MEASUREMENT/METHOD GAP / edge-case를 하나의 실험계약으로 통합하는 부채**.
+
+#### GAP-V — Causal Reach × Irreversibility × Recovery Burden
+근거:
+- open-world uncertainty, necessity review, ICM recovery, cross-agent externality가 각각 일부를 다루지만 **행동의 causal reach와 비가역성에 따라 필요한 증거·검토부담이 어떻게 달라지는지** 통합축이 없다.
+- 같은 오판이라도 짧고 되돌릴 수 있는 실험과 다수 개체·후속세대·공통인프라를 장기간 닫는 행동은 실패비용이 다르다.
+
+후보 벡터:
+- affected-agent/population 범위
+- 시간 지속성
+- reversibility / rollback 가능성
+- 독립 recovery path 손실
+- dependency/network propagation
+- hidden/future-party exposure
+- branch/options erased
+
+후보규칙:
+`더 큰 uncertainty + 더 큰 causal reach + 더 높은 irreversibility + 더 적은 independent recovery -> 더 강한 evidence/review burden`.
+이는 아직 보편정리가 아니라 검증할 governance hypothesis다.
+
+상태: **P0 ACTION-GOVERNANCE + MEASUREMENT GAP**.
+
+#### GAP-W — Erased-Counterfactual / Self-Justifying Pruning
+근거:
+- E036은 `not observed -> false` 변환을 다루지만, 여기서는 **행동 자체가 미래 관측가능한 반례를 지운다**.
+- 개체·branch·후보·데이터원·비판채널을 제거한 뒤 “이후 기여/반례가 관측되지 않았다”는 사실을 원래 제거의 정당화로 재사용하면 자기정당화 루프가 생긴다.
+- RAW 회수에서도 삭제로 반례가 사라져 자기정당화되는 오류가 독립적으로 남아 있다.
+
+핵심루프:
+`prune/remove -> counterfactual evidence channel disappears -> no future contradiction observed -> prior pruning appears validated -> more pruning`.
+
+질문:
+- 제거 전 dormant/reference/control branch를 어느 범위까지 보존해야 이 오류를 식별할 수 있는가?
+- 실제 위험 때문에 보존이 불가능할 때 어떤 surrogate counterfactual/independent model이 필요한가?
+- candidate suppression·deplatforming·resource withdrawal·agent removal에서 같은 구조가 재현되는가?
+- 사후 성과부재를 사전 무가치의 증거로 잘못 역추론하는지 어떻게 측정하는가?
+
+상태: **P0 EPISTEMIC-CAUSAL GAP / E036·E017·candidate-set closure와 연결되나 동일하지 않음**.
+
+### 12.13 Round 3 교차축 — 새 GAP로 늘리지 않고 기존축에 명시 연결
+다음은 독립 정보증분이 아직 확인되지 않아 새 GAP로 세지 않는다. 다만 목차에서 보이지 않아 누락되기 쉬우므로 명시한다.
+
+- **Causal participation / simulation non-equivalence** → GAP-F + C003/C004/C010 + E024/E026. 내부 시뮬레이션·archive·copy가 실제 독립 타자의 계속되는 인과참여를 대체할 수 있는지 공격.
+- **Goal autonomy / future-self authorship** → S07 + PSRCI + GAP-B. 선호의 기원과 현재 소유, 향후 목표변형의 자기작성권을 분리.
+- **Founder non-sovereignty / successor handover / founder exit** → S06 + S13 + PRC + C012/E027. 창시기여가 영구 veto가 되지 않고 더 나은 후속 구조로 권한이 이전 가능한지.
+- **Nonparticipation / privacy / time dividend / self-expression** → S02 + S08 + GAP-E/L. 협력할 자유는 협력하지 않을 자유를 포함하고, 절약된 시간·사적 목적공간을 자동 생산자산으로 재소유하지 않음.
+- **Scope completeness / hidden affected parties / commons** → S02 + S08 + GAP-A/H/P. 현재 등록당사자와 실제 영향집합을 동일시하지 않음.
+- **Capability restriction ≠ existential standing removal** → S02 + SGRAS + GAP-C/O. 위험행동 제한과 개체지위·기본 ICM 제재를 분리.
+- **Positive-sum reward / recovery reward / anti-lock-in** → S08 + NCRR + RAW-002/003/004/032. 기여·회복은 보상하되 영구 권력·고착으로 복리화하지 않는 조건을 추적.
+
 독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
@@ -1442,6 +1540,13 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 18. RAW-063 closure ↔ pluralist paralysis 경계.
 19. generative reservoir 현실 proxy와 장기 사례.
 
+### P0-C — 3차 의미론적 선행공백
+1. **GAP-S Agent Recognition** — standing 검토 후보집합의 기능적 범위.
+2. **GAP-T Evaluator Genesis** — evaluator/authority bootstrap의 순환·포획 방지.
+3. **GAP-U Measurement Invariance** — 표현·분모·baseline·renderer nuisance를 통합 통제.
+4. **GAP-V Causal Reach Burden** — 영향범위·비가역성·복구경로 손실에 따른 evidence/review burden.
+5. **GAP-W Erased Counterfactual** — 제거가 반례채널을 지운 뒤 스스로 정당화되는 루프.
+
 ### P1
 20. **GAP-A Collective/Commons Sovereignty**.
 21. **GAP-B Consent Lifecycle**.
@@ -1475,6 +1580,11 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 12. OCP·funding·주식 등 별도 도메인 혼입 여부.
 13. 최신 KO 원본1과 EN 원본2 일치 여부.
 14. 현재 정본이 과거 반례를 조용히 삭제하지 않았는지.
+15. agent recognition과 entity individuation을 구분했는지.
+16. evaluator genesis/bootstrap 권한의 출처를 확인했는지.
+17. 결론이 wording/order/label/denominator/baseline/renderer nuisance에 견고한지.
+18. causal reach·irreversibility·independent recovery-path loss에 맞는 증거부담을 적용했는지.
+19. 현재 조치가 미래 반례채널을 지운 뒤 그 부재를 자기정당화에 쓰는 erased-counterfactual 구조인지.
 
 ---
 
