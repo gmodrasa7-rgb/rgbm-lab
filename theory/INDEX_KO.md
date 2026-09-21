@@ -7,9 +7,9 @@
 
 ## T0 — 최상위 목적
 
-- `FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md`
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 
-현재 v0.8이 진입 정본이다. v0.1~v0.7은 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
+현재 v0.9가 진입 정본이다. v0.1~v0.8은 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
 
 ## T1 — 현재 핵심 이론·운영정의
 
