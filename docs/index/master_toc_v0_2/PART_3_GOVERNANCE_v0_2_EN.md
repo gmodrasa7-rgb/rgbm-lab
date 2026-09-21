@@ -6,9 +6,9 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `governance`, `audits`, `state`
-- Current paths: **218**
+- Current paths: **223**
 - [R] directly referenced by v0.1: **58**
-- [U] not directly referenced by v0.1: **160**
+- [U] not directly referenced by v0.1: **165**
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -34,6 +34,8 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R3_2026-09-21_KO.md`
 [U] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_EN.md`
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_KO.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
 [R] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md`
@@ -203,6 +205,7 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `governance/rrg_reviews/WORKFLOW_KO.md`
 [U] `governance/rrg_reviews/WORKFLOW.md`
 [U] `state/ARTIFACT_INVENTORY_v0_1.json`
+[U] `state/ARTIFACT_INVENTORY_v0_2.json`
 [R] `state/BILINGUAL_CANONICAL_STATE_v0_1.json`
 [U] `state/BOTTOM_UP_OMISSION_QUEUE_v0_1.json`
 [R] `state/BRANCH_RESERVOIR_v0_1.json`
@@ -223,6 +226,7 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `state/MASTER_RESEARCH_FACET_INDEX_v0_1.json`
 [R] `state/MASTER_RESEARCH_TOC_v0_1.json`
 [R] `state/MASTER_TOC_COMPLETION_STATE_v0_1.json`
+[U] `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
 [U] `state/MASTER_TOC_COVERAGE_STATUS_v0_1.json`
 [R] `state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json`
 [R] `state/PATH_ALIAS_REGISTRY_v0_1.json`
@@ -235,6 +239,7 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_1.json`
+[U] `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 [R] `state/TERM_REGISTRY_UFER_UCP_v0_1.json`
 [R] `state/THEORY_VERSION_REGISTRY_v0_1.json`
 [R] `state/UNKNOWN_PARADOX_CLAIMS_v0_1.json`
