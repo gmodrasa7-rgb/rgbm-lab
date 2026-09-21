@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "5c78bad742975bc2e072a5ffcea66f71c13fdb28",
+  "path_snapshot_tree_sha": "ad0e4f0112a0925bc91caff864d60560b08509c4",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
-  "purpose": "Five bounded semantic-reading queues aligned with Master Research TOC v0.2. Queue order is not evidentiary rank.",
-  "total_entries": 976,
+  "purpose": "Five-part semantic review queue synchronized to the current 980-path structural snapshot. Path inclusion is not semantic promotion.",
+  "total_entries": 980,
   "batches": {
     "PART_1": {
       "count": 254,
@@ -506,7 +506,7 @@
       ]
     },
     "PART_3": {
-      "count": 225,
+      "count": 229,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -524,6 +524,10 @@
         "audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_KO.md",
         "audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_EN.md",
         "audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_KO.md",
+        "audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.md",
+        "audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_KO.md",
+        "audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_EN.md",
+        "audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_KO.md",
         "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md",
         "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md",
         "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md",
