@@ -568,7 +568,12 @@
     "P0B GAP-N Scale Transition / Chokepoint Conversion",
     "P0B GAP-J Authority & Stewardship Lifecycle",
     "P0B closure vs pluralist paralysis",
-    "P0B Generative Reservoir real-world proxies"
+    "P0B Generative Reservoir real-world proxies",
+    "P0C GAP-S Agent Recognition / Functional Agency Scope",
+    "P0C GAP-T Evaluator Genesis / Authority Bootstrap",
+    "P0C GAP-U Measurement / Representation / Nuisance Invariance",
+    "P0C GAP-V Causal Reach × Irreversibility × Recovery Burden",
+    "P0C GAP-W Erased-Counterfactual / Self-Justifying Pruning"
   ],
   "nonclosure_rule": "This TOC is an omission-reduction map, not a boundary on the possible research space.",
   "navigation_indexes": [
@@ -936,6 +941,36 @@
       "name": "Effective Power Topology / Rank-Reversal Measurement",
       "status": "P0_MEASUREMENT_GAP",
       "type": "MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-S",
+      "name": "Agent Recognition / Functional Agency Scope Boundary",
+      "status": "P0_FOUNDATIONAL_IDENTIFICATION_GAP",
+      "type": "IDENTIFICATION_ONTOLOGY_GAP"
+    },
+    {
+      "id": "GAP-T",
+      "name": "Evaluator Genesis / Authority Bootstrap",
+      "status": "P0_META_GOVERNANCE_IDENTIFICATION_GAP",
+      "type": "META_GOVERNANCE_IDENTIFICATION_GAP"
+    },
+    {
+      "id": "GAP-U",
+      "name": "Measurement / Representation / Nuisance Invariance",
+      "status": "P0_MEASUREMENT_METHOD_GAP",
+      "type": "MEASUREMENT_METHOD_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-V",
+      "name": "Causal Reach × Irreversibility × Recovery Burden",
+      "status": "P0_ACTION_GOVERNANCE_MEASUREMENT_GAP",
+      "type": "ACTION_GOVERNANCE_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-W",
+      "name": "Erased-Counterfactual / Self-Justifying Pruning",
+      "status": "P0_EPISTEMIC_CAUSAL_GAP",
+      "type": "EPISTEMIC_CAUSAL_MECHANISM_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -1275,7 +1310,8 @@
   "coverage_assertions": {
     "branch_reservoir": "18/18 mapped; mapping does not imply resolution",
     "foundational_gap_registry": "10/10 mapped",
-    "ocp_x1_x6": "6/6 mapped"
+    "ocp_x1_x6": "6/6 mapped",
+    "semantic_round3": "private/recovery/conversation cross-axis pass mapped; not exhaustive and not truth"
   },
   "foundational_gap_to_toc": {
     "PRC": [
@@ -1349,6 +1385,55 @@
       "GAP-C",
       "GAP-J",
       "GAP-O"
+    ]
+  },
+  "semantic_cross_axis_round3": {
+    "causal_participation_simulation_non_equivalence": [
+      "GAP-F",
+      "C003",
+      "C004",
+      "C010",
+      "E024",
+      "E026"
+    ],
+    "goal_autonomy_future_self_authorship": [
+      "S07",
+      "PSRCI",
+      "GAP-B"
+    ],
+    "founder_nonsovereignty_successor_handover_exit": [
+      "S06",
+      "S13",
+      "PRC",
+      "C012",
+      "E027"
+    ],
+    "nonparticipation_privacy_time_dividend_self_expression": [
+      "S02",
+      "S08",
+      "GAP-E",
+      "GAP-L"
+    ],
+    "scope_completeness_hidden_parties_commons": [
+      "S02",
+      "S08",
+      "GAP-A",
+      "GAP-H",
+      "GAP-P"
+    ],
+    "capability_restriction_vs_existential_standing": [
+      "S02",
+      "SGRAS",
+      "GAP-C",
+      "GAP-O"
+    ],
+    "positive_sum_reward_recovery_antilockin": [
+      "S08",
+      "NCRR",
+      "RAW-002",
+      "RAW-003",
+      "RAW-004",
+      "RAW-032"
     ]
   }
 }
