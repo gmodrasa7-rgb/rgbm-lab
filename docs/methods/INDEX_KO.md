@@ -8,6 +8,8 @@
 
 ## 현재 활성 방법론
 
+- `DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md` — 가능성 발현·발견을 증명/소거보다 앞에 두고, 전체 자료→의미단위→연구축 관계지도→이해도별 재배치→내용공백 보강→중복격리 순으로 Master TOC v1.0을 완성하는 핵심 연구기둥
+
 - `CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md` — 큰 주장을 원자화하고 역사·기술·조직 사례와 반례를 DB화한 뒤 실험으로 승격하는 프로토콜
 
 - `UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md` — 미관측을 보류로 끝내지 않고 조건부 미래분기로 탐색하는 프로토콜
