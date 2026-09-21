@@ -311,5 +311,36 @@
 
 관계그래프 v0.1은 아직 갱신하지 않는다. S01의 검증관계는 `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`에 staging했고, 충분한 semantic unit을 읽은 뒤 한 번에 재구축한다.
 
+## Phase 1B 의미검수 — PART 1 / S02 열린세계 폐쇄·목적포획 계열
+
+상태: **9 SEMANTIC UNITS REVIEWED / CUMULATIVE 22**
+
+| 의미단위 | 판정 | 핵심 경계 |
+|---|---|---|
+| AI Open-World Deficit × Objective Capture v0.2 | KEEP | SD/EC/OC/AR/RD 상호작용 가설 유지. 통합 함수·성장률 관계를 정량법칙으로 취급하지 않음 |
+| Epistemic Non-Closure v0.2 | KEEP | 발견/가설 존재권과 비가역 행동권을 분리. branch 보존은 참 판정이 아님 |
+| EOA/ECS/ECTS v0.2 | HOLD | 관측현상·후보억제·내용유형 분리는 유용하나 FCS 원인가설과 독립 subtype 필요성은 실험대기 |
+| HAC/ETS v0.1 | HISTORICAL | 원인선취 용어. EOA/ECS/ECTS v0.2가 cause-neutral 후속 |
+| Catastrophic Closure v0.1 | HOLD | Unknown×Monoculture×Irreversibility×Reach/Recovery Diversity는 상호작용가설이지 보정된 위험식이 아님 |
+| FAEA v0.1 | HOLD | 기억·검색·필터·provenance 가시성의 독립 설명력이 UFER/EISC보다 추가되는지 검증 필요 |
+| Local-Fitness × Evaluator-Recursion v0.1 | KEEP | 평가함수→승자→평가함수 재작성 구조는 검증가치 있음. 역사·경제 일반화는 미검증 |
+| Unknown Paradox/Open Development v0.1 | MODIFY | 살아있는 상위 synthesis로 보존하되 U001~U011이 여러 후속 이론으로 분화되어 단일 이론객체 취급 금지 |
+| AI Development for Open-World Sovereignty v0.1 | KEEP | AI reasoning/scaffold 평가 프로그램 유지. capability 증가가 openness를 자동 보장한다고 가정하지 않음 |
+
+### S02에서 확인된 관계
+- Unknown Paradox → AI Open-World Objective Capture: **상위 자기봉쇄 아이디어 → AI 인과모형**.
+- Unknown Paradox → Epistemic Non-Closure: **상위 문제 → 발견/행동 이중채널 아키텍처**.
+- AI Open-World risk → AI Development: **위험가설 → 능력/평가 프로그램**.
+- HAC/ETS v0.1 → EOA/ECS/ECTS v0.2: **용어 후속/원인선취 제거**.
+- Catastrophic Closure는 Objective Capture의 고인과범위·비가역·상관통제 특수화와 겹치지만 아직 병합하지 않는다.
+- Local-Fitness evaluator recursion은 objective/evaluator capture와 **구조적 동형 후보**이나, 사회사례가 AI 인과증거가 되는 것은 아니다.
+- FAEA는 “무엇을 모르는가”뿐 아니라 **무엇이 필터링되어 보이지 않는가를 아는가**를 분리해 검사한다.
+
+### 이번 배치의 구조정리
+1. `HALLUCINATION_AVERSION...`은 삭제하지 않고 **HISTORICAL terminology provenance**로 내린다.
+2. `UNKNOWN_PARADOX...`는 최종목적을 대체하는 정본이 아니라 **상위 synthesis/claim-family parent**로 제한한다.
+3. `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY`와 `CATASTROPHIC_CLOSURE...`의 theory index 진입점을 무접미사 pointer가 아니라 KO/EN 직접 원본으로 교정한다.
+4. relation graph v0.1은 아직 재작성하지 않고 검증된 관계를 semantic queue에 누적한다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
