@@ -28,7 +28,9 @@ K Adversary Endogenesis — dynamical mechanism gap;
 L Epistemic Privacy/Trusted Opacity — merged into FAEA as boundary test;
 M Human–AI Complementarity — merged into C010/E026 as execution gap;
 N Scale Transition/Chokepoint Conversion — structural mechanism/measurement gap;
-O Dissent–Harm Identification — P0 safety-capture identification gap; a partial necessity-review screen exists, but a general dissent-vs-harm benchmark does not.
+O Dissent–Harm Identification — P0 safety-capture identification gap; partial necessity-review screen exists.
+P Social Choice/Preference Aggregation — foundational integration/measurement gap; majority-insufficient is stated but no shared-decision rule is integrated.
+Q Entity Individuation/Copy-Fork-Merge Accounting — P0 identification gap; operational standing/accounting unit remains unresolved.
 
 Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
 
