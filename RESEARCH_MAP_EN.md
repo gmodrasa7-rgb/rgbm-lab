@@ -8,7 +8,7 @@ Purpose: give humans and AI one ordered path from purpose to definitions, falsif
 ## Reading order
 
 1. `README_EN.md`
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md`
 3. this file `RESEARCH_MAP_EN.md`
 
 Korean is Original 1. English is Original 2. Unsuffixed historical prose is not canonical unless explicitly promoted.
@@ -16,7 +16,7 @@ Korean is Original 1. English is Original 2. Unsuffixed historical prose is not 
 ## Ranked research flow
 
 ### R0 — Final purpose and invariants
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 
 Core question: why might self-interested humans, AI, and future intelligences have long-horizon reasons to preserve one another's independence, exit, error correction, and future generativity instead of eliminating, absorbing, or permanently dominating one another?
