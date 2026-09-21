@@ -1,0 +1,68 @@
+{
+  "schema_version": "0.2",
+  "effective_date": "2026-09-21",
+  "status": "OPEN_NOT_EXHAUSTIVE",
+  "canonical_language": "ko",
+  "not_exhaustive": true,
+  "raw_reservoir": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
+  "raw_state": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
+  "audit_ko": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
+  "audit_en": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_EN.md",
+  "supersedes_first_pass": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_1.json",
+  "candidates": [
+    {
+      "id": "PRC",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "attack_branch": "BR-008"
+    },
+    {
+      "id": "PFSB",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+      "attack_branch": "BR-009"
+    },
+    {
+      "id": "PSRCI",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+      "attack_branch": "BR-010"
+    },
+    {
+      "id": "GSCS",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "attack_branch": "BR-011"
+    },
+    {
+      "id": "UAA",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+      "attack_branch": "BR-012"
+    },
+    {
+      "id": "SGRAS",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "attack_branch": "BR-013"
+    },
+    {
+      "id": "NCRR",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+      "attack_branch": "BR-014"
+    },
+    {
+      "id": "CSCOD",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+      "attack_branch": "BR-015"
+    },
+    {
+      "id": "FAEA",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+      "attack_branch": "BR-016"
+    }
+  ]
+}
