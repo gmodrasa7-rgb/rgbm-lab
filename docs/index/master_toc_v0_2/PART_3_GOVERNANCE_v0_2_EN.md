@@ -6,9 +6,9 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `governance`, `audits`, `state`
-- Current paths: **223**
+- Current paths: **225**
 - [R] directly referenced by v0.1: **58**
-- [U] not directly referenced by v0.1: **165**
+- [U] not directly referenced by v0.1: **167**
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -34,6 +34,8 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R3_2026-09-21_KO.md`
 [U] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_EN.md`
 [R] `audits/MASTER_RESEARCH_TOC_SEMANTIC_OMISSION_REAUDIT_R4_2026-09-21_KO.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_EN.md`
+[U] `audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`
 [U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
