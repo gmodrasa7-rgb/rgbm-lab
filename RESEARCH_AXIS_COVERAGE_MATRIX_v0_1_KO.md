@@ -75,18 +75,19 @@
 | Y Hidden Information / Hidden Action | mechanism design | PARTIAL | PARTIAL | NO | HOLD | incentive-compatible cooperation benchmark 없음 |
 | Z Coalition Formation / Collusion | dynamical/institutional | PARTIAL | PARTIAL | NO | HOLD | endogenous coalition stability/externality 실험 없음 |
 
-## Pass 3 잔여 하위축 Coverage
+## 정정 PASS 3 잔여 하위축 Coverage
 
 | 하위축 | T | M | E | X | 현재 판정/부채 |
 |---|---|---|---|---|---|
-| LC-010 Declarative–Causal Coupling Failure | YES — historical integrity audit | PARTIAL | code/regression examples | HOLD | KEEP_SUBAXIS; generic causal-coupling benchmark 필요 |
-| LC-017 Coexistence Basin | PARTIAL recovered | NO | NO | HOLD | HOLD_MODEL; basin 변수·경계·안정성 정의부터 필요 |
-| LC-023 Universal-policy vs Individualized-node Collision | PARTIAL observation | PARTIAL adjacent VIS/ACS | NO dedicated test | HOLD | HOLD_MEASUREMENT; universal override 식별 프로토콜 필요 |
+| LC-017 Coexistence Basin | PARTIAL recovered | NO | NO | HOLD | KEEP_SUBAXIS / HOLD_MODEL; basin 변수·경계·tipping·hysteresis·복귀조건 정의부터 필요 |
+| LC-023 Universal-policy vs Individualized-node Collision | PARTIAL observation | PARTIAL adjacent VIS/ACS | NO dedicated test | HOLD | KEEP_SUBAXIS / HOLD_MEASUREMENT; universal override 식별 프로토콜 필요 |
 
 병합:
-- LC-005는 VIS/ACS relation-state/proto-affect 측정계보에 흡수.
-- LC-015 IRT는 Power-Release Compatibility의 unresolved metric child.
-- LC-016 PRR은 Self-Interested Coexistence/ELC-GSC의 unresolved metric child.
+- LC-002의 검증가능 부분은 UFER + Information Diversity/Data Fixation에 흡수; 존재론 분기는 historical HOLD.
+- LC-005는 Interest/Boredom/Resonance + VIS/ACS/F14 측정계보에 흡수.
+
+동시분기 provenance:
+- LC-010 / LC-015 / LC-016은 별도 감사기록에 남지만 corrected PASS 3의 coverage 잔여축으로 세지 않는다.
 
 ## 가장 위험한 "겉보기 완성" 오류
 
