@@ -1,14 +1,15 @@
 # Master Research TOC v0.2 — 3/5 거버넌스·감사·상태·연속성 — 한글 원본1
 ### 2026-09-21
 
-상태: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
+상태: **ACTIVE STRUCTURAL COVERAGE SHARD / SEMANTIC REVIEW IN PROGRESS / NOT SEMANTICALLY EXHAUSTIVE**
 
 이 문서는 단일 거대 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `governance`, `audits`, `state`
-- 현재 경로 수: **229**
+- 현재 경로 수: **230**
 - [R] v0.1에서 직접 경로가 호출됨: **58**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **171**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **172**
+- 신규 핵심 상태파일: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — S01~S05의 44개 검수 semantic unit + 경계노드 1개, 검증관계 63개를 담은 **부분 핵심 의미그래프**.
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -244,6 +245,7 @@
 [U] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md`
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
+[U] `state/RESEARCH_RELATION_GRAPH_v0_2.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 [R] `state/TERM_REGISTRY_UFER_UCP_v0_1.json`
