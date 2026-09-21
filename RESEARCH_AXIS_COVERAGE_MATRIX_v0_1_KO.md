@@ -65,6 +65,12 @@
 | Q Entity Individuation / Copy-Fork-Merge Accounting | identification | PARTIAL | NO | NO | HOLD | standing/population/resource 단위 미정 |
 | R Effective Power Topology | measurement | PARTIAL | NO | PARTIAL E008 | HOLD | rank/power/capture 공통 vector 없음 |
 
+| S Agent Recognition / Functional Agency Scope | identification/ontology | PARTIAL recovered | NO | NO | HOLD | protected candidate set의 inclusion 기준 없음 |
+| T Evaluator Genesis / Authority Bootstrap | meta-governance+identification | PARTIAL | NO | NO | HOLD | 최초 evaluator/rubric 권한의 bootstrap 규칙 없음 |
+| U Measurement / Representation / Nuisance Invariance | measurement/method | PARTIAL | PARTIAL | DESIGN/PARTIAL | HOLD | project-wide measurement contract 없음 |
+| V Causal Reach × Irreversibility × Recovery Burden | action-governance+measurement | PARTIAL | NO | NO | HOLD | causal-reach/evidence-burden mapping 미정 |
+| W Erased-Counterfactual / Self-Justifying Pruning | epistemic-causal | PARTIAL | PARTIAL | DESIGN overlap | HOLD | intervention-caused evidence erasure 식별실험 없음 |
+
 ## 가장 위험한 "겉보기 완성" 오류
 
 1. **문서 많음 ≠ Theory YES 이상의 증거**
