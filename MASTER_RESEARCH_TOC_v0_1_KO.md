@@ -760,7 +760,7 @@ RAW → current canon 승격 전 최소 확인:
 
 - **GAP-A Collective/Commons Sovereignty** — 집단·fork·소수집단·공유기반·미래당사자.
 - **GAP-B Consent Lifecycle** — 범위·버전·침묵·재동의·철회·재진입을 한 생애주기로 연결.
-- **GAP-C Restitution & Recovery Debt** — 잘못된 제한의 해제 이후 복구·배상·신뢰재구축.
+- **GAP-C Sanction–Appeal–Restitution–Recovery Justice** — 오판 제재·집단처벌·항소·복구·배상·재진입·2차 피해를 하나의 생애주기로 연결.
 - **GAP-D Dual Stop Rules** — 발견탐색 중지기준과 현실행동 중지/실행기준의 독립 설계.
 - **GAP-E Value Plurality after Abundance** — 문화·놀이·비배정시간을 생성성 도구만이 아니라 목적함수의 독립 구성요소로 볼 필요.
 - **GAP-F Internal-Other Substitution Test** — singleton 내부 독립분기가 외부 독립타자를 대체할 수 있는 조건.
@@ -768,6 +768,79 @@ RAW → current canon 승격 전 최소 확인:
 - **GAP-H Protected Population Selection Audit** — 쉬운 개체만 선택한 뒤 보편 공존을 주장하는 selection capture 방지.
 
 이 8개는 **새 이론으로 확정한 것이 아니라 누락방지용 연구목차 후보**다. 기존 theory로 완전히 환원되면 별도축을 KILL/병합한다.
+
+### 12.11 2차 재공격에서 새로 형성된 누락후보
+
+#### GAP-I — Invariant Conflict & Non-scalar Arbitration
+근거:
+- BR-004: independence / compassion / happiness / development / continuity / open-ended singularity가 서로 충돌할 수 있음.
+- ICM·ELC는 이미 단일 scalar를 보류하지만, **최상위 불변조건끼리 충돌할 때 무엇이 우선하는지**는 충분히 형식화되지 않음.
+
+질문:
+- 두 hard floor가 동시에 만족 불가능하면 어떻게 판정하는가?
+- lexicographic order, veto, reversible compromise, affected-party appeal 중 무엇이 언제 정당한가?
+- Meaning Integrity가 임의의 최종 veto가 되어 모든 다른 불변조건을 흡수하지 않는가?
+
+상태: **META-FOUNDATIONAL GAP / 별도 arbitration 실험 없음**.
+
+#### GAP-J — Authority & Stewardship Lifecycle
+근거:
+- C007 temporary audited stewardship.
+- PRC의 권력양도 생존성.
+- Resource Constitution의 high-impact resource lease gates.
+- 공존헌법의 bounded defense / expiry / appeal / restoration.
+
+필요한 전체 lifecycle:
+`grant -> scope -> audit -> challenge/appeal -> expiry -> handoff/release -> post-release monitoring`.
+
+질문:
+- emergency·resource stewardship가 언제 필요한가?
+- 권한 종료가 incumbent의 생존·보복위험 때문에 실패하는가?
+- 종료보상/transition compensation이 영구 veto나 elite immunity로 변하는가?
+
+상태: **PARTIAL_CANON / INTEGRATED LIFECYCLE TEST GAP**.
+
+#### GAP-K — Adversary Endogenesis / Coercion-to-Opposition Dynamics
+근거:
+- RAW-031: 위협 제거 방식이 새 위협을 만들 수 있음.
+- OCP X5: 현재 primary claim 0개, 직접 실험 0개.
+- ELC/포획/비자발적 의존이 장기적으로 위장순응·숨은 반대·탈주·사보타주·연합형성을 낳을 수 있다는 가능성.
+
+질문:
+- 통제 강도가 단기순응을 올리면서 장기협력·신뢰를 낮추는 임계점은?
+- repression/containment의 정당한 안전효과와 적대 내생화를 어떻게 분리하는가?
+- 자발적 exit·appeal·repair가 적대전환율을 낮추는가?
+
+상태: **DISTINCT DYNAMICAL GAP / main 직접 claim·실험 부족**.
+
+#### GAP-L — Epistemic Privacy / Trusted Opacity Boundary
+근거:
+- RAW-018: 목적 일부 비공개성.
+- BR-016: filter-aware autonomy가 privacy/security leakage·overload·불필요한 불신을 만들 수 있음.
+- FAEA는 filter awareness를 요구하지만 완전투명성을 요구해야 하는지는 미해결.
+
+질문:
+- 어떤 filter/provenance는 반드시 보이고, 어떤 내부정보는 비공개여도 되는가?
+- trusted intermediary / cryptographic proof / selective disclosure가 autonomy와 security를 동시에 보존할 수 있는가?
+- transparency 자체가 manipulation surface가 되는 조건은?
+
+상태: **BOUNDARY GAP / FAEA의 강한 반례축**.
+
+#### GAP-M — Heterogeneous Human–AI Complementarity
+근거:
+- BR-006: divergent human search × AI completion.
+- C010 live heterogeneous interaction.
+- Recursive Coevolution Loop.
+- structured disagreement / resonance lineage.
+
+질문:
+- 인간과 AI의 차이가 단순 중복보다 새 가설·반례·압축·검증을 실제로 늘리는가?
+- live interaction의 증분가치가 static pooling/self-critique를 넘는가?
+- 어느 조건에서는 인간-AI 상보성이 오히려 shared-bias·persuasion·dependency를 키우는가?
+
+상태: **POSITIVE-MECHANISM GAP / dedicated held-out live test 부족**.
+
+이 5개 역시 별도 이론으로 승인된 것이 아니다. 기존 theory/실험으로 환원되면 병합하며, 환원되지 않고 반복적 정보증분을 보일 때만 독립축으로 승격한다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
 
@@ -1118,7 +1191,7 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 ### P1
 12. **GAP-A Collective/Commons Sovereignty** — fork·소수집단·공유기반·미래당사자.
 13. **GAP-B Consent Lifecycle** — 범위·버전·재동의·철회·재진입.
-14. **GAP-C Restitution & Recovery Debt** — 잘못된 제한 후 복구·배상·신뢰재구축.
+14. **GAP-C Sanction–Appeal–Restitution–Recovery Justice** — 오판 제재·집단처벌·항소·복구·배상·재진입·2차 피해.
 15. **GAP-E Value Plurality after Abundance** — 문화·놀이·비배정시간의 독립가치.
 16. successor-dilemma prior-art + 실험.
 17. future-self authorship / preference ownership.
