@@ -1,0 +1,38 @@
+# Project Intersection 전체 연구 통합 목차 v0.2 — 한글 원본1
+### 2026-09-21
+
+상태: **ACTIVE MASTER TOC / FIVE-PART OVERLOAD CONTROL / OPEN_NOT_EXHAUSTIVE**
+
+목적: 기존 v0.1의 연구축을 폐기하지 않고, 저장소 전체를 5개 검수 단위로 분할해 **가능성 발현·누락탐지·관계인지·이해도별 재배치**를 지속한다.
+
+## 0. 읽기 순서
+- L0: `RESEARCH_MAP_KO.md`
+- L1: 이 파일
+- L1.5: 아래 5개 분할 색인
+- 직교축: `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
+- 잠재개념: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md`
+- 기존 상세 개념목차: `MASTER_RESEARCH_TOC_v0_1_KO.md` (보존; v0.2 의미분류가 끝날 때까지 세부 참고)
+- 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_1.json`
+
+## 1. 5분할
+1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
+2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
+3. [거버넌스·감사·상태·연속성](docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md) — governance/audits/state
+4. [런타임·엔진·테스트·도구·공개재현](docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_KO.md) — runtime/engine/tests/tools/.github/public
+5. [문서·회수·역사·방법·선행연구](docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_KO.md) — docs
+
+## 2. 이 구조가 바꾸는 것
+- 단일 거대 TOC를 계속 팽창시키지 않는다.
+- 각 분할은 파일경로 전수 coverage와 semantic discovery queue를 동시에 가진다.
+- 한 artifact가 여러 개념/facet에 속하는 것은 정상이며 물리적 파일 중복과 구분한다.
+- [U] 직접 미호출 후보를 먼저 노출한 뒤 의미단위로 분류한다.
+- 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
+
+## 3. 현재 핵심 발견
+- 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
+- v0.1 문자열에 직접 호출되지 않는 한국어/무접미사 Markdown 후보가 대량 존재했다.
+- 따라서 “목차에 없음 = 연구에 없음”은 사용할 수 없다.
+- 기존 17개 facet과 24개 latent concept 후보도 단일 개념트리 밖에서 계속 병행 추적한다.
+
+## 4. 완료 규칙
+각 분할마다 `구조 전수 → semantic unit → 관계 → content debt → 중복/오배치 후보`를 닫는다. 5개 모두 닫힌 뒤에만 v0.2를 semantic-coverage complete 후보로 판정한다. 외부·과거대화·연결저장소는 계속 OPEN_FRONTIER로 남긴다.
