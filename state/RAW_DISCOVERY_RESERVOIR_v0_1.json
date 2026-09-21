@@ -10,7 +10,9 @@
     "deduplicate_after_capture": true,
     "recurrence_is_not_evidence": true,
     "exact_original_required_for_quote": false,
-    "uncertain_provenance_must_be_labeled": true
+    "uncertain_provenance_must_be_labeled": true,
+    "current_ontology_must_not_define_candidate_generation": true,
+    "retrieval_must_distinguish_generation_evaluation_rendering": true
   },
   "coverage_passes": [
     "current-ontology critique/correction moments",
@@ -24,7 +26,13 @@
     "copy/population/Sybil attacks",
     "consent/version/re-consent",
     "temporary asymmetry/reciprocity",
-    "new-function/curiosity/anti-stagnation"
+    "new-function/curiosity/anti-stagnation",
+    "privacy/seclusion/non-participation",
+    "self-modification/change-or-not-change",
+    "metric gaming/cumulative burden",
+    "collective-agent/minority exit",
+    "commons/environment/restoration",
+    "candidate-generation suppression and rendering omission"
   ],
   "unresolved_coverage": [
     "literal byte-for-byte audit of every historical chat",
@@ -73,9 +81,29 @@
     "RAW-037",
     "RAW-038",
     "RAW-039",
-    "RAW-040"
+    "RAW-040",
+    "RAW-041",
+    "RAW-042",
+    "RAW-043",
+    "RAW-044",
+    "RAW-045",
+    "RAW-046",
+    "RAW-047",
+    "RAW-048",
+    "RAW-049",
+    "RAW-050",
+    "RAW-051",
+    "RAW-052",
+    "RAW-053",
+    "RAW-054",
+    "RAW-055",
+    "RAW-056",
+    "RAW-057",
+    "RAW-058",
+    "RAW-059",
+    "RAW-060"
   ],
-  "next_id": "RAW-041",
+  "next_id": "RAW-061",
   "source_doc_ko": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
   "source_doc_en": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_EN.md"
 }
