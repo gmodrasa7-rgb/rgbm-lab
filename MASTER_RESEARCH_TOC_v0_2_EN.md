@@ -53,6 +53,20 @@ This navigation layer corrects the v0.1 defect where A–H existed in prose but 
 - GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
 - GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
 
+## 1.2 Pass 3 residual subaxes
+Status: **WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
+
+- **LC-010 Declarative–Causal Coupling Failure — KEEP_SUBAXIS** → F4 runtime authority/security + F10 error repair. Test whether declared diagnostics/gates causally constrain actual action/state transitions.
+- **LC-017 Coexistence Basin — HOLD_MODEL** → §1 conditional coexistence + GAP-X bargaining/commitment + GAP-Z coalition dynamics. No explicit state-space basin boundary or stability model yet.
+- **LC-023 Universal-policy vs Individualized-node Collision — HOLD_MEASUREMENT** → F14 measurement intervention + F3 role/individualization. Identify observable cases where a universal policy layer overrides task-relevant individualized state.
+
+Merge provenance:
+- LC-005 → merged into the VIS/ACS proto-affect measurement lineage.
+- LC-015 IRT → merged as an unresolved PRC threshold metric.
+- LC-016 PRR → merged as an unresolved comparison metric under Self-Interested Coexistence + ELC/GSC.
+
+Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md`.
+
 ## 2. Structural change
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
