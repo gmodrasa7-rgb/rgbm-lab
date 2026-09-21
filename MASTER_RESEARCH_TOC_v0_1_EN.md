@@ -318,7 +318,9 @@ Core boundaries:
 
 ### 8.4 Non-Compounding Contribution / Recovery Reward
 - theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md
+- governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md
 - RAW-002/004.
+- Separate attribution/reward/continued participation from permanent veto or sovereignty.
 
 ### 8.5 Positive-sum reward coupling
 - RAW-003/032.
@@ -352,6 +354,7 @@ Core boundaries:
 
 ### 9.2 Local-Fitness Selection Trap
 - theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
+- state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json
 - experiments/039_local_fitness_selection_trap/
 
 ### 9.3 Recursive Extractive Capacity Accumulation
@@ -365,10 +368,15 @@ Core boundaries:
 ### 9.5 Historical/organizational cases
 - research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
 - state/ELC_CASE_REGISTRY_v0_2.json
+- governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md
+- governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md
+- Separate mechanism fidelity/evidence from naming/publication/legal-reputation risk.
 
 ### 9.6 Survival–research-infrastructure coevolution
 - theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md
+- governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md
 - Separate basic human continuity, research infrastructure, and theory evidence.
+- Funding/resource providers must not control scientific claim status or conclusions.
 - Track whether real support becomes conditional on protecting conclusions or sponsor-pleasing.
 - Status: **real-world operating experiment protocol / unvalidated**.
 
@@ -496,7 +504,10 @@ Rule: before merging a RAW item into canon, check whether formalization drops an
 
 Entry points:
 - governance/INDEX_KO.md
+- governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md
+- governance/CORE_PRIORITY_LOCK_KO.md
 - governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md
+- governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_KO.md
 - governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
 - governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md
 - governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md
@@ -524,6 +535,7 @@ Founder-dependence testing:
 
 ### 13.5 Claim / Branch / Version / Gap state layer
 - CLAIMS.md — **historical/working claim register under HOLD_LANGUAGE_GATE; not standalone canon**
+- governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md
 - state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json
 - state/BRANCH_RESERVOIR_v0_1.json
 - state/THEORY_VERSION_REGISTRY_v0_1.json
@@ -534,6 +546,7 @@ Founder-dependence testing:
 
 ### 13.6 Review / Audit — interpretation-changing verification layer
 - reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md
+- governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md
 - reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md
 - reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md
 - reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md
@@ -552,7 +565,10 @@ Founder-dependence testing:
 ### 13.8 History / Recovery snapshots
 - docs/history/INDEX_KO.md
 - docs/recovery/INDEX_KO.md
+- governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md
 - state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md
+- state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json
+- state/TERM_REGISTRY_UFER_UCP_v0_1.json
 - These preserve historical state, conversation recovery, and time-indexed judgments.
 - History/recovery does not overwrite current canon; extract deltas and revalidate against current theory/research/review/state.
 
@@ -588,6 +604,9 @@ Current status: harnesses exist, but live heterogeneous-model external validatio
 
 ### 14.4 .github / workflow layer
 - .github/workflows/
+- governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md
+- governance/GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md
+- state/GITHUB_STORAGE_ONLY_STATE_v0_1.json
 - GitHub compute is not currently treated as the normal validation mechanism under storage-only operations.
 - Historical workflow SUCCESS is provenance for that historical commit, not evidence for current HEAD or theory truth.
 
@@ -602,8 +621,11 @@ Current status: harnesses exist, but live heterogeneous-model external validatio
 - state/HISTORICAL_CASE_DATABASE_v0_1.json
 - many entries remain HOLD/SEED_UNVERIFIED or thought experiments.
 
-### 15.3 Global project kill test
+### 15.3 Global project kill test / Prior-Art Residual
+- governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
+- governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md
 If repeated games + Exit–Voice–Loyalty + polycentric/resilience/fault-tolerance baselines explain the same phenomena with fewer new constructs, independent mechanism claims should be narrowed or killed.
+The residual criterion is repeated information gain over matched prior-art baselines, not new terminology.
 
 ### 15.4 Highest-value external validation
 Compare:
@@ -627,11 +649,19 @@ role/power reversal; practical exit; failure-domain lineage; irreversible branch
 - Use prior art and adjacent evidence to narrow residual claims; prior art does not validate the whole project.
 
 ### 15.6 Public / reviewer interface
+- governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md
 - public/PUBLIC_PROGRESS_KO.md
 - public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md
 - public/reviewer_safe_work_sample.md
 - Public/recruiting/funding summaries are rapid orientation artifacts, not higher authority than current canon.
 - Date-stamped public packets must be compared with current claim state.
+
+### 15.7 Reality Influence / real-world impact
+- governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md
+- docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
+- Separate visibility / response / resource change / sustained outcome.
+- Reach, views, or replies are not automatically benefit or theory validation.
+- Link impact to cross-agent distributions of benefit, cost, and risk.
 
 ---
 
