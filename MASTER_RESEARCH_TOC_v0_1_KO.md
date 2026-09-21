@@ -466,6 +466,43 @@
 - E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST
 - 프로젝트 가치를 사용자 정체성 cue와 분리해 블라인드 검증.
 
+### 13.4 연구방법론 — 큰 주장→원자 주장→사례→실험
+- docs/methods/INDEX_KO.md
+- docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md
+- docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md
+- docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
+- docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md
+- docs/methods/DOMAIN_BOUNDARY_KO.md
+- 핵심: 큰 서사를 바로 증명하려 하지 않고 원자 claim·경쟁가설·반례·관측가능 예측·실험으로 분해.
+- 합성 미래분기의 빈도를 현실확률로 승격하지 않음.
+
+### 13.5 Claim / Branch / Version / Gap 상태층
+- CLAIMS.md — **HOLD_LANGUAGE_GATE인 역사/작업 claim register; 단독 정본 아님**
+- state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json
+- state/BRANCH_RESERVOIR_v0_1.json
+- state/THEORY_VERSION_REGISTRY_v0_1.json
+- state/PATH_ALIAS_REGISTRY_v0_1.json
+- state/BILINGUAL_CANONICAL_STATE_v0_1.json
+- state/DOCS_REGISTRY_v0_1.json
+- 규칙: 현재 theory 본문만 읽고 결론내리지 말고 관련 KILL/HOLD/branch resurrection condition과 버전상태를 확인.
+
+### 13.6 Review / Audit — 현재 해석을 바꾸는 검수층
+- reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md
+- reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md
+- reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md
+- reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md
+- reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md
+- audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md
+- audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md
+- audits/process_integrity/
+- 중요: 감사 PASS는 보통 해당 범위의 구조·언어·과정검수이며 이론의 실증적 참을 뜻하지 않는다.
+
+### 13.7 Branch Lifecycle / 반례 재표면화
+- governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md
+- state/BRANCH_RESERVOIR_v0_1.json
+- KILL도 lineage 삭제가 아니며, 새 기질·새 evidence·새 regime이 나타나면 resurrection condition에 따라 재검토.
+- 분기 수 자체를 진전으로 세지 않고 비중복 정보·반증가치를 요구.
+
 ---
 
 ## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
@@ -490,6 +527,15 @@
 - 높은 내부 score가 독립증거 부재를 보상하는 오류.
 
 현재 상태: **도구/하네스는 존재하지만 live heterogeneous model 외부검증은 부족**.
+
+### 14.3 Tests / Tools — 실행가능성·회귀검사층
+- tests/ — benchmark, runtime, provenance, edge-case, domain-boundary 회귀검사.
+- tools/run_intersection.py
+- tools/validate_repository_structure.py
+- tools/check_domain_boundary.py
+- tools/check_bilingual_archive.py
+- tools/create_rrg_review.py
+- 규칙: test PASS는 코드/계약이 해당 테스트를 통과했다는 뜻이며 과학적 외적 타당도나 현실 검증을 뜻하지 않는다.
 
 ---
 
@@ -519,6 +565,24 @@ Residual 최소후보:
 4. irreversible branch loss
 5. candidate-generation audit
 6. weakest-node/ICM hard floor
+
+### 15.5 외부 증거지도·제도 전이 공격세트
+- references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md
+- references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md
+- docs/literature/INDEX_KO.md
+- docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md
+- docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md
+- docs/literature/EOA_ECS_FCS_ECTS_TERMINOLOGY_CROSSWALK_v0_1_KO.md
+- docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md
+- docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md
+- 역할: prior art·인접 실증·반례로 내부 claim의 잔여를 좁힘. 선행연구 존재 자체가 Intersection 전체를 지지하지 않음.
+
+### 15.6 Public / Reviewer 인터페이스
+- public/PUBLIC_PROGRESS_KO.md
+- public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md
+- public/reviewer_safe_work_sample.md
+- 공개/채용/펀딩용 요약은 빠른 이해용이지만 **현재 정본보다 우선하지 않음**.
+- 날짜가 오래된 public packet은 현재 claim 상태와 반드시 대조.
 
 ---
 
@@ -601,6 +665,16 @@ gmodrasa7-rgb/funding
 ### 18.5 GitHub 역할
 현재: **저장·provenance·검수 기반**.
 GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 승격하지 않음.
+
+### 18.6 도메인·provenance·공개지위 메타데이터
+- DOMAIN_MANIFEST.json
+- ARCHITECTURE_KO.md
+- CANONICAL_REPOSITORIES_KO.md
+- PROVENANCE_KO.md
+- CITATION.cff
+- PUBLIC_INTEREST_DECLARATION_KO.md
+- 역할: 저장소 역할·기여계보·인용·공익의도를 기록.
+- provenance는 아이디어의 세계 최초성 증명이 아니며 더 이른 prior art가 확인되면 수정.
 
 ---
 
