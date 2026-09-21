@@ -29,6 +29,25 @@
 
 색인 간 충돌 시: 한국어 원본1의 최신 정본·버전 registry·감사기록을 함께 확인한다.
 
+### 0.2 빠른 버전·별칭 대체표
+구파일이 존재해도 아래 current family를 우선한다.
+
+- FINAL_PURPOSE_AND_INVARIANTS v0.1~v0.8 → **v0.9**
+- UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP v0.1/v0.2 → **v0.3**
+- CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY v0.1 → **v0.2**
+- EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE v0.1/v0.2 → **v0.3**
+- RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION v0.1 → **v0.2**
+- DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX v0.1/v0.2 → **v0.3**
+- EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES v0.1 → **v0.2**
+- TOTAL_ICM_CAPACITY v0.1 → **v0.2**
+- RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT v0.1 → **v0.2**
+- EXPERIMENT_ROADMAP(total_icm_capacity) v0.1 → **v0.2**
+- HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION v0.1 / HAC-ETS label → **EOA/ECS/FCS/ECTS v0.2의 legacy working label**
+- MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md → historical/recovered precursor; 현재 ICM·Non-disposability·Abundant Sovereignty와 대조
+- research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_* → OCP 저장소 archive/recovery source로 이동한 legacy pointer
+
+기계 버전상태: state/THEORY_VERSION_REGISTRY_v0_1.json, state/PATH_ALIAS_REGISTRY_v0_1.json.
+
 - **CANON**: 현재 정본 진입점. 반증 가능.
 - **KEEP**: 현재 살아남은 연구후보.
 - **MODIFY**: 핵심은 남지만 구조 수정 필요.
@@ -875,7 +894,10 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 2. theory 생성속도 > 독립 검증속도.
 3. A/B/C/D 장기 사회시스템 문서는 시뮬레이션 설계이지 실제 수치 시뮬 결과가 아님.
 4. research/INDEX_*가 최신 social_experiments를 완전히 따라가지 못함.
-5. 일부 KO/EN 짝 누락 및 plain+KO+EN 삼중경로가 탐색혼동을 만듦.
+5. 현재 확인된 KO/EN 직접 누락은 2개:
+   - experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+   - research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
+   그 외 plain+KO+EN 삼중경로·legacy pointer는 버전/alias registry로 구분.
 6. runtime/engine의 live heterogeneous evaluator 검증 부족.
 7. historical DB의 다수 사례가 아직 seed/unverified.
 8. RAW reservoir는 의도적으로 미완결이며 현재 ontology 밖 아이디어가 더 존재할 수 있음.
