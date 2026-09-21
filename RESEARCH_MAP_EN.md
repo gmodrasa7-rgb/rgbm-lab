@@ -31,7 +31,7 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md`
 - `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md` — UFER/UCP: unknown-frontier expansion reasoning and self-sealing unknown closure
 - `theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md` — bounded diagnostic separation of candidate-generation and evaluation failures
-- `theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md` — HAC/ETS candidate separating factual restraint from suppression of future/hypothesis generation
+- `theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md` — EOA/ECS/FCS/ECTS separating factuality gating from exploratory generation
 
 ### R2 — Falsification, experiments, and competing hypotheses
 - `research/`

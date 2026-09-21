@@ -48,7 +48,7 @@
         "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
         "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
         "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
-        "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md"
+        "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md"
       ]
     },
     {
@@ -212,5 +212,6 @@
   "foundational_logic_gap_registry": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json",
   "raw_discovery_reservoir": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
   "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
-  "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json"
+  "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
+  "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md"
 }

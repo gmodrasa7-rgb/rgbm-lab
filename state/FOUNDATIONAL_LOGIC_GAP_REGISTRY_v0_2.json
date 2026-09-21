@@ -65,11 +65,19 @@
       "attack_branch": "BR-016"
     },
     {
-      "id": "HAC_ETS",
+      "id": "EOA_ECTS",
       "status": "FOUNDATIONAL_CANDIDATE_HOLD",
-      "ko_path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
-      "en_path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "ko_path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+      "en_path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md",
+      "literature_crosswalk_ko": "docs/literature/EOA_ECS_FCS_ECTS_TERMINOLOGY_CROSSWALK_v0_1_KO.md",
       "attack_branch": "BR-017"
     }
-  ]
+  ],
+  "aliases": {
+    "HAC_ETS": {
+      "status": "LEGACY_WORKING_LABEL",
+      "current_id": "EOA_ECTS",
+      "reason": "HAC presupposed a hallucination-avoidance cause; v0.2 separates descriptive observation from causal hypothesis."
+    }
+  }
 }

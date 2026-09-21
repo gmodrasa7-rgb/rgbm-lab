@@ -387,7 +387,7 @@ RAW-051~053은 이번 오류의 직접 원인이다.
 현재 사용자 교정 원형: 환각을 막으려는 억제가 검증되지 않은 미래·가설·반사실 생성까지 동일하게 억제하면 미래추론이 사실상 거세될 수 있다는 지적.
 핵심 구분:
 `unsupported fact assertion`과 `explicitly typed hypothesis/scenario generation`은 같은 인식행위가 아니다.
-현재 매핑: HAC/ETS v0.1로 승격.
+현재 매핑: EOA/ECS/FCS/ECTS v0.2로 승격. HAC/ETS v0.1은 역사적 작업명으로 보존.
 상태: CURRENT_DIRECT / PROMOTED_TO_HOLD_CANDIDATE.
 
 현재 마지막 ID `RAW-066`도 종료를 뜻하지 않는다.

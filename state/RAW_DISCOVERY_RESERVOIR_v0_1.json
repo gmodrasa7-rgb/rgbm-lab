@@ -143,10 +143,11 @@
       "origin": "USER",
       "literalness": "CLOSE_PARAPHRASE",
       "raw_statement": "환각을 막으려는 억제가 미래·가설·반사실 후보 생성까지 동일하게 억제하면 미래추론을 절단할 수 있다는 사용자 교정.",
-      "current_mapping": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "current_mapping": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
       "classification_state": "DISTINCT_CAUSAL_MECHANISM",
       "privacy_class": "PUBLIC_RESEARCH_SAFE",
-      "unresolved_provenance": false
+      "unresolved_provenance": false,
+      "notes": "Original user correction preserved; HAC/ETS v0.1 retained as legacy formalization, v0.2 uses cause-neutral EOA/ECS plus causal-hypothesis FCS and ECTS."
     }
   ]
 }
