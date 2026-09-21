@@ -48,6 +48,7 @@ When indexes conflict, check the latest Korean Original 1 canon, version registr
 Orthogonal facets:
 F0 conceptual/theory; F1 evidence lifecycle; F2 research continuity/integrity/capital; F3 human–AI research role division; F4 runtime authority/security/node trust; F5 physical extension; F6 release/reproducibility/external impact; F7 generative slack; F8 temporal/longitudinal/generational/successor; F9 contribution/provenance/contributor continuity; F10 error genesis/validation semantics/regression repair; F11 automation/compute/task reserve capacity.
 F12 ontology ablation/minimum core; F13 language/translation semantic integrity; F14 measurement intervention/report order/behavior-self-report separation; F15 common-mode/correlated failure/effective diversity.
+F16 research collaboration/contribution/scientific-disagreement/enforcement boundary.
 
 Multiple facet membership is expected and is not duplicate storage.
 
