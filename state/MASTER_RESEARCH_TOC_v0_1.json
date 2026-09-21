@@ -47,7 +47,10 @@
         "state/ICM_METRIC_SCHEMA_v0_1.json",
         "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md",
         "experiments/042_icm_integrated_stress/",
-        "research/total_icm_capacity/"
+        "research/total_icm_capacity/",
+        "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
+        "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+        "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md"
       ]
     },
     {
@@ -60,7 +63,15 @@
         "experiments/036_open_world_absence_false/",
         "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
         "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-        "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md"
+        "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+        "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+        "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
+        "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
+        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+        "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+        "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+        "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
+        "state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json"
       ]
     },
     {
@@ -71,7 +82,10 @@
         "experiments/026_structured_disagreement_information_gain/",
         "experiments/037_adaptive_information_reserve/",
         "experiments/039_agency_ablated_correction/",
-        "experiments/040_failure_domain_ablation/"
+        "experiments/040_failure_domain_ablation/",
+        "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+        "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+        "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md"
       ]
     },
     {
@@ -82,7 +96,9 @@
         "experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md",
         "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
         "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
-        "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md"
+        "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+        "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md"
       ]
     },
     {
@@ -104,7 +120,9 @@
         "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
         "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
         "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
-        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md"
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+        "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+        "experiments/038_cross_agent_impact_propagation/"
       ]
     },
     {
@@ -116,7 +134,12 @@
         "experiments/039_local_fitness_selection_trap/",
         "experiments/043_recursive_extractive_future_dynamics/",
         "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
-        "state/ELC_CASE_REGISTRY_v0_2.json"
+        "state/ELC_CASE_REGISTRY_v0_2.json",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+        "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
+        "state/ELC_MEASUREMENT_VECTOR_v0_1.json",
+        "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+        "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
       ]
     },
     {
