@@ -17,11 +17,12 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "blobs": 971,
+    "tree_sha": "73a6494b84af6aadfa8cb76cc2910dcf9d9fb17a",
+    "blobs": 974,
     "shard_counts": {
       "1": 254,
       "2": 234,
-      "3": 220,
+      "3": 223,
       "4": 117,
       "5": 146
     }
