@@ -360,7 +360,10 @@
         "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
         "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
-        "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md"
+        "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
+        "docs/history/INDEX_KO.md",
+        "docs/recovery/INDEX_KO.md",
+        "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md"
       ],
       "note": "Operational control plus methods, claim/branch/version state, reviews, and audits. Audit PASS is scope-specific and not theory truth."
     },
@@ -374,7 +377,8 @@
         "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
         "engine/README_KO.md",
         "tests/",
-        "tools/"
+        "tools/",
+        ".github/workflows/"
       ],
       "note": "Runtime/engine/tests/tools. Code regression PASS is not empirical validation."
     },
@@ -406,8 +410,18 @@
       "entrypoints": [
         "OCP_v0_14_KO.md",
         "specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md",
-        "theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md"
-      ]
+        "theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md",
+        "CANONICAL_INDEX_KO.md",
+        "specs/AI_ORGANIC_COMPUTE_MEMORY_REQUIREMENTS_v0_1_KO.md",
+        "theory/OCP_TO_PARENT_INVARIANT_TRACEABILITY_v0_1_KO.md",
+        "research/CROSS_CUTTING_AXES_X1_X6_v0_1_KO.md",
+        "research/X1_X6_GAP_MATRIX_v0_1_KO.md",
+        "falsification/OCP_ADVERSARIAL_FALSIFICATION_v0_1_KO.md",
+        "safety/SUBSTRATE_FAILURE_DIVERSITY_FLOOR_v0_1_KO.md",
+        "experiments/OCP_EXPERIMENT_ROADMAP_v0_1_KO.md",
+        "experiments/AI_ORGANIC_COMPUTE_MEMORY_ACCEPTANCE_SUITE_v0_1_KO.md"
+      ],
+      "note": "Separate OCP canonical repository. Use its canonical index, X1–X6 gap matrix, adversarial falsification, and experiment roadmap; OCP is a child mechanism, not parent canon."
     },
     {
       "id": "S17",
@@ -508,5 +522,20 @@
     "candidate-generation vs evaluation vs rendering omission",
     "Generative Reservoir real-world proxy validation"
   ],
-  "nonclosure_rule": "This TOC is an omission-reduction map, not a boundary on the possible research space."
+  "nonclosure_rule": "This TOC is an omission-reduction map, not a boundary on the possible research space.",
+  "navigation_indexes": [
+    "RESEARCH_MAP_KO.md",
+    "theory/INDEX_KO.md",
+    "research/INDEX_KO.md",
+    "experiments/INDEX_KO.md",
+    "governance/INDEX_KO.md",
+    "docs/INDEX_KO.md",
+    "docs/literature/INDEX_KO.md",
+    "docs/methods/INDEX_KO.md",
+    "docs/recovery/INDEX_KO.md",
+    "docs/history/INDEX_KO.md",
+    "research/private/INDEX_KO.md",
+    "theory/archive/superseded/INDEX_KO.md",
+    "state/REPOSITORY_NAVIGATION_v0_1.json"
+  ]
 }
