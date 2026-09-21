@@ -15,6 +15,7 @@ v0.9 is the current entry canon. v0.1-v0.8 are historical/provenance.
 
 - `UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md` — living core for the unknown paradox, voluntary prosperity, generative slack, and future-emergence space
 - `UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md` — UFER/UCP proposed terminology and operational definitions, core theory candidate on HOLD
+- `HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md` — HAC/ETS core candidate separating factual restraint from hypothesis-generation suppression
 - `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 - `ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
 - `LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`

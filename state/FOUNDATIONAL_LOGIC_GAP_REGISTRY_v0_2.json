@@ -63,6 +63,13 @@
       "status": "FOUNDATIONAL_CANDIDATE_HOLD",
       "ko_path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
       "attack_branch": "BR-016"
+    },
+    {
+      "id": "HAC_ETS",
+      "status": "FOUNDATIONAL_CANDIDATE_HOLD",
+      "ko_path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "en_path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "attack_branch": "BR-017"
     }
   ]
 }

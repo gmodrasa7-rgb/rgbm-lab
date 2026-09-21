@@ -14,3 +14,5 @@ Q6 Bounded Search / Action — jointly measure premature closure loss and analys
 Q7 Raw vs Formalized — measure translation loss and predictive gain from formalization.
 
 Promotion requires support and countercases, a competing hypothesis, preregistered MODIFY/KILL conditions, non-duplication, and decision-relevant discriminating power.
+
+Q8 HAC / ETS Type-Aware Reasoning — compare universal abstention with type-aware generation across factual, causal, future-scenario, counterfactual, failure-mode, and option-discovery tasks; measure factual errors, unsupported factual assertions, valid novel candidates, counterexamples, assumption labeling, noise, and delay.

@@ -114,9 +114,10 @@
     "RAW-062",
     "RAW-063",
     "RAW-064",
-    "RAW-065"
+    "RAW-065",
+    "RAW-066"
   ],
-  "next_id": "RAW-066",
+  "next_id": "RAW-067",
   "source_doc_ko": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
   "source_doc_en": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_EN.md",
   "coverage_notes": [
@@ -133,5 +134,19 @@
   ],
   "entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
   "logical_validity_audit": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
-  "active_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md"
+  "active_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+  "structured_new_entries": [
+    {
+      "raw_id": "RAW-066",
+      "source_grade": "S0_CURRENT_DIRECT",
+      "source_window_or_locator": "current conversation 2026-09-21",
+      "origin": "USER",
+      "literalness": "CLOSE_PARAPHRASE",
+      "raw_statement": "환각을 막으려는 억제가 미래·가설·반사실 후보 생성까지 동일하게 억제하면 미래추론을 절단할 수 있다는 사용자 교정.",
+      "current_mapping": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "classification_state": "DISTINCT_CAUSAL_MECHANISM",
+      "privacy_class": "PUBLIC_RESEARCH_SAFE",
+      "unresolved_provenance": false
+    }
+  ]
 }

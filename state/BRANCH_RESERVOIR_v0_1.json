@@ -101,6 +101,12 @@
       "status": "META-CHALLENGE",
       "prompt": "Filter-aware epistemic autonomy can create overload, privacy/security leakage, distrust of useful filters, or adversarial manipulation. Find conditions where opacity or trusted filtering improves outcomes without meaningful capture.",
       "resurrection_condition": "Any FAEA, provenance, retrieval, filter-awareness or alternative-source rule."
+    },
+    {
+      "id": "BR-017",
+      "status": "META-CHALLENGE",
+      "prompt": "HAC/ETS may become a license for unbounded speculation or label-laundering: a model can tag weak guesses as 'hypothesis' or 'scenario' while users still treat them as factual, increasing hallucination, noise, delay, or unsafe planning. Find conditions where strict abstention outperforms type-aware generation and where type labels fail to preserve factuality.",
+      "resurrection_condition": "Any HAC/ETS, hypothesis-generation, counterfactual, scenario, forecast, anti-hallucination, or epistemic-type proposal."
     }
   ]
 }

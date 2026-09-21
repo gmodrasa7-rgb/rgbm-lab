@@ -84,6 +84,14 @@
       "logical_audit_ko": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
       "logical_audit_en": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md",
       "status": "HOLD_KEEP_WITH_QUALIFICATION"
+    },
+    "hallucination_aversion_closure": {
+      "ko": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "en": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "status": "HOLD_HIGH_VALUE_FALSIFIABLE_CANDIDATE",
+      "linked_ufer": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+      "linked_cscod": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "attack_branch": "BR-017"
     }
   },
   "superseded_policy": {

@@ -35,3 +35,8 @@ RAW 아이디어와 FORMALIZED 버전을 독립 평가해 formalization이 제�
 - 무엇이 나오면 MODIFY/KILL인지 사전 정의.
 - 기존 테스트와 중복되지 않음.
 - 테스트 결과가 실제 주장 경계를 바꿀 수 있음.
+
+## Q8 — HAC / ETS Type-Aware Reasoning
+Universal Abstention과 Type-Aware 추론을 matched budget에서 비교한다.
+과제: 현재 사실 / 원인추론 / 미래시나리오 / 반사실 / 새 위험모드 / forced-choice 밖 대안.
+관찰: factual error, unsupported factual assertion, valid novel candidate, 반례, assumption labeling, noise, delay.

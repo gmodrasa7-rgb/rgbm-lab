@@ -38,6 +38,7 @@ R0를 실제 측정·반증 가능한 변수로 바꾼다.
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
 - `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md` — UFER/UCP: 미지경계 확장추론과 자기봉쇄 실패모드
 - `theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md` — 후보집합 생성오류를 평가오류와 분리하는 bounded diagnostic 후보
+- `theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md` — 사실성 억제의 가설·미래추론 전이를 탐지하는 HAC/ETS 후보
 
 여기서 용어를 정의하지 않고 하위 실험에서 임의로 재정의하면 안 된다.
 
