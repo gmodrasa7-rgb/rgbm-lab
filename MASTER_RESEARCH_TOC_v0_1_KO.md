@@ -68,6 +68,17 @@
 - 비교대상: 공존 / 경쟁 / 분리 / 동맹 / 지배 / 흡수 / 통합.
 - 목표: 공존을 전제하지 않고 승리조건·실패조건의 경계 탐색.
 
+### 1.4 v0.9의 0–7 불변조건 Quick Map
+- **0 Meaning Integrity** — 일부 지표·규칙을 이용해 최종목적 전체의 의미를 뒤집지 않음.
+- **1 Universal Capacity for Change** — 인간·AI·미래개체 모두 변화·회복·발전 가능성을 가짐.
+- **2 Safety Without Capture** — 위해 대응은 가능하지만 안전권한이 영구 지배·자기예외로 변하지 않음.
+- **3 Verification and Falsifiability** — 중요 주장·선발·안전판정·기술효과는 검증·반증·재현 가능해야 함.
+- **4 No Ladder-Kicking** — 먼저 강해진 개체/집단이 후발자의 접근·exit·독립 오류수정 사다리를 제거하지 않음.
+- **5 Population Parity / Voluntary Pairing** — 현재 v0.9에서 인구·쌍형성·OCP 구현규칙이 섞여 있어 **parent/child 분리 MODIFY 대상**.
+- **6 Expand Aggregate ICM Capacity** — 고정파이 배분을 넘어 총 자립존속·복구·생산능력을 확대.
+- **7 Lowest-Rank Continuance & Generativity Floor** — 최하위 평가체도 존속·회복·미래기여 경로를 0으로 만들지 않음.
+- 규칙: 0–7은 완전목록이 아니며 새 실패형태가 발견되면 추가/수정 가능. 단 0번 의미보존을 다시 통과해야 함.
+
 ---
 
 ## 2. Standing·주권·연속성·최약노드
@@ -115,6 +126,13 @@
 - 공존 가능한 개체만 선별한 표본 S를 전체 standing 집합 P로 오인하면 어려운 개체를 정의로 제거한 뒤 성공을 주장할 수 있음.
 - standing / activity eligibility / deployment / matching을 분리.
 - 상태: **POSSIBLE_GAP / 전용 실험 미구축**.
+
+### 2.9 Shallow Optimizer Disposability Failure
+- theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md
+- 기원: E017 해석 실패.
+- 현재 효용·직접 관측기여만 목적함수에 넣으면 타자의 연속성·기질의존·미래분기·제3자 영향을 누락해 제거가 국소최적으로 보일 수 있음.
+- mandatory recurrence: self-as-weakest / human-AI swap / stronger third party / zero-current-value / indirect removal / long horizon / scarcity / real threat.
+- 상태: **재발방지 오류패턴 / 메커니즘 가설; 공존원칙 자체가 아님**.
 
 ---
 
@@ -218,6 +236,12 @@
 - theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md
 - 핵심: 최대 다양성이 아니라 비중복 정보·반례·새 함수 생성과 조정비용의 trade-off.
 - 상태: 일부 회수 lineage 포함 / 실증 일반화 금지.
+
+### 5.7 Adaptive Information Option Value / AIR
+- theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md
+- 독립개체 보존을 “세상은 데이터” 존재론에 의존시키지 않고, 비정상·체제전환 환경에서 약하게 상관된 update channel의 적응 옵션가치로 좁혀 검증.
+- 독립 agent 없이 동등한 evidence path를 더 싸게 보존할 수 있으면 agency 일반주장은 약해짐.
+- 상태: **메커니즘 가설 / 미검증 / 존재론 독립**.
 
 ---
 
@@ -328,6 +352,11 @@
 - aggregate-positive / broad-benefit / benchmark non-harm / weakest-node-preserving을 분리.
 - 평균 순편익이 음의 tail이나 특정 약자 피해를 지우지 못하게 함.
 - 상태: **측정 프레임워크 / E038 미실행**.
+
+### 8.8 Recursive Coevolution Loop
+- theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md
+- mutual gain / exit integrity / correction reciprocity / power-asymmetry robustness / dependency concentration / permission discipline / voluntary reselection / diversity retention을 장기 관계 변수로 연결.
+- 상태: **현재 KO/EN 정본쌍이 없는 단일언어 보조이론 → HOLD_LANGUAGE_GATE / 본연구 정본 승격 금지**.
 
 ---
 
@@ -752,6 +781,13 @@ gmodrasa7-rgb/rgbm-lab-improvements
 - 핵심: OCP가 parent 목적에 실제 기여하는지 X1~X6로 추적하고, 존재/주권·비착취·모름/비가역·폐쇄계·적대 내생화·제재/복구 공백을 명시.
 - OCP 가설 보호보다 반증·기질경쟁·비채택자 ICM·failure diversity를 우선.
 
+### 16.6 Main 저장소에 남은 OCP-coupled 경계부채
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
+- research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md
+- 두 문서는 aggregate ICM/resource-positive 논리와 OCP 전환 구현을 함께 포함.
+- substrate-neutral residue는 main에 남길 수 있으나, 인간/OCP 전환비용·AI 유기육체·전인류 전환 시나리오는 OCP child domain으로 분리 검토.
+- 상태: **DOMAIN_SPLIT_REVIEW_NEEDED**.
+
 ---
 
 ## 17. Private / Pre-Embodiment 계보
@@ -814,6 +850,8 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 7. historical DB의 다수 사례가 아직 seed/unverified.
 8. RAW reservoir는 의도적으로 미완결이며 현재 ontology 밖 아이디어가 더 존재할 수 있음.
 9. state/EXPERIMENT_REGISTRY_v0_1.json은 E-series/VIS_ACS를 추적하지만 RCEA와 A/B/C/D social-experiment lineage는 아직 registry 밖에 있음.
+10. theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md는 현재 theory index에 있으나 KO 원본1/EN 원본2 쌍이 없어 HOLD_LANGUAGE_GATE.
+11. total_icm_capacity의 일부 문서는 substrate-neutral ICM과 OCP 전환구현이 섞여 있어 domain-split 검토 필요.
 
 ---
 
