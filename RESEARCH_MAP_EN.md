@@ -104,3 +104,13 @@ Prefer current semantic version; preserve older versions as provenance. Do not m
 Machine-readable navigation: `state/REPOSITORY_NAVIGATION_v0_1.json`.
 
 Physical moves/deletions require reference checks, a verified newer canon, preserved provenance, intact KO/EN pairs, and no broken code/test paths.
+
+## Additional foundational candidates — 2026-09-21 gap audit
+
+- `theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md`
+- `theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md`
+- `theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md`
+- `theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md`
+- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_EN.md`
+
+All remain HOLD and each has a dedicated adversarial branch BR-008~011.
