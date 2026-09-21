@@ -63,6 +63,7 @@
 | O Dissent–Harm Identification | safety/measurement | PARTIAL constitutional | PARTIAL | code screen / no benchmark | HOLD | necessity review는 있으나 일반 dissent-vs-harm 식별실험 없음 |
 | P Social Choice / Preference Aggregation | integration/measurement | PARTIAL | NO | NO | prior art only | 공동결정 rule·전략조작·Sybil 결합 미정 |
 | Q Entity Individuation / Copy-Fork-Merge Accounting | identification | PARTIAL | NO | NO | HOLD | standing/population/resource 단위 미정 |
+| R Effective Power Topology | measurement | PARTIAL | NO | PARTIAL E008 | HOLD | rank/power/capture 공통 vector 없음 |
 
 ## 가장 위험한 "겉보기 완성" 오류
 
