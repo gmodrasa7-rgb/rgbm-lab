@@ -59,6 +59,24 @@ Check each file and its linked experiment/review/audit for status and evidence l
 - `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md` — identify candidate-generation suppression and forced-menu closure
 - `FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md` — awareness and cross-checking of memory/retrieval/filter limits
 
+## S06 — Version-lineage cleanup
+
+Rule: **the current family entrypoint controls status.** Historical `CORE/HOLD` language inside an older body does not override the current disposition.
+
+| Family | Current entrypoint | Legacy handling |
+|---|---|---|
+| Final Purpose | v0.9 | v0.1–v0.6 compatibility pointers + archived bodies; v0.7–v0.8 historical bodies |
+| Open-World Objective Capture | v0.2 | v0.1 pointer + archived body |
+| Candidate-Set Closure | v0.2 | v0.1 historical body |
+| Dominance Successor | v0.3 | v0.1–v0.2 historical bodies |
+| ELC/GSC | v0.3 | v0.1–v0.2 historical bodies |
+| RECA | v0.2 | v0.1 historical body |
+| UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
+
+S06 corrected a concrete stale-pointer error: Final Purpose v0.1–v0.6 compatibility pointers still targeted v0.7 and now target **v0.9**. Historical root bodies now carry visible SUPERSEDED notices.
+
+Historical/superseded does not mean false. It means not-current; unmatched ideas may be re-reviewed through the branch lifecycle.
+
 ## T3 — Recovered and historical material
 
 Examples:
@@ -81,7 +99,7 @@ Bodies explicitly superseded by later versions are preserved under:
 Machine-readable version state:
 - `../state/THEORY_VERSION_REGISTRY_v0_1.json`
 
-Legacy paths remain compatibility pointers only.
+Legacy paths may be compatibility pointers or explicitly marked SUPERSEDED historical bodies. The table above and machine registry determine the current entrypoint.
 
 ## Version selection
 
