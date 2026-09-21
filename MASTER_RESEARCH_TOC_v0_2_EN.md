@@ -72,8 +72,9 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Captured repository tree: **976 blobs**
-- Five shards: **254 / 234 / 225 / 117 / 146**
+- Last snapshot synchronized through structural inventory/queue: **976 blobs = 254 / 234 / 225 / 117 / 146**
+- Current tree directly observed at PASS 4 close: **980 blobs = 254 / 234 / 229 / 117 / 146**
+- The four-path delta is from corrected PASS 3/4 audit files; inventory, semantic queue, and Part 3 path synchronization are deferred to the PASS 5 reverse audit.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.1 is also a 944-artifact baseline and requires semantic revalidation before promotion.
 
