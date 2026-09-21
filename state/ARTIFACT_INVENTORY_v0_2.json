@@ -2,18 +2,19 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "tree_sha": "73a6494b84af6aadfa8cb76cc2910dcf9d9fb17a",
-  "status": "ACTIVE_CURRENT_TREE_STRUCTURAL_INVENTORY",
-  "purpose": "Current-tree structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
+  "path_snapshot_tree_sha": "5c78bad742975bc2e072a5ffcea66f71c13fdb28",
+  "path_snapshot_note": "Tree SHA is the pre-state-write snapshot. Updating this state file changes HEAD/tree content but not the covered path set.",
+  "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
+  "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 974,
+    "blobs": 976,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 50,
+      "audits": 52,
       "docs": 146,
       "edge_cases": 9,
       "engine": 28,
@@ -32,20 +33,21 @@
     "by_shard": {
       "1": 254,
       "2": 234,
-      "3": 223,
+      "3": 225,
       "4": 117,
       "5": 146
     },
     "by_language_suffix": {
       "UNSUFFIXED": 470,
-      "EN": 251,
-      "KO": 253
+      "EN": 252,
+      "KO": 254
     }
   },
   "warnings": [
     "master_toc_v0_1_direct_ref=false is not a semantic omission verdict",
     "semantic mapping from v0.1 must be revalidated against current files",
-    "inventory completion is closed-world only for this captured repository tree"
+    "inventory completion is closed-world only for this captured path set",
+    "self-referential state writes change tree SHA; use path count/set for this snapshot"
   ],
   "entries": [
     {
@@ -358,8 +360,8 @@
     },
     {
       "path": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
-      "sha": "3c3fb766a539e262d478ea50d48284fc42210f0f",
-      "size": 8199,
+      "sha": "6fb4d7f4223c0277f3819ff419fde02bebde9f43",
+      "size": 9122,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -372,8 +374,8 @@
     },
     {
       "path": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
-      "sha": "74835a2efaa0f72628cb2296dc5d98b2470475d6",
-      "size": 9753,
+      "sha": "50d70c2df5369da9804f53b4c69e4da4489e5bde",
+      "size": 10761,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -414,8 +416,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
-      "sha": "dba09b637e5098c2dbbdd5a89ae179861c9c43fd",
-      "size": 1921,
+      "sha": "0e5c6dbed0084b89530139eed59e254c8469f25a",
+      "size": 5247,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -428,8 +430,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
-      "sha": "ddc65ce7b7541cdea0522dc3832f90dcc6d66da1",
-      "size": 2684,
+      "sha": "7fe5631c74d841f842cecc258a34eaa15c8a9e8e",
+      "size": 5971,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -540,8 +542,8 @@
     },
     {
       "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md",
-      "sha": "fd60bff879fde941435c265a0c4f3d199e3a5617",
-      "size": 3565,
+      "sha": "0de1c747200649a9c4c2a5502edf41d9fd90463f",
+      "size": 4465,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -554,8 +556,8 @@
     },
     {
       "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
-      "sha": "7aebb6ce2df6893346d7e9d7670adc98e35c7bcc",
-      "size": 8008,
+      "sha": "4723880f6029d91e1ecd29030f981fa5fbc07e1d",
+      "size": 8880,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -568,7 +570,7 @@
     },
     {
       "path": "RESEARCH_MAP_EN.md",
-      "sha": "0c99c7c0f5136b1c9b2d0415b94e4b687b4e6f0b",
+      "sha": "8be15cde11ab3085317ec180ed548530dc7803c9",
       "size": 8033,
       "top_level": "ROOT",
       "extension": ".md",
@@ -582,8 +584,8 @@
     },
     {
       "path": "RESEARCH_MAP_KO.md",
-      "sha": "d9d09c774274d80b2b02f8bc452db88870e69393",
-      "size": 10456,
+      "sha": "e4407c4870f1d8c8e57c52ee37e1e0c106712fa8",
+      "size": 10959,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -791,9 +793,37 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_EN.md",
+      "sha": "ffc51db5fe521c4250e7817b47c395fa5b8ffeea",
+      "size": 3144,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "audits/MASTER_TOC_5_PASS_RECOVERY_PASS2_2026-09-21_KO.md",
+      "sha": "d96c0601f3f38a7a1f6a4069292684449fd67acc",
+      "size": 4418,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_EN.md",
-      "sha": "d46864a0326b2e9a8428b05ce7e46c058b433a5d",
-      "size": 1875,
+      "sha": "a0427f8af015e7a4ed753dfbea0e90d2321a2424",
+      "size": 5722,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "EN",
@@ -806,8 +836,8 @@
     },
     {
       "path": "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md",
-      "sha": "9c56d584f09ff8624e677926c4218770f36a4af4",
-      "size": 1925,
+      "sha": "d70a33967f88fd068ea7e0d0b095f0c45b365133",
+      "size": 6522,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -2248,8 +2278,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md",
-      "sha": "726fa5e45d2577d9e9caa17852d74db8fc45300e",
-      "size": 17346,
+      "sha": "2edbcc1b0520f096c33efc327cac362203abc2d5",
+      "size": 17344,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -2262,8 +2292,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md",
-      "sha": "d3ae84fe90292a0085b228a9b5a4e8fc1a72ae0c",
-      "size": 17364,
+      "sha": "9fdf86d234b886fb9851b1777b436e7ac7b8bb73",
+      "size": 17362,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -2304,8 +2334,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_EN.md",
-      "sha": "d4790f3429ae932aa62b0e15a887039f71bba7a8",
-      "size": 16670,
+      "sha": "827faba82f6c5be4f1918b163ad65b49c76314af",
+      "size": 16930,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -2318,8 +2348,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md",
-      "sha": "c73f383fdf46601b711e3425189b7a8a17aa5e15",
-      "size": 16684,
+      "sha": "3166f4f5c9f479a18b2e7b955d5db87f6672399f",
+      "size": 16944,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -10200,8 +10230,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "d3ac246ff5e90434bef1295c6977c73e5115547e",
-      "size": 485083,
+      "sha": "2d9eadb95259567fbee21de0f839be0413c22f19",
+      "size": 486602,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10494,8 +10524,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "b48556939ed0b6ab5044126447936e4aae065f6b",
-      "size": 2288,
+      "sha": "a5802738af7aac4ad79e77f76a508c4bbb555885",
+      "size": 3007,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10676,8 +10706,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "cc231f70ace6cb461d74fde663e45a2f6f80b7e0",
-      "size": 65617,
+      "sha": "95911daa39db7589047ba86806096023d41395d2",
+      "size": 65826,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
