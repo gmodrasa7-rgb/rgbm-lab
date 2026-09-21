@@ -696,6 +696,11 @@ BR-001→§3; BR-002→§16; BR-003→§1; BR-004→GAP-I; BR-005→§4/GAP-D; B
 
 Decision: **18/18 COVERED**. Coverage means the challenge will be resurfaced, not that it has been resolved.
 
+### 13.11 Foundational Logic Gap Registry coverage
+PRC→§6/GAP-J; PFSB→§8; PSRCI→§7/GAP-B; GSCS→§7/GAP-H/N; UAA→§8/GAP-E boundary; SGRAS→§2/GAP-H/N; NCRR→§8; CSCOD→§4/GAP-D; FAEA→§4/GAP-L merged boundary; EOA_ECTS→§4/GAP-D.
+
+Decision: **10/10 COVERED**. FOUNDATIONAL_CANDIDATE_HOLD is not truth or novelty approval.
+
 ---
 
 ## 14. Runtime / Engine — connecting research logic to actual reasoning
@@ -847,7 +852,17 @@ shared pure-organic platform; gradual Theseus conversion; cognition/memory/auton
 - Track whether OCP actually advances parent objectives across X1–X6: existence/sovereignty, non-extraction, unknown/irreversibility, closure/singleton risk, adversary endogenesis, sanctions/recovery.
 - Prioritize falsification, substrate competition, non-adopter ICM, and failure diversity over protecting the OCP hypothesis.
 
-### 16.6 OCP-coupled boundary debt remaining in the main repository
+### 16.6 OCP X1–X6 → parent-research coverage
+- X1 existence/sovereignty/future possibility → §2/§3/GAP-H
+- X2 non-extraction/non-capture → §8/§9/GAP-N
+- X3 unknowns/irreversibility/local propagation → §4/E033/GAP-D
+- X4 apex/closed-system/isolation → §5/§6/§9/GAP-F/G
+- X5 adversary endogenesis → **GAP-K**
+- X6 sanction/recovery/re-entry legitimacy → **GAP-C/J/O**
+
+Decision: **6/6 COVERED**; X5 remains especially weak in direct main claims/experiments.
+
+### 16.7 OCP-coupled boundary debt remaining in the main repository
 - research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
 - research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md
 - These mix substrate-neutral aggregate-ICM/resource-positive logic with OCP transition implementation.
