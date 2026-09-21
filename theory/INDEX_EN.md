@@ -14,7 +14,7 @@ v0.9 is the current entry canon. v0.1-v0.8 are historical/provenance.
 ## T1 — Current core theory and operational definitions
 
 - `UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md` — living core for the unknown paradox, voluntary prosperity, generative slack, and future-emergence space
-- `UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md` — UFER/UCP proposed terminology and operational definitions, core theory candidate on HOLD
+- `UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md` — UFER/UCP proposed terminology and operational definitions, core theory candidate on HOLD
 - `SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 - `ICM_OPERATIONAL_DEFINITION_v0_1_EN.md`
 - `LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md`
