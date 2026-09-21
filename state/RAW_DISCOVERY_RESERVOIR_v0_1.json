@@ -32,7 +32,8 @@
     "metric gaming/cumulative burden",
     "collective-agent/minority exit",
     "commons/environment/restoration",
-    "candidate-generation suppression and rendering omission"
+    "candidate-generation suppression and rendering omission",
+    "pre-2026 historical pass: 2023-2025 non-research and early AI/coexistence conversations"
   ],
   "unresolved_coverage": [
     "literal byte-for-byte audit of every historical chat",
@@ -105,5 +106,12 @@
   ],
   "next_id": "RAW-061",
   "source_doc_ko": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
-  "source_doc_en": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_EN.md"
+  "source_doc_en": "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_EN.md",
+  "coverage_notes": [
+    {
+      "pass": "2023-2025",
+      "result": "no distinct new mechanism in this pass; early autonomy/dignity/curiosity/role-network/correct-before-delete ideas mapped to existing raw entries",
+      "closure_claim": false
+    }
+  ]
 }
