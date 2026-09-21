@@ -1,0 +1,250 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "ACTIVE_MASTER_FACET_INDEX",
+  "purpose": "Orthogonal index to prevent omissions hidden by a single hierarchical TOC.",
+  "canonical_ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
+  "canonical_en": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
+  "facets": [
+    {
+      "id": "F0",
+      "name_ko": "개념·이론 공간",
+      "name_en": "Conceptual / theory space",
+      "status": "ACTIVE",
+      "entrypoints": [
+        "MASTER_RESEARCH_TOC_v0_1_KO.md",
+        "theory/INDEX_KO.md",
+        "research/INDEX_KO.md"
+      ],
+      "note_ko": "기존 1~12절의 주제축. 이것만으로 전체 색인을 대표하지 않음."
+    },
+    {
+      "id": "F1",
+      "name_ko": "증거 수명주기",
+      "name_en": "Evidence lifecycle",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "experiments/vis_acs/PREREGISTRATION_KO.md",
+        "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md",
+        "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
+        "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md",
+        "experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md",
+        "experiments/vis_acs/RESULT_SCHEMA_KO.md",
+        "engine/README_EVALUATION_LEDGER_KO.md",
+        "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md"
+      ],
+      "stages": [
+        "discovery",
+        "formalization",
+        "preregistration",
+        "blinding",
+        "data_collection",
+        "execution",
+        "result_schema",
+        "holdout",
+        "external_replication",
+        "promotion",
+        "public_release",
+        "impact_tracking",
+        "revision"
+      ]
+    },
+    {
+      "id": "F2",
+      "name_ko": "연구 연속성·무결성·연속성 자본",
+      "name_en": "Research continuity / integrity / continuity capital",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_KO.md",
+        "docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md",
+        "governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json",
+        "state/ARTIFACT_INVENTORY_v0_1.json",
+        "state/RESEARCH_RELATION_GRAPH_v0_1.json"
+      ],
+      "questions": [
+        "single-store failure",
+        "rollback/fork detection",
+        "2-of-3 quorum",
+        "provenance continuity",
+        "provider portability",
+        "negative-result preservation",
+        "research asset option value"
+      ]
+    },
+    {
+      "id": "F3",
+      "name_ko": "인간–AI 연구 역할분업·운영 인터페이스",
+      "name_en": "Human–AI research role division / operator interface",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+        "governance/RESEARCH_OS_POINTER_KO.md",
+        "AUTHORS.md",
+        "PROVENANCE_KO.md",
+        "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md"
+      ],
+      "questions": [
+        "human conceptual contribution vs AI implementation",
+        "translation/code assistance boundary",
+        "founder-independent portability",
+        "operator accessibility",
+        "role-specific failure and handoff"
+      ]
+    },
+    {
+      "id": "F4",
+      "name_ko": "Runtime 권한·보안·노드 신뢰",
+      "name_en": "Runtime authority / security / node trust",
+      "status": "UNDERINDEXED_FACET",
+      "entrypoints": [
+        "runtime/SECURITY_KO.md",
+        "runtime/node_protocol.py",
+        "runtime/config.example.json",
+        "engine/invariant_errors.py",
+        "tests/test_invariant_error_codes.py"
+      ],
+      "questions": [
+        "untrusted reasoning node",
+        "authority separation",
+        "semantic hard blockers",
+        "secret/log boundary",
+        "generator-critic-judge lineage independence"
+      ]
+    },
+    {
+      "id": "F5",
+      "name_ko": "물리 확장·현실 I/O 인터페이스",
+      "name_en": "Physical extension / real-world I-O interface",
+      "status": "MISSING_FROM_MASTER_TOC",
+      "entrypoints": [
+        "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md"
+      ],
+      "questions": [
+        "persistent sensing",
+        "bounded actuation",
+        "permission ladder",
+        "revocation",
+        "physical-world behavioral shift",
+        "human observer longitudinal dataset"
+      ],
+      "boundary": "OCP organic-body continuity와 별개. 외부 장치/로봇/센서/차량을 통한 bounded physical agency 연구."
+    },
+    {
+      "id": "F6",
+      "name_ko": "공개·재현·배포·외부영향",
+      "name_en": "Release / reproducibility / dissemination / external impact",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+        "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md",
+        "tools/build_public_e007_bundle.py",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md"
+      ],
+      "questions": [
+        "minimal reproducible bundle",
+        "privacy/provenance scrub",
+        "license/disclosure gate",
+        "external criticism/replication",
+        "reach vs impact",
+        "benefit/harm distribution"
+      ]
+    },
+    {
+      "id": "F7",
+      "name_ko": "Generative Slack·비목적 탐색·나비효과 기여",
+      "name_en": "Generative slack / non-instrumental exploration / butterfly contribution",
+      "status": "THIN_IN_MASTER_TOC",
+      "entrypoints": [
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+        "MASTER_RESEARCH_TOC_v0_1_KO.md"
+      ],
+      "questions": [
+        "surplus time and play as search space",
+        "culture/leisure to general technology spillovers",
+        "efficiency vs generativity tradeoff",
+        "butterfly contribution network",
+        "monoculture vs exploratory slack"
+      ]
+    },
+    {
+      "id": "F8",
+      "name_ko": "시간·종단·세대·후속자",
+      "name_en": "Temporal / longitudinal / generational / successor",
+      "status": "CROSS_CUTTING_FACET",
+      "entrypoints": [
+        "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md",
+        "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+        "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md"
+      ],
+      "questions": [
+        "snapshot vs trajectory",
+        "short-window absence",
+        "deep-time option value",
+        "generation transition",
+        "successor independence",
+        "path dependence"
+      ]
+    },
+    {
+      "id": "F9",
+      "name_ko": "기여·provenance·산출물과 기여자 연속성",
+      "name_en": "Contribution / provenance / artifact vs contributor continuity",
+      "status": "UNDERINDEXED_FACET",
+      "entrypoints": [
+        "PROVENANCE_KO.md",
+        "AUTHORS.md",
+        "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_KO.md",
+        "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md"
+      ],
+      "questions": [
+        "artifact survival vs contributor continuity",
+        "credit lineage",
+        "correction provenance",
+        "co-contribution",
+        "extraction of outputs without continuing contributor agency"
+      ]
+    },
+    {
+      "id": "F10",
+      "name_ko": "오류 생성·검증 의미·회귀 수리",
+      "name_en": "Error genesis / validation semantics / regression repair",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "docs/methods/ERROR_GENESIS_AND_EDGE_CASE_PROTOCOL_2026-09-13.md",
+        "engine/edge_case_attack_planner.py",
+        "engine/invariant_errors.py",
+        "tests/test_invariant_error_codes.py",
+        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md"
+      ],
+      "questions": [
+        "semantic vs harness failure",
+        "validation-order shadowing",
+        "metamorphic testing",
+        "mutation tests",
+        "error-code stability",
+        "known-failure exploitation plus unexplored-family exploration"
+      ]
+    },
+    {
+      "id": "F11",
+      "name_ko": "자동화·연산·작업용량·예비여력",
+      "name_en": "Automation / compute / task capacity / reserve margin",
+      "status": "UNDERINDEXED_NEW_FACET",
+      "entrypoints": [
+        "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_KO.md",
+        "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_KO.md"
+      ],
+      "questions": [
+        "capacity exhaustion",
+        "reserve slot",
+        "merge vs create",
+        "rollback provenance",
+        "compute/model access continuity"
+      ],
+      "boundary": "현재 product-specific 숫자 규칙은 역사적 운영조건; 일반화 가능한 연구축은 reserve capacity와 continuity under capacity limits."
+    }
+  ]
+}
