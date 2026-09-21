@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
-    "path_snapshot_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
-    "blobs": 987,
+    "path_snapshot_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
+    "path_snapshot_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
+    "blobs": 991,
     "shard_counts": {
       "1": 254,
       "2": 234,
       "3": 234,
       "4": 117,
-      "5": 148
+      "5": 152
     },
-    "note": "S09C0 refreshed structural anchor from current main. Later state-only writes may change tree/blob SHAs without changing this covered path set.",
+    "note": "S09C2 refreshed structural anchor after S09C1 method migration; state-only writes may alter tree SHA without altering the covered path set.",
     "observed_current_blob_paths": 991,
-    "snapshot_refresh_required": true,
-    "observation_note": "S09C1 added four current docs/methods bodies while preserving four theory compatibility-pointer paths; structural anchor remains 987 until S09C2 refresh."
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at 991 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_ANCHOR_987__CURRENT_MAIN_OBSERVED_991_AFTER_S09C1_METHOD_MIGRATION__SNAPSHOT_REFRESH_REQUIRED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S09C2 structural snapshot refresh to the current 991-path tree, then resume semantic review.",
+  "completion_claim": "STRUCTURAL_RECOVERY_REFRESHED_FOR_CURRENT_991_PATH_SET__S09C1_METHOD_MIGRATION_REGISTERED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Resume PART 1 semantic review at S10; keep Recursive Coevolution Loop as a non-active mixed legacy container until residual split.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -330,6 +330,23 @@
         ],
         "physical_moves_performed": true,
         "path_count_after_migration": 991
+      },
+      "s09c2_structural_refresh": {
+        "status": "COMPLETE",
+        "blob_paths": 991,
+        "shard_counts": {
+          "1": 254,
+          "2": 234,
+          "3": 234,
+          "4": 117,
+          "5": 152
+        },
+        "new_paths": [
+          "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+          "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+          "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+          "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
+        ]
       }
     }
   },
@@ -345,6 +362,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S09C1_PHYSICAL_METHOD_MIGRATION"
+    "last_verified_stage": "PART_1_S09C2_CURRENT_991_PATH_STRUCTURAL_SNAPSHOT_REFRESH"
   }
 }

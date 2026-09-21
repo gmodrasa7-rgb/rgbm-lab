@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "b7b24b079bc17d7eb3fd9713dcd04906e38f9a8b",
+  "path_snapshot_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 987,
+  "total_entries": 991,
   "batches": {
     "PART_1": {
       "count": 254,
@@ -867,7 +867,7 @@
       ]
     },
     "PART_5": {
-      "count": 148,
+      "count": 152,
       "paths": [
         "docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
         "docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
@@ -944,6 +944,8 @@
         "docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_EN.md",
         "docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md",
         "docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+        "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+        "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
         "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
         "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
         "docs/methods/DOMAIN_BOUNDARY_EN.md",
@@ -967,6 +969,8 @@
         "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
         "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
         "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+        "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+        "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
         "docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md",
         "docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md",
         "docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md",
@@ -2121,8 +2125,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "0a367d5f32ff51ea7ecd6531a24ce205004dbeaa",
-  "path_snapshot_note": "987-path anchor refreshed at S09C0; queue inclusion is structural and does not imply semantic promotion.",
+  "path_snapshot_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
+  "path_snapshot_note": "991-path anchor refreshed at S09C2 after S09C1 method migration.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2202,5 +2206,26 @@
     "compatibility_pointers": true,
     "observed_blob_paths_after_migration": 991,
     "next": "PART_1_S09C2_REFRESH_STRUCTURAL_SNAPSHOT_TO_991"
+  },
+  "s09c2_structural_snapshot_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
+    "anchor_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
+    "blob_paths": 991,
+    "shard_counts": {
+      "1": 254,
+      "2": 234,
+      "3": 234,
+      "4": 117,
+      "5": 152
+    },
+    "new_paths": [
+      "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+      "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
+    ],
+    "next": "PART_1_S10_RESUME_SEMANTIC_REVIEW"
   }
 }
