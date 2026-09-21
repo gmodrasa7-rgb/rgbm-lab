@@ -73,6 +73,7 @@ R0/R1이 언제 실패하는지 공격한다.
 무엇이 실제로 확인됐는지 기록한다.
 
 - `reviews/` — 특정 주장·실험 검토
+- `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md` — 과거대화 회수와 현재 저장소 대조·누락 통합 검수
 - `audits/` — 저장/과정/언어/무결성 감사
 - `state/` — 기계 판독 현재 상태
 - `governance/rrg_reviews/` — reasoning regression 검토 기록
