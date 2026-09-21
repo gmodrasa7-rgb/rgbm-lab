@@ -6,6 +6,14 @@
 
 ## 0. 가장 먼저 읽을 것
 
+### 전체 목차 / 과부하 제어
+- `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 상위 Master TOC. 전체 저장소를 5개 검수 단위로 분할.
+- `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — 현재 tree/분할 상태.
+- `state/ARTIFACT_INVENTORY_v0_2.json` — 현재 구조 inventory.
+- `state/SEMANTIC_MAPPING_QUEUE_v0_2.json` — 5분할 의미검수 queue.
+- `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념목차 역사/참조판. v0.2 의미검수 완료 전까지 병행 참조.
+
+
 ### 다면 색인
 - `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
 - 개념 흐름만으로 찾기 어려운 **증거수명주기·연속성 인프라·역할분업·물리확장·공개/재현·시간축·오류수리·capacity reserve**를 직교축으로 다시 찾는다.
@@ -24,7 +32,7 @@
 이 단계는 R0~R5를 덮는 **메타 연구기둥**이다.
 
 - docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md
-- state/MASTER_TOC_COMPLETION_STATE_v0_1.json
+- state/MASTER_TOC_COMPLETION_STATE_v0_2.json
 
 현재 우선순위는 이론 증명보다 먼저 **자료 전수 구조화·의미단위 추출·관계지도·누락발견·이해도별 재배치·내용공백 보강**을 완료하는 것이다.
 R0~R5의 검증 작업은 사라지는 것이 아니라, discovery-first gate 아래에서 목차 완성 후 본격 재개한다.
