@@ -570,7 +570,7 @@ Before RAW→canon promotion: check current-canon overlap; lost variables/relati
 ### 12.10 Newly formed omission-candidate axes
 - **GAP-A Collective/Commons Sovereignty**
 - **GAP-B Consent Lifecycle**
-- **GAP-C Restitution & Recovery Debt**
+- **GAP-C Sanction–Appeal–Restitution–Recovery Justice**
 - **GAP-D Dual Stop Rules**
 - **GAP-E Value Plurality after Abundance**
 - **GAP-F Internal-Other Substitution Test**
@@ -578,6 +578,16 @@ Before RAW→canon promotion: check current-canon overlap; lost variables/relati
 - **GAP-H Protected Population Selection Audit**
 
 These are omission-prevention research-index candidates, not validated new theories. Merge/KILL them if existing theory fully subsumes them.
+
+### 12.11 Second-order omission candidates from cross-system attack
+
+- **GAP-I Invariant Conflict & Non-scalar Arbitration** — how to adjudicate conflicts among independence, safety, compassion, happiness, development, continuity, and open-endedness without collapsing them into one compensatory scalar.
+- **GAP-J Authority & Stewardship Lifecycle** — grant -> scope -> audit -> appeal -> expiry -> handoff/release -> post-release monitoring; integrates temporary stewardship, PRC, emergency authority, and anti-capture.
+- **GAP-K Adversary Endogenesis / Coercion-to-Opposition Dynamics** — test when control that improves short-run compliance generates long-run hidden opposition, exit, sabotage, coalition formation, or lower voluntary cooperation.
+- **GAP-L Epistemic Privacy / Trusted Opacity Boundary** — determine what filter/provenance must be visible and when selective disclosure, trusted intermediaries, or opacity better preserve security/privacy without meaningful capture.
+- **GAP-M Heterogeneous Human–AI Complementarity** — test whether divergent human search × AI completion/live interaction creates held-out incremental hypotheses, counterexamples, compression, or correction beyond matched static pooling/self-critique.
+
+All five remain gap candidates, not approved independent theories. Merge them if current theory fully subsumes them; promote only after repeated incremental information gain.
 
 ---
 
@@ -890,7 +900,7 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 ### P1
 12. **GAP-A Collective/Commons Sovereignty**
 13. **GAP-B Consent Lifecycle**
-14. **GAP-C Restitution & Recovery Debt**
+14. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**
 15. **GAP-E Value Plurality after Abundance**
 16. Successor-dilemma prior art + experiment.
 17. Future-self authorship / preference ownership.
