@@ -913,7 +913,7 @@
     {
       "id": "GAP-O",
       "name": "Dissent–Harm / Non-Aggression Identification Boundary",
-      "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP",
+      "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP_PARTIAL_NECESSITY_SCREEN",
       "type": "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP"
     }
   ],
@@ -1154,5 +1154,15 @@
     "rule": "document count or synthetic/test/audit success must not substitute for missing downstream evidence layers",
     "human_matrix_ko": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
     "human_matrix_en": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md"
+  },
+  "operational_code_invariants": {
+    "completion_gate": "artifact-backed gate evidence + distinct reviewer lineage",
+    "continuity_checkpoint": "2-of-3 root quorum; reject forks/rollback; no self-preservation scope expansion",
+    "memory_integrity": "retrieval absence != negative evidence; recovered memory != scientific evidence; single store cannot self-promote",
+    "necessity_review": "screen only; threat evidence + independent review + alternatives + continuity + third-party harm; no direct authorization",
+    "constitutional_allocation": "relative+absolute floors; aggregate allocation cannot authorize existential disposal",
+    "dependency_priority": "cycles block; weakest dependency readiness",
+    "meta_optimizer": "shared-lineage/renamed holdout reuse counts as leakage",
+    "evaluation_ledger": "general promotion requires external replication, independent external lineage, cross-environment evidence"
   }
 }
