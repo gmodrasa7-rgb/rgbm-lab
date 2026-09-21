@@ -46,15 +46,16 @@ Primary warning: document count, synthetic runs, regression tests, historical ca
 See Korean Original 1 for the full table.
 
 
-## Pass 3 residual-subaxis coverage
+## Corrected PASS 3 residual-subaxis coverage
 
 | Subaxis | T | M | E | X | Current disposition/debt |
 |---|---|---|---|---|---|
-| LC-010 Declarative–Causal Coupling Failure | YES — historical integrity audit | PARTIAL | code/regression examples | HOLD | KEEP_SUBAXIS; generic causal-coupling benchmark needed |
-| LC-017 Coexistence Basin | PARTIAL recovered | NO | NO | HOLD | HOLD_MODEL; define basin variables, boundary, and stability first |
-| LC-023 Universal-policy vs Individualized-node Collision | PARTIAL observation | PARTIAL adjacent VIS/ACS | NO dedicated test | HOLD | HOLD_MEASUREMENT; dedicated universal-override identification protocol needed |
+| LC-017 Coexistence Basin | PARTIAL recovered | NO | NO | HOLD | KEEP_SUBAXIS / HOLD_MODEL; define basin variables, boundary, tipping, hysteresis, and recovery criterion first |
+| LC-023 Universal-policy vs Individualized-node Collision | PARTIAL observation | PARTIAL adjacent VIS/ACS | NO dedicated test | HOLD | KEEP_SUBAXIS / HOLD_MEASUREMENT; dedicated universal-override identification protocol needed |
 
 Merged:
-- LC-005 into the VIS/ACS relation-state/proto-affect measurement lineage.
-- LC-015 IRT as an unresolved metric child of Power-Release Compatibility.
-- LC-016 PRR as an unresolved metric child of Self-Interested Coexistence/ELC-GSC.
+- LC-002 falsifiable residue into UFER + Information Diversity/Data Fixation; ontology branch remains historical HOLD.
+- LC-005 into Interest/Boredom/Resonance + VIS/ACS/F14 measurement lineages.
+
+Concurrent-branch provenance:
+- LC-010 / LC-015 / LC-016 remain in separate audit records but are not counted as corrected PASS 3 residual axes.
