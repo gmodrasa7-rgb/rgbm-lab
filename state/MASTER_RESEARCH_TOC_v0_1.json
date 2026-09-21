@@ -129,7 +129,8 @@
         "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
         "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
         "experiments/038_cross_agent_impact_propagation/",
-        "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md"
+        "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+        "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md"
       ]
     },
     {
@@ -146,7 +147,11 @@
         "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
         "state/ELC_MEASUREMENT_VECTOR_v0_1.json",
         "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
-        "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
+        "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+        "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
+        "governance/NAMED_ENTITY_CASE_PUBLICATION_RISK_GATE_v0_1_KO.md",
+        "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md",
+        "state/LOCAL_FITNESS_SELECTION_TRAP_v0_1.json"
       ]
     },
     {
@@ -366,7 +371,15 @@
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
         "docs/history/INDEX_KO.md",
         "docs/recovery/INDEX_KO.md",
-        "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md"
+        "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
+        "governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md",
+        "governance/CORE_PRIORITY_LOCK_KO.md",
+        "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_KO.md",
+        "governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md",
+        "governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md",
+        "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+        "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
+        "state/TERM_REGISTRY_UFER_UCP_v0_1.json"
       ],
       "note": "Operational control plus methods, claim/branch/version state, reviews, and audits. Audit PASS is scope-specific and not theory truth."
     },
@@ -381,7 +394,10 @@
         "engine/README_KO.md",
         "tests/",
         "tools/",
-        ".github/workflows/"
+        ".github/workflows/",
+        "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_KO.md",
+        "governance/GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md",
+        "state/GITHUB_STORAGE_ONLY_STATE_v0_1.json"
       ],
       "note": "Runtime/engine/tests/tools. Code regression PASS is not empirical validation."
     },
@@ -401,7 +417,10 @@
         "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md",
         "docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md",
         "public/PUBLIC_PROGRESS_KO.md",
-        "public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md"
+        "public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md",
+        "governance/PRIOR_ART_RESIDUAL_AUDIT_2026-09-20_KO.md",
+        "governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md",
+        "governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md"
       ],
       "note": "Prior art, empirical crosswalks, external evidence maps, and public reviewer surfaces; public artifacts may be stale."
     },
