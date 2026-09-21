@@ -311,6 +311,15 @@
 
 실험 ID 충돌은 state/EXPERIMENT_REGISTRY_v0_1.json을 따른다. E022/E037/E039는 bare numeric ID만 쓰지 않는다.
 
+### 10.4 독립 장기 사회시스템 A/B/C/D
+- research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md
+- A: 현재효용·생존연동 경쟁체제.
+- B: 생존/성과 분리 + 강한 보상 + 배신 책임 + 우회착취/기만 방어.
+- C: B + Project Intersection의 ICM·다중평가·독립복구·anti-capture·UFER 구조.
+- D: C + OCP 유기육체 인터페이스.
+- 상태: **가설·시뮬레이션 설계 / 수치 시뮬레이션 결과 아님 / 승자 미선언**.
+- 필수 다음 단계: state-action-transition-payoff-adaptation 규칙 명시 후 다중 seed 실행.
+
 ---
 
 ## 11. 실패계보 / Edge Cases [누락 금지]
