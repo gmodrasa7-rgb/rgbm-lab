@@ -5,7 +5,7 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY 
 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
-- Scope: `(root)`, `theory`, `research`
+- Scope: `ROOT`, `theory`, `research`
 - Current paths: **254**
 - [R] directly referenced by v0.1: **72**
 - [U] not directly referenced by v0.1: **182**
