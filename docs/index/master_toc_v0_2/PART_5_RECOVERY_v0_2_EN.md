@@ -6,9 +6,9 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `docs`
-- Current paths: **148**
+- Current paths: **152**
 - [R] directly referenced by v0.1: **18**
-- [U] not directly referenced by v0.1: **130**
+- [U] not directly referenced by v0.1: **134**
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -95,6 +95,8 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_EN.md`
 [R] `docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md`
 [U] `docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md`
+[U] `docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md`
+[U] `docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`
 [U] `docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md`
 [R] `docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md`
 [U] `docs/methods/DOMAIN_BOUNDARY_EN.md`
@@ -118,6 +120,8 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md`
 [R] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md`
 [U] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md`
+[U] `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
+[U] `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`
 [U] `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md`
 [R] `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md`
 [U] `docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md`

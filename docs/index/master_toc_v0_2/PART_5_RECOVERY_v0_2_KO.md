@@ -6,9 +6,9 @@
 이 문서는 단일 95KB 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `docs`
-- 현재 경로 수: **148**
+- 현재 경로 수: **152**
 - [R] v0.1에서 직접 경로가 호출됨: **18**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **130**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **134**
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -95,6 +95,8 @@
 [U] `docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_EN.md`
 [R] `docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md`
 [U] `docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md`
+[U] `docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md`
+[U] `docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`
 [U] `docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md`
 [R] `docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md`
 [U] `docs/methods/DOMAIN_BOUNDARY_EN.md`
@@ -118,6 +120,8 @@
 [U] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md`
 [R] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md`
 [U] `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md`
+[U] `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
+[U] `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`
 [U] `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md`
 [R] `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md`
 [U] `docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md`

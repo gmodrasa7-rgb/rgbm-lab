@@ -76,13 +76,15 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- S09C0 현재 구조 동기화 path set: **987 blobs = 254 / 234 / 234 / 117 / 148**
+- S09C2 현재 구조 동기화 path set: **991 blobs = 254 / 234 / 234 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.2는 PART 1의 부분 의미그래프로 활성화되어 있으며 저장소 전체 의미완전성을 주장하지 않는다.
 
 
 - S09C0(2026-09-22)에서 981-path anchor 이후 추가된 충돌사건/저장프로토콜 4개와 긴급 ICM 보험 KO/EN 2개를 포함해 987-path로 재동기화했다.
+
+- S09C1에서 Cross-Reasoning 및 Survival-Infrastructure Protocol의 KO/EN 현재 본문 4개를 `docs/methods/`로 이동하고 기존 `theory/` 경로는 compatibility pointer로 유지했다. S09C2에서 이를 포함해 991-path로 다시 동기화했다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
