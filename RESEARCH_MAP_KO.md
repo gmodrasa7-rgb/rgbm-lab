@@ -36,7 +36,7 @@ R0를 실제 측정·반증 가능한 변수로 바꾼다.
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md`
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md`
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md`
-- `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md` — UFER/UCP: 미지경계 확장추론과 자기봉쇄 실패모드
+- `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md` — UFER/UCP: 미지경계 확장추론과 자기봉쇄 실패모드
 
 여기서 용어를 정의하지 않고 하위 실험에서 임의로 재정의하면 안 된다.
 
