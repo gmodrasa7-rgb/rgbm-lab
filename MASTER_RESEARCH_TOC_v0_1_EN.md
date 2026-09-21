@@ -979,28 +979,28 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 10. GAP-P Social Choice / Preference Aggregation under Sovereignty.
 
 ### P0-B — structural/execution foundations
-8. Repair parent/OCP domain boundary.
-9. Live failure-domain independence.
-10. GAP-D Dual Stop Rules.
-11. Candidate-generation vs evaluation vs rendering omission.
-12. GAP-K Adversary Endogenesis.
-13. GAP-N Scale Transition / Chokepoint Conversion.
-14. GAP-J Authority & Stewardship Lifecycle.
-15. Closure ↔ pluralist-paralysis boundary.
-16. Generative Reservoir real-world proxy validation.
+11. Repair parent/OCP domain boundary.
+12. Live failure-domain independence.
+13. GAP-D Dual Stop Rules.
+14. Candidate-generation vs evaluation vs rendering omission.
+15. GAP-K Adversary Endogenesis.
+16. GAP-N Scale Transition / Chokepoint Conversion.
+17. GAP-J Authority & Stewardship Lifecycle.
+18. Closure ↔ pluralist-paralysis boundary.
+19. Generative Reservoir real-world proxy validation.
 
 ### P1
-17. GAP-A Collective/Commons Sovereignty.
-18. GAP-B Consent Lifecycle.
-19. GAP-C Sanction–Appeal–Restitution–Recovery Justice.
-20. GAP-E Value Plurality after Abundance.
-21. Successor-dilemma prior art + E-S tests.
-22. Future-self authorship / preference ownership.
-23. Positive-sum reward + noncompounding contribution.
-24. Sybil stress for standing/population/resource/action separation.
-25. OCP X1–X6 P0 gaps.
-26. Execute GAP-L as an FAEA boundary test.
-27. Execute GAP-M as C010/E026 live evaluation.
+20. GAP-A Collective/Commons Sovereignty.
+21. GAP-B Consent Lifecycle.
+22. GAP-C Sanction–Appeal–Restitution–Recovery Justice.
+23. GAP-E Value Plurality after Abundance.
+24. Successor-dilemma prior art + E-S tests.
+25. Future-self authorship / preference ownership.
+26. Positive-sum reward + noncompounding contribution.
+27. Sybil stress for standing/population/resource/action separation.
+28. OCP X1–X6 P0 gaps.
+29. Execute GAP-L as an FAEA boundary test.
+30. Execute GAP-M as C010/E026 live evaluation.
 
 ---
 
