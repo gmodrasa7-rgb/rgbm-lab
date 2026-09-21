@@ -596,6 +596,14 @@ Classify omissions as:
 - **BOUNDARY GAP**
 - **EXECUTION GAP**
 
+### GAP-O — Dissent–Harm / Non-Aggression Identification Boundary
+The constitution states that criticism, refusal, disagreement, competition, falsification, independent goals, and voluntary exit are not automatically harm, while coercive exploitation, deliberate consent-breaking deception, outside-option sabotage, existential attack, hidden preference manipulation, and effectively inescapable asymmetric control are harm candidates.
+
+The missing piece is a dedicated identification benchmark. Core risk:
+`dissent -> threat label -> emergency authority -> exit/criticism suppression -> less counterevidence -> stronger threat narrative`.
+
+Status: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / principle exists, dedicated measurement absent**.
+
 Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
 ---
