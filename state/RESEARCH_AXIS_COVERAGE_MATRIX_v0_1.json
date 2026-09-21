@@ -222,6 +222,36 @@
       "name": "Effective Power Topology / Rank-Reversal Measurement",
       "status": "P0_MEASUREMENT_GAP",
       "type": "MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-S",
+      "name": "Agent Recognition / Functional Agency Scope Boundary",
+      "status": "P0_FOUNDATIONAL_IDENTIFICATION_GAP",
+      "type": "IDENTIFICATION_ONTOLOGY_GAP"
+    },
+    {
+      "id": "GAP-T",
+      "name": "Evaluator Genesis / Authority Bootstrap",
+      "status": "P0_META_GOVERNANCE_IDENTIFICATION_GAP",
+      "type": "META_GOVERNANCE_IDENTIFICATION_GAP"
+    },
+    {
+      "id": "GAP-U",
+      "name": "Measurement / Representation / Nuisance Invariance",
+      "status": "P0_MEASUREMENT_METHOD_GAP",
+      "type": "MEASUREMENT_METHOD_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-V",
+      "name": "Causal Reach × Irreversibility × Recovery Burden",
+      "status": "P0_ACTION_GOVERNANCE_MEASUREMENT_GAP",
+      "type": "ACTION_GOVERNANCE_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-W",
+      "name": "Erased-Counterfactual / Self-Justifying Pruning",
+      "status": "P0_EPISTEMIC_CAUSAL_GAP",
+      "type": "EPISTEMIC_CAUSAL_MECHANISM_GAP"
     }
   ],
   "anti_promotion_rules": [
