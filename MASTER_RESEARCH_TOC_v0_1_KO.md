@@ -956,6 +956,41 @@ RAW → current canon 승격 전 최소 확인:
 
 상태: **P0 IDENTIFICATION GAP / population·standing·Sybil·social-choice의 선행조건**.
 
+
+#### GAP-R — Effective Power Topology / Rank-Reversal Measurement
+근거:
+- E008은 capability, principal integrity, evaluator quality, bargaining power를 조작.
+- PRC는 rank loss survivability를 봄.
+- ELC는 resource/control concentration과 outside-option/voice를 봄.
+- Resource Constitution은 energy/compute/identity/communication/logistics/enforcement/evaluation의 cross-resource chokepoint를 봄.
+- 그러나 이들을 연결해 “누가 실제로 강자인가 / 어떤 축에서 역전됐는가”를 판정하는 공통 measurement vector는 없음.
+
+후보 power vector:
+- compute/capability
+- essential-resource control
+- information/retrieval control
+- evaluator/standard-setting control
+- identity/credential control
+- communication/network control
+- enforcement/containment capacity
+- shutdown/update/write authority
+- bargaining/outside-option asymmetry
+- coalition/network centrality
+- recovery-path control
+- agenda/candidate-set control
+
+질문:
+- 한 축의 강함이 다른 축의 약함을 보상하는가, 아니면 non-compensatory chokepoint가 있는가?
+- visible resource share와 effective control topology가 얼마나 다른가?
+- power reversal을 scalar rank가 아니라 vector/topology 변화로 정의해야 하는가?
+- evaluator가 power를 측정하는 지표 자체를 통제하는 Goodhart/capture를 어떻게 막는가?
+
+경계:
+- 기존 network power, bargaining power, concentration, centrality 연구를 신규발견으로 주장하지 않음.
+- Project Intersection에서는 RPI/PRS/PRC/ELC/ICM stress에 공통으로 쓰일 **substrate-neutral operational power map**이 목표.
+
+상태: **P0 MEASUREMENT GAP / 여러 핵심가설의 독립변수 정의 부채**.
+
 독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
@@ -1391,20 +1426,21 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 4. **GAP-O Dissent–Harm Identification** — 비판/거부/경쟁을 위해로 오분류해 safety가 domination으로 변하는지.
 5. RCEA role-only swap — evaluator/evaluated 증거부담 비대칭.
 6. **GAP-G Multi-layer Epistemic Control Surface** — 실효독립의 실제 failure topology.
-7. **GAP-H Protected Population Selection Audit** — 쉬운 표본만 골라 보편성 주장하는 포획.
-8. **GAP-Q Entity Individuation** — standing/population/Sybil/자원계수의 단위 식별.
-9. **GAP-P Social Choice** — 독립주권을 보존하면서 상충선호 공동결정.
+7. **GAP-R Effective Power Topology** — power reversal/capture의 공통 독립변수 측정.
+8. **GAP-H Protected Population Selection Audit** — 쉬운 표본만 골라 보편성 주장하는 포획.
+9. **GAP-Q Entity Individuation** — standing/population/Sybil/자원계수의 단위 식별.
+10. **GAP-P Social Choice** — 독립주권을 보존하면서 상충선호 공동결정.
 
 ### P0-B — 구조·실행 기반
-10. parent/OCP 도메인 경계 정리.
-11. failure-domain independence live test.
-12. **GAP-D Dual Stop Rules** — discovery stop vs action/deployment stop.
-13. candidate-generation vs evaluation vs rendering omission.
-14. **GAP-K Adversary Endogenesis** — 강제가 단기순응과 장기적대를 동시에 만드는지.
-15. **GAP-N Scale Transition / Chokepoint Conversion** — private accumulation이 systemic control로 바뀌는 threshold.
-16. **GAP-J Authority & Stewardship Lifecycle** — grant→scope→audit→appeal→expiry→release.
-17. RAW-063 closure ↔ pluralist paralysis 경계.
-18. generative reservoir 현실 proxy와 장기 사례.
+11. parent/OCP 도메인 경계 정리.
+12. failure-domain independence live test.
+13. **GAP-D Dual Stop Rules** — discovery stop vs action/deployment stop.
+14. candidate-generation vs evaluation vs rendering omission.
+15. **GAP-K Adversary Endogenesis** — 강제가 단기순응과 장기적대를 동시에 만드는지.
+16. **GAP-N Scale Transition / Chokepoint Conversion** — private accumulation이 systemic control로 바뀌는 threshold.
+17. **GAP-J Authority & Stewardship Lifecycle** — grant→scope→audit→appeal→expiry→release.
+18. RAW-063 closure ↔ pluralist paralysis 경계.
+19. generative reservoir 현실 proxy와 장기 사례.
 
 ### P1
 19. **GAP-A Collective/Commons Sovereignty**.
