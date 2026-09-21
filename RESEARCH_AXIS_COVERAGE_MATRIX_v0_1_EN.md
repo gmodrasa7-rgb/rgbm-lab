@@ -1,0 +1,35 @@
+# Project Intersection Research-Axis 4-Layer Coverage Matrix v0.1 — English Original 2
+### 2026-09-21
+
+Status: **ACTIVE NAVIGATION / EVIDENCE-DEBT MAP / NOT A SCORE**
+
+Four layers:
+1. T — Theory
+2. M — Measurement/identification
+3. E — Experiment/executable design
+4. X — External/independent/held-out or real-world validation
+
+This matrix tracks artifact/evidence debt, not truth.
+
+Core pattern: ICM, UFER, effective independence, power reversal, preference ownership, ELC/RECA, successor-dilemma, VIS/ACS, OCP linkage, and governance all have uneven T/M/E/X maturity. The dominant repository-wide debt is that theory/design coverage is substantially stronger than independent external validation.
+
+Gap-axis summary:
+A Collective/Commons — underdeveloped;
+B Consent Lifecycle — integration gap;
+C Sanction–Appeal–Restitution–Recovery Justice — integration/measurement gap;
+D Dual Stop Rules — method gap;
+E Value Plurality after Abundance — value/mechanism gap;
+F Internal-Other Substitution — core counterhypothesis execution gap;
+G Multi-layer Epistemic Control Surface — measurement gap;
+H Protected Population Selection Audit — selection/audit gap;
+I Invariant Conflict & Non-scalar Arbitration — meta-foundational gap;
+J Authority & Stewardship Lifecycle — integrated lifecycle test gap;
+K Adversary Endogenesis — dynamical mechanism gap;
+L Epistemic Privacy/Trusted Opacity — merged into FAEA as boundary test;
+M Human–AI Complementarity — merged into C010/E026 as execution gap;
+N Scale Transition/Chokepoint Conversion — structural mechanism/measurement gap;
+O Dissent–Harm Identification — P0 safety-capture identification gap.
+
+Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
+
+See Korean Original 1 for the full table.
