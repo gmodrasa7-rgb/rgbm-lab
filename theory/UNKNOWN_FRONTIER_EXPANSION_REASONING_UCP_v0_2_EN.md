@@ -1,4 +1,7 @@
 # Unknown-Frontier Expansion Reasoning (UFER) and Unknown-Closure Paradox (UCP) v0.2 — Integrated Theory Candidate
+
+> **SUPERSEDED VERSION NOTICE** — This is a historical/provenance body. The current entrypoint for this family is `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md`. Historical status language below does not override the current disposition.
+
 ### 2026-09-21
 
 Status: **CORE THEORY CANDIDATE / HOLD / integrated revision**
