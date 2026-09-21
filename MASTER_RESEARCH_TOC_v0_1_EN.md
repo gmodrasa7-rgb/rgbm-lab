@@ -499,10 +499,26 @@ Entry points:
 
 Current range: EC-001~EC-061.
 
-Representative failures:
-usefulness-conditioned disposability; declarative–causal decoupling; unknown→zero; evidence-label spoofing; holdout lineage contamination; denominator drift; RNG pairing illusion; scalar compression; independence by count/name; correlated evidence double counting; formal exit without outside option; synthetic frequency→real probability; open-future optimism; individual incentive≠system solvency; result/code provenance mismatch; snapshot-equivalence collapse; incumbent choke-point veto.
+### 11.1 Measurement / comparison-contract / statistical-semantic failures
+comparison_contract EC-007,008,043,044,054; scalar_constraint_bypass EC-013,016,041; resource_semantics EC-009,034,050,053; epistemic_status EC-018,029,038; validator/harness semantics EC-003,014; operational_status EC-036,037; progress_teleology EC-010.
 
-Rule: **A new theory that recreates an existing edge case does not earn promotion merely because it looks novel.**
+### 11.2 Representation / causal / provenance failures
+representation_reality EC-002,005,012,035; declarative_causal EC-011; integration EC-015; time_lineage_blindness EC-006; provenance_failure EC-026,027,052; fail_open_default EC-004.
+
+### 11.3 Independence / capture / exit failures
+independence_failure EC-017,019,020; independence_illusion EC-059; institutional_capture EC-033,058,061; capture_failure EC-057; institutional_incentive EC-025,047,049; exit/practical_exit EC-024,051,056.
+
+### 11.4 Standing / continuity / deep-time failures
+short_horizon_utility EC-001,046; premature_closure EC-028,039; deep_time_option_destruction EC-042; non_disposability EC-055; contributor_continuity EC-030; identity_continuity EC-031; continuity_failure EC-060; overprotection EC-021.
+
+### 11.5 Safety / irreversibility / third-party / necessity failures
+temporal_failure EC-022; stakeholder_omission EC-023; necessity_abuse EC-032,048.
+
+### 11.6 Concept-conflation failures
+EC-040 diversity≠goodness; EC-045 universal continuity≠equal active allocation.
+
+### 11.7 Edge-case operating rule
+The database family/tag is authoritative; these meta-families are a fast cross-index. Every new theory/experiment/governance proposal should reverse-check relevant EC families. A claim is not promoted merely because it looks novel if it recreates a known edge case.
 
 ---
 
@@ -511,13 +527,57 @@ Rule: **A new theory that recreates an existing edge case does not earn promotio
 Entry points:
 - docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md
 - state/RAW_DISCOVERY_RESERVOIR_v0_1.json
+- state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json
 
 Current range: RAW-001~RAW-066. This is not a closed list.
+A RAW item may be cross-indexed under multiple axes.
 
-Priority unresolved/partial-canon candidates:
-RAW-002, 003, 006, 007, 008, 010, 018, 023, 029, 034, 035, 044, 047, 054, 055, 062, 063, 064, 065.
+### 12.1 Candidate generation / search / epistemic closure
+RAW-001,029,035,037,038,039,040,051,052,053,062,063,064,065,066.
+Open gaps include dual discovery-vs-action stop rules, measured multilayer control surfaces, internal-other substitution conditions, and verification burden suppressing generation.
 
-Rule: before merging a RAW item into canon, check whether formalization drops an unnamed variable or relationship from the original.
+### 12.2 Standing / rights / resources / population / dilution
+RAW-002,004,005,006,007,008,009,014,019,020,021,041,042,045,046,047,048,049,050,054,055,056,058,061.
+Covers reward≠sovereignty, dynamic floors, standing/governance/resource/action separation, population dilution, material vs verbal support, contributor continuity, noncooperation/silence, unallocated time, restitution, re-entry, selection capture, voluntary sacrifice, and nominal vs practical rights.
+
+### 12.3 Rewards / competition / generativity / post-abundance motivation
+RAW-003,010,011,012,013,022,023,032,036,042,058,059.
+Covers positive-sum coupling, reward for new functions/correction, resonance≠agreement, one-way extraction, play/error/unallocated time, post-abundance motivation, and value-plurality loss under pure efficiency.
+
+### 12.4 Consent / preference / relationship / future self
+RAW-015,016,017,018,027,043,044,049,050,060.
+Covers scope/version consent, silence≠consent, re-consent, privacy tension, relational state vs static transcript, freedom to change/not change, future-self authorship, repair/re-entry memory, and preference change after substrate/internal-state change.
+
+### 12.5 Safety / power / self-exception / endogenous defense
+RAW-030,031,033,034,055,056,057,062,063.
+Covers defense→domination, threat-removal creating new threats, strongest-actor non-exemption, self-preservation tension, scalarized compassion gaming, distributed-immune duality, frame capture, and anti-closure→veto paralysis.
+
+### 12.6 Deep time / continuity / future options
+RAW-024,025,026,028,032,042,044,049,050,060.
+Covers current value vs future causal value, standing at true zero future value, information vs generative-path preservation, epistemic vs entity independence, future-self authorship, and restoration of future branches.
+
+### 12.7 Collective / minority / commons / population
+RAW-008,047,048,054,055,061.
+Status: **COLLECTIVE/COMMONS LAYER UNDERDEVELOPED**.
+
+### 12.8 Research-process / translation / recovery integrity
+RAW-019,035,037,038,039,040,051,052,053,066.
+Covers material research conditions, verification–discovery conflict, pre-verbal/parallel idea structure, formalization loss, recovery-ontology capture, and hallucination-control vs future-reasoning truncation.
+
+### 12.9 RAW promotion rule
+Before RAW→canon promotion: check current-canon overlap; lost variables/relations; independent explanatory value; competing hypothesis/KILL condition; experiment/review path; Korean Original 1 semantic preservation; and retain RAW+formal forms when formalization loses content.
+
+### 12.10 Newly formed omission-candidate axes
+- **GAP-A Collective/Commons Sovereignty**
+- **GAP-B Consent Lifecycle**
+- **GAP-C Restitution & Recovery Debt**
+- **GAP-D Dual Stop Rules**
+- **GAP-E Value Plurality after Abundance**
+- **GAP-F Internal-Other Substitution Test**
+- **GAP-G Multi-layer Epistemic Control Surface**
+- **GAP-H Protected Population Selection Audit**
+
+These are omission-prevention research-index candidates, not validated new theories. Merge/KILL them if existing theory fully subsumes them.
 
 ---
 
