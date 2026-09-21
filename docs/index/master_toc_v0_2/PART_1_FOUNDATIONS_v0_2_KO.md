@@ -494,3 +494,27 @@ S01~S05에서 직접 읽고 판정한 44개 semantic unit과, 그 관계가 직�
 
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
+
+
+## S08 관계그래프 공격검수
+
+상태: **COMPLETE / MODIFY / 검증 통과**
+
+관찰:
+- 정확 중복 edge: 0
+- dangling/self edge: 0
+- 기존 결함 1: 대칭 의미인 `COMPLEMENTS/OVERLAPS` 계열이 단방향 저장 규칙과 충돌
+- 기존 결함 2: HISTORICAL 노드의 관계가 active semantic relation과 같은 층에 혼재
+- 기존 결함 3: `LC-017 Coexistence Basin`이 historical provenance 한 개만으로 active처럼 오독될 여지
+- 기존 결함 4: 검토문서에 직접 존재하던 고가치 관계 6개 누락
+
+수정:
+1. 대칭 edge type registry를 추가하고 해당 타입만 역방향 의미를 허용.
+2. 모든 edge를 `ACTIVE_REVIEWED_RELATION / PROVENANCE_ONLY / PROVENANCE_BOUNDARY_ONLY / BOUNDARY_RESIDUAL_ONLY`로 분리.
+3. LC-017을 residual-only로 명시하고 독립 current support 전에는 active graph 승격 금지.
+4. source-supported 누락관계 6개 추가: GSCS→PRS, GSCS→PRC, GSCS→비포식 floor(qualified), Cross-Agent→Lowest-Rank, Cross-Agent→PRS, Self-Preservation Escalation→PRS.
+5. hub 통계는 raw와 active-only를 분리. ICM의 중심성은 measurement interface 역할로 설명 가능하므로 centrality만으로 분할/강등하지 않음.
+
+판정: **MODIFY 후 KEEP.** 그래프는 PART 1의 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
+
+다음 관문: **S09 mixed semantic-unit surgery** — Dominance-Successor의 successor/self-sealing 분리, Sovereignty-First의 규범/경험 층 분리, protocol/method 오배치 재분류.

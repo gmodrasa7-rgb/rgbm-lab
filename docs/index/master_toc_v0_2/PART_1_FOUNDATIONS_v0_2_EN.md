@@ -494,3 +494,27 @@ ICM currently has the largest endpoint degree (9) in the reviewed subset. This i
 
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
+
+
+## S08 Relation-Graph Attack Audit
+
+Status: **COMPLETE / MODIFY / validation passed**
+
+Findings:
+- exact duplicate edges: 0
+- dangling/self edges: 0
+- defect 1: semantically symmetric COMPLEMENTS/OVERLAPS families conflicted with the prior one-way reverse-inference rule
+- defect 2: HISTORICAL-node relations were mixed with active semantic relations
+- defect 3: LC-017 Coexistence Basin could be misread as active despite having only historical-provenance support
+- defect 4: 6 high-value relations explicitly supported by reviewed source text were missing
+
+Corrections:
+1. Added an explicit symmetric-edge-type registry; reverse semantics are allowed only for registered symmetric types.
+2. Classified every edge as ACTIVE_REVIEWED_RELATION, PROVENANCE_ONLY, PROVENANCE_BOUNDARY_ONLY, or BOUNDARY_RESIDUAL_ONLY.
+3. Marked LC-017 residual-only and blocked promotion until independent current reviewed support exists.
+4. Added 6 source-supported relations: GSCS→PRS, GSCS→PRC, GSCS→non-predatory floor (qualified), Cross-Agent→Lowest-Rank, Cross-Agent→PRS, Self-Preservation Escalation→PRS.
+5. Split raw hub statistics from active-only hub statistics. ICM centrality is consistent with its measurement-interface role, so centrality alone is not treated as evidence for splitting or demotion.
+
+Disposition: **KEEP after MODIFY.** This remains a partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
+
+Next gate: **S09 mixed semantic-unit surgery** — split successor/self-sealing branches, split normative/empirical optionality layers, and reclassify misplaced protocol/method artifacts.

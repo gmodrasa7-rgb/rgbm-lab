@@ -1993,5 +1993,16 @@
     }
   },
   "path_snapshot_commit_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
-  "path_snapshot_note": "981-path anchor created with RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change this covered path set."
+  "path_snapshot_note": "981-path anchor created with RESEARCH_RELATION_GRAPH_v0_2. Commit SHA and Git tree SHA are stored separately; later state-only writes do not change this covered path set.",
+  "s08_graph_attack_audit": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "graph": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+    "stored_edges": 69,
+    "active_reviewed_edges": 57,
+    "provenance_only_edges": 12,
+    "high_value_edges_added": 6,
+    "validation": "PASS",
+    "next": "PART_1_S09_SEMANTIC_UNIT_SURGERY"
+  }
 }

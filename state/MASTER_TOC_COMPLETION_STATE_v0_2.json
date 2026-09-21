@@ -92,7 +92,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_CURRENT_981_PATH_SET__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S08 graph attack audit before expansion: duplicate/overlapping relations, directionality, missing high-value relations, hub over-centralization, historical-node leakage, and boundary-node semantics.",
+  "next_gate": "Run PART 1 S09 semantic-unit surgery: split Dominance-Successor mixed branches, split Sovereignty-First normative vs empirical optionality, and reclassify misplaced protocol/method artifacts with dependency-safe pointers.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -171,9 +171,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S07_COMPLETE_PARTIAL_CORE_RELATION_GRAPH_BUILT",
+      "status": "S08_COMPLETE_RELATION_GRAPH_ATTACK_AUDITED",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S07_STAGED_CORE_SEMANTIC_RELATION_GRAPH_V0_2",
+      "latest_batch": "PART_1_S08_RELATION_GRAPH_ATTACK_AUDIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -225,14 +225,16 @@
         "superseded_body_notices": "ADDED_TO_FINAL_PURPOSE_V0_7_V0_8_AND_LEGACY_CSCOD_DOMINANCE_ELC_RECA_UFER_KO_EN",
         "semantic_units_added": 0
       },
-      "relation_graph_readiness": "READY_FOR_PARTIAL_CORE_SEMANTIC_GRAPH_REBUILD",
+      "relation_graph_readiness": "S08_AUDITED_READY_FOR_SEMANTIC_UNIT_SURGERY",
       "relation_graph_v0_2": {
         "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
         "nodes": 45,
         "reviewed_units": 44,
         "boundary_nodes": 1,
-        "edges": 63,
-        "validation": "PASS_NO_DUPLICATE_IDS_NO_DANGLING_EDGES",
+        "stored_edges": 69,
+        "active_reviewed_edges": 57,
+        "provenance_only_edges": 12,
+        "validation": "PASS_S08_ATTACK_AUDIT",
         "scope": "PARTIAL_CORE_ONLY",
         "semantic_completeness": false
       }
@@ -249,6 +251,7 @@
       "TREAT_DIVERGED_DRAFT_PRS_AS_PROVENANCE_OR_SCOPE_REAPPLY_SOURCES_NOT_CURRENT_MAIN",
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
-    ]
+    ],
+    "last_verified_stage": "PART_1_S08_RELATION_GRAPH_ATTACK_AUDIT"
   }
 }
