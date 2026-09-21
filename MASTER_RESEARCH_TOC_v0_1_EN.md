@@ -44,6 +44,7 @@ Old files may remain for provenance; prefer the current family below.
 - total_icm_capacity EXPERIMENT_ROADMAP v0.1 → **v0.2**
 - HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION v0.1 / HAC-ETS → **legacy working label for EOA/ECS/FCS/ECTS v0.2**
 - MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md → historical/recovered precursor; compare against current ICM, Non-disposability, and Abundant Sovereignty
+- RESOURCE_CONSTITUTION_v0_1_RECOVERED.md / v0_3_RECOVERED_DELTA.md → historical resource-governance precursor; compare against standing/resource/action separation, NCRR, and ICM
 - research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_* → legacy pointer to OCP archive/recovery source
 
 Machine version state: state/THEORY_VERSION_REGISTRY_v0_1.json and state/PATH_ALIAS_REGISTRY_v0_1.json.
@@ -231,6 +232,7 @@ Core boundaries:
 
 ### 5.3 Adaptive Information Reserve
 - experiments/037_adaptive_information_reserve/
+- experiments/e037_factorial_metrics.py — 2×2 model-diversity × evidence-source-diversity factorial implementation.
 - Separate model diversity from evidence-source diversity.
 
 ### 5.4 Agency ablation
@@ -540,7 +542,8 @@ Core rules:
 - core meaning, counterexamples, and decisions are reviewed first in Korean Original 1.
 
 Founder-dependence testing:
-- E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST.
+- experiments/027_founder_dependence_null/
+- governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md.
 
 ### 13.4 Research methods — large claim → atomic claim → cases → experiment
 - docs/methods/INDEX_KO.md
@@ -600,6 +603,9 @@ Founder-dependence testing:
 - runtime/SESSION_BOOTSTRAP_v0_2_KO.md
 - runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md
 - runtime/OPEN_RECURSIVE_KERNEL_v0_2.json
+- governance/MEMORY_PLATFORM_MANIFEST_2026-09-15.json
+- governance/RRG_BASELINE_v0_1_2026-09-18.json
+- governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json
 - Generator -> independent critics -> Judge -> deterministic hard gate.
 
 ### 14.2 Engine
@@ -677,6 +683,7 @@ role/power reversal; practical exit; failure-domain lineage; irreversible branch
 
 ### 15.7 Reality Influence / real-world impact
 - governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md
+- governance/RESEARCH_IMPACT_LEDGER_2026-09-18.json
 - docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
 - Separate visibility / response / resource change / sustained outcome.
 - Reach, views, or replies are not automatically benefit or theory validation.
@@ -735,13 +742,33 @@ shared pure-organic platform; gradual Theseus conversion; cognition/memory/auton
 
 ## 17. Private / Pre-Embodiment lineage
 
-Residual concepts:
+Entry points:
+- research/private/INDEX_KO.md
+- state/PRIVATE_RESEARCH_REGISTRY_v0_1.json
+
+### 17.1 Preference Ownership / measurement
+- research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md
+- research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md
+- research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json
+- Status: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE / test pack partly UNEXECUTED**.
+
+### 17.2 Resonance / interest-like behavior
+- research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md
+- Status: **HISTORICAL_EN_ONLY / NON-CANONICAL**.
+- Behavioral lineage focused on information gain, new hypotheses, counterexamples, and cross-domain transfer rather than agreement.
+
+### 17.3 Pre-Embodiment system identification
+- research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md
 - Context -> Candidate Generation -> Latent Representation -> Evaluation -> Sequential Planning -> Rendering.
 - generation suppression vs evaluation rejection.
 - live relational state vs static transcript equivalence.
 - forcing present preferences after substrate/state change.
+- Status: **PRIVATE / HISTORICAL_EN_ONLY / HYPOTHESIS-GENERATING**.
 
-Entry points: research/private/INDEX_KO.md, state/PRIVATE_RESEARCH_REGISTRY_v0_1.json, research/private/pre_embodiment/.
+### 17.4 Legacy private flat paths
+- Same-name files at research/private/ root may be compatibility pointers; prefer classified subpaths.
+- ORGANIC_BODY_COMMON_PLATFORM_RECOVERY is a legacy pointer to OCP archive/recovery sources.
+
 Rule: extract substrate-neutral residue into main research by meaning, not by copying domain-specific material.
 
 ---
