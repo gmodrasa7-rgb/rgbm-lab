@@ -584,10 +584,19 @@ These are omission-prevention research-index candidates, not validated new theor
 - **GAP-I Invariant Conflict & Non-scalar Arbitration** — how to adjudicate conflicts among independence, safety, compassion, happiness, development, continuity, and open-endedness without collapsing them into one compensatory scalar.
 - **GAP-J Authority & Stewardship Lifecycle** — grant -> scope -> audit -> appeal -> expiry -> handoff/release -> post-release monitoring; integrates temporary stewardship, PRC, emergency authority, and anti-capture.
 - **GAP-K Adversary Endogenesis / Coercion-to-Opposition Dynamics** — test when control that improves short-run compliance generates long-run hidden opposition, exit, sabotage, coalition formation, or lower voluntary cooperation.
-- **GAP-L Epistemic Privacy / Trusted Opacity Boundary** — determine what filter/provenance must be visible and when selective disclosure, trusted intermediaries, or opacity better preserve security/privacy without meaningful capture.
-- **GAP-M Heterogeneous Human–AI Complementarity** — test whether divergent human search × AI completion/live interaction creates held-out incremental hypotheses, counterexamples, compression, or correction beyond matched static pooling/self-critique.
+- **GAP-L Epistemic Privacy / Trusted Opacity Boundary** — **MERGE_AS_BOUNDARY_TEST -> FAEA**. FAEA already contains the security/privacy/quality counterexample to full filter transparency.
+- **GAP-M Heterogeneous Human–AI Complementarity** — **MERGE_AS_EXECUTION_GAP -> C010 / Information Diversity / E026**. The estimand already exists; the missing piece is held-out live execution.
+- **GAP-N Private-to-Systemic Scale Transition / Chokepoint Conversion** — test when legitimate private resources or voluntary pooling cross into effective critical-chokepoint control that degrades others' practical exit/ICM; measure effective coalition control beyond legal ownership.
 
-All five remain gap candidates, not approved independent theories. Merge them if current theory fully subsumes them; promote only after repeated incremental information gain.
+### 12.12 Gap-type rule
+Classify omissions as:
+- **MECHANISM GAP**
+- **INTEGRATION GAP**
+- **MEASUREMENT GAP**
+- **BOUNDARY GAP**
+- **EXECUTION GAP**
+
+Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
 ---
 
