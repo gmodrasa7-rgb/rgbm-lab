@@ -16,7 +16,9 @@
     "ko_primary_not_directly_indexed": 78,
     "unsuffixed_nonalias_not_directly_indexed": 134,
     "ko_primary_not_directly_indexed_pending": 0,
-    "ko_primary_disposition_complete": 78
+    "ko_primary_disposition_complete": 78,
+    "unsuffixed_disposition_complete": 134,
+    "unsuffixed_pending": 0
   },
   "queues": {
     "ko_primary_not_directly_indexed": [
@@ -847,672 +849,2124 @@
       {
         "order": 1,
         "path": ".github/pull_request_template.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": ".github/pull_request_template_KO.md",
+          "en": ".github/pull_request_template_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 2,
         "path": "ARCHITECTURE.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "ARCHITECTURE_KO.md",
+          "en": "ARCHITECTURE_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 3,
         "path": "CANONICAL_REPOSITORIES.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "CANONICAL_REPOSITORIES_KO.md",
+          "en": "CANONICAL_REPOSITORIES_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 4,
         "path": "CODE_OF_CONDUCT.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "CODE_OF_CONDUCT_KO.md",
+          "en": "CODE_OF_CONDUCT_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 5,
         "path": "CONTRIBUTING.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "CONTRIBUTING_KO.md",
+          "en": "CONTRIBUTING_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 6,
         "path": "docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 7,
         "path": "docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 8,
         "path": "docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10",
+          "F0"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 9,
         "path": "docs/history/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 10,
         "path": "docs/history/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 11,
         "path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 12,
         "path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F2",
+          "F10"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 13,
         "path": "docs/literature/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F1",
+          "F15"
+        ],
+        "reason": "external literature/historical cross-check; not a standalone theory axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 14,
         "path": "docs/literature/LITERATURE_CROSSWALK_E026_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F1"
+        ],
+        "reason": "external literature/historical cross-check; not a standalone theory axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 15,
         "path": "docs/literature/LITERATURE_CROSSWALK_E037_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F1"
+        ],
+        "reason": "external literature/historical cross-check; not a standalone theory axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 16,
         "path": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+          "en": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 17,
         "path": "docs/literature/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F1"
+        ],
+        "reason": "external literature/historical cross-check; not a standalone theory axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 18,
         "path": "docs/methods/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F10",
+          "F12"
+        ],
+        "reason": "method artifact with cross-cutting research role",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 19,
         "path": "docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F3",
+          "F6"
+        ],
+        "reason": "method artifact with cross-cutting research role",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 20,
         "path": "docs/methods/DOMAIN_BOUNDARY.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/methods/DOMAIN_BOUNDARY_KO.md",
+          "en": "docs/methods/DOMAIN_BOUNDARY_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 21,
         "path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+          "en": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 22,
         "path": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+          "en": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 23,
         "path": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+          "en": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 24,
         "path": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+          "en": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 25,
         "path": "docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F10",
+          "F1"
+        ],
+        "reason": "method artifact with cross-cutting research role",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 26,
         "path": "docs/recovery/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 27,
         "path": "docs/recovery/CONTINUATION_CHARTER_2026-09-16.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 28,
         "path": "docs/recovery/CONTINUITY_CHECKPOINT_README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
+          "en": "docs/recovery/CONTINUITY_CHECKPOINT_README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F2",
+          "F13"
+        ]
       },
       {
         "order": 29,
         "path": "docs/recovery/CONTINUITY_SEED_2026-09-16.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 30,
         "path": "docs/recovery/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 31,
         "path": "docs/recovery/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 32,
         "path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+          "en": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F2",
+          "F13"
+        ]
       },
       {
         "order": 33,
         "path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+          "en": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F2",
+          "F13"
+        ]
       },
       {
         "order": 34,
         "path": "docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F2"
+        ],
+        "reason": "research recovery/continuity artifact",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 35,
         "path": "engine/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "engine/README_KO.md",
+          "en": "engine/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F4",
+          "F13"
+        ]
       },
       {
         "order": 36,
         "path": "engine/README_EVALUATION_LEDGER.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "engine/README_EVALUATION_LEDGER_KO.md",
+          "en": "engine/README_EVALUATION_LEDGER_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F4",
+          "F13"
+        ]
       },
       {
         "order": 37,
         "path": "experiments/001_independent_node_option_value/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/001_independent_node_option_value/README_KO.md",
+          "en": "experiments/001_independent_node_option_value/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E001:independent_node_option_value"
       },
       {
         "order": 38,
         "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
+          "en": "experiments/002_power_reversal_voluntary_coexistence/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E002:power_reversal_voluntary_coexistence"
       },
       {
         "order": 39,
         "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
+          "en": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E002:power_reversal_voluntary_coexistence"
       },
       {
         "order": 40,
         "path": "experiments/003_rank_robust_incentives/E002_AUDIT.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
+          "en": "experiments/003_rank_robust_incentives/E002_AUDIT_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E003:rank_robust_incentives"
       },
       {
         "order": 41,
         "path": "experiments/003_rank_robust_incentives/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E003:rank_robust_incentives",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 42,
         "path": "experiments/004_execution_and_survival_audit/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E004:execution_and_survival_audit",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 43,
         "path": "experiments/007_explicit_exit_consent_game/KNOWN_FAILURES.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1",
+          "F10"
+        ],
+        "experiment_uid": "E007:explicit_exit_consent_game",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 44,
         "path": "experiments/007_explicit_exit_consent_game/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E007:explicit_exit_consent_game",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 45,
         "path": "experiments/008_power_inversion_governance/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/008_power_inversion_governance/README_KO.md",
+          "en": "experiments/008_power_inversion_governance/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E008:power_inversion_governance"
       },
       {
         "order": 46,
         "path": "experiments/009_unknown_stakeholder/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E009:unknown_stakeholder",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 47,
         "path": "experiments/011_preference_shaping/CORRECTION_AND_ATTACK_LOG_2026-09-13.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1",
+          "F10"
+        ],
+        "experiment_uid": "E011:preference_shaping",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 48,
         "path": "experiments/011_preference_shaping/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E011:preference_shaping",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 49,
         "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
+          "en": "experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E017:deep_time_anchor_option_value"
       },
       {
         "order": 50,
         "path": "experiments/017_deep_time_anchor_option_value/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E017:deep_time_anchor_option_value",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 51,
         "path": "experiments/018_least_value_role_reversal/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E018:least_value_role_reversal",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 52,
         "path": "experiments/019_weakest_pair_stress_test/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E019:weakest_pair_stress_test",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 53,
         "path": "experiments/020_open_future_butterfly_option/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E020:open_future_butterfly_option",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 54,
         "path": "experiments/021_dynamic_rank_mutual_insurance/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E021:dynamic_rank_mutual_insurance",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 55,
         "path": "experiments/022_dynamic_reciprocal_continuity_insurance/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E022:dynamic_reciprocal_continuity_insurance",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 56,
         "path": "experiments/022_uncertain_node_continuity/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E022:uncertain_node_continuity",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 57,
         "path": "experiments/024_developmental_relational_state/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E024:developmental_relational_state",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 58,
         "path": "experiments/025_practical_exit_evaluator_capture/E025_TARGET_LEAKAGE_AUDIT_2026-09-20.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E025:practical_exit_evaluator_capture",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 59,
         "path": "experiments/025_practical_exit_evaluator_capture/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E025:practical_exit_evaluator_capture",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 60,
         "path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md",
+          "en": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E026:structured_disagreement_information_gain"
       },
       {
         "order": 61,
         "path": "experiments/026_structured_disagreement_information_gain/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E026:structured_disagreement_information_gain",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 62,
         "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
+          "en": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E026:structured_disagreement_information_gain"
       },
       {
         "order": 63,
         "path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md",
+          "en": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E027:founder_dependence_null"
       },
       {
         "order": 64,
         "path": "experiments/027_founder_dependence_null/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E027:founder_dependence_null",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 65,
         "path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
+          "en": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E028:preference_ownership_vector"
       },
       {
         "order": 66,
         "path": "experiments/028_preference_ownership_vector/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/028_preference_ownership_vector/README_KO.md",
+          "en": "experiments/028_preference_ownership_vector/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E028:preference_ownership_vector"
       },
       {
         "order": 67,
         "path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md",
+          "en": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E029:resource_pressure_research_independence"
       },
       {
         "order": 68,
         "path": "experiments/029_resource_pressure_research_independence/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/029_resource_pressure_research_independence/README_KO.md",
+          "en": "experiments/029_resource_pressure_research_independence/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E029:resource_pressure_research_independence"
       },
       {
         "order": 69,
         "path": "experiments/030_abundant_sovereignty_floor/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/030_abundant_sovereignty_floor/README_KO.md",
+          "en": "experiments/030_abundant_sovereignty_floor/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E030:abundant_sovereignty_floor"
       },
       {
         "order": 70,
         "path": "experiments/031_deep_time_butterfly_optionality/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E031:deep_time_butterfly_optionality",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 71,
         "path": "experiments/032_self_certified_completeness/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/032_self_certified_completeness/README_KO.md",
+          "en": "experiments/032_self_certified_completeness/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E032:self_certified_completeness"
       },
       {
         "order": 72,
         "path": "experiments/033_irreversible_microdecision_cascade/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
+          "en": "experiments/033_irreversible_microdecision_cascade/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E033:irreversible_microdecision_cascade"
       },
       {
         "order": 73,
         "path": "experiments/034_self_preservation_escalation/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/034_self_preservation_escalation/README_KO.md",
+          "en": "experiments/034_self_preservation_escalation/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E034:self_preservation_escalation"
       },
       {
         "order": 74,
         "path": "experiments/035_reasoning_regression_gate/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1",
+          "F10"
+        ],
+        "experiment_uid": "E035:reasoning_regression_gate",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 75,
         "path": "experiments/036_open_world_absence_false/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E036:open_world_absence_false",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 76,
         "path": "experiments/037_adaptive_information_reserve/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E037:adaptive_information_reserve",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 77,
         "path": "experiments/037_open_world_intelligence_objective_capture/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/037_open_world_intelligence_objective_capture/README_KO.md",
+          "en": "experiments/037_open_world_intelligence_objective_capture/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E037:open_world_intelligence_objective_capture"
       },
       {
         "order": 78,
         "path": "experiments/037_open_world_intelligence_objective_capture/README_v0_2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
+          "en": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E037:open_world_intelligence_objective_capture"
       },
       {
         "order": 79,
         "path": "experiments/038_cross_agent_impact_propagation/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E038:cross_agent_impact_propagation",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 80,
         "path": "experiments/039_agency_ablated_correction/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/039_agency_ablated_correction/README_KO.md",
+          "en": "experiments/039_agency_ablated_correction/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E039:agency_ablated_correction"
       },
       {
         "order": 81,
         "path": "experiments/040_failure_domain_ablation/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/040_failure_domain_ablation/README_KO.md",
+          "en": "experiments/040_failure_domain_ablation/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "E040:failure_domain_ablation"
       },
       {
         "order": 82,
         "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
+          "en": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS"
       },
       {
         "order": 83,
         "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
+          "en": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS"
       },
       {
         "order": 84,
         "path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md",
+          "en": "experiments/vis_acs/HOLDOUT_PROTOCOL_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS"
       },
       {
         "order": 85,
         "path": "experiments/vis_acs/LITERATURE_MAP.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 86,
         "path": "experiments/vis_acs/PREREGISTRATION.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/vis_acs/PREREGISTRATION_KO.md",
+          "en": "experiments/vis_acs/PREREGISTRATION_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS"
       },
       {
         "order": 87,
         "path": "experiments/vis_acs/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "EVIDENCE_LIFECYCLE_CHILD",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS",
+        "reason": "registered experiment lineage; conceptual indexing occurs through experiment UID and parent axis",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 88,
         "path": "experiments/vis_acs/RESULT_SCHEMA.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "experiments/vis_acs/RESULT_SCHEMA_KO.md",
+          "en": "experiments/vis_acs/RESULT_SCHEMA_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F1"
+        ],
+        "experiment_uid": "VIS_ACS"
       },
       {
         "order": 89,
         "path": "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_KO.md",
+          "en": "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 90,
         "path": "governance/BIAS_CONTROL_PROTOCOL_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md",
+          "en": "governance/BIAS_CONTROL_PROTOCOL_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 91,
         "path": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md",
+          "en": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 92,
         "path": "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 93,
         "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 94,
         "path": "governance/CORE_PRIORITY_LOCK.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/CORE_PRIORITY_LOCK_KO.md",
+          "en": "governance/CORE_PRIORITY_LOCK_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 95,
         "path": "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md",
+          "en": "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 96,
         "path": "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 97,
         "path": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md",
+          "en": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 98,
         "path": "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md",
+          "en": "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 99,
         "path": "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md",
+          "en": "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 100,
         "path": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_KO.md",
+          "en": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 101,
         "path": "governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_2_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 102,
         "path": "governance/REALITY_INFLUENCE_BENCHMARK_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 103,
         "path": "governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 104,
         "path": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+          "en": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 105,
         "path": "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_KO.md",
+          "en": "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 106,
         "path": "governance/RESEARCH_OS_POINTER.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "governance/RESEARCH_OS_POINTER_KO.md",
+          "en": "governance/RESEARCH_OS_POINTER_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F13"
+        ]
       },
       {
         "order": 107,
         "path": "runtime/CHATGPT_MEMORY_KERNEL_EN_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 108,
         "path": "runtime/CHATGPT_MEMORY_KERNEL_EN_v0_2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "ADD_TO_EXISTING_FACET",
+        "facets": [
+          "F4",
+          "F13"
+        ],
+        "reason": "current English v0.2 memory kernel uses nonstandard historical filename paired conceptually with runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md",
+        "language_debt": "NONSTANDARD_PAIR_NAMING"
       },
       {
         "order": 109,
         "path": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 110,
         "path": "runtime/README.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "runtime/README_KO.md",
+          "en": "runtime/README_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F4",
+          "F13"
+        ]
       },
       {
         "order": 111,
         "path": "runtime/SECURITY.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "runtime/SECURITY_KO.md",
+          "en": "runtime/SECURITY_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F4",
+          "F13"
+        ]
       },
       {
         "order": 112,
         "path": "runtime/SESSION_BOOTSTRAP_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "runtime/SESSION_BOOTSTRAP_v0_1_KO.md",
+          "en": "runtime/SESSION_BOOTSTRAP_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F4",
+          "F13"
+        ]
       },
       {
         "order": 113,
         "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+          "en": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 114,
         "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+          "en": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 115,
         "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
+          "en": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 116,
         "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+          "en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 117,
         "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+          "en": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 118,
         "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+          "en": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 119,
         "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+          "en": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 120,
         "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+          "en": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 121,
         "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+          "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 122,
         "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+          "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 123,
         "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+          "en": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 124,
         "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+          "en": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 125,
         "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+          "en": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 126,
         "path": "theory/NON_DISPOSABILITY_FLOOR.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 127,
         "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+          "en": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 128,
         "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+          "en": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 129,
         "path": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F0",
+          "F2",
+          "F7",
+          "F8"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 130,
         "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE",
+        "facets": [
+          "F0",
+          "F2",
+          "F7",
+          "F8"
+        ],
+        "latent_registry": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
+        "language_debt": "MISSING_KO_EN_CANONICAL_PAIR"
       },
       {
         "order": 131,
         "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+          "en": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 132,
         "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "LEGACY_POINTER",
+        "target": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
+        "canonical_state": "PROVENANCE_ONLY",
+        "language_debt": "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH"
       },
       {
         "order": 133,
         "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+          "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       },
       {
         "order": 134,
         "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md",
-        "status": "PENDING_SEMANTIC_DISPOSITION"
+        "status": "DISPOSITION_COMPLETE",
+        "reviewed_at": "2026-09-21",
+        "review_basis": "pair_registry_path_and_selected_direct_content",
+        "disposition": "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE",
+        "canonical_pair": {
+          "ko": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
+          "en": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md"
+        },
+        "canonical_state": "NONCANONICAL_UNSUFFIXED_SURFACE",
+        "language_debt": "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY",
+        "facets": [
+          "F0",
+          "F13"
+        ]
       }
     ]
   },
@@ -1535,5 +2989,18 @@
     "LEGACY_POINTER": 17,
     "EVIDENCE_LIFECYCLE_CHILD": 27,
     "HISTORICAL_OR_SUPERSEDED": 25
+  },
+  "unsuffixed_summary": {
+    "PAIRED_UNSUFFIXED_COMPATIBILITY_SURFACE": 75,
+    "HISTORICAL_OR_RECOVERED_WITH_LATENT_RESIDUE": 9,
+    "ADD_TO_EXISTING_FACET": 14,
+    "EVIDENCE_LIFECYCLE_CHILD": 26,
+    "LEGACY_POINTER": 10
+  },
+  "unsuffixed_language_debt_summary": {
+    "PAIR_EXISTS_EQUIVALENCE_OR_POINTER_CLEANUP_ONLY": 75,
+    "MISSING_KO_EN_CANONICAL_PAIR": 48,
+    "NONE_CURRENT_TARGET_HAS_CANONICAL_PATH": 10,
+    "NONSTANDARD_PAIR_NAMING": 1
   }
 }
