@@ -49,6 +49,11 @@
 
 상태·증거등급은 각 파일과 관련 experiment/review/audit를 확인한다.
 
+- `POWER_RELEASE_COMPATIBILITY_v0_1_KO.md` — 권력상실과 존재상실을 분리하는 전환안정성 후보
+- `PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md` — 자원제약으로 잠재기여자가 관측표본에서 탈락하는 선택편향
+- `PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md` — 선호 기원과 선호 소유를 분리하는 자발성 후보
+- `GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md` — 창조와 영구소유를 분리하는 신규개체 거버넌스 후보
+
 ## T3 — 회수·역사자료
 
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
