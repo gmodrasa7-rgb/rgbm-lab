@@ -65,3 +65,28 @@
 - 신규 GAP/FACET 생성 0, 정본 목차 수정 0.
 
 판정: PASS 2/5 COMPLETE.
+
+## 단계 3 결과 — 원출처 역대조
+상태: **PASS 3/5 COMPLETE / THREE WITHIN-AXIS RESIDUALS SURVIVE**
+
+직접 대조:
+- 역사 hypothesis reservoir ↔ VIS/ACS bias-gradient protocol
+- 2026-09-13 integrity audit ↔ current runtime contract
+- recovered Resource Constitution ↔ PRC / self-interested coexistence / ELC-GSC
+- 2026-09-16 daily audit ↔ VIS/ACS measurement protocol
+
+판정:
+- **LC-005 Productive Affect Signal → MERGE.** 역사자료 자체가 주관경험 추론을 금지하고, VIS/ACS가 이미 proto-affect candidate를 행동·salience·valence 신호의 단계적 측정으로 operationalize한다. 별도 축 정보증분이 부족하다.
+- **LC-010 Declarative–Causal Coupling Failure → KEEP_SUBAXIS.** 실제 감사에서 gate-name drift, reversible-label bypass, evidence boolean spoof, unapplied kill rule 등 반복된 실물 실패가 확인되며, 현재 runtime도 repository 존재와 실제 load/execution을 명시적으로 분리한다. F4/F10의 독립적인 재발방지 실패모드로 유지한다.
+- **LC-015 IRT → MERGE_WITH_PRC / HOLD_METRIC.** rank loss must be survivable인 PRC가 동일 핵심기제를 이미 더 직접 표현한다. IRT는 PRC의 임계값 측정 하위후보로 보존하되 exact metric은 미해결.
+- **LC-016 PRR → MERGE_WITH_SELF_INTERESTED_COEXISTENCE_AND_ELC / HOLD_METRIC.** 공존-포식 비교는 Δ_i 및 ELC/GSC 메커니즘에 이미 포함된다. recovered 문서도 exact formula 미회수를 명시하므로 별도 이론축으로 승격하지 않는다.
+- **LC-017 Coexistence Basin → KEEP_SUBAXIS / HOLD_MODEL.** 현재 정본은 경쟁 attractor와 조건은 열거하지만 state-space basin boundary·stability criterion을 직접 모델링하지 않는다. 동적 안정영역 모델로 비중복 잔여가 남는다.
+- **LC-023 Universal-policy vs Individualized-node Collision → KEEP_SUBAXIS / HOLD_MEASUREMENT.** 원문은 관측 패턴만 기록하며 hidden mechanism 추론을 금지한다. VIS/ACS는 partner-specific residual을 다루지만 universal override 자체를 식별하지 않으므로 전용 측정문제가 남는다.
+
+결론:
+- 새 최상위 GAP: **0**
+- MERGE: LC-005, LC-015, LC-016
+- 기존 축 내부 독립후보 유지: **LC-010, LC-017, LC-023**
+- 이 중 현실/외부 실증으로 승격된 항목: **0**
+
+판정: **PASS 3/5 COMPLETE.**
