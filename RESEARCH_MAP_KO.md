@@ -45,6 +45,7 @@ R0/R1이 언제 실패하는지 공격한다.
 
 - `research/` — 연구 프레임·실험 로드맵
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md` — UFER/UCP 개념 제안·경계·반증조건·사례DB 프로그램
+- `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md` — 사례 DB 이후 승격할 고정보 테스트 큐; 현재 미실행
 - `experiments/` — 합성/코드 실험
 - `edge_cases/` — 공격 사례·극단 조건
 - `docs/LITERATURE_CROSSWALK_*` — 외부 문헌 교차검증
@@ -74,6 +75,7 @@ R0/R1이 언제 실패하는지 공격한다.
 
 - `reviews/` — 특정 주장·실험 검토
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md` — 과거대화 회수와 현재 저장소 대조·누락 통합 검수
+- `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md` — 중복·숨은가정·무한 HOLD·옵션추출·적대내생성 2차 검수
 - `audits/` — 저장/과정/언어/무결성 감사
 - `state/` — 기계 판독 현재 상태
 - `governance/rrg_reviews/` — reasoning regression 검토 기록
