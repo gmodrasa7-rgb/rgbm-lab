@@ -18,6 +18,7 @@ Korean is Original 1. English is Original 2. Unsuffixed historical prose is not 
 ### R0 — Final purpose and invariants
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
+- `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md` — ELC/GSC candidate linking generative risk, capture, and power feedback
 
 Core question: why might self-interested humans, AI, and future intelligences have long-horizon reasons to preserve one another's independence, exit, error correction, and future generativity instead of eliminating, absorbing, or permanently dominating one another?
 
@@ -37,6 +38,7 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 - `research/`
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
 - `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md` — high-information queue after case/countercase synthesis; not yet executed
+- `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md` — family, clan, corporate, national, and authoritarian cases plus countercases
 - `experiments/`
 - `edge_cases/`
 - `docs/LITERATURE_CROSSWALK_*`

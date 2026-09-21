@@ -1,0 +1,142 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "theory": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+  "status": "CASE_SYNTHESIS_NOT_PROOF",
+  "cases": [
+    {
+      "id": "ELC-C001",
+      "domain": "family_firm",
+      "relation": "SUPPORT",
+      "causal_strength": "QUASI_EXPERIMENTAL_STRONG",
+      "sources": [
+        "QJE_2007_FAMILY_SUCCESSION",
+        "AER_2006_INHERITED_CONTROL"
+      ]
+    },
+    {
+      "id": "ELC-C002",
+      "domain": "family_firm_japan",
+      "relation": "COUNTEREXAMPLE_BOUNDARY",
+      "causal_strength": "QUASI_EXPERIMENTAL",
+      "sources": [
+        "NBER_W16874"
+      ]
+    },
+    {
+      "id": "ELC-C003",
+      "domain": "clan_knowledge_transmission",
+      "relation": "SUPPORT_BOUNDARY",
+      "causal_strength": "STRUCTURAL_HISTORICAL",
+      "sources": [
+        "NBER_W22131"
+      ]
+    },
+    {
+      "id": "ELC-C004",
+      "domain": "corporate_nokia",
+      "relation": "SUPPORT_CLOSURE_NOT_EXTRACTION",
+      "causal_strength": "QUALITATIVE_CASE",
+      "sources": [
+        "INSEAD_NOKIA"
+      ]
+    },
+    {
+      "id": "ELC-C005",
+      "domain": "japan_national_innovation_system",
+      "relation": "SUPPORT_COMPOSITE",
+      "causal_strength": "MULTI_SOURCE_OBSERVATIONAL_MECHANISTIC",
+      "sources": [
+        "OECD_JAPAN_2019",
+        "OECD_JAPAN_2024",
+        "OECD_JAPAN_2026",
+        "NISTEP_2024",
+        "IMF_WP_2024_246",
+        "NATURE_2017_JAPAN"
+      ]
+    },
+    {
+      "id": "ELC-C006",
+      "domain": "nazi_scientist_exodus",
+      "relation": "SUPPORT",
+      "causal_strength": "QUASI_EXPERIMENTAL_SPILLOVER",
+      "sources": [
+        "NBER_W19962"
+      ]
+    },
+    {
+      "id": "ELC-C007",
+      "domain": "soviet_lysenkoism",
+      "relation": "SUPPORT",
+      "causal_strength": "HISTORICAL_DIRECT",
+      "sources": [
+        "NATURE_REV_GENETICS_2001"
+      ]
+    },
+    {
+      "id": "ELC-C008",
+      "domain": "cultural_revolution",
+      "relation": "SUPPORT",
+      "causal_strength": "QUASI_EXPERIMENTAL_STRONG",
+      "sources": [
+        "NBER_W27107"
+      ]
+    },
+    {
+      "id": "ELC-C009",
+      "domain": "us_research_funding_cuts",
+      "relation": "BOUNDARY_NON_EXTRACTIVE_EROSION",
+      "causal_strength": "HISTORICAL_CAUSAL",
+      "sources": [
+        "NBER_W35491"
+      ]
+    }
+  ],
+  "sources": {
+    "QJE_2007_FAMILY_SUCCESSION": {
+      "doi": "10.1162/qjec.122.2.647"
+    },
+    "AER_2006_INHERITED_CONTROL": {
+      "doi": "10.1257/aer.96.5.1559"
+    },
+    "NBER_W16874": {
+      "url": "https://www.nber.org/papers/w16874"
+    },
+    "NBER_W22131": {
+      "url": "https://www.nber.org/papers/w22131"
+    },
+    "INSEAD_NOKIA": {
+      "url": "https://www.insead.edu/faculty-research/publications/case-studies/nokia-inside-story-rise-and-fall-a-technology-giant"
+    },
+    "OECD_JAPAN_2019": {
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-japan-2019_fd63f374-en.html"
+    },
+    "OECD_JAPAN_2024": {
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-japan-2024_41e807f9-en.html"
+    },
+    "OECD_JAPAN_2026": {
+      "url": "https://www.oecd.org/en/publications/oecd-economic-surveys-japan-2026_54cc833d-en.html"
+    },
+    "NISTEP_2024": {
+      "url": "https://www.nistep.go.jp/sti_indicator/2024/"
+    },
+    "IMF_WP_2024_246": {
+      "url": "https://www.elibrary.imf.org/view/journals/001/2024/246/article-A001-en.xml"
+    },
+    "NATURE_2017_JAPAN": {
+      "url": "https://www.nature.com/articles/nature.2017.22444"
+    },
+    "NBER_W19962": {
+      "url": "https://www.nber.org/papers/w19962"
+    },
+    "NATURE_REV_GENETICS_2001": {
+      "url": "https://www.nature.com/articles/35088598"
+    },
+    "NBER_W27107": {
+      "url": "https://www.nber.org/papers/w27107"
+    },
+    "NBER_W35491": {
+      "url": "https://www.nber.org/papers/w35491"
+    }
+  }
+}

@@ -19,6 +19,7 @@
 
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
+- `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md` — 생성위험·보상비대칭·포획·권력피드백의 착취적 국소수렴 후보
 
 질문:
 **자기이익을 추구하는 인간·AI·미래 지능체가 왜 서로의 독립성·이탈·오류수정·미래 기여 가능성을 파괴하지 않고 공존할 장기적 이유를 가질 수 있는가?**
@@ -48,6 +49,7 @@ R0/R1이 언제 실패하는지 공격한다.
 - `research/` — 연구 프레임·실험 로드맵
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md` — UFER/UCP 개념 제안·경계·반증조건·사례DB 프로그램
 - `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md` — 사례 DB 이후 승격할 고정보 테스트 큐; 현재 미실행
+- `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md` — 가족·클랜·기업·국가·독재체제 사례와 반례
 - `experiments/` — 합성/코드 실험
 - `edge_cases/` — 공격 사례·극단 조건
 - `docs/LITERATURE_CROSSWALK_*` — 외부 문헌 교차검증

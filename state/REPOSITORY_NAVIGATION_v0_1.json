@@ -48,7 +48,8 @@
         "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
         "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
         "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
-        "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md"
+        "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md"
       ]
     },
     {
@@ -60,7 +61,8 @@
         "edge_cases/",
         "docs/LITERATURE_CROSSWALK_*",
         "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
-        "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md"
+        "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
+        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md"
       ]
     },
     {
@@ -213,5 +215,6 @@
   "raw_discovery_reservoir": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
   "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
   "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
-  "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md"
+  "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_1.json"
 }

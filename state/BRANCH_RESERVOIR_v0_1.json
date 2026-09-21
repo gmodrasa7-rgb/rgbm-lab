@@ -107,6 +107,12 @@
       "status": "META-CHALLENGE",
       "prompt": "EOA/ECS/FCS/ECTS may over-diagnose normal abstention or become a license for speculative noise. Test whether exploratory over-abstention is actually distinct from established over-abstention/over-refusal, whether candidate suppression occurs before output refusal, whether factuality constraints causally spill over after controlling other factors, and whether type-aware gating preserves factuality better than simpler baselines.",
       "resurrection_condition": "Any EOA, ECS, FCS, ECTS, hypothesis-generation, counterfactual, scenario, forecast, or abstention proposal."
+    },
+    {
+      "id": "BR-018",
+      "status": "META-CHALLENGE",
+      "prompt": "ELC/GSC may moralize ordinary contracting, confuse low productivity with exploitation, or infer long-run innovation loss from wage/reward patterns without causal identification. Find cases with low creator pay but high generativity, high creator pay but low innovation, legitimate centralized capture that funds risky exploration, and Japan-like stagnation explained better by demographics, macro shocks, or sector composition than extraction.",
+      "resurrection_condition": "Any ELC, GSC, creator-reward, labour dualism, innovation decline, or exploitative-convergence claim."
     }
   ]
 }
