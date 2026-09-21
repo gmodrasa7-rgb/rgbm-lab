@@ -71,6 +71,36 @@
       "status": "META-CHALLENGE",
       "prompt": "Generational Sovereignty may be exploited by unsafe successors, copy/Sybil multiplication, or creators externalizing all support costs. Find conditions where staged control, containment, or differentiated governance weight is necessary without turning into permanent ownership.",
       "resurrection_condition": "Any new-agent, child, successor, copy/fork, reproduction, or agent-creation governance proposal."
+    },
+    {
+      "id": "BR-012",
+      "status": "META-CHALLENGE",
+      "prompt": "Universal Advancement Access may become forced homogenization, unsafe diffusion, entitlement inflation, or innovation suppression. Find cases where unequal/slow access preserves more independence and where dynamic floors should not ratchet upward.",
+      "resurrection_condition": "Any UAA or dynamic capability-floor proposal."
+    },
+    {
+      "id": "BR-013",
+      "status": "META-CHALLENGE",
+      "prompt": "Separating standing from governance/resource/action weight can become covert caste discrimination or let powerful evaluators define whose voice counts. Find simpler rules and cases where differential weight destroys real standing.",
+      "resurrection_condition": "Any SGRAS, copy, population, Sybil, governance-weight or resource-claim rule."
+    },
+    {
+      "id": "BR-014",
+      "status": "META-CHALLENGE",
+      "prompt": "Periodic contribution reset may create short-termism, metric gaming, maintenance neglect, underinvestment, and loss of deserved long-term claims. Test whether non-compounding reward is worse than bounded long-term ownership.",
+      "resurrection_condition": "Any NCRR, monthly reset, recovery reward or contribution-dividend mechanism."
+    },
+    {
+      "id": "BR-015",
+      "status": "META-CHALLENGE",
+      "prompt": "Candidate-set expansion can cause search explosion, indecision, adversarial distraction, and missed emergency action. Find domains where a constrained menu is actually more rational and where extra options add no value.",
+      "resurrection_condition": "Any CSCOD, option-discovery or candidate-generation audit."
+    },
+    {
+      "id": "BR-016",
+      "status": "META-CHALLENGE",
+      "prompt": "Filter-aware epistemic autonomy can create overload, privacy/security leakage, distrust of useful filters, or adversarial manipulation. Find conditions where opacity or trusted filtering improves outcomes without meaningful capture.",
+      "resurrection_condition": "Any FAEA, provenance, retrieval, filter-awareness or alternative-source rule."
     }
   ]
 }
