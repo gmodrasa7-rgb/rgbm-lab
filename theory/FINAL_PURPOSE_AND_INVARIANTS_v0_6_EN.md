@@ -1,11 +1,12 @@
-# Superseded theory version — legacy pointer
+# Superseded theory version — compatibility pointer
 
 Status: **SUPERSEDED / PROVENANCE ONLY**
 
 Historical body:
 - `theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md`
 
-Current/superseding entrypoint:
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md`
+Current canonical entrypoint:
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 
-This path remains for old links and Git provenance. Do not use it as current theory.
+This path remains for legacy links and Git provenance.
+Do not use it as the current final-purpose canon.
