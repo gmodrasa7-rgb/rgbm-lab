@@ -247,17 +247,18 @@ Index questions:
 Completion rule: every meaning-bearing artifact should map to at least one conceptual node and each applicable facet. Multiple facet membership is expected, not treated as duplication.
 
 
-## Pass 3 residual-candidate cross-index
+## Corrected PASS 3 residual-candidate cross-index
 
 | Candidate | Disposition | Existing facet/axis | Current debt |
 |---|---|---|---|
-| LC-010 Declarative–Causal Coupling Failure | KEEP_SUBAXIS | F4 + F10 | generalized verification that declared gates causally constrain action/state transitions |
-| LC-017 Coexistence Basin | HOLD_MODEL | F0 + F8 + GAP-X/Z | state variables, basin boundary, and stability criterion unresolved |
-| LC-023 Universal-policy vs Individualized-node Collision | HOLD_MEASUREMENT | F14 + F3 | no dedicated identification test for universal override vs task-relevant individualized state |
+| LC-017 Coexistence Basin | KEEP_SUBAXIS / HOLD_MODEL | F0 + F8 + GAP-X/Z | state variables, basin boundary, tipping, hysteresis, and recovery criterion unresolved |
+| LC-023 Universal-policy vs Individualized-node Collision | KEEP_SUBAXIS / HOLD_MEASUREMENT | F3 + F4 + F10 + F14 | no dedicated identification test for universal override vs task-relevant longitudinal individualized state |
 
 Merge trace:
-- LC-005 → F14 / VIS-ACS proto-affect ladder
-- LC-015 → PRC / GAP-J/X threshold metric
-- LC-016 → Self-Interested Coexistence + ELC/GSC / GAP-X comparison metric
+- LC-002 → F0/F7/F12 + UFER + Information Diversity/Data Fixation; ontology branch remains historical HOLD.
+- LC-005 → F14 + Interest/Boredom/Resonance + VIS/ACS lineage.
 
-Rule: this table adds neither a new facet nor a new top-level GAP. It preserves non-redundant test debt inside existing facets.
+Concurrent-branch record:
+- Prior LC-010 / LC-015 / LC-016 dispositions remain preserved as provenance but are not inputs to PASS 4 of the corrected five-pass chain.
+
+Rule: this table adds neither a new facet nor a new top-level GAP. It tracks only the non-redundant test debt surviving corrected PASS 3 inside existing facets.
