@@ -1,0 +1,54 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "purpose": "Provenance-aware schema for future RAW discovery entries.",
+  "required_for_new_entries": [
+    "raw_id",
+    "source_grade",
+    "origin",
+    "literalness",
+    "raw_statement",
+    "classification_state",
+    "privacy_class",
+    "unresolved_provenance"
+  ],
+  "source_grades": {
+    "S0_CURRENT_DIRECT": "Directly present in the current conversation.",
+    "S1_PRIMARY_ARTIFACT": "Primary GitHub/Library artifact from the relevant time.",
+    "S2_RECOVERED_CONVERSATION_RECORD": "Recovered conversation record or recovery artifact directly preserving the idea.",
+    "S3_SUMMARY_MEMORY": "Summary or memory only; original wording not confirmed.",
+    "S4_ASSISTANT_RECONSTRUCTION": "Assistant reconstruction from multiple clues.",
+    "S5_UNKNOWN": "Provenance currently unknown."
+  },
+  "literalness": [
+    "VERBATIM",
+    "CLOSE_PARAPHRASE",
+    "SUMMARY",
+    "RECONSTRUCTION"
+  ],
+  "origin": [
+    "USER",
+    "ASSISTANT",
+    "MIXED",
+    "UNKNOWN"
+  ],
+  "classification_states": [
+    "UNCLASSIFIED",
+    "ALREADY_REPRESENTED",
+    "PARTIAL_OVERLAP",
+    "POSSIBLE_GAP",
+    "DISTINCT_CAUSAL_MECHANISM",
+    "COUNTEREXAMPLE",
+    "TRANSLATION_LOSS",
+    "SUPERSEDED",
+    "CONFLICT",
+    "UNCLEAR"
+  ],
+  "privacy_classes": [
+    "PUBLIC_RESEARCH_SAFE",
+    "PRIVATE_GENERALIZED_ONLY",
+    "DO_NOT_PERSIST_RAW"
+  ],
+  "evidence_rule": "RAW persistence does not promote truth, novelty, or scientific evidence.",
+  "legacy_note": "RAW-001..RAW-060 predate this schema. Source-grade them only when supporting provenance is actually inspected; do not infer retroactively."
+}
