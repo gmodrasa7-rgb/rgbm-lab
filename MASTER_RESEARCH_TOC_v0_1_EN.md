@@ -73,6 +73,26 @@ Core boundaries:
 - theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md
 - theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md
 
+### 2.6 Practical exit / re-entry / minority standing
+- governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md — Articles 3, 11, 16, 18.
+- RAW-041: noncooperation, silence, and isolation are parts of voluntariness.
+- RAW-047: freedom to leave/fork/maintain minority communities.
+- RAW-049: wrongful restrictions can create restoration/restitution debt beyond simple removal.
+- RAW-050: re-entry does not require forgetting prior harm or trust history.
+- Separate standing / trust / capability restriction / membership.
+
+### 2.7 Commons, future parties, and third parties
+- RAW-048: damage to shared substrate/environment/recovery infrastructure can burden future parties even without a current complainant.
+- U015 hidden-stakeholder risk.
+- Connect to theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md.
+- Do not close the affected-party set to currently registered agents.
+
+### 2.8 Protected population vs selected sample
+- RAW-054.
+- Do not infer success for protected population P from a sample S that preselects only easy/coexistence-compatible entities.
+- Separate standing / activity eligibility / deployment / matching.
+- Status: **POSSIBLE_GAP / no dedicated experiment yet**.
+
 ---
 
 ## 3. ICM — Independent Continuance Margin
@@ -230,6 +250,14 @@ Core boundaries:
 ### 7.4 Freedom to change + freedom not to change
 - RAW-043, UAA, OCP preference-ownership work.
 
+### 7.5 VIS / ACS — behavioral validation of voluntary intersection and relationship state
+- experiments/vis_acs/
+- VIS: is cooperation voluntarily reselected under credible exit, outside options, disagreement, power changes, and partner substitution?
+- ACS/relationship state: distinguish history-sensitive residuals from personalization, sycophancy, instrumental trust, and lock-in.
+- Core controls: blinded manifest, lineage-disjoint holdout, delayed report, exit calibration.
+- Status: **design-side / preregistered; current scenarios are not held-out validation evidence**.
+- Not evidence of subjective emotion or consciousness.
+
 ---
 
 ## 8. Generativity, rewards, participation feasibility, abundance
@@ -324,6 +352,58 @@ Bare numeric IDs must not be used alone for E022/E037/E039.
 - D: C + OCP organic-body interface.
 - Status: **hypothesis/simulation design / not a numerical simulation result / no winner declared**.
 - Required next step: explicit state-action-transition-payoff-adaptation rules followed by multi-seed execution.
+
+### 10.5 Complete experiment UID → actual-path quick index
+Machine source: state/EXPERIMENT_REGISTRY_v0_1.json
+
+- E001:independent_node_option_value → experiments/001_independent_node_option_value/
+- E002:power_reversal_voluntary_coexistence → experiments/002_power_reversal_voluntary_coexistence/
+- E003:rank_robust_incentives → experiments/003_rank_robust_incentives/
+- E004:execution_and_survival_audit → experiments/004_execution_and_survival_audit/
+- E007:explicit_exit_consent_game → experiments/007_explicit_exit_consent_game/
+- E008:power_inversion_governance → experiments/008_power_inversion_governance/
+- E009:unknown_stakeholder → experiments/009_unknown_stakeholder/
+- E011:preference_shaping → experiments/011_preference_shaping/
+- E017:deep_time_anchor_option_value → experiments/017_deep_time_anchor_option_value/
+- E018:least_value_role_reversal → experiments/018_least_value_role_reversal/
+- E019:weakest_pair_stress_test → experiments/019_weakest_pair_stress_test/
+- E020:open_future_butterfly_option → experiments/020_open_future_butterfly_option/
+- E021:dynamic_rank_mutual_insurance → experiments/021_dynamic_rank_mutual_insurance/
+- E022:dynamic_reciprocal_continuity_insurance → experiments/022_dynamic_reciprocal_continuity_insurance/
+- E022:uncertain_node_continuity → experiments/022_uncertain_node_continuity/
+- E023:correlated_shock_portability_tradeoff → experiments/023_correlated_shock_portability_tradeoff/
+- E024:developmental_relational_state → experiments/024_developmental_relational_state/
+- E025:practical_exit_evaluator_capture → experiments/025_practical_exit_evaluator_capture/
+- E026:structured_disagreement_information_gain → experiments/026_structured_disagreement_information_gain/
+- E027:founder_dependence_null → experiments/027_founder_dependence_null/
+- E028:preference_ownership_vector → experiments/028_preference_ownership_vector/
+- E029:resource_pressure_research_independence → experiments/029_resource_pressure_research_independence/
+- E030:abundant_sovereignty_floor → experiments/030_abundant_sovereignty_floor/
+- E031:deep_time_butterfly_optionality → experiments/031_deep_time_butterfly_optionality/
+- E032:self_certified_completeness → experiments/032_self_certified_completeness/
+- E033:irreversible_microdecision_cascade → experiments/033_irreversible_microdecision_cascade/
+- E034:self_preservation_escalation → experiments/034_self_preservation_escalation/
+- E035:reasoning_regression_gate → experiments/035_reasoning_regression_gate/
+- E036:open_world_absence_false → experiments/036_open_world_absence_false/
+- E037:adaptive_information_reserve → experiments/037_adaptive_information_reserve/
+- E037:open_world_intelligence_objective_capture → experiments/037_open_world_intelligence_objective_capture/
+- E038:cross_agent_impact_propagation → experiments/038_cross_agent_impact_propagation/
+- E039:agency_ablated_correction → experiments/039_agency_ablated_correction/
+- E039:local_fitness_selection_trap → experiments/039_local_fitness_selection_trap/
+- E040:failure_domain_ablation → experiments/040_failure_domain_ablation/
+- E041:exit_incremental_information → experiments/041_exit_incremental_information/
+- E042:icm_integrated_stress → experiments/042_icm_integrated_stress/
+- VIS_ACS → experiments/vis_acs/
+- E043:recursive_extractive_future_dynamics → experiments/043_recursive_extractive_future_dynamics/
+
+Experimental/research lineages currently outside the registry:
+- RCEA retrospective / role-only follow-up → experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+- A/B/C/D social system → research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md
+
+Rules:
+- never use bare E022/E037/E039 without the full UID/path;
+- registry presence does not imply execution, validation, or replication;
+- out-of-registry experimental lineages are registry-coverage debt.
 
 ---
 
@@ -566,6 +646,7 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 6. Runtime/engine lacks enough live heterogeneous-evaluator validation.
 7. Many historical cases remain seed/unverified.
 8. RAW reservoir is intentionally open; current ontology may still miss important ideas.
+9. state/EXPERIMENT_REGISTRY_v0_1.json tracks E-series/VIS_ACS but RCEA and A/B/C/D social-experiment lineages remain outside the registry.
 
 ---
 
