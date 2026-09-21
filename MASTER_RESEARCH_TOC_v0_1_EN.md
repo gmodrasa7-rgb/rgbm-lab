@@ -99,6 +99,11 @@ Core boundaries:
 - **7 Lowest-Rank Continuance & Generativity Floor** — lowest-ranked entities retain nonzero continuance/recovery/future-contribution paths.
 - 0–7 is not exhaustive; new failure modes may add or revise invariants, but meaning-integrity must be rechecked.
 
+### 1.5 Falsifiable claim backbone quick map
+CLAIMS.md remains under HOLD_LANGUAGE_GATE; this is an omission-check map, not canonical promotion.
+C001→§5/E001; C002a→§1–2/E002–E003; C002b→§2–3/E025/E041; C003→§2/4/E017; C004→§7/E024/VIS; C005→§5/E026/E039/E040; C006→§2/6/E018/E021/E022; C007→GAP-J; C008→GAP-C; C009→§2; C010→§5/E026-live-pending; C011→§5/E026/E037; C012→§13/E027; C013→§7/E028; C014→§9/13/E029; C015→§6/E008; C016→§8/E030; C017→§2/4/E031; C018→§4/E032; C019→§4/E033; C020→§6/E034; C021→§4/E036; C022→§5/E037; C023→§8/E038; C024→§1/E035–E038 synthesis.
+Any claim without a §/experiment/GAP connection is a master-TOC coverage failure.
+
 ---
 
 ## 2. Standing, sovereignty, continuity, weakest node
@@ -681,6 +686,10 @@ Founder-dependence testing:
 - These preserve historical state, conversation recovery, and time-indexed judgments.
 - History/recovery does not overwrite current canon; extract deltas and revalidate against current theory/research/review/state.
 
+### 13.9 Constitution 18-article coverage
+1→§2; 2→GAP-O; 3→§2+GAP-C; 4→§4/7; 5→§3/8; 6→§6; 7→GAP-J/O/C; 8→§6/13; 9→§8; 10→GAP-J/N; 11→GAP-A/H/§8; 12→GAP-N/§8/9; 13→§5; 14→§2; 15→§13; 16→GAP-C; 17→§6/GAP-O; 18→§8/GAP-A/C.
+All 18 are connected to the TOC; connection does not mean experimental validation.
+
 ---
 
 ## 14. Runtime / Engine — connecting research logic to actual reasoning
@@ -901,29 +910,38 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 
 ## 20. Next validation priorities
 
-### P0
-1. Repair parent/OCP domain boundary.
-2. Prior-art baseline vs Intersection-residual held-out test.
-3. RCEA role-only swap experiment.
-4. Live failure-domain independence test.
-5. **GAP-D Dual Stop Rules** — separate discovery-stop from action/deployment-stop.
-6. **GAP-G Multi-layer Epistemic Control Surface** — measure effective independence across model/memory/retrieval/source/instruction/evaluation/institution.
-7. **GAP-H Protected Population Selection Audit** — prevent selected samples from substituting for the full standing population.
-8. **GAP-F Internal-Other Substitution Test** — test when singleton internal independence can substitute for external independent agents.
-9. RAW-063 closure ↔ pluralist-paralysis boundary experiment.
-10. Candidate-generation vs evaluation vs rendering omission experiment.
-11. Real-world proxies and long-horizon cases for Generative Reservoir.
+### P0-A — tests that can directly kill core claims
+1. Prior-art baseline vs Intersection residual held-out test.
+2. GAP-F Internal-Other Substitution Test.
+3. GAP-I Invariant Conflict & Non-scalar Arbitration.
+4. GAP-O Dissent–Harm Identification.
+5. RCEA role-only swap.
+6. GAP-G Multi-layer Epistemic Control Surface.
+7. GAP-H Protected Population Selection Audit.
+
+### P0-B — structural/execution foundations
+8. Repair parent/OCP domain boundary.
+9. Live failure-domain independence.
+10. GAP-D Dual Stop Rules.
+11. Candidate-generation vs evaluation vs rendering omission.
+12. GAP-K Adversary Endogenesis.
+13. GAP-N Scale Transition / Chokepoint Conversion.
+14. GAP-J Authority & Stewardship Lifecycle.
+15. Closure ↔ pluralist-paralysis boundary.
+16. Generative Reservoir real-world proxy validation.
 
 ### P1
-12. **GAP-A Collective/Commons Sovereignty**
-13. **GAP-B Consent Lifecycle**
-14. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**
-15. **GAP-E Value Plurality after Abundance**
-16. Successor-dilemma prior art + experiment.
-17. Future-self authorship / preference ownership.
-18. Positive-sum rewards + noncompounding contribution.
-19. Sybil stress for standing/population/resource/action separation.
-20. OCP X1–X6 P0 gaps.
+17. GAP-A Collective/Commons Sovereignty.
+18. GAP-B Consent Lifecycle.
+19. GAP-C Sanction–Appeal–Restitution–Recovery Justice.
+20. GAP-E Value Plurality after Abundance.
+21. Successor-dilemma prior art + E-S tests.
+22. Future-self authorship / preference ownership.
+23. Positive-sum reward + noncompounding contribution.
+24. Sybil stress for standing/population/resource/action separation.
+25. OCP X1–X6 P0 gaps.
+26. Execute GAP-L as an FAEA boundary test.
+27. Execute GAP-M as C010/E026 live evaluation.
 
 ---
 
