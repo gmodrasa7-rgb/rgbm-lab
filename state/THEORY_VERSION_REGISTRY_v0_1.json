@@ -151,5 +151,82 @@
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
     "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md"
-  ]
+  ],
+  "s06_version_lineage_cleanup": {
+    "status": "COMPLETE",
+    "effective_date": "2026-09-21",
+    "rule": "Current entrypoint controls family status. Older root bodies are historical/superseded even if their internal historical status line says CORE/HOLD. Compatibility pointers must name the current entrypoint.",
+    "semantic_units_added": 0,
+    "classified_root_ko_paths": 18,
+    "lineages": {
+      "final_purpose": {
+        "current": "v0.9",
+        "current_ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "current_en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+        "compatibility_pointers": [
+          "v0.1",
+          "v0.2",
+          "v0.3",
+          "v0.4",
+          "v0.5",
+          "v0.6"
+        ],
+        "historical_root_bodies": [
+          "v0.7",
+          "v0.8"
+        ],
+        "cleanup": "v0.1-v0.6 pointers repointed from stale v0.7 to v0.9; v0.7-v0.8 bodies visibly marked SUPERSEDED."
+      },
+      "open_world_objective_capture": {
+        "current": "v0.2",
+        "legacy": [
+          "v0.1"
+        ],
+        "legacy_mode": "compatibility pointer with archived body"
+      },
+      "candidate_set_closure": {
+        "current": "v0.2",
+        "legacy": [
+          "v0.1"
+        ],
+        "legacy_mode": "root historical body with SUPERSEDED banner"
+      },
+      "dominance_successor": {
+        "current": "v0.3",
+        "legacy": [
+          "v0.1",
+          "v0.2"
+        ],
+        "legacy_mode": "root historical bodies with SUPERSEDED banner"
+      },
+      "extractive_local_convergence": {
+        "current": "v0.3",
+        "legacy": [
+          "v0.1",
+          "v0.2"
+        ],
+        "legacy_mode": "root historical bodies with SUPERSEDED banner"
+      },
+      "recursive_extractive_capacity": {
+        "current": "v0.2",
+        "legacy": [
+          "v0.1"
+        ],
+        "legacy_mode": "root historical body with SUPERSEDED banner"
+      },
+      "unknown_frontier_expansion": {
+        "current": "v0.3",
+        "legacy": [
+          "v0.1",
+          "v0.2"
+        ],
+        "legacy_mode": "root historical bodies with SUPERSEDED banner"
+      }
+    },
+    "interpretation_boundary": [
+      "SUPERSEDED does not mean false; it means not the current family entrypoint.",
+      "Historical bodies remain provenance and may contain ideas not fully carried forward.",
+      "Re-promotion requires explicit branch-lifecycle review, not old filename discovery."
+    ]
+  }
 }
