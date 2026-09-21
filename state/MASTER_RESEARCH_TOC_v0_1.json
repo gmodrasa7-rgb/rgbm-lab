@@ -581,7 +581,8 @@
     "docs/history/INDEX_KO.md",
     "research/private/INDEX_KO.md",
     "theory/archive/superseded/INDEX_KO.md",
-    "state/REPOSITORY_NAVIGATION_v0_1.json"
+    "state/REPOSITORY_NAVIGATION_v0_1.json",
+    "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md"
   ],
   "invariant_quick_map": [
     {
@@ -1142,5 +1143,16 @@
       "GAP-A",
       "GAP-C"
     ]
+  },
+  "evidence_layer_model": {
+    "layers": [
+      "T_THEORY",
+      "M_MEASUREMENT_IDENTIFICATION",
+      "E_EXPERIMENT_EXECUTION",
+      "X_EXTERNAL_VALIDATION"
+    ],
+    "rule": "document count or synthetic/test/audit success must not substitute for missing downstream evidence layers",
+    "human_matrix_ko": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
+    "human_matrix_en": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md"
   }
 }
