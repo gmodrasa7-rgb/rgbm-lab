@@ -6,9 +6,9 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY 
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `docs`
-- Current paths: **136**
+- Current paths: **146**
 - [R] directly referenced by v0.1: **18**
-- [U] not directly referenced by v0.1: **118**
+- [U] not directly referenced by v0.1: **128**
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -51,6 +51,16 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md`
 [U] `docs/INDEX_EN.md`
 [R] `docs/INDEX_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_KO.md`
+[U] `docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_EN.md`
+[U] `docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_KO.md`
 [U] `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
 [U] `docs/LEGACY_BRANCH_POLICY_2026-09-18_EN.md`
 [U] `docs/LEGACY_BRANCH_POLICY_2026-09-18_KO.md`
