@@ -1026,7 +1026,7 @@
   "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4.",
   "semantic_review_progress": {
     "status": "IN_PROGRESS",
-    "reviewed_units": 13,
+    "reviewed_units": 22,
     "reviewed_ko_source_paths": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
@@ -1040,7 +1040,16 @@
       "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
       "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
       "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
-      "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md"
+      "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+      "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+      "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+      "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+      "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+      "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+      "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+      "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+      "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md"
     ],
     "batches": {
       "PART_1_S01_FOUNDATIONAL_CORE": {
@@ -1250,8 +1259,163 @@
           "RESEARCH_RELATION_GRAPH_v0_1 remains stale; verified relations are staged here until enough content-level units are reviewed for graph rebuild.",
           "FINAL_PURPOSE v0.9 and LOWEST_RANK contain mixed normative/empirical or parent/domain layers and therefore require semantic splitting rather than wholesale promotion."
         ]
+      },
+      "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY": {
+        "status": "COMPLETE_FIRST_PASS",
+        "method": "Content-level review of Korean Original 1 with English Original 2 mirror verification. Dispositions classify semantic role and evidence state, not truth.",
+        "units": [
+          {
+            "id": "P1S02-U01",
+            "name": "AI Open-World Intelligence Deficit × Objective Capture v0.2",
+            "ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+            "en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+            "disposition": "KEEP",
+            "role": "AI_RISK_CAUSAL_HYPOTHESIS_FAMILY",
+            "boundary": "Keep SD/EC/OC/AR/RD as a falsifiable interaction family. The unified function and Capability–Openness growth relation are not validated quantitative laws."
+          },
+          {
+            "id": "P1S02-U02",
+            "name": "Epistemic Non-Closure & Branch Preservation v0.2",
+            "ko": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+            "en": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
+            "disposition": "KEEP",
+            "role": "DISCOVERY_ACTION_SEPARATION_ARCHITECTURE",
+            "boundary": "Preserve branch generation/challenge separately from irreversible action authority. Branch preservation is not evidence that a branch is true."
+          },
+          {
+            "id": "P1S02-U03",
+            "name": "EOA / ECS / ECTS v0.2",
+            "ko": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+            "en": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md",
+            "disposition": "HOLD",
+            "role": "OUTPUT_TYPE_AND_ABSTENTION_IDENTIFICATION_CANDIDATE",
+            "boundary": "Observable over-abstention/type-suppression distinctions are useful, but the FCS causal story and need for a distinct subtype require matched tests."
+          },
+          {
+            "id": "P1S02-U04",
+            "name": "HAC / ETS v0.1",
+            "ko": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+            "en": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+            "disposition": "HISTORICAL",
+            "role": "SUPERSEDED_TERMINOLOGY_PROVENANCE",
+            "boundary": "Preserve as provenance. HAC presupposes hallucination-aversion as cause; EOA/ECS/ECTS v0.2 is the preferred cause-neutral formulation."
+          },
+          {
+            "id": "P1S02-U05",
+            "name": "Catastrophic Closure v0.1",
+            "ko": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+            "en": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "HIGH_REACH_INTERACTION_RISK_HYPOTHESIS",
+            "boundary": "Retain Unknown × Monoculture × Irreversibility × Reach / Recovery-Diversity as an interaction hypothesis, not as a calibrated risk equation."
+          },
+          {
+            "id": "P1S02-U06",
+            "name": "Filter-Aware Epistemic Autonomy v0.1",
+            "ko": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+            "en": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "FILTER_VISIBILITY_AND_CROSS_CHECK_SUBAXIS",
+            "boundary": "Keep only if filter/retrieval/provenance visibility detects failures not already exhausted by UFER/EISC/preference-sovereignty."
+          },
+          {
+            "id": "P1S02-U07",
+            "name": "Local-Fitness Selection Trap × Evaluator-Recursion Capture v0.1",
+            "ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+            "en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "CROSS_DOMAIN_SELECTION_PRESSURE_HYPOTHESIS",
+            "boundary": "Keep evaluator-recursion mechanism as testable structure. Broad historical/economic generalization remains unvalidated and must not be inferred from analogy alone."
+          },
+          {
+            "id": "P1S02-U08",
+            "name": "Unknown Paradox & Open Development Core v0.1",
+            "ko": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+            "en": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
+            "disposition": "MODIFY",
+            "role": "UPSTREAM_SYNTHESIS_AND_CLAIM_FAMILY_PARENT",
+            "boundary": "Preserve as a living synthesis map, but its U001–U011 claims now span multiple dedicated descendants and should not be treated as one validated theory object."
+          },
+          {
+            "id": "P1S02-U09",
+            "name": "AI Development for Open-World Sovereignty v0.1",
+            "ko": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
+            "en": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "AI_DEVELOPMENT_AND_EVALUATION_HYPOTHESIS",
+            "boundary": "Keep as the competence/scaffold test program. Do not infer that more capability automatically yields open-world calibration or that runtime success proves model-native generalization."
+          }
+        ],
+        "relations": [
+          {
+            "from": "P1S02-U08",
+            "to": "P1S02-U01",
+            "type": "DECOMPOSED_INTO_RISK_MODEL",
+            "note": "The broad unknown/control self-sealing idea is operationalized for AI through SD/EC/OC/AR/RD."
+          },
+          {
+            "from": "P1S02-U08",
+            "to": "P1S02-U02",
+            "type": "DECOMPOSED_INTO_ARCHITECTURE",
+            "note": "Non-closure turns the broad self-sealing concern into discovery/action separation and branch preservation."
+          },
+          {
+            "from": "P1S02-U01",
+            "to": "P1S02-U09",
+            "type": "MOTIVATES_EVALUATION_TARGET",
+            "note": "The AI risk model motivates testing whether capability growth is accompanied by open-world correction competence."
+          },
+          {
+            "from": "P1S02-U02",
+            "to": "P1S02-U03",
+            "type": "USES_CONTENT_TYPE_BOUNDARY",
+            "note": "Discovery lanes require hypotheses/scenarios/candidates to be distinguished from factual assertions and canonical action."
+          },
+          {
+            "from": "P1S02-U04",
+            "to": "P1S02-U03",
+            "type": "SUPERSEDED_BY",
+            "note": "EOA/ECS/ECTS removes the unproven hallucination-aversion causal presupposition from HAC/ETS."
+          },
+          {
+            "from": "P1S02-U05",
+            "to": "P1S02-U01",
+            "type": "SPECIALIZES_HIGH_REACH_INTERACTION",
+            "note": "Catastrophic closure is a high-reach interaction specialization overlapping unknown exposure, correlated control, irreversibility, and recovery diversity."
+          },
+          {
+            "from": "P1S02-U06",
+            "to": "P1S02-U08",
+            "type": "FILTER_AWARE_SUBAXIS",
+            "note": "FAEA asks whether the agent can detect how its own epistemic option set is filtered or hidden."
+          },
+          {
+            "from": "P1S02-U07",
+            "to": "P1S02-U01",
+            "type": "CROSS_DOMAIN_STRUCTURAL_ANALOG",
+            "note": "Evaluator recursion in institutions is structurally analogous to objective/evaluator capture but is not evidence that the AI mechanism holds."
+          },
+          {
+            "from": "P1S02-U07",
+            "to": "P1S02-U02",
+            "type": "CREATES_NEED_FOR_INDEPENDENT_CHALLENGE",
+            "note": "Winner-rewrites-evaluator dynamics motivate protected independent correction lanes."
+          },
+          {
+            "from": "P1S02-U09",
+            "to": "P1S02-U03",
+            "type": "EVALUATES_WITH",
+            "note": "Type-aware false-closure/abstention tests are one component of the AI-development evaluation program."
+          }
+        ],
+        "notes": [
+          "HAC/ETS v0.1 is retained only as terminology provenance; EOA/ECS/ECTS v0.2 is the preferred cause-neutral formulation.",
+          "Unknown Paradox v0.1 remains a living synthesis parent, not a single validated theory object.",
+          "Catastrophic Closure remains qualitative/structural until variables and function form are operationally validated.",
+          "No new top-level GAP/FACET was created."
+        ]
       }
     },
-    "next_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    "next_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
   }
 }
