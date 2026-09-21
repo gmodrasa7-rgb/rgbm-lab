@@ -654,6 +654,27 @@ Core loop:
 
 Status: **P0 EPISTEMIC-CAUSAL GAP / connected to E036, E017, and candidate-set closure but not identical**.
 
+
+### GAP-X — Bargaining / Credible Commitment / Outside-Option Dynamics
+The conditional coexistence hypothesis already distinguishes ex-ante attractiveness, ex-post deviation, practical exit, and commitment stability, but there is no dedicated experimental lineage for bargaining under changing disagreement points, outside options, time pressure, renegotiation, and power shifts. Initial agreement and incentives to honor the agreement after becoming stronger are distinct problems.
+
+Status: **P0 INTEGRATION/EXPERIMENT GAP / central coexistence-stability debt**.
+
+### GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
+Current work covers deception, evaluator capture, provenance, and threat classification, but it does not integrate the classic principal-agent problems of hidden type/information and hidden action. Full surveillance can damage privacy/sovereignty while weak monitoring can increase moral hazard. The missing problem is incentive-compatible cooperation without assuming truthful reporting or fully observable action.
+
+Status: **P0 INFORMATION-ASYMMETRY / MECHANISM-DESIGN GAP**.
+
+### GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
+GAP-N/R measure effective coalition control and chokepoints after coalition formation, but they do not model which coalitions form, split, merge, or remain stable. Nominally many independent agents can collapse into a few effective coalitions, producing false plurality. Model internal payoff division, exit costs, side payments, inter-coalition externalities, cartel formation, and coalition-proof stability.
+
+Status: **P0 DYNAMICAL/INSTITUTIONAL GAP**.
+
+### Round 4 external-prior-art mappings without new GAP proliferation
+- **Public goods / free-riding / endogenous institution formation** → GAP-A + S08 + GAP-Y/Z.
+- **Polycentric governance / subsidiarity / multilevel coordination** → GAP-A/P/R/Z.
+- **Consensus/BFT agreement != semantic validity** → S05 + GAP-G/U.
+
 ### Round 3 cross-axis recovery — explicit mappings without new GAP proliferation
 - **Causal participation / simulation non-equivalence** → GAP-F + C003/C004/C010 + E024/E026.
 - **Goal autonomy / future-self authorship** → S07 + PSRCI + GAP-B.
@@ -1035,6 +1056,11 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 4. **GAP-V Causal Reach Burden** — evidence/review burden versus reach, irreversibility, and recovery-path loss.
 5. **GAP-W Erased Counterfactual** — pruning that destroys its own future falsification channel.
 
+### P0-D — External institutional/strategic prerequisites
+1. **GAP-X Bargaining / Credible Commitment** — agreement stability under changing outside options and power shifts.
+2. **GAP-Y Hidden Information / Hidden Action** — incentive compatibility without erasing privacy.
+3. **GAP-Z Coalition Formation / Collusion** — endogenous coalition formation, externalities, dissolution, and stability.
+
 ### P1
 20. GAP-A Collective/Commons Sovereignty.
 21. GAP-B Consent Lifecycle.
@@ -1072,6 +1098,9 @@ Before a major Project Intersection judgment, a new AI/session should check:
 17. conclusions survive wording/order/label/denominator/baseline/renderer nuisance tests.
 18. evidence burden is matched to causal reach, irreversibility, and independent recovery-path loss.
 19. the intervention does not erase future falsification channels and then use their absence as self-validation.
+20. bargaining/credible commitment/outside-option dynamics are explicitly tested.
+21. hidden information/action and incentive compatibility are handled without assuming honesty.
+22. coalition formation, collusion, and inter-coalition externalities are separated from nominal agent count.
 
 ---
 
