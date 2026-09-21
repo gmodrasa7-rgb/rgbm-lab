@@ -29,9 +29,11 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 - `theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md`
 - `theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md`
 - `theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md`
+- `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md` — UFER/UCP: unknown-frontier expansion reasoning and self-sealing unknown closure
 
 ### R2 — Falsification, experiments, and competing hypotheses
 - `research/`
+- `research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
 - `experiments/`
 - `edge_cases/`
 - `docs/LITERATURE_CROSSWALK_*`
