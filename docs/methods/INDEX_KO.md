@@ -5,3 +5,7 @@
 이 폴더의 규칙은 해당 문서의 현재 상태와 governance 상위 규칙을 함께 확인한다.
 
 상위 색인: `../INDEX_KO.md`
+
+## 현재 활성 방법론
+
+- `CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md` — 큰 주장을 원자화하고 역사·기술·조직 사례와 반례를 DB화한 뒤 실험으로 승격하는 프로토콜
