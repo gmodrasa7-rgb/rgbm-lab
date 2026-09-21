@@ -879,16 +879,24 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 2. Prior-art baseline vs Intersection-residual held-out test.
 3. RCEA role-only swap experiment.
 4. Live failure-domain independence test.
-5. RAW-063 closure ↔ pluralist-paralysis boundary experiment.
-6. Candidate-generation vs evaluation vs rendering omission experiment.
-7. Real-world proxies and long-horizon cases for Generative Reservoir.
+5. **GAP-D Dual Stop Rules** — separate discovery-stop from action/deployment-stop.
+6. **GAP-G Multi-layer Epistemic Control Surface** — measure effective independence across model/memory/retrieval/source/instruction/evaluation/institution.
+7. **GAP-H Protected Population Selection Audit** — prevent selected samples from substituting for the full standing population.
+8. **GAP-F Internal-Other Substitution Test** — test when singleton internal independence can substitute for external independent agents.
+9. RAW-063 closure ↔ pluralist-paralysis boundary experiment.
+10. Candidate-generation vs evaluation vs rendering omission experiment.
+11. Real-world proxies and long-horizon cases for Generative Reservoir.
 
 ### P1
-8. Successor-dilemma prior art + experiment.
-9. Future-self authorship / preference ownership.
-10. Positive-sum rewards + noncompounding contribution.
-11. Sybil stress for standing/population/resource/action separation.
-12. OCP X1–X6 P0 gaps.
+12. **GAP-A Collective/Commons Sovereignty**
+13. **GAP-B Consent Lifecycle**
+14. **GAP-C Restitution & Recovery Debt**
+15. **GAP-E Value Plurality after Abundance**
+16. Successor-dilemma prior art + experiment.
+17. Future-self authorship / preference ownership.
+18. Positive-sum rewards + noncompounding contribution.
+19. Sybil stress for standing/population/resource/action separation.
+20. OCP X1–X6 P0 gaps.
 
 ---
 
