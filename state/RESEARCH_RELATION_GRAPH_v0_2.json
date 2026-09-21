@@ -7,7 +7,7 @@
   "supersedes_for_core_semantics": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
   "v0_1_status": "Retained as structural/bootstrap provenance; its 944-artifact-era mapping is not current semantic ground truth.",
   "coverage": {
-    "reviewed_semantic_units": 45,
+    "reviewed_semantic_units": 44,
     "boundary_external_nodes": 1,
     "total_nodes": 49,
     "verified_staged_edges": 74,
@@ -21,18 +21,20 @@
     "repository_semantic_completeness": false,
     "repository_path_completeness": false,
     "scope": "PART_1 substantive current/recovered theory first pass only",
-    "active_reviewed_edges": 57,
-    "provenance_only_edges": 17,
+    "active_reviewed_edges": 55,
+    "provenance_only_edges": 19,
     "boundary_residual_only_edges": 0,
     "s08_added_high_value_relations": 6,
     "reviewed_source_artifacts": 44,
-    "semantic_container_nodes": 2,
+    "semantic_container_nodes": 3,
     "pointer_nodes": 1,
-    "s09a_semantic_split": "COMPLETE_DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST"
+    "s09a_semantic_split": "COMPLETE_DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST",
+    "active_method_protocol_units": 2,
+    "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED"
   },
   "disposition_counts": {
-    "MODIFY": 7,
-    "KEEP": 19,
+    "MODIFY": 4,
+    "KEEP": 21,
     "CANON": 2,
     "HOLD": 13,
     "HISTORICAL": 4
@@ -47,7 +49,9 @@
     "boundary_active_leakage": [],
     "all_edge_endpoints_resolved": true,
     "s08_attack_audit_pass": true,
-    "s09a_semantic_unit_surgery_pass": true
+    "s09a_semantic_unit_surgery_pass": true,
+    "s09b_dependency_audit_pass": true,
+    "s09b_physical_moves_performed": false
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -436,15 +440,25 @@
     {
       "id": "P1S03-U07",
       "name": "Human Research Continuity–Infrastructure Coevolution Protocol v0.2",
-      "type": "SEMANTIC_UNIT",
-      "disposition": "MODIFY",
-      "role": "REAL_WORLD_EXPERIMENT_PROTOCOL_MISPLACED_IN_THEORY",
+      "type": "METHOD_PROTOCOL_UNIT",
+      "disposition": "KEEP",
+      "role": "REAL_WORLD_RESEARCH_CONTINUITY_EXPERIMENT_PROTOCOL",
       "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
       "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
-      "boundary": "Content is useful as an operating experiment with explicit truth separation, but its semantic role is protocol/experiment rather than theory. Preserve now; later move or pointerize after dependency audit.",
+      "boundary": "S09B dependency audit: operating research/experiment protocol, not a theory truth claim. It operationalizes continuity, exit, dependency and power-growth checks while separating support outcomes from coexistence-theory truth.",
       "strongest_counterexample": null,
       "minimum_test": null,
-      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "semantic_domain": "METHOD_PROTOCOL",
+      "active_semantic_node": true,
+      "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__PHYSICAL_MOVE_DEFERRED",
+      "linked_experiments": [
+        "experiments/029_resource_pressure_research_independence/"
+      ],
+      "linked_methods": [
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md"
+      ],
+      "physical_move_gate": "Refresh stale 981-path structural inventory against current 985-blob tree, then migrate KO/EN together with compatibility pointers."
     },
     {
       "id": "P1S03-U08",
@@ -579,28 +593,45 @@
     {
       "id": "P1S04-U07",
       "name": "Cross-Reasoning Resonance Loop v1 Recovered",
-      "type": "SEMANTIC_UNIT",
-      "disposition": "MODIFY",
-      "role": "ACTIVE_RESEARCH_METHOD_CANDIDATE_MISPLACED_IN_THEORY",
+      "type": "METHOD_PROTOCOL_UNIT",
+      "disposition": "KEEP",
+      "role": "STRUCTURED_DISAGREEMENT_RESEARCH_METHOD_CANDIDATE",
       "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
       "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
-      "boundary": "The surviving content is a structured-disagreement method: marginal correction/hypothesis gain from independent disagreement that survives reality checks. 'Resonance' is not consensus or a mystical variable.",
+      "boundary": "S09B dependency audit: structured independent precommitment, disagreement extraction, falsification, reality checking and feedback. E026 is the direct validation program; not an independent coexistence theorem.",
       "strongest_counterexample": "Structured disagreement adds no held-out correction or hypothesis value beyond cheaper single-model/self-critique baselines after cost and false-correction are counted.",
       "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation.",
-      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
+      "semantic_domain": "METHOD",
+      "active_semantic_node": true,
+      "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__PHYSICAL_MOVE_DEFERRED",
+      "linked_experiments": [
+        "experiments/026_structured_disagreement_information_gain/"
+      ],
+      "physical_move_gate": "Refresh structural inventory, then migrate KO/EN together to docs/methods with legacy compatibility pointers."
     },
     {
       "id": "P1S04-U08",
       "name": "Recursive Coevolution Loop v0.1",
-      "type": "SEMANTIC_UNIT",
-      "disposition": "MODIFY",
-      "role": "LEGACY_SINGLE_LANGUAGE_MIXED_RELATIONSHIP_AND_OPERATING_MODEL",
+      "type": "SEMANTIC_CONTAINER",
+      "disposition": "MODIFY_SPLIT_PARENT",
+      "role": "LEGACY_MIXED_CONTAINER_GENERIC_COEXISTENCE_LOOP_PLUS_FOUNDER_OPERATIONS",
       "ko": null,
       "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-      "boundary": "Generic voluntary re-selection/exit/correction loop overlaps Conditional Coexistence and the real-world coevolution protocol, while the capital-recovery loop is founder/operation-specific. Placeholder CVI weights are not validated constants. Korean Original 1 / English Original 2 pair is missing.",
+      "boundary": "S09B dependency audit: generic voluntary reselection overlaps Conditional Coexistence; independent reasoning overlaps Cross-Reasoning; capital/infrastructure recursion overlaps the real-world continuity protocol and E029; physical extension overlaps the dedicated Physical Extension Protocol. Placeholder CVI weights are unvalidated. Split before creating any current KO/EN pair.",
       "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
       "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version.",
-      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
+      "semantic_domain": "MIXED_LEGACY",
+      "active_semantic_node": false,
+      "placement_status": "DO_NOT_PROMOTE_OR_TRANSLATE_AS_ONE_CURRENT_OBJECT",
+      "overlap_targets": [
+        "P1S01-U02",
+        "P1S03-U07",
+        "P1S04-U07",
+        "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
+        "experiments/029_resource_pressure_research_independence/"
+      ]
     },
     {
       "id": "P1S05-U01",
@@ -1193,18 +1224,18 @@
       "from": "P1S04-U08",
       "to": "P1S01-U02",
       "type": "OVERLAPS_CONDITIONAL_COEXISTENCE",
-      "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence.",
+      "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence. S09B: retained as provenance/overlap mapping because P1S04-U08 is a non-active mixed legacy container pending split.",
       "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
-      "scope": "ACTIVE_REVIEWED_RELATION",
+      "scope": "PROVENANCE_ONLY",
       "directionality": "SYMMETRIC_SEMANTICS_CANONICAL_SINGLE_EDGE"
     },
     {
       "from": "P1S04-U08",
       "to": "P1S03-U07",
       "type": "OVERLAPS_REAL_WORLD_PROTOCOL",
-      "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol.",
+      "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol. S09B: retained as provenance/overlap mapping because P1S04-U08 is a non-active mixed legacy container pending split.",
       "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
-      "scope": "ACTIVE_REVIEWED_RELATION",
+      "scope": "PROVENANCE_ONLY",
       "directionality": "SYMMETRIC_SEMANTICS_CANONICAL_SINGLE_EDGE"
     },
     {
@@ -1633,7 +1664,7 @@
     "next_gate": "S09: split mixed semantic units and reclassify misplaced protocol/method artifacts without changing their substantive claims."
   },
   "non_active_node_counts": {
-    "MIXED_SOURCE_CONTAINERS": 2,
+    "MIXED_SOURCE_CONTAINERS": 3,
     "POINTER": 1,
     "BOUNDARY_EXTERNAL": 1
   }

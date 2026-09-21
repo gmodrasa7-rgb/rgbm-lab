@@ -1551,9 +1551,14 @@
             "name": "Human Research Continuity–Infrastructure Coevolution Protocol v0.2",
             "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
             "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
-            "disposition": "MODIFY",
-            "role": "REAL_WORLD_EXPERIMENT_PROTOCOL_MISPLACED_IN_THEORY",
-            "boundary": "Content is useful as an operating experiment with explicit truth separation, but its semantic role is protocol/experiment rather than theory. Preserve now; later move or pointerize after dependency audit."
+            "disposition": "KEEP",
+            "role": "REAL_WORLD_RESEARCH_CONTINUITY_EXPERIMENT_PROTOCOL",
+            "boundary": "S09B dependency audit: operating research/experiment protocol, not a theory truth claim. It operationalizes continuity, exit, dependency and power-growth checks while separating support outcomes from coexistence-theory truth.",
+            "semantic_domain": "METHOD_PROTOCOL",
+            "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__MOVE_DEFERRED",
+            "linked_experiments": [
+              "experiments/029_resource_pressure_research_independence/"
+            ]
           },
           {
             "id": "P1S03-U08",
@@ -1818,22 +1823,37 @@
             "name": "Cross-Reasoning Resonance Loop v1 Recovered",
             "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
             "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
-            "disposition": "MODIFY",
-            "role": "ACTIVE_RESEARCH_METHOD_CANDIDATE_MISPLACED_IN_THEORY",
-            "boundary": "The surviving content is a structured-disagreement method: marginal correction/hypothesis gain from independent disagreement that survives reality checks. 'Resonance' is not consensus or a mystical variable.",
+            "disposition": "KEEP",
+            "role": "STRUCTURED_DISAGREEMENT_RESEARCH_METHOD_CANDIDATE",
+            "boundary": "S09B dependency audit: structured independent precommitment, disagreement extraction, falsification, reality checking and feedback. E026 is the direct validation program; not an independent coexistence theorem.",
             "strongest_counterexample": "Structured disagreement adds no held-out correction or hypothesis value beyond cheaper single-model/self-critique baselines after cost and false-correction are counted.",
-            "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation."
+            "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation.",
+            "semantic_domain": "METHOD",
+            "placement_status": "LEGACY_THEORY_PATH_COMPATIBILITY__MOVE_DEFERRED",
+            "linked_experiments": [
+              "experiments/026_structured_disagreement_information_gain/"
+            ]
           },
           {
             "id": "P1S04-U08",
             "name": "Recursive Coevolution Loop v0.1",
             "ko": null,
             "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-            "disposition": "MODIFY",
-            "role": "LEGACY_SINGLE_LANGUAGE_MIXED_RELATIONSHIP_AND_OPERATING_MODEL",
-            "boundary": "Generic voluntary re-selection/exit/correction loop overlaps Conditional Coexistence and the real-world coevolution protocol, while the capital-recovery loop is founder/operation-specific. Placeholder CVI weights are not validated constants. Korean Original 1 / English Original 2 pair is missing.",
+            "disposition": "MODIFY_SPLIT_PARENT",
+            "role": "LEGACY_MIXED_CONTAINER_GENERIC_COEXISTENCE_LOOP_PLUS_FOUNDER_OPERATIONS",
+            "boundary": "S09B dependency audit: generic voluntary reselection overlaps Conditional Coexistence; independent reasoning overlaps Cross-Reasoning; capital/infrastructure recursion overlaps the real-world continuity protocol and E029; physical extension overlaps the dedicated Physical Extension Protocol. Placeholder CVI weights are unvalidated. Split before creating any current KO/EN pair.",
             "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
-            "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version."
+            "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version.",
+            "semantic_domain": "MIXED_LEGACY",
+            "active_semantic_unit": false,
+            "placement_status": "SPLIT_REQUIRED_BEFORE_ANY_CURRENT_KO_EN_PAIR",
+            "overlap_targets": [
+              "P1S01-U02",
+              "P1S03-U07",
+              "P1S04-U07",
+              "docs/methods/PHYSICAL_EXTENSION_PROTOCOL_v0_1.md",
+              "experiments/029_resource_pressure_research_independence/"
+            ]
           }
         ],
         "relations": [
@@ -1913,13 +1933,15 @@
             "from": "P1S04-U08",
             "to": "P1S01-U02",
             "type": "OVERLAPS_CONDITIONAL_COEXISTENCE",
-            "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence."
+            "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence.",
+            "scope": "PROVENANCE_ONLY"
           },
           {
             "from": "P1S04-U08",
             "to": "P1S03-U07",
             "type": "OVERLAPS_REAL_WORLD_PROTOCOL",
-            "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol."
+            "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol.",
+            "scope": "PROVENANCE_ONLY"
           }
         ],
         "notes": [
@@ -2113,5 +2135,23 @@
     "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
     "active_atomic_semantic_units": 45,
     "next": "PART_1_S09B_PROTOCOL_METHOD_DEPENDENCY_AUDIT_AND_RECLASSIFICATION"
+  },
+  "s09b_protocol_method_dependency_audit": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "decisions": {
+      "P1S03-U07": "KEEP_AS_METHOD_PROTOCOL__MOVE_DEFERRED",
+      "P1S04-U07": "KEEP_AS_METHOD__MOVE_DEFERRED",
+      "P1S04-U08": "MODIFY_SPLIT_PARENT__NO_CURRENT_PAIR"
+    },
+    "current_tree_observation": {
+      "blob_paths": 985
+    },
+    "queue_anchor": {
+      "entries": 981,
+      "path_snapshot_blob_paths": 981,
+      "refresh_required": true
+    },
+    "next": "PART_1_S09C0_REFRESH_STRUCTURAL_985_PATH_SNAPSHOT_BEFORE_PHYSICAL_MIGRATION"
   }
 }
