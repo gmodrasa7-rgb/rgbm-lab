@@ -26,6 +26,7 @@ Humans and AI should use these indexes to locate detail. **Indexes are navigatio
 - theory/archive/superseded/INDEX_KO.md — superseded historical theory
 - state/REPOSITORY_NAVIGATION_v0_1.json — detailed machine classification
 - state/MASTER_RESEARCH_TOC_v0_1.json — machine-readable form of this TOC
+- RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md — Theory/Measurement/Experiment/External evidence-debt map
 
 When indexes conflict, check the latest Korean Original 1 canon, version registry, and audit record together.
 
@@ -890,6 +891,12 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 ---
 
 ## 19. Current structural defects / v0.1 warnings
+
+### 19.0 Maturity/evidence-debt entry point
+- RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md
+- Prefer missing T/M/E/X layers over document count when assessing maturity.
+- Do not treat theory growth with External=HOLD as research completion.
+
 
 1. OCP implementation rules are mixed into FINAL_PURPOSE_AND_INVARIANTS_v0_9; parent/child separation needs repair.
 2. Theory-generation rate exceeds independent verification rate.
