@@ -8,7 +8,7 @@ Purpose: reduce semantic omissions in the Master TOC while avoiding interruption
 1. Read-only comparison of the current canon, facet index, coverage matrix, prior R1–R5 audits, and the repository tree. **Complete.**
 2. First-pass filtering of candidates that cannot be reduced to existing GAP A–Z or Facet F0–F16. Do not promote them to new theory. **Complete.**
 3. Reverse-check shortlisted candidates against actual artifacts and classify KEEP / MERGE / HOLD / KILL. **Complete (corrected).**
-4. Apply only KEEP/MERGE results to the Master TOC, Facet Index, and Coverage Matrix with minimal edits; synchronize Korean Original 1 first, then English Original 2.
+4. Apply only KEEP/MERGE results to the Master TOC, Facet Index, and Coverage Matrix with minimal edits; synchronize Korean Original 1 first, then English Original 2. **Complete against corrected PASS 3.**
 5. Final reverse audit for duplication, links, versions, Korean-English meaning preservation, TOC-to-file reachability, and preservation of unpromoted RAW material.
 
 ## Stop rules per pass
@@ -113,3 +113,16 @@ Final disposition:
 - Detail: audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.md
 
 Decision: PASS 3/5 CORRECTED COMPLETE. PASS 4 PENDING REVALIDATION.
+
+
+## Corrected PASS 4 integration — authoritative state
+- Input: corrected PASS 3 LC-002 / LC-005 / LC-017 / LC-023.
+- MERGE: LC-002 → UFER + Information Diversity/Data Fixation; LC-005 → Interest/Boredom/Resonance + VIS/ACS/F14.
+- KEEP_SUBAXIS + HOLD: LC-017, LC-023.
+- Master TOC v0.2 / Facet Index / Coverage Matrix no longer count the prior concurrent LC-010/015/016 dispositions as corrected PASS 3 residuals.
+- LC-010/015/016 records remain preserved as provenance.
+- Korean Original 1 was updated first, then English Original 2.
+- The directly observed tree at PASS 4 close is 980 paths; synchronization of the 976-path inventory/semantic queue is deferred to PASS 5.
+- Detail: audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_EN.md
+
+Decision: PASS 4/5 COMPLETE. PASS 5 PENDING.
