@@ -1,4 +1,7 @@
 # 착취적 국소수렴(ELC)과 생성잉여 포획(GSC) v0.1
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 이 family의 진입점은 `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md`이다. 아래 과거 상태표현은 현재 판정을 덮어쓰지 않는다.
+
 ### Extractive Local Convergence / Generative Surplus Capture
 ### 2026-09-21
 
