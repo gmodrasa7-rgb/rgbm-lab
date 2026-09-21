@@ -5,3 +5,5 @@ Role: literature and historical cross-checks against internal hypotheses. Materi
 Rules: separate source evidence from project claims, preserve population/time/condition differences, and do not confuse synthetic with empirical evidence.
 
 Parent index: `../INDEX_EN.md`
+
+- `ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_EN.md` — interdisciplinary crosswalk for ELC/GSC

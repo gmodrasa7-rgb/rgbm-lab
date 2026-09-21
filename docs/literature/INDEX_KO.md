@@ -8,3 +8,5 @@
 - synthetic 결과와 empirical evidence 혼동 금지
 
 상위 색인: `../INDEX_KO.md`
+
+- `ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md` — ELC/GSC와 exploration-exploitation, hold-up, monopsony, voice, rent/power-feedback 문헌 교차검토

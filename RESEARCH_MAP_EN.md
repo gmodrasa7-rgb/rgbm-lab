@@ -18,7 +18,7 @@ Korean is Original 1. English is Original 2. Unsuffixed historical prose is not 
 ### R0 — Final purpose and invariants
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
-- `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md` — ELC/GSC candidate linking generative risk, capture, and power feedback
+- `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md` — ELC/GSC candidate linking generative risk, capture, and power feedback
 
 Core question: why might self-interested humans, AI, and future intelligences have long-horizon reasons to preserve one another's independence, exit, error correction, and future generativity instead of eliminating, absorbing, or permanently dominating one another?
 
@@ -122,3 +122,6 @@ Physical moves/deletions require reference checks, a verified newer canon, prese
 All remain HOLD and each has a dedicated adversarial branch BR-008~011.
 
 - `governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_EN.md` — separates source-backed named-entity facts from theory interpretation and public labeling.
+
+- `research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md` — ELC mechanism falsification program.
+- `docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_EN.md` — literature boundary crosswalk.

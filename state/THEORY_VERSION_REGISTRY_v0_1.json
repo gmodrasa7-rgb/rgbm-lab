@@ -104,14 +104,19 @@
       "attack_branch": "BR-017"
     },
     "extractive_local_convergence": {
-      "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
-      "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+      "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
       "cases_ko": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
       "cases_en": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
+      "literature_ko": "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md",
+      "literature_en": "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_EN.md",
+      "test_program_ko": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
+      "test_program_en": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
+      "measurement_schema": "state/ELC_MEASUREMENT_VECTOR_v0_1.json",
       "public_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
       "private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
       "publication_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
-      "status": "HOLD_CASE_SUPPORTED_PUBLIC_ANONYMIZED"
+      "status": "HOLD_INTERDISCIPLINARY_TESTABLE_REVISED"
     }
   },
   "superseded_policy": {

@@ -49,7 +49,7 @@
         "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
         "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
         "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md"
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md"
       ]
     },
     {
@@ -62,7 +62,9 @@
         "docs/LITERATURE_CROSSWALK_*",
         "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
         "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
-        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md"
+        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+        "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
+        "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md"
       ]
     },
     {
@@ -219,5 +221,6 @@
   "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
   "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
   "named_entity_case_publication_risk_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
-  "elc_private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json"
+  "elc_private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+  "elc_measurement_vector": "state/ELC_MEASUREMENT_VECTOR_v0_1.json"
 }

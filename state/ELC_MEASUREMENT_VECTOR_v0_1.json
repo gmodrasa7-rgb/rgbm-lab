@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "status": "MEASUREMENT_VECTOR_CANDIDATE_NO_SCALAR",
+  "theory": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+  "principle": "Do not collapse ELC into one score before empirical calibration.",
+  "dimensions": [
+    {
+      "id": "UR",
+      "name_ko": "성공가치 보유",
+      "name_en": "Upside Retention",
+      "question": "생성주체가 자신이 만든 성공가치의 경제적·지적·경력적 upside를 어느 정도 유지하는가?",
+      "caveat": "Attribution may be joint and non-separable."
+    },
+    {
+      "id": "FB",
+      "name_ko": "실패부담",
+      "name_en": "Failure Burden",
+      "question": "실패손실을 생성자와 통제자가 어떻게 나누는가?",
+      "caveat": "High creator burden may reduce entry while raising effort among entrants."
+    },
+    {
+      "id": "MO",
+      "name_ko": "이동성·대체경로",
+      "name_en": "Mobility and Outside Options",
+      "question": "거절·이직·스핀아웃·다른 후원자 선택이 가능한가?",
+      "caveat": "Excessive turnover can destroy accumulated team knowledge."
+    },
+    {
+      "id": "CC",
+      "name_ko": "통제집중",
+      "name_en": "Control Concentration",
+      "question": "평가·자원·IP·배포·진입권이 얼마나 집중됐는가?",
+      "caveat": "Centralization can be efficient in emergencies or capital-intensive projects."
+    },
+    {
+      "id": "VS",
+      "name_ko": "발언·반례 안전성",
+      "name_en": "Voice Safety",
+      "question": "나쁜 소식·반례·실패를 말해도 보복 없이 지속가능한가?",
+      "caveat": "Not all silence is harmful; timing and noise matter."
+    },
+    {
+      "id": "EX",
+      "name_ko": "탐색배분",
+      "name_en": "Exploration Allocation",
+      "question": "불확실 신규탐색에 자원·시간이 실제 배분되는가?",
+      "caveat": "Expected non-monotonic relation."
+    },
+    {
+      "id": "NE",
+      "name_ko": "신규진입",
+      "name_en": "New Entry",
+      "question": "새 인재·기업·가설·후계자가 실질적으로 진입할 수 있는가?",
+      "caveat": "Raw entry count can be gamed."
+    },
+    {
+      "id": "GO",
+      "name_ko": "생성산출",
+      "name_en": "Generative Output",
+      "question": "새 범주·고영향 발견·새 기업·새 해결책·유효반례가 장기적으로 나오는가?",
+      "caveat": "Use multiple lagged outputs."
+    }
+  ],
+  "core_classification": {
+    "required_patterns": [
+      "asymmetric_capture_or_hold_up",
+      "capture_to_control_feedback",
+      "long_horizon_generativity_erosion"
+    ],
+    "mediators": [
+      "mobility_loss",
+      "voice_suppression",
+      "exploration_entry_reduction",
+      "selection_exit"
+    ],
+    "exclusions": [
+      "resource_shock_without_capture_feedback",
+      "low_wage_alone",
+      "centralization_without_generativity_erosion",
+      "innovation_decline_explained_by_external_shock"
+    ]
+  }
+}
