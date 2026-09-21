@@ -32,6 +32,7 @@ Examples:
 - `INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md`
 - `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_EN.md`
 - `FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_EN.md`
+- `EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_EN.md` — governance candidate combining cross-domain ICM reserves with local advance support and later settlement to reduce latency failure; rescue claims cannot convert into sovereignty
 
 ## G2 — State, ledgers, checkpoints
 

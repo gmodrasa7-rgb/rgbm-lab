@@ -32,6 +32,7 @@ G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장
 - `INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md`
 - `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md`
 - `FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md`
+- `EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md` — 위기 개체의 ICM 붕괴 전에 다영역 보험기금과 주변개체 선지원→사후정산으로 latency failure를 줄이는 거버넌스 후보. 구조채권의 지배권 전환 금지
 
 이 계층은 연구대상/후보이므로 G0 운영규칙과 동일한 권위로 취급하지 않는다.
 
