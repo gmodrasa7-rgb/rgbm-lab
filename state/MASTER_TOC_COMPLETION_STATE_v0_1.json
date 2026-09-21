@@ -1,0 +1,114 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "status": "ACTIVE_DISCOVERY_FIRST",
+  "canonical_language": "ko",
+  "roadmap_ko": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
+  "roadmap_en": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
+  "governing_priority": [
+    "possibility_emergence_and_discovery",
+    "structure_and_relation_mapping",
+    "flow_and_comprehension_rearrangement",
+    "content_gap_completion",
+    "duplicate_and_misplacement_quarantine",
+    "strengthening_and_formalization",
+    "verification_and_falsification",
+    "modify_hold_kill_archive"
+  ],
+  "source_universe": {
+    "U-A": "all meaning-bearing artifacts in gmodrasa7-rgb/rgbm-lab",
+    "U-B": "parent-relevant interfaces from connected canonical repositories",
+    "U-C": "recoverable past research conversations and RAW material",
+    "U-D": "private historical recovered failed and KILL lineages",
+    "U-E": "external prior-art problem families used for omission detection"
+  },
+  "phases": [
+    {
+      "id": 0,
+      "name": "roadmap_and_completion_contract",
+      "status": "COMPLETE_PENDING_READBACK"
+    },
+    {
+      "id": 1,
+      "name": "artifact_structure_and_relation_mapping",
+      "status": "IN_PROGRESS"
+    },
+    {
+      "id": 2,
+      "name": "flow_and_comprehension_rearrangement",
+      "status": "BLOCKED_BY_PHASE_1"
+    },
+    {
+      "id": 3,
+      "name": "content_gap_completion",
+      "status": "BLOCKED_BY_PHASE_2"
+    },
+    {
+      "id": 4,
+      "name": "duplicate_unnecessary_misplacement_quarantine",
+      "status": "BLOCKED_BY_PHASE_1_3"
+    },
+    {
+      "id": 5,
+      "name": "strengthening_and_formalization",
+      "status": "DEFERRED_BY_DISCOVERY_FIRST_GATE"
+    },
+    {
+      "id": 6,
+      "name": "verification_experiment_falsification",
+      "status": "DEFERRED_BY_DISCOVERY_FIRST_GATE"
+    },
+    {
+      "id": 7,
+      "name": "modify_hold_kill_archive",
+      "status": "DEFERRED_BY_DISCOVERY_FIRST_GATE"
+    }
+  ],
+  "phase_1_required_outputs": [
+    "artifact_inventory",
+    "semantic_unit_registry",
+    "research_relation_graph",
+    "orphan_and_unclassified_registry",
+    "reverse_coverage_checks"
+  ],
+  "content_states": [
+    "SUBSTANTIVE",
+    "THIN",
+    "STUB",
+    "MISSING",
+    "CONFLICTED",
+    "UNRECOVERED"
+  ],
+  "relation_types": [
+    "IS_PARENT_OF",
+    "IS_CHILD_OF",
+    "DEPENDS_ON",
+    "SUPPORTS",
+    "ATTACKS",
+    "COUNTERHYPOTHESIS_TO",
+    "OPERATIONALIZES",
+    "TESTS",
+    "MEASURES",
+    "SUPERSEDES",
+    "DERIVED_FROM",
+    "CROSS_DOMAIN_INTERFACE",
+    "POTENTIAL_DUPLICATE_OF"
+  ],
+  "discovery_first_gate": {
+    "rule": "During phases 0-4, weak evidence alone cannot KILL a discovery candidate.",
+    "allowed": "semantic duplicate quarantine with provenance preserved; explicit out-of-scope classification; safety-required containment of actions",
+    "prohibited": "deleting negative results, KILL lineage, counterexamples, provenance, or unexplored candidates solely for weak evidence"
+  },
+  "v1_completion_contract": [
+    "all U-A meaning-bearing artifacts mapped or explicitly UNCLASSIFIED_OPEN",
+    "orphan artifacts zero or explicitly justified",
+    "RAW edge cases claims constitution branches gaps experiments cross-indexed",
+    "each axis has minimum semantic content and visible content state",
+    "machine-readable parent child support attack dependency supersession relations exist",
+    "canonical duplicates zero or explicit pointer/alias",
+    "MISSING content state zero",
+    "multi-depth L0-L3 navigation exists",
+    "discovery saturation window recorded",
+    "OPEN_FRONTIER preserved at completion"
+  ]
+}
