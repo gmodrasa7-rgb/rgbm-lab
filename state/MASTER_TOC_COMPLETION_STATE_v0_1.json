@@ -123,14 +123,20 @@
     "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
     "phase_1D_orphan_unclassified": "PENDING_AFTER_SEMANTIC_MAPPING",
     "bottom_up_reverse_audit": "R5_COMPLETE_MULTI_FACET_EXPANSION_F0_F15",
-    "ko_primary_bottom_up_disposition": "COMPLETE_78_OF_78"
+    "ko_primary_bottom_up_disposition": "COMPLETE_78_OF_78",
+    "graph_isolation_audit": "COMPLETE_944_ARTIFACTS_3_NONRESEARCH_CONFIG_ONLY",
+    "latent_concept_recovery": "24_CANDIDATES_INDEXED"
   },
   "current_counts": {
     "tracked_blobs": 944,
     "semantic_mapping_queue": 938,
-    "relation_graph_nodes": 1095,
-    "relation_graph_edges": 1681,
-    "unsuffixed_markdown": 209
+    "relation_graph_nodes": 1137,
+    "relation_graph_edges": 2702,
+    "unsuffixed_markdown": 209,
+    "latent_concepts": 24,
+    "facet_count": 17,
+    "graph_semantic_isolates": 0,
+    "nonresearch_config_isolates": 3
   },
   "master_toc_roles": [
     "research_space_map",
