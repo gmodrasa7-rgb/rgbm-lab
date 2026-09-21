@@ -109,7 +109,8 @@
     "MISSING content state zero",
     "multi-depth L0-L3 navigation exists",
     "discovery saturation window recorded",
-    "OPEN_FRONTIER preserved at completion"
+    "OPEN_FRONTIER preserved at completion",
+    "Master TOC functions as a relation-aware index from each axis to canon, counterexamples, experiments, results, and lineage"
   ],
   "current_phase": 1,
   "phase_1_progress": {
@@ -127,5 +128,12 @@
     "relation_graph_nodes": 1095,
     "relation_graph_edges": 1681,
     "unsuffixed_markdown": 209
-  }
+  },
+  "master_toc_roles": [
+    "research_space_map",
+    "top_level_index",
+    "omission_detector",
+    "relation_navigation",
+    "state_summary"
+  ]
 }
