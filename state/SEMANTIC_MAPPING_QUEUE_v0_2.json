@@ -2,9 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
+  "tree_sha": "73a6494b84af6aadfa8cb76cc2910dcf9d9fb17a",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five bounded semantic-reading queues aligned with Master Research TOC v0.2. Queue order is not evidentiary rank.",
-  "total_entries": 971,
+  "total_entries": 974,
   "batches": {
     "PART_1": {
       "count": 254,
@@ -505,7 +506,7 @@
       ]
     },
     "PART_3": {
-      "count": 220,
+      "count": 223,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -692,6 +693,7 @@
         "governance/rrg_reviews/WORKFLOW_KO.md",
         "governance/rrg_reviews/WORKFLOW.md",
         "state/ARTIFACT_INVENTORY_v0_1.json",
+        "state/ARTIFACT_INVENTORY_v0_2.json",
         "state/BILINGUAL_CANONICAL_STATE_v0_1.json",
         "state/BOTTOM_UP_OMISSION_QUEUE_v0_1.json",
         "state/BRANCH_RESERVOIR_v0_1.json",
@@ -712,6 +714,7 @@
         "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
         "state/MASTER_RESEARCH_TOC_v0_1.json",
         "state/MASTER_TOC_COMPLETION_STATE_v0_1.json",
+        "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
         "state/MASTER_TOC_COVERAGE_STATUS_v0_1.json",
         "state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json",
         "state/PATH_ALIAS_REGISTRY_v0_1.json",
@@ -724,6 +727,7 @@
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
         "state/RESEARCH_RELATION_GRAPH_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
+        "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
         "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
         "state/THEORY_VERSION_REGISTRY_v0_1.json",
         "state/UNKNOWN_PARADOX_CLAIMS_v0_1.json"
