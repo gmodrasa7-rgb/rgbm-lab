@@ -557,6 +557,8 @@
     "P0A RCEA role-only swap",
     "P0A GAP-G Multi-layer Epistemic Control Surface",
     "P0A GAP-H Protected Population Selection Audit",
+    "P0A GAP-Q Entity Individuation",
+    "P0A GAP-P Social Choice / Preference Aggregation",
     "P0B parent/OCP boundary repair",
     "P0B live failure-domain independence",
     "P0B GAP-D Dual Stop Rules",
@@ -915,6 +917,18 @@
       "name": "Dissent–Harm / Non-Aggression Identification Boundary",
       "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP_PARTIAL_NECESSITY_SCREEN",
       "type": "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-P",
+      "name": "Social Choice / Preference Aggregation under Sovereignty",
+      "status": "FOUNDATIONAL_INTEGRATION_MEASUREMENT_GAP",
+      "type": "INTEGRATION_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-Q",
+      "name": "Entity Individuation / Copy–Fork–Merge Standing Accounting",
+      "status": "P0_IDENTIFICATION_GAP",
+      "type": "IDENTIFICATION_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -951,6 +965,18 @@
       "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-2",
       "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-7",
       "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-17"
+    ],
+    "GAP-P": [
+      "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-11",
+      "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
+    ],
+    "GAP-Q": [
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md#Copy-population-attack-remains-unresolved",
+      "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md#uncertain-entityhood"
     ]
   },
   "gap_type_policy": {
@@ -959,7 +985,8 @@
     "MEASUREMENT_GAP": "concept exists but identification/metric/measurement is missing",
     "BOUNDARY_GAP": "strong counterexample or scope condition; does not count as a new theory",
     "EXECUTION_GAP": "design/estimand exists but held-out/live/empirical execution is missing",
-    "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP": "operationally distinguish dissent/refusal/competition from evidence-backed harm or attack, including evaluator self-interest confounds"
+    "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP": "operationally distinguish dissent/refusal/competition from evidence-backed harm or attack, including evaluator self-interest confounds",
+    "IDENTIFICATION_GAP": "the underlying object/unit of measurement is unresolved; downstream governance/population/resource claims depend on it"
   },
   "claim_to_toc_map": {
     "C001": [
