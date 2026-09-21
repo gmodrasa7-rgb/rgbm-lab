@@ -51,6 +51,7 @@ These mechanisms reduce process error; they do not prove R0.
 
 ### R4 — Review, audit, and evidence state
 - `reviews/`
+- `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md`
 - `audits/`
 - `state/`
 - `governance/rrg_reviews/`
