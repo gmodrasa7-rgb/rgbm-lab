@@ -383,6 +383,43 @@ Core rules:
 Founder-dependence testing:
 - E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST.
 
+### 13.4 Research methods — large claim → atomic claim → cases → experiment
+- docs/methods/INDEX_KO.md
+- docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md
+- docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md
+- docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
+- docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md
+- docs/methods/DOMAIN_BOUNDARY_KO.md
+- Decompose broad narratives into atomic claims, competing hypotheses, counterexamples, observable predictions, and tests.
+- Synthetic branch frequencies are not real-world probabilities.
+
+### 13.5 Claim / Branch / Version / Gap state layer
+- CLAIMS.md — **historical/working claim register under HOLD_LANGUAGE_GATE; not standalone canon**
+- state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json
+- state/BRANCH_RESERVOIR_v0_1.json
+- state/THEORY_VERSION_REGISTRY_v0_1.json
+- state/PATH_ALIAS_REGISTRY_v0_1.json
+- state/BILINGUAL_CANONICAL_STATE_v0_1.json
+- state/DOCS_REGISTRY_v0_1.json
+- Do not conclude from current theory text alone; inspect related KILL/HOLD states, resurrection conditions, and version status.
+
+### 13.6 Review / Audit — interpretation-changing verification layer
+- reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md
+- reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md
+- reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md
+- reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md
+- reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md
+- audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md
+- audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md
+- audits/process_integrity/
+- Audit PASS normally applies to the audited structure/language/process scope, not empirical truth of the theory.
+
+### 13.7 Branch lifecycle / falsifier resurfacing
+- governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md
+- state/BRANCH_RESERVOIR_v0_1.json
+- KILL preserves lineage; new substrates, evidence, or regimes can trigger resurrection conditions.
+- Branch count is not progress without nonredundant information or falsification value.
+
 ---
 
 ## 14. Runtime / Engine — connecting research logic to actual reasoning
@@ -403,6 +440,15 @@ Founder-dependence testing:
 - engine/cross_agent_impact_metrics.py
 
 Current status: harnesses exist, but live heterogeneous-model external validation remains limited.
+
+### 14.3 Tests / Tools — executability and regression layer
+- tests/ — benchmark, runtime, provenance, edge-case, and domain-boundary regression tests.
+- tools/run_intersection.py
+- tools/validate_repository_structure.py
+- tools/check_domain_boundary.py
+- tools/check_bilingual_archive.py
+- tools/create_rrg_review.py
+- Test PASS means the code/contract passed that test; it is not scientific external validation.
 
 ---
 
@@ -427,6 +473,24 @@ on held-out problems.
 
 Minimum residual candidates:
 role/power reversal; practical exit; failure-domain lineage; irreversible branch loss; candidate-generation audit; weakest-node/ICM hard floor.
+
+### 15.5 External evidence maps and institutional-transfer attack set
+- references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md
+- references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md
+- docs/literature/INDEX_KO.md
+- docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md
+- docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md
+- docs/literature/EOA_ECS_FCS_ECTS_TERMINOLOGY_CROSSWALK_v0_1_KO.md
+- docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md
+- docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md
+- Use prior art and adjacent evidence to narrow residual claims; prior art does not validate the whole project.
+
+### 15.6 Public / reviewer interface
+- public/PUBLIC_PROGRESS_KO.md
+- public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md
+- public/reviewer_safe_work_sample.md
+- Public/recruiting/funding summaries are rapid orientation artifacts, not higher authority than current canon.
+- Date-stamped public packets must be compared with current claim state.
 
 ---
 
@@ -479,6 +543,16 @@ Rule: extract substrate-neutral residue into main research by meaning, not by co
 - Funding: gmodrasa7-rgb/funding — livelihood/funding evidence is separate from theory truth.
 - Hyundai/stocks: separate repository — not scientific evidence for Project Intersection.
 - GitHub role: storage/provenance/review base; Actions success is not research truth or current-HEAD validation.
+
+### 18.6 Domain, provenance, and public-status metadata
+- DOMAIN_MANIFEST.json
+- ARCHITECTURE_KO.md
+- CANONICAL_REPOSITORIES_KO.md
+- PROVENANCE_KO.md
+- CITATION.cff
+- PUBLIC_INTEREST_DECLARATION_KO.md
+- These record repository roles, contribution lineage, citation metadata, and public-interest intent.
+- Provenance is not proof of world-first novelty and must be revised when earlier prior art is found.
 
 ---
 
