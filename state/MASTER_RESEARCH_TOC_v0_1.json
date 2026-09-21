@@ -573,7 +573,10 @@
     "P0C GAP-T Evaluator Genesis / Authority Bootstrap",
     "P0C GAP-U Measurement / Representation / Nuisance Invariance",
     "P0C GAP-V Causal Reach × Irreversibility × Recovery Burden",
-    "P0C GAP-W Erased-Counterfactual / Self-Justifying Pruning"
+    "P0C GAP-W Erased-Counterfactual / Self-Justifying Pruning",
+    "P0D GAP-X Bargaining / Credible Commitment / Outside-Option Dynamics",
+    "P0D GAP-Y Hidden Information / Hidden Action / Incentive Compatibility",
+    "P0D GAP-Z Coalition Formation / Collusion / Coalition-Proof Stability"
   ],
   "nonclosure_rule": "This TOC is an omission-reduction map, not a boundary on the possible research space.",
   "navigation_indexes": [
@@ -971,6 +974,24 @@
       "name": "Erased-Counterfactual / Self-Justifying Pruning",
       "status": "P0_EPISTEMIC_CAUSAL_GAP",
       "type": "EPISTEMIC_CAUSAL_MECHANISM_GAP"
+    },
+    {
+      "id": "GAP-X",
+      "name": "Bargaining / Credible Commitment / Outside-Option Dynamics",
+      "status": "P0_INTEGRATION_EXPERIMENT_GAP",
+      "type": "BARGAINING_COMMITMENT_INTEGRATION_GAP"
+    },
+    {
+      "id": "GAP-Y",
+      "name": "Hidden Information / Hidden Action / Incentive Compatibility",
+      "status": "P0_INFORMATION_ASYMMETRY_MECHANISM_DESIGN_GAP",
+      "type": "MECHANISM_DESIGN_INFORMATION_ASYMMETRY_GAP"
+    },
+    {
+      "id": "GAP-Z",
+      "name": "Coalition Formation / Collusion / Coalition-Proof Stability",
+      "status": "P0_DYNAMICAL_INSTITUTIONAL_GAP",
+      "type": "COALITION_DYNAMICS_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -1311,7 +1332,8 @@
     "branch_reservoir": "18/18 mapped; mapping does not imply resolution",
     "foundational_gap_registry": "10/10 mapped",
     "ocp_x1_x6": "6/6 mapped",
-    "semantic_round3": "private/recovery/conversation cross-axis pass mapped; not exhaustive and not truth"
+    "semantic_round3": "private/recovery/conversation cross-axis pass mapped; not exhaustive and not truth",
+    "external_prior_art_round4": "bargaining, agency/mechanism-design, coalition-formation, polycentric/public-goods comparison performed; novelty not claimed"
   },
   "foundational_gap_to_toc": {
     "PRC": [
@@ -1434,6 +1456,25 @@
       "RAW-003",
       "RAW-004",
       "RAW-032"
+    ]
+  },
+  "external_prior_art_round4": {
+    "public_goods_free_riding": [
+      "GAP-A",
+      "S08",
+      "GAP-Y",
+      "GAP-Z"
+    ],
+    "polycentric_governance_subsidiarity": [
+      "GAP-A",
+      "GAP-P",
+      "GAP-R",
+      "GAP-Z"
+    ],
+    "consensus_semantic_validity": [
+      "S05",
+      "GAP-G",
+      "GAP-U"
     ]
   }
 }
