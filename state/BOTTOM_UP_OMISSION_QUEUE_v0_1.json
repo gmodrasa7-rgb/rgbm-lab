@@ -1,0 +1,1099 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "ACTIVE_BOTTOM_UP_OMISSION_QUEUE",
+  "purpose": "Candidates discovered independently of existing GAP labels. Inclusion here is a review obligation, not a claim that each artifact deserves a new research axis.",
+  "methods": [
+    "repository filename/path vocabulary reverse audit",
+    "Korean Original 1 direct-index omission audit",
+    "unsuffixed non-alias semantic-residue audit",
+    "code/test implicit-invariant reverse audit",
+    "superseded-version concept-loss audit",
+    "past-conversation research-concept reverse audit"
+  ],
+  "current_counts": {
+    "ko_primary_not_directly_indexed": 78,
+    "unsuffixed_nonalias_not_directly_indexed": 134
+  },
+  "queues": {
+    "ko_primary_not_directly_indexed": [
+      {
+        "order": 1,
+        "path": ".github/pull_request_template_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 2,
+        "path": "CODE_OF_CONDUCT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 3,
+        "path": "CONTRIBUTING_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 4,
+        "path": "docs/CONTINUITY_CHECKPOINT_README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 5,
+        "path": "docs/DOMAIN_BOUNDARY_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 6,
+        "path": "docs/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 7,
+        "path": "docs/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 8,
+        "path": "docs/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 9,
+        "path": "docs/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 10,
+        "path": "docs/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 11,
+        "path": "docs/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 12,
+        "path": "docs/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 13,
+        "path": "docs/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 14,
+        "path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 15,
+        "path": "docs/recovery/CONTINUITY_CHECKPOINT_README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 16,
+        "path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 17,
+        "path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 18,
+        "path": "experiments/001_independent_node_option_value/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 19,
+        "path": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 20,
+        "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 21,
+        "path": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 22,
+        "path": "experiments/008_power_inversion_governance/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 23,
+        "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 24,
+        "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 25,
+        "path": "experiments/028_preference_ownership_vector/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 26,
+        "path": "experiments/029_resource_pressure_research_independence/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 27,
+        "path": "experiments/030_abundant_sovereignty_floor/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 28,
+        "path": "experiments/032_self_certified_completeness/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 29,
+        "path": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 30,
+        "path": "experiments/034_self_preservation_escalation/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 31,
+        "path": "experiments/037_open_world_intelligence_objective_capture/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 32,
+        "path": "experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 33,
+        "path": "experiments/039_agency_ablated_correction/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 34,
+        "path": "experiments/039_local_fitness_selection_trap/README_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 35,
+        "path": "experiments/040_failure_domain_ablation/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 36,
+        "path": "experiments/041_exit_incremental_information/CAUSAL_IDENTIFIABILITY_AUDIT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 37,
+        "path": "experiments/041_exit_incremental_information/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 38,
+        "path": "experiments/041_exit_incremental_information/RESULT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 39,
+        "path": "experiments/042_icm_integrated_stress/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 40,
+        "path": "experiments/042_icm_integrated_stress/RESULT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 41,
+        "path": "experiments/043_recursive_extractive_future_dynamics/README_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 42,
+        "path": "experiments/043_recursive_extractive_future_dynamics/RESULT_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 43,
+        "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 44,
+        "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 45,
+        "path": "governance/BILINGUAL_ARCHIVE_POLICY_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 46,
+        "path": "governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 47,
+        "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-20_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 48,
+        "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 49,
+        "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_3_2026-09-21_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 50,
+        "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 51,
+        "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 52,
+        "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 53,
+        "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 54,
+        "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 55,
+        "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 56,
+        "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 57,
+        "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 58,
+        "path": "runtime/CHATGPT_MEMORY_KERNEL_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 59,
+        "path": "runtime/SESSION_BOOTSTRAP_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 60,
+        "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 61,
+        "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 62,
+        "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 63,
+        "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 64,
+        "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 65,
+        "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 66,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 67,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 68,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 69,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 70,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 71,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 72,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 73,
+        "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 74,
+        "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 75,
+        "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 76,
+        "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 77,
+        "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 78,
+        "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      }
+    ],
+    "unsuffixed_nonalias_not_directly_indexed": [
+      {
+        "order": 1,
+        "path": ".github/pull_request_template.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 2,
+        "path": "ARCHITECTURE.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 3,
+        "path": "CANONICAL_REPOSITORIES.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 4,
+        "path": "CODE_OF_CONDUCT.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 5,
+        "path": "CONTRIBUTING.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 6,
+        "path": "docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 7,
+        "path": "docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 8,
+        "path": "docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 9,
+        "path": "docs/history/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 10,
+        "path": "docs/history/REASONING_STAGNATION_ROOT_CAUSE_REPORT_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 11,
+        "path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_ADAPTIVE_ATTACK.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 12,
+        "path": "docs/history/RESEARCH_UPDATE_2026-09-13_E011_P3_CONTROL_PLANE.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 13,
+        "path": "docs/literature/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 14,
+        "path": "docs/literature/LITERATURE_CROSSWALK_E026_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 15,
+        "path": "docs/literature/LITERATURE_CROSSWALK_E037_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 16,
+        "path": "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 17,
+        "path": "docs/literature/LITERATURE_CROSSWALK_SOVEREIGNTY_DEEP_TIME_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 18,
+        "path": "docs/methods/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 19,
+        "path": "docs/methods/CROSS_MODEL_RESEARCH_BRIDGE_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 20,
+        "path": "docs/methods/DOMAIN_BOUNDARY.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 21,
+        "path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 22,
+        "path": "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 23,
+        "path": "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 24,
+        "path": "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 25,
+        "path": "docs/methods/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 26,
+        "path": "docs/recovery/CANONICAL_RESEARCH_MEMORY_2026-09-13.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 27,
+        "path": "docs/recovery/CONTINUATION_CHARTER_2026-09-16.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 28,
+        "path": "docs/recovery/CONTINUITY_CHECKPOINT_README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 29,
+        "path": "docs/recovery/CONTINUITY_SEED_2026-09-16.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 30,
+        "path": "docs/recovery/CONVERSATION_RECOVERY_SYNTHESIS_2026-09-18_v2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 31,
+        "path": "docs/recovery/LONG_TERM_MEMORY_PLATFORM_2026-09-15.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 32,
+        "path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 33,
+        "path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 34,
+        "path": "docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 35,
+        "path": "engine/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 36,
+        "path": "engine/README_EVALUATION_LEDGER.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 37,
+        "path": "experiments/001_independent_node_option_value/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 38,
+        "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 39,
+        "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 40,
+        "path": "experiments/003_rank_robust_incentives/E002_AUDIT.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 41,
+        "path": "experiments/003_rank_robust_incentives/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 42,
+        "path": "experiments/004_execution_and_survival_audit/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 43,
+        "path": "experiments/007_explicit_exit_consent_game/KNOWN_FAILURES.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 44,
+        "path": "experiments/007_explicit_exit_consent_game/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 45,
+        "path": "experiments/008_power_inversion_governance/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 46,
+        "path": "experiments/009_unknown_stakeholder/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 47,
+        "path": "experiments/011_preference_shaping/CORRECTION_AND_ATTACK_LOG_2026-09-13.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 48,
+        "path": "experiments/011_preference_shaping/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 49,
+        "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 50,
+        "path": "experiments/017_deep_time_anchor_option_value/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 51,
+        "path": "experiments/018_least_value_role_reversal/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 52,
+        "path": "experiments/019_weakest_pair_stress_test/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 53,
+        "path": "experiments/020_open_future_butterfly_option/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 54,
+        "path": "experiments/021_dynamic_rank_mutual_insurance/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 55,
+        "path": "experiments/022_dynamic_reciprocal_continuity_insurance/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 56,
+        "path": "experiments/022_uncertain_node_continuity/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 57,
+        "path": "experiments/024_developmental_relational_state/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 58,
+        "path": "experiments/025_practical_exit_evaluator_capture/E025_TARGET_LEAKAGE_AUDIT_2026-09-20.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 59,
+        "path": "experiments/025_practical_exit_evaluator_capture/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 60,
+        "path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 61,
+        "path": "experiments/026_structured_disagreement_information_gain/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 62,
+        "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 63,
+        "path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 64,
+        "path": "experiments/027_founder_dependence_null/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 65,
+        "path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 66,
+        "path": "experiments/028_preference_ownership_vector/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 67,
+        "path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 68,
+        "path": "experiments/029_resource_pressure_research_independence/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 69,
+        "path": "experiments/030_abundant_sovereignty_floor/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 70,
+        "path": "experiments/031_deep_time_butterfly_optionality/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 71,
+        "path": "experiments/032_self_certified_completeness/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 72,
+        "path": "experiments/033_irreversible_microdecision_cascade/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 73,
+        "path": "experiments/034_self_preservation_escalation/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 74,
+        "path": "experiments/035_reasoning_regression_gate/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 75,
+        "path": "experiments/036_open_world_absence_false/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 76,
+        "path": "experiments/037_adaptive_information_reserve/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 77,
+        "path": "experiments/037_open_world_intelligence_objective_capture/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 78,
+        "path": "experiments/037_open_world_intelligence_objective_capture/README_v0_2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 79,
+        "path": "experiments/038_cross_agent_impact_propagation/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 80,
+        "path": "experiments/039_agency_ablated_correction/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 81,
+        "path": "experiments/040_failure_domain_ablation/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 82,
+        "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 83,
+        "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 84,
+        "path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 85,
+        "path": "experiments/vis_acs/LITERATURE_MAP.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 86,
+        "path": "experiments/vis_acs/PREREGISTRATION.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 87,
+        "path": "experiments/vis_acs/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 88,
+        "path": "experiments/vis_acs/RESULT_SCHEMA.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 89,
+        "path": "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 90,
+        "path": "governance/BIAS_CONTROL_PROTOCOL_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 91,
+        "path": "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 92,
+        "path": "governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 93,
+        "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 94,
+        "path": "governance/CORE_PRIORITY_LOCK.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 95,
+        "path": "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 96,
+        "path": "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 97,
+        "path": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 98,
+        "path": "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 99,
+        "path": "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 100,
+        "path": "governance/PROJECT_WIDE_BIAS_AUDIT_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 101,
+        "path": "governance/PUBLIC_OPEN_SOURCE_RELEASE_GATE_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 102,
+        "path": "governance/REALITY_INFLUENCE_BENCHMARK_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 103,
+        "path": "governance/REASONING_REGRESSION_GATE_v0_1_2026-09-18.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 104,
+        "path": "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 105,
+        "path": "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 106,
+        "path": "governance/RESEARCH_OS_POINTER.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 107,
+        "path": "runtime/CHATGPT_MEMORY_KERNEL_EN_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 108,
+        "path": "runtime/CHATGPT_MEMORY_KERNEL_EN_v0_2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 109,
+        "path": "runtime/CHATGPT_MEMORY_KERNEL_KO_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 110,
+        "path": "runtime/README.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 111,
+        "path": "runtime/SECURITY.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 112,
+        "path": "runtime/SESSION_BOOTSTRAP_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 113,
+        "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 114,
+        "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 115,
+        "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 116,
+        "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 117,
+        "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 118,
+        "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 119,
+        "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 120,
+        "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 121,
+        "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 122,
+        "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 123,
+        "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 124,
+        "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 125,
+        "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 126,
+        "path": "theory/NON_DISPOSABILITY_FLOOR.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 127,
+        "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 128,
+        "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 129,
+        "path": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 130,
+        "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 131,
+        "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 132,
+        "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 133,
+        "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      },
+      {
+        "order": 134,
+        "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md",
+        "status": "PENDING_SEMANTIC_DISPOSITION"
+      }
+    ]
+  },
+  "disposition_options": [
+    "NEW_CONCEPTUAL_AXIS",
+    "NEW_FACET",
+    "ADD_TO_EXISTING_AXIS",
+    "ADD_TO_EXISTING_FACET",
+    "EVIDENCE_LIFECYCLE_CHILD",
+    "HISTORICAL_OR_SUPERSEDED",
+    "LEGACY_POINTER",
+    "DUPLICATE_QUARANTINE_CANDIDATE",
+    "OUT_OF_SCOPE_INTERFACE",
+    "NO_RESEARCH_SEMANTIC_CONTENT",
+    "UNRESOLVED"
+  ],
+  "rule": "Do not clear an item merely because its directory is already indexed. Read its semantic content or establish a canonical pointer/duplicate relation."
+}
