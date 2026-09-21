@@ -17,16 +17,16 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "ad0e4f0112a0925bc91caff864d60560b08509c4",
-    "blobs": 980,
+    "path_snapshot_tree_sha": "8b131ed6b4f0c6fbe4f6a651d883a210b6976446",
+    "blobs": 981,
     "shard_counts": {
       "1": 254,
       "2": 234,
-      "3": 229,
+      "3": 230,
       "4": 117,
       "5": 146
     },
-    "note": "PASS 5 structural path snapshot. Subsequent state-file writes change tree/blob SHAs but not the covered 980-path set."
+    "note": "S07 current path snapshot after adding RESEARCH_RELATION_GRAPH_v0_2. Subsequent state-file writes change tree/blob SHA but not the 981-path set."
   },
   "five_part_status": {
     "PART_1": {
@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Build PART 1 S07 staged core semantic relation graph v0.2 from verified S01–S05 units/relations. Mark it PARTIAL_CORE_ONLY and do not claim 980-artifact semantic completeness.",
+  "next_gate": "Run PART 1 S08 graph attack audit before expansion: duplicate/overlapping relations, directionality, missing high-value relations, hub over-centralization, historical-node leakage, and boundary-node semantics.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -159,9 +159,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S06_COMPLETE_VERSION_LINEAGE_CLEAN",
+      "status": "S07_COMPLETE_PARTIAL_CORE_RELATION_GRAPH_BUILT",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S06_VERSION_LINEAGE_ARCHIVE_POINTER_CLEANUP",
+      "latest_batch": "PART_1_S07_STAGED_CORE_SEMANTIC_RELATION_GRAPH_V0_2",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -213,7 +213,17 @@
         "superseded_body_notices": "ADDED_TO_FINAL_PURPOSE_V0_7_V0_8_AND_LEGACY_CSCOD_DOMINANCE_ELC_RECA_UFER_KO_EN",
         "semantic_units_added": 0
       },
-      "relation_graph_readiness": "READY_FOR_PARTIAL_CORE_SEMANTIC_GRAPH_REBUILD"
+      "relation_graph_readiness": "READY_FOR_PARTIAL_CORE_SEMANTIC_GRAPH_REBUILD",
+      "relation_graph_v0_2": {
+        "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+        "nodes": 45,
+        "reviewed_units": 44,
+        "boundary_nodes": 1,
+        "edges": 63,
+        "validation": "PASS_NO_DUPLICATE_IDS_NO_DANGLING_EDGES",
+        "scope": "PARTIAL_CORE_ONLY",
+        "semantic_completeness": false
+      }
     }
   }
 }
