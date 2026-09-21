@@ -2,10 +2,11 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "status": "ACTIVE_INCREMENTAL_STRUCTURAL_INVENTORY",
-  "purpose": "Current-tree structural inventory for the five-part Master TOC v0.2. Presence is not evidence, canon, or semantic importance.",
+  "tree_sha": "73a6494b84af6aadfa8cb76cc2910dcf9d9fb17a",
+  "status": "ACTIVE_CURRENT_TREE_STRUCTURAL_INVENTORY",
+  "purpose": "Current-tree structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 971,
+    "blobs": 974,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
@@ -23,7 +24,7 @@
       "research": 56,
       "reviews": 19,
       "runtime": 23,
-      "state": 36,
+      "state": 39,
       "tests": 42,
       "theory": 163,
       "tools": 6
@@ -31,12 +32,12 @@
     "by_shard": {
       "1": 254,
       "2": 234,
-      "3": 220,
+      "3": 223,
       "4": 117,
       "5": 146
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 467,
+      "UNSUFFIXED": 470,
       "EN": 251,
       "KO": 253
     }
@@ -44,7 +45,7 @@
   "warnings": [
     "master_toc_v0_1_direct_ref=false is not a semantic omission verdict",
     "semantic mapping from v0.1 must be revalidated against current files",
-    "inventory completion is closed-world only for the captured repository tree"
+    "inventory completion is closed-world only for this captured repository tree"
   ],
   "entries": [
     {
@@ -10198,6 +10199,20 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "state/ARTIFACT_INVENTORY_v0_2.json",
+      "sha": "d3ac246ff5e90434bef1295c6977c73e5115547e",
+      "size": 485083,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "state/BILINGUAL_CANONICAL_STATE_v0_1.json",
       "sha": "1b711b256f09166f190773754b76aef2caabfac9",
       "size": 5150,
@@ -10478,6 +10493,20 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
+      "sha": "b48556939ed0b6ab5044126447936e4aae065f6b",
+      "size": 2288,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "state/MASTER_TOC_COVERAGE_STATUS_v0_1.json",
       "sha": "5ac1018403b052ffa87cdbff2b97ca441a44bb62",
       "size": 1921,
@@ -10635,6 +10664,20 @@
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
       "sha": "8b32f3d2a876b658da5dbb1f77ac72930c722791",
       "size": 512825,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
+      "sha": "cc231f70ace6cb461d74fde663e45a2f6f80b7e0",
+      "size": 65617,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
