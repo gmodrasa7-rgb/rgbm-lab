@@ -1,0 +1,84 @@
+{
+  "schema_version": "0.2",
+  "effective_date": "2026-09-21",
+  "status": "ACTIVE_DISCOVERY_FIRST_FIVE_PART",
+  "canonical_language": "ko",
+  "master_toc": {
+    "ko": "MASTER_RESEARCH_TOC_v0_2_KO.md",
+    "en": "MASTER_RESEARCH_TOC_v0_2_EN.md",
+    "legacy_detail_ko": "MASTER_RESEARCH_TOC_v0_1_KO.md",
+    "facet_index_ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md"
+  },
+  "structural_inventory": "state/ARTIFACT_INVENTORY_v0_2.json",
+  "semantic_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
+  "prior_baseline": {
+    "artifact_inventory_v0_1_blobs": 944,
+    "semantic_mapping_queue_v0_1_entries": 938,
+    "relation_graph_v0_1_artifact_nodes": 944
+  },
+  "current_tree": {
+    "blobs": 971,
+    "shard_counts": {
+      "1": 254,
+      "2": 234,
+      "3": 220,
+      "4": 117,
+      "5": 146
+    }
+  },
+  "five_part_status": {
+    "PART_1": {
+      "scope": [
+        "ROOT",
+        "theory",
+        "research"
+      ],
+      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+    },
+    "PART_2": {
+      "scope": [
+        "experiments",
+        "edge_cases",
+        "reviews",
+        "references"
+      ],
+      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+    },
+    "PART_3": {
+      "scope": [
+        "governance",
+        "audits",
+        "state"
+      ],
+      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+    },
+    "PART_4": {
+      "scope": [
+        "runtime",
+        "engine",
+        "tests",
+        "tools",
+        ".github",
+        "public"
+      ],
+      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+    },
+    "PART_5": {
+      "scope": [
+        "docs"
+      ],
+      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+    }
+  },
+  "relation_graph": {
+    "path": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
+    "status": "STALE_BASELINE_944_ARTIFACTS_SEMANTIC_REBUILD_REQUIRED"
+  },
+  "discovery_reservoir": {
+    "latent_concepts": 24,
+    "facet_count": 17,
+    "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
+  },
+  "completion_claim": "STRUCTURAL_COVERAGE_ONLY_NOT_SEMANTIC_COMPLETENESS",
+  "next_gate": "Read and classify semantic units shard by shard; update relation graph only after content-level relation verification."
+}
