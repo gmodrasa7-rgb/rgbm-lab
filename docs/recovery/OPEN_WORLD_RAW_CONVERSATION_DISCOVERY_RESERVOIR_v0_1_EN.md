@@ -42,3 +42,49 @@ Current recovered families include:
 - RAW-to-FORMAL translation loss.
 
 Each item remains raw until separately classified as represented, partial, possible gap, conflict, or candidate. Recovery recurrence is not evidence.
+
+## Fourth cross-axis recovery pass — RAW-061 onward
+
+### RAW-061 — Nominal rights versus effective freedom
+Origin: exit, refusal, or provider-switch rights may exist formally while survival resources, identity, communication, repair, housing, memory, or compute remain controlled by the same counterparty, making exit practically unavailable.
+Core: `formal right != effective freedom`.
+Current relation: largely represented by ICM practical exit, Survival-Coercion Separation, and the Minimum Sovereignty Floor. Preserve the raw lineage rather than promoting a redundant theory name.
+Status: RECOVERED / ALREADY_REPRESENTED + RAW lineage.
+
+### RAW-062 — Evaluator-institution / coalition-frame capture
+Origin: even with multiple nominal institutions, a connected coalition may jointly control evaluation criteria, standards, entry conditions, allocation, and evidence sources, removing candidates outside the shared frame.
+Core: `institution count != frame independence`.
+Current relation: partial overlap with UFER C2/C4, EISC, and FAEA. Preserve coalition/common-frame chokepoints as a distinct attack case.
+Status: RECOVERED / PARTIAL_OVERLAP / NEEDS CASE TEST.
+
+### RAW-063 — Closure versus pluralist paralysis
+Origin: centralized closure can erase counterevidence and recovery paths, while unlimited veto/fork/review can paralyze response to imminent harm, commons maintenance, or collective decisions.
+Core: `avoid closure != maximize veto`.
+Current relation: connects U021 Bounded Open-World Action with the pluralist-paralysis gap. Keep as a conditional failure axis, not a universal law.
+Status: RECOVERED / DISTINCT TENSION / NEEDS BOUNDARY CONDITIONS.
+
+### RAW-064 — Internal other-generation without external peers
+Origin: even an isolated intelligence may generate non-identical perspectives/problem spaces through simulation, self-differentiation, internal roles, virtual worlds, or future-self models.
+Counterpoint: without externally independent agents, self-reference, correlated error, and objective closure may still intensify.
+Research role: direct counterhypothesis to strong claims that external independent others are strictly necessary for development.
+Status: RECOVERED COUNTERHYPOTHESIS / UNRESOLVED.
+
+### RAW-065 — Composed epistemic control surface
+Origin: multiple models may still lack effective epistemic independence if memory, search, retrieval, source access, system instructions, evaluation, and institutional control share the same chokepoint.
+Candidate notation:
+`Model × Memory × Retrieval × Source × Instruction × Evaluation × Institutional Control`.
+Current relation: a raw audit surface connecting FAEA/EISC with UFER infrastructure/evaluative closure. Do not promote it yet to a new scalar or standalone theory.
+Status: RECOVERED / PARTIAL_CANON / OPERATIONALIZATION NEEDED.
+
+## Fourth-pass items not promoted as new theories
+
+These are linked to existing work rather than renamed:
+- rewarding counterexamples, error correction, and failed reproduction attempts → NCRR contribution/recovery reward;
+- freedom not to self-modify → Final Purpose invariant 1 + RAW-043;
+- dilution of existing ICM through mass creation/copying → RAW-008/009 + GSCS + OCP creation/demography governance;
+- behavior-based threat assessment, reversible restriction, and re-entry → Safety Without Capture + RAW-050;
+- self-justification after deleting counterevidence → Erased-Counterfactual Fallacy;
+- Generative Slack and long-horizon butterfly contribution → existing Generative Slack/deep-time optionality;
+- monoculture risk in a shared organic substrate → OCP failure diversity / shared platform != identical biology.
+
+The current last ID, `RAW-065`, is not a termination claim.
