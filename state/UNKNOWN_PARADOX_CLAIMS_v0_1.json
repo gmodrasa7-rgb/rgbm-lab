@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-21",
   "canonical_language": "ko",
-  "theory_home": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+  "theory_home": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
   "claims": [
     {
       "claim_id": "U001",
@@ -80,6 +80,62 @@
       "type": "strategy_hypothesis",
       "status": "HOLD",
       "statement": "미래를 완전히 알 수 없을 때 단일 미래 최적화보다 여러 좋은 미래가 출현할 경로를 보존·확장하는 전략이 장기적으로 우세한 영역이 있을 수 있다."
+    },
+    {
+      "claim_id": "U012",
+      "name": "다중 미지경계",
+      "type": "open_world_structure_hypothesis",
+      "status": "HOLD",
+      "statement": "열린세계의 미지는 사건상태뿐 아니라 당사자·기전·가치·시간분기·복구경로에도 존재할 수 있다."
+    },
+    {
+      "claim_id": "U013",
+      "name": "실효분기 요구",
+      "type": "operational_hypothesis",
+      "status": "HOLD",
+      "statement": "명목분기 수보다 독립성·portability·recoverability·causal distinctiveness를 가진 실효분기가 중요할 수 있다."
+    },
+    {
+      "claim_id": "U014",
+      "name": "삭제된 반사실 위험",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "비가역 branch 제거는 그 branch가 생산할 반증증거 자체를 제거하여 잘못된 폐쇄를 자기정당화할 수 있다."
+    },
+    {
+      "claim_id": "U015",
+      "name": "숨은 당사자 위험",
+      "type": "externality_hypothesis",
+      "status": "HOLD",
+      "statement": "당사자 집합을 닫아둔 평가는 누락된 제3자·미래개체 비용 때문에 편익의 부호를 뒤집을 수 있다."
+    },
+    {
+      "claim_id": "U016",
+      "name": "상태-본질 가지치기 오류",
+      "type": "mechanism_hypothesis",
+      "status": "HOLD",
+      "statement": "현재 상태나 국소실패를 영구 trait로 오인하면 회복·학습·미래기여 branch를 조기 제거할 수 있다."
+    },
+    {
+      "claim_id": "U017",
+      "name": "명목옵션 착시",
+      "type": "operational_hypothesis",
+      "status": "HOLD",
+      "statement": "형식적 exit, 복수 공급자, 복수 evaluator가 동일 failure domain에 묶이면 미래옵션이 실제보다 크게 보일 수 있다."
+    },
+    {
+      "claim_id": "U018",
+      "name": "UFER 게임 위험",
+      "type": "measurement_failure_hypothesis",
+      "status": "HOLD",
+      "statement": "분기·반례·다양성 지표 자체가 evaluator-aware gaming을 당할 수 있어 source/evaluator/identity reversal과 실제 결과변화를 요구한다."
+    },
+    {
+      "claim_id": "U019",
+      "name": "폐쇄-가역성 비대칭",
+      "type": "risk_structure_hypothesis",
+      "status": "HOLD",
+      "statement": "오류가 생겨도 복구 가능한 집중과 오류 시 반증·복구 경로가 함께 사라지는 집중은 구분해야 하며 후자가 UCP 위험의 핵심이다."
     }
   ],
   "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
@@ -92,14 +148,27 @@
       "U007",
       "U009",
       "U010",
-      "U011"
+      "U011",
+      "U012",
+      "U013",
+      "U015",
+      "U016",
+      "U017",
+      "U018",
+      "U019"
     ],
     "UCP": [
       "U002",
       "U003",
       "U004",
       "U008",
-      "U010"
+      "U010",
+      "U012",
+      "U014",
+      "U015",
+      "U017",
+      "U018",
+      "U019"
     ]
   }
 }
