@@ -32,8 +32,8 @@ This is not a list of proven truths. It is the current high-priority review surf
 
 - `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md`
 - `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md`
-- `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md`
-- `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md`
+- `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md`
+- `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md`
 - `CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md`
 - `CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md`
 - `DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md` — successor suppression, rank-reversal insurance, and singleton self-sealing hypothesis family
@@ -70,6 +70,8 @@ Examples:
 - old versions of Final Purpose, Open-World Objective Capture, and Epistemic Non-Closure
 
 T3 cannot override current canon merely by existing. Re-promotion requires new evidence, counterexamples, or changed assumptions under the branch lifecycle protocol.
+
+- `HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md` — HAC/ETS legacy terminology provenance; EOA/ECS/ECTS v0.2 is the cause-neutral successor
 
 ## Physical archive
 
