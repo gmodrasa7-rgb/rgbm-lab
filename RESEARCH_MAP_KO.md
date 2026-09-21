@@ -7,7 +7,7 @@
 ## 0. 가장 먼저 읽을 것
 
 1. `README_KO.md`
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md`
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 3. 이 파일 `RESEARCH_MAP_KO.md`
 
 한국어가 원본1이다. 영어는 원본2다. 접미사 없는 오래된 prose는 별도 승격 근거가 없으면 정본으로 취급하지 않는다.
@@ -17,7 +17,7 @@
 ### R0 — 주 목적·불변조건
 연구 전체가 무엇을 위해 존재하는지 정의한다.
 
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md`
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
 
 질문:
