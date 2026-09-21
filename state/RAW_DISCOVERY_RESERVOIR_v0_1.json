@@ -12,7 +12,9 @@
     "exact_original_required_for_quote": false,
     "uncertain_provenance_must_be_labeled": true,
     "current_ontology_must_not_define_candidate_generation": true,
-    "retrieval_must_distinguish_generation_evaluation_rendering": true
+    "retrieval_must_distinguish_generation_evaluation_rendering": true,
+    "raw_count_is_not_coverage": true,
+    "open_world_search_must_account_for_distraction_cost": true
   },
   "coverage_passes": [
     "current-ontology critique/correction moments",
@@ -128,5 +130,8 @@
       "result": "RAW-061..065 added; overlapping ideas were mapped to existing canon instead of promoted under redundant names",
       "closure_claim": false
     }
-  ]
+  ],
+  "entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
+  "logical_validity_audit": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
+  "active_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md"
 }
