@@ -23,6 +23,36 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 4. [Runtime, Engine, Tests, Tools, and Public Reproducibility](docs/index/master_toc_v0_2/PART_4_EXECUTION_v0_2_EN.md)
 5. [Docs, Recovery, History, Methods, and Prior Art](docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_EN.md)
 
+## 1.1 GAP A–Z quick index — equal-level nodes
+This navigation layer corrects the v0.1 defect where A–H existed in prose but not as peer heading nodes. **GAP entries are research debts/integration candidates/measurement problems, not established theories.**
+
+- GAP-A — Collective/Commons Sovereignty
+- GAP-B — Consent Lifecycle
+- GAP-C — Sanction–Appeal–Restitution–Recovery Justice
+- GAP-D — Dual Stop Rules
+- GAP-E — Value Plurality after Abundance
+- GAP-F — Internal-Other Substitution Test
+- GAP-G — Multi-layer Epistemic Control Surface
+- GAP-H — Protected Population Selection Audit
+- GAP-I — Invariant Conflict & Non-scalar Arbitration
+- GAP-J — Authority & Stewardship Lifecycle
+- GAP-K — Adversary Endogenesis / Coercion-to-Opposition Dynamics
+- GAP-L — Epistemic Privacy / Trusted Opacity Boundary
+- GAP-M — Heterogeneous Human–AI Complementarity
+- GAP-N — Private-to-Systemic Scale Transition / Chokepoint Conversion
+- GAP-O — Dissent–Harm / Non-Aggression Identification Boundary
+- GAP-P — Social Choice / Preference Aggregation under Sovereignty
+- GAP-Q — Entity Individuation / Copy–Fork–Merge Standing Accounting
+- GAP-R — Effective Power Topology / Rank-Reversal Measurement
+- GAP-S — Agent Recognition / Functional Agency Scope Boundary
+- GAP-T — Evaluator Genesis / Authority Bootstrap
+- GAP-U — Measurement / Representation / Nuisance Invariance
+- GAP-V — Causal Reach × Irreversibility × Recovery Burden
+- GAP-W — Erased-Counterfactual / Self-Justifying Pruning
+- GAP-X — Bargaining / Credible Commitment / Outside-Option Dynamics
+- GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
+- GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
+
 ## 2. Structural change
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
