@@ -16,9 +16,11 @@
 
 전체 파일을 같은 무게로 읽지 않는다.
 
-1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md` — 최종 목적·불변조건
-2. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
-3. `state/REPOSITORY_NAVIGATION_v0_1.json` — AI/자동화용 기계 판독 분류
+1. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 인간/AI용 전체 연구 통합 목차·누락방지 진입점
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md` — 최종 목적·불변조건
+3. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
+4. `state/MASTER_RESEARCH_TOC_v0_1.json` — AI용 통합 목차·누락검사
+5. `state/REPOSITORY_NAVIGATION_v0_1.json` — 세부 기계 판독 분류
 
 정본 → 운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
 
