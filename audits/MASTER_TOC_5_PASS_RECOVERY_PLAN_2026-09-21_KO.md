@@ -90,3 +90,30 @@
 - 이 중 현실/외부 실증으로 승격된 항목: **0**
 
 판정: **PASS 3/5 COMPLETE.**
+
+
+## 단계 4 결과 — 최소 통합
+상태: **PASS 4/5 COMPLETE**
+
+- 새 최상위 GAP 추가: 0.
+- LC-010 / LC-017 / LC-023을 Master TOC v0.2, Facet Index, Coverage Matrix에 기존 축 내부 하위후보로만 연결.
+- LC-005 / LC-015 / LC-016은 병합 목적지를 함께 기록하여 provenance 보존.
+- 한국어 원본1을 먼저 수정한 뒤 영어 원본2를 동기화.
+- 기존 Master TOC v0.1, latent reservoir, bottom-up queue는 삭제·덮어쓰기 없이 보존.
+
+## 단계 5 결과 — 최종 역감사
+상태: **PASS 5/5 COMPLETE FOR RECOVERY PASS / MASTER SEMANTIC COMPLETENESS STILL OPEN**
+
+검수결과:
+- 현재 path set: **976**
+- 5분할 queue: **254 / 234 / 225 / 117 / 146 = 976**
+- Master TOC v0.2의 repo-local 참조 누락: **0**
+- LC-010/017/023 및 병합 LC-005/015/016: Master KO/EN + Facet KO/EN + Coverage KO/EN 모두 도달 가능.
+- v0.1 KO/EN, latent reservoir KO/EN, bottom-up omission queue 보존 확인.
+- 944 artifact 기준 relation graph v0.1은 여전히 stale baseline이므로 전체 semantic-complete 판정 금지.
+
+최종 판정:
+- **5단계 복구 작업: PASS**
+- **5분할 구조 coverage: COMPLETE at current 976-path snapshot**
+- **전체 의미론적 mapping/관계그래프: IN_PROGRESS**
+- 따라서 v0.2를 semantic-coverage complete 또는 연구완성으로 승격하지 않는다.
