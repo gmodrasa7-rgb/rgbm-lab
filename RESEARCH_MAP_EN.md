@@ -15,6 +15,16 @@ Korean is Original 1. English is Original 2. Unsuffixed historical prose is not 
 
 ## Ranked research flow
 
+## M0 — Possibility emergence and whole-space mapping
+
+This is a **meta research pillar** spanning R0–R5.
+
+- docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md
+- state/MASTER_TOC_COMPLETION_STATE_v0_1.json
+
+Current priority is to complete whole-repository structure, semantic-unit extraction, relation mapping, omission discovery, comprehension-layer rearrangement, and content-gap completion before proof/pruning work is treated as the main queue.
+
+
 ### R0 — Final purpose and invariants
 - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
