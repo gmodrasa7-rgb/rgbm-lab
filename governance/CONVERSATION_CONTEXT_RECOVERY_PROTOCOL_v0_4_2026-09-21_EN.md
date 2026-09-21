@@ -11,7 +11,7 @@ New RAW entries should carry source grade, source locator/window, origin, litera
 
 Use heterogeneous candidate generators, matched-budget B0 ontology-guided versus B1 raw-first comparisons, omission and distraction accounting, explicit coverage ledgers, local-search saturation without completeness claims, bounded search, and limited meta-recursion.
 
-Legacy RAW-001..RAW-060 predate the provenance schema and must not be retroactively source-graded by guesswork.
+Legacy RAW-001..RAW-065 predate the provenance schema and must not be retroactively source-graded by guesswork.
 
 Promotion remains narrow and requires rival hypotheses, strong counterexamples, kill/modify conditions, provenance boundaries, and later evidence.
 
