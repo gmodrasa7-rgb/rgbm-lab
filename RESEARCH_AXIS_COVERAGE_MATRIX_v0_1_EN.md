@@ -37,6 +37,9 @@ T Evaluator Genesis/Authority Bootstrap — P0 meta-governance gap; initial eval
 U Measurement/Representation/Nuisance Invariance — P0 method gap; no project-wide contract spans wording, labels, denominators, baselines, renderers, horizons, and lineage.
 V Causal Reach × Irreversibility × Recovery Burden — P0 action-governance/measurement gap; evidence burden is not yet mapped to reach and recovery loss.
 W Erased-Counterfactual/Self-Justifying Pruning — P0 epistemic-causal gap; interventions can erase their future falsification channels.
+X Bargaining/Credible Commitment/Outside-Option Dynamics — P0 integration/experiment gap; no integrated power-shift/renegotiation program.
+Y Hidden Information/Hidden Action/Incentive Compatibility — P0 mechanism-design gap; no sovereignty-preserving incentive-compatible benchmark.
+Z Coalition Formation/Collusion/Coalition-Proof Stability — P0 dynamical/institutional gap; endogenous coalition stability and inter-coalition externalities remain untested.
 
 Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
 
