@@ -1,14 +1,15 @@
 # Master Research TOC v0.2 — Part 3/5: Governance, Audits, State, and Continuity — English Original 2
 ### 2026-09-21
 
-Status: **ACTIVE STRUCTURAL COVERAGE SHARD / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE**
+Status: **ACTIVE STRUCTURAL COVERAGE SHARD / SEMANTIC REVIEW IN PROGRESS / NOT SEMANTICALLY EXHAUSTIVE**
 
 This is one of five shards used to prevent overload in the master TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `governance`, `audits`, `state`
-- Current paths: **229**
+- Current paths: **230**
 - [R] directly referenced by v0.1: **58**
-- [U] not directly referenced by v0.1: **171**
+- [U] not directly referenced by v0.1: **172**
+- New core state artifact: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — a **partial core semantic graph** covering 44 reviewed S01-S05 semantic units, one boundary node, and 63 reviewed relations.
 
 Important: **[U] does not mean semantic omission or error.** It means only that the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -244,6 +245,7 @@ Important: **[U] does not mean semantic omission or error.** It means only that 
 [U] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md`
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
+[U] `state/RESEARCH_RELATION_GRAPH_v0_2.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 [R] `state/TERM_REGISTRY_UFER_UCP_v0_1.json`
