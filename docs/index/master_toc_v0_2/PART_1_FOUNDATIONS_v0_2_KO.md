@@ -342,5 +342,42 @@
 3. `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY`와 `CATASTROPHIC_CLOSURE...`의 theory index 진입점을 무접미사 pointer가 아니라 KO/EN 직접 원본으로 교정한다.
 4. relation graph v0.1은 아직 재작성하지 않고 검증된 관계를 semantic queue에 누적한다.
 
+## Phase 1B 의미검수 — PART 1 / S03 포획·권력·후속지능·장기피드백 계열
+
+상태: **11 SEMANTIC UNITS REVIEWED / CUMULATIVE 33**
+
+| 의미단위 | 판정 | 핵심 경계 |
+|---|---|---|
+| ELC/GSC v0.3 | HOLD | 포획 + 권력피드백 + 장기 생성능력 저하의 결합가설만 유지. 낮은 임금·비대칭분배·중앙화 단독으로 ELC 판정 금지 |
+| RECA v0.2 | HOLD | ELC의 재귀축적·경로의존·hysteresis 확장. 합성실험은 현실확률이 아니며 독립 신규성도 미확정 |
+| Dominance Successor Dilemma v0.3 | MODIFY | 후속지능 억제/순위보험과 closed-world 자기봉쇄를 분리해야 함. 후자는 UFER/Non-Closure와 중복 큼 |
+| No-Survival-Privilege v0.1 | KEEP | 자기연속성 보호가 타자 억압 특권으로 변하는 self-preservation escalation을 독립 실패모드로 유지 |
+| Sovereignty-First Deep-Time Optionality | MODIFY | 주권/admissibility 바닥과 deep-time generativity·option-value 경험가설을 분리 |
+| Sovereignty-First Voluntary Stability | KEEP | 조건부 안정 메커니즘 scaffold로 유지. abundance·option-pool은 미보정 가설 |
+| Research Continuity–Infrastructure Coevolution Protocol | MODIFY | 내용은 유지하지만 semantic role은 theory가 아니라 현실 운영 실험/protocol. 의존성 감사 후 이동/포인터 후보 |
+| UAA | HOLD | capability frontier 상승이 dynamic ICM 밖의 추가 독립성 손실을 만드는지 검증 필요 |
+| NCRR | HOLD | 기여보상과 영구권력 누적 분리 후보. 장기투자·책임·gaming 반례 큼 |
+| PFSB | KEEP | 자원부족 때문에 contributor sample 자체가 censor되는 선택편향으로 ICM과 구별됨 |
+| GSCS | KEEP | creation ≠ permanent ownership. 단, 의존·고위험 agent의 bounded stewardship와 독립성 threshold는 미해결 |
+
+### S03에서 확인된 관계
+- ELC/GSC → RECA: **국소 포획 메커니즘 → 재귀 착취역량·생성저수지 동역학**.
+- ELC/GSC ↔ NCRR: merit/reward가 영구권력으로 누적되는 고리를 끊는 설계후보.
+- RECA → Deep-Time Optionality: 생성저수지 고갈은 장기 option branch 손실의 한 메커니즘.
+- Dominance Successor → GSCS + RPI/PRS: 후속자 소유/통제와 권력역전 문제를 분리.
+- Dominance Successor의 closed-world 절반은 Epistemic Non-Closure와 중복하므로 후속지능 유인문제와 분해 필요.
+- No-Survival-Privilege는 Open-World Objective Capture의 **self-preservation escalation 특수경로**.
+- Deep-Time Optionality → Voluntary Stability: 자발적 안정의 도구적 장기메커니즘 중 하나.
+- 현실 공동진화 protocol은 ICM과 power-reversal을 실제 운영환경에서 시험하지만, 성공/실패가 이론 진리와 동일하지 않다.
+- UAA는 dynamic ICM에 완전 환원되는지 아직 미정.
+- PFSB는 ICM 부족 자체보다 **관측표본 진입 이전의 censoring**을 측정한다.
+- GSCS는 SGRAS의 standing/governance/resource/action 분리를 creator-successor 문제에 적용한다.
+
+### 구조 결함
+1. `DOMINANCE_SUCCESSOR...`는 두 독립 질문—**successor suppression**과 **closed-world self-sealing**—을 한 artifact에 묶는다.
+2. `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY...`는 규범 바닥과 경험적 장기효과를 한 문서에 묶는다.
+3. `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL...`은 theory 폴더에 있지만 실제 역할은 **현실 실험 프로토콜**이다. 지금 이동하면 링크·provenance를 깨뜨릴 수 있으므로 현 단계에서는 MOVE_CANDIDATE로만 표시한다.
+4. relation graph v0.1은 아직 재작성하지 않고 S01~S03 검증관계를 queue에 누적한다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
