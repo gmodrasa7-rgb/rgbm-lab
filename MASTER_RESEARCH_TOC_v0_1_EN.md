@@ -608,7 +608,7 @@ The constitution states that criticism, refusal, disagreement, competition, fals
 The missing piece is a dedicated identification benchmark. Core risk:
 `dissent -> threat label -> emergency authority -> exit/criticism suppression -> less counterevidence -> stronger threat narrative`.
 
-Status: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / principle exists, dedicated measurement absent**.
+Status: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / principle plus partial necessity-review screen exists / general benchmark absent**.
 
 Boundary and execution gaps do not count as independent new theories. New independent axes require incremental information not reducible to existing baselines.
 
@@ -731,6 +731,20 @@ Current status: harnesses exist, but live heterogeneous-model external validatio
 - state/GITHUB_STORAGE_ONLY_STATE_v0_1.json
 - GitHub compute is not currently treated as the normal validation mechanism under storage-only operations.
 - Historical workflow SUCCESS is provenance for that historical commit, not evidence for current HEAD or theory truth.
+
+### 14.5 Operational invariants actually enforced by code
+These are current code contracts, not evidence that the underlying theory is true.
+
+- Completion gates require artifact-backed evidence and distinct reviewer lineages, not boolean/count theater.
+- Continuity checkpoints require 2-of-3 matching-root quorum; forks/rollback are rejected; continuity cannot expand into model self-preservation or permission bypass.
+- Memory recovery is additive; missing retrieval is not negative evidence; recovered memory is not scientific evidence; a single store cannot self-promote.
+- Necessity review separates threat evidence, independent review, less-destructive alternatives, continuity effects, and third-party harm; passing the screen only escalates to a separate decision.
+- Constitutional allocation keeps non-compensatory relative and absolute floors and cannot authorize existential disposal through aggregate allocation score.
+- Dependency cycles block allocation; weak dependencies reduce readiness rather than earning bonuses.
+- Meta-optimization treats reused or renamed shared-lineage evaluation cases as leakage.
+- General ledger promotion requires independent external evaluator lineage, explicit external replication, and cross-environment evidence.
+
+Code/test PASS is not external validation.
 
 ---
 
