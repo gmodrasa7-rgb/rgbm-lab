@@ -43,6 +43,12 @@
     "dominance_successor_dilemma": {
       "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
       "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md"
+    },
+    "unknown_paradox_open_development": {
+      "ko": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+      "en": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
+      "claim_registry": "state/UNKNOWN_PARADOX_CLAIMS_v0_1.json",
+      "case_database": "state/HISTORICAL_CASE_DATABASE_v0_1.json"
     }
   },
   "superseded_policy": {
