@@ -205,4 +205,28 @@ Index questions:
 - rollback provenance
 - compute/model access continuity
 
+## F12 — Ontology ablation / minimum research core
+Status: **MISSING_FROM_MASTER_INDEX**
+- `docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md`
+- `theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md`
+
+## F13 — Language / translation / semantic integrity
+Status: **UNDERINDEXED_CROSS_CUTTING_FACET**
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `state/BILINGUAL_CANONICAL_STATE_v0_1.json`
+- `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md`
+
+## F14 — Measurement intervention / report order / behavior-self-report separation
+Status: **UNDERINDEXED_MEASUREMENT_FACET**
+- `experiments/vis_acs/DELAYED_REPORT_PROTOCOL.md`
+- `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md`
+- `experiments/vis_acs/BIAS_GRADIENT_PROTOCOL.md`
+
+## F15 — Common-mode failure / correlated failure / effective diversity
+Status: **UNDERINDEXED_RELIABILITY_FACET**
+- `experiments/040_failure_domain_ablation/EXTERNAL_CONSTRAINT_2026-09-20.md`
+- `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md`
+- `experiments/023_correlated_shock_portability_tradeoff/README.md`
+
+
 Completion rule: every meaning-bearing artifact should map to at least one conceptual node and each applicable facet. Multiple facet membership is expected, not treated as duplication.
