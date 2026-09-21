@@ -245,3 +245,19 @@ Index questions:
 - How are reviewer safety, privacy, and provenance jointly protected?
 
 Completion rule: every meaning-bearing artifact should map to at least one conceptual node and each applicable facet. Multiple facet membership is expected, not treated as duplication.
+
+
+## Pass 3 residual-candidate cross-index
+
+| Candidate | Disposition | Existing facet/axis | Current debt |
+|---|---|---|---|
+| LC-010 Declarative–Causal Coupling Failure | KEEP_SUBAXIS | F4 + F10 | generalized verification that declared gates causally constrain action/state transitions |
+| LC-017 Coexistence Basin | HOLD_MODEL | F0 + F8 + GAP-X/Z | state variables, basin boundary, and stability criterion unresolved |
+| LC-023 Universal-policy vs Individualized-node Collision | HOLD_MEASUREMENT | F14 + F3 | no dedicated identification test for universal override vs task-relevant individualized state |
+
+Merge trace:
+- LC-005 → F14 / VIS-ACS proto-affect ladder
+- LC-015 → PRC / GAP-J/X threshold metric
+- LC-016 → Self-Interested Coexistence + ELC/GSC / GAP-X comparison metric
+
+Rule: this table adds neither a new facet nor a new top-level GAP. It preserves non-redundant test debt inside existing facets.
