@@ -6,6 +6,11 @@
 
 ## 0. 가장 먼저 읽을 것
 
+### 다면 색인
+- `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
+- 개념 흐름만으로 찾기 어려운 **증거수명주기·연속성 인프라·역할분업·물리확장·공개/재현·시간축·오류수리·capacity reserve**를 직교축으로 다시 찾는다.
+
+
 1. `README_KO.md`
 2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
 3. 이 파일 `RESEARCH_MAP_KO.md`
