@@ -32,7 +32,12 @@
     "GAP-O",
     "GAP-P",
     "GAP-Q",
-    "GAP-R"
+    "GAP-R",
+    "GAP-S",
+    "GAP-T",
+    "GAP-U",
+    "GAP-V",
+    "GAP-W"
   ],
   "merged_gaps": {
     "GAP-L": "FAEA boundary test",
@@ -49,5 +54,17 @@
     "GAP-R"
   ],
   "global_evidence_debt": "Theory/design coverage substantially exceeds independent external validation",
-  "nonclosure_rule": "Coverage is navigation coverage, not semantic completeness or truth."
+  "nonclosure_rule": "Coverage is navigation coverage, not semantic completeness or truth. Round 3 explicitly preserves cross-axis candidates without forcing all into new theories.",
+  "round3_new_or_strengthened": [
+    "GAP-S",
+    "GAP-T",
+    "GAP-U",
+    "GAP-V",
+    "GAP-W"
+  ],
+  "round3_sources": [
+    "private research lineage",
+    "recovery manifest/raw reservoir",
+    "past-conversation cross-axis recovery"
+  ]
 }
