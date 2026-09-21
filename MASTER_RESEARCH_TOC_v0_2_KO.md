@@ -76,8 +76,9 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- 현재 캡처된 저장소 tree: **976 blobs**
-- 5분할: **254 / 234 / 225 / 117 / 146**
+- 마지막으로 구조 인벤토리/queue까지 동기화된 스냅샷: **976 blobs = 254 / 234 / 225 / 117 / 146**
+- PASS 4 종료 시 직접 관측한 현재 tree: **980 blobs = 254 / 234 / 229 / 117 / 146**
+- 차이 4개는 corrected PASS 3/4 감사파일이며, inventory/semantic queue/Part 3 경로동기화는 PASS 5 역감사에서 처리한다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - 기존 relation graph v0.1: 944 artifact baseline — 의미관계 재검수 후 v0.2로 승격 예정.
 
