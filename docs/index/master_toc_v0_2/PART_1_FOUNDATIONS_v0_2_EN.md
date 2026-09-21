@@ -412,5 +412,31 @@ Status: **8 SEMANTIC UNITS REVIEWED / CUMULATIVE 41**
 5. `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is a single-language legacy artifact without Korean Original 1 / English Original 2 pairing. Split generic theory from founder-specific operations before deciding whether to rebuild a paired current version.
 6. Relation graph v0.1 remains unchanged; verified S01–S04 relations continue to stage in the semantic queue.
 
+## Phase 1B semantic review — PART 1 / S05 Resource Constitution, shallow-disposability failure, and remaining substantive theory
+
+Status: **3 SEMANTIC UNITS REVIEWED / CUMULATIVE 44 / SUBSTANTIVE CURRENT+RECOVERED THEORY FIRST PASS COMPLETE**
+
+| Semantic unit | Disposition | Main boundary |
+|---|---|---|
+| Shallow Optimizer Disposability Failure v0.1 | KEEP | E017-derived recurrence-prevention modeling-failure pattern; not a coexistence law and not a claim that stronger optimization is always worse |
+| Resource Constitution v0.1 Recovered | HISTORICAL | Recovered parent reservoir for LR/PR, incumbent transition, anti-cartel, reward, and Coexistence Basin; do not re-promote as one current constitution |
+| Resource Constitution v0.3 Recovered Delta | HISTORICAL | Provenance reservoir for FEQ, non-alienability, scale transition, growth coupling, pre-abundance honesty, PR gates, governance separation, and copy/population attacks |
+
+### Core disposition
+- The surviving Shallow Optimizer claim is a recurrence-prevention hypothesis: shallow state representation can make disposal appear locally optimal when catastrophic affected-party loss, substrate dependence, future branches, and role reversal are omitted while capture gains remain.
+- Resource Constitution v0.1/v0.3 remain important sources, but their mechanisms have been decomposed across ICM, Non-Disposability, SGRAS, Abundant Sovereignty, PRC/RPI, UAA, NCRR, GSCS, PSRCI, Generative Slack, and related GAPs.
+- Coexistence Basin survives separately as LC-017 KEEP_SUBAXIS / HOLD_MODEL; this does not restore the parent constitution to canon.
+
+### S05 relations
+- Shallow Optimizer failure → Cross-Agent Measurement / ICM / Non-Disposability.
+- Resource Constitution → ICM / SGRAS / Abundant Sovereignty.
+- Resource Constitution → LC-017 Coexistence Basin residual.
+- v0.3 delta → UAA / NCRR / GSCS and Generative Slack lineages.
+
+### Structural state
+The substantive current/recovered theory families under theory/ have now received a first-pass semantic review across S01–S05. Most remaining unreviewed Korean theory paths are superseded older-version bodies, version-lineage/provenance artifacts, or the navigation index.
+
+The next batch is **S06 version-lineage cleanup**, not new theory generation. It should resolve root-level old-version ambiguity, archive/pointer consistency, and KO/EN entrypoint reachability before deciding whether the staged relation graph is ready to rebuild.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
