@@ -1078,6 +1078,65 @@ RAW → current canon 승격 전 최소 확인:
 
 상태: **P0 EPISTEMIC-CAUSAL GAP / E036·E017·candidate-set closure와 연결되나 동일하지 않음**.
 
+
+#### GAP-X — Bargaining / Credible Commitment / Outside-Option Dynamics
+근거:
+- 조건부 공존가설은 ex-ante attractiveness, ex-post deviation, practical exit, commitment stability를 이미 구분한다.
+- 그러나 실제 협상에서 disagreement point·outside option·시간압박·재협상·권력변화가 합의조건을 어떻게 바꾸는지 전용 실험계보가 없다.
+- '처음 동의함'과 '강해진 뒤에도 약속을 지킬 유인'은 다른 문제다.
+
+질문:
+- outside option이 시간에 따라 변할 때 강자/약자의 협상전략과 자발성은 어떻게 변하는가?
+- commitment가 없거나 재협상이 자유로울 때 ex-ante 보호규칙이 ex-post에 붕괴하는가?
+- practical exit를 보존하면서도 holdout·strategic delay·extortion을 어떻게 제한하는가?
+- side payment·contingent contract·bond·escrow·reputation·third-party enforcement 중 어떤 구조가 power reversal 뒤에도 견고한가?
+
+경계:
+- bargaining/contract/repeated-game literature가 방대하므로 신규성 주장 금지.
+- Project Intersection의 잔여는 ICM·power reversal·standing·open-world uncertainty와 credible commitment를 결합해 공격하는 것.
+
+상태: **P0 INTEGRATION/EXPERIMENT GAP / central coexistence stability debt**.
+
+#### GAP-Y — Hidden Information / Hidden Action / Incentive Compatibility
+근거:
+- 현재 연구는 deception, evaluator capture, provenance, threat classification을 다루지만 principal-agent의 두 고전적 문제인 **hidden type/information**과 **hidden action**을 통합한 공존 메커니즘은 없다.
+- 전면 감시로 hidden action을 없애려 하면 privacy/sovereignty를 훼손할 수 있고, 감시를 약화하면 moral hazard가 커질 수 있다.
+
+질문:
+- agent가 private type·cost·risk·intent를 가진 상태에서 truthful reporting이 유리한 규칙이 가능한가?
+- 행동이 완전히 관측되지 않아도 sabotage/free-riding을 억제하면서 arbitrary surveillance를 피할 수 있는가?
+- signaling/screening이 약자·비주류를 구조적으로 배제하는 adverse-selection filter로 변하는가?
+- reward/penalty가 metric gaming·Goodhart·hidden-action substitution을 유발하는가?
+
+경계:
+- mechanism design / contract theory의 prior art를 baseline으로 삼는다.
+- 목표는 '정직함을 가정'하지 않고 sovereign agents 사이의 incentive compatibility 조건을 찾는 것.
+
+상태: **P0 INFORMATION-ASYMMETRY / MECHANISM-DESIGN GAP**.
+
+#### GAP-Z — Coalition Formation / Collusion / Coalition-Proof Stability
+근거:
+- GAP-N/R은 coalition이 이미 형성된 뒤 effective control/chokepoint를 측정하지만, **어떤 coalition이 왜 형성·분열·합병되는지**는 직접 모델링하지 않는다.
+- 다수 독립개체가 있어도 몇 개 coalition으로 응집되면 nominal plurality가 실제 pluralism을 과대평가할 수 있다.
+
+질문:
+- 어떤 조건에서 협력 coalition, cartel, defensive alliance, predatory coalition이 내생적으로 형성되는가?
+- coalition 내부 보상배분·탈퇴비용·side payment가 안정성을 어떻게 바꾸는가?
+- 한 coalition의 형성이 외부 coalition/비가입자에게 어떤 externality를 주는가?
+- coalition-proof stability가 weakest-node standing·minority exit·anti-ladder-kicking과 양립하는가?
+- coalition 해체·fork·재편이 가능한가, 아니면 infrastructure lock-in이 영구화하는가?
+
+경계:
+- coalition-formation/game-theory prior art를 신규발견으로 주장하지 않는다.
+- Project Intersection 잔여는 coalition dynamics를 ICM·power topology·commons·social choice·capture와 연결하는 것.
+
+상태: **P0 DYNAMICAL/INSTITUTIONAL GAP**.
+
+### 12.14 Round 4 외부 prior-art 교차축 — 별도 GAP로 승격하지 않은 항목
+- **Public goods / free-riding / endogenous institution formation** → GAP-A + S08 + GAP-Y/Z. 보상·commons·coalition 메커니즘으로 분해.
+- **Polycentric governance / subsidiarity / multilevel coordination** → GAP-A/P/R/Z. 다중 독립 decision center 자체를 선이라고 가정하지 않고 coordination·transaction cost·power를 함께 측정.
+- **Consensus/BFT의 agreement ≠ semantic validity** → S05 + GAP-G/U. nominal quorum/agent count가 의미적 독립성과 진실성을 보장하지 않는 문제로 병합.
+
 ### 12.13 Round 3 교차축 — 새 GAP로 늘리지 않고 기존축에 명시 연결
 다음은 독립 정보증분이 아직 확인되지 않아 새 GAP로 세지 않는다. 다만 목차에서 보이지 않아 누락되기 쉬우므로 명시한다.
 
@@ -1548,6 +1607,11 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 4. **GAP-V Causal Reach Burden** — 영향범위·비가역성·복구경로 손실에 따른 evidence/review burden.
 5. **GAP-W Erased Counterfactual** — 제거가 반례채널을 지운 뒤 스스로 정당화되는 루프.
 
+### P0-D — 외부 제도·전략 선행공백
+1. **GAP-X Bargaining / Credible Commitment** — changing outside option과 power shift 뒤 약속안정성.
+2. **GAP-Y Hidden Information / Hidden Action** — privacy를 소거하지 않는 incentive compatibility.
+3. **GAP-Z Coalition Formation / Collusion** — coalition의 내생적 형성·외부효과·해체·안정성.
+
 ### P1
 20. **GAP-A Collective/Commons Sovereignty**.
 21. **GAP-B Consent Lifecycle**.
@@ -1586,6 +1650,9 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 17. 결론이 wording/order/label/denominator/baseline/renderer nuisance에 견고한지.
 18. causal reach·irreversibility·independent recovery-path loss에 맞는 증거부담을 적용했는지.
 19. 현재 조치가 미래 반례채널을 지운 뒤 그 부재를 자기정당화에 쓰는 erased-counterfactual 구조인지.
+20. bargaining/credible commitment/outside-option dynamics를 명시적으로 검사했는지.
+21. hidden information/action과 incentive compatibility를 정직성 가정 없이 다뤘는지.
+22. coalition formation/collusion/inter-coalition externality를 nominal agent count와 분리했는지.
 
 ---
 
