@@ -110,7 +110,8 @@
     "multi-depth L0-L3 navigation exists",
     "discovery saturation window recorded",
     "OPEN_FRONTIER preserved at completion",
-    "Master TOC functions as a relation-aware index from each axis to canon, counterexamples, experiments, results, and lineage"
+    "Master TOC functions as a relation-aware index from each axis to canon, counterexamples, experiments, results, and lineage",
+    "all meaning-bearing artifacts map to at least one conceptual node and every applicable orthogonal facet"
   ],
   "current_phase": 1,
   "phase_1_progress": {
@@ -135,5 +136,13 @@
     "omission_detector",
     "relation_navigation",
     "state_summary"
-  ]
+  ],
+  "facet_index": {
+    "status": "ACTIVE",
+    "ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
+    "en": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
+    "state": "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
+    "facet_count": 12,
+    "rule": "Each meaning-bearing artifact must map to at least one conceptual node and every applicable orthogonal facet before v1.0 completion."
+  }
 }
