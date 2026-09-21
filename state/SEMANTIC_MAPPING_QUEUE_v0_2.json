@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "ad0e4f0112a0925bc91caff864d60560b08509c4",
+  "path_snapshot_tree_sha": "7eebebc403ce6d5f42f289092676c03ab6f0610e",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
-  "purpose": "Five-part semantic review queue synchronized to the current 980-path structural snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 980,
+  "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
+  "total_entries": 981,
   "batches": {
     "PART_1": {
       "count": 254,
@@ -506,7 +506,7 @@
       ]
     },
     "PART_3": {
-      "count": 229,
+      "count": 230,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -732,6 +732,7 @@
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md",
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
         "state/RESEARCH_RELATION_GRAPH_v0_1.json",
+        "state/RESEARCH_RELATION_GRAPH_v0_2.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
         "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
@@ -1945,7 +1946,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S07_STAGED_CORE_SEMANTIC_RELATION_GRAPH_V0_2",
+    "next_batch": "PART_1_S08_CORE_GRAPH_ATTACK_DUPLICATION_AND_MISSING_RELATION_AUDIT",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -1978,6 +1979,17 @@
       "concrete_fix": "FINAL_PURPOSE v0.1-v0.6 KO/EN compatibility pointers repointed from stale v0.7 to current v0.9.",
       "direct_body_marking": "Final Purpose v0.7-v0.8 and older CSCOD/Dominance/ELC/RECA/UFER root bodies now carry explicit SUPERSEDED notices in KO/EN.",
       "relation_graph_gate": "READY_FOR_PARTIAL_CORE_REBUILD_NOT_REPO_COMPLETE"
+    },
+    "relation_graph_v0_2": {
+      "status": "BUILT_PARTIAL_CORE",
+      "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+      "reviewed_semantic_units": 44,
+      "boundary_nodes": 1,
+      "nodes": 45,
+      "verified_edges": 63,
+      "validation": "NO_DUPLICATE_NODE_IDS_NO_DANGLING_EDGES",
+      "scope": "PART_1_S01_TO_S05_ONLY",
+      "repository_semantic_completeness": false
     }
   }
 }
