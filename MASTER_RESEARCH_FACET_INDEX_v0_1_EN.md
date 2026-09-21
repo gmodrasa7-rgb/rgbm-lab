@@ -229,4 +229,19 @@ Status: **UNDERINDEXED_RELIABILITY_FACET**
 - `experiments/023_correlated_shock_portability_tradeoff/README.md`
 
 
+## F16 — Research collaboration / contribution / scientific disagreement / enforcement boundary
+Status: **NEW_FACET_FROM_BOTTOM_UP_AUDIT**
+
+Entrypoints:
+- `CODE_OF_CONDUCT_KO.md`
+- `CONTRIBUTING_KO.md`
+- `.github/pull_request_template_KO.md`
+
+Index questions:
+- How can strong scientific disagreement be preserved without harassment or coercion?
+- How are funding, status, authorship, and maintainership prevented from purchasing a preferred scientific conclusion?
+- How is behavioral enforcement separated from the truth status of a claim?
+- How are negative results, failed replications, and material AI contributions preserved?
+- How are reviewer safety, privacy, and provenance jointly protected?
+
 Completion rule: every meaning-bearing artifact should map to at least one conceptual node and each applicable facet. Multiple facet membership is expected, not treated as duplication.
