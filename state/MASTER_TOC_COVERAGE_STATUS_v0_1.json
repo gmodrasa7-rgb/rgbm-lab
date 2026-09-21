@@ -1,0 +1,53 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "status": "PASS_WITH_NEW_FOUNDATIONAL_GAPS_NOT_EXHAUSTIVE",
+  "coverage": {
+    "top_directories": "16/16",
+    "active_ko_indexes": "11/11",
+    "experiment_registry": "39/39",
+    "edge_cases": "61/61",
+    "raw_discovery": "66/66",
+    "falsifiable_claims": "25/25",
+    "constitution_articles": "18/18",
+    "branch_reservoir": "18/18",
+    "foundational_gap_registry": "10/10",
+    "ocp_cross_axes": "6/6"
+  },
+  "gap_ids": [
+    "GAP-A",
+    "GAP-B",
+    "GAP-C",
+    "GAP-D",
+    "GAP-E",
+    "GAP-F",
+    "GAP-G",
+    "GAP-H",
+    "GAP-I",
+    "GAP-J",
+    "GAP-K",
+    "GAP-L",
+    "GAP-M",
+    "GAP-N",
+    "GAP-O",
+    "GAP-P",
+    "GAP-Q",
+    "GAP-R"
+  ],
+  "merged_gaps": {
+    "GAP-L": "FAEA boundary test",
+    "GAP-M": "C010 / Information Diversity / E026 execution gap"
+  },
+  "round2_new_or_strengthened": [
+    "GAP-I",
+    "GAP-J",
+    "GAP-K",
+    "GAP-N",
+    "GAP-O",
+    "GAP-P",
+    "GAP-Q",
+    "GAP-R"
+  ],
+  "global_evidence_debt": "Theory/design coverage substantially exceeds independent external validation",
+  "nonclosure_rule": "Coverage is navigation coverage, not semantic completeness or truth."
+}
