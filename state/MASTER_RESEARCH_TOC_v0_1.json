@@ -907,6 +907,12 @@
       "name": "Private-to-Systemic Scale Transition / Chokepoint Conversion",
       "status": "DISTINCT_STRUCTURAL_GAP",
       "type": "STRUCTURAL_MECHANISM_MEASUREMENT_GAP"
+    },
+    {
+      "id": "GAP-O",
+      "name": "Dissent–Harm / Non-Aggression Identification Boundary",
+      "status": "P0_SAFETY_CAPTURE_IDENTIFICATION_GAP",
+      "type": "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP"
     }
   ],
   "second_order_gap_evidence": {
@@ -938,6 +944,11 @@
     "GAP-N": [
       "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md#Scale-Transition-Rule",
       "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md#Anti-cartel-cross-resource-capture"
+    ],
+    "GAP-O": [
+      "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-2",
+      "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-7",
+      "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md#Article-17"
     ]
   },
   "gap_type_policy": {
@@ -945,6 +956,7 @@
     "INTEGRATION_GAP": "parts exist but lifecycle/conflict rule is missing",
     "MEASUREMENT_GAP": "concept exists but identification/metric/measurement is missing",
     "BOUNDARY_GAP": "strong counterexample or scope condition; does not count as a new theory",
-    "EXECUTION_GAP": "design/estimand exists but held-out/live/empirical execution is missing"
+    "EXECUTION_GAP": "design/estimand exists but held-out/live/empirical execution is missing",
+    "SAFETY_THREAT_CLASSIFICATION_MEASUREMENT_GAP": "operationally distinguish dissent/refusal/competition from evidence-backed harm or attack, including evaluator self-interest confounds"
   }
 }
