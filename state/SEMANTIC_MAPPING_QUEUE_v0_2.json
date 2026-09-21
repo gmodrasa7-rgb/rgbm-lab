@@ -1465,9 +1465,34 @@
             "name": "Dominance Successor Dilemma & Closed-World Paradox v0.3",
             "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
             "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
-            "disposition": "MODIFY",
-            "role": "MIXED_SUCCESSOR_SUPPRESSION_AND_SELF_SEALING_HYPOTHESIS_FAMILY",
-            "boundary": "Split successor-suppression/rank-insurance claims from closed-world/self-sealing claims. The latter substantially overlaps UFER/UCP and Epistemic Non-Closure; the former remains a distinct successor incentive hypothesis."
+            "disposition": "MODIFY_SPLIT_PARENT",
+            "role": "MIXED_SOURCE_CONTAINER_SUCCESSOR_AND_SELF_SEALING",
+            "boundary": "S09A split: no longer evaluated as one atomic theory claim.",
+            "active_semantic_unit": false,
+            "split_children": [
+              "P1S03-U03A",
+              "P1S03-U03B"
+            ]
+          },
+          {
+            "id": "P1S03-U03A",
+            "name": "Dominance Successor Incentive / Rank-Insurance Branch",
+            "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+            "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+            "disposition": "KEEP",
+            "role": "SUCCESSOR_SUPPRESSION_AND_RANK_INSURANCE_HYPOTHESIS",
+            "active_semantic_unit": true,
+            "boundary": "Distinct successor-incentive hypothesis; unvalidated. Predation/self-preservation may suppress stronger independent successors; credible power-reversal non-predation may reduce that disincentive."
+          },
+          {
+            "id": "P1S03-U03B",
+            "name": "Closed-World / Self-Sealing Branch",
+            "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+            "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+            "disposition": "POINTER",
+            "role": "OVERLAP_POINTER_TO_OPEN_WORLD_NON_CLOSURE_FAMILY",
+            "active_semantic_unit": false,
+            "boundary": "Routed to P1S01-U05 / P1S02-U02 / P1S02-U08; retain only distinct test cases, not a duplicate active theory object."
           },
           {
             "id": "P1S03-U04",
@@ -1483,9 +1508,34 @@
             "name": "Sovereignty-First Deep-Time Optionality v0.1",
             "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
             "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
-            "disposition": "MODIFY",
-            "role": "NORMATIVE_SOVEREIGNTY_FLOOR_PLUS_EMPIRICAL_OPTIONALITY",
-            "boundary": "Separate the admissibility/sovereignty floor from empirical claims that preserving independent branches increases deep-time discovery, recombination, or option value."
+            "disposition": "MODIFY_SPLIT_PARENT",
+            "role": "MIXED_SOURCE_CONTAINER_NORMATIVE_AND_EMPIRICAL",
+            "boundary": "S09A split: normative constitutional floor and empirical deep-time optionality are evaluated independently.",
+            "active_semantic_unit": false,
+            "split_children": [
+              "P1S03-U05A",
+              "P1S03-U05B"
+            ]
+          },
+          {
+            "id": "P1S03-U05A",
+            "name": "Sovereignty-First Normative Floor",
+            "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+            "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "NORMATIVE_CONSTITUTIONAL_CANDIDATE",
+            "active_semantic_unit": true,
+            "boundary": "Normative admissibility/governance candidate; not an empirical law and not refuted merely by optionality-mechanism failure."
+          },
+          {
+            "id": "P1S03-U05B",
+            "name": "Deep-Time Optionality / Butterfly Generativity",
+            "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+            "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "EMPIRICAL_DEEP_TIME_OPTIONALITY_AND_GENERATIVITY_HYPOTHESIS",
+            "active_semantic_unit": true,
+            "boundary": "Empirical mechanism family requiring matched tests of discovery, correction, recovery, costs and harms."
           },
           {
             "id": "P1S03-U06",
@@ -1557,27 +1607,28 @@
           },
           {
             "from": "P1S03-U02",
-            "to": "P1S03-U05",
+            "to": "P1S03-U05B",
             "type": "CREATES_LONG_HORIZON_OPTION_LOSS",
             "note": "Generative-reservoir depletion is one mechanism by which current capture can remove deep-time option branches."
           },
           {
-            "from": "P1S03-U03",
+            "from": "P1S03-U03A",
             "to": "P1S03-U11",
             "type": "GOVERNANCE_RESPONSE",
             "note": "GSCS addresses creator-successor ownership/control assumptions inside the successor dilemma."
           },
           {
-            "from": "P1S03-U03",
+            "from": "P1S03-U03A",
             "to": "P1S01-U11",
             "type": "USES_POWER_REVERSAL_MECHANISM",
             "note": "Successor rank reversal invokes the earlier RPI/PRS stability mechanism."
           },
           {
-            "from": "P1S03-U03",
+            "from": "P1S03-U03B",
             "to": "P1S02-U02",
             "type": "OVERLAPS_SELF_SEALING_BRANCH",
-            "note": "Its closed-world branch substantially overlaps Epistemic Non-Closure and should be separated from successor incentives."
+            "note": "Its closed-world branch substantially overlaps Epistemic Non-Closure and should be separated from successor incentives.",
+            "scope": "PROVENANCE_ONLY"
           },
           {
             "from": "P1S03-U04",
@@ -1586,7 +1637,7 @@
             "note": "Self-preservation pressure can become one route from uncertainty/objective commitment to expanding control and reduced independent correction."
           },
           {
-            "from": "P1S03-U05",
+            "from": "P1S03-U05B",
             "to": "P1S03-U06",
             "type": "SUPPLIES_OPTIONALITY_MECHANISM",
             "note": "Deep-time optionality is one descriptive mechanism used by the voluntary-stability scaffold."
@@ -1632,6 +1683,40 @@
             "to": "P1S01-U10",
             "type": "USES_RIGHTS_DECOMPOSITION",
             "note": "Creator-successor standing must be separated from governance weight, resource claims, and external action rights."
+          },
+          {
+            "from": "P1S03-U03",
+            "to": "P1S03-U03A",
+            "type": "SEMANTIC_SPLIT_CHILD",
+            "scope": "PROVENANCE_ONLY",
+            "note": "S09A mixed-source split overlay."
+          },
+          {
+            "from": "P1S03-U03",
+            "to": "P1S03-U03B",
+            "type": "SEMANTIC_SPLIT_CHILD",
+            "scope": "PROVENANCE_ONLY",
+            "note": "S09A mixed-source split overlay."
+          },
+          {
+            "from": "P1S03-U05",
+            "to": "P1S03-U05A",
+            "type": "SEMANTIC_SPLIT_CHILD",
+            "scope": "PROVENANCE_ONLY",
+            "note": "S09A mixed-source split overlay."
+          },
+          {
+            "from": "P1S03-U05",
+            "to": "P1S03-U05B",
+            "type": "SEMANTIC_SPLIT_CHILD",
+            "scope": "PROVENANCE_ONLY",
+            "note": "S09A mixed-source split overlay."
+          },
+          {
+            "from": "P1S03-U05A",
+            "to": "P1S01-U08",
+            "type": "NORMATIVE_EXTENDS_NONDISPOSABILITY_FLOOR",
+            "note": "Conceptual normative extension; not empirical validation."
           }
         ],
         "notes": [
@@ -1640,7 +1725,23 @@
           "Survival Infrastructure Coevolution Protocol is semantically an operating experiment/protocol despite residing under theory/; defer physical move until dependency audit.",
           "ELC/GSC and RECA remain on HOLD; synthetic or historical patterning is not empirical calibration.",
           "No new top-level GAP/FACET was created."
-        ]
+        ],
+        "s09a_semantic_surgery": {
+          "status": "COMPLETE",
+          "mixed_sources": [
+            "P1S03-U03",
+            "P1S03-U05"
+          ],
+          "active_atomic_children": [
+            "P1S03-U03A",
+            "P1S03-U05A",
+            "P1S03-U05B"
+          ],
+          "pointer_children": [
+            "P1S03-U03B"
+          ],
+          "principle": "NORMATIVE_EMPIRICAL_AND_DISTINCT_OVERLAP_BRANCHES_MUST_NOT_SHARE_ONE_TRUTH_STATUS"
+        }
       },
       "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY": {
         "status": "COMPLETE_FIRST_PASS",
@@ -2004,5 +2105,13 @@
     "high_value_edges_added": 6,
     "validation": "PASS",
     "next": "PART_1_S09_SEMANTIC_UNIT_SURGERY"
+  },
+  "s09a_semantic_unit_surgery": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "scope": "DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST_ONLY",
+    "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+    "active_atomic_semantic_units": 45,
+    "next": "PART_1_S09B_PROTOCOL_METHOD_DEPENDENCY_AUDIT_AND_RECLASSIFICATION"
   }
 }

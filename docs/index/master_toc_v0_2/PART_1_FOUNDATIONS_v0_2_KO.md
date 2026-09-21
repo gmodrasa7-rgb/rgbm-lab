@@ -518,3 +518,23 @@ S01~S05에서 직접 읽고 판정한 44개 semantic unit과, 그 관계가 직�
 판정: **MODIFY 후 KEEP.** 그래프는 PART 1의 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
 
 다음 관문: **S09 mixed semantic-unit surgery** — Dominance-Successor의 successor/self-sealing 분리, Sovereignty-First의 규범/경험 층 분리, protocol/method 오배치 재분류.
+
+
+## S09A 혼합 의미단위 수술 — Dominance-Successor / Sovereignty-First
+
+상태: **COMPLETE / 검증 통과 / 원문 파일 무손실 보존**
+
+파일 하나를 이론 하나로 간주하던 암묵적 결합을 제거했다. 원문은 삭제·이동하지 않고, 의미그래프에서 claim/evidence 층만 분해했다.
+
+- `P1S03-U03` Dominance Successor는 **혼합 source container**로 전환.
+  - `P1S03-U03A`: 후속지능 억제·순위역전 자기보험 가설 — **KEEP**, 독립 반증 대상.
+  - `P1S03-U03B`: 닫힌계·self-sealing branch — **POINTER**, UFER/UCP·Epistemic Non-Closure 계열로 귀속. 별도 활성 이론으로 중복 승격하지 않음.
+- `P1S03-U05` Sovereignty-First는 **혼합 source container**로 전환.
+  - `P1S03-U05A`: 주권 우선 규범 바닥 — **KEEP / NORMATIVE CANDIDATE**.
+  - `P1S03-U05B`: deep-time optionality·Butterfly Generativity — **HOLD / EMPIRICAL HYPOTHESIS**.
+
+핵심 불변량: **규범 선택과 경험 메커니즘의 진실상태를 공유하지 않는다.** optionality 가설이 실패해도 규범 후보가 자동 반증되지 않으며, 규범을 채택해도 optionality 효과가 경험적으로 입증되는 것은 아니다.
+
+관계그래프: 49 nodes / 74 edges, active 57 / provenance 17. 활성 원자 의미단위 45, source container 2, pointer 1, boundary 1. 중복 node/edge·dangling/self edge 0.
+
+다음 관문: **S09B protocol/method dependency audit** — Survival Infrastructure Coevolution Protocol, Cross-Reasoning Resonance Loop, Recursive Coevolution Loop의 실제 의존성을 확인한 뒤 theory 오배치를 move/pointerize/reclassify한다.

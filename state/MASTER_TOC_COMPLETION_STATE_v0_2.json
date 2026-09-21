@@ -92,7 +92,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_CURRENT_981_PATH_SET__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S09 semantic-unit surgery: split Dominance-Successor mixed branches, split Sovereignty-First normative vs empirical optionality, and reclassify misplaced protocol/method artifacts with dependency-safe pointers.",
+  "next_gate": "Run PART 1 S09B dependency audit and semantic reclassification for SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL, CROSS_REASONING_RESONANCE_LOOP, and RECURSIVE_COEVOLUTION_LOOP; move/pointerize only after dependency-safe target locations are confirmed.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -171,9 +171,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S08_COMPLETE_RELATION_GRAPH_ATTACK_AUDITED",
-      "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S08_RELATION_GRAPH_ATTACK_AUDIT",
+      "status": "S09A_COMPLETE_MIXED_SEMANTIC_UNIT_SPLIT",
+      "reviewed_semantic_units": 45,
+      "latest_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -207,8 +207,6 @@
         ]
       },
       "structural_debt": [
-        "Split DOMINANCE_SUCCESSOR successor-incentive and closed-world branches.",
-        "Split SOVEREIGNTY_FIRST_DEEP_TIME normative floor from empirical optionality.",
         "SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is a MOVE_CANDIDATE from theory/ to an experiment/protocol location after dependency audit.",
         "CROSS_REASONING_RESONANCE_LOOP is method-like and a MOVE/RECLASSIFY candidate after dependency audit.",
         "RECURSIVE_COEVOLUTION_LOOP_v0_1 is a single-language legacy artifact; split generic coexistence model from founder-specific operations before KO/EN pairing.",
@@ -228,16 +226,40 @@
       "relation_graph_readiness": "S08_AUDITED_READY_FOR_SEMANTIC_UNIT_SURGERY",
       "relation_graph_v0_2": {
         "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
-        "nodes": 45,
-        "reviewed_units": 44,
+        "nodes": 49,
+        "reviewed_units": 45,
         "boundary_nodes": 1,
-        "stored_edges": 69,
+        "stored_edges": 74,
         "active_reviewed_edges": 57,
-        "provenance_only_edges": 12,
-        "validation": "PASS_S08_ATTACK_AUDIT",
+        "provenance_only_edges": 17,
+        "validation": "PASS_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
         "scope": "PARTIAL_CORE_ONLY",
-        "semantic_completeness": false
-      }
+        "semantic_completeness": false,
+        "semantic_container_nodes": 2,
+        "pointer_nodes": 1
+      },
+      "s09a_semantic_surgery": {
+        "status": "COMPLETE",
+        "source_artifacts_preserved": true,
+        "source_files_added": 0,
+        "semantic_containers": [
+          "P1S03-U03",
+          "P1S03-U05"
+        ],
+        "active_children": [
+          "P1S03-U03A",
+          "P1S03-U05A",
+          "P1S03-U05B"
+        ],
+        "pointer_children": [
+          "P1S03-U03B"
+        ],
+        "result": "SUCCESSOR_INCENTIVE_DISTINCT__SELF_SEALING_DEDUP_POINTER__SOVEREIGNTY_NORMATIVE_EMPIRICAL_SEPARATED"
+      },
+      "resolved_structural_debt": [
+        "S09A_RESOLVED: DOMINANCE_SUCCESSOR mixed successor/self-sealing source split into distinct active successor hypothesis plus non-active overlap pointer.",
+        "S09A_RESOLVED: SOVEREIGNTY_FIRST_DEEP_TIME mixed normative/empirical source split into independent normative floor and empirical optionality units."
+      ]
     }
   },
   "operational_guard": {
@@ -252,6 +274,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S08_RELATION_GRAPH_ATTACK_AUDIT"
+    "last_verified_stage": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT"
   }
 }

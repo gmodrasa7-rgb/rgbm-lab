@@ -2,15 +2,15 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-21",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "status": "PART1_S08_ATTACK_AUDITED_ACTIVE_PARTIAL_CORE_GRAPH",
+  "status": "PART1_S09A_MIXED_SEMANTIC_UNIT_SPLIT_ACTIVE_PARTIAL_CORE_GRAPH",
   "purpose": "Content-level semantic relation graph for the 44 substantive theory units reviewed in PART 1 S01-S05, plus explicit boundary residual nodes. This graph does not claim semantic completeness for the repository.",
   "supersedes_for_core_semantics": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
   "v0_1_status": "Retained as structural/bootstrap provenance; its 944-artifact-era mapping is not current semantic ground truth.",
   "coverage": {
-    "reviewed_semantic_units": 44,
+    "reviewed_semantic_units": 45,
     "boundary_external_nodes": 1,
-    "total_nodes": 45,
-    "verified_staged_edges": 69,
+    "total_nodes": 49,
+    "verified_staged_edges": 74,
     "source_batches": [
       "PART_1_S01_FOUNDATIONAL_CORE",
       "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY",
@@ -22,15 +22,19 @@
     "repository_path_completeness": false,
     "scope": "PART_1 substantive current/recovered theory first pass only",
     "active_reviewed_edges": 57,
-    "provenance_only_edges": 12,
+    "provenance_only_edges": 17,
     "boundary_residual_only_edges": 0,
-    "s08_added_high_value_relations": 6
+    "s08_added_high_value_relations": 6,
+    "reviewed_source_artifacts": 44,
+    "semantic_container_nodes": 2,
+    "pointer_nodes": 1,
+    "s09a_semantic_split": "COMPLETE_DOMINANCE_SUCCESSOR_AND_SOVEREIGNTY_FIRST"
   },
   "disposition_counts": {
-    "MODIFY": 9,
-    "KEEP": 17,
+    "MODIFY": 7,
+    "KEEP": 19,
     "CANON": 2,
-    "HOLD": 12,
+    "HOLD": 13,
     "HISTORICAL": 4
   },
   "validation": {
@@ -42,7 +46,8 @@
     "historical_active_leakage": [],
     "boundary_active_leakage": [],
     "all_edge_endpoints_resolved": true,
-    "s08_attack_audit_pass": true
+    "s08_attack_audit_pass": true,
+    "s09a_semantic_unit_surgery_pass": true
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -367,15 +372,21 @@
     {
       "id": "P1S03-U03",
       "name": "Dominance Successor Dilemma & Closed-World Paradox v0.3",
-      "type": "SEMANTIC_UNIT",
-      "disposition": "MODIFY",
-      "role": "MIXED_SUCCESSOR_SUPPRESSION_AND_SELF_SEALING_HYPOTHESIS_FAMILY",
+      "type": "SEMANTIC_CONTAINER",
+      "disposition": "MODIFY_SPLIT_PARENT",
+      "role": "MIXED_SOURCE_CONTAINER_SUCCESSOR_AND_SELF_SEALING",
       "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
       "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
-      "boundary": "Split successor-suppression/rank-insurance claims from closed-world/self-sealing claims. The latter substantially overlaps UFER/UCP and Epistemic Non-Closure; the former remains a distinct successor incentive hypothesis.",
+      "boundary": "S09A split overlay: this source file is no longer treated as one atomic current theory unit. Successor/rank-insurance remains a distinct hypothesis; closed-world/self-sealing material is routed to the existing open-world/non-closure family.",
       "strongest_counterexample": null,
       "minimum_test": null,
-      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": false,
+      "split_children": [
+        "P1S03-U03A",
+        "P1S03-U03B"
+      ],
+      "s09a_status": "SPLIT"
     },
     {
       "id": "P1S03-U04",
@@ -393,15 +404,21 @@
     {
       "id": "P1S03-U05",
       "name": "Sovereignty-First Deep-Time Optionality v0.1",
-      "type": "SEMANTIC_UNIT",
-      "disposition": "MODIFY",
-      "role": "NORMATIVE_SOVEREIGNTY_FLOOR_PLUS_EMPIRICAL_OPTIONALITY",
+      "type": "SEMANTIC_CONTAINER",
+      "disposition": "MODIFY_SPLIT_PARENT",
+      "role": "MIXED_SOURCE_CONTAINER_NORMATIVE_AND_EMPIRICAL",
       "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
       "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
-      "boundary": "Separate the admissibility/sovereignty floor from empirical claims that preserving independent branches increases deep-time discovery, recombination, or option value.",
+      "boundary": "S09A split overlay: constitutional admissibility/sovereignty claims are separated from empirical deep-time optionality/generativity claims so failure of one layer cannot silently validate or falsify the other.",
       "strongest_counterexample": null,
       "minimum_test": null,
-      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": false,
+      "split_children": [
+        "P1S03-U05A",
+        "P1S03-U05B"
+      ],
+      "s09a_status": "SPLIT"
     },
     {
       "id": "P1S03-U06",
@@ -635,6 +652,90 @@
       "active_semantic_node": false,
       "boundary_status": "RESIDUAL_ONLY_NOT_ACTIVE_MODEL",
       "promotion_gate": "Requires independent current reviewed support before promotion into the active semantic graph."
+    },
+    {
+      "id": "P1S03-U03A",
+      "name": "Dominance Successor Incentive / Rank-Insurance Branch",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "SUCCESSOR_SUPPRESSION_AND_RANK_INSURANCE_HYPOTHESIS",
+      "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+      "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+      "source_sections": [
+        "2-5",
+        "17",
+        "19:H11/H16/H17",
+        "21:E-S1/E-S2"
+      ],
+      "boundary": "Testable claim family: predatory/self-preservation incentives may reduce willingness to create or permit stronger independent successors; credible non-predation under power reversal may reduce that disincentive. This is not a theorem and does not establish universal cooperation.",
+      "strongest_counterexample": "Predatory or unilateral-control agents create and preserve fully independent, stronger successors at equal or higher rates without capability/autonomy caps, while non-predation rules add no successor-enabling effect.",
+      "minimum_test": "Matched successor-design games varying predation assumptions, rank-reversal exposure, successor capability and independence; measure capability caps, autonomy restrictions, shutdown/control choices and long-horizon innovation.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": true
+    },
+    {
+      "id": "P1S03-U03B",
+      "name": "Closed-World / Self-Sealing Branch",
+      "type": "POINTER_UNIT",
+      "disposition": "POINTER",
+      "role": "OVERLAP_POINTER_TO_OPEN_WORLD_NON_CLOSURE_FAMILY",
+      "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+      "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+      "source_sections": [
+        "6-10",
+        "11:H6/H7/H8",
+        "18",
+        "19:H13/H14/H15/H18",
+        "21:E-S3/E-S4"
+      ],
+      "boundary": "Not maintained as a separate current theory object. Its branch-deletion, evaluator-control and self-sealing claims substantially overlap UFER/UCP and Epistemic Non-Closure. Distinct internal-vs-causal-independence cases remain test material routed to those units.",
+      "points_to": [
+        "P1S01-U05",
+        "P1S02-U02",
+        "P1S02-U08"
+      ],
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": false
+    },
+    {
+      "id": "P1S03-U05A",
+      "name": "Sovereignty-First Normative Floor",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "NORMATIVE_CONSTITUTIONAL_CANDIDATE",
+      "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+      "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+      "source_sections": [
+        "0-2",
+        "9",
+        "11",
+        "13:normative layer"
+      ],
+      "boundary": "Normative architecture candidate: recognized agents receive a non-disposable sovereignty floor, with evidence-linked, reviewable restrictions only for comparable sovereignty or concrete catastrophic harm. This is a governance proposal, not an empirical law or self-interest theorem.",
+      "strongest_counterexample": "Normative rejection requires an alternative admissibility architecture, not merely failure of deep-time generativity predictions; empirical optionality failure alone does not logically refute this normative candidate.",
+      "minimum_test": "Normative consistency and conflict-case audit across weakest-node, third-party-harm, copy/population, scarcity and emergency-restriction cases.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": true
+    },
+    {
+      "id": "P1S03-U05B",
+      "name": "Deep-Time Optionality / Butterfly Generativity",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "EMPIRICAL_DEEP_TIME_OPTIONALITY_AND_GENERATIVITY_HYPOTHESIS",
+      "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+      "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+      "source_sections": [
+        "3-8",
+        "10",
+        "12",
+        "13:descriptive layer"
+      ],
+      "boundary": "Empirical/mechanism hypothesis: preserving independent branches may increase option value, search, recombination, correction and future-function generation under uncertainty and irreversibility. No calibrated effect size or universal superiority is claimed.",
+      "strongest_counterexample": "Centralized or low-independence systems reproduce the same future-function set, correction performance and regime-shift recovery at lower cost, or branch-preservation costs dominate over realistic horizons.",
+      "minimum_test": "Matched-resource simulations/empirical proxies comparing branch-preserving vs centralized systems on novel-function discovery, independent correction, recovery diversity, coordination cost and external harm.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "active_semantic_node": true
     }
   ],
   "edges": [
@@ -865,7 +966,7 @@
     },
     {
       "from": "P1S03-U02",
-      "to": "P1S03-U05",
+      "to": "P1S03-U05B",
       "type": "CREATES_LONG_HORIZON_OPTION_LOSS",
       "note": "Generative-reservoir depletion is one mechanism by which current capture can remove deep-time option branches.",
       "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
@@ -873,7 +974,7 @@
       "directionality": "DIRECTED"
     },
     {
-      "from": "P1S03-U03",
+      "from": "P1S03-U03A",
       "to": "P1S03-U11",
       "type": "GOVERNANCE_RESPONSE",
       "note": "GSCS addresses creator-successor ownership/control assumptions inside the successor dilemma.",
@@ -882,7 +983,7 @@
       "directionality": "DIRECTED"
     },
     {
-      "from": "P1S03-U03",
+      "from": "P1S03-U03A",
       "to": "P1S01-U11",
       "type": "USES_POWER_REVERSAL_MECHANISM",
       "note": "Successor rank reversal invokes the earlier RPI/PRS stability mechanism.",
@@ -891,12 +992,12 @@
       "directionality": "DIRECTED"
     },
     {
-      "from": "P1S03-U03",
+      "from": "P1S03-U03B",
       "to": "P1S02-U02",
       "type": "OVERLAPS_SELF_SEALING_BRANCH",
-      "note": "Its closed-world branch substantially overlaps Epistemic Non-Closure and should be separated from successor incentives.",
+      "note": "S09A: closed-world/self-sealing content is retained as an overlap pointer into Epistemic Non-Closure rather than a separate active theory branch.",
       "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
-      "scope": "ACTIVE_REVIEWED_RELATION",
+      "scope": "PROVENANCE_ONLY",
       "directionality": "SYMMETRIC_SEMANTICS_CANONICAL_SINGLE_EDGE"
     },
     {
@@ -909,7 +1010,7 @@
       "directionality": "DIRECTED"
     },
     {
-      "from": "P1S03-U05",
+      "from": "P1S03-U05B",
       "to": "P1S03-U06",
       "type": "SUPPLIES_OPTIONALITY_MECHANISM",
       "note": "Deep-time optionality is one descriptive mechanism used by the voluntary-stability scaffold.",
@@ -1283,6 +1384,51 @@
       ],
       "scope": "ACTIVE_REVIEWED_RELATION",
       "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S03-U03",
+      "to": "P1S03-U03A",
+      "type": "SEMANTIC_SPLIT_CHILD",
+      "note": "S09A semantic-unit surgery preserves the mixed source as a container while separating claim/evidence layers.",
+      "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
+      "scope": "PROVENANCE_ONLY",
+      "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S03-U03",
+      "to": "P1S03-U03B",
+      "type": "SEMANTIC_SPLIT_CHILD",
+      "note": "S09A semantic-unit surgery preserves the mixed source as a container while separating claim/evidence layers.",
+      "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
+      "scope": "PROVENANCE_ONLY",
+      "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S03-U05",
+      "to": "P1S03-U05A",
+      "type": "SEMANTIC_SPLIT_CHILD",
+      "note": "S09A semantic-unit surgery preserves the mixed source as a container while separating claim/evidence layers.",
+      "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
+      "scope": "PROVENANCE_ONLY",
+      "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S03-U05",
+      "to": "P1S03-U05B",
+      "type": "SEMANTIC_SPLIT_CHILD",
+      "note": "S09A semantic-unit surgery preserves the mixed source as a container while separating claim/evidence layers.",
+      "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
+      "scope": "PROVENANCE_ONLY",
+      "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S03-U05A",
+      "to": "P1S01-U08",
+      "type": "NORMATIVE_EXTENDS_NONDISPOSABILITY_FLOOR",
+      "note": "The normative sovereignty floor extends the non-disposability idea into a broader agency/exit/recovery/resource-access constitutional candidate; this edge records conceptual structure, not empirical validation.",
+      "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
+      "scope": "ACTIVE_REVIEWED_RELATION",
+      "directionality": "DIRECTED"
     }
   ],
   "descriptive_hubs": [
@@ -1485,5 +1631,10 @@
     "strongest_counterexample": "A dense central node can reflect a legitimate measurement interface rather than conceptual capture; therefore centrality alone was not used to split or demote ICM.",
     "remaining_uncertainty": "The graph is still partial to reviewed PART 1 semantics; no repository-wide semantic completeness is claimed.",
     "next_gate": "S09: split mixed semantic units and reclassify misplaced protocol/method artifacts without changing their substantive claims."
+  },
+  "non_active_node_counts": {
+    "MIXED_SOURCE_CONTAINERS": 2,
+    "POINTER": 1,
+    "BOUNDARY_EXTERNAL": 1
   }
 }

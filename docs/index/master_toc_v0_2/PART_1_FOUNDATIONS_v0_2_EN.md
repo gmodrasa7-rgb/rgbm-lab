@@ -518,3 +518,23 @@ Corrections:
 Disposition: **KEEP after MODIFY.** This remains a partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
 
 Next gate: **S09 mixed semantic-unit surgery** — split successor/self-sealing branches, split normative/empirical optionality layers, and reclassify misplaced protocol/method artifacts.
+
+
+## S09A Mixed Semantic-Unit Surgery — Dominance-Successor / Sovereignty-First
+
+Status: **COMPLETE / validation passed / source files preserved losslessly**
+
+The implicit assumption that one source file equals one theory object was removed. Source files remain in place; only claim/evidence layers were split in the semantic graph.
+
+- `P1S03-U03` Dominance Successor is now a **mixed source container**.
+  - `P1S03-U03A`: successor suppression / rank-reversal insurance hypothesis — **KEEP**, independently falsifiable.
+  - `P1S03-U03B`: closed-world / self-sealing branch — **POINTER** into UFER/UCP and Epistemic Non-Closure; not promoted as a duplicate active theory.
+- `P1S03-U05` Sovereignty-First is now a **mixed source container**.
+  - `P1S03-U05A`: sovereignty-first normative floor — **KEEP / NORMATIVE CANDIDATE**.
+  - `P1S03-U05B`: deep-time optionality / Butterfly Generativity — **HOLD / EMPIRICAL HYPOTHESIS**.
+
+Invariant: **normative choice and empirical mechanism do not share one truth status.** Failure of the optionality hypothesis does not automatically refute the normative candidate, and adopting the norm does not empirically validate the optionality mechanism.
+
+Relation graph: 49 nodes / 74 edges, active 57 / provenance 17. Active atomic semantic units 45, source containers 2, pointer 1, boundary 1. Duplicate node/edge, dangling edge, and self-edge counts are all zero.
+
+Next gate: **S09B protocol/method dependency audit** — verify actual dependencies of Survival Infrastructure Coevolution Protocol, Cross-Reasoning Resonance Loop, and Recursive Coevolution Loop before move/pointerize/reclassify operations.
