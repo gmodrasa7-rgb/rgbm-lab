@@ -2,7 +2,7 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
+  "path_snapshot_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
   "total_entries": 991,
@@ -2132,8 +2132,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
-  "path_snapshot_note": "991-path anchor refreshed at S09C2 after S09C1 method migration.",
+  "path_snapshot_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
+  "path_snapshot_note": "991-path content anchor refreshed after S10; path set unchanged.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2241,5 +2241,12 @@
     "unit": "P1S04-U08",
     "result": "HISTORICAL_ABSORBED_NO_UNMATCHED_ACTIVE_RESIDUAL",
     "next": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT_REVIEW"
+  },
+  "s10_post_content_anchor_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
+    "anchor_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
+    "blob_paths": 991
   }
 }

@@ -17,8 +17,8 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
-    "path_snapshot_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
+    "path_snapshot_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
+    "path_snapshot_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
     "blobs": 991,
     "shard_counts": {
       "1": 254,
@@ -27,10 +27,10 @@
       "4": 117,
       "5": 152
     },
-    "note": "S09C2 refreshed structural anchor after S09C1 method migration; state-only writes may alter tree SHA without altering the covered path set.",
+    "note": "S10 post-refresh anchor captures current non-state content metadata for the unchanged 991-path set. The state-write commit itself may alter only self-referential state-file SHAs.",
     "observed_current_blob_paths": 991,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 991 blobs."
+    "observation_note": "No path additions/deletions after S09C2; S10 content/index changes were re-anchored to prevent stale blob metadata."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,7 +94,7 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_RECOVERY_REFRESHED_FOR_CURRENT_991_PATH_SET__S09C1_METHOD_MIGRATION_REGISTERED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "completion_claim": "CURRENT_991_PATH_SET_REANCHORED_AFTER_S10__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
   "next_gate": "Run PART 1 S11: review EISC recovered-lineage placement so active current semantics are separated from recovered provenance without duplicating the theory.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
@@ -374,6 +374,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT"
+    "last_verified_stage": "PART_1_S10_POST_CONTENT_METADATA_REFRESH"
   }
 }

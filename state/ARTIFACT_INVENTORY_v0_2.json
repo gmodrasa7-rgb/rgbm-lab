@@ -2,8 +2,8 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "f494a8d95b14bcdeeb8e580b50e4450e97b58c09",
-  "path_snapshot_note": "991-path structural anchor refreshed at S09C2 after physical method migration. Later self-referential state writes may change state-file SHAs without changing the path set.",
+  "path_snapshot_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
+  "path_snapshot_note": "991-path content-metadata anchor refreshed after S10. This captures current non-state file SHAs/sizes; the following self-referential state write may change only the three state-file SHAs without changing the covered path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
@@ -1704,8 +1704,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_EN.md",
-      "sha": "9b5ee033a5eea6462cf616e833d05144eae32955",
-      "size": 10472,
+      "sha": "7db02bbbf4317cedf1e9895477dcaa489b8451b7",
+      "size": 10760,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -1718,8 +1718,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_5_RECOVERY_v0_2_KO.md",
-      "sha": "f50bf8b48a9dbc4ce717fc5f09cc1389d6bfc83d",
-      "size": 10485,
+      "sha": "75ab083328ff7c1f05577081946c24d4c775dfd5",
+      "size": 10773,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -2348,8 +2348,8 @@
     },
     {
       "path": "docs/methods/INDEX_EN.md",
-      "sha": "c24af18afed8e88e224d0c55f444ad688a1b74eb",
-      "size": 2043,
+      "sha": "bd97514e80d4950f178aa355e4f310813aa9ed2e",
+      "size": 2192,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -2362,8 +2362,8 @@
     },
     {
       "path": "docs/methods/INDEX_KO.md",
-      "sha": "5d08d29aab21438f1797eceb3e4c19919af29612",
-      "size": 2095,
+      "sha": "18837ac2fed702617b4d538e79f57c3c7fb8e478",
+      "size": 2213,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -2558,8 +2558,8 @@
     },
     {
       "path": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
-      "sha": "2798bd978f2eaad570e2576e1d8396f65cad569e",
-      "size": 5194,
+      "sha": "315b573a4543074d54b47e93c1d4861f65203e66",
+      "size": 6783,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -2572,8 +2572,8 @@
     },
     {
       "path": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
-      "sha": "5a547d9a75acd437de4f5967850a490739cb45ce",
-      "size": 6448,
+      "sha": "44438ee81a39a38b7b435cd9102531869245671a",
+      "size": 8086,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -8634,8 +8634,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
-      "sha": "3e2dd4ea6c57d529be51a78ff3622ce59c0dfb92",
-      "size": 6201,
+      "sha": "42f58ba035b9fe81d5f8dab92fc3cbb22b973221",
+      "size": 6449,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -8648,8 +8648,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
-      "sha": "141bf800e007a3c9c981d0b945aadc07572983c8",
-      "size": 6808,
+      "sha": "eaea7539ad91f6b98225b43fbc80edae743ec3f8",
+      "size": 7070,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -10426,8 +10426,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "08a87b202b15ec244dbf30da211aad42aa647284",
-      "size": 494375,
+      "sha": "d33f85c970bcb7a4ecf8c3be3d7668c4c8ef08bb",
+      "size": 496919,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10720,8 +10720,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "8a545c06a27c9f5ff41fa072358af218de17c1b9",
-      "size": 13220,
+      "sha": "5ae5da17e7c78cdb357674f2965a180d26745b74",
+      "size": 14273,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10888,8 +10888,8 @@
     },
     {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
-      "sha": "e54c2106f878aedcce4a5f6a36f8f55e900c7aa6",
-      "size": 80616,
+      "sha": "6f614f470a23cc394ab226ed10b6ba5eb96c8cae",
+      "size": 81077,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10916,8 +10916,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "34be659fbf318e144d0aaab6f472afc683cba9e1",
-      "size": 132157,
+      "sha": "3456ce2f3143f8bf9b713d2b18fd1f991cd10b7d",
+      "size": 133908,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -12960,8 +12960,8 @@
     },
     {
       "path": "theory/INDEX_EN.md",
-      "sha": "a797c1fe13ddd41bda9bc734b906ddd8c6ea46dc",
-      "size": 7509,
+      "sha": "da74c830ed0a215d498e0b4e502ee08fab4727ea",
+      "size": 7632,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
@@ -12974,8 +12974,8 @@
     },
     {
       "path": "theory/INDEX_KO.md",
-      "sha": "8147d5fe21be4ed37f4f4d665b3894abcc72c0f5",
-      "size": 8322,
+      "sha": "ec888669e5c7a81f2c353cbbd2392f31e3621a79",
+      "size": 8428,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
@@ -13366,8 +13366,8 @@
     },
     {
       "path": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-      "sha": "e6103ed48e42da05ce401d40a83eac1f1b1ffdda",
-      "size": 6594,
+      "sha": "98c3eb0387521a644245a55e38873a78dd9e174b",
+      "size": 7320,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
@@ -13925,7 +13925,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "848ae81d5d3b83d9ca88e8849cc5a50af611ca60",
+  "path_snapshot_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -13953,5 +13953,13 @@
       "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
       "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md"
     ]
+  },
+  "s10_post_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
+    "anchor_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
+    "blob_paths": 991,
+    "reason": "S10 changed method, legacy, index, and state contents without changing paths; refresh prevents stale non-state blob metadata."
   }
 }
