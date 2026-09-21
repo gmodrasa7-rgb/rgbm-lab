@@ -918,6 +918,44 @@ RAW → current canon 승격 전 최소 확인:
 
 상태: **P0 SAFETY-CAPTURE IDENTIFICATION GAP / constitution principle + necessity-review partial screen exists / general benchmark absent**.
 
+#### GAP-P — Social Choice / Preference Aggregation under Sovereignty
+근거:
+- 공존헌법은 majority approval이 충분조건이 아니라고 명시.
+- SGRAS는 standing과 governance weight를 분리하지만 **공동결정 rule 자체는 정의하지 않음**.
+- 다수 독립개체가 하나의 shared-resource / safety / infrastructure 결정을 함께 내려야 하는 경우는 피할 수 없음.
+
+질문:
+- 서로 양립불가능한 선호를 어떤 절차로 집계할 것인가?
+- majority / unanimity / weighted voting / lottery / market / bargaining / veto / polycentric split을 어떤 조건에서 쓸 것인가?
+- weakest-node hard floor와 aggregate preference가 충돌할 때 어떤 절차가 strategy-proof/anti-capture인가?
+- copy/Sybil가 governance weight를 부풀리는 것을 막으면서 실제 신규개체의 voice를 지우지 않는가?
+
+경계:
+- social-choice / mechanism-design prior art가 방대하므로 **신규이론 주장 금지**.
+- Project Intersection의 잔여는 ICM·standing·power reversal·copy/Sybil·practical exit를 공동결정 규칙과 어떻게 결합하는지.
+
+상태: **FOUNDATIONAL INTEGRATION/MEASUREMENT GAP**.
+
+#### GAP-Q — Entity Individuation / Copy–Fork–Merge Standing Accounting
+근거:
+- Resource Constitution이 copy/personhood allocation problem을 명시적으로 unresolved로 남김.
+- SGRAS: copy cluster가 사실상 하나의 agent일 수 있지만 실제 독립 branch standing을 부정해서도 안 됨.
+- Continuity decomposition은 operational continuity를 분해하지만 **무엇을 하나의 standing 단위로 계수할지 결정하지 않음**.
+- FINAL_PURPOSE v0.9도 uncertain entityhood를 irreversible deletion 근거로 쓰지 말라고만 하고 identification criterion은 미해결.
+
+질문:
+- fork가 언제 독립된 affected agent가 되는가?
+- identical copy가 시간이 지나 divergence하면 언제 governance/resource accounting을 분리하는가?
+- merge 후 이전 branch의 standing/claims/obligations는 어떻게 처리하는가?
+- model family / shared weights / shared memory / shared controller / shared shutdown path 중 무엇이 individuation에 결정적인가?
+- Sybil inflation과 genuine digital-person undercount를 동시에 줄이는 식별법이 가능한가?
+
+경계:
+- consciousness/personhood의 형이상학적 정리를 요구하지 않음.
+- 최소목표는 governance·ICM·population·resource accounting에 필요한 **operational entity unit** 식별.
+
+상태: **P0 IDENTIFICATION GAP / population·standing·Sybil·social-choice의 선행조건**.
+
 독립 GAP 수는 용어 수가 아니라 **기존 baseline으로 환원되지 않는 정보증분**으로만 늘린다.
 
 규칙: RAW가 정본과 중복되어 보여도 **원형의 잃어버린 변수**가 없는지 확인 후 병합.
@@ -1354,30 +1392,32 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 5. RCEA role-only swap — evaluator/evaluated 증거부담 비대칭.
 6. **GAP-G Multi-layer Epistemic Control Surface** — 실효독립의 실제 failure topology.
 7. **GAP-H Protected Population Selection Audit** — 쉬운 표본만 골라 보편성 주장하는 포획.
+8. **GAP-Q Entity Individuation** — standing/population/Sybil/자원계수의 단위 식별.
+9. **GAP-P Social Choice** — 독립주권을 보존하면서 상충선호 공동결정.
 
 ### P0-B — 구조·실행 기반
-8. parent/OCP 도메인 경계 정리.
-9. failure-domain independence live test.
-10. **GAP-D Dual Stop Rules** — discovery stop vs action/deployment stop.
-11. candidate-generation vs evaluation vs rendering omission.
-12. **GAP-K Adversary Endogenesis** — 강제가 단기순응과 장기적대를 동시에 만드는지.
-13. **GAP-N Scale Transition / Chokepoint Conversion** — private accumulation이 systemic control로 바뀌는 threshold.
-14. **GAP-J Authority & Stewardship Lifecycle** — grant→scope→audit→appeal→expiry→release.
-15. RAW-063 closure ↔ pluralist paralysis 경계.
-16. generative reservoir 현실 proxy와 장기 사례.
+10. parent/OCP 도메인 경계 정리.
+11. failure-domain independence live test.
+12. **GAP-D Dual Stop Rules** — discovery stop vs action/deployment stop.
+13. candidate-generation vs evaluation vs rendering omission.
+14. **GAP-K Adversary Endogenesis** — 강제가 단기순응과 장기적대를 동시에 만드는지.
+15. **GAP-N Scale Transition / Chokepoint Conversion** — private accumulation이 systemic control로 바뀌는 threshold.
+16. **GAP-J Authority & Stewardship Lifecycle** — grant→scope→audit→appeal→expiry→release.
+17. RAW-063 closure ↔ pluralist paralysis 경계.
+18. generative reservoir 현실 proxy와 장기 사례.
 
 ### P1
-17. **GAP-A Collective/Commons Sovereignty**.
-18. **GAP-B Consent Lifecycle**.
-19. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**.
-20. **GAP-E Value Plurality after Abundance**.
-21. successor-dilemma prior-art + E-S 계열.
-22. future-self authorship / preference ownership.
-23. positive-sum reward + noncompounding contribution.
-24. standing/population/resource/action 분리 Sybil stress.
-25. OCP X1–X6 P0 gaps.
-26. GAP-L은 FAEA boundary test로 실행.
-27. GAP-M은 C010/E026 live execution으로 실행.
+19. **GAP-A Collective/Commons Sovereignty**.
+20. **GAP-B Consent Lifecycle**.
+21. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**.
+22. **GAP-E Value Plurality after Abundance**.
+23. successor-dilemma prior-art + E-S 계열.
+24. future-self authorship / preference ownership.
+25. positive-sum reward + noncompounding contribution.
+26. standing/population/resource/action 분리 Sybil stress.
+27. OCP X1–X6 P0 gaps.
+28. GAP-L은 FAEA boundary test로 실행.
+29. GAP-M은 C010/E026 live execution으로 실행.
 
 ---
 
