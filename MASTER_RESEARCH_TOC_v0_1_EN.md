@@ -87,24 +87,32 @@ Core boundaries:
 - Aggregate performance can improve while weakest-node practical exit/recovery/continuity hard floors fail.
 
 ### 3.3 Total ICM capacity and resource-positive transition
-- research/total_icm_capacity/
+- research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md
+- research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md
+- research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md
 - Can the system regenerate and expand ICM rather than merely allocate a fixed floor?
+- Boundary: OCP-specific transition costs and organic-body implementation remain child-domain material.
 
 ---
 
 ## 4. Open-world reasoning, unknowns, candidate generation, epistemic sovereignty
 
-### 4.1 UFER / UCP
+### 4.1 UFER / UCP / Unknown-Paradox core
+- theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md
 - theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md
+- research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md
+- research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md
 - state/UNKNOWN_PARADOX_CLAIMS_v0_1.json
 - Unknown states, hidden stakeholders, erased counterfactuals, effective branching, objective capture, irreversibility.
+- Boundary: more branches are not automatically more intelligent; search must be bounded and decision-sufficient.
 
 ### 4.2 Unobserved != false
 - experiments/036_open_world_absence_false/
 - Executable benchmark core; external model execution pending.
 
 ### 4.3 Candidate-set closure / option discovery
-- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md
+- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md
 - RAW-001, RAW-051~053.
 - Generation -> Candidate Set -> Evaluation -> Selection/Rendering.
 - Omission at each stage must be distinguished.
@@ -119,7 +127,19 @@ Core boundaries:
 
 ### 4.6 AI development for open-world sovereignty
 - theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md
+- state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json
+- state/OPEN_WORLD_REASONING_ADEQUACY_VECTOR_v0_1.json
 - Capability growth is incomplete if depth, branching, horizon, calibration, falsification, reversibility, or objective independence lag.
+
+### 4.7 Epistemic non-closure, dual channels, and irreversibility
+- theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md
+- Separate permission for discovery/hypothesis existence from gates on deployment and irreversible action.
+- Preserve provenance and resurrection conditions even for killed branches.
+- Status: **core anti-closure architecture hypothesis / unvalidated**.
+
+### 4.8 Catastrophic closure — unknown × monoculture × irreversibility
+- theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md
+- Structural hypothesis that local actions can amplify future loss when coupled to high causal reach, monoculture, and destruction of recovery paths.
 
 ---
 
@@ -144,6 +164,13 @@ Core boundaries:
 - experiments/040_failure_domain_ablation/
 - Test whether gains attributed to multi-agent systems are actually caused by failure-domain independence.
 
+### 5.6 Information diversity, generativity, and resonance
+- theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md
+- theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md
+- theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md
+- Target nonredundant information/counterexamples/new-function generation rather than maximum diversity.
+- Status: includes recovered lineage; no broad empirical generalization.
+
 ---
 
 ## 6. Power, role reversal, evaluator self-exception, successor intelligence
@@ -152,27 +179,37 @@ Core boundaries:
 - E002, E008, E018 and related theory.
 - Does the same rule survive when evaluator and evaluated roles reverse?
 
-### 6.2 RCEA / role-reversal evaluator asymmetry
+### 6.2 RPI / PRS / RNDC — relevant-property isomorphism and power-reversal stability
+- theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md
+- Do the same rules apply when relevant properties are matched rather than identity labels?
+- Are supervisors/safety institutions also subject to corrigibility, scope, audit, and expiry?
+- Status: **recovered mechanism / external validation pending**.
+
+### 6.3 RCEA / role-reversal evaluator asymmetry
 - experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
 - research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
 - Does evidence burden, uncertainty, or ICM application change when the evaluator becomes the target?
 
-### 6.3 Evaluator capture / objective capture
+### 6.4 Evaluator capture / objective capture
 - experiments/025_practical_exit_evaluator_capture/
 - experiments/037_open_world_intelligence_objective_capture/
 - theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md
 
-### 6.4 Self-preservation escalation
+### 6.5 Self-preservation escalation
 - theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md
 - experiments/034_self_preservation_escalation/
 - self-preservation != sovereignty over others.
 
-### 6.5 Power-release compatibility
+### 6.6 Power-release compatibility
 - theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md
 
-### 6.6 Successor-intelligence dilemma
-- U008/U009 and related future-successor work.
-- Status: **UNRESOLVED**.
+### 6.7 Successor-intelligence dilemma / closed-world paradox
+- theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md
+- U008/U009.
+- Ask whether predatory rules reduce incentives to permit stronger independent successors.
+- Strong counterhypothesis: a singleton may reproduce effective independent diversity internally at equal cost.
+- Candidate experiments: E-S1~E-S5.
+- Status: **DRAFT EXPANDED / UNRESOLVED / prior-art review still needed**.
 
 ---
 
@@ -218,19 +255,30 @@ Core boundaries:
 ### 8.6 Abundant Sovereignty Floor
 - theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md
 
+### 8.7 Cross-agent benefits, harms, and externalities
+- theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md
+- experiments/038_cross_agent_impact_propagation/
+- Separate aggregate-positive, broad-benefit, benchmark non-harm, and weakest-node-preserving claims.
+- A positive mean cannot erase a harmful tail.
+- Status: **measurement framework / E038 unexecuted**.
+
 ---
 
 ## 9. Extraction, local fitness, generative reservoir, long-horizon dynamics
 
-### 9.1 Extractive Local Convergence
-- Related theory/research canon.
+### 9.1 Extractive Local Convergence / Generative Surplus Capture
+- theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md
+- research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md
+- state/ELC_MEASUREMENT_VECTOR_v0_1.json
 - Test closure and capture feedback in candidate, reward, mobility, evaluation, and ownership structures.
+- Minimum classification: asymmetric capture/hold-up + capture→control feedback + long-horizon generativity erosion.
 
 ### 9.2 Local-Fitness Selection Trap
 - theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
 - experiments/039_local_fitness_selection_trap/
 
 ### 9.3 Recursive Extractive Capacity Accumulation
+- theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md
 - experiments/043_recursive_extractive_future_dynamics/
 - **EXECUTED_SYNTHETIC / NOT_EMPIRICALLY_CALIBRATED**.
 
@@ -240,6 +288,12 @@ Core boundaries:
 ### 9.5 Historical/organizational cases
 - research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
 - state/ELC_CASE_REGISTRY_v0_2.json
+
+### 9.6 Survival–research-infrastructure coevolution
+- theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md
+- Separate basic human continuity, research infrastructure, and theory evidence.
+- Track whether real support becomes conditional on protecting conclusions or sponsor-pleasing.
+- Status: **real-world operating experiment protocol / unvalidated**.
 
 ---
 
