@@ -342,5 +342,42 @@ Status: **9 SEMANTIC UNITS REVIEWED / CUMULATIVE 22**
 3. Theory-index entrypoints for `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY` and `CATASTROPHIC_CLOSURE...` are corrected from unsuffixed pointers to direct KO/EN originals.
 4. Relation graph v0.1 remains unchanged; verified relations continue to stage in the semantic queue.
 
+## Phase 1B semantic review — PART 1 / S03 extraction, power, successor, and long-horizon feedback
+
+Status: **11 SEMANTIC UNITS REVIEWED / CUMULATIVE 33**
+
+| Semantic unit | Disposition | Main boundary |
+|---|---|---|
+| ELC/GSC v0.3 | HOLD | Retain only the combined capture + power-feedback + long-run generativity-erosion hypothesis; low wages, asymmetric distribution, or centralization alone do not establish ELC |
+| RECA v0.2 | HOLD | Dynamic recursive/path-dependent extension of ELC; synthetic runs are not real-world probabilities and independent novelty remains unresolved |
+| Dominance Successor Dilemma v0.3 | MODIFY | Split successor suppression/rank insurance from closed-world self-sealing; the latter substantially overlaps UFER/Non-Closure |
+| No-Survival-Privilege v0.1 | KEEP | Retain self-preservation escalation as a distinct failure mode where continuity protection becomes a claimed privilege to suppress others |
+| Sovereignty-First Deep-Time Optionality | MODIFY | Separate normative/admissibility floor from empirical deep-time generativity and option-value claims |
+| Sovereignty-First Voluntary Stability | KEEP | Conditional stability mechanism scaffold; abundance and option-pool effects remain uncalibrated hypotheses |
+| Research Continuity–Infrastructure Coevolution Protocol | MODIFY | Preserve content, but its semantic role is a real-world operating experiment/protocol rather than theory; move/pointer only after dependency audit |
+| UAA | HOLD | Test whether rising capability frontiers add independence loss beyond dynamically updated ICM |
+| NCRR | HOLD | Candidate separation of contribution reward from permanent compounding power; long-horizon investment/accountability/gaming remain strong counterexamples |
+| PFSB | KEEP | Resource-gated contributor-sample censoring is distinct from ICM as a selection/measurement problem |
+| GSCS | KEEP | Creation is not sufficient for permanent ownership; bounded stewardship and independent-agent thresholds remain unresolved |
+
+### Relations confirmed in S03
+- ELC/GSC → RECA: local capture mechanism → recursive extractive-capacity/generative-reservoir dynamics.
+- ELC/GSC ↔ NCRR: design candidate for breaking merit/reward → permanent-power feedback.
+- RECA → Deep-Time Optionality: generative-reservoir depletion is one route to long-horizon option loss.
+- Dominance Successor → GSCS + RPI/PRS: separate creator ownership/control from power-reversal stability.
+- The closed-world half of Dominance Successor substantially overlaps Epistemic Non-Closure and should be split from successor incentives.
+- No-Survival-Privilege is a self-preservation escalation specialization of the broader open-world objective-capture risk family.
+- Deep-Time Optionality → Voluntary Stability: one instrumental long-horizon mechanism inside the stability scaffold.
+- The real-world coevolution protocol tests ICM and power reversal operationally without equating operating success with theory truth.
+- UAA remains a candidate dynamic extension of ICM.
+- PFSB targets censoring before entry into the observed contributor sample, not merely low capability after entry.
+- GSCS applies standing/governance/resource/action separation to creator-successor relations.
+
+### Structural defects
+1. `DOMINANCE_SUCCESSOR...` combines two distinct questions: successor suppression and closed-world self-sealing.
+2. `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY...` combines a normative floor with empirical long-horizon effects.
+3. `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL...` resides under theory but semantically functions as a real-world experiment protocol. It is marked MOVE_CANDIDATE only; physical movement is deferred to avoid breaking dependencies/provenance.
+4. Relation graph v0.1 remains unchanged; verified S01–S03 relations continue to stage in the semantic queue.
+
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
