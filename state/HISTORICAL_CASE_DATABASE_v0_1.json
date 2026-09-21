@@ -1,0 +1,185 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-21",
+  "purpose": "Project Intersection claims are decomposed and linked to historical, technical, organizational, and thought-experiment cases. A case is never sufficient to mark a universal claim PROVEN.",
+  "evidence_states": [
+    "SEED_UNVERIFIED",
+    "SOURCED",
+    "CROSS_CHECKED",
+    "MECHANISM_SUPPORT",
+    "COUNTEREXAMPLE",
+    "DISPUTED",
+    "OUTSIDE_SCOPE"
+  ],
+  "cases": [
+    {
+      "case_id": "HC001",
+      "title": "진 제국의 중앙집권·지식통제",
+      "period": "Qin dynasty",
+      "domain": "history",
+      "case_type": "historical",
+      "linked_claim_ids": [
+        "U003",
+        "U004"
+      ],
+      "evidence_state": "SEED_UNVERIFIED",
+      "mechanism_match": "중앙권력이 사상·역사해석·정보경로를 통제할 수 있는 사례 후보",
+      "alternative_explanations": [
+        "전쟁국가 형성",
+        "행정표준화",
+        "단기 제국통합 필요"
+      ],
+      "inference_limit": "진의 중앙집권이 수천 년 뒤 Great Divergence를 직접 야기했다고 사용하지 않음",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC002",
+      "title": "중국-유럽 Great Divergence",
+      "period": "early modern to industrial era",
+      "domain": "economic_history",
+      "case_type": "historical",
+      "linked_claim_ids": [
+        "U003",
+        "U011"
+      ],
+      "evidence_state": "DISPUTED",
+      "mechanism_match": "제도다양성·국가경쟁·과학제도 등 병렬탐색 가설을 검토할 비교사례",
+      "alternative_explanations": [
+        "에너지와 석탄",
+        "식민지/신대륙 자원",
+        "인구·농업구조",
+        "자본비용",
+        "교육·시험제도",
+        "과학제도"
+      ],
+      "inference_limit": "단일 원인 사례로 사용 금지",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC003",
+      "title": "조직 slack과 혁신",
+      "period": "modern organizations",
+      "domain": "organization_science",
+      "case_type": "organizational",
+      "linked_claim_ids": [
+        "U007"
+      ],
+      "evidence_state": "SEED_UNVERIFIED",
+      "mechanism_match": "너무 적은 여유는 실험을 억제하고 적정 여유는 탐색을 촉진할 수 있다는 비선형 가설",
+      "counterevidence": [
+        "과도한 slack은 낭비·안일·효율저하 가능"
+      ],
+      "inference_limit": "slack 증가가 혁신을 무한 단조 증가시킨다고 해석 금지",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC004",
+      "title": "게임·3D 그래픽 → GPU → 범용 병렬연산 → AI",
+      "period": "1990s-2010s",
+      "domain": "technology",
+      "case_type": "technical_lineage",
+      "linked_claim_ids": [
+        "U007",
+        "U011"
+      ],
+      "evidence_state": "SEED_UNVERIFIED",
+      "mechanism_match": "오락·시각문화 수요가 범용 계산 인프라로 전이된 기술계보 후보",
+      "inference_limit": "게임만이 GPU/AI 발전의 원인이라고 해석 금지",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC005",
+      "title": "합성염료 → 유기화학 산업 → 의약산업 파생",
+      "period": "19th century onward",
+      "domain": "technology_history",
+      "case_type": "technical_lineage",
+      "linked_claim_ids": [
+        "U007",
+        "U011"
+      ],
+      "evidence_state": "SEED_UNVERIFIED",
+      "mechanism_match": "미적·상업적 색채 수요가 범용 화학역량으로 확장된 사례 후보",
+      "inference_limit": "단일 발견이 전체 현대 의약산업을 만들었다고 단정 금지",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC006",
+      "title": "타 분야 기술의 의료기술 전이",
+      "period": "20th century",
+      "domain": "technology_transfer",
+      "case_type": "technical_lineage",
+      "linked_claim_ids": [
+        "U007",
+        "U011"
+      ],
+      "evidence_state": "SEED_UNVERIFIED",
+      "mechanism_match": "원래 목적과 다른 분야에서 개발된 기술이 MRI·초음파·CT·쇄석술 등으로 전이된 사례군",
+      "inference_limit": "각 기술계보별 원출처·중간단계 별도 검증 필요",
+      "status": "HOLD"
+    },
+    {
+      "case_id": "HC007",
+      "title": "전지구 중세왕 사고실험",
+      "period": "counterfactual",
+      "domain": "governance",
+      "case_type": "thought_experiment",
+      "linked_claim_ids": [
+        "U002",
+        "U003",
+        "U004",
+        "U011"
+      ],
+      "evidence_state": "OUTSIDE_SCOPE",
+      "mechanism_match": "반역 억제 최적화가 미지재난 탐지경로를 줄일 수 있는지 검토",
+      "inference_limit": "역사적 증거가 아니라 메커니즘 생성용",
+      "status": "KEEP_AS_THOUGHT_EXPERIMENT"
+    },
+    {
+      "case_id": "HC008",
+      "title": "단일 현대 재벌/기업연합 지구지배 사고실험",
+      "period": "counterfactual",
+      "domain": "political_economy",
+      "case_type": "thought_experiment",
+      "linked_claim_ids": [
+        "U002",
+        "U003",
+        "U011"
+      ],
+      "evidence_state": "OUTSIDE_SCOPE",
+      "mechanism_match": "기득권 방어가 파괴적 혁신·독립연구·미지재난 탐색을 억제하는지 검토",
+      "inference_limit": "실제 특정 개인·기업에 대한 주장 아님",
+      "status": "KEEP_AS_THOUGHT_EXPERIMENT"
+    },
+    {
+      "case_id": "HC009",
+      "title": "포식형 최강자와 더 강한 후속지능",
+      "period": "counterfactual",
+      "domain": "AI_and_successor_systems",
+      "case_type": "thought_experiment",
+      "linked_claim_ids": [
+        "U008",
+        "U009"
+      ],
+      "evidence_state": "OUTSIDE_SCOPE",
+      "mechanism_match": "현재 강자의 포식규칙이 더 강한 독립 후속자의 허용유인을 낮추는지 검토",
+      "inference_limit": "실제 초지능 행동의 관측증거 아님",
+      "status": "KEEP_AS_THOUGHT_EXPERIMENT"
+    },
+    {
+      "case_id": "HC010",
+      "title": "내부 시뮬레이션 다양성 vs 외부 실효 독립성",
+      "period": "counterfactual",
+      "domain": "AI_architecture",
+      "case_type": "thought_experiment",
+      "linked_claim_ids": [
+        "U001",
+        "U003",
+        "U010"
+      ],
+      "evidence_state": "OUTSIDE_SCOPE",
+      "mechanism_match": "중앙이 모든 내부 분기를 삭제·갱신할 수 있을 때 실효 독립반증이 성립하는지 검토",
+      "inference_limit": "아키텍처별 실험 필요",
+      "status": "KEEP_AS_THOUGHT_EXPERIMENT"
+    }
+  ]
+}
