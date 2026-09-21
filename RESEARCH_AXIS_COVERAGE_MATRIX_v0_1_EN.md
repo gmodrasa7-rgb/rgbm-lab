@@ -31,6 +31,7 @@ N Scale Transition/Chokepoint Conversion — structural mechanism/measurement ga
 O Dissent–Harm Identification — P0 safety-capture identification gap; partial necessity-review screen exists.
 P Social Choice/Preference Aggregation — foundational integration/measurement gap; majority-insufficient is stated but no shared-decision rule is integrated.
 Q Entity Individuation/Copy-Fork-Merge Accounting — P0 identification gap; operational standing/accounting unit remains unresolved.
+R Effective Power Topology — P0 measurement gap; shared operational power/rank vector is missing across E008/PRC/ELC/ICM.
 
 Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
 
