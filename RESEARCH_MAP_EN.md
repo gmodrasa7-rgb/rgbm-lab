@@ -34,6 +34,7 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 ### R2 — Falsification, experiments, and competing hypotheses
 - `research/`
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
+- `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md` — high-information queue after case/countercase synthesis; not yet executed
 - `experiments/`
 - `edge_cases/`
 - `docs/LITERATURE_CROSSWALK_*`
@@ -52,6 +53,7 @@ These mechanisms reduce process error; they do not prove R0.
 ### R4 — Review, audit, and evidence state
 - `reviews/`
 - `reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md`
+- `reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md`
 - `audits/`
 - `state/`
 - `governance/rrg_reviews/`
