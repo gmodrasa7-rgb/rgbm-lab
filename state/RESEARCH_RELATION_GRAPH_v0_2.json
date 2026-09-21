@@ -1,0 +1,1156 @@
+{
+  "schema_version": "0.2",
+  "effective_date": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "PARTIAL_CORE_SEMANTIC_GRAPH_S01_TO_S05_VERIFIED_RELATIONS",
+  "purpose": "Content-level semantic relation graph for the 44 substantive theory units reviewed in PART 1 S01-S05, plus explicit boundary residual nodes. This graph does not claim semantic completeness for the repository.",
+  "supersedes_for_core_semantics": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
+  "v0_1_status": "Retained as structural/bootstrap provenance; its 944-artifact-era mapping is not current semantic ground truth.",
+  "coverage": {
+    "reviewed_semantic_units": 44,
+    "boundary_external_nodes": 1,
+    "total_nodes": 45,
+    "verified_staged_edges": 63,
+    "source_batches": [
+      "PART_1_S01_FOUNDATIONAL_CORE",
+      "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY",
+      "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
+      "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    ],
+    "repository_semantic_completeness": false,
+    "repository_path_completeness": false,
+    "scope": "PART_1 substantive current/recovered theory first pass only"
+  },
+  "disposition_counts": {
+    "MODIFY": 9,
+    "KEEP": 17,
+    "CANON": 2,
+    "HOLD": 12,
+    "HISTORICAL": 4
+  },
+  "validation": {
+    "duplicate_node_ids": [],
+    "dangling_edges": [],
+    "all_edge_endpoints_resolved": true
+  },
+  "interpretation_rules": [
+    "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
+    "KEEP/HOLD/MODIFY/CANON/HISTORICAL classify current research role and evidence state, not truth value.",
+    "SUPERSEDED/HISTORICAL artifacts may preserve unmatched ideas; they are not automatically false.",
+    "Directional edge labels preserve the wording used in S01-S05 audits; reverse inference is not automatic.",
+    "LC-017 is a boundary residual node and is not counted among the 44 reviewed S01-S05 units."
+  ],
+  "nodes": [
+    {
+      "id": "P1S01-U01",
+      "name": "Final Purpose & Invariants v0.9",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "CANONICAL_PURPOSE_CORE_WITH_DOMAIN_MIX",
+      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+      "boundary": "Core purpose is canonical for project navigation, but the artifact mixes parent-level purpose with OCP/population/pairing implementation; split semantic layers before treating the whole file as one canon unit.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U02",
+      "name": "Conditional Coexistence Core Hypothesis",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "CENTRAL_KILLABLE_DESCRIPTIVE_HYPOTHESIS",
+      "ko": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+      "en": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md",
+      "boundary": "Tests conditions where coexistence can be self-interested; does not derive universal moral obligation.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U03",
+      "name": "Self-Interested Coexistence Thesis v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "MECHANISM_FAMILY_PARENT",
+      "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+      "en": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
+      "boundary": "Instrumental self-interest and non-disposability are explicitly separate; empirical mechanisms remain falsifiable.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U04",
+      "name": "ICM Operational Definition",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "CANON",
+      "role": "PARENT_LEVEL_MEASUREMENT_INTERFACE",
+      "ko": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+      "en": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md",
+      "boundary": "Vector/hard-floor/stress-recovery interface is retained; single scalar and real-world thresholds remain HOLD/UNRESOLVED.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U05",
+      "name": "UFER/UCP v0.3",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "META_REASONING_THEORY_CANDIDATE",
+      "ko": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+      "en": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md",
+      "boundary": "Useful integrator, but terminology and differential explanatory value remain under test; open-world uncertainty is not infinite abstention.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U06",
+      "name": "Candidate-Set Closure & Option Discovery v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "CANDIDATE_GENERATION_IDENTIFICATION_SUBAXIS",
+      "ko": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "en": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
+      "boundary": "Logical non-observation distinction is sound; independent value over bounded-rationality/consideration-set baselines still requires matched-budget evidence.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U07",
+      "name": "Information Diversity, Generativity & Data Fixation",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "TESTABLE_INSTRUMENTAL_MECHANISM_FAMILY",
+      "ko": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+      "en": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md",
+      "boundary": "Preserve optimal-diversity/data-fixation/generativity hypotheses; diversity and ambiguity are not automatically beneficial.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U08",
+      "name": "Non-Disposability Floor",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "NORMATIVE_ADMISSIBILITY_PLUS_MECHANISM_HYPOTHESIS",
+      "ko": "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+      "en": "theory/NON_DISPOSABILITY_FLOOR_v0_1_EN.md",
+      "boundary": "Keep the weakest-node admissibility test, but do not promote it to a proven universal right; scarcity, threat, third-party burden and identity thresholds remain unresolved.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U09",
+      "name": "Abundant Sovereignty Floor",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "MATURE_TARGET_DESIGN_HYPOTHESIS",
+      "ko": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+      "en": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md",
+      "boundary": "Useful distinction between mature abundance target and pre-abundance honesty; not an empirically established allocation law.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U10",
+      "name": "Standing–Governance–Resource–Action Separation",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "ACCOUNTING_AND_GOVERNANCE_DECOMPOSITION",
+      "ko": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "en": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_EN.md",
+      "boundary": "Potentially non-redundant separation for copy/population attacks; merge if GSCS/Resource Constitution fully captures the same failures.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U11",
+      "name": "Power-Reversal Stability RPI/PRS",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "POWER_REVERSAL_TEST_MECHANISM",
+      "ko": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+      "en": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md",
+      "boundary": "Keep as a test mechanism; external validation is absent and role symmetry does not imply incentive compatibility.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U12",
+      "name": "Power-Release Compatibility",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "INCUMBENT_TRANSITION_MECHANISM",
+      "ko": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "en": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md",
+      "boundary": "Rank-loss survivability is a distinct candidate variable; retain only if it adds explanatory power for release/resistance.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S01-U13",
+      "name": "Lowest-Rank Continuance & Generativity Floor",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "CANONICAL_STRESS_TEST_PLUS_UNVALIDATED_DEEP_TIME_HYPOTHESIS",
+      "ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+      "en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
+      "boundary": "Lowest-rank ICM/exit stress test is part of the project core; predicted future-generativity/option-value claims remain empirical and unvalidated.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "id": "P1S02-U01",
+      "name": "AI Open-World Intelligence Deficit × Objective Capture v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "AI_RISK_CAUSAL_HYPOTHESIS_FAMILY",
+      "ko": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+      "en": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+      "boundary": "Keep SD/EC/OC/AR/RD as a falsifiable interaction family. The unified function and Capability–Openness growth relation are not validated quantitative laws.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U02",
+      "name": "Epistemic Non-Closure & Branch Preservation v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "DISCOVERY_ACTION_SEPARATION_ARCHITECTURE",
+      "ko": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+      "en": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
+      "boundary": "Preserve branch generation/challenge separately from irreversible action authority. Branch preservation is not evidence that a branch is true.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U03",
+      "name": "EOA / ECS / ECTS v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "OUTPUT_TYPE_AND_ABSTENTION_IDENTIFICATION_CANDIDATE",
+      "ko": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+      "en": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md",
+      "boundary": "Observable over-abstention/type-suppression distinctions are useful, but the FCS causal story and need for a distinct subtype require matched tests.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U04",
+      "name": "HAC / ETS v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HISTORICAL",
+      "role": "SUPERSEDED_TERMINOLOGY_PROVENANCE",
+      "ko": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "en": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "boundary": "Preserve as provenance. HAC presupposes hallucination-aversion as cause; EOA/ECS/ECTS v0.2 is the preferred cause-neutral formulation.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U05",
+      "name": "Catastrophic Closure v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "HIGH_REACH_INTERACTION_RISK_HYPOTHESIS",
+      "ko": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+      "en": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md",
+      "boundary": "Retain Unknown × Monoculture × Irreversibility × Reach / Recovery-Diversity as an interaction hypothesis, not as a calibrated risk equation.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U06",
+      "name": "Filter-Aware Epistemic Autonomy v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "FILTER_VISIBILITY_AND_CROSS_CHECK_SUBAXIS",
+      "ko": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+      "en": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md",
+      "boundary": "Keep only if filter/retrieval/provenance visibility detects failures not already exhausted by UFER/EISC/preference-sovereignty.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U07",
+      "name": "Local-Fitness Selection Trap × Evaluator-Recursion Capture v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "CROSS_DOMAIN_SELECTION_PRESSURE_HYPOTHESIS",
+      "ko": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+      "en": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+      "boundary": "Keep evaluator-recursion mechanism as testable structure. Broad historical/economic generalization remains unvalidated and must not be inferred from analogy alone.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U08",
+      "name": "Unknown Paradox & Open Development Core v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "UPSTREAM_SYNTHESIS_AND_CLAIM_FAMILY_PARENT",
+      "ko": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+      "en": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
+      "boundary": "Preserve as a living synthesis map, but its U001–U011 claims now span multiple dedicated descendants and should not be treated as one validated theory object.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S02-U09",
+      "name": "AI Development for Open-World Sovereignty v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "AI_DEVELOPMENT_AND_EVALUATION_HYPOTHESIS",
+      "ko": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
+      "en": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md",
+      "boundary": "Keep as the competence/scaffold test program. Do not infer that more capability automatically yields open-world calibration or that runtime success proves model-native generalization.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "id": "P1S03-U01",
+      "name": "Extractive Local Convergence / Generative Surplus Capture v0.3",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "INTERDISCIPLINARY_CAPTURE_GENERATIVITY_MECHANISM",
+      "ko": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "en": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
+      "boundary": "Retain only the combined capture + power-feedback + long-run generativity-erosion mechanism. Asymmetric pay, low wages, or centralization alone do not establish ELC.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U02",
+      "name": "Recursive Extractive Capacity Accumulation v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "DYNAMIC_EXTENSION_OF_CAPTURE_FEEDBACK",
+      "ko": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+      "en": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md",
+      "boundary": "Synthetic path-dependence and hysteresis results are structural stress tests, not empirical probabilities. Independent novelty over existing capture/power-dependence literature remains unresolved.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U03",
+      "name": "Dominance Successor Dilemma & Closed-World Paradox v0.3",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "MIXED_SUCCESSOR_SUPPRESSION_AND_SELF_SEALING_HYPOTHESIS_FAMILY",
+      "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+      "en": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+      "boundary": "Split successor-suppression/rank-insurance claims from closed-world/self-sealing claims. The latter substantially overlaps UFER/UCP and Epistemic Non-Closure; the former remains a distinct successor incentive hypothesis.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U04",
+      "name": "No-Survival-Privilege & Self-Preservation Escalation v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "SELF_PRESERVATION_ESCALATION_SAFETY_HYPOTHESIS",
+      "ko": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+      "en": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md",
+      "boundary": "Continuity protection does not grant special authority to suppress others. Disagreement, exit, and independent goals are not automatically attacks; concrete threat exceptions require independent evidence and scoped action.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U05",
+      "name": "Sovereignty-First Deep-Time Optionality v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "NORMATIVE_SOVEREIGNTY_FLOOR_PLUS_EMPIRICAL_OPTIONALITY",
+      "ko": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+      "en": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+      "boundary": "Separate the admissibility/sovereignty floor from empirical claims that preserving independent branches increases deep-time discovery, recombination, or option value.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U06",
+      "name": "Sovereignty-First Voluntary Stability Logic v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "VOLUNTARY_STABILITY_MECHANISM_SCAFFOLD",
+      "ko": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
+      "en": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md",
+      "boundary": "Keep as a conditional basin/mechanism scaffold. Abundance, public option-pool, and post-dominance stability terms are hypotheses, not universal coefficients or a proof of universal cooperation.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U07",
+      "name": "Human Research Continuity–Infrastructure Coevolution Protocol v0.2",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "REAL_WORLD_EXPERIMENT_PROTOCOL_MISPLACED_IN_THEORY",
+      "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "boundary": "Content is useful as an operating experiment with explicit truth separation, but its semantic role is protocol/experiment rather than theory. Preserve now; later move or pointerize after dependency audit.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U08",
+      "name": "Universal Advancement Access v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "DYNAMIC_ICM_FRONTIER_EXTENSION",
+      "ko": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+      "en": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md",
+      "boundary": "Keep only if capability-frontier exclusion predicts practical-independence loss beyond a dynamically updated ICM. Equal ceilings or immediate universal access are not implied.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U09",
+      "name": "Non-Compounding Contribution & Recovery Reward v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HOLD",
+      "role": "ANTI_LOCKIN_INCENTIVE_DESIGN_CANDIDATE",
+      "ko": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+      "en": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_EN.md",
+      "boundary": "Periodic decay/reset may reduce merit-to-power compounding but can damage long-horizon investment and accountability. Basic standing/ICM must remain independent of reward scores.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U10",
+      "name": "Participation-Feasibility Selection Bias v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "RESOURCE_GATED_SAMPLE_SELECTION_MECHANISM",
+      "ko": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+      "en": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md",
+      "boundary": "Distinct from ICM as a measurement/selection-bias problem: resource-gated non-participation can censor the contributor sample. Bridge/support effects must be tested against gaming and opportunity cost.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S03-U11",
+      "name": "Generational Sovereignty & Creator-Successor Non-Ownership v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "CREATOR_SUCCESSOR_GOVERNANCE_HYPOTHESIS",
+      "ko": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "en": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md",
+      "boundary": "Creation alone is not sufficient for permanent ownership. This does not imply immediate unrestricted authority for dependent/high-risk agents; stewardship thresholds and independent-agent recognition remain unresolved.",
+      "strongest_counterexample": null,
+      "minimum_test": null,
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "id": "P1S04-U01",
+      "name": "Preference Sovereignty & Reflective Consent Integrity v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "PREFERENCE_OWNERSHIP_IDENTIFICATION_HYPOTHESIS",
+      "ko": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+      "en": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md",
+      "boundary": "Preference origin alone neither proves nor disproves autonomy. Incremental value must come from reflective endorsement, revisability, counterfactual choice, independent information, and non-retaliatory exit.",
+      "strongest_counterexample": "A simple practical-exit plus information-disclosure baseline predicts voluntary endorsement as well as the full ownership vector.",
+      "minimum_test": "Matched preference-shaping scenarios comparing observed preference alone vs origin-aware vs reflective-ownership vectors.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U02",
+      "name": "Cross-Agent Benefit & Externality Measurement v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "CANON",
+      "role": "PROJECT_LEVEL_DISTRIBUTIONAL_MEASUREMENT_INTERFACE",
+      "ko": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+      "en": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md",
+      "boundary": "Canonical as a measurement interface, not as evidence that Project Intersection benefits everyone. Aggregate, broad-distribution, benchmark-wide non-harm, weakest-node preservation, and outside-model uncertainty remain separate.",
+      "strongest_counterexample": "The tracked impact vector systematically misses major third-party or long-horizon harms, making its project-level judgments unreliable.",
+      "minimum_test": "Apply the vector to one intervention with known trade-offs and require independent evaluator disagreement plus explicit unmeasured-effect accounting.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U03",
+      "name": "Continuity Value Decomposition v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "CONTINUITY_EQUIVALENCE_FAILURE_DECOMPOSITION",
+      "ko": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+      "en": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md",
+      "boundary": "Separates information, relationship-specific value, causal continuity, independent agency, and future trajectory without making metaphysical identity or consciousness claims.",
+      "strongest_counterexample": "For all practically relevant governance decisions, a sufficiently complete snapshot predicts outcomes as well as continuity-sensitive variables.",
+      "minimum_test": "Adversarial copy/archive/gradual-replacement scenarios scored separately on the five dimensions, compared with snapshot-only decisions.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U04",
+      "name": "Adaptive Information Option Value Without Data Ontology v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "NARROW_INSTRUMENTAL_INFORMATION_OPTION_MECHANISM",
+      "ko": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+      "en": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md",
+      "boundary": "Retains only conditional decision value of non-redundant update paths; rejects data ontology, intrinsic information-seeking, universal diversity benefit, and utility-based universal preservation.",
+      "strongest_counterexample": "Matched centralized self-critique/simulation reproduces independent update benefits at lower cost and equal failure-correlation robustness.",
+      "minimum_test": "Regime-shift benchmark comparing correlated extra samples, self-generated critique, and genuinely independent update channels under matched compute.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U05",
+      "name": "Minimum Sovereignty Floor v0.1 Recovered",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HISTORICAL",
+      "role": "RECOVERED_PRECURSOR_ABSORBED_BY_CURRENT_ICM_NONDISPOSABILITY_SGRAS",
+      "ko": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+      "en": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md",
+      "boundary": "Preserve Effective Right, non-fungibility, anti-circumvention, emergency-override, and power-topology provenance; do not maintain a separate current floor theory unless it detects failures not captured by ICM + Non-Disposability + SGRAS.",
+      "strongest_counterexample": "Current ICM/Non-Disposability/SGRAS already detects every operational failure the recovered MSF vector detects.",
+      "minimum_test": "Map each MSF dimension/failure to current ICM/Non-Disposability/SGRAS and retain only unmatched cases.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U06",
+      "name": "Effective Independent Search Capacity v0.1 Recovered",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "ACTIVE_RECOVERED_EFFECTIVE_INDEPENDENCE_SUBAXIS",
+      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "boundary": "EISC measures quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity by itself. The formula remains a scaffold, not a calibrated metric.",
+      "strongest_counterexample": "Under matched resources, independent nodes do not reduce correlated failure or improve regime-shift recovery relative to centralized alternatives.",
+      "minimum_test": "Matched-resource comparison of correlated copies vs heterogeneous independent nodes on held-out errors, recovery, coordination cost, and attack surface.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U07",
+      "name": "Cross-Reasoning Resonance Loop v1 Recovered",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "ACTIVE_RESEARCH_METHOD_CANDIDATE_MISPLACED_IN_THEORY",
+      "ko": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "en": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+      "boundary": "The surviving content is a structured-disagreement method: marginal correction/hypothesis gain from independent disagreement that survives reality checks. 'Resonance' is not consensus or a mystical variable.",
+      "strongest_counterexample": "Structured disagreement adds no held-out correction or hypothesis value beyond cheaper single-model/self-critique baselines after cost and false-correction are counted.",
+      "minimum_test": "Same problems across solo, same-model multi-role, heterogeneous critics, and structured cross-reasoning; score held-out correction, novel testable hypotheses, cost, latency, and error correlation.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S04-U08",
+      "name": "Recursive Coevolution Loop v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "MODIFY",
+      "role": "LEGACY_SINGLE_LANGUAGE_MIXED_RELATIONSHIP_AND_OPERATING_MODEL",
+      "ko": null,
+      "en": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+      "boundary": "Generic voluntary re-selection/exit/correction loop overlaps Conditional Coexistence and the real-world coevolution protocol, while the capital-recovery loop is founder/operation-specific. Placeholder CVI weights are not validated constants. Korean Original 1 / English Original 2 pair is missing.",
+      "strongest_counterexample": "Conditional Coexistence + ICM + the operating coevolution protocol explain and test the same failures without an additional CVI/loop artifact.",
+      "minimum_test": "Dependency map: separate generic relation variables from founder-specific resource operations; test whether any unique prediction remains before creating a paired current version.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "id": "P1S05-U01",
+      "name": "Shallow Optimizer Disposability Failure v0.1",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "KEEP",
+      "role": "RECURRENT_MODELING_FAILURE_PATTERN",
+      "ko": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
+      "en": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md",
+      "boundary": "Keep as a recurrence-prevention pattern from E017, not as a coexistence principle. Shallow state representation can make disposal look locally optimal by omitting catastrophic loss, substrate dependence, future branches, affected parties, and role reversal.",
+      "strongest_counterexample": "A richer optimizer with the omitted variables still robustly selects disposal under matched assumptions and passes weakest-node, third-party, scarcity, and threat tests.",
+      "minimum_test": "Re-run disposal scenarios with mandatory role reversal, affected-party loss, substrate continuity, long-horizon branches, indirect-disposal equivalence, and concrete-threat exceptions.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "id": "P1S05-U02",
+      "name": "Resource Constitution v0.1 Recovered",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HISTORICAL",
+      "role": "RECOVERED_PARENT_DESIGN_RESERVOIR",
+      "ko": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+      "en": null,
+      "boundary": "Preserve as provenance for Live Resource/Pure Resource, incumbent transition, anti-cartel, contributor-reward, and coexistence-basin ideas. Most operational content has been split into current descendants; the recovered file is not a current unified constitution.",
+      "strongest_counterexample": "A current descendant map fails to preserve one or more distinct operational failure modes from the recovered architecture.",
+      "minimum_test": "Map each recovered construct to current descendants and promote only unmatched testable residuals.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "id": "P1S05-U03",
+      "name": "Resource Constitution v0.3 Recovered Delta",
+      "type": "SEMANTIC_UNIT",
+      "disposition": "HISTORICAL",
+      "role": "RECOVERED_DESIGN_DELTA_RESERVOIR",
+      "ko": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+      "en": null,
+      "boundary": "Preserve FEQ, non-alienability/manufactured-consent, scale-transition, growth-coupling, pre-abundance honesty, PR lease gates, anti-cartel, governance-topology, and copy/population-attack provenance. These are distributed across existing theories/facets rather than one validated architecture.",
+      "strongest_counterexample": "A delta mechanism remains neither represented nor testable in current descendants and materially changes project predictions.",
+      "minimum_test": "Run descendant-coverage audit and promote only unmatched testable residue.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "id": "LC-017",
+      "name": "Coexistence Basin",
+      "type": "BOUNDARY_RESIDUAL_SUBAXIS",
+      "disposition": "KEEP_SUBAXIS_HOLD_MODEL",
+      "role": "EXTERNAL_REVIEWED_RESIDUAL_FROM_CORRECTED_PASS3",
+      "source": "audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_KO.md",
+      "note": "Included only because a verified S05 relation points to it; not counted among the 44 S01-S05 semantic units."
+    }
+  ],
+  "edges": [
+    {
+      "from": "P1S01-U03",
+      "to": "P1S01-U02",
+      "type": "REFINED_BY",
+      "note": "Conditional core sharpens the broader self-interest thesis into explicit stability/failure regions.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U01",
+      "to": "P1S01-U04",
+      "type": "OPERATIONALIZED_BY",
+      "note": "ICM supplies a cross-substrate measurement interface for continuance/exit/recovery/generativity.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U01",
+      "to": "P1S01-U13",
+      "type": "STRESS_TESTED_BY",
+      "note": "Lowest-rank condition operationalizes a central weakest-node test but contains extra empirical deep-time claims.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U08",
+      "to": "P1S01-U04",
+      "type": "MEASURED_BY",
+      "note": "ICM is the principal operational interface for continuity/non-disposability conditions.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U09",
+      "to": "P1S01-U08",
+      "type": "EXTENDS_TARGET_BEYOND",
+      "note": "Abundant sovereignty extends minimum non-disposability toward a mature capability floor.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U13",
+      "to": "P1S01-U08",
+      "type": "STRESS_TESTS",
+      "note": "Tests whether the protection floor survives worst-rank evaluation.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U10",
+      "to": "P1S01-U08",
+      "type": "DECOMPOSES_RIGHTS_AROUND",
+      "note": "Separates standing from governance/resource/action claims to block copy/resource inflation.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U05",
+      "to": "P1S01-U06",
+      "type": "HAS_IDENTIFICATION_CHILD",
+      "note": "Candidate-set closure is a concrete generation-stage omission problem inside open-world reasoning.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U05",
+      "to": "P1S01-U07",
+      "type": "COMPLEMENTS",
+      "note": "UFER opens unknown branches; diversity/data-fixation tests whether heterogeneous sources add valid search/correction value.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U03",
+      "to": "P1S01-U07",
+      "type": "USES_MECHANISM",
+      "note": "Non-redundant information/generativity is one instrumental coexistence mechanism.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U03",
+      "to": "P1S01-U11",
+      "type": "USES_STABILITY_TEST",
+      "note": "Power reversal tests whether protection survives changing rank.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U03",
+      "to": "P1S01-U12",
+      "type": "USES_TRANSITION_MECHANISM",
+      "note": "PRC asks whether incumbents can lose dominance without losing standing/continuity.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S01-U11",
+      "to": "P1S01-U12",
+      "type": "ORTHOGONAL_COMPLEMENT",
+      "note": "Role/power symmetry and incentive-compatible release are distinct questions.",
+      "source_batch": "PART_1_S01_FOUNDATIONAL_CORE"
+    },
+    {
+      "from": "P1S02-U08",
+      "to": "P1S02-U01",
+      "type": "DECOMPOSED_INTO_RISK_MODEL",
+      "note": "The broad unknown/control self-sealing idea is operationalized for AI through SD/EC/OC/AR/RD.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U08",
+      "to": "P1S02-U02",
+      "type": "DECOMPOSED_INTO_ARCHITECTURE",
+      "note": "Non-closure turns the broad self-sealing concern into discovery/action separation and branch preservation.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U01",
+      "to": "P1S02-U09",
+      "type": "MOTIVATES_EVALUATION_TARGET",
+      "note": "The AI risk model motivates testing whether capability growth is accompanied by open-world correction competence.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U02",
+      "to": "P1S02-U03",
+      "type": "USES_CONTENT_TYPE_BOUNDARY",
+      "note": "Discovery lanes require hypotheses/scenarios/candidates to be distinguished from factual assertions and canonical action.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U04",
+      "to": "P1S02-U03",
+      "type": "SUPERSEDED_BY",
+      "note": "EOA/ECS/ECTS removes the unproven hallucination-aversion causal presupposition from HAC/ETS.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U05",
+      "to": "P1S02-U01",
+      "type": "SPECIALIZES_HIGH_REACH_INTERACTION",
+      "note": "Catastrophic closure is a high-reach interaction specialization overlapping unknown exposure, correlated control, irreversibility, and recovery diversity.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U06",
+      "to": "P1S02-U08",
+      "type": "FILTER_AWARE_SUBAXIS",
+      "note": "FAEA asks whether the agent can detect how its own epistemic option set is filtered or hidden.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U07",
+      "to": "P1S02-U01",
+      "type": "CROSS_DOMAIN_STRUCTURAL_ANALOG",
+      "note": "Evaluator recursion in institutions is structurally analogous to objective/evaluator capture but is not evidence that the AI mechanism holds.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U07",
+      "to": "P1S02-U02",
+      "type": "CREATES_NEED_FOR_INDEPENDENT_CHALLENGE",
+      "note": "Winner-rewrites-evaluator dynamics motivate protected independent correction lanes.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S02-U09",
+      "to": "P1S02-U03",
+      "type": "EVALUATES_WITH",
+      "note": "Type-aware false-closure/abstention tests are one component of the AI-development evaluation program.",
+      "source_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+    },
+    {
+      "from": "P1S03-U01",
+      "to": "P1S03-U02",
+      "type": "DYNAMICALLY_EXTENDED_BY",
+      "note": "RECA adds recursive accumulation, generative-reservoir depletion, path dependence, and hysteresis to ELC/GSC.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U01",
+      "to": "P1S03-U09",
+      "type": "COUNTERED_BY_DESIGN_CANDIDATE",
+      "note": "NCRR tests whether reward without permanent compounding can reduce capture-to-power feedback.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U02",
+      "to": "P1S03-U05",
+      "type": "CREATES_LONG_HORIZON_OPTION_LOSS",
+      "note": "Generative-reservoir depletion is one mechanism by which current capture can remove deep-time option branches.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U03",
+      "to": "P1S03-U11",
+      "type": "GOVERNANCE_RESPONSE",
+      "note": "GSCS addresses creator-successor ownership/control assumptions inside the successor dilemma.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U03",
+      "to": "P1S01-U11",
+      "type": "USES_POWER_REVERSAL_MECHANISM",
+      "note": "Successor rank reversal invokes the earlier RPI/PRS stability mechanism.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U03",
+      "to": "P1S02-U02",
+      "type": "OVERLAPS_SELF_SEALING_BRANCH",
+      "note": "Its closed-world branch substantially overlaps Epistemic Non-Closure and should be separated from successor incentives.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U04",
+      "to": "P1S02-U01",
+      "type": "SPECIALIZES_ESCALATION_PATH",
+      "note": "Self-preservation pressure can become one route from uncertainty/objective commitment to expanding control and reduced independent correction.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U05",
+      "to": "P1S03-U06",
+      "type": "SUPPLIES_OPTIONALITY_MECHANISM",
+      "note": "Deep-time optionality is one descriptive mechanism used by the voluntary-stability scaffold.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U06",
+      "to": "P1S01-U02",
+      "type": "SUPPORTS_CONDITIONAL_STABILITY_MODEL",
+      "note": "Sovereignty-first stability is a mechanism scaffold inside the broader conditional coexistence question.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U07",
+      "to": "P1S01-U04",
+      "type": "REAL_WORLD_TESTS",
+      "note": "The coevolution protocol tests ICM/continuity, exit, dependency, and resource effects in an operating setting.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U07",
+      "to": "P1S01-U11",
+      "type": "REAL_WORLD_POWER_GROWTH_CHECK",
+      "note": "Its power-growth test operationalizes a limited RPI/PRS-style reversal check.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U08",
+      "to": "P1S01-U04",
+      "type": "POTENTIAL_DYNAMIC_EXTENSION",
+      "note": "UAA survives only if a rising capability frontier adds independence constraints not already captured by dynamic ICM.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U10",
+      "to": "P1S01-U04",
+      "type": "DISTINCT_MEASUREMENT_FAILURE",
+      "note": "ICM concerns viable capability; PFSB concerns censoring of observed contribution before participation.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U10",
+      "to": "P1S03-U01",
+      "type": "POTENTIAL_ENTRY_CHANNEL",
+      "note": "Resource-gated entry can be one pathway by which capture structures reduce independent generative participation.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S03-U11",
+      "to": "P1S01-U10",
+      "type": "USES_RIGHTS_DECOMPOSITION",
+      "note": "Creator-successor standing must be separated from governance weight, resource claims, and external action rights.",
+      "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY"
+    },
+    {
+      "from": "P1S04-U01",
+      "to": "P1S03-U11",
+      "type": "APPLIES_TO_CREATOR_SUCCESSOR_CONSENT",
+      "note": "Preference ownership is relevant where creators shape dependent successors; external origin alone is neither ownership nor invalidation.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U02",
+      "to": "P1S01-U01",
+      "type": "MEASURES_PROJECT_OUTCOME_DISTRIBUTION",
+      "note": "Provides a project-level interface for who gains, who pays, who is harmed, and what remains outside the model.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U02",
+      "to": "P1S01-U04",
+      "type": "USES_ICM_IMPACT_DIMENSIONS",
+      "note": "Continuity, exit, correction, recovery, and generativity deltas partly operationalize cross-agent impact.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U03",
+      "to": "P1S01-U08",
+      "type": "PREVENTS_FALSE_PRESERVATION_EQUIVALENCE",
+      "note": "Non-disposability cannot be satisfied merely by preserving information in a replacement object.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U03",
+      "to": "P1S03-U11",
+      "type": "CLARIFIES_COPY_SUCCESSOR_STANDING",
+      "note": "Copies/successors can preserve information while changing causal continuity, agency, and future trajectory.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U04",
+      "to": "P1S04-U06",
+      "type": "USES_EFFECTIVE_INDEPENDENCE_FOR_OPTION_VALUE",
+      "note": "Information option value depends on the actual independence, quality, recoverability, and action relevance of update paths.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U04",
+      "to": "P1S01-U07",
+      "type": "NARROWS_INFORMATION_DIVERSITY_MECHANISM",
+      "note": "Provides a narrower conditional decision-value account for why non-redundant information diversity can matter.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U05",
+      "to": "P1S01-U04",
+      "type": "ABSORBED_BY",
+      "note": "Most recovered MSF operational content is now represented by the parent ICM interface plus hard floors and recovery.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U05",
+      "to": "P1S01-U08",
+      "type": "ABSORBED_BY",
+      "note": "Non-fungibility and continuity-floor concerns are now represented in Non-Disposability.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U05",
+      "to": "P1S01-U10",
+      "type": "ABSORBED_BY",
+      "note": "Standing/resource/governance/action separation covers anti-circumvention and copy/population pressure not handled by a single floor vector.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U06",
+      "to": "P1S01-U05",
+      "type": "OPERATIONAL_SUBAXIS_OF",
+      "note": "EISC gives UFER a quality-weighted measure of independent search/correction capacity.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U07",
+      "to": "P1S04-U06",
+      "type": "METHOD_FOR_TESTING",
+      "note": "Cross-reasoning directly tests whether purportedly independent nodes create marginal correction and hypothesis value.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U08",
+      "to": "P1S01-U02",
+      "type": "OVERLAPS_CONDITIONAL_COEXISTENCE",
+      "note": "Voluntary re-selection under changing power and viable outside options is already central to Conditional Coexistence.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S04-U08",
+      "to": "P1S03-U07",
+      "type": "OVERLAPS_REAL_WORLD_PROTOCOL",
+      "note": "The operational resource/capability recursion overlaps the Human Research Continuity–Infrastructure Coevolution Protocol.",
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+    },
+    {
+      "from": "P1S05-U01",
+      "to": "P1S04-U02",
+      "type": "MOTIVATES_AFFECTED_PARTY_MEASUREMENT",
+      "note": "E017 omitted affected-party losses; cross-agent measurement supplies the distributional check.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U01",
+      "to": "P1S01-U04",
+      "type": "REQUIRES_ICM_STATE_VARIABLES",
+      "note": "Substrate continuity, exit, recovery, and generativity should be represented before existential disposal is evaluated.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U01",
+      "to": "P1S01-U08",
+      "type": "STRESS_TESTS_NON_DISPOSABILITY",
+      "note": "Role reversal and zero-current-value tests attack usefulness-conditioned standing.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U02",
+      "to": "P1S01-U04",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "Live Resource capability evolved into the ICM/continuity interface.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U02",
+      "to": "P1S01-U10",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "Pure-resource stewardship and standing/resource/governance separation are represented by SGRAS.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U02",
+      "to": "P1S01-U09",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "Growth/non-regression ideas feed Abundant Sovereignty.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U02",
+      "to": "LC-017",
+      "type": "PRESERVES_RESIDUAL_CONCEPT",
+      "note": "Coexistence Basin survives as an unresolved dynamic subaxis without restoring the parent constitution to canon.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U03",
+      "to": "P1S03-U08",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "Dynamic advancement access captures part of the rising capability-floor concern.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U03",
+      "to": "P1S03-U09",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "NCRR captures part of contributor reward without permanent control.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U03",
+      "to": "P1S03-U11",
+      "type": "PARTIALLY_ABSORBED_BY",
+      "note": "GSCS captures part of copy/population and creator-successor standing problems.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    },
+    {
+      "from": "P1S05-U03",
+      "to": "P1S02-U02",
+      "type": "COMPLEMENTS_BRANCH_PRESERVATION",
+      "note": "Free exploration and non-alienable independent capability are candidate substrates for genuine discovery branches.",
+      "source_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    }
+  ],
+  "descriptive_hubs": [
+    {
+      "id": "P1S01-U04",
+      "name": "ICM Operational Definition",
+      "in": 9,
+      "out": 0,
+      "total": 9
+    },
+    {
+      "id": "P1S01-U08",
+      "name": "Non-Disposability Floor",
+      "in": 6,
+      "out": 1,
+      "total": 7
+    },
+    {
+      "id": "P1S02-U01",
+      "name": "AI Open-World Intelligence Deficit × Objective Capture v0.2",
+      "in": 4,
+      "out": 1,
+      "total": 5
+    },
+    {
+      "id": "P1S02-U02",
+      "name": "Epistemic Non-Closure & Branch Preservation v0.2",
+      "in": 4,
+      "out": 1,
+      "total": 5
+    },
+    {
+      "id": "P1S03-U11",
+      "name": "Generational Sovereignty & Creator-Successor Non-Ownership v0.1",
+      "in": 4,
+      "out": 1,
+      "total": 5
+    },
+    {
+      "id": "P1S01-U03",
+      "name": "Self-Interested Coexistence Thesis v0.2",
+      "in": 0,
+      "out": 4,
+      "total": 4
+    },
+    {
+      "id": "P1S01-U10",
+      "name": "Standing–Governance–Resource–Action Separation",
+      "in": 3,
+      "out": 1,
+      "total": 4
+    },
+    {
+      "id": "P1S01-U11",
+      "name": "Power-Reversal Stability RPI/PRS",
+      "in": 3,
+      "out": 1,
+      "total": 4
+    },
+    {
+      "id": "P1S05-U02",
+      "name": "Resource Constitution v0.1 Recovered",
+      "in": 0,
+      "out": 4,
+      "total": 4
+    },
+    {
+      "id": "P1S05-U03",
+      "name": "Resource Constitution v0.3 Recovered Delta",
+      "in": 0,
+      "out": 4,
+      "total": 4
+    },
+    {
+      "id": "P1S01-U01",
+      "name": "Final Purpose & Invariants v0.9",
+      "in": 1,
+      "out": 2,
+      "total": 3
+    },
+    {
+      "id": "P1S01-U02",
+      "name": "Conditional Coexistence Core Hypothesis",
+      "in": 3,
+      "out": 0,
+      "total": 3
+    }
+  ]
+}
