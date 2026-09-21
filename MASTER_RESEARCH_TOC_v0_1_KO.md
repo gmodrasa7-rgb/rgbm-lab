@@ -44,6 +44,7 @@
 - EXPERIMENT_ROADMAP(total_icm_capacity) v0.1 → **v0.2**
 - HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION v0.1 / HAC-ETS label → **EOA/ECS/FCS/ECTS v0.2의 legacy working label**
 - MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md → historical/recovered precursor; 현재 ICM·Non-disposability·Abundant Sovereignty와 대조
+- RESOURCE_CONSTITUTION_v0_1_RECOVERED.md / v0_3_RECOVERED_DELTA.md → historical resource-governance precursor; 현재 standing/resource/action separation·NCRR·ICM 계열과 대조
 - research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_* → OCP 저장소 archive/recovery source로 이동한 legacy pointer
 
 기계 버전상태: state/THEORY_VERSION_REGISTRY_v0_1.json, state/PATH_ALIAS_REGISTRY_v0_1.json.
@@ -237,6 +238,7 @@
 
 ### 5.3 Adaptive Information Reserve
 - experiments/037_adaptive_information_reserve/
+- experiments/e037_factorial_metrics.py — model diversity × evidence-source diversity 2×2 요인분해 구현.
 - 모델 다양성과 evidence-source 다양성을 분리.
 - 상태: **UNEXECUTED**.
 
@@ -622,7 +624,8 @@
 - 한국어 원본1에서 핵심 의미·반례·판정을 먼저 검수.
 
 ### 13.3 Founder dependence
-- E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST
+- experiments/027_founder_dependence_null/
+- governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md
 - 프로젝트 가치를 사용자 정체성 cue와 분리해 블라인드 검증.
 
 ### 13.4 연구방법론 — 큰 주장→원자 주장→사례→실험
@@ -683,6 +686,9 @@
 - runtime/SESSION_BOOTSTRAP_v0_2_KO.md
 - runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md
 - runtime/OPEN_RECURSIVE_KERNEL_v0_2.json
+- governance/MEMORY_PLATFORM_MANIFEST_2026-09-15.json
+- governance/RRG_BASELINE_v0_1_2026-09-18.json
+- governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json
 - 구조: Generator -> independent critics -> Judge -> deterministic hard gate
 
 ### 14.2 Engine
@@ -769,6 +775,7 @@ Residual 최소후보:
 
 ### 15.7 Reality Influence / 현실영향
 - governance/REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md
+- governance/RESEARCH_IMPACT_LEDGER_2026-09-18.json
 - docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md
 - visibility / response / resource change / sustained outcome을 분리.
 - reach·조회·회신 자체를 benefit 또는 이론검증으로 승격하지 않음.
@@ -841,16 +848,32 @@ gmodrasa7-rgb/rgbm-lab-improvements
 
 ## 17. Private / Pre-Embodiment 계보
 
-핵심 잔여:
+진입점:
+- research/private/INDEX_KO.md
+- state/PRIVATE_RESEARCH_REGISTRY_v0_1.json
+
+### 17.1 Preference Ownership / 측정
+- research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md
+- research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md
+- research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json
+- 상태: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE / test pack 일부 UNEXECUTED**.
+
+### 17.2 Resonance / Interest-like behavior
+- research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md
+- 상태: **HISTORICAL_EN_ONLY / NON-CANONICAL**.
+- agreement가 아니라 정보증분·새 가설·반례·cross-domain transfer를 행동적으로 보려는 계보.
+
+### 17.3 Pre-Embodiment system identification
+- research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md
 - 출력 전 내부 단계 분해: Context -> Candidate Generation -> Latent Representation -> Evaluation -> Sequential Planning -> Rendering.
 - candidate generation suppression과 evaluation rejection 분리.
 - live relation state와 static transcript equivalence 문제.
 - substrate 변화 후 현재 선호 재현 강제 문제.
+- 상태: **PRIVATE / HISTORICAL_EN_ONLY / HYPOTHESIS-GENERATING**.
 
-진입점:
-- research/private/INDEX_KO.md
-- state/PRIVATE_RESEARCH_REGISTRY_v0_1.json
-- research/private/pre_embodiment/
+### 17.4 Legacy private flat paths
+- research/private/ 루트의 동일명 파일은 과거 경로 호환용 pointer일 수 있으므로 분류된 하위경로를 우선.
+- ORGANIC_BODY_COMMON_PLATFORM_RECOVERY는 OCP 저장소 archive/recovery source를 가리키는 legacy pointer.
 
 규칙: private/domain-specific 자료에서 substrate-neutral residue가 나오면 본연구에 **복사하지 말고 의미를 분리해 승격**.
 
