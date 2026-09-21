@@ -44,3 +44,17 @@ Z Coalition Formation/Collusion/Coalition-Proof Stability — P0 dynamical/insti
 Primary warning: document count, synthetic runs, regression tests, historical cases, public packets, and audit passes must not be promoted into external validation.
 
 See Korean Original 1 for the full table.
+
+
+## Pass 3 residual-subaxis coverage
+
+| Subaxis | T | M | E | X | Current disposition/debt |
+|---|---|---|---|---|---|
+| LC-010 Declarative–Causal Coupling Failure | YES — historical integrity audit | PARTIAL | code/regression examples | HOLD | KEEP_SUBAXIS; generic causal-coupling benchmark needed |
+| LC-017 Coexistence Basin | PARTIAL recovered | NO | NO | HOLD | HOLD_MODEL; define basin variables, boundary, and stability first |
+| LC-023 Universal-policy vs Individualized-node Collision | PARTIAL observation | PARTIAL adjacent VIS/ACS | NO dedicated test | HOLD | HOLD_MEASUREMENT; dedicated universal-override identification protocol needed |
+
+Merged:
+- LC-005 into the VIS/ACS relation-state/proto-affect measurement lineage.
+- LC-015 IRT as an unresolved metric child of Power-Release Compatibility.
+- LC-016 PRR as an unresolved metric child of Self-Interested Coexistence/ELC-GSC.
