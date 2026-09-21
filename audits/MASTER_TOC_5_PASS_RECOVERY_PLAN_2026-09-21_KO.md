@@ -8,7 +8,7 @@
 1. 현재 정본·다면색인·coverage·기존 R1~R5 감사와 전체 tree를 읽기 전용으로 대조한다. **완료.**
 2. 기존 GAP A~Z와 다면색인 F0~F16에 환원되지 않는 후보만 1차 선별한다. 새 이론으로 승격하지 않는다. **완료.**
 3. 선별 후보를 실제 artifact 내용과 역대조하여 KEEP / MERGE / HOLD / KILL 판정한다. **완료(정정본).**
-4. KEEP/MERGE만 Master TOC·Facet Index·Coverage Matrix에 최소 수정으로 반영하고 한글 원본1→영어 원본2 순서로 동기화한다.
+4. KEEP/MERGE만 Master TOC·Facet Index·Coverage Matrix에 최소 수정으로 반영하고 한글 원본1→영어 원본2 순서로 동기화한다. **완료(정정 PASS 3 기준).**
 5. 최종 역감사: 중복, 링크, 버전, 한영 의미보존, 목차→실제 파일 도달성, 미승격 RAW 보존을 검수한다.
 
 ## 단계별 중지 규칙
@@ -129,3 +129,16 @@
 - 상세: audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_KO.md
 
 판정: PASS 3/5 CORRECTED COMPLETE. PASS 4 PENDING REVALIDATION.
+
+
+## PASS 4 정정 통합 — 최종 권위
+- 입력: corrected PASS 3의 LC-002 / LC-005 / LC-017 / LC-023.
+- MERGE: LC-002 → UFER + Information Diversity/Data Fixation; LC-005 → Interest/Boredom/Resonance + VIS/ACS/F14.
+- KEEP_SUBAXIS + HOLD: LC-017, LC-023.
+- Master TOC v0.2 / Facet Index / Coverage Matrix에서 이전 동시분기 LC-010/015/016을 corrected PASS 3 잔여축으로 세지 않도록 정리했다.
+- LC-010/015/016 기록 자체는 삭제하지 않고 provenance로 보존한다.
+- 한국어 원본1을 먼저 갱신한 뒤 영어 원본2를 동기화했다.
+- PASS 4 종료 시 실제 tree는 980 paths이며, 976-path inventory/semantic queue 동기화는 PASS 5에서 재검증한다.
+- 상세: audits/MASTER_TOC_5_PASS_RECOVERY_PASS4_CORRECTED_2026-09-21_KO.md
+
+판정: PASS 4/5 COMPLETE. PASS 5 PENDING.
