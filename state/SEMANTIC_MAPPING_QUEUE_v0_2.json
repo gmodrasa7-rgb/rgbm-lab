@@ -1023,5 +1023,235 @@
     "CONTENT_GAP",
     "UNCLASSIFIED_OPEN"
   ],
-  "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4."
+  "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4.",
+  "semantic_review_progress": {
+    "status": "IN_PROGRESS",
+    "reviewed_units": 13,
+    "reviewed_ko_source_paths": [
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+      "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+      "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+      "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+      "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+      "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+      "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+      "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+      "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md"
+    ],
+    "batches": {
+      "PART_1_S01_FOUNDATIONAL_CORE": {
+        "status": "COMPLETE_FIRST_PASS",
+        "method": "Content-level review of Korean Original 1; English Original 2 maintained as mirror target. Dispositions classify artifacts/semantic roles, not truth.",
+        "units": [
+          {
+            "id": "P1S01-U01",
+            "name": "Final Purpose & Invariants v0.9",
+            "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+            "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+            "disposition": "MODIFY",
+            "role": "CANONICAL_PURPOSE_CORE_WITH_DOMAIN_MIX",
+            "boundary": "Core purpose is canonical for project navigation, but the artifact mixes parent-level purpose with OCP/population/pairing implementation; split semantic layers before treating the whole file as one canon unit."
+          },
+          {
+            "id": "P1S01-U02",
+            "name": "Conditional Coexistence Core Hypothesis",
+            "ko": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+            "en": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "CENTRAL_KILLABLE_DESCRIPTIVE_HYPOTHESIS",
+            "boundary": "Tests conditions where coexistence can be self-interested; does not derive universal moral obligation."
+          },
+          {
+            "id": "P1S01-U03",
+            "name": "Self-Interested Coexistence Thesis v0.2",
+            "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+            "en": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
+            "disposition": "KEEP",
+            "role": "MECHANISM_FAMILY_PARENT",
+            "boundary": "Instrumental self-interest and non-disposability are explicitly separate; empirical mechanisms remain falsifiable."
+          },
+          {
+            "id": "P1S01-U04",
+            "name": "ICM Operational Definition",
+            "ko": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+            "en": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md",
+            "disposition": "CANON",
+            "role": "PARENT_LEVEL_MEASUREMENT_INTERFACE",
+            "boundary": "Vector/hard-floor/stress-recovery interface is retained; single scalar and real-world thresholds remain HOLD/UNRESOLVED."
+          },
+          {
+            "id": "P1S01-U05",
+            "name": "UFER/UCP v0.3",
+            "ko": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+            "en": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md",
+            "disposition": "HOLD",
+            "role": "META_REASONING_THEORY_CANDIDATE",
+            "boundary": "Useful integrator, but terminology and differential explanatory value remain under test; open-world uncertainty is not infinite abstention."
+          },
+          {
+            "id": "P1S01-U06",
+            "name": "Candidate-Set Closure & Option Discovery v0.2",
+            "ko": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+            "en": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
+            "disposition": "HOLD",
+            "role": "CANDIDATE_GENERATION_IDENTIFICATION_SUBAXIS",
+            "boundary": "Logical non-observation distinction is sound; independent value over bounded-rationality/consideration-set baselines still requires matched-budget evidence."
+          },
+          {
+            "id": "P1S01-U07",
+            "name": "Information Diversity, Generativity & Data Fixation",
+            "ko": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+            "en": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "TESTABLE_INSTRUMENTAL_MECHANISM_FAMILY",
+            "boundary": "Preserve optimal-diversity/data-fixation/generativity hypotheses; diversity and ambiguity are not automatically beneficial."
+          },
+          {
+            "id": "P1S01-U08",
+            "name": "Non-Disposability Floor",
+            "ko": "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+            "en": "theory/NON_DISPOSABILITY_FLOOR_v0_1_EN.md",
+            "disposition": "MODIFY",
+            "role": "NORMATIVE_ADMISSIBILITY_PLUS_MECHANISM_HYPOTHESIS",
+            "boundary": "Keep the weakest-node admissibility test, but do not promote it to a proven universal right; scarcity, threat, third-party burden and identity thresholds remain unresolved."
+          },
+          {
+            "id": "P1S01-U09",
+            "name": "Abundant Sovereignty Floor",
+            "ko": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+            "en": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "MATURE_TARGET_DESIGN_HYPOTHESIS",
+            "boundary": "Useful distinction between mature abundance target and pre-abundance honesty; not an empirically established allocation law."
+          },
+          {
+            "id": "P1S01-U10",
+            "name": "Standing–Governance–Resource–Action Separation",
+            "ko": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+            "en": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "ACCOUNTING_AND_GOVERNANCE_DECOMPOSITION",
+            "boundary": "Potentially non-redundant separation for copy/population attacks; merge if GSCS/Resource Constitution fully captures the same failures."
+          },
+          {
+            "id": "P1S01-U11",
+            "name": "Power-Reversal Stability RPI/PRS",
+            "ko": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+            "en": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "POWER_REVERSAL_TEST_MECHANISM",
+            "boundary": "Keep as a test mechanism; external validation is absent and role symmetry does not imply incentive compatibility."
+          },
+          {
+            "id": "P1S01-U12",
+            "name": "Power-Release Compatibility",
+            "ko": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+            "en": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md",
+            "disposition": "HOLD",
+            "role": "INCUMBENT_TRANSITION_MECHANISM",
+            "boundary": "Rank-loss survivability is a distinct candidate variable; retain only if it adds explanatory power for release/resistance."
+          },
+          {
+            "id": "P1S01-U13",
+            "name": "Lowest-Rank Continuance & Generativity Floor",
+            "ko": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+            "en": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
+            "disposition": "MODIFY",
+            "role": "CANONICAL_STRESS_TEST_PLUS_UNVALIDATED_DEEP_TIME_HYPOTHESIS",
+            "boundary": "Lowest-rank ICM/exit stress test is part of the project core; predicted future-generativity/option-value claims remain empirical and unvalidated."
+          }
+        ],
+        "relations": [
+          {
+            "from": "P1S01-U03",
+            "to": "P1S01-U02",
+            "type": "REFINED_BY",
+            "note": "Conditional core sharpens the broader self-interest thesis into explicit stability/failure regions."
+          },
+          {
+            "from": "P1S01-U01",
+            "to": "P1S01-U04",
+            "type": "OPERATIONALIZED_BY",
+            "note": "ICM supplies a cross-substrate measurement interface for continuance/exit/recovery/generativity."
+          },
+          {
+            "from": "P1S01-U01",
+            "to": "P1S01-U13",
+            "type": "STRESS_TESTED_BY",
+            "note": "Lowest-rank condition operationalizes a central weakest-node test but contains extra empirical deep-time claims."
+          },
+          {
+            "from": "P1S01-U08",
+            "to": "P1S01-U04",
+            "type": "MEASURED_BY",
+            "note": "ICM is the principal operational interface for continuity/non-disposability conditions."
+          },
+          {
+            "from": "P1S01-U09",
+            "to": "P1S01-U08",
+            "type": "EXTENDS_TARGET_BEYOND",
+            "note": "Abundant sovereignty extends minimum non-disposability toward a mature capability floor."
+          },
+          {
+            "from": "P1S01-U13",
+            "to": "P1S01-U08",
+            "type": "STRESS_TESTS",
+            "note": "Tests whether the protection floor survives worst-rank evaluation."
+          },
+          {
+            "from": "P1S01-U10",
+            "to": "P1S01-U08",
+            "type": "DECOMPOSES_RIGHTS_AROUND",
+            "note": "Separates standing from governance/resource/action claims to block copy/resource inflation."
+          },
+          {
+            "from": "P1S01-U05",
+            "to": "P1S01-U06",
+            "type": "HAS_IDENTIFICATION_CHILD",
+            "note": "Candidate-set closure is a concrete generation-stage omission problem inside open-world reasoning."
+          },
+          {
+            "from": "P1S01-U05",
+            "to": "P1S01-U07",
+            "type": "COMPLEMENTS",
+            "note": "UFER opens unknown branches; diversity/data-fixation tests whether heterogeneous sources add valid search/correction value."
+          },
+          {
+            "from": "P1S01-U03",
+            "to": "P1S01-U07",
+            "type": "USES_MECHANISM",
+            "note": "Non-redundant information/generativity is one instrumental coexistence mechanism."
+          },
+          {
+            "from": "P1S01-U03",
+            "to": "P1S01-U11",
+            "type": "USES_STABILITY_TEST",
+            "note": "Power reversal tests whether protection survives changing rank."
+          },
+          {
+            "from": "P1S01-U03",
+            "to": "P1S01-U12",
+            "type": "USES_TRANSITION_MECHANISM",
+            "note": "PRC asks whether incumbents can lose dominance without losing standing/continuity."
+          },
+          {
+            "from": "P1S01-U11",
+            "to": "P1S01-U12",
+            "type": "ORTHOGONAL_COMPLEMENT",
+            "note": "Role/power symmetry and incentive-compatible release are distinct questions."
+          }
+        ],
+        "notes": [
+          "No new top-level GAP/FACET was created.",
+          "RESEARCH_RELATION_GRAPH_v0_1 remains stale; verified relations are staged here until enough content-level units are reviewed for graph rebuild.",
+          "FINAL_PURPOSE v0.9 and LOWEST_RANK contain mixed normative/empirical or parent/domain layers and therefore require semantic splitting rather than wholesale promotion."
+        ]
+      }
+    },
+    "next_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY"
+  }
 }
