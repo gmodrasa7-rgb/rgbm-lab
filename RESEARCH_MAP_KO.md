@@ -173,3 +173,13 @@ R5 내용은 R0~R4로 재승격될 때만 현재 판단에 사용한다.
 5. 코드 import/test 경로가 깨지지 않음
 
 따라서 이 지도는 먼저 **읽기와 판정 순서**를 고정하고, 이후 이동은 작은 검증 단위로 수행한다.
+
+## 추가 필수논리 후보 — 2026-09-21 공백감사
+
+- `theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md`
+- `theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md`
+- `theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md`
+- `theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md`
+- `reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md`
+
+모두 HOLD. 각 후보는 BR-008~011의 전용 공격 브랜치와 함께 검토한다.
