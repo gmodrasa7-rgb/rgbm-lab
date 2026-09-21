@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Continue PART 1 semantic review with S02: open-world closure/objective-capture family; keep relation-graph rebuild deferred until several content-level batches are verified.",
+  "next_gate": "Continue PART 1 semantic review with S03: extraction/capture, power, successor, and long-horizon feedback family. Keep relation-graph rebuild deferred.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -159,9 +159,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S01_COMPLETE",
-      "reviewed_semantic_units": 13,
-      "latest_batch": "PART_1_S01_FOUNDATIONAL_CORE",
+      "status": "S02_COMPLETE",
+      "reviewed_semantic_units": 22,
+      "latest_batch": "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -183,6 +183,25 @@
           "ABUNDANT_SOVEREIGNTY_FLOOR_v0_1",
           "STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1",
           "POWER_RELEASE_COMPATIBILITY_v0_1"
+        ]
+      },
+      "latest_findings": {
+        "modify": [
+          "UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1"
+        ],
+        "keep": [
+          "AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2",
+          "EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2",
+          "LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1",
+          "AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1"
+        ],
+        "hold": [
+          "EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2",
+          "CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1",
+          "FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1"
+        ],
+        "historical": [
+          "HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1"
         ]
       }
     }
