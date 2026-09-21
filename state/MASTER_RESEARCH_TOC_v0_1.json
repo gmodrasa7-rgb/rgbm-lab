@@ -182,8 +182,21 @@
         "governance/INDEX_KO.md",
         "governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md",
         "governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md",
-        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md"
-      ]
+        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+        "docs/methods/INDEX_KO.md",
+        "docs/methods/CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_KO.md",
+        "docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md",
+        "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md",
+        "CLAIMS.md",
+        "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json",
+        "state/BRANCH_RESERVOIR_v0_1.json",
+        "state/THEORY_VERSION_REGISTRY_v0_1.json",
+        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
+        "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
+        "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
+        "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md"
+      ],
+      "note": "Operational control plus methods, claim/branch/version state, reviews, and audits. Audit PASS is scope-specific and not theory truth."
     },
     {
       "id": "S14",
@@ -193,8 +206,11 @@
         "runtime/README_KO.md",
         "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
         "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
-        "engine/README_KO.md"
-      ]
+        "engine/README_KO.md",
+        "tests/",
+        "tools/"
+      ],
+      "note": "Runtime/engine/tests/tools. Code regression PASS is not empirical validation."
     },
     {
       "id": "S15",
@@ -203,8 +219,18 @@
       "entrypoints": [
         "docs/literature/",
         "state/HISTORICAL_CASE_DATABASE_v0_1.json",
-        "governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md"
-      ]
+        "governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md",
+        "references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md",
+        "references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md",
+        "docs/literature/INDEX_KO.md",
+        "docs/literature/LITERATURE_CROSSWALK_ICM_2026-09-20_KO.md",
+        "docs/literature/LITERATURE_CROSSWALK_OPEN_WORLD_OBJECTIVE_CAPTURE_2026-09-20_KO.md",
+        "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md",
+        "docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md",
+        "public/PUBLIC_PROGRESS_KO.md",
+        "public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md"
+      ],
+      "note": "Prior art, empirical crosswalks, external evidence maps, and public reviewer surfaces; public artifacts may be stale."
     },
     {
       "id": "S16",
@@ -233,7 +259,11 @@
       "status": "ACTIVE",
       "entrypoints": [
         "CANONICAL_REPOSITORIES_KO.md",
-        "ARCHITECTURE_KO.md"
+        "ARCHITECTURE_KO.md",
+        "DOMAIN_MANIFEST.json",
+        "PROVENANCE_KO.md",
+        "CITATION.cff",
+        "PUBLIC_INTEREST_DECLARATION_KO.md"
       ]
     },
     {
