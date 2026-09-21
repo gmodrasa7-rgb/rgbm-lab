@@ -1,4 +1,7 @@
 # Extractive Local Convergence (ELC) & Generative Surplus Capture (GSC) v0.2
+
+> **SUPERSEDED VERSION NOTICE** — This is a historical/provenance body. The current entrypoint for this family is `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md`. Historical status language below does not override the current disposition.
+
 ### 2026-09-21
 
 Status: **CORE MECHANISM CANDIDATE / HOLD / PUBLIC-ANONYMIZED**
