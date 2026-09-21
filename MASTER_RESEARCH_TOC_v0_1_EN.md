@@ -30,6 +30,14 @@ Humans and AI should use these indexes to locate detail. **Indexes are navigatio
 
 When indexes conflict, check the latest Korean Original 1 canon, version registry, and audit record together.
 
+### 0.3 Discovery-first TOC completion pillar
+- docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md
+- state/MASTER_TOC_COMPLETION_STATE_v0_1.json
+- Status: **ACTIVE RESEARCH PILLAR / DISCOVERY-FIRST**
+- Operating order: possibility discovery → structural/relational understanding → comprehension-layer rearrangement → content-gap completion → duplicate/misplacement quarantine → only then proof/falsification/pruning.
+- During phases 0–4, weak evidence alone cannot KILL a discovery candidate. Semantic duplicates may be quarantined after provenance is preserved.
+- Master TOC v1.0 completion is defined within the declared source universe while OPEN_FRONTIER remains active.
+
 ### 0.2 Fast version/alias supersession map
 Old files may remain for provenance; prefer the current family below.
 
