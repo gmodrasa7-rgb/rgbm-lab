@@ -40,6 +40,27 @@
 - 단계 0~4에서는 증거 부족만으로 발견후보를 KILL하지 않는다. 단, 의미중복은 provenance를 보존한 뒤 단계 4에서 격리 가능.
 - Master TOC v1.0 완료는 선언된 source universe 안의 inventory/semantic/relation completion으로 판정하며 OPEN_FRONTIER는 유지한다.
 
+### 0.4 다면 색인 — 단일 계층 누락 방지
+- `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
+- `state/MASTER_RESEARCH_FACET_INDEX_v0_1.json`
+- `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md`
+
+현재 직교 색인:
+- **F0** 개념·이론 공간
+- **F1** 증거 수명주기
+- **F2** 연구 연속성·무결성·연속성 자본
+- **F3** 인간–AI 연구 역할분업·운영 인터페이스
+- **F4** Runtime 권한·보안·노드 신뢰
+- **F5** 물리 확장·현실 I/O 인터페이스
+- **F6** 공개·재현·배포·외부영향
+- **F7** Generative Slack·비목적 탐색·나비효과 기여
+- **F8** 시간·종단·세대·후속자
+- **F9** 기여·provenance·산출물과 기여자 연속성
+- **F10** 오류 생성·검증 의미·회귀 수리
+- **F11** 자동화·연산·작업용량·예비여력
+
+규칙: 하나의 artifact가 여러 facet에 동시에 속하는 것은 중복이 아니라 정상이다. **개념 트리 하나로 전체 연구공간을 표현하려 하지 않는다.**
+
 ### 0.2 빠른 버전·별칭 대체표
 구파일이 존재해도 아래 current family를 우선한다.
 
