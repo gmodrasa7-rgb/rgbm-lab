@@ -60,7 +60,11 @@
       "case_database": "state/HISTORICAL_CASE_DATABASE_v0_1.json",
       "status": "HOLD_CORE_THEORY_CANDIDATE",
       "synthesis_review_ko": "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md",
-      "synthesis_review_en": "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md"
+      "synthesis_review_en": "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md",
+      "high_information_queue_ko": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
+      "high_information_queue_en": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md",
+      "second_pass_audit_ko": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md",
+      "second_pass_audit_en": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md"
     }
   },
   "superseded_policy": {
