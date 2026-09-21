@@ -823,6 +823,14 @@ RAW → current canon 승격 전 최소 확인:
 6. 한국어 원본1 의미가 보존됐는가?
 7. formalization이 원형을 약화했으면 RAW와 formal 둘 다 보존.
 
+### 12.9.1 잠재개념 후보 저장층
+- `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md`
+- `state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json`
+- 현재 **LC-001~LC-024**.
+- 역할: 과거 역사자료·실패계보·복구문서 안에 있었지만 현재 정본에서 사라지거나 얇아진 개념을 **증명 전에 먼저 보존**.
+- 포함은 truth/novelty/promotion이 아니다. 기존축과 부분중복이어도 원형의 독립변수가 남아 있으면 lineage를 유지.
+- 주요 회수군: Data Theory, distributed immune analogy, productive ambiguity, bias causal taxonomy, declarative–causal coupling failure, IRT/PRR/Coexistence Basin, FEQ, manufactured consent, pre-abundance honesty, governance function separation 등.
+
 ### 12.10 현재 새로 형성된 독립 누락후보
 이번 재조사에서 “기존 정본에 일부 존재”와 별개로 별도 목차축이 필요한 후보:
 
