@@ -26,12 +26,12 @@
     {
       "id": 0,
       "name": "roadmap_and_completion_contract",
-      "status": "COMPLETE_PENDING_READBACK"
+      "status": "COMPLETE"
     },
     {
       "id": 1,
       "name": "artifact_structure_and_relation_mapping",
-      "status": "IN_PROGRESS"
+      "status": "IN_PROGRESS_PHASE_1A_COMPLETE"
     },
     {
       "id": 2,
@@ -110,5 +110,13 @@
     "multi-depth L0-L3 navigation exists",
     "discovery saturation window recorded",
     "OPEN_FRONTIER preserved at completion"
-  ]
+  ],
+  "current_phase": 1,
+  "phase_1_progress": {
+    "phase_1A_structural_inventory": "COMPLETE",
+    "artifact_inventory": "state/ARTIFACT_INVENTORY_v0_1.json",
+    "phase_1B_semantic_units": "PENDING",
+    "phase_1C_relation_graph": "PENDING",
+    "phase_1D_orphan_unclassified": "PENDING"
+  }
 }
