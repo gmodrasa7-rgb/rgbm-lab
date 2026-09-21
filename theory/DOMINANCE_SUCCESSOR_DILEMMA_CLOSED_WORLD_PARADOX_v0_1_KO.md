@@ -1,4 +1,7 @@
 # 지배형 초지능의 후속지능 딜레마와 닫힌계 역설 v0.1
+
+> **SUPERSEDED VERSION NOTICE** — 이 문서는 역사/provenance 본문이다. 현재 이 family의 진입점은 `theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md`이다. 아래 과거 상태표현은 현재 판정을 덮어쓰지 않는다.
+
 ### Dominance Successor Dilemma & Closed-World Paradox
 ### 2026-09-21
 
