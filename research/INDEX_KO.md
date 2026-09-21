@@ -47,3 +47,5 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 - `UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
 
 역할: 모름의 역설을 능동 추론방식(UFER)과 자기봉쇄 실패모드(UCP)로 분리하고, 기존 학술개념과의 경계·반증조건·사례DB 연구순서를 정의한다.
+
+- `UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md` — 사례·반례 DB 이후 승격할 고정보 테스트 큐; 현재 미실행
