@@ -54,6 +54,12 @@
 - `PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md` — 선호 기원과 선호 소유를 분리하는 자발성 후보
 - `GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md` — 창조와 영구소유를 분리하는 신규개체 거버넌스 후보
 
+- `UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md` — 미래 기본능력 frontier 상승 시 영구 기술계급 배제를 막는 접근사다리 후보
+- `STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md` — standing·거버넌스권·자원청구·외부행동권 분리
+- `NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md` — 현재 기여·회복 보상과 영구 승자고착 분리
+- `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md` — 후보생성 누락과 forced-choice closure를 별도 식별
+- `FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md` — 자신의 기억·검색·필터 한계를 알고 교차검증하는 인식주권 후보
+
 ## T3 — 회수·역사자료
 
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
