@@ -50,5 +50,5 @@
     "DO_NOT_PERSIST_RAW"
   ],
   "evidence_rule": "RAW persistence does not promote truth, novelty, or scientific evidence.",
-  "legacy_note": "RAW-001..RAW-060 predate this schema. Source-grade them only when supporting provenance is actually inspected; do not infer retroactively."
+  "legacy_note": "RAW-001..RAW-065 predate this schema. Source-grade them only when supporting provenance is actually inspected; do not infer retroactively."
 }
