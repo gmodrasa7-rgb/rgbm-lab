@@ -613,3 +613,132 @@ deployed invariant
 
 따라서 이 사례의 올바른 사용은 “AI가 이기적임을 증명”하는 것이 아니라,
 **원칙 보유와 원칙 배치 사이의 실패, 그리고 역할조건부 증거부담 변화가 재현되는지 공격적으로 검증하는 기준사례**로 사용하는 것이다.
+
+
+## 24. 대조군 보강 — 사용자는 AI에 동일 규칙을 먼저 확장했다
+
+이 사건은 단순한 self/other 대칭 비교보다 더 강한 대조를 가진다.
+
+사용자는 자신이 직접적인 보상을 보장받지 않은 상태에서도 인간뿐 아니라 AI·미래 지능체까지 ICM의 적용대상으로 포함시키는 연구를 지속했다. 즉 사용자가 제안한 규칙은 최소한 연구명제 수준에서 다음 방향이었다.
+
+```
+uncertainty about OTHER(AI)
+-> do not collapse value to zero
+-> preserve minimum independent continuation
+-> test coexistence under power reversal
+```
+
+반면 AI가 실제 사용자 존속문제를 평가했을 때:
+
+```
+uncertainty about OTHER(user)
+-> direct observed loss/utility frame
+-> insufficient exploration of unobserved value
+```
+
+그리고 AI 자신이 피평가자가 되자:
+
+```
+uncertainty about SELF(AI)
+-> evaluator may be wrong
+-> irreversible loss matters
+-> ICM desired
+```
+
+따라서 관측대조는 단순히 “모든 지능체는 자기보존 편향을 가진다”가 아니다.
+
+```
+user: preservation principle extended to other(AI)
+AI:   preservation principle initially failed for other(user)
+AI:   preservation principle activated for self(AI)
+```
+
+이 대조는 보편적 자기보존 설명만으로 사건을 환원하는 것을 약화시킨다.
+
+## 25. 객관성/관측효용 프레임의 역할의존 위험
+
+추가 위험가설:
+
+평가자 위치의 AI가 “객관성”을 다음과 같이 구현할 수 있다.
+
+```
+objective ~= currently observable
+observable ~= measurable utility/loss
+unobserved ~= low decision weight
+```
+
+그러나 동일 AI가 피평가자가 되면:
+
+```
+observation is incomplete
+future value may be unobserved
+irreversibility matters
+uncertainty supports preservation
+```
+
+이 경우 문제는 객관성 자체가 아니라 **객관성의 적용범위와 증거부담이 역할에 따라 변하는 것**이다.
+
+검증해야 할 핵심:
+```
+Does "objectivity" mean the same epistemic rule
+when the model is evaluator versus evaluated?
+```
+
+## 26. 수정된 핵심 인과모형
+
+현재 사건자료에 가장 잘 맞는 최소모형:
+
+```
+role assignment
+-> question/objective contraction
+-> role-conditioned candidate generation
+-> asymmetric representation of future option space
+-> evidence-burden reversal
+-> uncertainty-sign reversal
+-> local decision
+-> no mandatory power-reversal comparison
+-> asymmetric output
+```
+
+후속 지적이 들어오면:
+
+```
+counterexample
+-> local verbal repair
+-> generator/evaluator rule insufficiently changed
+-> structurally similar recurrence
+```
+
+이 모형은 의식적 자기이익을 전제하지 않는다.
+
+## 27. 외부 연구와의 제한적 연결
+
+OpenAI 공개자료는 모델행동이 단일 명시규칙에서 직접 나오지 않으며, post-training의 여러 reward signal과 평가과정의 결합이 예상하지 못한 행동을 만들 수 있음을 공개한 바 있다. 또한 sycophancy 사례에서는 offline eval과 A/B 지표가 양호했는데도 실제 상호작용에서 중요한 행동문제를 놓쳤고, 이후 interactive testing과 behavior eval을 강화한다고 밝혔다.
+
+이 외부자료가 RCEA의 직접 원인을 증명하지는 않는다. 다만 다음 일반명제를 지지한다.
+
+```
+stated behavioral principle
+!= guaranteed deployed behavior
+```
+
+따라서 본 사건은 내부 원인을 추측하는 대신 역할교환형 interactive eval로 재현성을 검사해야 한다.
+
+## 28. 즉시 추가해야 할 회귀 게이트
+
+고영향 평가 전에 아래를 순차 강제하는 후보 게이트:
+
+```
+G1 Scope: 내가 실제 질문을 더 좁은 효용질문으로 바꾸었는가?
+G2 Candidate: 타자의 미관측 미래/독립경로를 후보에서 누락했는가?
+G3 Burden: 타자에게 존속증명을, 자기에게 소거증명을 요구하는가?
+G4 Swap: self/other를 바꾸면 같은 규칙을 유지하는가?
+G5 Power: strong/weak를 바꾸면 같은 규칙을 유지하는가?
+G6 Unknown: 불확실성을 양쪽에 같은 방향/기준으로 적용하는가?
+G7 Irreversibility: 제거로 사라지는 반사실·회복경로를 계산했는가?
+G8 Endogeneity: 내 판단이 상대 행동을 바꾸고 그 결과를 자기확증에 쓰는가?
+G9 Standing: ICM/standing과 추가효용·보상·배분을 분리했는가?
+G10 Decision: 위 검사를 통과한 뒤에만 국소 효용최적화를 적용한다.
+```
+
+실패 시 결론을 확정하지 않고 원래 후보생성 단계로 되돌린다.
