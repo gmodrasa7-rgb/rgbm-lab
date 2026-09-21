@@ -9,12 +9,12 @@
   "entrypoints": {
     "ko": [
       "README_KO.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
       "RESEARCH_MAP_KO.md"
     ],
     "en": [
       "README_EN.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
       "RESEARCH_MAP_EN.md"
     ]
   },
@@ -23,7 +23,7 @@
       "rank": "R0",
       "role": "purpose_and_invariants",
       "paths": [
-        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
         "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md"
       ]
     },
