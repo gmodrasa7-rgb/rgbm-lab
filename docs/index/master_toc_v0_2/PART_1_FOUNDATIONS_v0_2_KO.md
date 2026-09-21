@@ -379,5 +379,38 @@
 3. `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL...`은 theory 폴더에 있지만 실제 역할은 **현실 실험 프로토콜**이다. 지금 이동하면 링크·provenance를 깨뜨릴 수 있으므로 현 단계에서는 MOVE_CANDIDATE로만 표시한다.
 4. relation graph v0.1은 아직 재작성하지 않고 S01~S03 검증관계를 queue에 누적한다.
 
+## Phase 1B 의미검수 — PART 1 / S04 선호·standing·외부효과·기여·공동진화 계열
+
+상태: **8 SEMANTIC UNITS REVIEWED / CUMULATIVE 41**
+
+| 의미단위 | 판정 | 핵심 경계 |
+|---|---|---|
+| PSRCI v0.1 | KEEP | 선호의 외부기원과 현재 소유/반성적 승인 구분. origin만으로 자율/비자율 판정 금지 |
+| Cross-Agent Benefit & Externality Measurement | CANON | 프로젝트 수준 측정 인터페이스로 정본화. 단, “모두에게 이익”의 증거가 아니라 aggregate/distribution/non-harm/weakest-node/outside-model을 분리하는 도구 |
+| Continuity Value Decomposition | KEEP | 정보보존·관계가치·인과연속성·독립 agency·미래 trajectory의 비등가를 유지. 형이상학적 동일성 이론 아님 |
+| Adaptive Information Option Value | KEEP | 데이터 존재론 없이 비중복 update path의 조건부 도구가치만 유지 |
+| Minimum Sovereignty Floor recovered | HISTORICAL | ICM + Non-Disposability + SGRAS에 대부분 흡수된 전구체. Effective Right/anti-circumvention provenance만 보존 |
+| EISC recovered | KEEP | 단순 node 수가 아니라 품질·독립성·복구가능성·상관오류를 본 active subaxis. 수식은 미보정 scaffold |
+| Cross-Reasoning Resonance Loop recovered | MODIFY | 살아남는 내용은 structured-disagreement 연구방법. theory보다 method 성격이 강해 MOVE/RECLASSIFY 후보 |
+| Recursive Coevolution Loop v0.1 | MODIFY | Conditional Coexistence + 현실 공동진화 protocol과 중복. 일반 관계모형과 founder-specific 자원루프 혼재, KO/EN pair 없음 |
+
+### S04에서 확인된 관계
+- PSRCI → GSCS: creator가 successor의 선호형성환경을 통제할 때 **기원과 소유를 분리**해야 한다.
+- Cross-Agent Benefit Measurement → Final Purpose/ICM: 총성과가 아니라 **누가 얻고 잃는지**, weakest-node와 outside-model까지 측정한다.
+- Continuity Decomposition → Non-Disposability/GSCS: 정보복제만으로 원 branch 보존을 주장하지 못한다.
+- Adaptive Information Option Value → EISC → UFER: 독립 update path의 값은 개수보다 실효 독립성·복구성·행동관련성에 의존한다.
+- Adaptive Information Option Value는 Information Diversity의 넓은 주장을 **조건부 decision-value 메커니즘**으로 좁힌다.
+- Minimum Sovereignty Floor → ICM + Non-Disposability + SGRAS: 별도 현행 이론보다는 복구 provenance로 두는 편이 중복이 적다.
+- Cross-Reasoning → EISC: structured disagreement가 실제 marginal correction을 만드는지 직접 시험하는 method.
+- Recursive Coevolution → Conditional Coexistence + 현실 공동진화 protocol: 독립 추가예측이 남는지 확인하기 전에는 별도 정본화하지 않는다.
+
+### 가장 중요한 구조정리
+1. `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT`은 **CANONICAL MEASUREMENT INTERFACE**로 승격하지만 Project Intersection의 성공을 전제하지 않는다. 오히려 프로젝트 자체를 KILL/MODIFY할 수 있게 하는 측정장치다.
+2. `MINIMUM_SOVEREIGNTY_FLOOR_RECOVERED`는 현재 ICM 계열에 흡수된 역사 전구체로 내린다.
+3. `EISC_RECOVERED`는 이름은 recovered지만 현재 UFER·정보다양성·교차추론이 의존하는 **활성 하위축**이다. provenance와 현 역할을 분리한다.
+4. `CROSS_REASONING_RESONANCE_LOOP`는 theory 주장보다 연구방법 성격이 강하다. 물리 이동은 의존성 감사 뒤 수행한다.
+5. `RECURSIVE_COEVOLUTION_LOOP_v0_1.md`는 단일 영문 legacy artifact이며 한국어 원본1/영어 원본2 쌍이 없다. 일반모형·운영루프 분리 후 pair 재작성 여부를 결정한다.
+6. relation graph v0.1은 아직 재작성하지 않고 S01~S04 관계를 queue에 누적한다.
+
 ## 다음 게이트
 이 목록은 **발견 reservoir**다. Phase 1B에서 각 [U]와 다의적 [R]을 semantic unit으로 읽고, `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`으로 분류한다. 약한 증거만으로 삭제하지 않는다.
