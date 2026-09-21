@@ -5,3 +5,7 @@ Role: research methods, domain boundaries, release/tracking/falsification proced
 Check each artifact's status together with higher-level governance controls.
 
 Parent index: `../INDEX_EN.md`
+
+## Active methods
+
+- `CLAIM_DECOMPOSITION_HISTORICAL_CASE_PROTOCOL_v0_1_EN.md` — decompose large claims, build case/countercase databases, then promote discriminating claims to experiments
