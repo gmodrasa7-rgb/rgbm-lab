@@ -1026,7 +1026,7 @@
   "rule": "Weak evidence alone cannot delete a discovery candidate during phases 0-4.",
   "semantic_review_progress": {
     "status": "IN_PROGRESS",
-    "reviewed_units": 41,
+    "reviewed_units": 44,
     "reviewed_ko_source_paths": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
@@ -1068,7 +1068,10 @@
       "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
       "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
       "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
-      "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md"
+      "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+      "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
+      "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
     ],
     "batches": {
       "PART_1_S01_FOUNDATIONAL_CORE": {
@@ -1825,8 +1828,124 @@
           "Recursive Coevolution Loop is single-language and mixed-scope; do not canonicalize until split/merge and KO/EN pairing are resolved.",
           "No new top-level GAP/FACET was created."
         ]
+      },
+      "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY": {
+        "status": "COMPLETE_FIRST_PASS",
+        "method": "Content-level review of remaining substantive current/recovered theory artifacts; recovered unsuffixed Resource Constitution artifacts are historical provenance reservoirs.",
+        "units": [
+          {
+            "id": "P1S05-U01",
+            "name": "Shallow Optimizer Disposability Failure v0.1",
+            "ko": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
+            "en": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md",
+            "disposition": "KEEP",
+            "role": "RECURRENT_MODELING_FAILURE_PATTERN",
+            "boundary": "Keep as a recurrence-prevention pattern from E017, not as a coexistence principle. Shallow state representation can make disposal look locally optimal by omitting catastrophic loss, substrate dependence, future branches, affected parties, and role reversal.",
+            "strongest_counterexample": "A richer optimizer with the omitted variables still robustly selects disposal under matched assumptions and passes weakest-node, third-party, scarcity, and threat tests.",
+            "minimum_test": "Re-run disposal scenarios with mandatory role reversal, affected-party loss, substrate continuity, long-horizon branches, indirect-disposal equivalence, and concrete-threat exceptions."
+          },
+          {
+            "id": "P1S05-U02",
+            "name": "Resource Constitution v0.1 Recovered",
+            "ko": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+            "en": null,
+            "disposition": "HISTORICAL",
+            "role": "RECOVERED_PARENT_DESIGN_RESERVOIR",
+            "boundary": "Preserve as provenance for Live Resource/Pure Resource, incumbent transition, anti-cartel, contributor-reward, and coexistence-basin ideas. Most operational content has been split into current descendants; the recovered file is not a current unified constitution.",
+            "strongest_counterexample": "A current descendant map fails to preserve one or more distinct operational failure modes from the recovered architecture.",
+            "minimum_test": "Map each recovered construct to current descendants and promote only unmatched testable residuals."
+          },
+          {
+            "id": "P1S05-U03",
+            "name": "Resource Constitution v0.3 Recovered Delta",
+            "ko": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+            "en": null,
+            "disposition": "HISTORICAL",
+            "role": "RECOVERED_DESIGN_DELTA_RESERVOIR",
+            "boundary": "Preserve FEQ, non-alienability/manufactured-consent, scale-transition, growth-coupling, pre-abundance honesty, PR lease gates, anti-cartel, governance-topology, and copy/population-attack provenance. These are distributed across existing theories/facets rather than one validated architecture.",
+            "strongest_counterexample": "A delta mechanism remains neither represented nor testable in current descendants and materially changes project predictions.",
+            "minimum_test": "Run descendant-coverage audit and promote only unmatched testable residue."
+          }
+        ],
+        "relations": [
+          {
+            "from": "P1S05-U01",
+            "to": "P1S04-U02",
+            "type": "MOTIVATES_AFFECTED_PARTY_MEASUREMENT",
+            "note": "E017 omitted affected-party losses; cross-agent measurement supplies the distributional check."
+          },
+          {
+            "from": "P1S05-U01",
+            "to": "P1S01-U04",
+            "type": "REQUIRES_ICM_STATE_VARIABLES",
+            "note": "Substrate continuity, exit, recovery, and generativity should be represented before existential disposal is evaluated."
+          },
+          {
+            "from": "P1S05-U01",
+            "to": "P1S01-U08",
+            "type": "STRESS_TESTS_NON_DISPOSABILITY",
+            "note": "Role reversal and zero-current-value tests attack usefulness-conditioned standing."
+          },
+          {
+            "from": "P1S05-U02",
+            "to": "P1S01-U04",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "Live Resource capability evolved into the ICM/continuity interface."
+          },
+          {
+            "from": "P1S05-U02",
+            "to": "P1S01-U10",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "Pure-resource stewardship and standing/resource/governance separation are represented by SGRAS."
+          },
+          {
+            "from": "P1S05-U02",
+            "to": "P1S01-U09",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "Growth/non-regression ideas feed Abundant Sovereignty."
+          },
+          {
+            "from": "P1S05-U02",
+            "to": "LC-017",
+            "type": "PRESERVES_RESIDUAL_CONCEPT",
+            "note": "Coexistence Basin survives as an unresolved dynamic subaxis without restoring the parent constitution to canon."
+          },
+          {
+            "from": "P1S05-U03",
+            "to": "P1S03-U08",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "Dynamic advancement access captures part of the rising capability-floor concern."
+          },
+          {
+            "from": "P1S05-U03",
+            "to": "P1S03-U09",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "NCRR captures part of contributor reward without permanent control."
+          },
+          {
+            "from": "P1S05-U03",
+            "to": "P1S03-U11",
+            "type": "PARTIALLY_ABSORBED_BY",
+            "note": "GSCS captures part of copy/population and creator-successor standing problems."
+          },
+          {
+            "from": "P1S05-U03",
+            "to": "P1S02-U02",
+            "type": "COMPLEMENTS_BRANCH_PRESERVATION",
+            "note": "Free exploration and non-alienable independent capability are candidate substrates for genuine discovery branches."
+          }
+        ],
+        "notes": [
+          "Substantive current/recovered theory-family first pass is complete across S01–S05.",
+          "Resource Constitution remains historical; only unmatched residual mechanisms may be re-promoted independently.",
+          "LC-017 Coexistence Basin remains a live HOLD_MODEL subaxis despite its parent Resource Constitution being historical.",
+          "Shallow Optimizer Disposability Failure is a recurrence-prevention modeling-failure pattern, not a normative coexistence rule.",
+          "Remaining unreviewed Korean theory paths are dominated by superseded version lineages and navigation artifacts.",
+          "No new top-level GAP/FACET was created."
+        ]
       }
     },
-    "next_batch": "PART_1_S05_RESOURCE_CONSTITUTION_SHALLOW_OPTIMIZER_AND_REMAINING_THEORY_FAMILY"
+    "next_batch": "PART_1_S06_VERSION_LINEAGE_ARCHIVE_POINTER_CLEANUP",
+    "substantive_theory_first_pass": "COMPLETE_S01_TO_S05"
   }
 }
