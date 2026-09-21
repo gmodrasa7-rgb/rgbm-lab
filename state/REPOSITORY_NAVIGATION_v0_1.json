@@ -242,5 +242,12 @@
       "duplicate_and_misplacement_quarantine",
       "verification_and_falsification_after_completion"
     ]
+  },
+  "master_facet_index": {
+    "ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
+    "en": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
+    "state": "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
+    "facet_range": "F0..F15",
+    "purpose": "orthogonal indexing to prevent omissions hidden by the conceptual hierarchy"
   }
 }
