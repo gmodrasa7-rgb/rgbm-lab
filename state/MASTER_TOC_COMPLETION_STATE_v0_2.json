@@ -82,7 +82,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "STRUCTURAL_RECOVERY_COMPLETE_FOR_980_PATH_SNAPSHOT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Continue PART 1 semantic review with S04: preference, standing, externality, contribution, and coevolution family. Keep relation-graph rebuild deferred until more content-level batches are verified.",
+  "next_gate": "Continue PART 1 semantic review with S05: Resource Constitution, shallow-optimizer/disposability, remaining recovered/current theory families, then decide when the staged relation graph is dense enough for rebuild.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -159,9 +159,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S03_COMPLETE",
-      "reviewed_semantic_units": 33,
-      "latest_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
+      "status": "S04_COMPLETE",
+      "reviewed_semantic_units": 41,
+      "latest_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -186,28 +186,30 @@
         ]
       },
       "latest_findings": {
-        "modify": [
-          "DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3",
-          "SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1",
-          "SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2"
+        "canon": [
+          "CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1"
         ],
         "keep": [
-          "NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1",
-          "SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1",
-          "PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1",
-          "GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1"
+          "PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1",
+          "CONTINUITY_VALUE_DECOMPOSITION_v0_1",
+          "ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1",
+          "EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED"
         ],
-        "hold": [
-          "EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3",
-          "RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2",
-          "UNIVERSAL_ADVANCEMENT_ACCESS_v0_1",
-          "NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1"
+        "modify": [
+          "CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED",
+          "RECURSIVE_COEVOLUTION_LOOP_v0_1"
+        ],
+        "historical": [
+          "MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED"
         ]
       },
       "structural_debt": [
         "Split DOMINANCE_SUCCESSOR successor-incentive and closed-world branches.",
         "Split SOVEREIGNTY_FIRST_DEEP_TIME normative floor from empirical optionality.",
-        "SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is a MOVE_CANDIDATE from theory/ to an experiment/protocol location after dependency audit."
+        "SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is a MOVE_CANDIDATE from theory/ to an experiment/protocol location after dependency audit.",
+        "CROSS_REASONING_RESONANCE_LOOP is method-like and a MOVE/RECLASSIFY candidate after dependency audit.",
+        "RECURSIVE_COEVOLUTION_LOOP_v0_1 is a single-language legacy artifact; split generic coexistence model from founder-specific operations before KO/EN pairing.",
+        "EISC recovered lineage is semantically active; version/placement should eventually distinguish provenance from current role."
       ]
     }
   }
