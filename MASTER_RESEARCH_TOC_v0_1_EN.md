@@ -7,6 +7,8 @@ Purpose: let a human grasp the overall research structure and current state in 1
 
 This TOC is not a research conclusion. It is a **top-level map for discovery, recovery, and review**. Absence from this map must never be treated as evidence of nonexistence.
 
+Index role: each item is also a **top-level navigation index** into canon, related axes, counterexamples, experiments, results, RAW/edge cases, and historical lineage. It should expose relationships, not merely list files.
+
 ## 0. Reading rules / status labels
 
 ### 0.1 Active navigation indexes for fast orientation
