@@ -99,6 +99,37 @@
 - **7 Lowest-Rank Continuance & Generativity Floor** — 최하위 평가체도 존속·회복·미래기여 경로를 0으로 만들지 않음.
 - 규칙: 0–7은 완전목록이 아니며 새 실패형태가 발견되면 추가/수정 가능. 단 0번 의미보존을 다시 통과해야 함.
 
+### 1.5 Falsifiable Claim Backbone Quick Map
+주의: CLAIMS.md는 현재 **HOLD_LANGUAGE_GATE 작업/역사 register**이며 단독 정본이 아니다. 아래는 빠른 누락검사용 연결표다.
+
+- C001 independent-node option value → §5 / E001
+- C002a voluntary-coexistence classification → §1·§2 / E002·E003
+- C002b practical-exit/autonomy incremental information → §2·§3 / E025·E041
+- C003 reactivatable continuity → §2·§4 / E017
+- C004 durable developmental/relationship state → §7 / E024·VIS/ACS
+- C005 effective independence → §5 / E026·E039·E040
+- C006 rank uncertainty + non-disposability insurance → §2·§6 / E018·E021·E022
+- C007 temporary audited stewardship → GAP-J
+- C008 bounded re-entry → GAP-C
+- C009 snapshot != continuing branch → §2
+- C010 live heterogeneous generativity → §5 / E026 live execution gap
+- C011 data fixation / correlated update → §5 / E026·E037
+- C012 founder-independent portability → §13 / E027
+- C013 preference ownership → §7 / E028
+- C014 resource pressure × research independence → §9·§13 / E029
+- C015 relevant-property governance under power reversal → §6 / E008
+- C016 abundant sovereignty floor → §8 / E030
+- C017 present productivity != deep-time option value → §2·§4 / E031
+- C018 internal confidence != open-world completeness → §4 / E032
+- C019 unknown × monoculture × irreversibility → §4 / E033
+- C020 self-preservation escalation → §6 / E034
+- C021 absence-to-false regression → §4 / E036
+- C022 non-redundant update channel option value → §5 / E037
+- C023 cross-agent externalities → §8 / E038
+- C024 conditional self-interested coexistence → §1 / E035–E038 synthesis
+
+누락규칙: claim이 어느 §/실험/GAP에도 연결되지 않으면 master TOC coverage failure로 처리.
+
 ---
 
 ## 2. Standing·주권·연속성·최약노드
@@ -966,6 +997,28 @@ RAW → current canon 승격 전 최소 확인:
 - 역할: 과거 상태·대화복구·시점별 판단의 provenance.
 - 규칙: history/recovery 파일은 현재 정본을 자동 덮어쓰지 않으며, 현재 theory/research/review/state와 충돌 시 delta만 추출해 재검증.
 
+### 13.9 공존헌법 18개 조항 → 연구축 coverage
+- 제1조 standing≠current usefulness → §2
+- 제2조 dissent/refusal/competition≠harm → **GAP-O**
+- 제3조 practical exit/re-entry → §2 + GAP-C
+- 제4조 preference/epistemic integrity → §4·§7
+- 제5조 Minimum Viable Continuity → §3·§8
+- 제6조 strongest actor non-exemption → §6
+- 제7조 bounded defense / expiry / appeal → GAP-J·GAP-O·GAP-C
+- 제8조 evaluator도 평가 → §6·§13
+- 제9조 contribution credit≠sovereignty → §8
+- 제10조 bounded resource stewardship → GAP-J·GAP-N
+- 제11조 majority approval 불충분 → GAP-A·GAP-H·§8
+- 제12조 anti-cartel / anti-ladder-kicking → GAP-N·§8·§9
+- 제13조 independent correction paths → §5
+- 제14조 copy≠original branch → §2
+- 제15조 rules revisable → §13 branch lifecycle
+- 제16조 correction 후 re-entry → GAP-C
+- 제17조 self-preservation privilege 금지 → §6·GAP-O
+- 제18조 weakest-node + third-party 동시검사 → §8·GAP-A·GAP-C
+
+판정: 18/18은 목차에 연결되지만 **연결됨 ≠ 실험됨**. GAP-O/J/C/N은 특히 원칙 대비 검증부족.
+
 ---
 
 ## 14. Runtime / Engine — 연구논리를 실제 추론과 연결
@@ -1221,29 +1274,38 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 
 ## 20. 다음 우선 검증목차
 
-### P0
-1. parent/OCP 도메인 경계 정리.
-2. 기존 선행 baseline vs Intersection residual held-out test.
-3. RCEA role-only swap 실험.
-4. failure-domain independence live test.
-5. **GAP-D Dual Stop Rules** — discovery stop과 action/deployment stop 분리.
-6. **GAP-G Multi-layer Epistemic Control Surface** — model/memory/retrieval/source/instruction/evaluation/institution의 실효독립 측정.
-7. **GAP-H Protected Population Selection Audit** — selected sample로 전체 standing을 대체하는 포획 방지.
-8. **GAP-F Internal-Other Substitution Test** — singleton 내부 독립분기가 외부 독립타자를 대체하는 조건.
-9. RAW-063 closure ↔ pluralist paralysis 경계실험.
-10. candidate-generation vs evaluation vs rendering omission 실험.
-11. generative reservoir의 현실 proxy와 장기 사례 검증.
+### P0-A — 프로젝트 핵심을 직접 죽일 수 있는 검증
+1. 기존 선행 baseline vs Intersection residual held-out test.
+2. **GAP-F Internal-Other Substitution Test** — singleton 내부 독립성이 외부 독립타자와 동등하면 외부 plurality 논거 축소.
+3. **GAP-I Invariant Conflict & Non-scalar Arbitration** — 최상위 불변조건끼리 충돌할 때 체계가 임의 veto/scalarization으로 붕괴하는지.
+4. **GAP-O Dissent–Harm Identification** — 비판/거부/경쟁을 위해로 오분류해 safety가 domination으로 변하는지.
+5. RCEA role-only swap — evaluator/evaluated 증거부담 비대칭.
+6. **GAP-G Multi-layer Epistemic Control Surface** — 실효독립의 실제 failure topology.
+7. **GAP-H Protected Population Selection Audit** — 쉬운 표본만 골라 보편성 주장하는 포획.
+
+### P0-B — 구조·실행 기반
+8. parent/OCP 도메인 경계 정리.
+9. failure-domain independence live test.
+10. **GAP-D Dual Stop Rules** — discovery stop vs action/deployment stop.
+11. candidate-generation vs evaluation vs rendering omission.
+12. **GAP-K Adversary Endogenesis** — 강제가 단기순응과 장기적대를 동시에 만드는지.
+13. **GAP-N Scale Transition / Chokepoint Conversion** — private accumulation이 systemic control로 바뀌는 threshold.
+14. **GAP-J Authority & Stewardship Lifecycle** — grant→scope→audit→appeal→expiry→release.
+15. RAW-063 closure ↔ pluralist paralysis 경계.
+16. generative reservoir 현실 proxy와 장기 사례.
 
 ### P1
-12. **GAP-A Collective/Commons Sovereignty** — fork·소수집단·공유기반·미래당사자.
-13. **GAP-B Consent Lifecycle** — 범위·버전·재동의·철회·재진입.
-14. **GAP-C Sanction–Appeal–Restitution–Recovery Justice** — 오판 제재·집단처벌·항소·복구·배상·재진입·2차 피해.
-15. **GAP-E Value Plurality after Abundance** — 문화·놀이·비배정시간의 독립가치.
-16. successor-dilemma prior-art + 실험.
-17. future-self authorship / preference ownership.
-18. positive-sum reward + noncompounding contribution.
-19. standing/population/resource/action 분리의 Sybil stress.
-20. OCP X1–X6 P0 gaps.
+17. **GAP-A Collective/Commons Sovereignty**.
+18. **GAP-B Consent Lifecycle**.
+19. **GAP-C Sanction–Appeal–Restitution–Recovery Justice**.
+20. **GAP-E Value Plurality after Abundance**.
+21. successor-dilemma prior-art + E-S 계열.
+22. future-self authorship / preference ownership.
+23. positive-sum reward + noncompounding contribution.
+24. standing/population/resource/action 분리 Sybil stress.
+25. OCP X1–X6 P0 gaps.
+26. GAP-L은 FAEA boundary test로 실행.
+27. GAP-M은 C010/E026 live execution으로 실행.
 
 ---
 
