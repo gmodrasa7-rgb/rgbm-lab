@@ -63,6 +63,24 @@
 - `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md` — 후보생성 누락과 forced-choice closure를 별도 식별
 - `FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md` — 자신의 기억·검색·필터 한계를 알고 교차검증하는 인식주권 후보
 
+## S06 — 버전 계보 정리
+
+판정 규칙: **family의 현재 진입점이 우선한다.** 구버전 본문 안에 과거의 `CORE/HOLD` 문구가 남아 있어도 현재 판정을 덮어쓰지 않는다.
+
+| family | 현재 진입점 | 구버전 처리 |
+|---|---|---|
+| Final Purpose | v0.9 | v0.1–v0.6 호환 pointer + archive body, v0.7–v0.8 historical body |
+| Open-World Objective Capture | v0.2 | v0.1 pointer + archive body |
+| Candidate-Set Closure | v0.2 | v0.1 historical body |
+| Dominance Successor | v0.3 | v0.1–v0.2 historical bodies |
+| ELC/GSC | v0.3 | v0.1–v0.2 historical bodies |
+| RECA | v0.2 | v0.1 historical body |
+| UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
+
+S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던 오류를 **v0.9로 교정**했다. root에 남은 과거 본문에는 SUPERSEDED 경고를 넣었다.
+
+주의: historical/superseded는 “거짓” 판정이 아니다. 현재 정본이 아니라는 뜻이며, 독립적인 미전승 아이디어가 발견되면 branch lifecycle을 통해 다시 검토한다.
+
 ## T3 — 회수·역사자료
 
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
@@ -90,7 +108,7 @@ T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증�
 기계 판독 버전 상태:
 - `../state/THEORY_VERSION_REGISTRY_v0_1.json`
 
-구 경로는 기존 링크 호환을 위한 포인터만 유지한다.
+구 경로는 호환 pointer이거나 명시적 SUPERSEDED 역사본문으로 유지한다. 현재 진입점은 위 표와 기계 registry가 결정한다.
 
 ## 버전 선택 규칙
 
