@@ -1,4 +1,7 @@
 # Recursive Extractive Capacity Accumulation (RECA) v0.1
+
+> **SUPERSEDED VERSION NOTICE** — This is a historical/provenance body. The current entrypoint for this family is `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md`. Historical status language below does not override the current disposition.
+
 ### 2026-09-21
 
 Status: **CROSS-DOMAIN CORE MECHANISM CANDIDATE / HOLD**
