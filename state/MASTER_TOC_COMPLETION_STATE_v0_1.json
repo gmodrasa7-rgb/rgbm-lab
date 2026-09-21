@@ -121,7 +121,8 @@
     "semantic_mapping_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
     "phase_1C_relation_graph": "STRUCTURAL_BOOTSTRAP_COMPLETE_SEMANTIC_EDGES_PENDING",
     "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_1.json",
-    "phase_1D_orphan_unclassified": "PENDING_AFTER_SEMANTIC_MAPPING"
+    "phase_1D_orphan_unclassified": "PENDING_AFTER_SEMANTIC_MAPPING",
+    "bottom_up_reverse_audit": "R5_COMPLETE_MULTI_FACET_EXPANSION_F0_F15"
   },
   "current_counts": {
     "tracked_blobs": 944,
@@ -142,7 +143,8 @@
     "ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
     "en": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
     "state": "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
-    "facet_count": 12,
-    "rule": "Each meaning-bearing artifact must map to at least one conceptual node and every applicable orthogonal facet before v1.0 completion."
+    "facet_count": 16,
+    "rule": "Each meaning-bearing artifact must map to at least one conceptual node and every applicable orthogonal facet before v1.0 completion.",
+    "last_bottom_up_audit": "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md"
   }
 }
