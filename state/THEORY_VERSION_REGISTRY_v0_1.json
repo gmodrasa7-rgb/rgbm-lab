@@ -65,6 +65,18 @@
       "high_information_queue_en": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md",
       "second_pass_audit_ko": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md",
       "second_pass_audit_en": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md"
+    },
+    "foundational_logic_gaps": {
+      "registry": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_1.json",
+      "audit_ko": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md",
+      "audit_en": "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_EN.md",
+      "candidates": [
+        "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+        "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+        "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+        "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md"
+      ],
+      "status": "FOUNDATIONAL_CANDIDATES_HOLD"
     }
   },
   "superseded_policy": {
