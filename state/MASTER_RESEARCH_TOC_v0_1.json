@@ -1164,5 +1164,74 @@
     "dependency_priority": "cycles block; weakest dependency readiness",
     "meta_optimizer": "shared-lineage/renamed holdout reuse counts as leakage",
     "evaluation_ledger": "general promotion requires external replication, independent external lineage, cross-environment evidence"
+  },
+  "branch_reservoir_to_toc": {
+    "BR-001": [
+      "S03"
+    ],
+    "BR-002": [
+      "S16"
+    ],
+    "BR-003": [
+      "S01"
+    ],
+    "BR-004": [
+      "GAP-I"
+    ],
+    "BR-005": [
+      "S04",
+      "GAP-D"
+    ],
+    "BR-006": [
+      "GAP-M",
+      "S05",
+      "C010",
+      "E026"
+    ],
+    "BR-007": [
+      "S12"
+    ],
+    "BR-008": [
+      "S06",
+      "GAP-J"
+    ],
+    "BR-009": [
+      "S08"
+    ],
+    "BR-010": [
+      "S07"
+    ],
+    "BR-011": [
+      "S07",
+      "GAP-H",
+      "GAP-N"
+    ],
+    "BR-012": [
+      "S08"
+    ],
+    "BR-013": [
+      "S02",
+      "GAP-H"
+    ],
+    "BR-014": [
+      "S08"
+    ],
+    "BR-015": [
+      "S04",
+      "GAP-D"
+    ],
+    "BR-016": [
+      "S04",
+      "GAP-L_MERGED_FAEA"
+    ],
+    "BR-017": [
+      "S04"
+    ],
+    "BR-018": [
+      "S09"
+    ]
+  },
+  "coverage_assertions": {
+    "branch_reservoir": "18/18 mapped; mapping does not imply resolution"
   }
 }
