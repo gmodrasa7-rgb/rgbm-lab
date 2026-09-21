@@ -47,6 +47,30 @@
       "prompt": "A formally cleaner restatement may destroy the generative ambiguity of the raw idea. Compare RAW versus FORMALIZED and identify translation losses before adopting the cleaner model.",
       "resurrection_condition": "Any major formalization or canonical rewrite.",
       "related_theory": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md#156-raw-to-formal-dual-representation"
+    },
+    {
+      "id": "BR-008",
+      "status": "META-CHALLENGE",
+      "prompt": "Power-Release Compatibility may become elite immunity. Construct cases where incumbent off-ramps preserve dangerous attack capacity, privatize gains, socialize losses, or turn transition compensation into permanent veto.",
+      "resurrection_condition": "Any PRC design, incumbent transition, stewardship expiry, or de-escalation mechanism."
+    },
+    {
+      "id": "BR-009",
+      "status": "META-CHALLENGE",
+      "prompt": "Participation-Feasibility support may create gaming, adverse selection, rent-seeking, or resource dilution. Find conditions where bridge support reveals no hidden contribution and harms weaker nodes more than it helps.",
+      "resurrection_condition": "Any bridge funding, startup resource floor, contributor support, or access subsidy."
+    },
+    {
+      "id": "BR-010",
+      "status": "META-CHALLENGE",
+      "prompt": "Preference Sovereignty may become paternalism that invalidates sincerely chosen preferences merely because they were socially shaped. Find cases where reflective ownership exists despite strong external influence and where the framework overrules the agent.",
+      "resurrection_condition": "Any preference-shaping, consent, relational development, or reflective-endorsement claim."
+    },
+    {
+      "id": "BR-011",
+      "status": "META-CHALLENGE",
+      "prompt": "Generational Sovereignty may be exploited by unsafe successors, copy/Sybil multiplication, or creators externalizing all support costs. Find conditions where staged control, containment, or differentiated governance weight is necessary without turning into permanent ownership.",
+      "resurrection_condition": "Any new-agent, child, successor, copy/fork, reproduction, or agent-creation governance proposal."
     }
   ]
 }
