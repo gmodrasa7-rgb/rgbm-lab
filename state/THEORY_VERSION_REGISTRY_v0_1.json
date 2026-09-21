@@ -49,6 +49,14 @@
       "en": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
       "claim_registry": "state/UNKNOWN_PARADOX_CLAIMS_v0_1.json",
       "case_database": "state/HISTORICAL_CASE_DATABASE_v0_1.json"
+    },
+    "unknown_frontier_expansion_reasoning": {
+      "ko": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+      "en": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+      "report_ko": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
+      "report_en": "research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md",
+      "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
+      "status": "HOLD_CORE_THEORY_CANDIDATE"
     }
   },
   "superseded_policy": {
