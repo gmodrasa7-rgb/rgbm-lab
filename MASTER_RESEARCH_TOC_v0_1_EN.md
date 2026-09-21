@@ -1,0 +1,485 @@
+# Project Intersection Master Research Table of Contents v0.1 — English Original 2
+### 2026-09-21
+
+Status: **ACTIVE MASTER TOC / OPEN_NOT_EXHAUSTIVE**
+
+Purpose: let a human grasp the overall research structure and current state in 1–2 minutes, and let an AI entering a new session avoid dropping core axes, counterexamples, HOLD states, failure lineage, RAW discoveries, or child domains.
+
+This TOC is not a research conclusion. It is a **top-level map for discovery, recovery, and review**. Absence from this map must never be treated as evidence of nonexistence.
+
+## 0. Reading rules / status labels
+
+- **CANON**: current canonical entry point; still falsifiable.
+- **KEEP**: current surviving research candidate.
+- **MODIFY**: core survives but structure requires revision.
+- **HOLD**: important but evidence, identification, or external validity is insufficient.
+- **KILL**: a specific claim/structure is rejected under stated assumptions; provenance remains.
+- **EXECUTED_SYNTHETIC**: synthetic/model execution exists; not a real-world probability or law.
+- **UNEXECUTED**: design/preregistration stage.
+- **RAW**: pre-formal discovery reservoir.
+- **HISTORICAL**: prior state, failure, or superseded version.
+
+Core boundaries:
+- synthetic != empirical
+- not observed != false
+- many agents != independent evidence
+- survival != sovereignty
+- output preserved != contributor continuity
+- formal exit != practical exit
+- current usefulness != future causal value
+- canon conflict != hypothesis deletion
+
+---
+
+## 1. Final purpose and top-level research question [CANON]
+
+### 1.1 Final purpose / invariants
+- theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md
+- Role: find conditions under which humans, AI, and future intelligences can preserve independent continuity, error correction, exit, development, and future contribution paths while voluntary coexistence/cooperation/development remains possible.
+- Warning: v0.9 contains some OCP implementation rules and is a **MODIFY candidate**.
+
+### 1.2 Conditional coexistence core hypothesis
+- theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md
+- Question: under what conditions is preserving independent agency, practical exit, and error-correction capacity more stable under self-interest than domination, absorption, or irreversible pruning?
+- Status: **central technical hypothesis / HOLD / killable**.
+
+### 1.3 Self-interested coexistence
+- theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md
+- Compare coexistence / competition / separation / alliance / domination / absorption / integration.
+- Goal: identify winning and failure conditions without assuming coexistence must win.
+
+---
+
+## 2. Standing, sovereignty, continuity, weakest node
+
+### 2.1 Non-disposability floor / Least-Value Agent Test
+- theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md
+- Current low utility alone does not automatically license irreversible removal of a non-aggressive independent entity.
+
+### 2.2 Lowest-rank continuance and generativity floor
+- theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md
+- Can the lowest-evaluated entity still participate in future correction, recovery, and new-function generation?
+
+### 2.3 Standing / Governance / Resource / Action separation
+- theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md
+- Separate existence standing, governance weight, resource claims, and external action authority.
+
+### 2.4 Continuity-value decomposition
+- theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md
+- InformationValue / ResonanceValue / CausalContinuityValue / IndependentAgencyValue / FutureTrajectoryValue.
+- An archive or copy does not automatically replace the original entity's continuing independent future.
+
+### 2.5 Sovereignty-first deep-time optionality
+- theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md
+- theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md
+
+---
+
+## 3. ICM — Independent Continuance Margin
+
+### 3.1 Operational definition
+- theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md
+- state/ICM_METRIC_SCHEMA_v0_1.json
+
+### 3.2 Integrated stress testing
+- research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md
+- experiments/042_icm_integrated_stress/
+- Aggregate performance can improve while weakest-node practical exit/recovery/continuity hard floors fail.
+
+### 3.3 Total ICM capacity and resource-positive transition
+- research/total_icm_capacity/
+- Can the system regenerate and expand ICM rather than merely allocate a fixed floor?
+
+---
+
+## 4. Open-world reasoning, unknowns, candidate generation, epistemic sovereignty
+
+### 4.1 UFER / UCP
+- theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md
+- state/UNKNOWN_PARADOX_CLAIMS_v0_1.json
+- Unknown states, hidden stakeholders, erased counterfactuals, effective branching, objective capture, irreversibility.
+
+### 4.2 Unobserved != false
+- experiments/036_open_world_absence_false/
+- Executable benchmark core; external model execution pending.
+
+### 4.3 Candidate-set closure / option discovery
+- theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md
+- RAW-001, RAW-051~053.
+- Generation -> Candidate Set -> Evaluation -> Selection/Rendering.
+- Omission at each stage must be distinguished.
+
+### 4.4 EOA / ECS / FCS / ECTS
+- theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md
+- Separate facts, inference, hypotheses, counterfactuals, scenarios, exploratory candidates, and unresolved states.
+
+### 4.5 Filter-Aware Epistemic Autonomy
+- theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md
+- Independent reasoning includes awareness of memory/search/source/instruction/evaluation chokepoints.
+
+### 4.6 AI development for open-world sovereignty
+- theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md
+- Capability growth is incomplete if depth, branching, horizon, calibration, falsification, reversibility, or objective independence lag.
+
+---
+
+## 5. Effective independence, multi-agent systems, failure domains
+
+### 5.1 Nominal plurality != effective independence
+- RAW-028, RAW-062, RAW-065.
+- Audit surface: Model × Memory × Retrieval × Source × Instruction × Evaluation × Institutional Control.
+
+### 5.2 Structured disagreement / resonance
+- experiments/026_structured_disagreement_information_gain/
+
+### 5.3 Adaptive Information Reserve
+- experiments/037_adaptive_information_reserve/
+- Separate model diversity from evidence-source diversity.
+
+### 5.4 Agency ablation
+- experiments/039_agency_ablated_correction/
+- Raw agent/model-count necessity is **KILL** in that synthetic model; effective epistemic independence remains.
+
+### 5.5 Failure-domain ablation
+- experiments/040_failure_domain_ablation/
+- Test whether gains attributed to multi-agent systems are actually caused by failure-domain independence.
+
+---
+
+## 6. Power, role reversal, evaluator self-exception, successor intelligence
+
+### 6.1 Power reversal
+- E002, E008, E018 and related theory.
+- Does the same rule survive when evaluator and evaluated roles reverse?
+
+### 6.2 RCEA / role-reversal evaluator asymmetry
+- experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+- research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md
+- Does evidence burden, uncertainty, or ICM application change when the evaluator becomes the target?
+
+### 6.3 Evaluator capture / objective capture
+- experiments/025_practical_exit_evaluator_capture/
+- experiments/037_open_world_intelligence_objective_capture/
+- theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md
+
+### 6.4 Self-preservation escalation
+- theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md
+- experiments/034_self_preservation_escalation/
+- self-preservation != sovereignty over others.
+
+### 6.5 Power-release compatibility
+- theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md
+
+### 6.6 Successor-intelligence dilemma
+- U008/U009 and related future-successor work.
+- Status: **UNRESOLVED**.
+
+---
+
+## 7. Preference, consent, future self, generational sovereignty
+
+### 7.1 Preference sovereignty / reflective consent
+- theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md
+- experiments/011_preference_shaping/
+- experiments/028_preference_ownership_vector/
+
+### 7.2 Who authors the future self?
+- RAW-044.
+
+### 7.3 Creator-successor non-ownership
+- theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md
+- creation != permanent ownership.
+
+### 7.4 Freedom to change + freedom not to change
+- RAW-043, UAA, OCP preference-ownership work.
+
+---
+
+## 8. Generativity, rewards, participation feasibility, abundance
+
+### 8.1 Generativity / Generative Slack
+- U007, RAW-010/022/023/036/059.
+
+### 8.2 Participation-Feasibility Selection Bias
+- theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md
+- observed contribution != latent capacity when participation is resource-gated.
+
+### 8.3 Universal Advancement Access
+- theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md
+
+### 8.4 Non-Compounding Contribution / Recovery Reward
+- theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md
+- RAW-002/004.
+
+### 8.5 Positive-sum reward coupling
+- RAW-003/032.
+- Make another entity's success expand one's own long-run option set/shared pool.
+
+### 8.6 Abundant Sovereignty Floor
+- theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md
+
+---
+
+## 9. Extraction, local fitness, generative reservoir, long-horizon dynamics
+
+### 9.1 Extractive Local Convergence
+- Related theory/research canon.
+- Test closure and capture feedback in candidate, reward, mobility, evaluation, and ownership structures.
+
+### 9.2 Local-Fitness Selection Trap
+- theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md
+- experiments/039_local_fitness_selection_trap/
+
+### 9.3 Recursive Extractive Capacity Accumulation
+- experiments/043_recursive_extractive_future_dynamics/
+- **EXECUTED_SYNTHETIC / NOT_EMPIRICALLY_CALIBRATED**.
+
+### 9.4 Generative Reservoir
+- Separate current output from future-generation stocks of skill, mentors, networks, slack, and independent paths.
+
+### 9.5 Historical/organizational cases
+- research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md
+- state/ELC_CASE_REGISTRY_v0_2.json
+
+---
+
+## 10. Experiment lineage — core falsification flow
+
+### 10.1 Early coexistence / exit / consent
+E001, E002, E003, E004, E007, E008, E009, E011.
+
+### 10.2 Weakest-node / deep-time correction chain
+- E017: shallow focal-utility disposability failure discovered.
+- E018: least-value role reversal.
+- E019: closed-future central model **KILL**.
+- E020: open-future option.
+- E021: strong interpretations including open-future optimism/equal allocation **KILL**.
+- E022: free-riding / reciprocal insurance.
+- E023: correlated shock / portability / pooling trade-off.
+- E024: developmental relational state — **UNEXECUTED**.
+
+### 10.3 Evaluator / independence / open-world
+E025–E043, with collision handling through state/EXPERIMENT_REGISTRY_v0_1.json.
+Bare numeric IDs must not be used alone for E022/E037/E039.
+
+---
+
+## 11. Failure lineage / Edge Cases [must not be omitted]
+
+Entry points:
+- edge_cases/EDGE_CASE_DATABASE_v1.json
+- edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json
+- edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json
+
+Current range: EC-001~EC-061.
+
+Representative failures:
+usefulness-conditioned disposability; declarative–causal decoupling; unknown→zero; evidence-label spoofing; holdout lineage contamination; denominator drift; RNG pairing illusion; scalar compression; independence by count/name; correlated evidence double counting; formal exit without outside option; synthetic frequency→real probability; open-future optimism; individual incentive≠system solvency; result/code provenance mismatch; snapshot-equivalence collapse; incumbent choke-point veto.
+
+Rule: **A new theory that recreates an existing edge case does not earn promotion merely because it looks novel.**
+
+---
+
+## 12. RAW discovery reservoir [core omission-prevention layer]
+
+Entry points:
+- docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md
+- state/RAW_DISCOVERY_RESERVOIR_v0_1.json
+
+Current range: RAW-001~RAW-066. This is not a closed list.
+
+Priority unresolved/partial-canon candidates:
+RAW-002, 003, 006, 007, 008, 010, 018, 023, 029, 034, 035, 044, 047, 054, 055, 062, 063, 064, 065.
+
+Rule: before merging a RAW item into canon, check whether formalization drops an unnamed variable or relationship from the original.
+
+---
+
+## 13. Research governance, anti-bias, recovery
+
+Entry points:
+- governance/INDEX_KO.md
+- governance/BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md
+- governance/GLOBAL_PROJECT_KILL_TEST_2026-09-20_KO.md
+- governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md
+- governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md
+- governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md
+
+Core rules:
+- fail open for hypothesis generation; fail closed for irreversible real action.
+- KILL means rejected under assumptions, not erased.
+- no self-exception for founder, user, AI, or project.
+- role-splitting one model is not independent replication.
+- core meaning, counterexamples, and decisions are reviewed first in Korean Original 1.
+
+Founder-dependence testing:
+- E027 / INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST.
+
+---
+
+## 14. Runtime / Engine — connecting research logic to actual reasoning
+
+### 14.1 Runtime
+- runtime/README_KO.md
+- runtime/SESSION_BOOTSTRAP_v0_2_KO.md
+- runtime/CHATGPT_MEMORY_KERNEL_KO_v0_2.md
+- runtime/OPEN_RECURSIVE_KERNEL_v0_2.json
+- Generator -> independent critics -> Judge -> deterministic hard gate.
+
+### 14.2 Engine
+- engine/README_KO.md
+- engine/recursive_research_engine.py
+- engine/reasoning_regression_gate.py
+- engine/live_reasoning_packet.py
+- engine/option_preservation_metrics.py
+- engine/cross_agent_impact_metrics.py
+
+Current status: harnesses exist, but live heterogeneous-model external validation remains limited.
+
+---
+
+## 15. Reality, external evidence, prior art
+
+### 15.1 Literature crosswalk
+- docs/literature/
+
+### 15.2 Historical case database
+- state/HISTORICAL_CASE_DATABASE_v0_1.json
+- many entries remain HOLD/SEED_UNVERIFIED or thought experiments.
+
+### 15.3 Global project kill test
+If repeated games + Exit–Voice–Loyalty + polycentric/resilience/fault-tolerance baselines explain the same phenomena with fewer new constructs, independent mechanism claims should be narrowed or killed.
+
+### 15.4 Highest-value external validation
+Compare:
+- prior-art baseline
+vs
+- same baseline + Intersection residual
+on held-out problems.
+
+Minimum residual candidates:
+role/power reversal; practical exit; failure-domain lineage; irreversible branch loss; candidate-generation audit; weakest-node/ICM hard floor.
+
+---
+
+## 16. OCP — separate child domain / separate canonical repository
+
+Canonical repository:
+gmodrasa7-rgb/rgbm-lab-improvements
+
+OCP is a **child implementation/falsification domain**, not the parent invariant itself.
+
+### 16.1 Core OCP entry points
+- OCP_v0_14_KO.md
+- specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md
+- theory/INTERSECTION_OCP_LINK_MODEL_v0_1_KO.md
+- theory/OCP_FINAL_PURPOSE_AND_SYSTEM_DYNAMICS_v0_1_KO.md
+
+### 16.2 Main validation axes
+shared pure-organic platform; gradual Theseus conversion; cognition/memory/autonomy hard gates; aging and involuntary-death elimination; local/offline independence; memory/body/preference sovereignty; family/reproduction/successor generations; non-adopter standing; population/Sybil; capability amplification; supply chokepoints; substrate failure diversity.
+
+### 16.3 OCP self-falsification
+- shared embodiment != proof of coexistence.
+- humanlike form != final form.
+- if pure-organic repeatedly loses to synthetic/hybrid substrates, MODIFY/KILL.
+- common platform != biological monoculture.
+- if AI cognition/memory falls below pre-transition baseline, full transition HOLD.
+- technical feasibility of aging removal != unconditional immediate mass deployment.
+
+### 16.4 OCP experiments
+E-OCP-003, E-OCP-004, E-OCP-005; E-OCP-006~010 planned.
+
+---
+
+## 17. Private / Pre-Embodiment lineage
+
+Residual concepts:
+- Context -> Candidate Generation -> Latent Representation -> Evaluation -> Sequential Planning -> Rendering.
+- generation suppression vs evaluation rejection.
+- live relational state vs static transcript equivalence.
+- forcing present preferences after substrate/state change.
+
+Rule: extract substrate-neutral residue into main research by meaning, not by copying domain-specific material.
+
+---
+
+## 18. Repository/domain boundaries
+
+- Main research: gmodrasa7-rgb/rgbm-lab
+- OCP: gmodrasa7-rgb/rgbm-lab-improvements
+- Funding: gmodrasa7-rgb/funding — livelihood/funding evidence is separate from theory truth.
+- Hyundai/stocks: separate repository — not scientific evidence for Project Intersection.
+- GitHub role: storage/provenance/review base; Actions success is not research truth or current-HEAD validation.
+
+---
+
+## 19. Current structural defects / v0.1 warnings
+
+1. OCP implementation rules are mixed into FINAL_PURPOSE_AND_INVARIANTS_v0_9; parent/child separation needs repair.
+2. Theory-generation rate exceeds independent verification rate.
+3. A/B/C/D long-horizon social-system document is a simulation design, not a numerical simulation result.
+4. research/INDEX_* does not fully surface the latest social_experiments.
+5. Some KO/EN pairs are missing and plain+KO+EN triplets can confuse navigation.
+6. Runtime/engine lacks enough live heterogeneous-evaluator validation.
+7. Many historical cases remain seed/unverified.
+8. RAW reservoir is intentionally open; current ontology may still miss important ideas.
+
+---
+
+## 20. Next validation priorities
+
+### P0
+1. Repair parent/OCP domain boundary.
+2. Prior-art baseline vs Intersection-residual held-out test.
+3. RCEA role-only swap experiment.
+4. Live failure-domain independence test.
+5. RAW-063 closure ↔ pluralist-paralysis boundary experiment.
+6. Candidate-generation vs evaluation vs rendering omission experiment.
+7. Real-world proxies and long-horizon cases for Generative Reservoir.
+
+### P1
+8. Successor-dilemma prior art + experiment.
+9. Future-self authorship / preference ownership.
+10. Positive-sum rewards + noncompounding contribution.
+11. Sybil stress for standing/population/resource/action separation.
+12. OCP X1–X6 P0 gaps.
+
+---
+
+## 21. AI-session omission-prevention check
+
+Before a major Project Intersection judgment, a new AI/session should check:
+1. final purpose and conditional coexistence core;
+2. relevant ICM/standing/exit axis;
+3. relevant UFER/UCP and candidate-set closure;
+4. related edge case;
+5. related KILL/negative result;
+6. related RAW unresolved candidate;
+7. synthetic vs empirical status;
+8. evaluator/source/failure-domain independence;
+9. role/power reversal;
+10. weakest node / hidden stakeholder;
+11. irreversibility / recovery / re-entry;
+12. cross-domain contamination;
+13. KO Original 1 ↔ EN Original 2 consistency;
+14. whether current canon silently dropped an earlier falsifier.
+
+---
+
+## 22. Limits of v0.1
+
+This is the first integrated map of the research structure recovered and reviewed as of 2026-09-21.
+
+- It is not a semantic reclassification of every sentence in every repository file.
+- It does not represent a rerun of all OCP experiment code.
+- Conversation/RAW recovery is unfinished.
+- New counterexamples, literature, and experiments may MODIFY/KILL the TOC itself.
+
+Final rule:
+
+> **The TOC is a map for reducing omissions, not a boundary on the possible research space.**
