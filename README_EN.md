@@ -16,7 +16,7 @@ It also maps conditions under which competition, separation, federation, dominat
 
 Do not treat every file as equally authoritative.
 
-1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md` — final purpose and invariants
+1. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md` — final purpose and invariants
 2. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
 3. `state/REPOSITORY_NAVIGATION_v0_1.json` — machine-readable classification for AI/automation
 
@@ -54,8 +54,8 @@ Operating rule:
 ## Core canon
 
 - Final purpose and invariants:
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md`
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
 - Self-interested coexistence:
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
