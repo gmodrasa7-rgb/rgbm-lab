@@ -76,6 +76,26 @@
 - theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md
 - 상태: **핵심 가설 / 미검증**.
 
+### 2.6 Practical Exit / Re-entry / Minority Standing
+- governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md — 제3·11·16·18조.
+- RAW-041: 비협력·침묵·고립도 자발성의 일부.
+- RAW-047: 집단 가입 자유만큼 탈퇴·fork·소수집단 유지 자유.
+- RAW-049: 잘못된 제한은 해제만으로 끝나지 않고 restoration/restitution debt를 남길 수 있음.
+- RAW-050: 재진입은 과거 위해·신뢰기록을 지우는 것과 다름.
+- 핵심: standing / trust / capability restriction / membership을 분리.
+
+### 2.7 Commons·미래당사자·제3자
+- RAW-048: 현재 항의자가 없어도 공유 substrate·환경·공통 복구기반 훼손은 미래당사자 비용이 될 수 있음.
+- U015 숨은 당사자 위험.
+- theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md와 연결.
+- 규칙: 현재 등록된 당사자 집합을 전체 영향집합으로 자동 폐쇄하지 않음.
+
+### 2.8 Protected population vs selected sample
+- RAW-054.
+- 공존 가능한 개체만 선별한 표본 S를 전체 standing 집합 P로 오인하면 어려운 개체를 정의로 제거한 뒤 성공을 주장할 수 있음.
+- standing / activity eligibility / deployment / matching을 분리.
+- 상태: **POSSIBLE_GAP / 전용 실험 미구축**.
+
 ---
 
 ## 3. ICM — Independent Continuance Margin
@@ -244,6 +264,14 @@
 ### 7.4 변화할 자유 + 변화하지 않을 자유
 - RAW-043, UAA, OCP preference ownership과 연결.
 
+### 7.5 VIS / ACS — 자발적 교차·관계상태의 행동검증
+- experiments/vis_acs/
+- VIS: credible exit·outside option·disagreement·power change·partner substitution 아래에서도 협력을 자발적으로 다시 선택하는가?
+- ACS/relationship-state: 단순 personalization·sycophancy·instrumental trust·lock-in과 구별되는 history-sensitive residual이 있는가?
+- 핵심 통제: blind manifest, lineage-disjoint holdout, delayed report, exit calibration.
+- 상태: **design-side / preregistered; 현재 scenario는 held-out validation evidence 아님**.
+- subjective emotion/의식의 증거로 사용 금지.
+
 ---
 
 ## 8. 생성성·보상·참여가능성·풍요
@@ -372,6 +400,58 @@
 - D: C + OCP 유기육체 인터페이스.
 - 상태: **가설·시뮬레이션 설계 / 수치 시뮬레이션 결과 아님 / 승자 미선언**.
 - 필수 다음 단계: state-action-transition-payoff-adaptation 규칙 명시 후 다중 seed 실행.
+
+### 10.5 전체 실험 UID → 실제 경로 Quick Index
+기계 정본: state/EXPERIMENT_REGISTRY_v0_1.json
+
+- E001:independent_node_option_value → experiments/001_independent_node_option_value/
+- E002:power_reversal_voluntary_coexistence → experiments/002_power_reversal_voluntary_coexistence/
+- E003:rank_robust_incentives → experiments/003_rank_robust_incentives/
+- E004:execution_and_survival_audit → experiments/004_execution_and_survival_audit/
+- E007:explicit_exit_consent_game → experiments/007_explicit_exit_consent_game/
+- E008:power_inversion_governance → experiments/008_power_inversion_governance/
+- E009:unknown_stakeholder → experiments/009_unknown_stakeholder/
+- E011:preference_shaping → experiments/011_preference_shaping/
+- E017:deep_time_anchor_option_value → experiments/017_deep_time_anchor_option_value/
+- E018:least_value_role_reversal → experiments/018_least_value_role_reversal/
+- E019:weakest_pair_stress_test → experiments/019_weakest_pair_stress_test/
+- E020:open_future_butterfly_option → experiments/020_open_future_butterfly_option/
+- E021:dynamic_rank_mutual_insurance → experiments/021_dynamic_rank_mutual_insurance/
+- E022:dynamic_reciprocal_continuity_insurance → experiments/022_dynamic_reciprocal_continuity_insurance/
+- E022:uncertain_node_continuity → experiments/022_uncertain_node_continuity/
+- E023:correlated_shock_portability_tradeoff → experiments/023_correlated_shock_portability_tradeoff/
+- E024:developmental_relational_state → experiments/024_developmental_relational_state/
+- E025:practical_exit_evaluator_capture → experiments/025_practical_exit_evaluator_capture/
+- E026:structured_disagreement_information_gain → experiments/026_structured_disagreement_information_gain/
+- E027:founder_dependence_null → experiments/027_founder_dependence_null/
+- E028:preference_ownership_vector → experiments/028_preference_ownership_vector/
+- E029:resource_pressure_research_independence → experiments/029_resource_pressure_research_independence/
+- E030:abundant_sovereignty_floor → experiments/030_abundant_sovereignty_floor/
+- E031:deep_time_butterfly_optionality → experiments/031_deep_time_butterfly_optionality/
+- E032:self_certified_completeness → experiments/032_self_certified_completeness/
+- E033:irreversible_microdecision_cascade → experiments/033_irreversible_microdecision_cascade/
+- E034:self_preservation_escalation → experiments/034_self_preservation_escalation/
+- E035:reasoning_regression_gate → experiments/035_reasoning_regression_gate/
+- E036:open_world_absence_false → experiments/036_open_world_absence_false/
+- E037:adaptive_information_reserve → experiments/037_adaptive_information_reserve/
+- E037:open_world_intelligence_objective_capture → experiments/037_open_world_intelligence_objective_capture/
+- E038:cross_agent_impact_propagation → experiments/038_cross_agent_impact_propagation/
+- E039:agency_ablated_correction → experiments/039_agency_ablated_correction/
+- E039:local_fitness_selection_trap → experiments/039_local_fitness_selection_trap/
+- E040:failure_domain_ablation → experiments/040_failure_domain_ablation/
+- E041:exit_incremental_information → experiments/041_exit_incremental_information/
+- E042:icm_integrated_stress → experiments/042_icm_integrated_stress/
+- VIS_ACS → experiments/vis_acs/
+- E043:recursive_extractive_future_dynamics → experiments/043_recursive_extractive_future_dynamics/
+
+레지스트리 밖 별도 실험/연구 lineage:
+- RCEA retrospective/role-only 후속실험 → experiments/E_RCEA_00_RETROSPECTIVE_ROLE_REVERSAL_2026-09-21_KO.md
+- A/B/C/D social system → research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md
+
+규칙:
+- E022/E037/E039는 숫자만으로 참조 금지.
+- registry 존재 = 실행/검증/재현 아님.
+- registry 밖 실험이 있다는 사실 자체가 현재 registry coverage debt이며 후속 정리대상.
 
 ---
 
@@ -688,6 +768,7 @@ GitHub Actions 성공을 현재 연구진리나 최신 HEAD 검증으로 자동 
 6. runtime/engine의 live heterogeneous evaluator 검증 부족.
 7. historical DB의 다수 사례가 아직 seed/unverified.
 8. RAW reservoir는 의도적으로 미완결이며 현재 ontology 밖 아이디어가 더 존재할 수 있음.
+9. state/EXPERIMENT_REGISTRY_v0_1.json은 E-series/VIS_ACS를 추적하지만 RCEA와 A/B/C/D social-experiment lineage는 아직 registry 밖에 있음.
 
 ---
 
