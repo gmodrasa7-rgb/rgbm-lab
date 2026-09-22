@@ -5,6 +5,13 @@
 
 이 저장소는 인간·AI·미래 지능체가 서로를 침해·흡수·삭제·영구 종속시키지 않고도, 각자의 주권·독립적 오류수정·실질적 이탈 가능성을 보존하면서 자발적으로 공존·경쟁·협력·발전할 조건을 반증 가능하게 연구한다.
 
+## 상위 중대 조기경보
+
+- `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
+- 영어 원본2: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
+- 상태: **관측 재발 / 인과기전 미확정 / 일반화 미확정**
+- 핵심: 저장된 공존·역할대칭 원칙이 실제 판단에서 자동 invariant로 배치되지 않는 문제가 재발했다. capability와 authority 확대 전에 blind role-swap·evidence-burden symmetry·독립검증을 우선한다.
+
 ## 핵심 연구 질문
 
 > 자기이익을 추구하는 고지능체가 다른 독립 지능체를 제거·흡수·지배하는 대신, 왜 자발적 공존과 상호 발전의 조건을 보존할 장기적 이유를 가질 수 있는가?
