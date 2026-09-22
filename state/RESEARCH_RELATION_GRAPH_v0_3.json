@@ -4905,11 +4905,14 @@
   },
   "consumer_contract": {
     "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
-    "status": "ACTIVE_SEMANTIC_CONTRACT__MACHINE_ENFORCEMENT_HOLD",
+    "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_AVAILABLE__REPOSITORY_WIDE_ENFORCEMENT_HOLD",
     "raw_degree_as_confidence": "PROHIBITED",
     "positive_support_edge_types": [],
-    "executable_validator": "NOT_YET_DEMONSTRATED",
+    "executable_validator": "PRESENT_ENGINE_EVALUATION_LEDGER",
     "repository_wide_consumer_scan": "NOT_YET_DEMONSTRATED",
-    "next_gate": "PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS"
+    "next_gate": "PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS",
+    "regression_tests": "PRESENT_NOT_EXECUTION_VERIFIED",
+    "workflow_spec": "PRESENT_STORAGE_ONLY_MANUAL",
+    "runtime_automatic_enforcement": "NOT_DEMONSTRATED"
   }
 }
