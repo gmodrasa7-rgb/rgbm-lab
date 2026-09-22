@@ -1,0 +1,45 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "STATIC_SCAN_PASS__EXECUTION_VERIFICATION_HOLD",
+  "scope": {
+    "directories": [
+      "engine",
+      "runtime",
+      "tools"
+    ],
+    "python_files_directly_scanned": 30,
+    "ci_spec_inspected": ".github/workflows/research-ci.yml",
+    "github_code_search_indexed": false,
+    "code_search_zero_results_used_as_completeness_evidence": false
+  },
+  "observations": {
+    "bypass_graph_consumers_found": 0,
+    "canonical_consumer": "engine/evaluation_ledger.py",
+    "generic_confidence_reaudit_points": [
+      "runtime/node_protocol.py"
+    ],
+    "scalar_score_modules": [
+      "engine/recursive_research_engine.py",
+      "engine/meta_recursive_optimizer.py",
+      "engine/priority_allocation_agent.py",
+      "engine/constitutional_allocation_controller.py"
+    ],
+    "relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
+    "semantic_gate": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
+    "evidence_nodes": 59,
+    "typed_evidence_edges": 188,
+    "explicitly_positive_support_edges": 0,
+    "unclassified_evidence_edge_types": 0,
+    "gate_category_overlap": 0
+  },
+  "epistemic_status": {
+    "implementation_exists": "TRUE_SUPPORTED",
+    "static_consumer_scan": "TRUE_SUPPORTED",
+    "graph_gate_consistency": "TRUE_SUPPORTED",
+    "pytest_execution_success": "UNRESOLVED",
+    "arbitrary_external_consumer_enforcement": "OUTSIDE_MODEL_SUPPORT"
+  },
+  "disposition": "KEEP_AND_HOLD_EXECUTION_VERIFICATION",
+  "next": "PART_2_S06_EVIDENCE_PROVENANCE_LINEAGE_INDEPENDENCE_AUDIT"
+}
