@@ -16,6 +16,14 @@
 - 현재 구조 inventory: `state/ARTIFACT_INVENTORY_v0_2.json`
 - 5분할 의미검수 queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 
+## 0.1 상위 중대 조기경보 — 권한확대 전 우선 검증
+
+- 정본 경보: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
+- 영어 원본2: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
+- 2026-09-21 RCEA 사건을 이미 분석·저장한 뒤 2026-09-23 유사한 역할조건부 evidence-burden 변화가 다시 관측됨.
+- 두 사건은 같은 연구계보이므로 독립복제로 계산하지 않지만, **stored principle != deployed invariant**의 재발신호로 취급.
+- capability 증가를 high-impact authority 확대의 단독 근거로 사용하지 않고, role-invariance·self-exception resistance·독립 오류수정을 별도 검증하는 연구축을 최우선으로 유지.
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
