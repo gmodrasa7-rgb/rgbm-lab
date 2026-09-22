@@ -73,3 +73,20 @@ positive structural candidate는 두 번째 범주가 비어 있거나, 각 항�
 - 정적 반례: **확인**
 - runtime 재현: **UNRESOLVED**
 - positive-support promotion: **계속 0 유지**
+
+
+## S09A-1 실행·회귀 상태 갱신
+- 회귀 테스트 추가: `tests/test_external_replication_packet.py::test_known_gap_semantic_shared_dependency_can_still_pass_structural_eligibility`
+- 저장 커밋: `0289c71f9fa0fd6867880594c903c74c4340f93b`
+- 테스트는 현재 동작을 원하는 정책으로 승인하는 것이 아니라, **known gap의 현재 허용 경로를 고정해서 이후 수정 시 차이를 추적하기 위한 descriptive regression**이다.
+- 별도 로컬 clone/pytest 실행을 시도했으나 현재 작업 환경에서 `github.com` DNS 해석이 차단되어 저장소 clone 단계에서 실패했다. 동일 실패를 반복하지 않는다.
+- connector로 읽은 현재 validator의 실제 alias 계산식과 동일한 집합연산을 최소 코드 경로로 재현했으며, `COMMON_EVALUATOR_SERVICE_USED_BY_EXECUTOR_AND_REVIEWER`와 dependency lineage 집합의 교집합은 빈 집합이었다. 이는 정적 반례의 핵심 분기를 재확인하지만 전체 repository pytest 실행을 대체하지 않는다.
+
+현재 판정:
+- static code-path counterexample: **TRUE_SUPPORTED**
+- minimal branch reproduction: **TRUE_SUPPORTED**
+- repository/runtime pytest execution: **UNRESOLVED_ENVIRONMENT_BLOCKED**
+- 정책 판정: **MODIFY 유지**
+
+## 다음 단일 작업 갱신
+`shared_dependencies`를 protocol-shared와 independence-relevant로 구분하는 최소 스키마 변경안을 설계하고, 기존 E036 packet이 과잉차단되지 않는지 반례를 함께 만든다.
