@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "dffe80da456559040457314c48758ccf48db6e12",
+  "path_snapshot_tree_sha": "7cca0f0a9f9d9a4d3a7c62c0e3ff7e0bb5e692f0",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1018,
+  "total_entries": 1020,
   "batches": {
     "PART_1": {
       "count": 268,
@@ -520,7 +520,7 @@
       ]
     },
     "PART_3": {
-      "count": 247,
+      "count": 249,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -546,6 +546,8 @@
         "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md",
         "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md",
         "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md",
+        "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md",
+        "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_KO.md",
         "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md",
         "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md",
         "audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_EN.md",
@@ -2164,8 +2166,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
-  "path_snapshot_note": "1018-path anchor after S14C root/meta/navigation census.",
+  "path_snapshot_commit_sha": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
+  "path_snapshot_note": "1020-path anchor after PART 1 closure.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2471,6 +2473,19 @@
     "audit_en": "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md",
     "path_role_classification": "268/268",
     "structural_debt_open_items": 0,
+    "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
+  },
+  "part1_final_closure_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "blob_paths": 1020,
+    "shard_counts": {
+      "1": 268,
+      "2": 234,
+      "3": 249,
+      "4": 117,
+      "5": 152
+    },
     "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
   }
 }

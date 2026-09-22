@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "dffe80da456559040457314c48758ccf48db6e12",
-    "path_snapshot_commit_sha": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
-    "blobs": 1018,
+    "path_snapshot_tree_sha": "7cca0f0a9f9d9a4d3a7c62c0e3ff7e0bb5e692f0",
+    "path_snapshot_commit_sha": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
+    "blobs": 1020,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 247,
+      "3": 249,
       "4": 117,
       "5": 152
     },
-    "note": "S14C added KO/EN audit plus root/meta/navigation census state.",
+    "note": "PART 1 closure audit included in current structural/content anchor.",
     "observed_current_blob_paths": 1020,
-    "snapshot_refresh_required": true,
-    "observation_note": "PART 1 final closure adds KO/EN audit pair; structural anchor remains 1018 until refresh."
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at 1020 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,7 +94,7 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_QUEUED__STRUCTURAL_ANCHOR_1018_CURRENT_MAIN_WILL_BE_1020",
+  "completion_claim": "CURRENT_1020_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_QUEUED",
   "next_gate": "Run PART 2 S01 evidence-lifecycle census across experiments/edge_cases/reviews/references, starting with path/program/status classification and explicit execution-evidence separation.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
@@ -569,6 +569,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_FINAL_CLOSURE_AUDIT_PASS"
+    "last_verified_stage": "PART_1_FINAL_CLOSURE_1020_PATH_REFRESH"
   }
 }
