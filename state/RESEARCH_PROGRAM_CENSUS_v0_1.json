@@ -1,0 +1,633 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-22",
+  "status": "S14A_CONTENT_LEVEL_RESEARCH_PROGRAM_CENSUS",
+  "scope": "research/",
+  "path_count": 56,
+  "interpretation_boundary": "Classification is lifecycle/semantic-role mapping, not validation of hypotheses or empirical claims.",
+  "counts": {
+    "program": {
+      "ROLE_REVERSAL_CASE": 1,
+      "ELC_GSC": 6,
+      "ICM_STRESS": 2,
+      "NAVIGATION": 2,
+      "PRIVATE_RESEARCH": 15,
+      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": 2,
+      "TOTAL_ICM_CAPACITY": 24,
+      "UFER_UCP": 4
+    },
+    "lifecycle": {
+      "CURRENT_OBSERVED_CASE": 1,
+      "CURRENT_UNEXECUTED": 12,
+      "HISTORICAL_PREDECESSOR": 2,
+      "CURRENT": 8,
+      "CURRENT_NAVIGATION_INDEX": 4,
+      "CURRENT_RESTRICTED": 1,
+      "LEGACY_POINTER": 13,
+      "HISTORICAL_EN_ONLY": 4,
+      "PRIVATE_UNEXECUTED": 1,
+      "ARCHIVED_SUPERSEDED_BODY": 6,
+      "CURRENT_MACHINE_STATE": 2,
+      "CURRENT_SUPPORTING": 2
+    },
+    "semantic_class": {
+      "PROCESS_INCIDENT_CASE_STUDY": 1,
+      "PREREGISTRATION_CANDIDATE": 2,
+      "CASE_SYNTHESIS": 2,
+      "PUBLIC_ANONYMIZED_CASE_SYNTHESIS": 2,
+      "STRESS_TEST_FRAMEWORK": 2,
+      "NAVIGATION": 2,
+      "PRIVATE_SOURCE_IDENTITY_MAP": 1,
+      "PRIVATE_NAVIGATION": 2,
+      "FLAT_COMPATIBILITY_POINTER": 5,
+      "CROSS_DOMAIN_OCP_POINTER": 2,
+      "GENERATIVE_AUDIT": 1,
+      "MEASUREMENT_OR_CONCEPT_DESIGN": 2,
+      "TEST_SPECIFICATION": 1,
+      "BEHAVIORAL_HYPOTHESIS_MODEL": 1,
+      "INDEPENDENT_SIMULATION_DESIGN": 2,
+      "HISTORICAL_RESEARCH_BODY": 6,
+      "SUPERSEDED_RESEARCH_POINTER": 6,
+      "EXPERIMENT_ROADMAP": 2,
+      "RESOURCE_POSITIVE_TRANSITION_HYPOTHESIS": 2,
+      "RPT_EXPERIMENT_DESIGN": 2,
+      "MACHINE_STATE": 2,
+      "AGGREGATE_ICM_CAPACITY_PROGRAM": 2,
+      "EXTREME_SCENARIO_COST_DIVIDEND_HYPOTHESIS": 2,
+      "CONCEPT_REPORT": 2,
+      "PRIORITIZED_TEST_QUEUE": 2
+    },
+    "canonicality": {
+      "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED": 1,
+      "RESEARCH_NOT_EVIDENCE": 2,
+      "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT": 2,
+      "EVIDENCE_SYNTHESIS_NOT_PROOF": 2,
+      "RESEARCH_FRAMEWORK_NOT_RESULT": 2,
+      "NAVIGATION_ONLY": 4,
+      "DO_NOT_PUBLISH": 1,
+      "NON_CANONICAL": 5,
+      "NOT_INTERSECTION_CANON": 2,
+      "NON_CANONICAL_PRIVATE": 5,
+      "RESEARCH_HYPOTHESIS_NOT_RESULT": 2,
+      "PROVENANCE_ONLY": 12,
+      "RESEARCH_QUEUE_NOT_RESULT": 4,
+      "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT": 4,
+      "RESEARCH_DESIGN_NOT_RESULT": 2,
+      "STATE_NOT_EVIDENCE": 2,
+      "ACTIVE_RESEARCH_HYPOTHESIS": 2,
+      "SUPPORTING_RESEARCH_NOT_THEORY_CANON": 2
+    }
+  },
+  "debts": {
+    "missing_en_original_2": [
+      "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md"
+    ],
+    "ko_language_gate": [
+      "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
+    ],
+    "lifecycle_notice_debt": [
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md"
+    ],
+    "navigation_omissions": [
+      "ELC_GSC",
+      "ROLE_REVERSAL_CASE",
+      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
+    ]
+  },
+  "program_summary": {
+    "NAVIGATION": "2 active top-level research indexes",
+    "ICM_STRESS": "2 current KO/EN stress-test framework artifacts",
+    "ELC_GSC": "6 artifacts: current preregistration pair, current anonymized v0.2 case pair, historical v0.1 case pair",
+    "UFER_UCP": "4 current supporting research artifacts: concept-report pair + unexecuted high-information test queue pair",
+    "ROLE_REVERSAL_CASE": "1 observed KO process incident; causal mechanism unresolved; EN pair missing",
+    "PRIVATE_RESEARCH": "15 artifacts: 2 indexes, 1 restricted source map, 2 OCP cross-domain pointers, 5 flat compatibility pointers, 5 classified noncanonical historical/test artifacts",
+    "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": "2 current KO/EN simulation-design artifacts; not numerical results",
+    "TOTAL_ICM_CAPACITY": "24 artifacts: 6 current v0.2 bodies, 4 current v0.1 standalone research bodies, 6 v0.1 pointers, 6 archived bodies, 2 machine-state files"
+  },
+  "entries": [
+    {
+      "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
+      "sha": "40754e80f0a22628f188f454436f4964d260a1d2",
+      "size": 24163,
+      "program": "ROLE_REVERSAL_CASE",
+      "lifecycle": "CURRENT_OBSERVED_CASE",
+      "semantic_class": "PROCESS_INCIDENT_CASE_STUDY",
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED",
+      "debt": [
+        "MISSING_EN_ORIGINAL_2"
+      ]
+    },
+    {
+      "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
+      "sha": "e102d3052bd54a9d0e0c2d73878db32930cb51eb",
+      "size": 684,
+      "program": "ELC_GSC",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "PREREGISTRATION_CANDIDATE",
+      "canonicality": "RESEARCH_NOT_EVIDENCE"
+    },
+    {
+      "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
+      "sha": "23b43d05ae52ef762fc1503e277274f69f544f00",
+      "size": 3102,
+      "program": "ELC_GSC",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "PREREGISTRATION_CANDIDATE",
+      "canonicality": "RESEARCH_NOT_EVIDENCE"
+    },
+    {
+      "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
+      "sha": "5c122720113f160c509b0e77239d7f88b2a1e842",
+      "size": 1106,
+      "program": "ELC_GSC",
+      "lifecycle": "HISTORICAL_PREDECESSOR",
+      "semantic_class": "CASE_SYNTHESIS",
+      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+    },
+    {
+      "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "sha": "f454552fa236c68796c079ef57b5b4f86ad7a6fb",
+      "size": 7511,
+      "program": "ELC_GSC",
+      "lifecycle": "HISTORICAL_PREDECESSOR",
+      "semantic_class": "CASE_SYNTHESIS",
+      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+    },
+    {
+      "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
+      "sha": "487e1a55f9293518c04234d51443ca2d750d73e8",
+      "size": 1366,
+      "program": "ELC_GSC",
+      "lifecycle": "CURRENT",
+      "semantic_class": "PUBLIC_ANONYMIZED_CASE_SYNTHESIS",
+      "canonicality": "EVIDENCE_SYNTHESIS_NOT_PROOF"
+    },
+    {
+      "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
+      "sha": "377861e644d3fb60286cdc500d9992b6289a4cdd",
+      "size": 4868,
+      "program": "ELC_GSC",
+      "lifecycle": "CURRENT",
+      "semantic_class": "PUBLIC_ANONYMIZED_CASE_SYNTHESIS",
+      "canonicality": "EVIDENCE_SYNTHESIS_NOT_PROOF"
+    },
+    {
+      "path": "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_EN.md",
+      "sha": "e4f0c9cfbc3c07a75d89985b32b140ed8a4d772a",
+      "size": 2567,
+      "program": "ICM_STRESS",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "STRESS_TEST_FRAMEWORK",
+      "canonicality": "RESEARCH_FRAMEWORK_NOT_RESULT"
+    },
+    {
+      "path": "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md",
+      "sha": "b6b99ac3d6ef4391eb7910ad29caf4aa3229135a",
+      "size": 4491,
+      "program": "ICM_STRESS",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "STRESS_TEST_FRAMEWORK",
+      "canonicality": "RESEARCH_FRAMEWORK_NOT_RESULT"
+    },
+    {
+      "path": "research/INDEX_EN.md",
+      "sha": "7d9f804424a71a8670f85de5300b3b83d38b82cc",
+      "size": 1783,
+      "program": "NAVIGATION",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
+      "semantic_class": "NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
+    },
+    {
+      "path": "research/INDEX_KO.md",
+      "sha": "d7c8894aaaf66c5eb78e2ee31dc3f3e03ef0e42e",
+      "size": 1953,
+      "program": "NAVIGATION",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
+      "semantic_class": "NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
+    },
+    {
+      "path": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
+      "sha": "1ef4e8d881d2afd1d66ccc819ebde3f171f45f7f",
+      "size": 2499,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "CURRENT_RESTRICTED",
+      "semantic_class": "PRIVATE_SOURCE_IDENTITY_MAP",
+      "canonicality": "DO_NOT_PUBLISH"
+    },
+    {
+      "path": "research/private/INDEX_EN.md",
+      "sha": "cb5521056b77cb00c9143df220bb6f247348e57b",
+      "size": 2278,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
+      "semantic_class": "PRIVATE_NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
+    },
+    {
+      "path": "research/private/INDEX_KO.md",
+      "sha": "984c128cf5115b58e13f5bc7b9ce382b42f0a254",
+      "size": 3200,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
+      "semantic_class": "PRIVATE_NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
+    },
+    {
+      "path": "research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "sha": "86729d495b09c3ad142063ef7b4ea89f111f1591",
+      "size": 325,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "FLAT_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "sha": "3e2e5dbf31f804bf376cee0b6f9c42c59da5000d",
+      "size": 332,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "FLAT_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "sha": "66415622f84c290e3986f1bba25c5a776071c100",
+      "size": 329,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "FLAT_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+      "sha": "3a91e401c6dd757b2668b543823646e76a18f3cd",
+      "size": 355,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "FLAT_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
+      "sha": "663cdd6ead3293b35a50a964cd484edcd329403f",
+      "size": 918,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CROSS_DOMAIN_OCP_POINTER",
+      "canonicality": "NOT_INTERSECTION_CANON"
+    },
+    {
+      "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+      "sha": "f7492672893d2ecf2fa6fc6ed9dbd614157b81f8",
+      "size": 921,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CROSS_DOMAIN_OCP_POINTER",
+      "canonicality": "NOT_INTERSECTION_CANON"
+    },
+    {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "sha": "33a36c64b94c5224f244387cf8c2b912037149bd",
+      "size": 23388,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_EN_ONLY",
+      "semantic_class": "GENERATIVE_AUDIT",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "sha": "7ab31921b09f3dbc9ce9ce2b6950729bc8a59b87",
+      "size": 4484,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_EN_ONLY",
+      "semantic_class": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "sha": "f65cac3a7a8a811646b8e45066b7384174893c49",
+      "size": 7764,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_EN_ONLY",
+      "semantic_class": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+      "sha": "476cc059b3535ecaf404dc9e374ccc3f7c436a8e",
+      "size": 881,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "PRIVATE_UNEXECUTED",
+      "semantic_class": "TEST_SPECIFICATION",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "debt": []
+    },
+    {
+      "path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "sha": "a97e7e6b7054feac1e31848bab39be4d8ed4c37c",
+      "size": 339,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "FLAT_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "sha": "4b415554e6794584b074c53b9659ea5a43509e63",
+      "size": 7220,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_EN_ONLY",
+      "semantic_class": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
+    },
+    {
+      "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_EN.md",
+      "sha": "ff376e612e600ff91f72f57e51e8fbff9c634b6e",
+      "size": 6391,
+      "program": "ABCD_LONG_HORIZON_SOCIAL_SYSTEM",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "INDEPENDENT_SIMULATION_DESIGN",
+      "canonicality": "RESEARCH_HYPOTHESIS_NOT_RESULT"
+    },
+    {
+      "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md",
+      "sha": "5f5e22ef11af53cf07e7b43fe88c9b9444978569",
+      "size": 12565,
+      "program": "ABCD_LONG_HORIZON_SOCIAL_SYSTEM",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "INDEPENDENT_SIMULATION_DESIGN",
+      "canonicality": "RESEARCH_HYPOTHESIS_NOT_RESULT"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_EN.md",
+      "sha": "121a201c619f4c410c3edc1ceb939c09b974449c",
+      "size": 1736,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_KO.md",
+      "sha": "4b4e9e346fc8d753a0c90db8f5c59fadb79d5ed5",
+      "size": 3034,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
+      "sha": "024222d9c33fe848deacf213547475e24bfdbf2f",
+      "size": 4731,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
+      "sha": "0c5c279afc2214e6984f9185a2f296e44f38f5e9",
+      "size": 9215,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_EN.md",
+      "sha": "2170b6c42c4477cdb19a2d4027a783660d4a52b5",
+      "size": 3968,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_KO.md",
+      "sha": "e803056f9d2eed73cd17d9362d6e10586373f8e9",
+      "size": 9454,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
+      "semantic_class": "HISTORICAL_RESEARCH_BODY",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_EN.md",
+      "sha": "bf6839740d12e64d4fb20a61f07597c7f3f0b748",
+      "size": 315,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md",
+      "sha": "b491f2b1fd9ae839ad8995d35c845c04649493c9",
+      "size": 315,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_EN.md",
+      "sha": "10c1c0f0ec71aa676fdbaf96dda6c7d6c94cbaf9",
+      "size": 2520,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "EXPERIMENT_ROADMAP",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
+    },
+    {
+      "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md",
+      "sha": "069448d2a5fb2eff3f4eda961b512d60c1445ab6",
+      "size": 3790,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "EXPERIMENT_ROADMAP",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
+      "sha": "2cadd1d4632dd40a213b804ef6f381b35a47d809",
+      "size": 369,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
+      "sha": "6bf91586d4a0a42deb3a74a4024b3385f1ec4325",
+      "size": 369,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_EN.md",
+      "sha": "2f51d7ce473189be8c88a0b4cc40d380b31b59f2",
+      "size": 5400,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "RESOURCE_POSITIVE_TRANSITION_HYPOTHESIS",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
+      "sha": "e9ed18e3ef9e13b025862e6bc02077b0d56013d0",
+      "size": 9951,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "RESOURCE_POSITIVE_TRANSITION_HYPOTHESIS",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_EN.md",
+      "sha": "973ae673d9b9322b0421127dc4eec41731c104ec",
+      "size": 1622,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "RPT_EXPERIMENT_DESIGN",
+      "canonicality": "RESEARCH_DESIGN_NOT_RESULT"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md",
+      "sha": "28445c8f7bb645e70baab738c01413e845e951ec",
+      "size": 2478,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "RPT_EXPERIMENT_DESIGN",
+      "canonicality": "RESEARCH_DESIGN_NOT_RESULT"
+    },
+    {
+      "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json",
+      "sha": "7a4153ebde00df2ce383b1eedef1b896d9e90a2e",
+      "size": 1341,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_MACHINE_STATE",
+      "semantic_class": "MACHINE_STATE",
+      "canonicality": "STATE_NOT_EVIDENCE"
+    },
+    {
+      "path": "research/total_icm_capacity/STATE.json",
+      "sha": "cef780930d9a2c8131704db64ef692f784fc0cde",
+      "size": 1424,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT_MACHINE_STATE",
+      "semantic_class": "MACHINE_STATE",
+      "canonicality": "STATE_NOT_EVIDENCE"
+    },
+    {
+      "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_EN.md",
+      "sha": "3aa6f90e34ea2dbc301a29c9b067eeb235373b29",
+      "size": 315,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md",
+      "sha": "1c4032aaf73f9cd49ff9560d4df50238549a0c2e",
+      "size": 315,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "SUPERSEDED_RESEARCH_POINTER",
+      "canonicality": "PROVENANCE_ONLY"
+    },
+    {
+      "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_EN.md",
+      "sha": "bd7b9ef8a6e2260b7e3ee2da77797ae44546685d",
+      "size": 5655,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "AGGREGATE_ICM_CAPACITY_PROGRAM",
+      "canonicality": "ACTIVE_RESEARCH_HYPOTHESIS"
+    },
+    {
+      "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
+      "sha": "8ba9c8a470a004b375a1c6839ca1b9713e4c0b4f",
+      "size": 11715,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "AGGREGATE_ICM_CAPACITY_PROGRAM",
+      "canonicality": "ACTIVE_RESEARCH_HYPOTHESIS"
+    },
+    {
+      "path": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_EN.md",
+      "sha": "1e94b9311b0b24879d4b22bf745abd1f2553ba3a",
+      "size": 4203,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "EXTREME_SCENARIO_COST_DIVIDEND_HYPOTHESIS",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
+    },
+    {
+      "path": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md",
+      "sha": "1ba424cde1add041c6880f8dff20dc08395f1a16",
+      "size": 9630,
+      "program": "TOTAL_ICM_CAPACITY",
+      "lifecycle": "CURRENT",
+      "semantic_class": "EXTREME_SCENARIO_COST_DIVIDEND_HYPOTHESIS",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
+    },
+    {
+      "path": "research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md",
+      "sha": "5def203e03c997883ae2c5c149bdc98de90f999c",
+      "size": 4075,
+      "program": "UFER_UCP",
+      "lifecycle": "CURRENT_SUPPORTING",
+      "semantic_class": "CONCEPT_REPORT",
+      "canonicality": "SUPPORTING_RESEARCH_NOT_THEORY_CANON"
+    },
+    {
+      "path": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
+      "sha": "e74d5f619a3a2cf440826514c0b5c75b62ba738e",
+      "size": 11235,
+      "program": "UFER_UCP",
+      "lifecycle": "CURRENT_SUPPORTING",
+      "semantic_class": "CONCEPT_REPORT",
+      "canonicality": "SUPPORTING_RESEARCH_NOT_THEORY_CANON"
+    },
+    {
+      "path": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md",
+      "sha": "84c60c99dea291739eb875b94af2caf2b75f2d38",
+      "size": 1648,
+      "program": "UFER_UCP",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "PRIORITIZED_TEST_QUEUE",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
+    },
+    {
+      "path": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
+      "sha": "2a51261d4920a2a9cb5d826c3a5a473e76ed9446",
+      "size": 2452,
+      "program": "UFER_UCP",
+      "lifecycle": "CURRENT_UNEXECUTED",
+      "semantic_class": "PRIORITIZED_TEST_QUEUE",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
+    }
+  ]
+}

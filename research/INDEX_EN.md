@@ -41,3 +41,24 @@ A research document is not itself an experiment result, and an experiment result
 Role: separates the unknown-paradox research into an active reasoning mode (UFER) and a self-sealing failure mode (UCP), with boundaries, kill conditions, and case-database research order.
 
 - `UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md` — high-information queue after case/countercase synthesis; not yet executed
+
+
+## R-E — ELC/GSC validation program
+
+- `ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md` / `_EN.md` — unexecuted preregistration candidate.
+- `EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md` / `_EN.md` — current public-anonymized case synthesis; not theory proof.
+- The v0.1 case pair remains a historical predecessor and needs an explicit lifecycle notice.
+
+## R-F — Role-Reversal ICM process case
+
+- `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md` — observed process incident / causal mechanism unresolved.
+- English Original 2 missing: S14A bilingual debt.
+
+## R-G — A/B/C/D long-horizon social-system comparison
+
+- `social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md` / `_EN.md` — independent simulation design / unexecuted. The 2,000-year narrative is not a numerical result.
+
+## S14A census
+
+Machine-readable census: `../state/RESEARCH_PROGRAM_CENSUS_v0_1.json`  
+Audit: `../audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md`

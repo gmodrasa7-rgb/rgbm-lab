@@ -49,3 +49,24 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 역할: 모름의 역설을 능동 추론방식(UFER)과 자기봉쇄 실패모드(UCP)로 분리하고, 기존 학술개념과의 경계·반증조건·사례DB 연구순서를 정의한다.
 
 - `UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md` — 사례·반례 DB 이후 승격할 고정보 테스트 큐; 현재 미실행
+
+
+## R-E — ELC/GSC 검증 프로그램
+
+- `ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md` / `_EN.md` — 미실행 preregistration candidate.
+- `EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md` / `_EN.md` — 현재 공개 익명화 case synthesis; 이론 증명이 아님.
+- v0.1 case pair는 historical predecessor로 유지하며 lifecycle notice 보강 대상.
+
+## R-F — Role-Reversal ICM 실제 과정사례
+
+- `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md` — observed process incident / causal mechanism unresolved.
+- EN Original 2 미작성: S14A bilingual debt.
+
+## R-G — A/B/C/D 장기 사회체제 비교
+
+- `social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md` / `_EN.md` — 독립 시뮬레이션 설계 / 미실행. 2,000년 서술은 수치결과가 아님.
+
+## S14A 전수검수
+
+기계판독 census: `../state/RESEARCH_PROGRAM_CENSUS_v0_1.json`  
+감사: `../audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md`
