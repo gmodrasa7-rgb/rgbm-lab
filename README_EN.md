@@ -16,11 +16,12 @@ It also maps conditions under which competition, separation, federation, dominat
 
 Do not treat every file as equally authoritative.
 
-1. `MASTER_RESEARCH_TOC_v0_1_EN.md` — whole-research master TOC and omission-prevention entry point for humans/AI
+1. `MASTER_RESEARCH_TOC_v0_2_EN.md` — current whole-research master TOC and five-part overload-control entry point
 2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md` — final purpose and invariants
 3. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
-4. `state/MASTER_RESEARCH_TOC_v0_1.json` — machine-readable master TOC and omission checks
+4. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — current structural/semantic-review state
 5. `state/REPOSITORY_NAVIGATION_v0_1.json` — detailed machine-readable classification
+6. `MASTER_RESEARCH_TOC_v0_1_EN.md` — detailed historical/reference concept TOC; not the current top-level entry point
 
 Read in this order: canon → operational definitions → falsification/experiments → governance/execution → review/audit → historical material.
 

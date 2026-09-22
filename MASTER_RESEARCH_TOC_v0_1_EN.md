@@ -1,7 +1,7 @@
 # Project Intersection Master Research Table of Contents v0.1 — English Original 2
 ### 2026-09-21
 
-Status: **ACTIVE MASTER TOC / OPEN_NOT_EXHAUSTIVE**
+Status: **ACTIVE DETAIL/REFERENCE TOC / NOT TOP-LEVEL ENTRYPOINT / OPEN_NOT_EXHAUSTIVE**
 
 Purpose: let a human grasp the overall research structure and current state in 1–2 minutes, and let an AI entering a new session avoid dropping core axes, counterexamples, HOLD states, failure lineage, RAW discoveries, or child domains.
 

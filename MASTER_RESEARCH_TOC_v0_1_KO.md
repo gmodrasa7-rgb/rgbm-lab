@@ -1,9 +1,9 @@
 # Project Intersection 전체 연구 통합 목차 v0.1 — 한글 원본1
 ### 2026-09-21
 
-상태: **ACTIVE MASTER TOC / OPEN_NOT_EXHAUSTIVE**
+상태: **ACTIVE DETAIL/REFERENCE TOC / NOT TOP-LEVEL ENTRYPOINT / OPEN_NOT_EXHAUSTIVE**
 
-목적: 인간은 1~2분 안에 전체 연구구조와 현재 상태를 파악하고, AI는 새 세션에서도 핵심축·반례·보류·실패계보·하위도메인을 누락하지 않도록 한다.
+목적: 세부 개념·반례·실험·계보를 보존하는 상세 참조목차다. 현재 top-level 진입점은 `MASTER_RESEARCH_TOC_v0_2_KO.md`이며, 이 v0.1은 세부 역사/참조판으로 병행 사용한다.
 
 이 목차는 연구결론이 아니다. **탐색·복구·검수용 상위 지도**다. 항목이 여기에 없다고 존재하지 않는 것으로 판정하지 않는다.
 

@@ -16,11 +16,12 @@
 
 전체 파일을 같은 무게로 읽지 않는다.
 
-1. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 인간/AI용 전체 연구 통합 목차·누락방지 진입점
+1. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 전체 연구 통합 목차·5분할 과부하 제어 진입점
 2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md` — 최종 목적·불변조건
 3. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
-4. `state/MASTER_RESEARCH_TOC_v0_1.json` — AI용 통합 목차·누락검사
+4. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — 현재 구조·의미검수 진행상태
 5. `state/REPOSITORY_NAVIGATION_v0_1.json` — 세부 기계 판독 분류
+6. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념 역사/참조판; 현재 top-level entrypoint 아님
 
 정본 → 운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
 
