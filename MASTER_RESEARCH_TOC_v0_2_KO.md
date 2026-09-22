@@ -57,6 +57,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 상태: **CORRECTED WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
 
 - **LC-017 Coexistence Basin — KEEP_SUBAXIS / HOLD_MODEL** → §1 조건부 공존 + GAP-X 협상/커밋 + GAP-Z coalition dynamics. 기존 정본은 공존 조건과 경쟁 유인을 다루지만 state-space basin boundary·tipping·hysteresis·recovery-to-basin 모델은 아직 없다.
+- **LC-022 Governance Function Separation Topology — KEEP_SUBAXIS / HOLD_MECHANISM** → 권한함수 배치가 capture·자기예외·오류은폐·latency를 어떻게 바꾸는지 검증. 현재 헌법의 독립감사·한시적 stewardship·anti-cartel만으로는 topology 효과가 완전히 소거되지 않음.
 - **LC-023 Universal-policy vs Individualized-node Collision — KEEP_SUBAXIS / HOLD_MEASUREMENT** → F3 역할/개별화 + F4 runtime 제약 + F10 오류기원 + F14 측정개입. 보편 정책층이 task-relevant longitudinal individualized state를 덮어쓰는 현상을 숨은 메커니즘 추정 없이 식별해야 한다.
 
 병합 provenance:
@@ -76,7 +77,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- S11 현재 구조 동기화 path set: **996 blobs = 259 / 234 / 234 / 117 / 152**
+- S12 현재 구조 동기화 path set: **998 blobs = 259 / 234 / 236 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.2는 PART 1의 부분 의미그래프로 활성화되어 있으며 저장소 전체 의미완전성을 주장하지 않는다.
@@ -87,6 +88,8 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - S09C1에서 Cross-Reasoning 및 Survival-Infrastructure Protocol의 KO/EN 현재 본문 4개를 `docs/methods/`로 이동하고 기존 `theory/` 경로는 compatibility pointer로 유지했다. S09C2에서 이를 포함해 991-path로 다시 동기화했다.
 
 - S11에서 EISC의 현재 활성 KO/EN 진입점을 `RECOVERED` 계보와 분리하고, 복구 원본문을 `theory/archive/recovered/`에 보존했다. 과학적 증거등급은 변경하지 않았다.
+
+- S12에서 Resource Constitution v0.1/v0.3을 descendant 단위로 재감사했다. LC-014/015/016/018/019/020/021은 현 이론으로 병합, LC-017과 LC-022만 boundary residual로 유지, Scale-Transition은 기존 GAP-N에 귀속했다. 통합 Resource Constitution 정본 복원은 하지 않았다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.

@@ -6,10 +6,10 @@
 이 문서는 단일 거대 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `governance`, `audits`, `state`
-- 현재 경로 수: **234**
+- 현재 경로 수: **236**
 - [R] v0.1에서 직접 경로가 호출됨: **58**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **176**
-- 신규 핵심 상태파일: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — S01~S05의 44개 검수 semantic unit + 경계노드 1개, 검증관계 63개를 담은 **부분 핵심 의미그래프**.
+- [U] v0.1에서 직접 경로가 호출되지 않음: **178**
+- 신규 핵심 상태파일: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — PART 1 부분 의미그래프. 현재 50 nodes / 75 relations, boundary residual 2개(LC-017, LC-022), active reviewed edge 55개.
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
@@ -77,6 +77,8 @@
 [U] `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_KO.md`
 [U] `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md`
 [R] `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md`
+[U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md`
+[U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_EN.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md`
 [U] `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`

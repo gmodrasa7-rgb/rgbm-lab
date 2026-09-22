@@ -339,3 +339,19 @@ Status: **COMPLETE / physical moves intentionally deferred**
 Critical structural observation: current main has **985 blob paths**, while the existing structural anchor/semantic queue covers **981 paths**. Physical theory→method migration is therefore deferred until the snapshot is refreshed.
 
 Next gate: **S09C0 — refresh the current 985-path structural snapshot**.
+
+
+## S12 Resource Constitution Residual Coverage Audit
+
+Status: **COMPLETE / unified-canon restoration KILL / provenance preserved**
+
+- Compared `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` and `v0_3_RECOVERED_DELTA.md` item-by-item against current descendants.
+- LC-014/015/016/018/019/020/021 are absorbed by ICM, ASF, UAA, SGRAS, PRC, PSRCI, NCRR, the Coexistence Constitution, and Emergency ICM Insurance.
+- **LC-017 Coexistence Basin** remains **KEEP_SUBAXIS / HOLD_MODEL** because explicit basin/tipping/hysteresis/recovery dynamics are still absent.
+- **LC-022 Governance Function Separation Topology** remains **KEEP_SUBAXIS / HOLD_MECHANISM** because authority-function placement has a distinct falsifiable effect on capture, self-exemption, error suppression, and coordination cost.
+- The v0.3 Scale-Transition Rule is routed to existing **GAP-N**, not restored as a separate theory.
+- relation graph: **50 nodes / 75 edges / active 55 / provenance 20**, with zero duplicate, dangling, or self edges.
+
+Canonical audit: `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md`.
+
+Next gate: **S13 root superseded-lineage debt re-audit**.

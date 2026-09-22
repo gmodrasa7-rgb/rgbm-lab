@@ -6,10 +6,10 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / SEMANTIC REVIEW IN PROGRESS / NOT S
 This is one of five shards used to prevent overload in the master TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `governance`, `audits`, `state`
-- Current paths: **234**
+- Current paths: **236**
 - [R] directly referenced by v0.1: **58**
-- [U] not directly referenced by v0.1: **176**
-- New core state artifact: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — a **partial core semantic graph** covering 44 reviewed S01-S05 semantic units, one boundary node, and 63 reviewed relations.
+- [U] not directly referenced by v0.1: **178**
+- New core state artifact: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — partial PART 1 semantic graph. Current state: 50 nodes / 75 relations, 2 boundary residuals (LC-017, LC-022), and 55 active reviewed edges.
 
 Important: **[U] does not mean semantic omission or error.** It means only that the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -77,6 +77,8 @@ Important: **[U] does not mean semantic omission or error.** It means only that 
 [U] `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_KO.md`
 [U] `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md`
 [R] `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md`
+[U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md`
+[U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_EN.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md`
 [U] `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`

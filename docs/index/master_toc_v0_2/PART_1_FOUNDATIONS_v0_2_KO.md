@@ -339,3 +339,19 @@
 중요 구조 발견: 현재 main tree는 **985 blob paths**, 기존 구조 anchor/semantic queue는 **981 paths**다. 따라서 theory→method 물리 이동은 구조 snapshot을 먼저 갱신할 때까지 보류한다.
 
 다음 관문: **S09C0 — 현재 985-path 구조 snapshot refresh**.
+
+
+## S12 Resource Constitution 잔여 커버리지 감사
+
+상태: **COMPLETE / unified canon 복원 KILL / provenance 보존**
+
+- `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`, `v0_3_RECOVERED_DELTA.md`를 현재 descendants와 항목별 대조.
+- LC-014/015/016/018/019/020/021은 ICM·ASF·UAA·SGRAS·PRC·PSRCI·NCRR·공존헌법·긴급 ICM 보험으로 흡수됨.
+- **LC-017 Coexistence Basin**은 state-space basin/tipping/hysteresis/recovery 모델이 없어 **KEEP_SUBAXIS / HOLD_MODEL** 유지.
+- **LC-022 Governance Function Separation Topology**는 동일 규칙에서도 권한기능 배치가 capture·자기예외·오류은폐·조정비용에 주는 효과를 별도 반증해야 하므로 **KEEP_SUBAXIS / HOLD_MECHANISM**으로 유지.
+- v0.3 Scale-Transition Rule은 새 이론으로 만들지 않고 기존 **GAP-N**에 귀속.
+- relation graph: **50 nodes / 75 edges / active 55 / provenance 20**, 중복·dangling·self edge 0.
+
+감사 정본: `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md`.
+
+다음 관문: **S13 root superseded-lineage debt 재감사**.

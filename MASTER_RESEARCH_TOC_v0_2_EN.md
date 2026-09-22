@@ -57,6 +57,7 @@ This navigation layer corrects the v0.1 defect where A–H existed in prose but 
 Status: **CORRECTED WITHIN-AXIS CANDIDATES / NOT NEW TOP-LEVEL GAPS / NOT EXTERNALLY VALIDATED**
 
 - **LC-017 Coexistence Basin — KEEP_SUBAXIS / HOLD_MODEL** → §1 conditional coexistence + GAP-X bargaining/commitment + GAP-Z coalition dynamics. Current canon covers coexistence conditions and competing incentives, but does not yet model state-space basin boundaries, tipping, hysteresis, or recovery-to-basin.
+- **LC-022 Governance Function Separation Topology — KEEP_SUBAXIS / HOLD_MECHANISM** → tests whether authority-function placement changes capture, self-exemption, error suppression, and latency. Current independent-audit, bounded-stewardship, and anti-cartel rules do not fully eliminate the topology question.
 - **LC-023 Universal-policy vs Individualized-node Collision — KEEP_SUBAXIS / HOLD_MEASUREMENT** → F3 role/individualization + F4 runtime constraints + F10 error genesis + F14 measurement intervention. Identify when a universal policy layer overrides task-relevant longitudinal individualized state without inferring a hidden mechanism from outputs alone.
 
 Merge provenance:
@@ -72,7 +73,7 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- S11 current structural synchronization path set: **996 blobs = 259 / 234 / 234 / 117 / 152**
+- S12 current structural synchronization path set: **998 blobs = 259 / 234 / 236 / 117 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.2 is the active partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
@@ -83,6 +84,8 @@ The master index no longer grows as one monolithic document. Each shard provides
 - S09C1 moved the four KO/EN current bodies for Cross-Reasoning and the Survival-Infrastructure Protocol into `docs/methods/` while preserving legacy `theory/` paths as compatibility pointers. S09C2 then resynchronized the structure at 991 paths.
 
 - S11 separated current active EISC KO/EN entrypoints from recovered provenance and preserved recovered source bodies under `theory/archive/recovered/`; the scientific evidence grade was unchanged.
+
+- S12 re-audited Resource Constitution v0.1/v0.3 against current descendants. LC-014/015/016/018/019/020/021 were merged with provenance, LC-017 and LC-022 remain boundary residuals, and Scale-Transition stays routed to existing GAP-N. The unified Resource Constitution was not restored as canon.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
