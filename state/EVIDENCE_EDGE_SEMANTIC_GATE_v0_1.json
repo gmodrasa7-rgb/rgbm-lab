@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
-  "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_SPEC__REPOSITORY_WIDE_RUNTIME_ENFORCEMENT_HOLD",
+  "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_SPEC__S06_LINEAGE_BOUND__S07_POSITIVE_PROTOCOL_DEFINED__REPOSITORY_WIDE_RUNTIME_ENFORCEMENT_HOLD",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
   "positive_support_edge_types": [],
@@ -213,7 +213,9 @@
     "raw_confidence_api": "raw_graph_confidence",
     "regression_tests": "tests/test_evaluation_ledger.py",
     "ci_workflow": ".github/workflows/research-ci.yml",
-    "failure_policy": "FAIL_CLOSED_ON_UNKNOWN_OR_OVERLAPPING_EVIDENCE_EDGE_TYPE"
+    "failure_policy": "FAIL_CLOSED_ON_UNKNOWN_OR_OVERLAPPING_EVIDENCE_EDGE_TYPE",
+    "s06_positive_source_binding": "Any future positive-support edge is accepted only when its source evidence node is marked independent_external_replication=true and project_claim_direct_validation=true, and edge.lineage_id exactly matches source_node.source_lineage_group.",
+    "s06_independent_confirmation_summary": "summarize_evidence_target exposes distinct lineage count as independent_confirmation_count."
   },
   "positive_support_requirements": {
     "required_edge_fields": [
@@ -230,7 +232,13 @@
     "independence_rule": "Repeated edges sharing lineage_id are not independent confirmations. Any independence count must operate on distinct validated lineages, not edge count.",
     "external_validity_rule": "Synthetic or prior-art relations require a separate typed evidence transition before they can become real-world empirical support.",
     "current_positive_support_policy_status": "INACTIVE_BECAUSE_POSITIVE_SUPPORT_EDGE_TYPES_IS_EMPTY",
-    "activation_status": "NO_CURRENT_EVIDENCE_ELIGIBLE__POSITIVE_TYPES_REMAIN_EMPTY"
+    "activation_status": "NO_CURRENT_EVIDENCE_ELIGIBLE__POSITIVE_TYPES_REMAIN_EMPTY",
+    "source_node_required_flags": [
+      "independent_external_replication=true",
+      "project_claim_direct_validation=true"
+    ],
+    "canonical_lineage_binding": "edge.lineage_id MUST equal source evidence node source_lineage_group.",
+    "independent_confirmation_count_rule": "Count distinct validated lineage_id values, never positive edge count."
   },
   "enforcement_status": {
     "semantic_contract_defined": true,
@@ -243,7 +251,10 @@
     "repository_wide_consumer_scan_completed": false,
     "runtime_automatic_enforcement": false,
     "decision": "HOLD_REPOSITORY_WIDE_RUNTIME_ENFORCEMENT",
-    "reason": "The fail-closed validator, regression tests, and a manual workflow specification exist. The workflow is explicitly storage-only/manual, no verified run is observed here, and repository-wide consumer coverage has not been demonstrated."
+    "reason": "S06 lineage-bound positive-source checks and lineage-based confirmation summaries are stored; S07 positive-support metadata protocol is also defined. No executed pytest/CI PASS is observed here, so repository-wide runtime enforcement remains HOLD.",
+    "s06_lineage_binding_implemented": true,
+    "s06_regression_tests_present": true,
+    "s06_execution_observed": false
   },
   "independence_policy": {
     "status": "ACTIVE_SEMANTIC_POLICY",
