@@ -3,18 +3,18 @@
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-  "path_snapshot_note": "1035-path anchor after PART 2 S03C typed-evidence graph merge. Existing state writes may change self SHAs without changing the path set.",
+  "path_snapshot_note": "1038-path commit-anchored set after PART 2 S04 artifacts and consumer-contract correction; exact tree SHA refresh remains pending.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1035,
+    "blobs": 1038,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 80,
+      "audits": 82,
       "docs": 152,
       "edge_cases": 9,
       "engine": 28,
@@ -25,7 +25,7 @@
       "research": 65,
       "reviews": 19,
       "runtime": 23,
-      "state": 48,
+      "state": 49,
       "tests": 42,
       "theory": 168,
       "tools": 6
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 268,
       "2": 234,
-      "3": 264,
+      "3": 267,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 480,
-      "EN": 277,
-      "KO": 278
+      "EN": 278,
+      "KO": 279,
+      "UNSUFFIXED": 481
     }
   },
   "warnings": [
@@ -767,6 +767,34 @@
       "shard": 3,
       "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
       "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
+      "path": "audits/PART2_S04_EVIDENCE_LAUNDERING_GRAPH_CONSUMER_GATE_2026-09-22_EN.md",
+      "sha": "f987699ef6de62c4826b8feae352c0a42a1f4c26",
+      "size": 1995,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
+    },
+    {
+      "path": "audits/PART2_S04_EVIDENCE_LAUNDERING_GRAPH_CONSUMER_GATE_2026-09-22_KO.md",
+      "sha": "df9ec1adc7eb11c4455f0fe9d7350b8c9d65e01b",
+      "size": 3765,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
     },
     {
       "path": "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
@@ -11150,6 +11178,20 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
+      "sha": "1ae59df4e0247912bd93c133de9c17062499a145",
+      "size": 8625,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
+    },
+    {
       "path": "state/EXPERIMENT_REGISTRY_v0_1.json",
       "sha": "bac55cccab4c9c57517a4b8964904caf4bd1c2eb",
       "size": 12844,
@@ -11571,8 +11613,8 @@
     },
     {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
-      "sha": "ec06a6fec5dff2b5aca9b0e914e652b85cf78bd4",
-      "size": 214807,
+      "sha": "e698f749d450f28268d2907bcd59e50d70eccebf",
+      "size": 215234,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11580,8 +11622,8 @@
       "coarse_role": "STATE",
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
-      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
-      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+      "semantic_status": "CURRENT_PART1_PLUS_PART2_TYPED_EVIDENCE_GRAPH",
+      "content_state": "S04_CONSUMER_CONTRACT_LINKED_MACHINE_ENFORCEMENT_HOLD"
     },
     {
       "path": "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
@@ -14874,7 +14916,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
+  "path_snapshot_commit_sha": "c780ea1c9318ab2584ca39ee73030a6a0752ffdc",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -15033,5 +15075,7 @@
     },
     "anchor_commit": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
     "anchor_tree": "7cca0f0a9f9d9a4d3a7c62c0e3ff7e0bb5e692f0"
-  }
+  },
+  "path_snapshot_tree_sha_status": "STALE_NOT_REFRESHED_IN_THIS_CONNECTOR_SESSION",
+  "tree_sha_refresh_required": true
 }
