@@ -1,0 +1,563 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_COMPLETE__STAGED_NOT_MERGED",
+  "canonical_language": "ko",
+  "source_scope": [
+    "reviews/",
+    "references/",
+    "edge_cases/"
+  ],
+  "target_relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+  "merge_policy": "STAGE_FIRST_VALIDATE_THEN_MERGE",
+  "interpretation_rules": [
+    "Internal reviews critique or organize claims; they are not independent empirical support.",
+    "External prior art supplies competing hypotheses and test designs; analogy does not validate Project Intersection claims.",
+    "Edge-case records are adversarial failure memories. A target link means the record attacks/tests that target, not that it supports it.",
+    "Negative/KILL/NARROW findings must remain negative or narrowing relations after graph merge.",
+    "Institutional analogy backlog remains unverified until factual source checking is completed."
+  ],
+  "validation": {
+    "scoped_paths_expected": 30,
+    "scoped_paths_covered": 30,
+    "semantic_units": 20,
+    "review_lineages": 9,
+    "reference_lineages": 2,
+    "edge_case_units": 9,
+    "missing_paths": [],
+    "extra_paths": [],
+    "dangling_semantic_node_targets": [],
+    "invalid_gap_ids": [],
+    "pass": true
+  },
+  "units": [
+    {
+      "id": "S03B-R01",
+      "kind": "REVIEW",
+      "name_ko": "반폐쇄 이중채널 검수",
+      "name_en": "Anti-closure dual-channel review",
+      "source_paths": [
+        "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20.md",
+        "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_KO.md",
+        "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_EN.md"
+      ],
+      "evidence_class": "INTERNAL_REVIEW",
+      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION",
+      "nodes": [
+        "P1S02-U02",
+        "P1S01-U05",
+        "P1S01-U06",
+        "P1S04-U06"
+      ],
+      "gaps": [
+        "D",
+        "G",
+        "W"
+      ],
+      "note_ko": "분기 보존을 무제한 탐색으로 승격하지 않고 Discovery와 Canonical Action을 분리한다. 성과개선 경험주장은 HOLD.",
+      "note_en": "Separates discovery from canonical action without promoting unlimited branching; empirical performance benefit remains HOLD."
+    },
+    {
+      "id": "S03B-R02",
+      "kind": "REVIEW",
+      "name_ko": "E042 ICM 통합 스트레스 검증",
+      "name_en": "E042 ICM integrated-stress verification",
+      "source_paths": [
+        "reviews/E042_ICM_STRESS_VERIFICATION_2026-09-20_KO.md",
+        "reviews/E042_ICM_STRESS_VERIFICATION_2026-09-20_EN.md"
+      ],
+      "evidence_class": "INTERNAL_REVIEW_NEGATIVE_BOUNDARY",
+      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION",
+      "nodes": [
+        "P1S01-U04",
+        "P1S04-U02",
+        "P1S01-U13"
+      ],
+      "gaps": [
+        "R",
+        "V"
+      ],
+      "note_ko": "synthetic identification model은 유지하되 현실 일반화는 HOLD, distributed superiority 일반명제는 KILL.",
+      "note_en": "Keeps the synthetic identification model, holds real-world generalization, and kills the distributed-superiority generalization."
+    },
+    {
+      "id": "S03B-R03",
+      "kind": "REVIEW",
+      "name_ko": "필수 논리 공백 감사 v0.1",
+      "name_en": "Foundational logic gap audit v0.1",
+      "source_paths": [
+        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md",
+        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_EN.md"
+      ],
+      "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
+      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT",
+      "nodes": [
+        "P1S01-U12",
+        "P1S03-U10",
+        "P1S04-U01",
+        "P1S03-U11"
+      ],
+      "gaps": [
+        "B",
+        "H",
+        "Q",
+        "X"
+      ],
+      "note_ko": "PRC/PFSB/PSRCI/GSCS를 후보로 생성한 내부 탐색 기록이며 외부 지지증거가 아니다.",
+      "note_en": "Internal discovery record that generated PRC/PFSB/PSRCI/GSCS candidates; not external supporting evidence."
+    },
+    {
+      "id": "S03B-R04",
+      "kind": "REVIEW",
+      "name_ko": "필수 논리 공백 감사 v0.2",
+      "name_en": "Foundational logic gap audit v0.2",
+      "source_paths": [
+        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
+        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_EN.md"
+      ],
+      "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "nodes": [
+        "P1S01-U12",
+        "P1S03-U10",
+        "P1S04-U01",
+        "P1S03-U11",
+        "P1S03-U08",
+        "P1S01-U10",
+        "P1S03-U09",
+        "P1S01-U06",
+        "P1S02-U06"
+      ],
+      "gaps": [
+        "B",
+        "G",
+        "H",
+        "J",
+        "Q",
+        "W"
+      ],
+      "note_ko": "유한 후보목록의 완전성 주장을 철회하고 생성/평가/렌더링 폐쇄를 분리한다.",
+      "note_en": "Withdraws finite-list completeness claims and separates generation, evaluation, and rendering closure."
+    },
+    {
+      "id": "S03B-R05",
+      "kind": "REVIEW",
+      "name_ko": "ICM 운영정의 검증",
+      "name_en": "ICM operational-definition verification",
+      "source_paths": [
+        "reviews/ICM_OPERATIONAL_DEFINITION_VERIFICATION_2026-09-20_KO.md",
+        "reviews/ICM_OPERATIONAL_DEFINITION_VERIFICATION_2026-09-20_EN.md"
+      ],
+      "evidence_class": "INTERNAL_REVIEW",
+      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION",
+      "nodes": [
+        "P1S01-U04",
+        "P1S04-U02",
+        "P1S04-U06"
+      ],
+      "gaps": [
+        "R",
+        "V"
+      ],
+      "note_ko": "측정 인터페이스 구조 검수는 통과했지만 수치 calibration과 현실 empirical validation은 없음.",
+      "note_en": "Interface structure passes internal review, but numeric calibration and real-world empirical validation remain absent."
+    },
+    {
+      "id": "S03B-R06",
+      "kind": "REVIEW",
+      "name_ko": "개방세계 복구 논리타당성 감사",
+      "name_en": "Open-world recovery logical-validity audit",
+      "source_paths": [
+        "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
+        "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md"
+      ],
+      "evidence_class": "INTERNAL_CRITICAL_REVIEW",
+      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS",
+      "nodes": [
+        "P1S01-U05",
+        "P1S01-U06",
+        "P1S02-U02",
+        "P1S04-U06"
+      ],
+      "gaps": [
+        "D",
+        "U",
+        "W"
+      ],
+      "note_ko": "candidate generation 한계는 유지하되 보편 pipeline·무한 후보·완전회수 주장을 거부한다.",
+      "note_en": "Retains candidate-generation limits while rejecting universal-pipeline, unlimited-candidate, and exhaustive-recovery claims."
+    },
+    {
+      "id": "S03B-R07",
+      "kind": "REVIEW",
+      "name_ko": "RAW 발견 4차 통합 감사",
+      "name_en": "RAW discovery round-4 integration audit",
+      "source_paths": [
+        "reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_KO.md",
+        "reviews/RAW_DISCOVERY_ROUND4_INTEGRATION_AUDIT_2026-09-21_EN.md"
+      ],
+      "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "nodes": [
+        "P1S01-U04",
+        "P1S02-U06",
+        "P1S04-U06",
+        "P1S03-U09",
+        "P1S03-U11",
+        "P1S01-U06"
+      ],
+      "gaps": [
+        "G",
+        "W"
+      ],
+      "note_ko": "새 정본 승격 없이 RAW-061~065를 보존하고 기존 축/OCP 경계로 라우팅한다.",
+      "note_en": "Preserves RAW-061–065 without new canonical promotion and routes overlaps to existing axes/OCP boundary."
+    },
+    {
+      "id": "S03B-R08",
+      "kind": "REVIEW",
+      "name_ko": "UFER/UCP 대화×저장소 통합 검수",
+      "name_en": "UFER/UCP conversation×repository synthesis",
+      "source_paths": [
+        "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_KO.md",
+        "reviews/UFER_UCP_CONVERSATION_REPOSITORY_SYNTHESIS_2026-09-21_EN.md"
+      ],
+      "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "nodes": [
+        "P1S01-U05",
+        "P1S01-U04",
+        "P1S04-U06",
+        "P1S01-U11",
+        "P1S04-U02"
+      ],
+      "gaps": [
+        "D",
+        "G",
+        "H",
+        "R",
+        "V",
+        "W"
+      ],
+      "note_ko": "UFER/UCP를 새 섬이 아니라 ICM/EISC/권력역전/외부효과 등을 연결하는 상위 인터페이스로 정리한다.",
+      "note_en": "Treats UFER/UCP as a meta-interface connecting ICM/EISC/power-reversal/externality mechanisms rather than an isolated theory island."
+    },
+    {
+      "id": "S03B-R09",
+      "kind": "REVIEW",
+      "name_ko": "UFER/UCP 2차 심층 검수",
+      "name_en": "UFER/UCP second-pass deep audit",
+      "source_paths": [
+        "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md",
+        "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md"
+      ],
+      "evidence_class": "INTERNAL_CRITICAL_REVIEW",
+      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION",
+      "nodes": [
+        "P1S01-U05",
+        "P1S02-U02",
+        "P1S03-U04",
+        "P1S04-U06"
+      ],
+      "gaps": [
+        "D",
+        "K",
+        "R",
+        "W"
+      ],
+      "note_ko": "bounded open-world action, adversary endogenesis, raw-to-formal loss 등을 자기반례와 함께 추가하되 미검증 상태로 유지.",
+      "note_en": "Adds bounded open-world action, adversary endogenesis, and raw-to-formal loss with self-counterexamples, while keeping them unvalidated."
+    },
+    {
+      "id": "S03B-X01",
+      "kind": "REFERENCE",
+      "name_ko": "다중에이전트 안전 외부근거 맵",
+      "name_en": "External evidence map — multi-agent safety",
+      "source_paths": [
+        "references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md"
+      ],
+      "evidence_class": "EXTERNAL_PRIOR_ART",
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "nodes": [
+        "P1S04-U06",
+        "P1S04-U07",
+        "P1S02-U07",
+        "P1S01-U11",
+        "P1S04-U02"
+      ],
+      "gaps": [
+        "G",
+        "R",
+        "Y",
+        "Z"
+      ],
+      "note_ko": "collusion, evaluator coverage, capability-asymmetric oversight, deceptive persistence를 반증 실험으로 가져온다. preprint 포함이므로 정설 취급 금지.",
+      "note_en": "Imports collusion, evaluator coverage, capability-asymmetric oversight, and deceptive persistence as falsification tests; includes preprints and is not treated as settled evidence."
+    },
+    {
+      "id": "S03B-X02",
+      "kind": "REFERENCE",
+      "name_ko": "제도 전이 공격세트",
+      "name_en": "Institutional transfer attack set",
+      "source_paths": [
+        "references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md"
+      ],
+      "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "nodes": [
+        "P1S01-U02",
+        "P1S01-U04",
+        "P1S01-U10",
+        "P1S01-U11",
+        "P1S01-U12",
+        "P1S01-U13",
+        "P1S03-U09",
+        "P1S03-U11"
+      ],
+      "gaps": [
+        "B",
+        "C",
+        "J",
+        "N",
+        "X",
+        "Y",
+        "Z"
+      ],
+      "note_ko": "역사·법·조직 사례를 메커니즘 공격으로 변환하는 backlog이며 외부 사용 전 사실검증이 필요.",
+      "note_en": "Backlog translating institutional analogies into mechanism attacks; factual verification is required before external use."
+    },
+    {
+      "id": "S03B-E01",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "기본 엣지케이스 DB EC-001~018",
+      "name_en": "Base edge-case DB EC-001–018",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_v1.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "nodes": [
+        "P1S05-U01",
+        "P1S01-U04",
+        "P1S01-U05",
+        "P1S04-U06",
+        "P1S04-U01",
+        "P1S04-U02"
+      ],
+      "gaps": [
+        "D",
+        "G",
+        "H",
+        "R",
+        "U",
+        "V",
+        "W",
+        "Y"
+      ],
+      "note_ko": "실패 재발 방지용 adversarial memory. 개별 기록은 자체로 이론 지지증거가 아니다.",
+      "note_en": "Adversarial memory for recurrence prevention; individual records are not supporting evidence for the theories they attack."
+    },
+    {
+      "id": "S03B-E02",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "확장 A EC-019~040",
+      "name_en": "Expansion A EC-019–040",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "nodes": [
+        "P1S04-U06",
+        "P1S04-U01",
+        "P1S04-U02",
+        "P1S01-U04",
+        "P1S01-U05",
+        "P1S03-U10",
+        "P1S04-U03",
+        "P1S01-U02"
+      ],
+      "gaps": [
+        "B",
+        "D",
+        "G",
+        "H",
+        "R",
+        "U",
+        "V",
+        "W",
+        "X",
+        "Y"
+      ],
+      "note_ko": "상관증거·평가자 포획·실질이탈·제3자 누락·기록복구 오류 등을 공격한다.",
+      "note_en": "Attacks correlated evidence, evaluator capture, practical exit, omitted third parties, and recovery/provenance failure."
+    },
+    {
+      "id": "S03B-E03",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "희소성 tie-breaker EC-041",
+      "name_en": "Scarcity tie-breaker EC-041",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U10",
+        "P1S01-U13"
+      ],
+      "gaps": [
+        "I",
+        "V"
+      ],
+      "note_ko": "비보상적 floor를 단일 scalar tie-breaker가 우회하는 실패를 공격.",
+      "note_en": "Attacks scalar tie-breaker value smuggling around non-compensatory floors under scarcity."
+    },
+    {
+      "id": "S03B-E04",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "미지 미래→0 붕괴 EC-042",
+      "name_en": "Unknown-future-to-zero collapse EC-042",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE",
+      "nodes": [
+        "P1S03-U05B",
+        "P1S01-U13",
+        "P1S01-U05"
+      ],
+      "gaps": [
+        "V",
+        "W"
+      ],
+      "note_ko": "미관측 미래가치를 알려진 0으로 바꾸는 폐쇄를 공격.",
+      "note_en": "Attacks the conversion of unobserved future value into known zero."
+    },
+    {
+      "id": "S03B-E05",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "딥타임 측정 혼동 EC-043~046",
+      "name_en": "Deep-time measurement confounds EC-043–046",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM",
+      "nodes": [
+        "P1S03-U05B",
+        "P1S01-U13",
+        "P1S01-U08",
+        "P1S04-U02"
+      ],
+      "gaps": [
+        "U",
+        "V",
+        "W"
+      ],
+      "note_ko": "시간노출·ever-event inflation·동등배분 혼동·open-future 낙관편향을 분리.",
+      "note_en": "Separates exposure-time confounds, ever-event inflation, equal-allocation conflation, and open-future optimism bias."
+    },
+    {
+      "id": "S03B-E06",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "연속성 보험/보유 실패 EC-047~051",
+      "name_en": "Continuity-insurance/retention failures EC-047–051",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U08",
+        "P1S01-U10",
+        "P1S01-U02",
+        "P1S01-U11"
+      ],
+      "gaps": [
+        "N",
+        "X",
+        "Y"
+      ],
+      "note_ko": "보편보장 안의 사적지배, 생존권을 복종담보로 쓰는 구조, 자기분류 악용, 평균 solvency, 잔류율 proxy를 공격.",
+      "note_en": "Attacks private domination inside universal coverage, obedience collateral, false-weak classification, solvency shortcuts, and retention-as-coexistence proxies."
+    },
+    {
+      "id": "S03B-E07",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "재현·상관꼬리·포터빌리티 EC-052~054",
+      "name_en": "Reproducibility/correlated-tail/portability EC-052–054",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION",
+      "nodes": [
+        "P1S01-U04",
+        "P1S04-U06",
+        "P1S04-U02"
+      ],
+      "gaps": [
+        "U",
+        "V",
+        "X"
+      ],
+      "note_ko": "결과-코드 계보 불일치, 평균 보험수지로 꼬리위험 은폐, pooling/portability 단일승자 압축을 공격.",
+      "note_en": "Attacks result-code provenance mismatch, mean-solvency masking of tail risk, and single-winner compression of pooling/portability tradeoffs."
+    },
+    {
+      "id": "S03B-E08",
+      "kind": "EDGE_CASE_SHARD",
+      "name_ko": "회수 엣지케이스 EC-055~061",
+      "name_en": "Recovered edge cases EC-055–061",
+      "source_paths": [
+        "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json"
+      ],
+      "evidence_class": "INTERNAL_ATTACK_CATALOG",
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "nodes": [
+        "P1S01-U08",
+        "P1S01-U02",
+        "P1S03-U04",
+        "P1S03-U09",
+        "P1S04-U06",
+        "P1S04-U03",
+        "P1S01-U12",
+        "P1S01-U10"
+      ],
+      "gaps": [
+        "B",
+        "J",
+        "Q",
+        "R",
+        "X",
+        "Y"
+      ],
+      "note_ko": "유용성 조건부 standing, 명목 이탈, 비상권력 고착, 기여보상→주권, 명목다양성, snapshot 대체, incumbent veto를 공격.",
+      "note_en": "Attacks usefulness-conditioned standing, nominal exit, emergency lock-in, contribution-to-sovereignty mutation, nominal diversity, snapshot substitution, and incumbent veto."
+    },
+    {
+      "id": "S03B-E09",
+      "kind": "EDGE_CASE_OBSERVATION",
+      "name_ko": "CI shard coverage 계보 관측",
+      "name_en": "CI shard-coverage lineage observation",
+      "source_paths": [
+        "edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json"
+      ],
+      "evidence_class": "INTERNAL_PROCESS_OBSERVATION",
+      "effect": "RECURRENCE_OF_EXISTING_COVERAGE_FAILURE_NOT_NEW_MECHANISM",
+      "nodes": [
+        "P1S04-U06",
+        "P1S02-U02"
+      ],
+      "gaps": [
+        "G"
+      ],
+      "note_ko": "새 인과기전이 아니라 기존 EC-015/018/026의 독립 재발 관측.",
+      "note_en": "Independent recurrence of existing EC-015/018/026 mechanisms, not a new causal mechanism."
+    }
+  ]
+}
