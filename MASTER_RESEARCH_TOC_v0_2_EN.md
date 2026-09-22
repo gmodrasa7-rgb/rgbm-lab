@@ -103,3 +103,13 @@ The master index no longer grows as one monolithic document. Each shard provides
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
+
+
+## 2026-09-22 purpose-alignment correction
+
+- Current top-level purpose canon: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
+- Corrected the layering error where OCP-specific demographic and matching implementation proposals had entered universal invariant 5.
+- OCP-specific numbers, deployment, and relationship designs remain application hypotheses in the OCP repository and do not define Project Intersection invariants.
+- Audit: `audits/PURPOSE_ALIGNMENT_REAUDIT_2026-09-22_EN.md`
+- Machine state: `state/PURPOSE_ALIGNMENT_STATE_v0_1.json`
+- Operational priority: meta-work is bounded to work that enables direct falsification or external evidence.
