@@ -3,7 +3,7 @@
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-  "path_snapshot_note": "1044-path commit-anchored set after PART 2 S06 provenance/lineage audit; exact tree SHA refresh remains pending.",
+  "path_snapshot_note": "1044-path commit-anchored set after S06 lineage-bound consumer code/tests; path count unchanged; exact tree SHA refresh remains pending.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
@@ -3961,8 +3961,8 @@
     },
     {
       "path": "engine/evaluation_ledger.py",
-      "sha": "27834b81fc2e6a0de2a089184e68a5c7675448cf",
-      "size": 12687,
+      "sha": "9aab4acbfb2b259e81f99c7ec860066808a0a853",
+      "size": 24157,
       "top_level": "engine",
       "extension": ".py",
       "language_suffix": "UNSUFFIXED",
@@ -3970,8 +3970,8 @@
       "coarse_role": "ENGINE",
       "master_toc_v0_1_direct_ref": false,
       "shard": 4,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "S06_LINEAGE_BOUND_EVIDENCE_CONSUMER_CURRENT",
+      "content_state": "FAIL_CLOSED_POSITIVE_SUPPORT_REQUIRES_EXTERNAL_LINEAGE"
     },
     {
       "path": "engine/invariant_errors.py",
@@ -12187,8 +12187,8 @@
     },
     {
       "path": "tests/test_evaluation_ledger.py",
-      "sha": "a9d05bc6bd944943c29ffcaed79909d4c25bbc73",
-      "size": 7079,
+      "sha": "9be516064e48e89a5f6641f1290520bf16f6a2af",
+      "size": 13780,
       "top_level": "tests",
       "extension": ".py",
       "language_suffix": "UNSUFFIXED",
@@ -12196,8 +12196,8 @@
       "coarse_role": "TEST",
       "master_toc_v0_1_direct_ref": false,
       "shard": 4,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "S06_LINEAGE_PSEUDOREPLICATION_TESTS_CURRENT",
+      "content_state": "REGRESSION_TESTS_PRESENT_EXECUTION_UNVERIFIED"
     },
     {
       "path": "tests/test_intersection_runtime.py",
@@ -15000,7 +15000,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "c3c38d990126584d1a0d02e12a7823e4fd566a91",
+  "path_snapshot_commit_sha": "825b1e0714e66653a6b3ffa21c607a03662a96c1",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
