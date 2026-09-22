@@ -19,6 +19,20 @@ Required blocks:
 
 A self-asserted independence boolean is never sufficient. Post-result claim/endpoint changes create a new packet/version. Failed, null, or mixed replications remain evidence and cannot be deleted or sign-flipped.
 
+## Hidden-lineage observability limit
+
+Failure to observe a disclosed lineage conflict is not proof of independence. A common parent lineage or shared dependency among organizations, models, evaluators, data, or tools can remain outside the validator's observation space when it is not disclosed in the packet.
+
+Invariant:
+
+`NO_DISCLOSED_LINEAGE_CONFLICT != PROVEN_INDEPENDENCE`
+
+- A disclosed conflict blocks positive eligibility fail-closed.
+- Absence of a disclosed conflict does not promote absence of hidden common lineage to TRUE.
+- Independence judgment is structural eligibility bounded by the supplied provenance.
+- Strong claims of actual independence require separate external provenance verification or independent audit.
+- Unless completeness of the provenance observation space is established, absence of undisclosed lineage remains `UNRESOLVED`.
+
 Creating this schema does not imply external replication exists. Current independent external replication remains zero and positive-support edges remain zero.
 
-S08B will connect this schema to a fail-closed validator and regression tests; execution verification remains separate.
+The S08B validator can fail closed on disclosed lineage contamination; it does not claim to detect undisclosed lineage. Execution verification and external provenance verification remain separate stages.
