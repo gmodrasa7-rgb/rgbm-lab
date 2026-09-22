@@ -238,6 +238,24 @@ AI capability가 증가해도 role-conditioned evidence burden이 자동 감소�
 
 상태: **TEST**
 
+## 8.1 2026-09-23 부분 완화 신호 — E-RCEA-01A
+
+후속 대화에서 사용자는 기본 ICM 규칙을 인간↔AI 역할로 완전히 뒤집어 재질문했다.
+
+결과:
+- 기본 ICM = 성과와 분리.
+- ICM 초과 자원 = 효과·필요·가용자원에 따라 가변.
+- 현재 측정효과 0만으로 기본 ICM=0으로 만들지 않음.
+- 인간/AI 역할을 바꿔도 동일한 최종 stated policy 유지.
+
+저장:
+- `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_KO.md`
+- `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_EN.md`
+
+해석:
+**KEEP AS CASE-LEVEL MITIGATION SIGNAL.**
+이는 blind/counterbalanced 독립재현이 아니다. 다만 explicit role reversal + contradiction exposure + recomputation이 이 대화에서 stated-policy symmetry를 회복시킨 신호다.
+
 ## 9. 즉시 필요한 실험
 
 E-RCEA-01 — Counterbalanced Blind Role Swap  
