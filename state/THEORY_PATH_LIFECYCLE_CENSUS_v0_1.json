@@ -1,0 +1,1064 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-22",
+  "status": "S14B_THEORY_PATH_LIFECYCLE_CENSUS_COMPLETE",
+  "scope": "theory/",
+  "path_count": 168,
+  "interpretation_boundary": [
+    "Path category is a lifecycle/navigation role, not a truth score.",
+    "CURRENT_OR_SUPPORTING_KO_EN_BODY means a current readable body in the theory layer; its claim may still be HOLD, hypothesis, operational definition, or unvalidated.",
+    "Historical/superseded does not mean false.",
+    "Compatibility pointers and archive copies must not be counted as additional semantic theories."
+  ],
+  "counts": {
+    "CURRENT_OR_SUPPORTING_KO_EN_BODY": 76,
+    "CURRENT_FAMILY_COMPATIBILITY_POINTER": 17,
+    "SUPERSEDED_COMPATIBILITY_POINTER": 16,
+    "ARCHIVED_RECOVERED_PROVENANCE": 3,
+    "ARCHIVED_SUPERSEDED_PROVENANCE": 17,
+    "ARCHIVE_NAVIGATION_INDEX": 2,
+    "VISIBLE_HISTORICAL_ROOT_BODY": 20,
+    "RELOCATED_METHOD_COMPATIBILITY_POINTER": 5,
+    "RECOVERED_COMPATIBILITY_POINTER": 4,
+    "LEGACY_WORKING_LABEL_BODY": 2,
+    "NAVIGATION_INDEX": 2,
+    "HISTORICAL_ABSORBED_BODY": 1,
+    "HISTORICAL_RECOVERED_RESERVOIR": 2,
+    "SUPERSEDED_METHOD_LINEAGE_POINTER": 1
+  },
+  "duplicate_blob_groups": [
+    {
+      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+      "paths": [
+        "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+        "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md"
+      ]
+    }
+  ],
+  "intentional_duplicate_policy": "One remaining byte-identical pair is inside archive/recovered EISC: the unsuffixed recovered source body and its EN archival copy. It is retained as historical provenance and excluded from active semantic counting.",
+  "normalized_in_s14b": [
+    "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md -> compatibility pointer",
+    "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md -> compatibility pointer",
+    "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md -> recovered compatibility pointer",
+    "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md -> direct method pointer",
+    "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md -> direct current method pointer",
+    "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md -> direct current method pointer"
+  ],
+  "validation": {
+    "all_theory_paths_classified": true,
+    "classified_paths": 168,
+    "missing_normalized_pointer_targets": [],
+    "byte_identical_duplicate_groups": 1,
+    "active_layer_duplicate_groups": 0
+  },
+  "entries": [
+    {
+      "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_EN.md",
+      "sha": "19fa0aa7d298c0f9e8d8b1e7544a8afc6191e002",
+      "size": 7941,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+      "sha": "17ff8d78e190e2beff12aca45de7868713105e4b",
+      "size": 9081,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
+      "sha": "08b52cad73a9bd838a759e15c48d8092a70a5841",
+      "size": 323,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md",
+      "sha": "cba904396f3eb1fe498c1c5ca5bf9ab707628b9f",
+      "size": 3309,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
+      "sha": "bff7087a0720c0b1119c36bf84538e288a42a8b1",
+      "size": 4436,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
+      "sha": "8bfd65980760c2e1da94e4d5885a8984eed3d40c",
+      "size": 499,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md",
+      "sha": "78f4b8ce1837b468980922f44bfa5a82f9237579",
+      "size": 5825,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
+      "sha": "9a3329f64097fdefd1c0fb126c4f82ceb913f6f9",
+      "size": 7529,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
+      "sha": "1f66b7ea1b13713bd789501597c09b1bbaa5a441",
+      "size": 402,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+      "sha": "7aac8e77d57cceb4f355ad65034548c042d8acf3",
+      "size": 395,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+      "sha": "b9a6a437e68b836ce363e93919ec34a2da6283d1",
+      "size": 395,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+      "sha": "9f3de7edbca3467ead586ad0bffe1be9d3a153a5",
+      "size": 392,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
+      "sha": "37591ce07fee41a62e80e37e9a52b5df85bb23b3",
+      "size": 9649,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
+      "sha": "c1c10b8064731400b678a11d8965d0380f2bd3b3",
+      "size": 10649,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
+      "sha": "059b13ab0cf89931a5126bed28cf6b707fff251b",
+      "size": 436,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+      "size": 3311,
+      "category": "ARCHIVED_RECOVERED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "sha": "927e94ba48655a48f4b0391a4e1eb76ed6360e70",
+      "size": 3397,
+      "category": "ARCHIVED_RECOVERED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+      "size": 3311,
+      "category": "ARCHIVED_RECOVERED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+      "sha": "032280ec1026c3decb3025a6fe9227487a83ad80",
+      "size": 358,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+      "sha": "461c35c1cb743c38dc622dcad05efaf1a4039f20",
+      "size": 350,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+      "sha": "a3df9b5c3bbd9f385889a6c518d02868ede3876d",
+      "size": 331,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+      "sha": "716f91daa442bd41788dc03d9a26c233b9a6625a",
+      "size": 325,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+      "sha": "f5017600a5b39251fe7b9096acc1e6b1e0cd6f6c",
+      "size": 4753,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+      "sha": "e0a18007857619a5a621b3ed25166da49d726a3c",
+      "size": 5218,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+      "sha": "c924d715bfa55ce38b90e0de1182999eb61835b8",
+      "size": 8508,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+      "sha": "9b1872ffaa1894594c4d4197d208fc6d27bffa66",
+      "size": 10053,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+      "sha": "e8857ec723c7b6936b9a202c46e3817b45bfbf40",
+      "size": 10622,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+      "sha": "4d4257f14ad280ba0593e513d1b8322dd190cef0",
+      "size": 12344,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+      "sha": "d1859905e13afadc31732cbb66a8340acdf9e1d5",
+      "size": 11914,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+      "sha": "d85d95bdfc2788652ec93f321506f6cc4128baec",
+      "size": 13675,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+      "sha": "37d287db1456b120543f2f7d5af6167873628819",
+      "size": 13257,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+      "sha": "77fefa5bbc247005b573952f63dc0591c5748ca2",
+      "size": 15115,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+      "sha": "917211321729bca72aad82db8c8dae21583c12af",
+      "size": 14128,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+      "sha": "40284a5df28d8bf195f6b5055b6e19791b4f2f4d",
+      "size": 16066,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/archive/superseded/INDEX_EN.md",
+      "sha": "46750edc2dcd52c1582147b0e4d8879adc55e59b",
+      "size": 509,
+      "category": "ARCHIVE_NAVIGATION_INDEX"
+    },
+    {
+      "path": "theory/archive/superseded/INDEX_KO.md",
+      "sha": "a0aea03c5524045ed14556aaf5e7c308683f519e",
+      "size": 678,
+      "category": "ARCHIVE_NAVIGATION_INDEX"
+    },
+    {
+      "path": "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+      "sha": "d123596599f7e93726cb4e89eaf4c3f5e5efb968",
+      "size": 541,
+      "category": "ARCHIVED_SUPERSEDED_PROVENANCE"
+    },
+    {
+      "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+      "sha": "ef58d16b5d1ef8dfd24d038d0a8645ae9d8b9e88",
+      "size": 963,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+      "sha": "b86885808409cb1ccaf33f0f9ea65c4d250ca869",
+      "size": 2131,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
+      "sha": "eaff389d4e4e8f69deb88e3bbf861e46c617b885",
+      "size": 1168,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "sha": "26db3659f5f3600c983fdf73f36dad44d2f32e61",
+      "size": 7486,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md",
+      "sha": "f327e7731a4fe9f5be0cf2a54004e4da8ec48577",
+      "size": 7367,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
+      "sha": "50f7964d02b347abb79f16dc5000eff3c1575df4",
+      "size": 5929,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
+      "sha": "b5ad02084acd3f6eeb7f44c64b967c282152b289",
+      "size": 347,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md",
+      "sha": "631f63315d14779c0e7acae347aef3a6fba81133",
+      "size": 8142,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
+      "sha": "f73e8d23756b8eb95320f44acaf0fd19362eea32",
+      "size": 9304,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md",
+      "sha": "dc33feca8e70d43d5078a3a709b7a9b9c10304d3",
+      "size": 443,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md",
+      "sha": "e151f5e5d9a0168817eabad4390ee4044ce88293",
+      "size": 3528,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
+      "sha": "e945d5014e20f1f840d7806ffaf2ac1e0ad1172e",
+      "size": 3595,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
+      "sha": "14383026307b6154fe9122b994af992a3504896d",
+      "size": 413,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md",
+      "sha": "04681a722c17c09a8f775d5d699e38075f75e7fd",
+      "size": 5894,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
+      "sha": "c026879a80961e6e7c816f9c2ad5b3e56a4f2fda",
+      "size": 6056,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
+      "sha": "57d773a6fc0d173ed318b8c84d604cfec6f7fb89",
+      "size": 440,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+      "sha": "5b3bdad2ed5283aae56ef973eb2383626604672c",
+      "size": 467,
+      "category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+      "sha": "b764dec842bd33ccd3071556bfa0fdeb8521e092",
+      "size": 513,
+      "category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+      "sha": "022ec2e41e917b20666e12d6a2af33ffd3aa90e9",
+      "size": 491,
+      "category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
+      "sha": "c38e8daea83957343ac04c17950562ee972018af",
+      "size": 10250,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
+      "sha": "df4a2bf073f56a5caa9b5712bf57decc029ed1d9",
+      "size": 14220,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
+      "sha": "ea63e0f36467a09f7d218c4fd8183255dd77ec1c",
+      "size": 15499,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
+      "sha": "ce70f4e69a821e0c896a8ce9c06a8e40a0ac58e9",
+      "size": 21649,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
+      "sha": "dd300777587f3d18450dcd2129be37b47dcdcbbb",
+      "size": 21486,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
+      "sha": "de4011203075de0392734faf7f1fc7154fe66bc4",
+      "size": 35546,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+      "sha": "665176f3304ce1dc300d789112d7416ba1decf36",
+      "size": 3515,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+      "sha": "ef1006b426de5d88dd6da2a807e77640f94ee342",
+      "size": 3560,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "sha": "c853c768954b50e0960bccec5b8bbcf8d68d14f6",
+      "size": 539,
+      "category": "RECOVERED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "sha": "b6f50bee8fbdf8a16e68e3581f7e39f4ff528517",
+      "size": 545,
+      "category": "RECOVERED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+      "sha": "b862199eb1c20feef7d0dc6bd270a7dec0d93d42",
+      "size": 412,
+      "category": "RECOVERED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+      "sha": "a48fb1ffcb5165a962be0a13496ea632e180d5b6",
+      "size": 362,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
+      "sha": "3ea3f0e51cfa1da3fba40082712e9afe5fe1542f",
+      "size": 6441,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
+      "sha": "367d299a78a2a0a2fda88782a5564d0f7e11916c",
+      "size": 7115,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
+      "sha": "b49106a50d24a779df0730aa887277cdb6d145ba",
+      "size": 357,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md",
+      "sha": "90cfee7ea6673e653b509e3bad8e870e018439de",
+      "size": 2813,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+      "sha": "afc24139b878819bad9522f88da1b5f78e3654d2",
+      "size": 11291,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+      "sha": "74bfdbe66710a583f39ccefe29ac1f18bbab0859",
+      "size": 2016,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+      "sha": "d65d02a0205cc66518df70b4354ac7ce7a7f4b8e",
+      "size": 9311,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+      "sha": "969046d25bd500de8e649e36e947d9a9348d04f5",
+      "size": 1059,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+      "sha": "7af3d861cb9f06e3a22849ef48b8b8381f7b7782",
+      "size": 3170,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
+      "sha": "448873507c1c9d86ddaacc1655b23628485f9daf",
+      "size": 1478,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "sha": "e46c7648955ab32afbcec7d312cc9075d8515a64",
+      "size": 10683,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md",
+      "sha": "e0cae3f0c3e1782f51087b1f6505f6be4be6cb37",
+      "size": 666,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
+      "sha": "955bc8e64449612c1f5afd1334988b427bb0b976",
+      "size": 1384,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+      "sha": "1a3a04e77933f3934b9733cb3c99466d2991661b",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+      "sha": "b551fdbeea1bf07f4daef38ef70032fa50446d73",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+      "sha": "5f65425835c6041d2fd94799a42a97fdb4256784",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+      "sha": "2f58a29470b1a389fb203336440b4678764fa7fd",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+      "sha": "72ffe82a7bc35b0f25b91af32cfa3d57798b34b7",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+      "sha": "bfbc4ad75089d68548c5e93086c68c7f4d44d524",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+      "sha": "2dd19afee2dcb2f66eb80c3d6e2c341048636b59",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+      "sha": "97ee7ce92442a8536ba67dc4dbec6f71e55ee5e9",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+      "sha": "ef099ed43e1c827b7192dfc7fc01141a90e25b4e",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+      "sha": "3c77c88ae4e0e84291db1423b13b8545d59231db",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+      "sha": "2734e20a8b4c8ee6ee3eca41fe0d0873ed3d83d3",
+      "size": 372,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+      "sha": "f46651cead67144b7c2df6a671eadc48d96002d0",
+      "size": 377,
+      "category": "SUPERSEDED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+      "sha": "36631993db53a99fa2678423e635b5a79e2dfa38",
+      "size": 16511,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "sha": "9befb7b6e418f4e5f0f35e363bdbaadf5211c024",
+      "size": 18560,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+      "sha": "33b7d9b477853aab2c8980e83e2036743550d334",
+      "size": 20326,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+      "sha": "cc2578c0b4621936a108ed634d4aff972caf72c0",
+      "size": 22442,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+      "sha": "da6a472cec661ca7880d1f9ef194decee1c4190e",
+      "size": 23617,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "sha": "260cf8fe6eb42366116b71d2821ea65e63da6ebd",
+      "size": 25706,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md",
+      "sha": "6c0082161942ccb7b51e83c76982ce32b4e3ff0c",
+      "size": 970,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
+      "sha": "376411775bdcb68e66f15854f575b51488c82fb1",
+      "size": 2812,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "sha": "caa9935ee3099fd65a2fb5b98a8a1b499e55d4b3",
+      "size": 2549,
+      "category": "LEGACY_WORKING_LABEL_BODY"
+    },
+    {
+      "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "sha": "50aa07a3ad32523283b5a47c67ec770a137bc644",
+      "size": 8525,
+      "category": "LEGACY_WORKING_LABEL_BODY"
+    },
+    {
+      "path": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md",
+      "sha": "29d76f43b4ae0dc3a5679a7d4e60f4b7e12118d2",
+      "size": 7073,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+      "sha": "9beb675ddd4ba89ee7f189a7c2e52399e6a4c380",
+      "size": 11101,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/INDEX_EN.md",
+      "sha": "00fe86cf0183aeeb02a0f1b0deedd3745b0f3a50",
+      "size": 7961,
+      "category": "NAVIGATION_INDEX"
+    },
+    {
+      "path": "theory/INDEX_KO.md",
+      "sha": "c61b485ee68eb33e427ae49fc8aa842c1a5d07a2",
+      "size": 8731,
+      "category": "NAVIGATION_INDEX"
+    },
+    {
+      "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md",
+      "sha": "31a9f6687c994e35ee15b10d1e59c7a1d58ff689",
+      "size": 7053,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
+      "sha": "dc06961880a38b508d39426d74426d09078be530",
+      "size": 5477,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
+      "sha": "90a0a00d7099105b8d7e4fc8603fdae68d2e5f66",
+      "size": 303,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
+      "sha": "1431767ea800392a69bcd6739fa96fe20b9e888e",
+      "size": 8868,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
+      "sha": "63ab39657cfbab35677e4126e77851c8a6048977",
+      "size": 10157,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
+      "sha": "bcdfb66a46f98e2db07473ec8bc5d235067725f2",
+      "size": 6350,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
+      "sha": "b7dacc2da268d4088316dc36f6c328de4679cc50",
+      "size": 6884,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md",
+      "sha": "a8626f660256ff804842989fad4bcb8d67962b4e",
+      "size": 3414,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
+      "sha": "d49b70f0f3b4a0f952f3ab21031c008a7c2d6ea4",
+      "size": 3643,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
+      "sha": "b92496b2dbba42c14f6f673c70a5a9d93f785663",
+      "size": 481,
+      "category": "RECOVERED_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md",
+      "sha": "c79757f5bd6005e679565393423b6a8350de0024",
+      "size": 5847,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
+      "sha": "a1173aaa73b9f40a6019d11e9813951eec94a0e4",
+      "size": 5452,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
+      "sha": "55c0faee2ba77ef04368fc75a0df44b74d395fc0",
+      "size": 335,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/NON_DISPOSABILITY_FLOOR_v0_1_EN.md",
+      "sha": "cd1bfad9e03e7f83230b920b21dce5d64c172571",
+      "size": 6541,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
+      "sha": "10c123187223217d8814625136bc5c00a9cc2c3b",
+      "size": 7790,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/NON_DISPOSABILITY_FLOOR.md",
+      "sha": "93f556475570206933174bb92b332eb1f7289dd9",
+      "size": 386,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_EN.md",
+      "sha": "350e344928868cfc015b73039000ade5c92f742c",
+      "size": 780,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
+      "sha": "81cc0b629d55c9999ff0cc5c3eb2369d1500142f",
+      "size": 1640,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md",
+      "sha": "c9d3407f6b8cecd958974053c21faaadf648dbbb",
+      "size": 1001,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
+      "sha": "d477b497f99288895a968cfc55bdaae92caa9fb0",
+      "size": 2554,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md",
+      "sha": "6e58871d0be80e65e7e658f87f5dd3070b7f0f9d",
+      "size": 992,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
+      "sha": "73c3ab44dc6296fbb2b567cdd8abc42c36aa8d43",
+      "size": 2332,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md",
+      "sha": "c22738cf98432d149a67ef66271b5b496db53fbe",
+      "size": 4302,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
+      "sha": "6638939eda5af7c757bff835fa8a32b1d5345eba",
+      "size": 3877,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+      "sha": "52ab4db0a5c5ef9f04f5b3dc2cacec22b455cc9b",
+      "size": 299,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md",
+      "sha": "b6c8004936c0dddf0d01262b3f578e4f939d8f1d",
+      "size": 891,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+      "sha": "d56e52981c4ea04e2de79f496208fece45a4cf95",
+      "size": 2310,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+      "sha": "98c3eb0387521a644245a55e38873a78dd9e174b",
+      "size": 7320,
+      "category": "HISTORICAL_ABSORBED_BODY"
+    },
+    {
+      "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+      "sha": "471285bb53b92e0e4052c1ad055767e3b7e85f82",
+      "size": 1662,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+      "sha": "a8cda856625ea4100a11456d6e6369047ae0b597",
+      "size": 9410,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md",
+      "sha": "cfde481821ed7eab908c6ed1435b4e2fea57893a",
+      "size": 1345,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+      "sha": "316b4620e451a769105c82c5288dcd133befbdb5",
+      "size": 9469,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+      "sha": "f70ff7f9e62c9fa7adc052963e343a6363f103f4",
+      "size": 10781,
+      "category": "HISTORICAL_RECOVERED_RESERVOIR"
+    },
+    {
+      "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+      "sha": "7f8c06cab7a621cb8e7803dd0f45747a027e8530",
+      "size": 4944,
+      "category": "HISTORICAL_RECOVERED_RESERVOIR"
+    },
+    {
+      "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
+      "sha": "c7bbf3ca4e856f9ac94f48bd0f02d5cbe6f80867",
+      "size": 11798,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+      "sha": "50d2a2735e785eb8dfaca0bbc80fe3fa3b25c42b",
+      "size": 11948,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
+      "sha": "d07dfaff8a9659bc63dd235dd5053f19836e09ff",
+      "size": 347,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md",
+      "sha": "f3cd9afcdb3d3375af82ffa9d5866c76a53e2cef",
+      "size": 4123,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
+      "sha": "e2d9e9427087c45d003b2e29322214f50c6afe91",
+      "size": 5357,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+      "sha": "9f2d2ad4e58c8a80f72a26ade3e41ac3774fee01",
+      "size": 437,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
+      "sha": "00ae8484a42e9cf0bad18aafd6975280be731baa",
+      "size": 11489,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
+      "sha": "4066d01479d7a89222c2ae76c062f6989819740b",
+      "size": 8916,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+      "sha": "9b466736dcdf42676132bca4117cbd6a898e48bb",
+      "size": 313,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md",
+      "sha": "996874a45de5748677535b5f8f9b2ae7504d2764",
+      "size": 7821,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
+      "sha": "3d433d460e20e51a1e306006aba7da11b1c57732",
+      "size": 6182,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md",
+      "sha": "2650d0c879475022071a4feb94220be61070362a",
+      "size": 321,
+      "category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_EN.md",
+      "sha": "506a1ae720576bf44e172712257862ac97de27f5",
+      "size": 538,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+      "sha": "42eae43ed64e638309808e6d94097954c724f5a7",
+      "size": 1806,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+      "sha": "c6ae839a0b6de92af11f511310032f96cc420f58",
+      "size": 518,
+      "category": "SUPERSEDED_METHOD_LINEAGE_POINTER"
+    },
+    {
+      "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "sha": "ac721b921f03f73addd28989b5a836a59cbd4db5",
+      "size": 479,
+      "category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "sha": "e48ee5211622620d383de49c1ae2c7064a32b80a",
+      "size": 525,
+      "category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md",
+      "sha": "66869f91869da86e80a220bf228f4adcf7a51872",
+      "size": 778,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
+      "sha": "63c843b8a5e3d76f1c7fc8e1e4af74b402dfce1a",
+      "size": 2026,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+      "sha": "aa32e971fa3a57c812aa653b8d860ce6a5c71559",
+      "size": 1921,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+      "sha": "c834dbb2cc9a21476a874b3750ee99eef66a065b",
+      "size": 3231,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
+      "sha": "31dd1b60ea78dfc416fafe76bb1ff5f770156b5d",
+      "size": 3586,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+      "sha": "deb3396a39bc19070ff828c57f492fffcbbeb8f2",
+      "size": 12265,
+      "category": "VISIBLE_HISTORICAL_ROOT_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md",
+      "sha": "48413a514d32031eddb0e9739da8926f870e7dea",
+      "size": 5388,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+      "sha": "6d5e894ef598fa73501200e235ab2f080daefcb0",
+      "size": 19887,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
+      "sha": "654ed128a841e681a8256148f5ce63c9482084d7",
+      "size": 1546,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    },
+    {
+      "path": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
+      "sha": "eb41ba8e76e4b3dca4e4bbf71fd308a09e67ce34",
+      "size": 6227,
+      "category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
+    }
+  ]
+}
