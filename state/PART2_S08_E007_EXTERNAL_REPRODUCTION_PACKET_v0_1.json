@@ -1,0 +1,96 @@
+{
+  "schema": "project-intersection-replication-packet/v1",
+  "packet_id": "RP-E007-EXTERNAL-REPRODUCTION-2026-09-15",
+  "packet_mode": "EXTERNAL_REPRODUCTION",
+  "claim": {
+    "claim_id": "E007_TIMING_SENSITIVITY_PUBLIC_SAMPLE",
+    "claim_version": "2026-09-15",
+    "claim_text": "In the corrected E007 synthetic audit grid, changing between exit-priority and execute-first timing changed history and/or classification in 31/72 cases and changed outcome classification in 17/72 cases.",
+    "support_scope": "Computational reproducibility of the supplied E007 synthetic timing bundle only.",
+    "population_or_domain": "Supplied finite synthetic E007 timing grid kf002-v2-target-symmetric.",
+    "falsification_boundary": "The reproduction fails if the isolated supplied bundle does not reproduce 72 total / 31 timing-sensitive / 17 classification-sensitive cases or the pinned tests fail.",
+    "replication_protocol_ref": "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md"
+  },
+  "precommitment": {
+    "frozen_before_result_interpretation": true,
+    "endpoint": "Exact isolated bundle test pass and timing counts 72/31/17.",
+    "analysis_rule": "Run the documented isolated commands and compare exact pinned summary values.",
+    "result_blinding_mode": "OUTCOME_VISIBLE_FOR_EXACT_REPRODUCTION",
+    "post_result_change_policy": "Any changed expected count or claim requires a new packet/version; do not retroactively redefine success."
+  },
+  "artifact_boundary": {
+    "source_commit_or_snapshot": "cecb53975f47c94cb9efefc5946d696082f7fdf9",
+    "input_artifacts": [
+      {
+        "ref": "public://E007-clean-candidate-archive",
+        "integrity": "sha256:d5ee4c79c0a7d0099fddfffd975491e4a74a6121c1acfd9727a3445390cebbf0"
+      },
+      {
+        "ref": "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md",
+        "integrity": "git-blob:0a3d473201cd7af910cd49f80cdfb48f45e779a6"
+      }
+    ],
+    "implementation_origin": "PROJECT_SUPPLIED"
+  },
+  "execution": {
+    "environment_id": "environment://python-3.12-isolated-e007-bundle",
+    "runtime": "Python 3.12",
+    "dependency_lock_ref": "bundle://requirements.txt@cecb53975f47c94cb9efefc5946d696082f7fdf9",
+    "commands": [
+      "python -m pip install -r requirements.txt",
+      "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q",
+      "PYTHONDONTWRITEBYTECODE=1 python timing_probe.py --summary-only --check"
+    ],
+    "randomness_policy": "Deterministic finite timing grid; no stochastic replication claim is made by this packet."
+  },
+  "independence": {
+    "executor_or_owner": "external-post-download-verifier-as-recorded-in-public-manifest",
+    "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+    "project_origin_relation": "External executor reran Project Intersection supplied implementation, tests, and timing grid.",
+    "implementation_independence": "NO",
+    "data_independence": "NO",
+    "evaluator_independence": "PARTIAL",
+    "shared_lineage_disclosures": [
+      "Project-supplied source implementation",
+      "Project-supplied tests",
+      "Project-supplied benchmark/timing grid",
+      "Project-defined expected 72/31/17 result"
+    ],
+    "verification_status": "EXTERNAL_ATTESTATION_ATTACHED",
+    "independent_external_replication": false
+  },
+  "result_record": {
+    "run_status": "COMPLETED",
+    "result_class": "REPRODUCED",
+    "output_artifacts": [
+      {
+        "ref": "public://E007-clean-candidate-archive",
+        "integrity": "sha256:d5ee4c79c0a7d0099fddfffd975491e4a74a6121c1acfd9727a3445390cebbf0"
+      },
+      {
+        "ref": "bundle://timing_summary.json",
+        "integrity": "integrity-contained-within-pinned-clean-bundle-and-public-manifest"
+      }
+    ],
+    "deviations": [],
+    "negative_null_preserved": true
+  },
+  "provenance": {
+    "created_at": "2026-09-22",
+    "packet_author_or_coordinator": "Project Intersection S08 audit",
+    "source_refs": [
+      "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md",
+      "tools/build_public_e007_bundle.py"
+    ],
+    "integrity_refs": [
+      "sha256:d5ee4c79c0a7d0099fddfffd975491e4a74a6121c1acfd9727a3445390cebbf0",
+      "git-blob:0a3d473201cd7af910cd49f80cdfb48f45e779a6"
+    ]
+  },
+  "interpretation": {
+    "structurally_valid_expected": true,
+    "independent_external_replication": false,
+    "positive_support_eligible": false,
+    "reason": "This packet documents external computational reproduction of project-supplied artifacts. It is not an independent implementation/data lineage and therefore cannot activate S07 positive support."
+  }
+}
