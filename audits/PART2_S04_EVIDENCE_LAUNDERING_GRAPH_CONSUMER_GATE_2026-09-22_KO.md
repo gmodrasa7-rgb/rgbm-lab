@@ -1,7 +1,7 @@
 # PART 2 S04 Evidence Laundering / Graph Consumer Gate — 한글 원본1
 ### 2026-09-22
 
-상태: **SEMANTIC CONTRACT COMPLETE / MACHINE ENFORCEMENT HOLD**
+상태: **SEMANTIC CONTRACT COMPLETE / EXECUTABLE VALIDATOR PRESENT / REPOSITORY-WIDE ENFORCEMENT HOLD**
 
 ## 관찰
 relation graph v0.3의 PART 2 evidence node는 **59개**, typed evidence edge는 **188개**다.
@@ -63,3 +63,20 @@ raw incoming edge가 가장 많은 일부 target:
 따라서 S04의 **evidence-laundering 의미규칙은 완료**했지만, “모든 소비자가 실제로 이를 지킨다”는 주장은 **HOLD**한다.
 
 다음: `PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS`.
+
+
+## 동시 진행 커밋 검수
+스크린샷 중단 시점 이후 저장소에 `18f24af4026b6e98668650067e0141c62b4df2d6`가 추가되어, S04 규칙을 `engine/evaluation_ledger.py`의 fail-closed validator와 `tests/test_evaluation_ledger.py` 회귀 테스트에 연결한 사실을 확인했다.
+
+따라서 이전의 “executable validator 미존재” 표기는 정정한다.
+
+현재 확인 상태:
+- executable validator: **PRESENT**
+- fail-closed unknown/overlap edge-type 검사: **PRESENT**
+- raw-degree→confidence 금지 API: **PRESENT**
+- regression tests: **PRESENT**
+- `.github/workflows/research-ci.yml`: **PRESENT**, 그러나 파일 자체가 `STORAGE-ONLY MODE`이며 `workflow_dispatch` 수동 실행만 허용
+- 이 세션에서 검증된 실제 CI/test run: **NOT OBSERVED**
+- repository-wide 모든 graph consumer가 validator를 반드시 통과한다는 증명: **NOT COMPLETE**
+
+따라서 **validator 설계는 KEEP**, “저장소 전체·실행환경 전체에서 강제된다”는 주장은 **HOLD**한다.
