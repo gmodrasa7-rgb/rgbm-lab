@@ -136,13 +136,14 @@ def validate_evidence_graph_gate(
         code="evaluation_ledger.graph_shape_invalid",
     )
 
-    evidence_node_ids = {
-        node.get("id")
+    evidence_nodes_by_id = {
+        node.get("id"): node
         for node in nodes
         if isinstance(node, dict)
         and node.get("type") == "EVIDENCE_UNIT"
         and _nonempty_string(node.get("id"))
     }
+    evidence_node_ids = set(evidence_nodes_by_id)
     _gate_require(
         bool(evidence_node_ids),
         "graph contains no EVIDENCE_UNIT nodes",
@@ -209,6 +210,36 @@ def validate_evidence_graph_gate(
                     "missing": missing,
                 },
             )
+            source_node = evidence_nodes_by_id[edge["from"]]
+            _gate_require(
+                source_node.get("independent_external_replication") is True,
+                "positive-support edge requires an evidence node marked as independent external replication",
+                code="evaluation_ledger.graph_positive_source_not_independent_external",
+                context={"from": edge.get("from"), "to": edge.get("to")},
+            )
+            _gate_require(
+                source_node.get("project_claim_direct_validation") is True,
+                "positive-support edge requires an evidence node explicitly marked for direct project-claim validation",
+                code="evaluation_ledger.graph_positive_source_not_direct_validation",
+                context={"from": edge.get("from"), "to": edge.get("to")},
+            )
+            canonical_lineage = source_node.get("source_lineage_group")
+            _gate_require(
+                _nonempty_string(canonical_lineage),
+                "positive-support evidence node requires canonical source_lineage_group",
+                code="evaluation_ledger.graph_positive_source_lineage_missing",
+                context={"from": edge.get("from")},
+            )
+            _gate_require(
+                edge.get("lineage_id") == canonical_lineage,
+                "positive-support edge lineage_id must match the source node canonical lineage",
+                code="evaluation_ledger.graph_positive_lineage_mismatch",
+                context={
+                    "from": edge.get("from"),
+                    "edge_lineage_id": edge.get("lineage_id"),
+                    "canonical_lineage": canonical_lineage,
+                },
+            )
 
     observation = gate.get("current_graph_observation", {})
     if isinstance(observation, dict):
@@ -236,6 +267,9 @@ def validate_evidence_graph_gate(
         "evidence_nodes": len(evidence_node_ids),
         "typed_evidence_edges": len(evidence_edges),
         "positive_support_edges": len(positive_edges),
+        "independent_positive_support_lineages": len(
+            {edge["lineage_id"] for edge in positive_edges}
+        ),
         "edge_type_counts": dict(sorted(edge_type_counts.items())),
         "raw_degree_as_confidence": "PROHIBITED",
         "confidence_aggregation": (
@@ -279,10 +313,16 @@ def summarize_evidence_target(
     positive_types = set(gate["positive_support_edge_types"])
     informative_types = set(gate["non_positive_but_informative_edge_types"])
     prohibited_types = set(gate["prohibited_positive_aggregation_edge_types"])
+    positive_incoming = [edge for edge in incoming if edge.get("type") in positive_types]
+    independent_positive_lineages = {
+        edge["lineage_id"] for edge in positive_incoming
+    }
     return {
         "target_id": target_id,
         "raw_incoming_typed_edges": len(incoming),
-        "positive_support_edges": sum(1 for edge in incoming if edge.get("type") in positive_types),
+        "positive_support_edges": len(positive_incoming),
+        "independent_positive_support_lineages": len(independent_positive_lineages),
+        "independent_confirmation_count": len(independent_positive_lineages),
         "non_positive_informative_edges": sum(1 for edge in incoming if edge.get("type") in informative_types),
         "prohibited_positive_aggregation_edges": sum(1 for edge in incoming if edge.get("type") in prohibited_types),
         "edge_type_counts": dict(sorted(by_type.items())),
