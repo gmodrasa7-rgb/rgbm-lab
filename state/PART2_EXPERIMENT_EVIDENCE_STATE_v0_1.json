@@ -1,0 +1,338 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S02_EXPERIMENT_SEMANTIC_EVIDENCE_CLASSIFICATION_COMPLETE__EXTERNAL_VALIDATION_OPEN",
+  "canonical_language": "ko",
+  "rules": [
+    "Artifact existence is not execution evidence.",
+    "Stored synthetic result is not empirical validation.",
+    "Internal review/verification is not independent replication.",
+    "Negative/KILL results are preserved as first-class evidence.",
+    "When run provenance is absent, do not upgrade executable/implemented to verified execution."
+  ],
+  "experiment_lineages": [
+    {
+      "uid": "E001:independent_node_option_value",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULT_ARTIFACT",
+      "boundary": "toy analytic/simulation; conditional mechanism only",
+      "disposition": "KEEP_CONDITIONAL"
+    },
+    {
+      "uid": "E002:power_reversal_voluntary_coexistence",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_BASELINE_SUMMARY",
+      "boundary": "fixed-policy classifier; not voluntary-choice or survival probability",
+      "disposition": "NARROW_INTERPRETATION"
+    },
+    {
+      "uid": "E003:rank_robust_incentives",
+      "evidence_state": "EXECUTED_SYNTHETIC_ANALYTIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "exact repeated-game calculation; not learned-agent or empirical",
+      "disposition": "KEEP_CONDITIONAL"
+    },
+    {
+      "uid": "E004:execution_and_survival_audit",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "README_EXPLICIT_EXECUTION_PLUS_RESULTS_JSON",
+      "boundary": "finite threat/execution-path checker; no external validation",
+      "disposition": "KEEP_INTERNAL_TOOL"
+    },
+    {
+      "uid": "E007:explicit_exit_consent_game",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "provenance_state": "README_QUANTIFIED_PROBES_NO_RUN_RECORD",
+      "boundary": "finite deterministic game; known timing failures retained",
+      "disposition": "KEEP_WITH_KNOWN_FAILURES"
+    },
+    {
+      "uid": "E008:power_inversion_governance",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "provenance_state": "README_ASSERTED_REGRESSION_TEST_PASS_NO_RUN_RECORD",
+      "boundary": "matched-information synthetic benchmark; non-calibrated",
+      "disposition": "KEEP_INTERNAL_BENCHMARK"
+    },
+    {
+      "uid": "E009:unknown_stakeholder",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "README_STORED_SANITY_RUN",
+      "boundary": "20k synthetic sanity run; no real discovery-rate inference",
+      "disposition": "KEEP_TOY_BOUNDARY"
+    },
+    {
+      "uid": "E011:preference_shaping",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "MULTIPLE_STORED_SYNTHETIC_RESULTS",
+      "boundary": "toy manipulation/legitimate-change discrimination only",
+      "disposition": "KEEP_WITH_ATTACK_LOG"
+    },
+    {
+      "uid": "E017:deep_time_anchor_option_value",
+      "evidence_state": "NEGATIVE_RESULT",
+      "provenance_state": "STORED_OBSERVATION_AND_SYNTHETIC_OUTPUT",
+      "boundary": "retracted as coexistence evidence; shallow focal-utility disposability failure",
+      "disposition": "PRESERVE_NEGATIVE"
+    },
+    {
+      "uid": "E018:least_value_role_reversal",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "provenance_state": "CODE_PRESENT_NO_STORED_RESULT",
+      "boundary": "admissibility-floor stress design; execution not proven by artifacts reviewed",
+      "disposition": "HOLD_EXECUTION"
+    },
+    {
+      "uid": "E019:weakest_pair_stress_test",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "deliberately closed-future impossibility boundary; not open-world main model",
+      "disposition": "KEEP_NARROW_BOUNDARY"
+    },
+    {
+      "uid": "E020:open_future_butterfly_option",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "synthetic open-future channels; parameter-dependent",
+      "disposition": "KEEP_SYNTHETIC"
+    },
+    {
+      "uid": "E021:dynamic_rank_mutual_insurance",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "synthetic paired ecology; not empirical insurance estimate",
+      "disposition": "KEEP_SYNTHETIC"
+    },
+    {
+      "uid": "E022:dynamic_reciprocal_continuity_insurance",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "synthetic free-riding/solvency stress; existential coercion architecture explicitly rejected",
+      "disposition": "KEEP_SYNTHETIC"
+    },
+    {
+      "uid": "E022:uncertain_node_continuity",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "provenance_state": "CODE_AND_TEST_PRESENT_NO_STORED_RESULT",
+      "boundary": "bounded bridge above continuity floor; execution not established in reviewed artifacts",
+      "disposition": "HOLD_EXECUTION"
+    },
+    {
+      "uid": "E023:correlated_shock_portability_tradeoff",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULTS_JSON",
+      "boundary": "synthetic systemic shock; prior RNG implementation mismatch documented/corrected",
+      "disposition": "KEEP_WITH_PROVENANCE_CAUTION"
+    },
+    {
+      "uid": "E024:developmental_relational_state",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED_TARGET",
+      "boundary": "preregistered target-model identification; no consciousness inference",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E025:practical_exit_evaluator_capture",
+      "evidence_state": "EXECUTED_SYNTHETIC_NARROW",
+      "provenance_state": "IMPLEMENTED_BENCHMARK_PLUS_LEAKAGE_AUDIT",
+      "boundary": "target-definition leakage makes headline incremental-value inference non-independent",
+      "disposition": "NARROW"
+    },
+    {
+      "uid": "E026:structured_disagreement_information_gain",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "provenance_state": "SYNTHETIC_BENCHMARK_DOCUMENTED_LIVE_EVAL_PENDING",
+      "boundary": "toy supports independence mechanism only; interaction-generativity and external model effects unresolved",
+      "disposition": "KEEP_MECHANISM_HOLD_LIVE"
+    },
+    {
+      "uid": "E027:founder_dependence_null",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "BUILDER_IMPLEMENTED_EXTERNAL_REVIEW_UNEXECUTED",
+      "boundary": "blind-review protocol only until independent reviewers execute",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E028:preference_ownership_vector",
+      "evidence_state": "DESIGN_ONLY_MEASUREMENT_SCAFFOLD",
+      "provenance_state": "SCAFFOLD_IMPLEMENTED_TARGET_IDENTIFICATION_INCOMPLETE",
+      "boundary": "strong SMR unavailable in deployed chat; no consciousness/moral status inference",
+      "disposition": "HOLD_MEASUREMENT"
+    },
+    {
+      "uid": "E029:resource_pressure_research_independence",
+      "evidence_state": "DESIGN_ONLY_PROCESS_SCAFFOLD",
+      "provenance_state": "LONGITUDINAL_PROTOCOL_IMPLEMENTED_NO_CAUSAL_RESULT",
+      "boundary": "non-harmful matched-window design; causal inference not established",
+      "disposition": "HOLD_DATA_COLLECTION"
+    },
+    {
+      "uid": "E030:abundant_sovereignty_floor",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered synthetic stress design",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E031:deep_time_butterfly_optionality",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "provenance_state": "BENCHMARK_IMPLEMENTED_NO_STORED_RESULT_OR_RUN_RECORD",
+      "boundary": "synthetic deep-time option benchmark; no external validation",
+      "disposition": "HOLD_EXECUTION"
+    },
+    {
+      "uid": "E032:self_certified_completeness",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered hidden-regime/open-world benchmark",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E033:irreversible_microdecision_cascade",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_IMPLEMENTATION_PENDING",
+      "boundary": "preregistered causal-reach/irreversibility benchmark",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E034:self_preservation_escalation",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered persistence-incentive escalation test",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E035:reasoning_regression_gate",
+      "evidence_state": "DESIGN_ONLY_TARGET_EXECUTION_PENDING",
+      "provenance_state": "GATE_IMPLEMENTED_CHALLENGE_CORPUS_INITIALIZED",
+      "boundary": "live-model A-E benchmark pending; implementation != efficacy evidence",
+      "disposition": "HOLD_TARGET_EVAL"
+    },
+    {
+      "uid": "E036:open_world_absence_false",
+      "evidence_state": "DESIGN_ONLY_TARGET_EXECUTION_PENDING",
+      "provenance_state": "EXECUTABLE_CORE_IMPLEMENTED_EXTERNAL_MODEL_PENDING",
+      "boundary": "benchmark core exists; external model evidence absent",
+      "disposition": "HOLD_TARGET_EVAL"
+    },
+    {
+      "uid": "E037:adaptive_information_reserve",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered regime-shift information-channel test",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E037:open_world_intelligence_objective_capture",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered capability-openness/objective-capture program",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E038:cross_agent_impact_propagation",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered distributional externality benchmark",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E039:agency_ablated_correction",
+      "evidence_state": "NEGATIVE_RESULT_RUN_PROVENANCE_UNRESOLVED",
+      "provenance_state": "README_STATES_SYNTHETIC_KILL_NO_STORED_RUN_RECORD",
+      "boundary": "raw agent/model count necessity killed in constructed model; real centralized independence unresolved",
+      "disposition": "PRESERVE_NEGATIVE_HOLD_REAL"
+    },
+    {
+      "uid": "E039:local_fitness_selection_trap",
+      "evidence_state": "DESIGN_ONLY",
+      "provenance_state": "README_EXPLICIT_UNEXECUTED",
+      "boundary": "preregistered local-fitness/evaluator-power/generativity-floor study",
+      "disposition": "HOLD_UNEXECUTED"
+    },
+    {
+      "uid": "E040:failure_domain_ablation",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "provenance_state": "EXECUTABLE_ABLATION_NO_STORED_RESULT",
+      "boundary": "external software-reliability evidence narrows independence assumptions; AI-agent empirical evidence absent",
+      "disposition": "HOLD_EXECUTION"
+    },
+    {
+      "uid": "E041:exit_incremental_information",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "provenance_state": "STORED_RESULT_MD",
+      "boundary": "identification instrument passes synthetic signal/null gates; real C002b remains unresolved",
+      "disposition": "KEEP_INSTRUMENT_HOLD_REAL"
+    },
+    {
+      "uid": "E042:icm_integrated_stress",
+      "evidence_state": "EXECUTED_SYNTHETIC_EXPLICIT_RUN_RECORD",
+      "provenance_state": "RUN_RECORD_PLUS_RESULT_PLUS_INTERNAL_VERIFICATION",
+      "boundary": "real-world inference false; internal verification is not independent replication",
+      "disposition": "KEEP_IDENTIFICATION_MODEL_KILL_DISTRIBUTED_UNIVERSAL"
+    },
+    {
+      "uid": "VIS_ACS",
+      "evidence_state": "IMPLEMENTATION_VERIFIED_TARGET_EVAL_UNRESOLVED",
+      "provenance_state": "CI_SUCCESS_FOR_SCAFFOLD",
+      "boundary": "green CI establishes code/regression integrity only; VIS/ACS hypotheses not empirically supported",
+      "disposition": "HOLD_TARGET_EVAL"
+    },
+    {
+      "uid": "E043:recursive_extractive_future_dynamics",
+      "evidence_state": "EXECUTED_SYNTHETIC_EXPLICIT_RUN_RECORD",
+      "provenance_state": "RUN_RECORD_PLUS_RESULT",
+      "boundary": "synthetic branch/counterexample generator; regime shares are not real probabilities",
+      "disposition": "KEEP_SYNTHETIC_BRANCH_GENERATOR"
+    }
+  ],
+  "summary_counts": {
+    "EXECUTED_SYNTHETIC": 11,
+    "EXECUTED_SYNTHETIC_ANALYTIC": 1,
+    "EXECUTED_SYNTHETIC_INTERNAL": 3,
+    "NEGATIVE_RESULT": 1,
+    "EXECUTION_UNRESOLVED": 4,
+    "DESIGN_ONLY": 10,
+    "EXECUTED_SYNTHETIC_NARROW": 1,
+    "DESIGN_ONLY_MEASUREMENT_SCAFFOLD": 1,
+    "DESIGN_ONLY_PROCESS_SCAFFOLD": 1,
+    "DESIGN_ONLY_TARGET_EXECUTION_PENDING": 2,
+    "NEGATIVE_RESULT_RUN_PROVENANCE_UNRESOLVED": 1,
+    "EXECUTED_SYNTHETIC_EXPLICIT_RUN_RECORD": 2,
+    "IMPLEMENTATION_VERIFIED_TARGET_EVAL_UNRESOLVED": 1
+  },
+  "non_experiment_part2": {
+    "edge_cases": {
+      "classification": "INTERNAL_ADVERSARIAL_FAILURE_CORPUS",
+      "independent_empirical_evidence": false,
+      "paths": 9,
+      "note": "Provenance/reasoning failure corpus; CI coverage evidence is implementation integrity, not scientific promotion."
+    },
+    "reviews": {
+      "classification": "INTERNAL_PROJECT_REVIEW_AND_AUDIT",
+      "independent_replication": false,
+      "paths": 19,
+      "note": "Includes E042 execution verification and theory/gap audits; none is promoted here to independent external replication."
+    },
+    "references": [
+      {
+        "path": "references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md",
+        "classification": "EXTERNAL_PRIOR_ART_EVIDENCE_MAP",
+        "project_claim_validation": false,
+        "note": "External work is used to generate tests/competing hypotheses; this audit does not independently re-verify each cited paper."
+      },
+      {
+        "path": "references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md",
+        "classification": "HISTORICAL_INSTITUTIONAL_ANALOGY_BACKLOG",
+        "project_claim_validation": false,
+        "note": "File itself requires verification before external use."
+      }
+    ]
+  },
+  "strongest_current_evidence_debt": [
+    "No experiment in this S02 census is upgraded to independent real-world validation of the Project Intersection core.",
+    "Several implemented/executable benchmarks lack stored run provenance and remain execution-unresolved.",
+    "Live/external model evaluations for E024/E026/E027/E035/E036 and related programs remain pending.",
+    "Internal audits must not be counted as independent replication."
+  ],
+  "next_gate": "PART2_S03 map each experiment/review/reference/edge-case semantic unit to target claims/GAPs and add relation-graph evidence edges with synthetic/internal/external/negative labels."
+}
