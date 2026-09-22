@@ -20,7 +20,7 @@
 
 
 1. `README_KO.md`
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
 3. 이 파일 `RESEARCH_MAP_KO.md`
 
 한국어가 원본1이다. 영어는 원본2다. 접미사 없는 오래된 prose는 별도 승격 근거가 없으면 정본으로 취급하지 않는다.
@@ -41,7 +41,7 @@ R0~R5의 검증 작업은 사라지는 것이 아니라, discovery-first gate �
 ### R0 — 주 목적·불변조건
 연구 전체가 무엇을 위해 존재하는지 정의한다.
 
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
 - `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md` — 생성위험·보상비대칭·포획·권력피드백의 착취적 국소수렴 후보
 - `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md` — 착취잉여가 금융·제도·정보·강제·연산 자산으로 전환되어 다음 착취능력을 키우는 상위 피드백
