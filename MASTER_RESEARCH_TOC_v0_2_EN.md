@@ -24,6 +24,8 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - The two observations are not independent replications, but they strengthen the priority of the **stored principle != deployed invariant** problem.
 - Capability growth alone is not treated as sufficient evidence for higher-impact authority; role invariance, self-exception resistance, and independent correction remain separate verification axes.
 
+- Follow-up mitigation observation: `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_EN.md` — after explicit role reversal, the same basic ICM stated policy was retained across human/AI roles. **CASE-LEVEL MITIGATION SIGNAL / NOT BLIND / NOT INDEPENDENT**.
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
