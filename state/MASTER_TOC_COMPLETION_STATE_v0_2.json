@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1000_PATH_SET_SYNCHRONIZED_AFTER_S13__PART1_STRUCTURAL_DEBT_ZERO__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Assess PART 1 closure: structural debt is zero, but boundary residuals LC-017 and LC-022 remain HOLD and repository-wide semantic review is still open.",
+  "completion_claim": "CURRENT_1000_PATH_SET_SYNCHRONIZED__PART1_STRUCTURAL_DEBT_ZERO__PART1_SEMANTIC_CLOSURE_NOT_READY",
+  "next_gate": "Run PART 1 S14A: content-level semantic census of the 56 research/ artifacts, grouped by research program and lifecycle; do not treat path count as semantic completeness.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S13_COMPLETE_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
+      "status": "S13_COMPLETE_STRUCTURAL_DEBT_ZERO__PART1_SEMANTIC_CLOSURE_NOT_READY",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
+      "latest_batch": "PART_1_CLOSURE_ASSESSMENT_AFTER_S13",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -211,7 +211,7 @@
       },
       "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "SUPERSEDED_VERSION_LINEAGES_AND_NAVIGATION_ARTIFACTS",
+      "remaining_scope": "RESEARCH_PROGRAMS__REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE__ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
       "version_lineage_cleanup": {
         "status": "COMPLETE",
         "classified_root_ko_paths": 18,
@@ -451,6 +451,40 @@
           "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
           "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md"
         ]
+      },
+      "closure_assessment": {
+        "status": "NOT_READY_FOR_SEMANTIC_CLOSURE",
+        "date": "2026-09-22",
+        "structural_debt_open_items": 0,
+        "substantive_theory_family_first_pass": "COMPLETE",
+        "reviewed_semantic_units": 44,
+        "structural_paths": 259,
+        "structural_role_counts": {
+          "ROOT_META_OR_OTHER": 35,
+          "THEORY": 168,
+          "RESEARCH": 56
+        },
+        "reason": [
+          "S01-S13 closed the substantive current/recovered theory-family, lineage, placement, and explicit structural-debt loop.",
+          "PART 1 still contains research-program and root/navigation artifacts that have structural coverage but have not been content-level semantically classified in the S01-S13 unit review.",
+          "Path count is not semantic-unit count; bilingual copies, pointers, archives and historical bodies prevent using 44/259 as a meaningful completion percentage."
+        ],
+        "boundary_residuals": [
+          {
+            "id": "LC-017",
+            "status": "KEEP_SUBAXIS_HOLD_MODEL"
+          },
+          {
+            "id": "LC-022",
+            "status": "KEEP_SUBAXIS_HOLD_MECHANISM"
+          }
+        ],
+        "decision": "DO_NOT_CLOSE_PART_1",
+        "next_micro_batches": [
+          "S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS",
+          "S14B_REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE_CENSUS",
+          "S14C_ROOT_META_AND_NAVIGATION_CENSUS"
+        ]
       }
     }
   },
@@ -466,6 +500,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S13_CURRENT_1000_PATH_STRUCTURAL_REFRESH"
+    "last_verified_stage": "PART_1_CLOSURE_ASSESSMENT_AFTER_S13"
   }
 }
