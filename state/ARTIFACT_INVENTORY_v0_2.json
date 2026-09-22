@@ -2,12 +2,12 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
-  "path_snapshot_note": "991-path content-metadata anchor refreshed after S10. This captures current non-state file SHAs/sizes; the following self-referential state write may change only the three state-file SHAs without changing the covered path set.",
+  "path_snapshot_tree_sha": "5cb084d2eb450745501c80048192c1f9db7f13e4",
+  "path_snapshot_note": "996-path structural/content anchor refreshed after S11 EISC lineage separation. Self-referential state writes can change state-file SHAs after this anchor without changing the covered path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 991,
+    "blobs": 996,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
@@ -27,20 +27,20 @@
       "runtime": 23,
       "state": 40,
       "tests": 42,
-      "theory": 163,
+      "theory": 168,
       "tools": 6
     },
     "by_shard": {
-      "1": 254,
+      "1": 259,
       "2": 234,
       "3": 234,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 471,
-      "EN": 259,
-      "KO": 261
+      "UNSUFFIXED": 472,
+      "EN": 261,
+      "KO": 263
     }
   },
   "warnings": [
@@ -10426,8 +10426,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "d33f85c970bcb7a4ecf8c3be3d7668c4c8ef08bb",
-      "size": 496919,
+      "sha": "88253a8c3211f2348ccf919d011e65158a760211",
+      "size": 497355,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10720,8 +10720,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "5ae5da17e7c78cdb357674f2965a180d26745b74",
-      "size": 14273,
+      "sha": "4401a6762db5271cc86c6e3195a4fccad761f77b",
+      "size": 14880,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10888,8 +10888,8 @@
     },
     {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
-      "sha": "6f614f470a23cc394ab226ed10b6ba5eb96c8cae",
-      "size": 81077,
+      "sha": "50c6c422700f7396d64035b0a5ed7d795ff7a1ac",
+      "size": 81547,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10916,8 +10916,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "3456ce2f3143f8bf9b713d2b18fd1f991cd10b7d",
-      "size": 133908,
+      "sha": "4bbdae3bc4992338cb50c3f329dc32b2d47931c3",
+      "size": 135533,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10944,8 +10944,8 @@
     },
     {
       "path": "state/THEORY_VERSION_REGISTRY_v0_1.json",
-      "sha": "d95adffde2243b481d7e84e306906a1a39613363",
-      "size": 11804,
+      "sha": "9d2d4f6e23ae107b44ca4ac32cee080ed64ff010",
+      "size": 13199,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11769,6 +11769,48 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+      "size": 3311,
+      "top_level": "theory",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "THEORY",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 1,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "sha": "927e94ba48655a48f4b0391a4e1eb76ed6360e70",
+      "size": 3397,
+      "top_level": "theory",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "THEORY",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 1,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+      "size": 3311,
+      "top_level": "theory",
+      "extension": ".md",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "THEORY",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 1,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
       "sha": "032280ec1026c3decb3025a6fe9227487a83ad80",
       "size": 358,
@@ -12385,9 +12427,37 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+      "sha": "665176f3304ce1dc300d789112d7416ba1decf36",
+      "size": 3515,
+      "top_level": "theory",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "THEORY",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 1,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
+      "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+      "sha": "ef1006b426de5d88dd6da2a807e77640f94ee342",
+      "size": 3560,
+      "top_level": "theory",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "THEORY",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 1,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED"
+    },
+    {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
-      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
-      "size": 3311,
+      "sha": "c853c768954b50e0960bccec5b8bbcf8d68d14f6",
+      "size": 539,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
@@ -12400,8 +12470,8 @@
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-      "sha": "927e94ba48655a48f4b0391a4e1eb76ed6360e70",
-      "size": 3397,
+      "sha": "b6f50bee8fbdf8a16e68e3581f7e39f4ff528517",
+      "size": 545,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
@@ -12414,8 +12484,8 @@
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
-      "size": 3311,
+      "sha": "b862199eb1c20feef7d0dc6bd270a7dec0d93d42",
+      "size": 412,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
@@ -12960,8 +13030,8 @@
     },
     {
       "path": "theory/INDEX_EN.md",
-      "sha": "da74c830ed0a215d498e0b4e502ee08fab4727ea",
-      "size": 7632,
+      "sha": "00fe86cf0183aeeb02a0f1b0deedd3745b0f3a50",
+      "size": 7961,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
@@ -12974,8 +13044,8 @@
     },
     {
       "path": "theory/INDEX_KO.md",
-      "sha": "ec888669e5c7a81f2c353cbbd2392f31e3621a79",
-      "size": 8428,
+      "sha": "c61b485ee68eb33e427ae49fc8aa842c1a5d07a2",
+      "size": 8731,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
@@ -13925,7 +13995,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
+  "path_snapshot_commit_sha": "a7f195b2f06a66637cd84c357510e1af11802da9",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -13961,5 +14031,26 @@
     "anchor_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
     "blob_paths": 991,
     "reason": "S10 changed method, legacy, index, and state contents without changing paths; refresh prevents stale non-state blob metadata."
+  },
+  "s11_structural_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "a7f195b2f06a66637cd84c357510e1af11802da9",
+    "anchor_tree_sha": "5cb084d2eb450745501c80048192c1f9db7f13e4",
+    "blob_paths": 996,
+    "shard_counts": {
+      "1": 259,
+      "2": 234,
+      "3": 234,
+      "4": 117,
+      "5": 152
+    },
+    "new_paths_since_991": [
+      "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+      "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+      "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md"
+    ]
   }
 }

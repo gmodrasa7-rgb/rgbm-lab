@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
-    "path_snapshot_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
-    "blobs": 991,
+    "path_snapshot_tree_sha": "5cb084d2eb450745501c80048192c1f9db7f13e4",
+    "path_snapshot_commit_sha": "a7f195b2f06a66637cd84c357510e1af11802da9",
+    "blobs": 996,
     "shard_counts": {
-      "1": 254,
+      "1": 259,
       "2": 234,
       "3": 234,
       "4": 117,
       "5": 152
     },
-    "note": "S10 post-refresh anchor captures current non-state content metadata for the unchanged 991-path set. The state-write commit itself may alter only self-referential state-file SHAs.",
+    "note": "S11 refreshed the structural/content anchor after EISC lineage separation; later state-only writes may alter state-file SHAs without changing the covered path set.",
     "observed_current_blob_paths": 996,
-    "snapshot_refresh_required": true,
-    "observation_note": "S11 added two current EISC entrypoints and three recovered archive bodies while preserving three legacy recovered pointer paths; structural anchor remains 991 until refresh."
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at 996 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_ANCHOR_991__CURRENT_MAIN_OBSERVED_996_AFTER_S11_EISC_LINEAGE_SEPARATION__SNAPSHOT_REFRESH_REQUIRED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Refresh structural inventory to the current 996-path tree, synchronize Part 1/master TOC, then run PART 1 S12 Resource Constitution residual coverage audit.",
+  "completion_claim": "CURRENT_996_PATH_SET_SYNCHRONIZED_AFTER_S11_EISC_LINEAGE_SEPARATION__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Run PART 1 S12 Resource Constitution residual coverage audit; re-promote only unmatched falsifiable residuals.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -369,6 +369,24 @@
         },
         "evidence_change": "NONE",
         "semantic_units_added": 0
+      },
+      "s11_structural_refresh": {
+        "status": "COMPLETE",
+        "blob_paths": 996,
+        "shard_counts": {
+          "1": 259,
+          "2": 234,
+          "3": 234,
+          "4": 117,
+          "5": 152
+        },
+        "new_paths": [
+          "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+          "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+          "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+          "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+          "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md"
+        ]
       }
     }
   },
@@ -384,6 +402,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S11_EISC_LINEAGE_SEPARATION"
+    "last_verified_stage": "PART_1_S11_CURRENT_996_PATH_STRUCTURAL_REFRESH"
   }
 }
