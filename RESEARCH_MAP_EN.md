@@ -13,7 +13,7 @@ Purpose: give humans and AI one ordered path from purpose to definitions, falsif
 
 
 1. `README_EN.md`
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
 3. this file `RESEARCH_MAP_EN.md`
 
 Korean is Original 1. English is Original 2. Unsuffixed historical prose is not canonical unless explicitly promoted.
@@ -31,7 +31,7 @@ Current priority is to complete whole-repository structure, semantic-unit extrac
 
 
 ### R0 — Final purpose and invariants
-- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
+- `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
 - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
 - `theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md` — ELC/GSC candidate linking generative risk, capture, and power feedback
 - `theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md` — RECA upstream feedback converting captured surplus into stronger future capture capacity
