@@ -364,3 +364,18 @@ Status: **COMPLETE / unified-canon restoration KILL / provenance preserved**
 Canonical audit: `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md`.
 
 Next gate: **S13 root superseded-lineage debt re-audit**.
+
+
+## PART 1 final closure status
+
+Status: **FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE**
+
+- root/meta/navigation: 35/35
+- theory: 168/168
+- research: 65/65
+- total: **268/268 role-classified**
+- explicit structural debt: 0
+- LC-017/LC-022 and GAP/HOLD items remain open research questions rather than classification debt.
+- closure audit: `audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md`
+
+Next: **PART 2 — evidence-lifecycle review across experiments / edge_cases / reviews / references**.

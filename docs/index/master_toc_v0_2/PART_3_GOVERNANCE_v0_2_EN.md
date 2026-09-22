@@ -6,9 +6,9 @@ Status: **ACTIVE STRUCTURAL COVERAGE SHARD / SEMANTIC REVIEW IN PROGRESS / NOT S
 This is one of five shards used to prevent overload in the master TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `governance`, `audits`, `state`
-- Current paths: **241**
+- Current paths: **249**
 - [R] directly referenced by v0.1: **58**
-- [U] not directly referenced by v0.1: **183**
+- [U] not directly referenced by v0.1: **191**
 - New core state artifact: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — partial PART 1 semantic graph. Current state: 50 nodes / 75 relations, 2 boundary residuals (LC-017, LC-022), and 55 active reviewed edges.
 
 Important: **[U] does not mean semantic omission or error.** It means only that the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
@@ -45,8 +45,14 @@ Important: **[U] does not mean semantic omission or error.** It means only that 
 [U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
 [R] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md`
+[U] `audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md`
+[U] `audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_KO.md`
 [U] `audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md`
 [U] `audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md`
+[U] `audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_EN.md`
+[U] `audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_KO.md`
+[U] `audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_EN.md`
+[U] `audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_KO.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md`
 [U] `audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md`
@@ -257,9 +263,11 @@ Important: **[U] does not mean semantic omission or error.** It means only that 
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_2.json`
+[U] `state/ROOT_META_NAVIGATION_CENSUS_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_1.json`
 [U] `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 [R] `state/TERM_REGISTRY_UFER_UCP_v0_1.json`
+[U] `state/THEORY_PATH_LIFECYCLE_CENSUS_v0_1.json`
 [R] `state/THEORY_VERSION_REGISTRY_v0_1.json`
 [R] `state/UNKNOWN_PARADOX_CLAIMS_v0_1.json`
 
