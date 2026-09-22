@@ -1,4 +1,6 @@
 # Project Intersection Final Purpose and Invariants 0–7 v0.9
+
+> **SUPERSEDED VERSION NOTICE** — Current canon is `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`. v0.9 is preserved as provenance because OCP-specific demographic and matching designs had leaked into the top-level invariant layer.
 ### 2026-09-21
 
 ## Final purpose
