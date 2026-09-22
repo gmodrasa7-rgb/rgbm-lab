@@ -21,6 +21,7 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
         "schema": "project-intersection-replication-packet/v1",
         "packet_id": "rp-test-001",
         "packet_mode": mode,
+        "packet_phase": "PRE_REGISTERED",
         "claim": {
             "claim_id": "claim:test",
             "claim_version": "v1",
@@ -40,6 +41,8 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
                 else "BLIND_TO_ORIGINAL_OUTCOME"
             ),
             "post_result_change_policy": "create a new packet/version",
+            "record_status": "PROSPECTIVE_PINNED",
+            "integrity_ref": "sha256:precommitment-v1",
         },
         "artifact_boundary": {
             "source_commit_or_snapshot": "commit://abc123",
@@ -84,6 +87,7 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             "output_artifacts": [],
             "deviations": [],
             "negative_null_preserved": True,
+            "precommitment_integrity_ref": "sha256:precommitment-v1",
         },
         "provenance": {
             "created_at": "2026-09-22T00:00:00Z",
@@ -97,6 +101,7 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
 
 def _complete_supported(packet):
     packet = deepcopy(packet)
+    packet["packet_phase"] = "RESULT_RECORDED"
     packet["result_record"].update(
         {
             "run_status": "COMPLETED",
@@ -162,6 +167,7 @@ def test_attested_supported_result_is_only_routed_to_separate_s06_s07_review():
 )
 def test_nonpositive_completed_results_are_valid_and_preserved(result_class):
     packet = _packet("INDEPENDENT_EMPIRICAL_REPLICATION")
+    packet["packet_phase"] = "RESULT_RECORDED"
     packet["result_record"].update(
         {
             "run_status": "COMPLETED",
@@ -186,6 +192,7 @@ def test_claim_and_analysis_must_be_frozen_before_result_interpretation():
 
 def test_completed_run_requires_integrity_pinned_output():
     packet = _packet("INDEPENDENT_SYNTHETIC_REPLICATION")
+    packet["packet_phase"] = "RESULT_RECORDED"
     packet["result_record"].update(
         {
             "run_status": "COMPLETED",
@@ -201,4 +208,37 @@ def test_negative_null_preservation_is_mandatory():
     packet = _packet("INDEPENDENT_SYNTHETIC_REPLICATION")
     packet["result_record"]["negative_null_preserved"] = False
     with pytest.raises(ReplicationPacketError, match="must be preserved"):
+        validate_replication_packet(packet)
+
+
+def test_legacy_reconstructed_packet_cannot_be_positive_candidate():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["precommitment"]["record_status"] = "LEGACY_RECONSTRUCTED"
+    packet["precommitment"]["integrity_ref"] = "UNAVAILABLE_LEGACY"
+    packet["result_record"]["precommitment_integrity_ref"] = "UNAVAILABLE_LEGACY"
+    packet["independence"]["verification_status"] = "EXTERNAL_ATTESTATION_ATTACHED"
+    summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_result_record_must_preserve_prospective_precommitment_integrity():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["result_record"]["precommitment_integrity_ref"] = "sha256:tampered"
+    with pytest.raises(ReplicationPacketError, match="preserve the exact prospective precommitment"):
+        validate_replication_packet(packet)
+
+
+def test_preregistered_packet_cannot_contain_completed_result():
+    packet = _packet("INDEPENDENT_SYNTHETIC_REPLICATION")
+    packet["result_record"].update(
+        {
+            "run_status": "COMPLETED",
+            "result_class": "SUPPORTED_WITHIN_SCOPE",
+            "output_artifacts": [
+                {"ref": "artifact://result", "integrity": "sha256:result"}
+            ],
+        }
+    )
+    with pytest.raises(ReplicationPacketError, match="PRE_REGISTERED packet must remain NOT_RUN"):
         validate_replication_packet(packet)
