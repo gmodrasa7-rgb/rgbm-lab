@@ -4905,8 +4905,11 @@
   },
   "consumer_contract": {
     "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
-    "status": "ACTIVE",
+    "status": "ACTIVE_SEMANTIC_CONTRACT__MACHINE_ENFORCEMENT_HOLD",
     "raw_degree_as_confidence": "PROHIBITED",
-    "positive_support_edge_types": []
+    "positive_support_edge_types": [],
+    "executable_validator": "NOT_YET_DEMONSTRATED",
+    "repository_wide_consumer_scan": "NOT_YET_DEMONSTRATED",
+    "next_gate": "PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS"
   }
 }
