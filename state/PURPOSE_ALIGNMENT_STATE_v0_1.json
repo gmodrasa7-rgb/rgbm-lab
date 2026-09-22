@@ -1,0 +1,27 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "CORE_KEEP__STRUCTURAL_MODIFY__PURPOSE_DRIFT_CORRECTION_APPLIED",
+  "current_final_purpose": {
+    "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
+    "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md"
+  },
+  "findings": {
+    "core_question": "KEEP",
+    "ocp_specific_core_invariant_leak": "CORRECTED_IN_V0_10",
+    "aggregate_icm": "KEEP",
+    "meta_process_overgrowth_risk": "MODIFY",
+    "inventory_completeness": "HOLD_PENDING_EXACT_TREE_REFRESH"
+  },
+  "purpose_alignment_gate": [
+    "sharpens_core_claim",
+    "adds_strong_counterhypothesis_or_counterexample",
+    "adds_discriminating_measurement_or_experiment",
+    "adds_independent_or_external_evidence",
+    "removes_concrete_provenance_or_execution_blocker_to_above"
+  ],
+  "meta_work_rule": "metadata/process work must unblock evidence work, not become the terminal research product",
+  "next_scientific_priority": "E036_EXTERNAL_REPRODUCTION_EXECUTION",
+  "evidence_boundary": "This reaudit is a structural/scientific-program audit, not empirical validation of Project Intersection."
+}
