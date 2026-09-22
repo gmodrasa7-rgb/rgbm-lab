@@ -57,6 +57,26 @@
 - external prior art → test/경쟁가설 생성: **KEEP**
 - 현재 독립 외부 재현 주장: **FALSE_SUPPORTED**
 
+## 구현 감사 보강
+
+S06 재검수에서 의미규칙과 미래 consumer 사이의 잠재 불일치를 발견했다.
+
+기존 구현은 현재 positive-support edge가 0개라 즉시 오염을 만들지는 않았지만, 향후 positive-support type이 활성화될 경우 같은 lineage에서 나온 여러 positive edge가 raw edge 수로 노출될 수 있었고, edge의 `lineage_id`가 source evidence node의 외부독립성 상태와 직접 결박되지 않았다.
+
+수정:
+- positive-support source node는 `independent_external_replication=true`이어야 한다.
+- source node는 `project_claim_direct_validation=true`이어야 한다.
+- edge `lineage_id`는 source node의 `source_lineage_group`과 정확히 일치해야 한다.
+- 독립확인 수는 positive edge 수가 아니라 **서로 다른 검증 lineage 수**로 별도 계산한다.
+- S07에서 추가된 support-scope/protocol/executor 필수 메타데이터와 회귀 테스트를 다시 정합화했다.
+
+현재 실행증거 경계:
+- 코드/회귀테스트 저장: **TRUE_SUPPORTED**
+- 실제 pytest/CI PASS 관측: **UNRESOLVED**
+- 외부 기관·데이터·평가자의 실제 인과적 독립성: **OUTSIDE_REPOSITORY_METADATA_SUPPORT**
+
+따라서 저장소 메타데이터는 독립성 선언을 강제할 수 있지만, 현실 독립성 자체를 증명하는 대체물이 아니다.
+
 ## 다음 관문
 
 **PART 2 S07 — External Validation Frontier & Minimum Replication Protocol**
