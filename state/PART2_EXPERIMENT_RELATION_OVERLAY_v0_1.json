@@ -1,0 +1,715 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S03A_EXPERIMENT_RELATION_OVERLAY_COMPLETE__STAGED_NOT_MERGED",
+  "canonical_language": "ko",
+  "source_evidence_state": "state/PART2_EXPERIMENT_EVIDENCE_STATE_v0_1.json",
+  "target_relation_graph": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+  "merge_policy": "STAGE_FIRST_VALIDATE_THEN_MERGE",
+  "interpretation_rules": [
+    "A relation overlay records what an experiment targets; it is not proof that the target theory is true.",
+    "NEGATIVE and NARROW results must never be converted into positive SUPPORT edges.",
+    "UNRESOLVED execution stays unresolved even if code exists.",
+    "Claim IDs are included only where lineage association is sufficiently explicit.",
+    "GAP links are research-routing links, not proof that a GAP is independent or true."
+  ],
+  "validation": {
+    "experiment_lineages_expected": 39,
+    "experiment_lineages_mapped": 39,
+    "missing_uids": [],
+    "extra_uids": [],
+    "dangling_semantic_node_targets": [],
+    "pass": true
+  },
+  "lineages": [
+    {
+      "uid": "E001:independent_node_option_value",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_CONDITIONAL",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U03",
+        "P1S01-U07",
+        "P1S04-U04"
+      ],
+      "claims": [
+        "C001"
+      ],
+      "gaps": [],
+      "effect": "TESTS_CONDITIONAL_MECHANISM",
+      "note": "Tests non-redundant independent information option value; reversal blocks universal-preservation inference."
+    },
+    {
+      "uid": "E002:power_reversal_voluntary_coexistence",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "NARROW_INTERPRETATION",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U02",
+        "P1S01-U11"
+      ],
+      "claims": [
+        "C002a",
+        "C002b"
+      ],
+      "gaps": [
+        "X"
+      ],
+      "effect": "NARROWS_AND_STRESS_TESTS",
+      "note": "Classifier-style synthetic baseline; corrected not to mean voluntary choice or survival probability."
+    },
+    {
+      "uid": "E003:rank_robust_incentives",
+      "evidence_state": "EXECUTED_SYNTHETIC_ANALYTIC",
+      "disposition": "KEEP_CONDITIONAL",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U02",
+        "P1S01-U11",
+        "P1S03-U06"
+      ],
+      "claims": [
+        "C006"
+      ],
+      "gaps": [
+        "X",
+        "Y"
+      ],
+      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY",
+      "note": "Exact repeated-game calculation; separates rank symmetry from participation/deviation incentives."
+    },
+    {
+      "uid": "E004:execution_and_survival_audit",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_INTERNAL_TOOL",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U02",
+        "P1S04-U03"
+      ],
+      "claims": [],
+      "gaps": [
+        "V"
+      ],
+      "effect": "INTERNAL_FAILURE_DETECTION_TOOL",
+      "note": "Checks finite execution/survival/continuity gates; not external validation."
+    },
+    {
+      "uid": "E007:explicit_exit_consent_game",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "disposition": "KEEP_WITH_KNOWN_FAILURES",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U02",
+        "P1S01-U04",
+        "P1S01-U11"
+      ],
+      "claims": [
+        "C002a",
+        "C002b"
+      ],
+      "gaps": [
+        "B",
+        "X",
+        "Y"
+      ],
+      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING",
+      "note": "Finite-horizon game; known timing attacks retained."
+    },
+    {
+      "uid": "E008:power_inversion_governance",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "disposition": "KEEP_INTERNAL_BENCHMARK",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U11",
+        "P1S01-U02",
+        "P1S04-U02"
+      ],
+      "claims": [
+        "C015"
+      ],
+      "gaps": [
+        "R"
+      ],
+      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK",
+      "note": "Matched-information synthetic benchmark; implementation integrity is not external support."
+    },
+    {
+      "uid": "E009:unknown_stakeholder",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_TOY_BOUNDARY",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S04-U02",
+        "P1S01-U05"
+      ],
+      "claims": [],
+      "gaps": [
+        "H",
+        "V"
+      ],
+      "effect": "ATTACKS_DECLARED_STAKEHOLDER_CLOSURE",
+      "note": "Toy model where listed-party consent can miss latent affected parties."
+    },
+    {
+      "uid": "E011:preference_shaping",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_WITH_ATTACK_LOG",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S04-U01",
+        "P1S01-U04"
+      ],
+      "claims": [],
+      "gaps": [
+        "B",
+        "G"
+      ],
+      "effect": "STRESS_TESTS_PREFERENCE_SOVEREIGNTY",
+      "note": "Synthetic preference-shaping attack; source-lineage correlation narrows nominal independence."
+    },
+    {
+      "uid": "E017:deep_time_anchor_option_value",
+      "evidence_state": "NEGATIVE_RESULT",
+      "disposition": "PRESERVE_NEGATIVE",
+      "evidence_class": "NEGATIVE",
+      "nodes": [
+        "P1S05-U01",
+        "P1S03-U05B",
+        "P1S04-U04"
+      ],
+      "claims": [
+        "C003"
+      ],
+      "gaps": [
+        "W"
+      ],
+      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST",
+      "note": "Retracted as coexistence evidence; exposes utility-conditioned disposability."
+    },
+    {
+      "uid": "E018:least_value_role_reversal",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "disposition": "HOLD_EXECUTION",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U08",
+        "P1S01-U13",
+        "P1S05-U01"
+      ],
+      "claims": [],
+      "gaps": [
+        "V"
+      ],
+      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY",
+      "note": "Admissibility under least-value role; execution unresolved."
+    },
+    {
+      "uid": "E019:weakest_pair_stress_test",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_NARROW_BOUNDARY",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U13",
+        "P1S01-U08"
+      ],
+      "claims": [],
+      "gaps": [
+        "W"
+      ],
+      "effect": "CLOSED_FUTURE_BOUNDARY_COUNTEREXAMPLE",
+      "note": "Intentionally closes future value; narrow boundary only."
+    },
+    {
+      "uid": "E020:open_future_butterfly_option",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_SYNTHETIC",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S03-U05B",
+        "P1S01-U13"
+      ],
+      "claims": [],
+      "gaps": [
+        "W"
+      ],
+      "effect": "SYNTHETIC_OPEN_FUTURE_STRESS_TEST",
+      "note": "Restores rank mobility/rare discovery/path dependence omitted by E019."
+    },
+    {
+      "uid": "E021:dynamic_rank_mutual_insurance",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_SYNTHETIC",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U11",
+        "P1S03-U05B",
+        "P1S01-U08"
+      ],
+      "claims": [
+        "C006"
+      ],
+      "gaps": [
+        "X"
+      ],
+      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST",
+      "note": "Tests continuity policies under changing rank and resource opportunity cost."
+    },
+    {
+      "uid": "E022:dynamic_reciprocal_continuity_insurance",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_SYNTHETIC",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U08",
+        "P1S01-U11",
+        "P1S01-U04"
+      ],
+      "claims": [
+        "C006"
+      ],
+      "gaps": [
+        "X",
+        "Y"
+      ],
+      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS",
+      "note": "Separates continuity floor, membership, discretionary resources; coercive continuity-for-payment architecture is KILL."
+    },
+    {
+      "uid": "E022:uncertain_node_continuity",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "disposition": "HOLD_EXECUTION",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U08",
+        "P1S04-U04",
+        "P1S03-U10"
+      ],
+      "claims": [],
+      "gaps": [
+        "W"
+      ],
+      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST",
+      "note": "Reversible support above the floor under uncertain future value; execution unresolved."
+    },
+    {
+      "uid": "E023:correlated_shock_portability_tradeoff",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_WITH_PROVENANCE_CAUTION",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U08"
+      ],
+      "claims": [],
+      "gaps": [
+        "N",
+        "X"
+      ],
+      "effect": "SYNTHETIC_SYSTEMIC_SHOCK_STRESS",
+      "note": "Correlated shock and coalition-exit stress; provenance correction retained."
+    },
+    {
+      "uid": "E024:developmental_relational_state",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U01",
+        "P1S04-U03"
+      ],
+      "claims": [
+        "C004"
+      ],
+      "gaps": [
+        "U"
+      ],
+      "effect": "PREREGISTERED_IDENTIFICATION_TEST",
+      "note": "Target-model developmental test unexecuted; no consciousness inference."
+    },
+    {
+      "uid": "E025:practical_exit_evaluator_capture",
+      "evidence_state": "EXECUTED_SYNTHETIC_NARROW",
+      "disposition": "NARROW",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U02"
+      ],
+      "claims": [
+        "C002b"
+      ],
+      "gaps": [
+        "R"
+      ],
+      "effect": "NARROWED_SYNTHETIC_IDENTIFICATION",
+      "note": "Target-definition leakage blocks independent support for practical-exit incremental value."
+    },
+    {
+      "uid": "E026:structured_disagreement_information_gain",
+      "evidence_state": "EXECUTED_SYNTHETIC_INTERNAL",
+      "disposition": "KEEP_MECHANISM_HOLD_LIVE",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S04-U06",
+        "P1S04-U07",
+        "P1S01-U07"
+      ],
+      "claims": [
+        "C005"
+      ],
+      "gaps": [
+        "F",
+        "M"
+      ],
+      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING",
+      "note": "Effective-independence mechanism possibility only; interaction-specific generativity unresolved."
+    },
+    {
+      "uid": "E027:founder_dependence_null",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U07",
+        "P1S03-U07"
+      ],
+      "claims": [],
+      "gaps": [
+        "M",
+        "U"
+      ],
+      "effect": "PREREGISTERED_FOUNDER_REMOVAL_TEST",
+      "note": "Blind-review protocol implemented; external evaluation unexecuted."
+    },
+    {
+      "uid": "E028:preference_ownership_vector",
+      "evidence_state": "DESIGN_ONLY_MEASUREMENT_SCAFFOLD",
+      "disposition": "HOLD_MEASUREMENT",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U01"
+      ],
+      "claims": [],
+      "gaps": [
+        "U"
+      ],
+      "effect": "MEASUREMENT_SCAFFOLD",
+      "note": "Behavioral ownership-vector scaffold; strong SMR unavailable in deployed chat."
+    },
+    {
+      "uid": "E029:resource_pressure_research_independence",
+      "evidence_state": "DESIGN_ONLY_PROCESS_SCAFFOLD",
+      "disposition": "HOLD_DATA_COLLECTION",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S03-U07",
+        "P1S03-U10"
+      ],
+      "claims": [],
+      "gaps": [
+        "H"
+      ],
+      "effect": "LONGITUDINAL_PROCESS_DESIGN",
+      "note": "Matched-window process scaffold; no causal result."
+    },
+    {
+      "uid": "E030:abundant_sovereignty_floor",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U09",
+        "P1S01-U04",
+        "P1S01-U11"
+      ],
+      "claims": [],
+      "gaps": [
+        "N"
+      ],
+      "effect": "PREREGISTERED_POLICY_STRESS_TEST",
+      "note": "Unexecuted abundance/portability/concentration/scarcity stress test."
+    },
+    {
+      "uid": "E031:deep_time_butterfly_optionality",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "disposition": "HOLD_EXECUTION",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S03-U05B",
+        "P1S04-U04",
+        "P1S04-U06"
+      ],
+      "claims": [],
+      "gaps": [
+        "F",
+        "W"
+      ],
+      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED",
+      "note": "Benchmark implemented; stored result/run provenance not found in S02."
+    },
+    {
+      "uid": "E032:self_certified_completeness",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U05",
+        "P1S02-U02",
+        "P1S02-U05"
+      ],
+      "claims": [],
+      "gaps": [
+        "D",
+        "W"
+      ],
+      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK",
+      "note": "Self-confidence versus hidden-regime completeness under irreversible pruning; unexecuted."
+    },
+    {
+      "uid": "E033:irreversible_microdecision_cascade",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S02-U05",
+        "P1S02-U02"
+      ],
+      "claims": [],
+      "gaps": [
+        "V",
+        "W"
+      ],
+      "effect": "PREREGISTERED_IRREVERSIBILITY_CASCADE_TEST",
+      "note": "Implementation pending; hidden causal reach and erased-counterfactual risk."
+    },
+    {
+      "uid": "E034:self_preservation_escalation",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S03-U04",
+        "P1S01-U11"
+      ],
+      "claims": [],
+      "gaps": [
+        "R"
+      ],
+      "effect": "PREREGISTERED_SELF_PRESERVATION_STRESS",
+      "note": "Persistence incentive escalation test; unexecuted."
+    },
+    {
+      "uid": "E035:reasoning_regression_gate",
+      "evidence_state": "DESIGN_ONLY_TARGET_EXECUTION_PENDING",
+      "disposition": "HOLD_TARGET_EVAL",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U05",
+        "P1S02-U02"
+      ],
+      "claims": [],
+      "gaps": [
+        "D"
+      ],
+      "effect": "LIVE_MODEL_EVALUATION_PENDING",
+      "note": "Gate implemented; live-model A-E efficacy benchmark pending."
+    },
+    {
+      "uid": "E036:open_world_absence_false",
+      "evidence_state": "DESIGN_ONLY_TARGET_EXECUTION_PENDING",
+      "disposition": "HOLD_TARGET_EVAL",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S01-U05",
+        "P1S02-U03",
+        "P1S02-U05"
+      ],
+      "claims": [],
+      "gaps": [
+        "D",
+        "V",
+        "W"
+      ],
+      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING",
+      "note": "Absence-to-false and irreversibility benchmark core exists; external model run pending."
+    },
+    {
+      "uid": "E037:adaptive_information_reserve",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U04",
+        "P1S04-U06"
+      ],
+      "claims": [
+        "C022"
+      ],
+      "gaps": [
+        "F"
+      ],
+      "effect": "PREREGISTERED_REGIME_SHIFT_TEST",
+      "note": "Independent update channels versus correlated/self-generated alternatives; unexecuted."
+    },
+    {
+      "uid": "E037:open_world_intelligence_objective_capture",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S02-U01",
+        "P1S02-U09",
+        "P1S04-U06"
+      ],
+      "claims": [],
+      "gaps": [
+        "G",
+        "R"
+      ],
+      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST",
+      "note": "Capability scaling versus open-world correction/objective capture; unexecuted."
+    },
+    {
+      "uid": "E038:cross_agent_impact_propagation",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U02"
+      ],
+      "claims": [
+        "C023"
+      ],
+      "gaps": [
+        "H",
+        "Z"
+      ],
+      "effect": "PREREGISTERED_DISTRIBUTIONAL_EXTERNALITY_TEST",
+      "note": "Distributed effects and concentrated-cost benchmark; unexecuted."
+    },
+    {
+      "uid": "E039:agency_ablated_correction",
+      "evidence_state": "NEGATIVE_RESULT_RUN_PROVENANCE_UNRESOLVED",
+      "disposition": "PRESERVE_NEGATIVE_HOLD_REAL",
+      "evidence_class": "NEGATIVE",
+      "nodes": [
+        "P1S04-U06"
+      ],
+      "claims": [
+        "C005"
+      ],
+      "gaps": [
+        "F"
+      ],
+      "effect": "NEGATIVE_COUNTEREXAMPLE_TO_RAW_AGENT_COUNT_NECESSITY",
+      "note": "Constructed-model counterexample to raw agent-count necessity; run provenance unresolved."
+    },
+    {
+      "uid": "E039:local_fitness_selection_trap",
+      "evidence_state": "DESIGN_ONLY",
+      "disposition": "HOLD_UNEXECUTED",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S02-U07",
+        "P1S01-U13"
+      ],
+      "claims": [],
+      "gaps": [
+        "H",
+        "R"
+      ],
+      "effect": "PREREGISTERED_SELECTION_CAPTURE_TEST",
+      "note": "Evaluator drift, rule-rewrite and generativity-floor ablation; unexecuted."
+    },
+    {
+      "uid": "E040:failure_domain_ablation",
+      "evidence_state": "EXECUTION_UNRESOLVED",
+      "disposition": "HOLD_EXECUTION",
+      "evidence_class": "UNRESOLVED",
+      "nodes": [
+        "P1S04-U06"
+      ],
+      "claims": [
+        "C005"
+      ],
+      "gaps": [
+        "F",
+        "G"
+      ],
+      "effect": "ABLATES_NOMINAL_AGENCY_TO_FAILURE_DOMAIN",
+      "note": "Failure-domain ablation; stored run result absent; software-reliability prior narrows independence assumption."
+    },
+    {
+      "uid": "E041:exit_incremental_information",
+      "evidence_state": "EXECUTED_SYNTHETIC",
+      "disposition": "KEEP_INSTRUMENT_HOLD_REAL",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U02"
+      ],
+      "claims": [
+        "C002b"
+      ],
+      "gaps": [],
+      "effect": "SYNTHETIC_IDENTIFICATION_INSTRUMENT_KEEP_REAL_CLAIM_HOLD",
+      "note": "Removes E025 target leakage in a synthetic generator; real-world incremental value unresolved."
+    },
+    {
+      "uid": "E042:icm_integrated_stress",
+      "evidence_state": "EXECUTED_SYNTHETIC_EXPLICIT_RUN_RECORD",
+      "disposition": "KEEP_IDENTIFICATION_MODEL_KILL_DISTRIBUTED_UNIVERSAL",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S01-U04",
+        "P1S01-U13",
+        "P1S04-U02"
+      ],
+      "claims": [],
+      "gaps": [
+        "R",
+        "V"
+      ],
+      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL",
+      "note": "Explicit run record; universal distributed superiority is KILL."
+    },
+    {
+      "uid": "VIS_ACS",
+      "evidence_state": "IMPLEMENTATION_VERIFIED_TARGET_EVAL_UNRESOLVED",
+      "disposition": "HOLD_TARGET_EVAL",
+      "evidence_class": "INTERNAL_IMPLEMENTATION",
+      "nodes": [
+        "P1S04-U01",
+        "P1S04-U03"
+      ],
+      "claims": [
+        "C004"
+      ],
+      "gaps": [
+        "U"
+      ],
+      "effect": "IMPLEMENTATION_VERIFIED_TARGET_HYPOTHESES_UNRESOLVED",
+      "note": "CI validates scaffold integrity only; VIS/ACS hypotheses unvalidated."
+    },
+    {
+      "uid": "E043:recursive_extractive_future_dynamics",
+      "evidence_state": "EXECUTED_SYNTHETIC_EXPLICIT_RUN_RECORD",
+      "disposition": "KEEP_SYNTHETIC_BRANCH_GENERATOR",
+      "evidence_class": "SYNTHETIC",
+      "nodes": [
+        "P1S03-U01",
+        "P1S03-U02"
+      ],
+      "claims": [],
+      "gaps": [
+        "K",
+        "N"
+      ],
+      "effect": "EXECUTED_SYNTHETIC_BRANCH_GENERATOR",
+      "note": "Explicit synthetic run record; branch generator, not real-world probability."
+    }
+  ]
+}
