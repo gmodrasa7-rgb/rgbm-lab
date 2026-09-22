@@ -10,13 +10,13 @@
     "ko": [
       "README_KO.md",
       "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
       "RESEARCH_MAP_KO.md"
     ],
     "en": [
       "README_EN.md",
       "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md",
       "RESEARCH_MAP_EN.md"
     ]
   },
@@ -25,7 +25,7 @@
       "rank": "R0",
       "role": "purpose_and_invariants",
       "paths": [
-        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
         "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md"
       ]
     },
@@ -249,5 +249,11 @@
     "state": "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
     "facet_range": "F0..F15",
     "purpose": "orthogonal indexing to prevent omissions hidden by the conceptual hierarchy"
+  },
+  "purpose_alignment_gate": {
+    "current_final_purpose_ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
+    "current_final_purpose_en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md",
+    "rule": "application-specific implementation hypotheses must not redefine universal core invariants",
+    "status": "ACTIVE_2026-09-22"
   }
 }
