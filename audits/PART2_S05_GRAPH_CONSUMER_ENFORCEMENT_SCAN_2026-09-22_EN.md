@@ -13,11 +13,13 @@ Can repository execution code bypass the PART 2 S04 evidence semantic gate and c
 
 GitHub code search indexing is disabled for this private repository, so zero code-search results were not treated as evidence of completeness.
 
-Instead, all **30 Python execution files** under `engine/`, `runtime/`, and `tools/` were directly read and inspected for relation-graph/gate references, state JSON loading, evidence aggregation, confidence, support, score, and degree usage. The manual CI specification in `.github/workflows/research-ci.yml` was also inspected.
+Instead, all **30 production Python execution files** under `engine/`, `runtime/`, and `tools/` were directly read. A second static sweep covered **42 test Python files**, **2 workflow YAML files**, and **3 runtime JSON config/state-entry files**, for **77 known executable/test/config surfaces** in total. The manual CI specification and the graph-gate regression tests were inspected explicitly.
 
 ## Findings
 
 No separate consumer was found in the observed scope that reads typed evidence degree from `RESEARCH_RELATION_GRAPH_v0_3.json` and converts it into confidence or support.
+
+Direct graph/gate consumer references were found only in the canonical consumer, its regression tests, and the dormant/manual workflow specification.
 
 Canonical consumer implementation:
 - `engine/evaluation_ledger.py::validate_evidence_graph_gate`
@@ -37,11 +39,11 @@ Current gate consistency:
 
 ## Strongest counterexample
 
-Static inspection is not execution verification. Import, typing, CLI, or test failures may still exist; future or external consumers may ignore the canonical API.
+Static inspection is not execution verification and does not prove the absence of indirect/dynamic loaders that avoid the searched graph/gate names or paths. Import, typing, CLI, or test failures may still exist; future or external consumers may ignore the canonical API.
 
 Epistemic status:
 - implementation exists: **TRUE_SUPPORTED**
-- static scan of 30 execution files: **TRUE_SUPPORTED**
+- static scan of 77 known executable/test/config surfaces (30 production Python + 42 test Python + 2 workflows + 3 runtime JSON): **TRUE_SUPPORTED**
 - current 59/188/0 graph-gate consistency: **TRUE_SUPPORTED**
 - successful pytest/CI execution: **UNRESOLVED**
 - arbitrary external-consumer enforcement: **OUTSIDE_MODEL_SUPPORT**
