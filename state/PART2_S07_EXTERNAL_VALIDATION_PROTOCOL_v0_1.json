@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "effective_date": "2026-09-22",
-  "status": "PART2_S07_EXTERNAL_VALIDATION_FRONTIER_DEFINED__NO_POSITIVE_SUPPORT_ACTIVATED",
+  "status": "PART2_S07_EXTERNAL_VALIDATION_FRONTIER_DEFINED__S08_REPRODUCTION_REPLICATION_SPLIT_ADOPTED__NO_POSITIVE_SUPPORT_ACTIVATED",
   "current_frontier": {
     "independent_external_replication_nodes": 0,
     "independent_external_replication_lineages": 0,
@@ -17,7 +17,8 @@
         "real-world causal effect",
         "human/AI population generalization",
         "universal coexistence claims"
-      ]
+      ],
+      "additional_boundary": "External reproduction of project-supplied code is insufficient; implementation_independence=YES is required for replication classification."
     },
     "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS": {
       "supports": "The declared claim within the observed population/domain, endpoint, protocol, and uncertainty boundary.",
@@ -43,7 +44,9 @@
     "Relevant control/source lineage must be distinct from PROJECT_INTERSECTION_INTERNAL.",
     "Shared datasets, evaluator lineage, benchmark generation, model ancestry, or analysis pipeline must be disclosed when they can correlate errors.",
     "Distinct brand/provider/model names are not sufficient evidence of independence.",
-    "KO/EN mirrors, repeated runs from one causal source, and multiple outgoing edges are not independent confirmations."
+    "KO/EN mirrors, repeated runs from one causal source, and multiple outgoing edges are not independent confirmations.",
+    "External execution of project-supplied implementation is EXTERNAL_REPRODUCTION, not independent replication.",
+    "Independent replication requires implementation lineage independence, not merely executor identity independence."
   ],
   "scope_conditions": [
     "Synthetic replication can support only the constructed model/benchmark behavior.",
@@ -62,14 +65,29 @@
     "current_positive_support": "FALSE_SUPPORTED",
     "protocol_definition": "TRUE_SUPPORTED",
     "protocol_empirical_adequacy": "UNRESOLVED",
-    "universality_from_future_positive_edge": "FALSE_SUPPORTED"
+    "universality_from_future_positive_edge": "FALSE_SUPPORTED",
+    "external_execution_of_project_code_as_independent_replication": "FALSE_SUPPORTED"
   },
   "disposition": {
     "define_protocol": "KEEP",
     "activate_positive_support_now": "KILL",
     "external_prior_art_as_replication": "KILL",
     "synthetic_replication_as_real_world_support": "KILL",
-    "bounded_external_replication": "KEEP_AS_FUTURE_ELIGIBLE_CLASS"
+    "bounded_external_replication": "KEEP_AS_FUTURE_ELIGIBLE_CLASS",
+    "external_reproduction_as_positive_support": "KILL"
   },
-  "next": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE"
+  "next": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE",
+  "reproduction_replication_split": {
+    "status": "ADOPTED_FROM_S08_REAUDIT",
+    "external_reproduction": {
+      "definition": "External execution of project-supplied implementation/data/artifacts.",
+      "positive_support_eligible": false,
+      "allowed_claim": "Computational reproducibility of the supplied artifact under the declared environment."
+    },
+    "independent_replication": {
+      "definition": "External lineage independently implements/tests the declared claim with implementation lineage separated from Project Intersection.",
+      "positive_support_eligible": "FUTURE_ONLY_AFTER_FULL_GATE"
+    },
+    "correction_reason": "Executor independence alone does not remove shared implementation error; identical project code can reproduce the same bug."
+  }
 }
