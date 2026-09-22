@@ -5,8 +5,8 @@
   "purpose": "separate current theory entrypoints from superseded historical bodies",
   "current_entrypoints": {
     "final_purpose": {
-      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
-      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
+      "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md"
     },
     "self_interested_coexistence": {
       "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
@@ -265,5 +265,13 @@
     "missing_required_archives_found": 0,
     "missing_superseded_notices_found": 0,
     "interpretation": "S06 cleanup remains valid; prior completion-state debt was stale bookkeeping."
+  },
+  "final_purpose_alignment_correction": {
+    "status": "CURRENT_V0_10__V0_9_SUPERSEDED",
+    "reason": "OCP-specific demographic/matching implementation hypotheses were removed from universal invariant 5; invariant 5 is now substrate-neutral anti-capture.",
+    "superseded": [
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
+    ]
   }
 }
