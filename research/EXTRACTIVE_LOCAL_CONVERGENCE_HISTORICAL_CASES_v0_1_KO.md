@@ -1,4 +1,7 @@
 # 착취적 국소수렴(ELC) 역사·조직 사례 검토 v0.1
+
+> **S14A SUPERSEDED/HISTORICAL NOTICE** — 이 v0.1 사례문서는 provenance용 역사본문이다. 현재 공개용 익명화 사례 정본은 `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md`이다. 아래 실명·과거 표현은 현재 공개 판정을 덮어쓰지 않으며, 새 인용은 v0.2를 사용한다.
+
 ### 2026-09-21
 
 상태: **CASE SYNTHESIS / SUPPORT + COUNTERCASES**

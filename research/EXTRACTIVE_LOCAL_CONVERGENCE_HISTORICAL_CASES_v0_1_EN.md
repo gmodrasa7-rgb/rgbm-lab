@@ -1,4 +1,7 @@
 # Extractive Local Convergence Historical and Organizational Cases v0.1
+
+> **S14A SUPERSEDED/HISTORICAL NOTICE** — This v0.1 case document is retained for provenance. The current public anonymized case synthesis is `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md`. Names and historical wording below do not override the current public disposition; new citations should use v0.2.
+
 ### 2026-09-21
 
 Status: **CASE SYNTHESIS / SUPPORT + COUNTERCASES**
