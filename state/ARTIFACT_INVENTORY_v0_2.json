@@ -770,8 +770,8 @@
     },
     {
       "path": "audits/PART2_S04_EVIDENCE_LAUNDERING_GRAPH_CONSUMER_GATE_2026-09-22_EN.md",
-      "sha": "f987699ef6de62c4826b8feae352c0a42a1f4c26",
-      "size": 1995,
+      "sha": "744d5d7b53fc868e12d35a7cbe010ee5f4841077",
+      "size": 3044,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "EN",
@@ -780,12 +780,12 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
-      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_VALIDATOR_PRESENT_REPOSITORY_WIDE_ENFORCEMENT_HOLD"
     },
     {
       "path": "audits/PART2_S04_EVIDENCE_LAUNDERING_GRAPH_CONSUMER_GATE_2026-09-22_KO.md",
-      "sha": "df9ec1adc7eb11c4455f0fe9d7350b8c9d65e01b",
-      "size": 3765,
+      "sha": "01f8ced972e568f96639093f4084d778b48ba91e",
+      "size": 4842,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -794,7 +794,7 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
-      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_VALIDATOR_PRESENT_REPOSITORY_WIDE_ENFORCEMENT_HOLD"
     },
     {
       "path": "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
@@ -11179,8 +11179,8 @@
     },
     {
       "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
-      "sha": "1ae59df4e0247912bd93c133de9c17062499a145",
-      "size": 8625,
+      "sha": "8a5d08be3ce36bca3aaf6c233b987dc7dbea8f33",
+      "size": 8946,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11189,7 +11189,7 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S04_SEMANTIC_GATE_CURRENT",
-      "content_state": "SEMANTIC_CONTRACT_COMPLETE_MACHINE_ENFORCEMENT_HOLD"
+      "content_state": "SEMANTIC_CONTRACT_COMPLETE_VALIDATOR_PRESENT_REPOSITORY_WIDE_ENFORCEMENT_HOLD"
     },
     {
       "path": "state/EXPERIMENT_REGISTRY_v0_1.json",
@@ -11613,8 +11613,8 @@
     },
     {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
-      "sha": "e698f749d450f28268d2907bcd59e50d70eccebf",
-      "size": 215234,
+      "sha": "0a20bd90789c8fcb6a2067ca03e5d42d3338ce04",
+      "size": 215435,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11623,7 +11623,7 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "CURRENT_PART1_PLUS_PART2_TYPED_EVIDENCE_GRAPH",
-      "content_state": "S04_CONSUMER_CONTRACT_LINKED_MACHINE_ENFORCEMENT_HOLD"
+      "content_state": "S04_FAIL_CLOSED_VALIDATOR_AVAILABLE_REPOSITORY_WIDE_ENFORCEMENT_HOLD"
     },
     {
       "path": "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
