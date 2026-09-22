@@ -77,10 +77,10 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- PART 1 폐쇄 후 현재 구조 동기화 path set: **1035 blobs = 268 / 234 / 264 / 117 / 152**
+- PART 1 폐쇄 후 현재 구조 동기화 path set: **1038 blobs = 268 / 234 / 267 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
-- relation graph v0.2는 PART 1의 부분 의미그래프로 활성화되어 있으며 저장소 전체 의미완전성을 주장하지 않는다.
+- relation graph v0.3은 PART 1 검토 의미단위와 PART 2 typed evidence를 연결하는 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
 
 
 - S03A 이후 현재 main은 1029-path로 재동기화되었고, 새 3개 경로는 PART 2 관계 오버레이 감사 KO/EN 및 기계상태 JSON이다. 인벤토리·의미큐·완료상태를 동일 path set으로 맞췄다.
@@ -98,7 +98,9 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - PART 1(root/theory/research) **268/268 paths first-pass semantic/lifecycle 분류 완료**. 이는 이론의 진실성 완료가 아니라 역할·계보·현재성 폐쇄이며, 다음은 PART 2 evidence-lifecycle 검수다.
 
 
-- S03C 이후 현재 main은 1035-path로 동기화되었고 relation graph v0.3은 109 nodes / 263 edges의 typed-evidence graph다. S04는 evidence laundering과 graph consumer 오독을 공격한다.
+- S03C 이후 relation graph v0.3은 109 nodes / 263 edges의 typed-evidence graph다.
+
+- S04에서 evidence-laundering 의미규칙을 분리했다. 59 evidence nodes / 188 typed evidence edges의 집계와 9개 edge type의 비양성 승격 규칙은 상호 일치한다. 다만 JSON semantic contract와 graph pointer는 실행 강제가 아니므로 **machine enforcement는 HOLD**다. 현재 path set은 1038이며 다음은 S05 graph-consumer enforcement scan/tests다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
