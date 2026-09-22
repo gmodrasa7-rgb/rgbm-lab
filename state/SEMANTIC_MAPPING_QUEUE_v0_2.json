@@ -2096,7 +2096,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
+    "next_batch": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2300,5 +2300,33 @@
       "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md"
     ],
     "next": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT"
+  },
+  "s12_resource_constitution_residual_coverage_audit": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "audit_ko": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+    "historical_sources": [
+      "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+      "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
+    ],
+    "merged_latent": [
+      "LC-014",
+      "LC-015",
+      "LC-016",
+      "LC-018",
+      "LC-019",
+      "LC-020",
+      "LC-021"
+    ],
+    "retained_boundary_residuals": [
+      "LC-017",
+      "LC-022"
+    ],
+    "routed_existing_gap": [
+      "GAP-N"
+    ],
+    "unified_canon_restore": "KILL",
+    "next": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
   }
 }

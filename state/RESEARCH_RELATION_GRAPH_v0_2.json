@@ -8,9 +8,9 @@
   "v0_1_status": "Retained as structural/bootstrap provenance; its 944-artifact-era mapping is not current semantic ground truth.",
   "coverage": {
     "reviewed_semantic_units": 44,
-    "boundary_external_nodes": 1,
-    "total_nodes": 49,
-    "verified_staged_edges": 74,
+    "boundary_external_nodes": 2,
+    "total_nodes": 50,
+    "verified_staged_edges": 75,
     "source_batches": [
       "PART_1_S01_FOUNDATIONAL_CORE",
       "PART_1_S02_OPEN_WORLD_CLOSURE_AND_OBJECTIVE_CAPTURE_FAMILY",
@@ -22,7 +22,7 @@
     "repository_path_completeness": false,
     "scope": "PART_1 substantive current/recovered theory first pass only",
     "active_reviewed_edges": 55,
-    "provenance_only_edges": 19,
+    "provenance_only_edges": 20,
     "boundary_residual_only_edges": 0,
     "s08_added_high_value_relations": 6,
     "reviewed_source_artifacts": 44,
@@ -33,7 +33,8 @@
     "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED",
     "s09c1_physical_method_migration": "COMPLETE_4_CURRENT_METHOD_FILES_PLUS_4_LEGACY_POINTERS",
     "s10_recursive_coevolution_residual_audit": "COMPLETE_ABSORBED_NO_ACTIVE_RESIDUAL",
-    "s11_eisc_lineage_cleanup": "COMPLETE_CURRENT_ENTRYPOINT_PLUS_ARCHIVED_RECOVERED_PROVENANCE"
+    "s11_eisc_lineage_cleanup": "COMPLETE_CURRENT_ENTRYPOINT_PLUS_ARCHIVED_RECOVERED_PROVENANCE",
+    "s12_resource_constitution_residual_audit": "COMPLETE_LC017_AND_LC022_RETAINED"
   },
   "disposition_counts": {
     "MODIFY": 3,
@@ -57,7 +58,8 @@
     "s09b_physical_moves_performed": false,
     "s09c1_physical_method_migration_pass": true,
     "s10_recursive_coevolution_residual_audit_pass": true,
-    "s11_eisc_lineage_cleanup_pass": true
+    "s11_eisc_lineage_cleanup_pass": true,
+    "s12_resource_constitution_residual_audit_pass": true
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -785,6 +787,20 @@
       "minimum_test": "Matched-resource simulations/empirical proxies comparing branch-preserving vs centralized systems on novel-function discovery, independent correction, recovery diversity, coordination cost and external harm.",
       "source_batch": "PART_1_S03_EXTRACTION_CAPTURE_POWER_SUCCESSOR_FAMILY",
       "active_semantic_node": true
+    },
+    {
+      "id": "LC-022",
+      "name": "Governance Function Separation Topology",
+      "type": "BOUNDARY_RESIDUAL_SUBAXIS",
+      "disposition": "KEEP_SUBAXIS_HOLD_MECHANISM",
+      "role": "EXTERNAL_REVIEWED_RESOURCE_CONSTITUTION_RESIDUAL",
+      "source": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md",
+      "note": "S12 found a non-redundant mechanism question: whether separating floor measurement, resource allocation, audit, adjudication, enforcement, and custody changes capture/correction outcomes under matched authority and resources.",
+      "strongest_counterexample": "Matched integrated governance equals or outperforms separated governance on capture, correction, cost, latency, weakest-node and third-party outcomes.",
+      "minimum_test": "Matched monolithic vs partially separated vs role-separated governance under identical resources, authority and incident flow.",
+      "active_semantic_node": false,
+      "boundary_status": "RESIDUAL_ONLY_NOT_ACTIVE_MECHANISM",
+      "promotion_gate": "Requires dedicated KO/EN operationalization and discriminating test before active semantic promotion."
     }
   ],
   "edges": [
@@ -1477,6 +1493,15 @@
       "note": "The normative sovereignty floor extends the non-disposability idea into a broader agency/exit/recovery/resource-access constitutional candidate; this edge records conceptual structure, not empirical validation.",
       "source_batch": "PART_1_S09A_MIXED_SEMANTIC_UNIT_SPLIT",
       "scope": "ACTIVE_REVIEWED_RELATION",
+      "directionality": "DIRECTED"
+    },
+    {
+      "from": "P1S05-U03",
+      "to": "LC-022",
+      "type": "PRESERVES_RESIDUAL_CONCEPT",
+      "note": "S12 descendant-coverage audit found governance function-separation topology not fully eliminated by current descendants.",
+      "source_batch": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
+      "scope": "PROVENANCE_BOUNDARY_ONLY",
       "directionality": "DIRECTED"
     }
   ],

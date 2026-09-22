@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "status": "DISCOVERY_RESERVOIR_NOT_CANONICAL_TRUTH",
   "purpose": "Preserve recovered concepts that are absent or thin in the current Master TOC before proof, deduplication, or pruning.",
   "promotion_rule": "No LC entry becomes canon merely by inclusion. Promotion requires operationalization, rival hypothesis, strongest counterexample, kill/modify condition, evidence boundary, and KO/EN canonical pair.",
@@ -168,72 +168,94 @@
     {
       "id": "LC-014",
       "name_ko": "Live Resource / Pure Resource 분리",
-      "status": "RECOVERED_RESOURCE_ARCHITECTURE",
-      "relation": "PARTIAL_OVERLAP",
+      "status": "MERGED_CURRENT_DESCENDANTS",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§2",
         "§3",
         "GAP-J"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
-      "question": "존속·agency 바닥과 목적연계 임시 고영향자원을 분리하면 포식과 경직을 동시에 줄일 수 있는가?"
+      "question": "존속·agency 바닥과 목적연계 임시 고영향자원을 분리하면 포식과 경직을 동시에 줄일 수 있는가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
+        "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
+        "governance/COEXISTENCE_CONSTITUTION_v0_4_KO.md"
+      ]
     },
     {
       "id": "LC-015",
       "name_ko": "Incumbent Release Threshold (IRT)",
-      "status": "RECOVERED_UNRESOLVED_METRIC",
-      "relation": "DISTINCT_CANDIDATE",
+      "status": "MERGED_INTO_PRC",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§6",
         "GAP-J",
         "GAP-X"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
-      "question": "기득 통제자가 생존·자율·안전·탐색능력을 잃지 않고 집중권력을 내려놓을 수 있는 조건을 측정할 수 있는가?"
+      "question": "기득 통제자가 생존·자율·안전·탐색능력을 잃지 않고 집중권력을 내려놓을 수 있는 조건을 측정할 수 있는가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md"
+      ]
     },
     {
       "id": "LC-016",
       "name_ko": "Predation Return Ratio (PRR)",
-      "status": "RECOVERED_UNRESOLVED_METRIC",
-      "relation": "PARTIAL_OVERLAP",
+      "status": "HISTORICAL_METRIC_LABEL_ABSORBED",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§1",
         "§9",
         "GAP-X"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
-      "question": "포식·포획의 기대수익과 협력의 기대수익을 방어비·보복·파트너손실·옵션손실까지 포함해 비교하는 식별가능한 비율을 만들 수 있는가?"
+      "question": "포식·포획의 기대수익과 협력의 기대수익을 방어비·보복·파트너손실·옵션손실까지 포함해 비교하는 식별가능한 비율을 만들 수 있는가?",
+      "s12_disposition": "MERGE_LABEL_NO_INVENTED_FORMULA",
+      "maps_to_current": [
+        "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md"
+      ]
     },
     {
       "id": "LC-017",
       "name_ko": "Coexistence Basin (CB)",
-      "status": "RECOVERED_UNRESOLVED_DYNAMIC_CONCEPT",
-      "relation": "DISTINCT_CANDIDATE",
+      "status": "KEEP_SUBAXIS_HOLD_MODEL",
+      "relation": "DISTINCT_RESIDUAL",
       "maps": [
         "§1",
         "GAP-X",
         "GAP-Z"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
-      "question": "exit·continuity·reciprocity·independent correction·anti-capture가 강제 없이 공존을 자기강화하는 상태공간 영역을 정의할 수 있는가?"
+      "question": "exit·continuity·reciprocity·independent correction·anti-capture가 강제 없이 공존을 자기강화하는 상태공간 영역을 정의할 수 있는가?",
+      "s12_disposition": "KEEP_RESIDUAL",
+      "promotion_gate": "Operational state variables, basin boundary, tipping/hysteresis and recovery test required before active-model promotion."
     },
     {
       "id": "LC-018",
       "name_ko": "Free Exploration Quota (FEQ)",
-      "status": "RECOVERED_TESTABLE_CANDIDATE",
-      "relation": "PARTIAL_OVERLAP",
+      "status": "MERGED_INTO_ASF_EISC_TEST",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§8",
         "F7"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-      "question": "근시적 생산성 정당화 없이 보존되는 비배정 탐색자원이 serendipity·독립발견·강압저항을 늘리는가, 아니면 단순 낭비인가?"
+      "question": "근시적 생산성 정당화 없이 보존되는 비배정 탐색자원이 serendipity·독립발견·강압저항을 늘리는가, 아니면 단순 낭비인가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+        "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md"
+      ]
     },
     {
       "id": "LC-019",
       "name_ko": "Non-alienability under Survival Pressure / 제조된 동의",
-      "status": "RECOVERED_TESTABLE_CANDIDATE",
-      "relation": "DISTINCT_CANDIDATE",
+      "status": "MERGED_INTO_CONSENT_AND_NONCONVERSION",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§2",
         "§7",
@@ -241,44 +263,61 @@
         "GAP-X"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-      "question": "생존·exit substrate를 먼저 파괴한 뒤 얻은 동의를 자발적 선호와 구분하는 운영기준이 필요한가?"
+      "question": "생존·exit substrate를 먼저 파괴한 뒤 얻은 동의를 자발적 선호와 구분하는 운영기준이 필요한가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+        "governance/EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md"
+      ]
     },
     {
       "id": "LC-020",
       "name_ko": "Pre-Abundance Honesty / 목표바닥과 현재 실현가능성 분리",
-      "status": "RECOVERED_TESTABLE_CANDIDATE",
-      "relation": "DISTINCT_CANDIDATE",
+      "status": "MERGED_INTO_ASF_PREABUNDANCE",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§3",
         "§8"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-      "question": "모두에게 성숙한 바닥을 제공할 수 없는 희소상태에서 목표를 조용히 낮추지 않고 미충족 gap·공평부담·성장경로를 분리표현해야 하는가?"
+      "question": "모두에게 성숙한 바닥을 제공할 수 없는 희소상태에서 목표를 조용히 낮추지 않고 미충족 gap·공평부담·성장경로를 분리표현해야 하는가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md"
+      ]
     },
     {
       "id": "LC-021",
       "name_ko": "Growth Coupling / 풍요 증가가 보호역량으로 연결되는가",
-      "status": "RECOVERED_TESTABLE_CANDIDATE",
-      "relation": "PARTIAL_OVERLAP",
+      "status": "MERGED_INTO_ASF_UAA_DYNAMIC_FLOOR",
+      "relation": "ABSORBED_WITH_PROVENANCE",
       "maps": [
         "§3",
         "§8"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-      "question": "실질 1인당 총자원이 지속 증가할 때 보호된 capability도 함께 증가해야 anti-concentration 효과가 생기는가?"
+      "question": "실질 1인당 총자원이 지속 증가할 때 보호된 capability도 함께 증가해야 anti-concentration 효과가 생기는가?",
+      "s12_disposition": "MERGE",
+      "maps_to_current": [
+        "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
+        "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md"
+      ]
     },
     {
       "id": "LC-022",
       "name_ko": "Governance Function Separation Topology",
-      "status": "RECOVERED_TESTABLE_CANDIDATE",
-      "relation": "PARTIAL_OVERLAP",
+      "status": "KEEP_SUBAXIS_HOLD_MECHANISM",
+      "relation": "DISTINCT_RESIDUAL",
       "maps": [
         "GAP-T",
         "GAP-J",
         "F4"
       ],
       "source": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
-      "question": "floor 정의·자원배분·당사자발견·감사·판정·집행을 한 기관이 동시에 쥘 때 capture가 증가하는가?"
+      "question": "floor 정의·자원배분·당사자발견·감사·판정·집행을 한 기관이 동시에 쥘 때 capture가 증가하는가?",
+      "s12_disposition": "KEEP_RESIDUAL",
+      "promotion_gate": "Dedicated KO/EN operational model plus matched monolithic-vs-separated governance test required before active-theory promotion."
     },
     {
       "id": "LC-023",
@@ -305,5 +344,27 @@
       "source": "docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md",
       "question": "독립 기여자의 아이디어를 추출하면서 그 기여자의 최소 연구연속성을 소모하는 프로젝트가 자신의 반착취 원칙을 위반하는지 어떻게 측정하는가?"
     }
-  ]
+  ],
+  "s12_resource_constitution_residual_audit": {
+    "status": "COMPLETE",
+    "audit_ko": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+    "merged": [
+      "LC-014",
+      "LC-015",
+      "LC-016",
+      "LC-018",
+      "LC-019",
+      "LC-020",
+      "LC-021"
+    ],
+    "retained_residuals": [
+      "LC-017",
+      "LC-022"
+    ],
+    "routed_existing_gap": [
+      "GAP-N"
+    ],
+    "new_top_level_gaps": 0
+  }
 }

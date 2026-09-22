@@ -28,9 +28,9 @@
       "5": 152
     },
     "note": "S11 refreshed the structural/content anchor after EISC lineage separation; later state-only writes may alter state-file SHAs without changing the covered path set.",
-    "observed_current_blob_paths": 996,
-    "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 996 blobs."
+    "observed_current_blob_paths": 998,
+    "snapshot_refresh_required": true,
+    "observation_note": "S12 adds KO/EN residual-coverage audit files. Structural anchor remains 996 until post-S12 refresh."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_996_PATH_SET_SYNCHRONIZED_AFTER_S11_EISC_LINEAGE_SEPARATION__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S12 Resource Constitution residual coverage audit; re-promote only unmatched falsifiable residuals.",
+  "completion_claim": "STRUCTURAL_ANCHOR_996__CURRENT_MAIN_WILL_BE_998_AFTER_S12_AUDIT_FILES__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Refresh structural inventory to 998 paths, synchronize Master TOC/Part 1, then run PART 1 S13 root superseded-lineage debt re-audit.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S11_COMPLETE_EISC_LINEAGE_SEPARATION",
+      "status": "S12_COMPLETE_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT",
+      "latest_batch": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -210,7 +210,6 @@
         ]
       },
       "structural_debt": [
-        "Resource Constitution v0.1/v0.3 remain historical provenance reservoirs; re-promote only unmatched testable residuals.",
         "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
       ],
       "substantive_theory_first_pass": "COMPLETE",
@@ -225,13 +224,13 @@
       "relation_graph_readiness": "S08_AUDITED_READY_FOR_SEMANTIC_UNIT_SURGERY",
       "relation_graph_v0_2": {
         "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
-        "nodes": 49,
+        "nodes": 50,
         "reviewed_units": 44,
-        "boundary_nodes": 1,
-        "stored_edges": 74,
+        "boundary_nodes": 2,
+        "stored_edges": 75,
         "active_reviewed_edges": 55,
-        "provenance_only_edges": 19,
-        "validation": "PASS_S11_EISC_LINEAGE_CLEANUP",
+        "provenance_only_edges": 20,
+        "validation": "PASS_S12_RESOURCE_CONSTITUTION_RESIDUAL_AUDIT",
         "scope": "PARTIAL_CORE_ONLY",
         "semantic_completeness": false,
         "semantic_container_nodes": 2,
@@ -262,7 +261,8 @@
         "S09B_RESOLVED_SEMANTIC_DOMAIN: SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is method/protocol, not theory; physical move deferred safely.",
         "S09B_RESOLVED_SEMANTIC_DOMAIN: CROSS_REASONING_RESONANCE_LOOP is a structured-disagreement method candidate directly tested by E026; physical move deferred safely.",
         "S10_RESOLVED: RECURSIVE_COEVOLUTION_LOOP_v0_1 has no unmatched active residual; useful relationship-state vector absorbed into current method, legacy body retained as historical provenance.",
-        "S11_RESOLVED: EISC now has current non-RECOVERED KO/EN entrypoints; recovered bodies are archived and legacy recovered paths are compatibility pointers. Evidence grade unchanged."
+        "S11_RESOLVED: EISC now has current non-RECOVERED KO/EN entrypoints; recovered bodies are archived and legacy recovered paths are compatibility pointers. Evidence grade unchanged.",
+        "S12_RESOLVED: Resource Constitution v0.1/v0.3 remain historical reservoirs; most mechanisms map to current descendants. LC-017 and LC-022 remain boundary residuals, while scale-transition remains routed to existing GAP-N."
       ],
       "s09b_dependency_audit": {
         "status": "COMPLETE",
@@ -387,6 +387,30 @@
           "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
           "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md"
         ]
+      },
+      "s12_resource_constitution_residual_audit": {
+        "status": "COMPLETE",
+        "audit_ko": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md",
+        "audit_en": "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+        "unified_resource_constitution_restore": "KILL",
+        "merged_with_provenance": [
+          "LC-014",
+          "LC-015",
+          "LC-016",
+          "LC-018",
+          "LC-019",
+          "LC-020",
+          "LC-021"
+        ],
+        "retained_boundary_residuals": [
+          "LC-017",
+          "LC-022"
+        ],
+        "routed_existing_gap": [
+          "GAP-N"
+        ],
+        "semantic_units_added": 0,
+        "boundary_nodes_added": 1
       }
     }
   },
@@ -402,6 +426,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S11_CURRENT_996_PATH_STRUCTURAL_REFRESH"
+    "last_verified_stage": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT"
   }
 }
