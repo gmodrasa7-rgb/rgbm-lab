@@ -1,0 +1,86 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S08_REPLICATION_PACKET_INTERFACE_DEFINED__LEGACY_REPRODUCTION_CLASSIFIED__EXECUTION_VERIFICATION_HOLD",
+  "purpose": "Provide a fail-closed, machine-readable interface that separates computational reproduction from independent replication and keeps packet validity separate from scientific evidence promotion.",
+  "artifacts": {
+    "schema": "state/PART2_S08_REPLICATION_PACKET_SCHEMA_v0_1.json",
+    "validator": "engine/replication_packet.py",
+    "regression_tests": "tests/test_replication_packet.py",
+    "worked_example": "state/PART2_S08_E007_EXTERNAL_REPRODUCTION_PACKET_v0_1.json",
+    "audit_ko": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_KO.md",
+    "audit_en": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_EN.md"
+  },
+  "core_split": {
+    "EXTERNAL_REPRODUCTION": {
+      "meaning": "External rerun of project-supplied implementation/data/artifacts.",
+      "maximum_claim": "Computational reproducibility of the supplied artifact in the declared environment.",
+      "positive_support_eligible": false
+    },
+    "INDEPENDENT_SYNTHETIC_REPLICATION": {
+      "meaning": "External lineage independently reimplements/tests the preregistered synthetic claim.",
+      "maximum_claim": "Declared constructed model/benchmark behavior.",
+      "positive_support_eligible": "FUTURE_ONLY_AFTER_S06_S07_REVIEW"
+    },
+    "INDEPENDENT_EMPIRICAL_REPLICATION": {
+      "meaning": "External lineage tests the preregistered claim on real-world observations/data.",
+      "maximum_claim": "Declared population/domain, endpoint, protocol, and uncertainty boundary.",
+      "positive_support_eligible": "FUTURE_ONLY_AFTER_S06_S07_REVIEW"
+    }
+  },
+  "safeguards": [
+    "Packet structural validity never sets positive_support_activated=true.",
+    "Packet structural validity never sets independence_verified=true.",
+    "EXTERNAL_REPRODUCTION cannot claim independent_external_replication=true.",
+    "Independent replication modes require source_lineage_group != PROJECT_INTERSECTION_INTERNAL.",
+    "Independent replication modes require implementation_independence=YES.",
+    "NULL/NEGATIVE/CONTRADICTORY/MIXED/INCONCLUSIVE results remain valid packet outcomes.",
+    "Future positive candidates require prospectively pinned precommitment integrity carried into the result record.",
+    "LEGACY_RECONSTRUCTED precommitments are provenance records only and cannot become positive candidates."
+  ],
+  "worked_example_observation": {
+    "packet_id": "RP-E007-EXTERNAL-REPRODUCTION-2026-09-15",
+    "source": "public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md",
+    "classification": "EXTERNAL_REPRODUCTION",
+    "result_class": "REPRODUCED",
+    "implementation_independence": "NO",
+    "independent_external_replication": false,
+    "positive_support_eligible": false,
+    "legacy_precommitment": "LEGACY_RECONSTRUCTED",
+    "interpretation": "E007 demonstrates strong isolated computational reproduction of the supplied bundle. It does not establish independent implementation or external positive support."
+  },
+  "current_evidence_frontier": {
+    "independent_external_replication_nodes": 0,
+    "independent_external_replication_lineages": 0,
+    "positive_support_edges": 0,
+    "active_positive_support_edge_types": 0
+  },
+  "epistemic_status": {
+    "reproduction_replication_distinction_defined": "TRUE_SUPPORTED",
+    "fail_closed_packet_validator_stored": "TRUE_SUPPORTED",
+    "regression_tests_stored": "TRUE_SUPPORTED",
+    "regression_tests_executed_in_current_connector_session": "UNRESOLVED",
+    "e007_external_reproduction_classification": "TRUE_SUPPORTED",
+    "e007_independent_external_replication": "FALSE_SUPPORTED",
+    "packet_structure_proves_real_world_independence": "FALSE_SUPPORTED",
+    "real_external_lineage_independence": "OUTSIDE_REPOSITORY_METADATA_SUPPORT"
+  },
+  "strongest_counterexample": "A strict packet can reject useful but incompletely documented external work, while a permissive packet can let the same code/data/evaluator lineage masquerade as independence. The interface therefore separates structural completeness from evidence promotion and allows nonpositive outcomes without treating missing independence proof as falsity of the scientific result.",
+  "residual_risks": [
+    "Stored Python regression tests are not observed executing in this connector session.",
+    "An external attestation reference can itself be false or correlated; repository validation cannot establish real causal independence.",
+    "Expected-result visibility can bias replication when exact reproduction is not required; blinding mode must be chosen before execution.",
+    "A prospectively pinned packet can still encode a bad endpoint or weak falsification boundary.",
+    "External consumers can bypass this interface unless positive-support ingestion is gated on a valid packet reference."
+  ],
+  "disposition": {
+    "reproduction_replication_split": "KEEP",
+    "external_reproduction_as_independent_support": "KILL",
+    "packet_structure_as_independence_proof": "KILL",
+    "prospective_precommitment_integrity": "KEEP",
+    "negative_null_preservation": "KEEP",
+    "current_positive_support_activation": "KILL"
+  },
+  "execution_verification": "HOLD_NOT_OBSERVED",
+  "next": "PART_2_S09_REPLICATION_PACKET_ATTACK_AUDIT_AND_FIRST_PROSPECTIVE_PILOT_SELECTION"
+}
