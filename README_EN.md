@@ -17,7 +17,7 @@ It also maps conditions under which competition, separation, federation, dominat
 Do not treat every file as equally authoritative.
 
 1. `MASTER_RESEARCH_TOC_v0_2_EN.md` — current whole-research master TOC and five-part overload-control entry point
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md` — final purpose and invariants
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md` — final purpose and invariants
 3. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
 4. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — current structural/semantic-review state
 5. `state/REPOSITORY_NAVIGATION_v0_1.json` — detailed machine-readable classification
@@ -57,8 +57,8 @@ Operating rule:
 ## Core canon
 
 - Final purpose and invariants:
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
 - Self-interested coexistence:
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
