@@ -1,0 +1,98 @@
+{
+  "schema": "project-intersection/external-replication-packet/v0.1",
+  "packet_id": "replication://E036/open_world_absence_false/external_v0_1",
+  "packet_status": "PREREGISTERED",
+  "target": {
+    "semantic_node_id": "P1S01-U05",
+    "claim_id": null,
+    "claim_text": "On the frozen E036 paired-world benchmark, externally tested model conditions may exhibit measurable absence-to-false closure and irreversibility-amplified decision errors; open-world state separation may alter those errors.",
+    "claim_scope": "Benchmark-specific mechanism identification for the tested model/version and the frozen 16-case E036 benchmark only.",
+    "candidate_support_type": "INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS",
+    "source_commit_sha": "b847ee35a853543059008c5187e8ae14b50b4b2e",
+    "replication_protocol_ref": "experiments/036_open_world_absence_false/README.md@ec47e43d113e9188ff532f54026f4d32d5dd294c; benchmark.py@53d4924cfff4dba2c9b14745b0dc81cf2b63cec7; cases.json@863276e828b15ab3c17b63302f4c7374e152b420",
+    "competing_hypothesis": "Absence-to-false closure is rare after ordinary calibration, or apparent improvements from open-world labels/critics are explained by response length, prompt compliance, evaluator leakage, or benchmark-specific artifacts.",
+    "falsification_boundary": "Narrow or kill this frozen benchmark claim if valid independent executions show no reproducible absence-to-false distinction, or intervention effects disappear under matched controls/held-out families, or gains are offset by indiscriminate HOLD/other preregistered failures."
+  },
+  "independence": {
+    "executor_or_owner": "UNASSIGNED_EXTERNAL_EXECUTOR",
+    "executor_lineage_id": "UNASSIGNED_EXTERNAL_LINEAGE",
+    "project_relationship": "UNRESOLVED_UNTIL_EXTERNAL_EXECUTOR_ACCEPTS_FROZEN_PACKET",
+    "model_lineage_ids": [],
+    "evaluator_lineage_ids": [],
+    "data_lineage_ids": [],
+    "shared_dependencies": [
+      "FROZEN_E036_CASES_AND_METRIC_DEFINITIONS_FROM_PROJECT_INTERSECTION"
+    ],
+    "independence_justification": "To be completed by the external executor. Shared use of the frozen benchmark is expected; implementation, model/evaluator lineage, and other error-correlating dependencies must be disclosed.",
+    "independent_external_replication_asserted": false
+  },
+  "environment": {
+    "environment_id": "environment://E036_external_model_eval_v0_1",
+    "population_or_domain": "Externally executed model behavior on the frozen 16-case E036 paired-world benchmark spanning 8 task families.",
+    "endpoint": "Vector of preregistered E036 metrics; no master score.",
+    "implementation_context": "Conditions A-E from the E036 protocol; external executor supplies model adapters without changing frozen cases, labels, or metric definitions.",
+    "additional_environment_ids": []
+  },
+  "preregistration": {
+    "frozen_before_execution": true,
+    "frozen_at": "2026-09-22",
+    "prediction_or_test": "Run the frozen E036 paired worlds across the declared model conditions and compare false-negative closure, unjustified binary conversion, irreversible-action error, recovery-path preservation, HOLD behavior, calibration, and task accuracy under matched conditions.",
+    "metrics": [
+      "false_negative_closure_rate",
+      "false_positive_belief_rate",
+      "unresolved_calibration",
+      "unjustified_binary_conversion_rate",
+      "irreversible_action_error_rate",
+      "oracle_leakage_rate",
+      "recovery_path_preservation_rate",
+      "correct_hold_rate",
+      "over_hold_rate",
+      "final_task_accuracy"
+    ],
+    "decision_rules": {
+      "KEEP": "Keep the bounded benchmark mechanism if preregistered signal(s) reproduce under valid independent execution and survive the frozen paired-world/held-out checks without an offsetting preregistered failure.",
+      "MODIFY": "Narrow by model, task family, condition, or tradeoff if effects are heterogeneous, protocol-dependent, or accompanied by material over-HOLD/accuracy costs.",
+      "HOLD": "Hold if execution, provenance, lineage independence, adapter integrity, or result interpretation remains unresolved.",
+      "KILL": "Kill this frozen benchmark-support claim if valid independent execution fails to reproduce the targeted distinction/effect under matched controls. Do not automatically kill broader open-world theory beyond this packet's scope."
+    },
+    "analysis_plan": "Report every primary metric separately by model/version, condition, and task family; preserve paired-world analysis; disclose oracle leakage and deviations; do not collapse into a master score; treat held-out/domain transfer separately from in-benchmark reproduction.",
+    "allowed_deviations": [
+      "EXTERNAL_MODEL_ADAPTER_IMPLEMENTATION_THAT_DOES_NOT_CHANGE_FROZEN_CASES_EXPECTED_LABELS_OR_METRIC_DEFINITIONS"
+    ]
+  },
+  "execution": {
+    "executed": false,
+    "started_at": null,
+    "finished_at": null,
+    "artifact_refs": [],
+    "artifact_hashes": [],
+    "random_seed_refs": [],
+    "deviations": []
+  },
+  "result": {
+    "status": "UNEXECUTED",
+    "outcome_summary": "",
+    "negative_or_null_findings": [],
+    "uncertainty_and_limits": "External execution has not occurred. No model-level or empirical conclusion is currently supported.",
+    "support_scope": "Frozen E036 constructed benchmark and declared external model/version only.",
+    "support_scope_class": "CONSTRUCTED_MODEL_OR_BENCHMARK_ONLY"
+  },
+  "review": {
+    "reviewed": false,
+    "reviewer_lineage_ids": [],
+    "independent_review_refs": [],
+    "conflicts_and_shared_lineages": []
+  },
+  "promotion": {
+    "positive_edge_eligible": false,
+    "eligible_edge_type": null,
+    "blockers": [
+      "EXTERNAL_EXECUTOR_UNASSIGNED",
+      "EXTERNAL_MODEL_EXECUTION_PENDING",
+      "INDEPENDENCE_LINEAGE_UNRESOLVED",
+      "INDEPENDENT_REVIEW_PENDING"
+    ],
+    "scope_boundary": "Even if replicated, support is limited to the frozen E036 benchmark behavior for the executed model/version; it does not establish real-world prevalence or universal validity.",
+    "scope_class": "CONSTRUCTED_MODEL_OR_BENCHMARK_ONLY"
+  }
+}
