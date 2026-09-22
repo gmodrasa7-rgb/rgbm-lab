@@ -28,9 +28,9 @@
       "5": 152
     },
     "note": "S14C added KO/EN audit plus root/meta/navigation census state.",
-    "observed_current_blob_paths": 1018,
-    "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1018 blobs."
+    "observed_current_blob_paths": 1020,
+    "snapshot_refresh_required": true,
+    "observation_note": "PART 1 final closure adds KO/EN audit pair; structural anchor remains 1018 until refresh."
   },
   "five_part_status": {
     "PART_1": {
@@ -39,7 +39,7 @@
         "theory",
         "research"
       ],
-      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+      "status": "FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE"
     },
     "PART_2": {
       "scope": [
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1018_PATH_SET_SYNCHRONIZED__PART1_ALL_268_PATHS_ROLE_CLASSIFIED__FINAL_CLOSURE_ASSESSMENT_PENDING",
-  "next_gate": "Run PART 1 final closure assessment: verify 268/268 paths are role-classified across root/theory/research, preserve LC-017/LC-022 and other HOLD gaps as open research rather than classification debt, then advance to PART 2 if no structural/semantic-lifecycle debt remains.",
+  "completion_claim": "PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_QUEUED__STRUCTURAL_ANCHOR_1018_CURRENT_MAIN_WILL_BE_1020",
+  "next_gate": "Run PART 2 S01 evidence-lifecycle census across experiments/edge_cases/reviews/references, starting with path/program/status classification and explicit execution-evidence separation.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S14C_COMPLETE_ROOT_35_PATHS_CLASSIFIED__READY_FOR_FINAL_CLOSURE_ASSESSMENT",
+      "status": "FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S14C_ROOT_META_NAVIGATION_CENSUS",
+      "latest_batch": "PART_1_FINAL_CLOSURE_AUDIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -453,22 +453,16 @@
         ]
       },
       "closure_assessment": {
-        "status": "NOT_READY_FOR_SEMANTIC_CLOSURE",
+        "status": "PASS_TO_PART_2",
         "date": "2026-09-22",
         "structural_debt_open_items": 0,
         "substantive_theory_family_first_pass": "COMPLETE",
-        "reviewed_semantic_units": 44,
-        "structural_paths": 259,
-        "structural_role_counts": {
-          "ROOT_META_OR_OTHER": 35,
-          "THEORY": 168,
-          "RESEARCH": 56
+        "path_role_classification": {
+          "root": "35/35",
+          "theory": "168/168",
+          "research": "65/65",
+          "total": "268/268"
         },
-        "reason": [
-          "S01-S13 closed the substantive current/recovered theory-family, lineage, placement, and explicit structural-debt loop.",
-          "PART 1 still contains research-program and root/navigation artifacts that have structural coverage but have not been content-level semantically classified in the S01-S13 unit review.",
-          "Path count is not semantic-unit count; bilingual copies, pointers, archives and historical bodies prevent using 44/259 as a meaningful completion percentage."
-        ],
         "boundary_residuals": [
           {
             "id": "LC-017",
@@ -479,12 +473,8 @@
             "status": "KEEP_SUBAXIS_HOLD_MECHANISM"
           }
         ],
-        "decision": "DO_NOT_CLOSE_PART_1",
-        "next_micro_batches": [
-          "S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS",
-          "S14B_REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE_CENSUS",
-          "S14C_ROOT_META_AND_NAVIGATION_CENSUS"
-        ]
+        "decision": "CLOSE_PART_1_FIRST_PASS_AND_ADVANCE",
+        "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
       },
       "s14a_research_program_census": {
         "status": "COMPLETE",
@@ -530,7 +520,41 @@
         "unclassified_paths": 0,
         "duplicate_groups": 0,
         "semantic_units_added": 0
+      },
+      "final_closure": {
+        "status": "PASS",
+        "date": "2026-09-22",
+        "audit_ko": "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_KO.md",
+        "audit_en": "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md",
+        "path_scope": {
+          "root": 35,
+          "theory": 168,
+          "research": 65,
+          "total": 268
+        },
+        "classified_paths": 268,
+        "structural_debt_open_items": 0,
+        "open_research_not_blocking_closure": [
+          "LC-017 KEEP_SUBAXIS_HOLD_MODEL",
+          "LC-022 KEEP_SUBAXIS_HOLD_MECHANISM",
+          "GAP A-Z",
+          "HOLD hypothesis empirical/external-validation debts"
+        ],
+        "interpretation": "First-pass semantic/lifecycle closure only; no claim of theory truth or repository-wide semantic completion."
       }
+    },
+    "PART_2": {
+      "status": "QUEUED",
+      "latest_batch": null,
+      "structural_paths": 234,
+      "scope": [
+        "experiments",
+        "edge_cases",
+        "reviews",
+        "references"
+      ],
+      "objective": "Classify evidence lifecycle and prevent design, synthetic result, review, or reference presence from being promoted into stronger evidence than actually exists.",
+      "next_batch": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
     }
   },
   "operational_guard": {
@@ -545,6 +569,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S14C_1018_PATH_REFRESH"
+    "last_verified_stage": "PART_1_FINAL_CLOSURE_AUDIT_PASS"
   }
 }

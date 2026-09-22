@@ -2118,7 +2118,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_FINAL_CLOSURE_ASSESSMENT",
+    "next_batch": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2463,5 +2463,14 @@
     "root_paths": 35,
     "classified": 35,
     "next": "PART_1_FINAL_CLOSURE_ASSESSMENT"
+  },
+  "part1_final_closure": {
+    "status": "PASS",
+    "date": "2026-09-22",
+    "audit_ko": "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_EN.md",
+    "path_role_classification": "268/268",
+    "structural_debt_open_items": 0,
+    "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
   }
 }
