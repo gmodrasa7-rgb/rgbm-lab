@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
-  "status": "ACTIVE_FAIL_CLOSED_GRAPH_CONSUMER_SEMANTIC_GATE",
+  "status": "ACTIVE_SEMANTIC_CONTRACT__MACHINE_ENFORCEMENT_UNVERIFIED",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
   "positive_support_edge_types": [],
@@ -199,7 +199,8 @@
     "typed_edge_preservation": "KEEP",
     "synthetic_as_real_world_support": "KILL",
     "external_prior_art_as_direct_validation": "KILL",
-    "confidence_aggregation": "HOLD_UNTIL_POSITIVE_EVIDENCE_SEMANTICS_AND_INDEPENDENCE_RULES_EXIST"
+    "confidence_aggregation": "HOLD_UNTIL_POSITIVE_EVIDENCE_SEMANTICS_AND_INDEPENDENCE_RULES_EXIST",
+    "consumer_enforcement": "HOLD_UNTIL_EXECUTABLE_VALIDATOR_AND_REPOSITORY_WIDE_CONSUMER_SCAN_PASS"
   },
   "enforcement": {
     "canonical_consumer_module": "engine/evaluation_ledger.py",
@@ -221,5 +222,14 @@
     "independence_rule": "Repeated edges sharing lineage_id are not independent confirmations. Any independence count must operate on distinct validated lineages, not edge count.",
     "external_validity_rule": "Synthetic or prior-art relations require a separate typed evidence transition before they can become real-world empirical support.",
     "current_positive_support_policy_status": "INACTIVE_BECAUSE_POSITIVE_SUPPORT_EDGE_TYPES_IS_EMPTY"
+  },
+  "enforcement_status": {
+    "semantic_contract_defined": true,
+    "graph_contract_linked": true,
+    "executable_validator_present": false,
+    "repository_wide_consumer_scan_completed": false,
+    "ci_enforced": false,
+    "decision": "HOLD",
+    "reason": "A JSON contract and graph pointer constrain interpretation by specification, but do not by themselves prove that every downstream consumer obeys the contract."
   }
 }
