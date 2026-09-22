@@ -38,12 +38,15 @@ VERIFICATION_STATUSES = {
     "EXTERNAL_ATTESTATION_ATTACHED",
     "INDEPENDENCE_AUDIT_ATTACHED",
 }
+PACKET_PHASES = {"PRE_REGISTERED", "RESULT_RECORDED"}
+PRECOMMITMENT_RECORD_STATUSES = {"PROSPECTIVE_PINNED", "LEGACY_RECONSTRUCTED"}
 TRI_STATE = {"YES", "NO", "PARTIAL", "UNRESOLVED"}
 
 REQUIRED_TOP_LEVEL = {
     "schema",
     "packet_id",
     "packet_mode",
+    "packet_phase",
     "claim",
     "precommitment",
     "artifact_boundary",
@@ -115,6 +118,12 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         f"unknown packet_mode: {mode!r}",
         code="replication_packet.mode_invalid",
     )
+    phase = packet.get("packet_phase")
+    _require(
+        phase in PACKET_PHASES,
+        f"unknown packet_phase: {phase!r}",
+        code="replication_packet.phase_invalid",
+    )
 
     claim = packet["claim"]
     _require(_mapping(claim), "claim must be an object", code="replication_packet.claim_invalid")
@@ -157,6 +166,8 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
             "analysis_rule",
             "result_blinding_mode",
             "post_result_change_policy",
+            "record_status",
+            "integrity_ref",
         },
         section="precommitment",
     )
@@ -170,6 +181,22 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "invalid result_blinding_mode",
         code="replication_packet.blinding_mode_invalid",
     )
+    _require(
+        pre["record_status"] in PRECOMMITMENT_RECORD_STATUSES,
+        "invalid precommitment record_status",
+        code="replication_packet.precommitment_record_status_invalid",
+    )
+    _require(
+        _text(pre["integrity_ref"]),
+        "precommitment.integrity_ref must be non-empty",
+        code="replication_packet.precommitment_integrity_missing",
+    )
+    if pre["record_status"] == "PROSPECTIVE_PINNED":
+        _require(
+            pre["integrity_ref"] != "UNAVAILABLE_LEGACY",
+            "prospective precommitment requires an immutable integrity reference",
+            code="replication_packet.prospective_precommitment_unpinned",
+        )
     for field in ("endpoint", "analysis_rule", "post_result_change_policy"):
         _require(
             _text(pre[field]),
@@ -280,7 +307,14 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
     _require(_mapping(result), "result_record must be an object", code="replication_packet.result_record_invalid")
     _require_fields(
         result,
-        {"run_status", "result_class", "output_artifacts", "deviations", "negative_null_preserved"},
+        {
+            "run_status",
+            "result_class",
+            "output_artifacts",
+            "deviations",
+            "negative_null_preserved",
+            "precommitment_integrity_ref",
+        },
         section="result_record",
     )
     _require(
@@ -316,6 +350,30 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "negative/null outcomes must be preserved",
         code="replication_packet.negative_null_not_preserved",
     )
+    _require(
+        _text(result["precommitment_integrity_ref"]),
+        "result_record.precommitment_integrity_ref must be non-empty",
+        code="replication_packet.result_precommitment_integrity_missing",
+    )
+    if pre["record_status"] == "PROSPECTIVE_PINNED":
+        _require(
+            result["precommitment_integrity_ref"] == pre["integrity_ref"],
+            "result record must preserve the exact prospective precommitment integrity reference",
+            code="replication_packet.precommitment_integrity_mismatch",
+        )
+    if phase == "PRE_REGISTERED":
+        _require(
+            result["run_status"] == "NOT_RUN",
+            "PRE_REGISTERED packet must remain NOT_RUN",
+            code="replication_packet.preregistered_has_result",
+        )
+    if phase == "RESULT_RECORDED":
+        _require(
+            result["run_status"] != "NOT_RUN",
+            "RESULT_RECORDED packet requires a recorded run outcome",
+            code="replication_packet.result_phase_without_result",
+        )
+
     if result["run_status"] == "NOT_RUN":
         _require(
             result["result_class"] == "NOT_RUN",
@@ -388,8 +446,11 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
             "INDEPENDENT_SYNTHETIC_REPLICATION",
             "INDEPENDENT_EMPIRICAL_REPLICATION",
         }
+        and phase == "RESULT_RECORDED"
         and result["run_status"] == "COMPLETED"
         and result["result_class"] == "SUPPORTED_WITHIN_SCOPE"
+        and pre["record_status"] == "PROSPECTIVE_PINNED"
+        and result["precommitment_integrity_ref"] == pre["integrity_ref"]
         and independence["independent_external_replication"] is True
         and independence["implementation_independence"] == "YES"
         and independence["source_lineage_group"] != "PROJECT_INTERSECTION_INTERNAL"
@@ -400,6 +461,8 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "valid": True,
         "packet_id": packet["packet_id"],
         "packet_mode": mode,
+        "packet_phase": phase,
+        "precommitment_record_status": pre["record_status"],
         "run_status": result["run_status"],
         "result_class": result["result_class"],
         "structurally_positive_candidate": structurally_positive_candidate,
