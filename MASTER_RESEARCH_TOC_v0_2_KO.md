@@ -77,7 +77,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- S12 현재 구조 동기화 path set: **998 blobs = 259 / 234 / 236 / 117 / 152**
+- S14A 현재 구조 동기화 path set: **1012 blobs = 268 / 234 / 241 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.2는 PART 1의 부분 의미그래프로 활성화되어 있으며 저장소 전체 의미완전성을 주장하지 않는다.
@@ -90,6 +90,8 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - S11에서 EISC의 현재 활성 KO/EN 진입점을 `RECOVERED` 계보와 분리하고, 복구 원본문을 `theory/archive/recovered/`에 보존했다. 과학적 증거등급은 변경하지 않았다.
 
 - S12에서 Resource Constitution v0.1/v0.3을 descendant 단위로 재감사했다. LC-014/015/016/018/019/020/021은 현 이론으로 병합, LC-017과 LC-022만 boundary residual로 유지, Scale-Transition은 기존 GAP-N에 귀속했다. 통합 Resource Constitution 정본 복원은 하지 않았다.
+
+- S14A에서 `research/`를 현재 65 paths 기준으로 전수 분류했고, Role-Reversal EN Original2 및 private historical 4개 KO/EN pair를 추가했다. 언어쌍 완성은 evidence/canon 승격으로 계산하지 않는다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.

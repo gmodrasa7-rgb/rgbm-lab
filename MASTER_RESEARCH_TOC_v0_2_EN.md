@@ -73,7 +73,7 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- S12 current structural synchronization path set: **998 blobs = 259 / 234 / 236 / 117 / 152**
+- S14A current structural synchronization path set: **1012 blobs = 268 / 234 / 241 / 117 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.2 is the active partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
@@ -86,6 +86,8 @@ The master index no longer grows as one monolithic document. Each shard provides
 - S11 separated current active EISC KO/EN entrypoints from recovered provenance and preserved recovered source bodies under `theory/archive/recovered/`; the scientific evidence grade was unchanged.
 
 - S12 re-audited Resource Constitution v0.1/v0.3 against current descendants. LC-014/015/016/018/019/020/021 were merged with provenance, LC-017 and LC-022 remain boundary residuals, and Scale-Transition stays routed to existing GAP-N. The unified Resource Constitution was not restored as canon.
+
+- S14A classified the current 65 `research/` paths and added the Role-Reversal English Original 2 plus KO/EN pairs for four private historical artifacts. Pair completion does not upgrade evidence or canon status.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.

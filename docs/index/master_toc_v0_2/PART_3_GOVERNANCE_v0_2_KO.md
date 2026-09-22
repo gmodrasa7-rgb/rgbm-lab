@@ -6,9 +6,9 @@
 이 문서는 단일 거대 목차의 과부하를 줄이기 위한 5분할 색인이다. 현재 저장소의 해당 범위를 **파일 경로 수준에서 전수 노출**하고, 기존 `MASTER_RESEARCH_TOC_v0_1_KO.md`의 직접 경로 호출 여부를 표시한다.
 
 - 범위: `governance`, `audits`, `state`
-- 현재 경로 수: **236**
+- 현재 경로 수: **241**
 - [R] v0.1에서 직접 경로가 호출됨: **58**
-- [U] v0.1에서 직접 경로가 호출되지 않음: **178**
+- [U] v0.1에서 직접 경로가 호출되지 않음: **183**
 - 신규 핵심 상태파일: `state/RESEARCH_RELATION_GRAPH_v0_2.json` — PART 1 부분 의미그래프. 현재 50 nodes / 75 relations, boundary residual 2개(LC-017, LC-022), active reviewed edge 55개.
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
@@ -45,6 +45,8 @@
 [U] `audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md`
 [U] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md`
 [R] `audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md`
+[U] `audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md`
+[U] `audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md`
 [U] `audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md`
 [U] `audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md`
@@ -79,6 +81,8 @@
 [R] `audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md`
 [U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md`
 [U] `audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md`
+[U] `audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md`
+[U] `audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_EN.md`
 [U] `audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md`
 [U] `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`
@@ -248,6 +252,7 @@
 [R] `state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
 [R] `state/REPOSITORY_NAVIGATION_v0_1.json`
 [U] `state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json`
+[U] `state/RESEARCH_PROGRAM_CENSUS_v0_1.json`
 [U] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md`
 [R] `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`
 [U] `state/RESEARCH_RELATION_GRAPH_v0_1.json`
