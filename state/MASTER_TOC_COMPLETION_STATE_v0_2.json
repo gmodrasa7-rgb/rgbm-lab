@@ -18,19 +18,19 @@
   },
   "current_tree": {
     "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-    "path_snapshot_commit_sha": "bfb37ce565a370e42f5a9aeac091dfb8fc043106",
-    "blobs": 1041,
+    "path_snapshot_commit_sha": "c3c38d990126584d1a0d02e12a7823e4fd566a91",
+    "blobs": 1044,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 270,
+      "3": 273,
       "4": 117,
       "5": 152
     },
-    "note": "Commit-anchored path set after PART 2 S05 artifacts: 1041 blobs. Exact tree SHA refresh remains pending.",
-    "observed_current_blob_paths": 1041,
+    "note": "Commit-anchored path set after PART 2 S06 artifacts: 1044 blobs. Exact tree SHA refresh remains pending.",
+    "observed_current_blob_paths": 1044,
     "snapshot_refresh_required": true,
-    "observation_note": "S05 added exactly three new paths (KO audit, EN audit, machine state); later synchronization updates existing files only."
+    "observation_note": "S06 added exactly three new paths (KO audit, EN audit, machine state); gate and graph were updated in place."
   },
   "five_part_status": {
     "PART_1": {
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD__S06_NEXT"
+      "status": "S06_PROVENANCE_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN__S07_NEXT"
     },
     "PART_3": {
       "scope": [
@@ -107,7 +107,13 @@
       "direct_consumer_surface_scan": "PASS_WITH_STATIC_BOUNDARY",
       "pytest_ci_execution": "UNRESOLVED",
       "indirect_dynamic_consumer_absence": "UNRESOLVED",
-      "repository_wide_runtime_enforcement": "HOLD"
+      "repository_wide_runtime_enforcement": "HOLD",
+      "lineage_policy": "ACTIVE_SEMANTIC_POLICY",
+      "project_internal_evidence_nodes": 58,
+      "external_prior_art_map_nodes": 1,
+      "independent_external_replication_nodes": 0,
+      "independent_external_replication_lineages": 0,
+      "positive_support_edges": 0
     }
   },
   "discovery_reservoir": {
@@ -115,8 +121,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "OBSERVED_1041_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD",
-  "next_gate": "Run PART 2 S06 evidence provenance/lineage independence audit: identify shared-source lineages, prevent pseudo-replication, distinguish internal review from independent replication, and expose the external-validation frontier.",
+  "completion_claim": "OBSERVED_1044_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S06_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
+  "next_gate": "Run PART 2 S07 External Validation Frontier & Minimum Replication Protocol: predefine the minimum provenance, population/domain, independent lineage, execution record, and falsification boundary required before any first positive-support transition.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -565,7 +571,7 @@
       }
     },
     "PART_2": {
-      "status": "S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD",
+      "status": "S06_PROVENANCE_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
       "scope_paths": 234,
       "s01_machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
       "s01_audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
@@ -580,12 +586,16 @@
         "INTERNAL_REVIEW_NOT_REPLICATION",
         "SYNTHETIC_NOT_EMPIRICAL"
       ],
-      "next_gate": "S06 evidence provenance / lineage independence audit",
+      "next_gate": "S07 external validation frontier & minimum replication protocol",
       "s05_machine_state": "state/PART2_S05_GRAPH_CONSUMER_SCAN_v0_1.json",
       "s05_audit_ko": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_KO.md",
       "s05_audit_en": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_EN.md",
       "s05_known_executable_test_config_surfaces_scanned": 77,
-      "s05_execution_verification": "HOLD"
+      "s05_execution_verification": "HOLD",
+      "s06_machine_state": "state/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_v0_1.json",
+      "s06_audit_ko": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md",
+      "s06_audit_en": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_EN.md",
+      "independent_external_replication_lineages": 0
     }
   },
   "operational_guard": {
@@ -600,6 +610,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_2_S05_STATIC_CONSUMER_SCAN_1041_PATH_SYNC"
+    "last_verified_stage": "PART_2_S06_PROVENANCE_LINEAGE_AUDIT_1044_PATH_SYNC"
   }
 }
