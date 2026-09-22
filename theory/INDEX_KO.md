@@ -7,9 +7,9 @@
 
 ## T0 — 최상위 목적
 
-- `FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
 
-현재 v0.9가 진입 정본이다. v0.1~v0.8은 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
+현재 v0.10이 진입 정본이다. v0.1~v0.9는 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
 
 ## T1 — 현재 핵심 이론·운영정의
 
@@ -70,7 +70,7 @@
 
 | family | 현재 진입점 | 구버전 처리 |
 |---|---|---|
-| Final Purpose | v0.9 | v0.1–v0.6 호환 pointer + archive body, v0.7–v0.8 historical body |
+| Final Purpose | v0.10 | v0.1–v0.6 호환 pointer + archive body, v0.7–v0.9 historical body |
 | Open-World Objective Capture | v0.2 | v0.1 pointer + archive body |
 | Candidate-Set Closure | v0.2 | v0.1 historical body |
 | Dominance Successor | v0.3 | v0.1–v0.2 historical bodies |
@@ -78,7 +78,7 @@
 | RECA | v0.2 | v0.1 historical body |
 | UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
 
-S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던 오류를 **v0.9로 교정**했다. root에 남은 과거 본문에는 SUPERSEDED 경고를 넣었다.
+S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던 오류를 **v0.10으로 교정**했다. root에 남은 과거 본문에는 SUPERSEDED 경고를 넣었다.
 
 주의: historical/superseded는 “거짓” 판정이 아니다. 현재 정본이 아니라는 뜻이며, 독립적인 미전승 아이디어가 발견되면 branch lifecycle을 통해 다시 검토한다.
 
