@@ -18,19 +18,19 @@
   },
   "current_tree": {
     "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-    "path_snapshot_commit_sha": "c780ea1c9318ab2584ca39ee73030a6a0752ffdc",
-    "blobs": 1038,
+    "path_snapshot_commit_sha": "bfb37ce565a370e42f5a9aeac091dfb8fc043106",
+    "blobs": 1041,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 267,
+      "3": 270,
       "4": 117,
       "5": 152
     },
-    "note": "Commit-anchored main path set after PART 2 S04 artifacts: 1038 blobs. Exact tree SHA has not yet been refreshed in this connector session.",
-    "observed_current_blob_paths": 1038,
+    "note": "Commit-anchored path set after PART 2 S05 artifacts: 1041 blobs. Exact tree SHA refresh remains pending.",
+    "observed_current_blob_paths": 1041,
     "snapshot_refresh_required": true,
-    "observation_note": "The 1035-path S03C anchor gained exactly three new S04 paths (KO audit, EN audit, semantic gate). Subsequent writes updated existing files only."
+    "observation_note": "S05 added exactly three new paths (KO audit, EN audit, machine state); later synchronization updates existing files only."
   },
   "five_part_status": {
     "PART_1": {
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S04_SEMANTIC_CONTRACT_COMPLETE__VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD__S05_NEXT"
+      "status": "S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD__S06_NEXT"
     },
     "PART_3": {
       "scope": [
@@ -101,7 +101,13 @@
       "repository_wide_consumer_scan": "NOT_COMPLETE",
       "runtime_automatic_enforcement": "NOT_DEMONSTRATED",
       "machine_enforcement": "HOLD_REPOSITORY_WIDE",
-      "positive_support_edge_types": 0
+      "positive_support_edge_types": 0,
+      "known_executable_test_config_surfaces_scanned": 77,
+      "direct_bypass_consumers_found": 0,
+      "direct_consumer_surface_scan": "PASS_WITH_STATIC_BOUNDARY",
+      "pytest_ci_execution": "UNRESOLVED",
+      "indirect_dynamic_consumer_absence": "UNRESOLVED",
+      "repository_wide_runtime_enforcement": "HOLD"
     }
   },
   "discovery_reservoir": {
@@ -109,8 +115,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "OBSERVED_1038_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S04_SEMANTIC_CONTRACT_AND_VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD",
-  "next_gate": "Run PART 2 S05: enumerate graph consumers and execution paths, verify that each relevant consumer either invokes the fail-closed evidence gate or cannot derive confidence/support from raw typed-edge degree, then execute the validator/tests when compute becomes independently available.",
+  "completion_claim": "OBSERVED_1041_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD",
+  "next_gate": "Run PART 2 S06 evidence provenance/lineage independence audit: identify shared-source lineages, prevent pseudo-replication, distinguish internal review from independent replication, and expose the external-validation frontier.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -559,7 +565,7 @@
       }
     },
     "PART_2": {
-      "status": "S02_EXPERIMENT_SEMANTIC_EVIDENCE_CLASSIFICATION_COMPLETE__S03_RELATION_MAPPING_IN_PROGRESS",
+      "status": "S05_STATIC_CONSUMER_SCAN_PASS__EXECUTION_VERIFICATION_HOLD",
       "scope_paths": 234,
       "s01_machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
       "s01_audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
@@ -574,7 +580,12 @@
         "INTERNAL_REVIEW_NOT_REPLICATION",
         "SYNTHETIC_NOT_EMPIRICAL"
       ],
-      "next_gate": "S03 claim/GAP relation mapping with typed evidence edges"
+      "next_gate": "S06 evidence provenance / lineage independence audit",
+      "s05_machine_state": "state/PART2_S05_GRAPH_CONSUMER_SCAN_v0_1.json",
+      "s05_audit_ko": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_KO.md",
+      "s05_audit_en": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_EN.md",
+      "s05_known_executable_test_config_surfaces_scanned": 77,
+      "s05_execution_verification": "HOLD"
     }
   },
   "operational_guard": {
@@ -589,6 +600,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_FINAL_CLOSURE_1020_PATH_REFRESH"
+    "last_verified_stage": "PART_2_S05_STATIC_CONSUMER_SCAN_1041_PATH_SYNC"
   }
 }
