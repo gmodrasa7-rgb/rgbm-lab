@@ -5,7 +5,7 @@
   "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1044,
+  "total_entries": 1047,
   "batches": {
     "PART_1": {
       "count": 268,
@@ -520,7 +520,7 @@
       ]
     },
     "PART_3": {
-      "count": 273,
+      "count": 276,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -570,6 +570,8 @@
         "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_KO.md",
         "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_EN.md",
         "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md",
+        "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_EN.md",
+        "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_KO.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
         "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
@@ -776,6 +778,7 @@
         "state/PART2_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_v0_1.json",
         "state/PART2_S05_GRAPH_CONSUMER_SCAN_v0_1.json",
         "state/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_v0_1.json",
+        "state/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_v0_1.json",
         "state/PATH_ALIAS_REGISTRY_v0_1.json",
         "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
         "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
@@ -2190,8 +2193,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "c3c38d990126584d1a0d02e12a7823e4fd566a91",
-  "path_snapshot_note": "1044-path commit-anchored queue after PART 2 S06 lineage audit; exact tree SHA refresh remains pending.",
+  "path_snapshot_commit_sha": "6c9e2bc24b859bcf521027c5d7854760202685e0",
+  "path_snapshot_note": "1047-path commit-anchored set after S07 protocol creation and S06 lineage-gate reconciliation; exact tree SHA refresh remains pending.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2512,7 +2515,7 @@
     },
     "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
   },
-  "next_batch": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL",
+  "next_batch": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE",
   "s04_evidence_laundering_graph_consumer_gate": {
     "status": "SEMANTIC_CONTRACT_COMPLETE__EXECUTABLE_VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD",
     "date": "2026-09-22",
@@ -2560,5 +2563,34 @@
     "independent_external_replication_lineages": 0,
     "positive_support_edges": 0,
     "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL"
+  },
+  "s06_evidence_provenance_lineage_independence_audit": {
+    "status": "COMPLETE__LINEAGE_GATE_STRENGTHENED__EXECUTION_VERIFICATION_HOLD",
+    "date": "2026-09-22",
+    "state": "state/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_v0_1.json",
+    "audit_ko": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_EN.md",
+    "evidence_nodes": 59,
+    "project_internal_nodes": 58,
+    "external_prior_art_map_nodes": 1,
+    "independent_external_replication_lineages": 0,
+    "positive_support_edges": 0,
+    "independent_confirmation_unit": "DISTINCT_VALIDATED_LINEAGE_ID",
+    "execution_verification": "HOLD_NOT_OBSERVED",
+    "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL"
+  },
+  "s07_external_validation_frontier_and_minimum_replication_protocol": {
+    "status": "PROTOCOL_DEFINED__POSITIVE_SUPPORT_NOT_ACTIVATED",
+    "date": "2026-09-22",
+    "state": "state/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_v0_1.json",
+    "audit_ko": "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_KO.md",
+    "audit_en": "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_EN.md",
+    "candidate_positive_support_types": [
+      "INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS",
+      "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS"
+    ],
+    "active_positive_support_edge_types": 0,
+    "current_independent_external_replication_lineages": 0,
+    "next": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE"
   }
 }
