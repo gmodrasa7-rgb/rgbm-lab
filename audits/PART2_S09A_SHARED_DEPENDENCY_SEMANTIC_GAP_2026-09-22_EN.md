@@ -73,3 +73,20 @@ Until execution:
 - static counterexample: **confirmed**
 - runtime reproduction: **UNRESOLVED**
 - positive-support promotion: **remain at zero**
+
+
+## S09A-1 Execution and Regression Status Update
+- Added regression test: `tests/test_external_replication_packet.py::test_known_gap_semantic_shared_dependency_can_still_pass_structural_eligibility`
+- Commit: `0289c71f9fa0fd6867880594c903c74c4340f93b`
+- The test does not endorse current behavior as desired policy. It is a **descriptive regression** that freezes the known acceptance path so later schema/validator changes can be compared against it.
+- A separate local clone/pytest execution was attempted, but the current working environment could not resolve `github.com` DNS and failed at repository clone. The same failed route will not be retried.
+- The exact set-intersection branch used by the connector-read validator was reproduced minimally: `COMMON_EVALUATOR_SERVICE_USED_BY_EXECUTOR_AND_REVIEWER` had an empty intersection with the disclosed dependency-lineage alias set. This reconfirms the core static counterexample but does not substitute for full repository pytest execution.
+
+Current decision:
+- static code-path counterexample: **TRUE_SUPPORTED**
+- minimal branch reproduction: **TRUE_SUPPORTED**
+- repository/runtime pytest execution: **UNRESOLVED_ENVIRONMENT_BLOCKED**
+- policy decision: **MODIFY remains**
+
+## Updated next single task
+Design the smallest schema change that separates protocol-shared dependencies from independence-relevant shared dependencies, while constructing a counterexample that ensures the existing E036 packet is not overblocked.
