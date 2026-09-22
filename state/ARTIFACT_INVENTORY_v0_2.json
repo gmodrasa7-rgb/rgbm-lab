@@ -3,21 +3,21 @@
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-  "path_snapshot_note": "1047-path commit-anchored set after PART 2 S07 protocol creation and S06/S07 lineage-gate reconciliation; exact tree SHA refresh remains pending.",
+  "path_snapshot_note": "1054-path commit-anchored set after PART 2 S08 replication-packet interface and TOC synchronization; exact tree SHA refresh remains pending.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1047,
+    "blobs": 1054,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 88,
+      "audits": 90,
       "docs": 152,
       "edge_cases": 9,
-      "engine": 28,
+      "engine": 29,
       "experiments": 204,
       "governance": 136,
       "public": 13,
@@ -25,22 +25,22 @@
       "research": 65,
       "reviews": 19,
       "runtime": 23,
-      "state": 52,
-      "tests": 42,
+      "state": 55,
+      "tests": 43,
       "theory": 168,
       "tools": 6
     },
     "by_shard": {
       "1": 268,
       "2": 234,
-      "3": 276,
-      "4": 117,
+      "3": 281,
+      "4": 119,
       "5": 152
     },
     "by_language_suffix": {
-      "EN": 281,
-      "KO": 282,
-      "UNSUFFIXED": 484
+      "EN": 282,
+      "KO": 283,
+      "UNSUFFIXED": 489
     }
   },
   "warnings": [
@@ -854,8 +854,8 @@
     },
     {
       "path": "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_EN.md",
-      "sha": "0fc7d0bbbf2bb942b1f2f8835694d887cf9a3048",
-      "size": 2423,
+      "sha": "e66d71a38f547b4b373881ef74746017d04bc22e",
+      "size": 3416,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "EN",
@@ -864,12 +864,12 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_CURRENT",
-      "content_state": "PROTOCOL_DEFINED_POSITIVE_SUPPORT_NOT_ACTIVATED"
+      "content_state": "S08_REAUDIT_REPRODUCTION_REPLICATION_SPLIT_ADOPTED"
     },
     {
       "path": "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_KO.md",
-      "sha": "a7a3ef17b6b1a587ccf24253d98f0063f2375645",
-      "size": 1921,
+      "sha": "fe7b31b8b1248adb4a7b0ea8a9c3c6c0d60b154a",
+      "size": 2538,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -878,7 +878,35 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_CURRENT",
-      "content_state": "PROTOCOL_DEFINED_POSITIVE_SUPPORT_NOT_ACTIVATED"
+      "content_state": "S08_REAUDIT_REPRODUCTION_REPLICATION_SPLIT_ADOPTED"
+    },
+    {
+      "path": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_EN.md",
+      "sha": "173d19edbcf6d82b5785013e983c01b2b6642f78",
+      "size": 4109,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_INTERFACE_CURRENT",
+      "content_state": "INTERFACE_DEFINED_EXECUTION_VERIFICATION_HOLD"
+    },
+    {
+      "path": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_KO.md",
+      "sha": "fbad81a6f8058cc6e24b46818a72731fad510d41",
+      "size": 3594,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_INTERFACE_CURRENT",
+      "content_state": "INTERFACE_DEFINED_EXECUTION_VERIFICATION_HOLD"
     },
     {
       "path": "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
@@ -4210,6 +4238,20 @@
       "shard": 4,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
+    },
+    {
+      "path": "engine/replication_packet.py",
+      "sha": "0ff3dc9dc008226a810bf3d2fb88ed1b6282bab8",
+      "size": 17427,
+      "top_level": "engine",
+      "extension": ".py",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "ENGINE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 4,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_VALIDATOR_CURRENT",
+      "content_state": "FAIL_CLOSED_PACKET_VALIDATOR_EXECUTION_UNVERIFIED"
     },
     {
       "path": "engine/test_constitutional_allocation_controller.py",
@@ -9075,8 +9117,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
-      "sha": "e00be9c44c0e29f0352dfd83b8d03dbc68089646",
-      "size": 9624,
+      "sha": "3cd7b91968ff47ad5c84eac28c49fd88137a8dab",
+      "size": 10358,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -9090,8 +9132,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
-      "sha": "864e341ccc49a96cd436714213b6b1809ec56031",
-      "size": 7567,
+      "sha": "7b418b26d2e47dcf718f2965a0d4474e151dd7d7",
+      "size": 8059,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -11263,8 +11305,8 @@
     },
     {
       "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
-      "sha": "6a74983d1e35e94b6cb8c738bc3e6987c57a8d4c",
-      "size": 13870,
+      "sha": "8856b505f6abd4f4565d5967eddac3c92f239fe6",
+      "size": 14600,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11272,8 +11314,8 @@
       "coarse_role": "STATE",
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
-      "semantic_status": "PART2_S06_S07_EVIDENCE_GATE_CURRENT",
-      "content_state": "S06_LINEAGE_BOUND_S07_PROTOCOL_DEFINED_RUNTIME_HOLD"
+      "semantic_status": "PART2_S06_S07_S08_EVIDENCE_GATE_CURRENT",
+      "content_state": "LINEAGE_BOUND_REPRODUCTION_EXCLUDED_PACKET_REFERENCE_REQUIRED_RUNTIME_HOLD"
     },
     {
       "path": "state/EXPERIMENT_REGISTRY_v0_1.json",
@@ -11445,8 +11487,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "70f7238742d836895219c01a2ff700d2ed5de287",
-      "size": 24561,
+      "sha": "a8692f7f312d7ab34c174fa512bb42f6bb8cbc6f",
+      "size": 25435,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11571,8 +11613,8 @@
     },
     {
       "path": "state/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_v0_1.json",
-      "sha": "599fe0c8d03aae912d27a0b450a7574aad2ba504",
-      "size": 3655,
+      "sha": "40b5e2b2ffa2a390faca556325db2860b1c20d0f",
+      "size": 5033,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11581,7 +11623,49 @@
       "master_toc_v0_1_direct_ref": false,
       "shard": 3,
       "semantic_status": "PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_CURRENT",
-      "content_state": "PROTOCOL_DEFINED_POSITIVE_SUPPORT_NOT_ACTIVATED"
+      "content_state": "S08_REPRODUCTION_REPLICATION_SPLIT_ADOPTED_POSITIVE_SUPPORT_INACTIVE"
+    },
+    {
+      "path": "state/PART2_S08_E007_EXTERNAL_REPRODUCTION_PACKET_v0_1.json",
+      "sha": "75bd99e2b5b2356b1e79f20f43855a8089dfaefa",
+      "size": 4958,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S08_E007_REPRODUCTION_CURRENT",
+      "content_state": "LEGACY_RECONSTRUCTED_EXTERNAL_REPRODUCTION_NOT_INDEPENDENT"
+    },
+    {
+      "path": "state/PART2_S08_REPLICATION_PACKET_INTERFACE_v0_1.json",
+      "sha": "564e0d165913879266f5623144d88386f1013d96",
+      "size": 5413,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_INTERFACE_CURRENT",
+      "content_state": "INTERFACE_COMPLETE_EXECUTION_VERIFICATION_HOLD"
+    },
+    {
+      "path": "state/PART2_S08_REPLICATION_PACKET_SCHEMA_v0_1.json",
+      "sha": "3f100f26f591d351e7eb8ff2e2bf8b818362a4a1",
+      "size": 6996,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_SCHEMA_CURRENT",
+      "content_state": "STRUCTURAL_SCHEMA_NO_EVIDENCE_PROMOTION"
     },
     {
       "path": "state/PATH_ALIAS_REGISTRY_v0_1.json",
@@ -11781,8 +11865,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "b2e21a6dc4bdeca12350a84be2b93367d7305b07",
-      "size": 150593,
+      "sha": "dabc9e7c0746d8c714f43fb39bf3a2c366e236e9",
+      "size": 152162,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -12380,6 +12464,20 @@
       "shard": 4,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
+    },
+    {
+      "path": "tests/test_replication_packet.py",
+      "sha": "956deee5edb48cbdf1a31546c3b334ddf40ea009",
+      "size": 9890,
+      "top_level": "tests",
+      "extension": ".py",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "TEST",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 4,
+      "semantic_status": "PART2_S08_REPLICATION_PACKET_TESTS_CURRENT",
+      "content_state": "REGRESSION_TESTS_PRESENT_EXECUTION_UNVERIFIED"
     },
     {
       "path": "tests/test_repository_structure.py",
@@ -15042,7 +15140,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "965fce6beb1bc359a556a379caa57d2ae1d0be3e",
+  "path_snapshot_commit_sha": "f0e4e3f2e6884275d340de6f7cadba53a72e1c8e",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -15221,5 +15319,29 @@
       "audits/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_2026-09-22_KO.md",
       "state/PART2_S07_EXTERNAL_VALIDATION_PROTOCOL_v0_1.json"
     ]
+  },
+  "s08_structural_refresh": {
+    "status": "COMPLETE_COMMIT_ANCHORED_TREE_SHA_PENDING",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "f0e4e3f2e6884275d340de6f7cadba53a72e1c8e",
+    "blob_paths": 1054,
+    "shard_counts": {
+      "1": 268,
+      "2": 234,
+      "3": 281,
+      "4": 119,
+      "5": 152
+    },
+    "new_paths_since_1047": [
+      "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_EN.md",
+      "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_KO.md",
+      "engine/replication_packet.py",
+      "state/PART2_S08_E007_EXTERNAL_REPRODUCTION_PACKET_v0_1.json",
+      "state/PART2_S08_REPLICATION_PACKET_INTERFACE_v0_1.json",
+      "state/PART2_S08_REPLICATION_PACKET_SCHEMA_v0_1.json",
+      "tests/test_replication_packet.py"
+    ],
+    "evidence_state_change": "NONE__POSITIVE_SUPPORT_REMAINS_ZERO",
+    "execution_verification": "HOLD_NOT_OBSERVED"
   }
 }
