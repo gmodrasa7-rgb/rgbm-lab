@@ -18,16 +18,16 @@
   },
   "current_tree": {
     "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-    "path_snapshot_commit_sha": "444d12e38dc6f99f0696a8d6b509d57a4eca3680",
-    "blobs": 1047,
+    "path_snapshot_commit_sha": "4e342d10949b24e385305a7dbf2a6ccd9e744615",
+    "blobs": 1054,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 276,
-      "4": 117,
+      "3": 281,
+      "4": 119,
       "5": 152
     },
-    "note": "1047-path commit-anchored set after S07 protocol creation and S06 lineage-gate reconciliation; exact tree SHA refresh remains pending.",
+    "note": "1054-path commit-anchored set after PART 2 S08 replication-packet interface; exact tree SHA refresh remains pending.",
     "observed_current_blob_paths": 1044,
     "snapshot_refresh_required": true,
     "observation_note": "S06 added exactly three new paths (KO audit, EN audit, machine state); gate and graph were updated in place."
@@ -122,7 +122,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "OBSERVED_1044_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S06_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
-  "next_gate": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE",
+  "next_gate": "PART_2_S09_REPLICATION_PACKET_ATTACK_AUDIT_AND_FIRST_PROSPECTIVE_PILOT_SELECTION",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -571,7 +571,7 @@
       }
     },
     "PART_2": {
-      "status": "S07_EXTERNAL_VALIDATION_PROTOCOL_DEFINED__POSITIVE_SUPPORT_NOT_ACTIVATED",
+      "status": "S08_REPLICATION_PACKET_INTERFACE_COMPLETE__LEGACY_REPRODUCTION_CLASSIFIED__EXECUTION_VERIFICATION_HOLD",
       "scope_paths": 234,
       "s01_machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
       "s01_audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
@@ -586,7 +586,7 @@
         "INTERNAL_REVIEW_NOT_REPLICATION",
         "SYNTHETIC_NOT_EMPIRICAL"
       ],
-      "next_gate": "S08 replication packet & independent reproduction interface",
+      "next_gate": "S09 replication packet attack audit & first prospective pilot selection",
       "s05_machine_state": "state/PART2_S05_GRAPH_CONSUMER_SCAN_v0_1.json",
       "s05_audit_ko": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_KO.md",
       "s05_audit_en": "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_EN.md",
@@ -607,7 +607,19 @@
       ],
       "s07_active_positive_support_edge_types": 0,
       "s07_independent_external_replication_lineages": 0,
-      "structural_path_set_after_s07": 1047
+      "structural_path_set_after_s07": 1047,
+      "s08_schema": "state/PART2_S08_REPLICATION_PACKET_SCHEMA_v0_1.json",
+      "s08_validator": "engine/replication_packet.py",
+      "s08_regression_tests": "tests/test_replication_packet.py",
+      "s08_worked_example": "state/PART2_S08_E007_EXTERNAL_REPRODUCTION_PACKET_v0_1.json",
+      "s08_machine_state": "state/PART2_S08_REPLICATION_PACKET_INTERFACE_v0_1.json",
+      "s08_audit_ko": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_KO.md",
+      "s08_audit_en": "audits/PART2_S08_REPLICATION_PACKET_INTERFACE_2026-09-22_EN.md",
+      "s08_e007_classification": "EXTERNAL_REPRODUCTION_NOT_INDEPENDENT_REPLICATION",
+      "s08_positive_support_edges": 0,
+      "s08_active_positive_support_edge_types": 0,
+      "s08_execution_verification": "HOLD_NOT_OBSERVED",
+      "structural_path_set_after_s08": 1054
     }
   },
   "operational_guard": {
@@ -622,6 +634,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_2_S07_PROTOCOL_DEFINED__1047_PATH_SYNC"
+    "last_verified_stage": "PART_2_S08_REPLICATION_PACKET_INTERFACE__1054_PATH_SYNC"
   }
 }
