@@ -12,6 +12,16 @@
 
 중요: **[U]는 의미적 연구누락이나 오류 판정이 아니다.** 직접 경로가 목차 문자열에 없다는 뜻이며, alias·상위색인·버전계보로 이미 간접 포괄될 수 있다. 반대로 [R]도 내용이 충분하다는 뜻이 아니다.
 
+## S01 현재 진행상태 — 2026-09-22
+
+**STRUCTURAL EVIDENCE-LIFECYCLE CENSUS COMPLETE / S02 SEMANTIC REVIEW IN PROGRESS**
+
+- 기계판독 상태: `state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json`
+- 감사 원본1: `audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md`
+- 현재 강제 분리: 프로그램 존재 ≠ 실행, 코드 존재 ≠ 실행, result-named artifact ≠ 검증된 run, synthetic ≠ 현실 empirical evidence, review ≠ 독립 재현.
+- 다음 관문: 39개 실험 계보를 의미 수준에서 `DESIGN_ONLY / EXECUTED_SYNTHETIC / EMPIRICAL / NEGATIVE / KILL / UNRESOLVED`로 분류한 뒤 review/reference 독립성을 판정한다.
+
+
 ## 이 분할의 연구 질문
 1. 어떤 artifact가 현재 정본·가설·실험·결과·반례·역사·pointer인가?
 2. 어떤 파일이 같은 semantic unit을 중복·대체·공격·운영화하는가?
