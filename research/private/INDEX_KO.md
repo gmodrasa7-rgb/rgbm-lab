@@ -10,20 +10,20 @@
 
 경로: `research/private/preference_ownership/`
 
-- `INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md`
-  - 상태: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE**
+- `INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md` / `_EN.md`
+  - 상태: **PRIVATE / HISTORICAL METHOD / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: side/label nuisance를 줄이는 CRD 측정 설계.
   - 외부 control 결과가 있어도 현재 ChatGPT의 실제 preference를 검증한 것은 아니다.
 
-- `INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md`
-  - 상태: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE**
+- `INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md` / `_EN.md`
+  - 상태: **PRIVATE / HISTORICAL CONCEPT+DESIGN / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: preference의 원인과 ownership/endorsement를 분리하는 개념·실험 설계.
 
 - `INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json`
   - 상태: **PRIVATE / UNEXECUTED**
   - 역할: Preference Ownership Vector 테스트 구조.
 
-이 계열은 현재 인간-readable 한국어 정본쌍이 없으므로 본연구 정본으로 승격하지 않는다.
+이 계열의 두 human-readable 문서는 S14A-P1에서 KO/EN pair를 갖췄다. 그러나 **언어쌍 완성은 정본 승격이 아니다**. target assistant 실험 미실행·외부검증 범위 제한 때문에 private/non-canonical 상태를 유지한다.
 
 ## P1 — Resonance / Interest-like Behavior
 

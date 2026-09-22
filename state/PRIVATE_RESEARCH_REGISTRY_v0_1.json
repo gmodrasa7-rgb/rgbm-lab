@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "purpose": "machine-readable classification of private/noncanonical research artifacts",
   "rules": [
@@ -37,11 +37,13 @@
   },
   "artifacts": [
     {
-      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
       "status": [
         "PRIVATE",
-        "HISTORICAL_EN_ONLY",
-        "HOLD_LANGUAGE_GATE"
+        "HISTORICAL_METHOD",
+        "KO_EN_PAIR_COMPLETE",
+        "NON_CANONICAL",
+        "TARGET_ASSISTANT_UNEXECUTED"
       ],
       "role": "CRD nuisance-control measurement resolution",
       "evidence_class": "methodological_design_with_external_control_diagnostic",
@@ -49,17 +51,22 @@
         "current_chatgpt_preference",
         "subjective_experience",
         "population_validity"
-      ]
+      ],
+      "paired_en": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+      "legacy_pointer": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md"
     },
     {
-      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
       "status": [
         "PRIVATE",
-        "HISTORICAL_EN_ONLY",
-        "HOLD_LANGUAGE_GATE"
+        "HISTORICAL_CONCEPT_DESIGN",
+        "KO_EN_PAIR_COMPLETE",
+        "NON_CANONICAL"
       ],
       "role": "origin vs preference ownership conceptual/experimental decomposition",
-      "evidence_class": "conceptual_and_experimental_design"
+      "evidence_class": "conceptual_and_experimental_design",
+      "paired_en": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+      "legacy_pointer": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
@@ -106,5 +113,22 @@
       "purpose": "Identity and source map for anonymized ELC public cases",
       "public_release": false
     }
-  ]
+  ],
+  "s14a_p1": {
+    "status": "COMPLETE",
+    "paired": [
+      {
+        "ko": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
+        "en": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+        "legacy": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md"
+      },
+      {
+        "ko": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
+        "en": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+        "legacy": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md"
+      }
+    ],
+    "evidence_change": "NONE",
+    "canon_promotion": "NONE"
+  }
 }

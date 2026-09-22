@@ -9,11 +9,11 @@ This directory preserves long-horizon hypotheses, measurement designs, and recov
 
 Path: `research/private/preference_ownership/`
 
-- Rank #2 Measurement Resolution v0.7: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE**; CRD nuisance-control measurement design, not validation of current ChatGPT preference.
-- Origin vs Ownership v0.3: **HISTORICAL_EN_ONLY / HOLD_LANGUAGE_GATE**; separates causal origin from ownership/endorsement.
+- Rank #2 Measurement Resolution v0.7: **PRIVATE / HISTORICAL METHOD / KO-EN PAIR COMPLETE / NON-CANONICAL**; CRD nuisance-control measurement design, not validation of current ChatGPT preference.
+- Origin vs Ownership v0.3: **PRIVATE / HISTORICAL CONCEPT+DESIGN / KO-EN PAIR COMPLETE / NON-CANONICAL**; separates causal origin from ownership/endorsement.
 - Preference Ownership Test Pack v0.3: **PRIVATE / UNEXECUTED**.
 
-These artifacts have no current Korean Original 1 counterpart and therefore cannot be promoted as current core canon.
+The two human-readable preference-ownership artifacts received KO/EN pairs in S14A-P1, but language-pair completion does not promote them to canon. They remain private/non-canonical pending actual discriminating tests.
 
 ## P1 — Resonance / Interest-like Behavior
 
