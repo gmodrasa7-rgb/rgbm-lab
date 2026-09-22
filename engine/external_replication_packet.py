@@ -320,6 +320,46 @@ def validate_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
             "reviewer lineage must be distinct from project-internal and executor lineages",
             code="external_replication_packet.reviewer_lineage_not_independent",
         )
+
+        support_lineages = set(independence["model_lineage_ids"])
+        support_lineages.update(independence["evaluator_lineage_ids"])
+        support_lineages.update(independence["data_lineage_ids"])
+        _require(
+            INTERNAL_LINEAGE not in support_lineages,
+            "project-internal model/evaluator/data lineage cannot create independent external positive support",
+            code="external_replication_packet.internal_support_lineage",
+        )
+
+        reviewer_lineages = set(review["reviewer_lineage_ids"])
+        reviewer_support_overlap = sorted(reviewer_lineages & support_lineages)
+        _require(
+            not reviewer_support_overlap,
+            f"reviewer lineage overlaps disclosed model/evaluator/data lineage: {reviewer_support_overlap}",
+            code="external_replication_packet.reviewer_support_lineage_overlap",
+            context={"overlap": reviewer_support_overlap},
+        )
+        _require(
+            not review["conflicts_and_shared_lineages"],
+            "positive eligibility is blocked by declared lineage conflicts/shared lineages until resolved",
+            code="external_replication_packet.unresolved_lineage_conflict",
+            context={"declared": review["conflicts_and_shared_lineages"]},
+        )
+
+        dependency_aliases = (
+            {INTERNAL_LINEAGE, executor_lineage}
+            | reviewer_lineages
+            | support_lineages
+        )
+        aliased_shared_dependencies = sorted(
+            set(independence["shared_dependencies"]) & dependency_aliases
+        )
+        _require(
+            not aliased_shared_dependencies,
+            f"shared dependency directly aliases a disclosed lineage: {aliased_shared_dependencies}",
+            code="external_replication_packet.shared_dependency_lineage_alias",
+            context={"overlap": aliased_shared_dependencies},
+        )
+
         _require(
             promotion.get("eligible_edge_type") == candidate_type,
             "eligible_edge_type must equal candidate_support_type",
