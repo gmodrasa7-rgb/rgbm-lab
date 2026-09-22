@@ -17,18 +17,18 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "0f282beddbd16cf31946c719569a395deeeac6ae",
+    "path_snapshot_tree_sha": "12a4806a100b5476f3a1493a49bacdf98b87cb25",
     "path_snapshot_commit_sha": "0e05cfc95e8821a1163ad267aad32299c9e775a6",
-    "blobs": 1026,
+    "blobs": 1029,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 255,
+      "3": 258,
       "4": 117,
       "5": 152
     },
-    "note": "Observed main snapshot after PART 2 S02 artifacts and shard links; this state-file update itself does not change the path set.",
-    "observed_current_blob_paths": 1026,
+    "note": "Observed main snapshot after PART 2 S03A artifacts: 1029 blobs. Existing state-file updates do not change the path count.",
+    "observed_current_blob_paths": 1029,
     "snapshot_refresh_required": false,
     "observation_note": "Observed main path set synchronized at 1026 blobs before this state-file content update; path set remains unchanged by updating this existing file."
   },
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S02_EXPERIMENT_SEMANTIC_EVIDENCE_CLASSIFICATION_COMPLETE__S03_RELATION_MAPPING_IN_PROGRESS"
+      "status": "S03A_EXPERIMENT_RELATION_OVERLAY_COMPLETE__S03B_NEXT"
     },
     "PART_3": {
       "scope": [
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "OBSERVED_1026_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_S02_EXPERIMENT_EVIDENCE_CLASSIFIED",
-  "next_gate": "Run PART 2 S03: map experiment/review/reference/edge-case semantic units to target claims and GAPs, then add relation-graph evidence edges typed as SYNTHETIC, INTERNAL_REVIEW, EXTERNAL_PRIOR_ART, NEGATIVE, or UNRESOLVED.",
+  "completion_claim": "OBSERVED_1029_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_COMPLETE__PART2_S03A_EXPERIMENT_RELATIONS_STAGED",
+  "next_gate": "Run PART 2 S03B: map reviews/, references/, and edge_cases/ semantic units to PART 1 targets/claims/GAPs with typed evidence, then validate before S03C merge.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
