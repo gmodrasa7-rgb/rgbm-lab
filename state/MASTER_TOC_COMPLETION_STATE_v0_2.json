@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
-    "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
-    "blobs": 1003,
+    "path_snapshot_tree_sha": "f68be8f72d81b58994665edb501de565b10afca6",
+    "path_snapshot_commit_sha": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
+    "blobs": 1012,
     "shard_counts": {
-      "1": 259,
+      "1": 268,
       "2": 234,
       "3": 241,
       "4": 117,
       "5": 152
     },
-    "note": "S14A added a KO/EN audit pair and machine census state; ELC v0.1 lifecycle notices changed content only.",
-    "observed_current_blob_paths": 1004,
-    "snapshot_refresh_required": true,
-    "observation_note": "S14A-B1 added English Original 2 for the Role-Reversal ICM process incident. Structural anchor remains 1003 until the private language-gate microbatches are complete."
+    "note": "S14A finalization includes 65 research paths after explicit KO/EN pairing and compatibility pointers.",
+    "observed_current_blob_paths": 1012,
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at 1012 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1003_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_56_OF_56_CLASSIFIED__BILINGUAL_DEBTS_OPEN__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run S14A-P: fully review the four private HISTORICAL_EN_ONLY human-readable artifacts and create Korean Original 1 / explicit English Original 2 pairs without promoting them to canon.",
+  "completion_claim": "CURRENT_1012_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_65_OF_65_CLASSIFIED__LANGUAGE_DEBT_ZERO__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Run PART 1 S14B: classify remaining theory/ navigation, compatibility-pointer, archive, and historical-body paths so structural paths are not mistaken for active semantic units.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT_RESOLVED__PRIVATE_LANGUAGE_GATES_OPEN",
+      "status": "S14A_COMPLETE_RESEARCH_65_PATHS_CLASSIFIED__LANGUAGE_DEBT_ZERO",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT",
+      "latest_batch": "PART_1_S14A_RESEARCH_PROGRAM_CENSUS_FINALIZATION",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -211,7 +211,7 @@
       },
       "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "S14A_BILINGUAL_DEBT__S14B_REMAINING_THEORY_NAV_POINTER_ARCHIVE__S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
+      "remaining_scope": "S14B_REMAINING_THEORY_NAV_POINTER_ARCHIVE__S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
       "version_lineage_cleanup": {
         "status": "COMPLETE",
         "classified_root_ko_paths": 18,
@@ -487,29 +487,27 @@
         ]
       },
       "s14a_research_program_census": {
-        "status": "COMPLETE_FIRST_PASS",
-        "research_paths": 56,
-        "classified_paths": 56,
+        "status": "COMPLETE",
+        "research_paths": 65,
+        "classified_paths": 65,
         "unclassified_paths": 0,
         "program_counts": {
-          "ROLE_REVERSAL_CASE": 1,
+          "ROLE_REVERSAL_CASE": 2,
           "ELC_GSC": 6,
           "ICM_STRESS": 2,
           "NAVIGATION": 2,
-          "PRIVATE_RESEARCH": 15,
+          "PRIVATE_RESEARCH": 23,
           "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": 2,
           "TOTAL_ICM_CAPACITY": 24,
           "UFER_UCP": 4
         },
-        "resolved_debts": [
-          "3 research index omissions",
-          "ELC v0.1 KO/EN lifecycle notice"
-        ],
         "open_debts": {
           "role_reversal_case_en_original_2": 0,
-          "private_historical_ko_original_1_language_gate": 4
+          "private_historical_ko_original_1_language_gate": 0,
+          "lifecycle_notice": 0,
+          "navigation_omissions": 0
         },
-        "result_boundary": "Lifecycle and semantic-role census only; no hypothesis truth promotion."
+        "result_boundary": "Research lifecycle/semantic-role classification complete; no automatic truth/evidence/canon promotion."
       },
       "s14a_b1": {
         "status": "COMPLETE",
@@ -530,6 +528,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT"
+    "last_verified_stage": "PART_1_S14A_FINAL_1012_PATH_ANCHOR"
   }
 }

@@ -2,13 +2,13 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
+  "path_snapshot_tree_sha": "f68be8f72d81b58994665edb501de565b10afca6",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1003,
+  "total_entries": 1012,
   "batches": {
     "PART_1": {
-      "count": 259,
+      "count": 268,
       "paths": [
         ".gitignore",
         "ARCHITECTURE_EN.md",
@@ -45,6 +45,7 @@
         "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
         "RESEARCH_MAP_EN.md",
         "RESEARCH_MAP_KO.md",
+        "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
         "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
         "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
         "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
@@ -65,11 +66,19 @@
         "research/private/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
         "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
         "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+        "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+        "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
         "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
         "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
         "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
         "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
         "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+        "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+        "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
         "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
         "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_EN.md",
         "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md",
@@ -2103,7 +2112,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S14A_P_PRIVATE_LANGUAGE_GATE_REVIEW",
+    "next_batch": "PART_1_S14B_REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE_CENSUS",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2149,8 +2158,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
-  "path_snapshot_note": "1003-path anchor refreshed after S14A research semantic census.",
+  "path_snapshot_commit_sha": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
+  "path_snapshot_note": "1012-path anchor after S14A research-language cleanup.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2422,5 +2431,11 @@
     "en": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
     "evidence_status": "OBSERVED_PROCESS_INCIDENT__CAUSAL_MECHANISM_UNRESOLVED",
     "next": "PART_1_S14A_P_PRIVATE_LANGUAGE_GATE_REVIEW"
+  },
+  "s14a_current_census": {
+    "status": "COMPLETE",
+    "research_paths": 65,
+    "open_language_debts": 0,
+    "next": "PART_1_S14B_REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE_CENSUS"
   }
 }

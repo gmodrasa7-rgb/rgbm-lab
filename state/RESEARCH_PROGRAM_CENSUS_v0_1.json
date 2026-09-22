@@ -1,37 +1,37 @@
 {
   "schema_version": "0.1",
   "date": "2026-09-22",
-  "status": "S14A_CONTENT_LEVEL_RESEARCH_PROGRAM_CENSUS",
+  "status": "S14A_COMPLETE_CURRENT_RESEARCH_PROGRAM_CENSUS",
   "scope": "research/",
-  "path_count": 56,
-  "interpretation_boundary": "Classification is lifecycle/semantic-role mapping, not validation of hypotheses or empirical claims.",
+  "path_count": 65,
+  "interpretation_boundary": "Lifecycle/semantic-role classification only; not truth validation, not canon promotion, and not evidence promotion.",
   "counts": {
     "program": {
-      "ROLE_REVERSAL_CASE": 1,
+      "ROLE_REVERSAL_CASE": 2,
       "ELC_GSC": 6,
       "ICM_STRESS": 2,
       "NAVIGATION": 2,
-      "PRIVATE_RESEARCH": 15,
+      "PRIVATE_RESEARCH": 23,
       "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": 2,
       "TOTAL_ICM_CAPACITY": 24,
       "UFER_UCP": 4
     },
     "lifecycle": {
-      "CURRENT_OBSERVED_CASE": 1,
+      "CURRENT_OBSERVED_CASE": 2,
       "CURRENT_UNEXECUTED": 12,
       "HISTORICAL_PREDECESSOR": 2,
       "CURRENT": 8,
       "CURRENT_NAVIGATION_INDEX": 4,
       "CURRENT_RESTRICTED": 1,
-      "LEGACY_POINTER": 13,
-      "HISTORICAL_EN_ONLY": 4,
+      "LEGACY_POINTER": 17,
+      "HISTORICAL_PAIRED_PRIVATE": 8,
       "PRIVATE_UNEXECUTED": 1,
       "ARCHIVED_SUPERSEDED_BODY": 6,
       "CURRENT_MACHINE_STATE": 2,
       "CURRENT_SUPPORTING": 2
     },
     "semantic_class": {
-      "PROCESS_INCIDENT_CASE_STUDY": 1,
+      "PROCESS_INCIDENT_CASE_STUDY": 2,
       "PREREGISTRATION_CANDIDATE": 2,
       "CASE_SYNTHESIS": 2,
       "PUBLIC_ANONYMIZED_CASE_SYNTHESIS": 2,
@@ -41,10 +41,12 @@
       "PRIVATE_NAVIGATION": 2,
       "FLAT_COMPATIBILITY_POINTER": 5,
       "CROSS_DOMAIN_OCP_POINTER": 2,
-      "GENERATIVE_AUDIT": 1,
-      "MEASUREMENT_OR_CONCEPT_DESIGN": 2,
+      "GENERATIVE_AUDIT": 2,
+      "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER": 4,
+      "MEASUREMENT_METHOD": 2,
+      "CONCEPT_EXPERIMENT_DESIGN": 2,
       "TEST_SPECIFICATION": 1,
-      "BEHAVIORAL_HYPOTHESIS_MODEL": 1,
+      "BEHAVIORAL_HYPOTHESIS_MODEL": 2,
       "INDEPENDENT_SIMULATION_DESIGN": 2,
       "HISTORICAL_RESEARCH_BODY": 6,
       "SUPERSEDED_RESEARCH_POINTER": 6,
@@ -58,16 +60,16 @@
       "PRIORITIZED_TEST_QUEUE": 2
     },
     "canonicality": {
-      "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED": 1,
+      "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED": 2,
       "RESEARCH_NOT_EVIDENCE": 2,
-      "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT": 2,
+      "HISTORICAL_PREDECESSOR_WITH_VISIBLE_SUPERSEDED_NOTICE": 2,
       "EVIDENCE_SYNTHESIS_NOT_PROOF": 2,
       "RESEARCH_FRAMEWORK_NOT_RESULT": 2,
       "NAVIGATION_ONLY": 4,
       "DO_NOT_PUBLISH": 1,
-      "NON_CANONICAL": 5,
+      "NON_CANONICAL": 9,
       "NOT_INTERSECTION_CANON": 2,
-      "NON_CANONICAL_PRIVATE": 5,
+      "NON_CANONICAL_PRIVATE": 9,
       "RESEARCH_HYPOTHESIS_NOT_RESULT": 2,
       "PROVENANCE_ONLY": 12,
       "RESEARCH_QUEUE_NOT_RESULT": 4,
@@ -80,26 +82,45 @@
   },
   "debts": {
     "missing_en_original_2": [],
-    "ko_language_gate": [
-      "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
-      "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
-      "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
-      "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
-    ],
+    "ko_language_gate": [],
     "lifecycle_notice_debt": [],
     "navigation_omissions": []
   },
-  "program_summary": {
-    "NAVIGATION": "2 active top-level research indexes",
-    "ICM_STRESS": "2 current KO/EN stress-test framework artifacts",
-    "ELC_GSC": "6 artifacts: current preregistration pair, current anonymized v0.2 case pair, historical v0.1 case pair",
-    "UFER_UCP": "4 current supporting research artifacts: concept-report pair + unexecuted high-information test queue pair",
-    "ROLE_REVERSAL_CASE": "1 observed KO process incident; causal mechanism unresolved; EN pair missing",
-    "PRIVATE_RESEARCH": "15 artifacts: 2 indexes, 1 restricted source map, 2 OCP cross-domain pointers, 5 flat compatibility pointers, 5 classified noncanonical historical/test artifacts",
-    "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": "2 current KO/EN simulation-design artifacts; not numerical results",
-    "TOTAL_ICM_CAPACITY": "24 artifacts: 6 current v0.2 bodies, 4 current v0.1 standalone research bodies, 6 v0.1 pointers, 6 archived bodies, 2 machine-state files"
+  "resolved_debts": {
+    "research_index_navigation_omissions": [
+      "ELC_GSC",
+      "ROLE_REVERSAL_CASE",
+      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
+    ],
+    "elc_v0_1_lifecycle_notice": [
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
+    ],
+    "role_reversal_en_original_2": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
+    "private_human_readable_language_gates": [
+      "Rank #2 Measurement Resolution v0.7",
+      "Rank #2 Origin vs Ownership v0.3",
+      "Interest/Boredom/Resonance Model v0.1",
+      "Pre-Embodiment Action Ranking Generative Audit v0.1"
+    ]
+  },
+  "current_private_rule": "KO/EN pairing removes language debt only; all four remain PRIVATE/NON-CANONICAL and their evidence status is unchanged.",
+  "current_anchor": {
+    "commit": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
+    "tree": "f68be8f72d81b58994665edb501de565b10afca6",
+    "total_paths": 1012,
+    "research_paths": 65
   },
   "entries": [
+    {
+      "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
+      "sha": "68c3ca4e3b8d023c81e64631d9164dbce18267ac",
+      "size": 25163,
+      "program": "ROLE_REVERSAL_CASE",
+      "lifecycle": "CURRENT_OBSERVED_CASE",
+      "semantic_class": "PROCESS_INCIDENT_CASE_STUDY",
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED"
+    },
     {
       "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
       "sha": "40754e80f0a22628f188f454436f4964d260a1d2",
@@ -107,11 +128,7 @@
       "program": "ROLE_REVERSAL_CASE",
       "lifecycle": "CURRENT_OBSERVED_CASE",
       "semantic_class": "PROCESS_INCIDENT_CASE_STUDY",
-      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED",
-      "debt": [
-        "MISSING_EN_ORIGINAL_2"
-      ],
-      "paired_en": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md"
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED"
     },
     {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
@@ -133,8 +150,8 @@
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "sha": "5c122720113f160c509b0e77239d7f88b2a1e842",
-      "size": 1106,
+      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
+      "size": 1435,
       "program": "ELC_GSC",
       "lifecycle": "HISTORICAL_PREDECESSOR",
       "semantic_class": "CASE_SYNTHESIS",
@@ -142,8 +159,8 @@
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "sha": "f454552fa236c68796c079ef57b5b4f86ad7a6fb",
-      "size": 7511,
+      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
+      "size": 7851,
       "program": "ELC_GSC",
       "lifecycle": "HISTORICAL_PREDECESSOR",
       "semantic_class": "CASE_SYNTHESIS",
@@ -187,8 +204,8 @@
     },
     {
       "path": "research/INDEX_EN.md",
-      "sha": "7d9f804424a71a8670f85de5300b3b83d38b82cc",
-      "size": 1783,
+      "sha": "0e6b282489125f6f0c025b98e8d9a8b53c153205",
+      "size": 2852,
       "program": "NAVIGATION",
       "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "semantic_class": "NAVIGATION",
@@ -196,8 +213,8 @@
     },
     {
       "path": "research/INDEX_KO.md",
-      "sha": "d7c8894aaaf66c5eb78e2ee31dc3f3e03ef0e42e",
-      "size": 1953,
+      "sha": "2e08a57d14e1cee149b1c17d87ecb51925461b6e",
+      "size": 3015,
       "program": "NAVIGATION",
       "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "semantic_class": "NAVIGATION",
@@ -214,8 +231,8 @@
     },
     {
       "path": "research/private/INDEX_EN.md",
-      "sha": "cb5521056b77cb00c9143df220bb6f247348e57b",
-      "size": 2278,
+      "sha": "bb9788e59e18483e33a510e1b7e1bcdac34e29b1",
+      "size": 2503,
       "program": "PRIVATE_RESEARCH",
       "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "semantic_class": "PRIVATE_NAVIGATION",
@@ -223,8 +240,8 @@
     },
     {
       "path": "research/private/INDEX_KO.md",
-      "sha": "984c128cf5115b58e13f5bc7b9ce382b42f0a254",
-      "size": 3200,
+      "sha": "887095f7138b83df511a32f2d1d35872f3960288",
+      "size": 3522,
       "program": "PRIVATE_RESEARCH",
       "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "semantic_class": "PRIVATE_NAVIGATION",
@@ -285,40 +302,85 @@
       "canonicality": "NOT_INTERSECTION_CANON"
     },
     {
-      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
-      "sha": "33a36c64b94c5224f244387cf8c2b912037149bd",
-      "size": 23388,
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+      "sha": "263bedb58e1a4165817fb80efca06dcf58399f33",
+      "size": 23432,
       "program": "PRIVATE_RESEARCH",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
       "semantic_class": "GENERATIVE_AUDIT",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
+      "sha": "5e4bcc6e7564f24d4587d8075d032d0c720e88f8",
+      "size": 18660,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "GENERATIVE_AUDIT",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "sha": "3da6c85ae27c600566a09e24ea6389caa95febcd",
+      "size": 504,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+      "sha": "eb68d8cf8acf76f1174f024d51fdc895bb9d6679",
+      "size": 4523,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "MEASUREMENT_METHOD",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
+      "sha": "64f4ef44a0a4f8e8cfb28f0ccb265dbf9a5b561e",
+      "size": 4765,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "MEASUREMENT_METHOD",
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
-      "sha": "7ab31921b09f3dbc9ce9ce2b6950729bc8a59b87",
-      "size": 4484,
+      "sha": "bbe44b0cf32f68465efd4be31cbb4579fab78547",
+      "size": 474,
       "program": "PRIVATE_RESEARCH",
-      "lifecycle": "HISTORICAL_EN_ONLY",
-      "semantic_class": "MEASUREMENT_OR_CONCEPT_DESIGN",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+      "sha": "9367e180ea7979f3bc91b0e000e1035b1d0dcd5f",
+      "size": 7808,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "CONCEPT_EXPERIMENT_DESIGN",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
+      "sha": "6228bcb05c673c47815c22059a46069b57baa6bf",
+      "size": 8122,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "CONCEPT_EXPERIMENT_DESIGN",
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
-      "sha": "f65cac3a7a8a811646b8e45066b7384174893c49",
-      "size": 7764,
+      "sha": "6fc1c76c7ef257ce2a49640c4ac7e67b92941a69",
+      "size": 479,
       "program": "PRIVATE_RESEARCH",
-      "lifecycle": "HISTORICAL_EN_ONLY",
-      "semantic_class": "MEASUREMENT_OR_CONCEPT_DESIGN",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
@@ -327,8 +389,7 @@
       "program": "PRIVATE_RESEARCH",
       "lifecycle": "PRIVATE_UNEXECUTED",
       "semantic_class": "TEST_SPECIFICATION",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "debt": []
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
@@ -340,16 +401,31 @@
       "canonicality": "NON_CANONICAL"
     },
     {
-      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
-      "sha": "4b415554e6794584b074c53b9659ea5a43509e63",
-      "size": 7220,
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+      "sha": "36bab51f392d4e87ca8801eaba4c9e27c5c2a3f9",
+      "size": 7253,
       "program": "PRIVATE_RESEARCH",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
       "semantic_class": "BEHAVIORAL_HYPOTHESIS_MODEL",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
+      "sha": "70a151e28f16588f7976a1184f0e72ac7c10547c",
+      "size": 7759,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "semantic_class": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "sha": "57126a3e1fc9ecfff5aee260737a24b3be4f37e5",
+      "size": 470,
+      "program": "PRIVATE_RESEARCH",
+      "lifecycle": "LEGACY_POINTER",
+      "semantic_class": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_EN.md",
@@ -621,23 +697,5 @@
       "semantic_class": "PRIORITIZED_TEST_QUEUE",
       "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     }
-  ],
-  "resolved_debts": {
-    "research_index_navigation_omissions": [
-      "ELC_GSC",
-      "ROLE_REVERSAL_CASE",
-      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
-    ],
-    "elc_v0_1_lifecycle_notice": [
-      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
-    ],
-    "role_reversal_case_en_original_2": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md"
-  },
-  "current_anchor": {
-    "commit": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
-    "tree": "9399b907e59df33aa32743537b62cc68b18181ee",
-    "total_paths": 1003,
-    "research_paths": 56
-  }
+  ]
 }

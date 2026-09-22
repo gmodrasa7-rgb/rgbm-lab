@@ -2,12 +2,12 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
-  "path_snapshot_note": "1003-path structural/content anchor refreshed after S14A research-program census and ELC v0.1 lifecycle notice correction. Later state-only writes may change state-file SHAs without changing the covered path set.",
+  "path_snapshot_tree_sha": "f68be8f72d81b58994665edb501de565b10afca6",
+  "path_snapshot_note": "1012-path structural/content anchor after S14A bilingual/private language-gate cleanup. State-file SHAs may self-change on this commit without changing the path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1003,
+    "blobs": 1012,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
@@ -22,7 +22,7 @@
       "governance": 136,
       "public": 13,
       "references": 2,
-      "research": 56,
+      "research": 65,
       "reviews": 19,
       "runtime": 23,
       "state": 41,
@@ -31,7 +31,7 @@
       "tools": 6
     },
     "by_shard": {
-      "1": 259,
+      "1": 268,
       "2": 234,
       "3": 241,
       "4": 117,
@@ -39,8 +39,8 @@
     },
     "by_language_suffix": {
       "UNSUFFIXED": 473,
-      "EN": 264,
-      "KO": 266
+      "EN": 269,
+      "KO": 270
     }
   },
   "warnings": [
@@ -9123,6 +9123,22 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
+      "lifecycle": "CURRENT_OBSERVED_CASE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "PROCESS_INCIDENT_CASE_STUDY",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "68c3ca4e3b8d023c81e64631d9164dbce18267ac",
+      "size": 25163,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 1,
+      "research_program": "ROLE_REVERSAL_CASE",
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED"
+    },
+    {
       "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
       "sha": "40754e80f0a22628f188f454436f4964d260a1d2",
       "size": 24163,
@@ -9136,10 +9152,7 @@
       "semantic_status": "PROCESS_INCIDENT_CASE_STUDY",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "ROLE_REVERSAL_CASE",
-      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED",
-      "semantic_debt": [
-        "MISSING_EN_ORIGINAL_2"
-      ]
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED"
     },
     {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
@@ -9187,7 +9200,7 @@
       "semantic_status": "CASE_SYNTHESIS",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "ELC_GSC",
-      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+      "canonicality": "HISTORICAL_PREDECESSOR_WITH_VISIBLE_SUPERSEDED_NOTICE"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
@@ -9203,7 +9216,7 @@
       "semantic_status": "CASE_SYNTHESIS",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "ELC_GSC",
-      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+      "canonicality": "HISTORICAL_PREDECESSOR_WITH_VISIBLE_SUPERSEDED_NOTICE"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
@@ -9271,8 +9284,8 @@
     },
     {
       "path": "research/INDEX_EN.md",
-      "sha": "f4187bbb473ee65e644adcd8fa87684432e8cfdc",
-      "size": 2789,
+      "sha": "0e6b282489125f6f0c025b98e8d9a8b53c153205",
+      "size": 2852,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
@@ -9287,8 +9300,8 @@
     },
     {
       "path": "research/INDEX_KO.md",
-      "sha": "dbc2dca27dbf517ee86a703cf2f539413f1ed56b",
-      "size": 2947,
+      "sha": "2e08a57d14e1cee149b1c17d87ecb51925461b6e",
+      "size": 3015,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
@@ -9319,8 +9332,8 @@
     },
     {
       "path": "research/private/INDEX_EN.md",
-      "sha": "cb5521056b77cb00c9143df220bb6f247348e57b",
-      "size": 2278,
+      "sha": "bb9788e59e18483e33a510e1b7e1bcdac34e29b1",
+      "size": 2503,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
@@ -9335,8 +9348,8 @@
     },
     {
       "path": "research/private/INDEX_KO.md",
-      "sha": "984c128cf5115b58e13f5bc7b9ce382b42f0a254",
-      "size": 3200,
+      "sha": "887095f7138b83df511a32f2d1d35872f3960288",
+      "size": 3522,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
@@ -9446,61 +9459,148 @@
       "canonicality": "NOT_INTERSECTION_CANON"
     },
     {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "GENERATIVE_AUDIT",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "263bedb58e1a4165817fb80efca06dcf58399f33",
+      "size": 23432,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "GENERATIVE_AUDIT",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "5e4bcc6e7564f24d4587d8075d032d0c720e88f8",
+      "size": 18660,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
       "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
-      "sha": "33a36c64b94c5224f244387cf8c2b912037149bd",
-      "size": 23388,
+      "sha": "3da6c85ae27c600566a09e24ea6389caa95febcd",
+      "size": 504,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "GENERATIVE_AUDIT",
+      "semantic_status": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "PRIVATE_RESEARCH",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "semantic_debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "MEASUREMENT_METHOD",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "eb68d8cf8acf76f1174f024d51fdc895bb9d6679",
+      "size": 4523,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "MEASUREMENT_METHOD",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "64f4ef44a0a4f8e8cfb28f0ccb265dbf9a5b561e",
+      "size": 4765,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
-      "sha": "7ab31921b09f3dbc9ce9ce2b6950729bc8a59b87",
-      "size": 4484,
+      "sha": "bbe44b0cf32f68465efd4be31cbb4579fab78547",
+      "size": 474,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "semantic_status": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "PRIVATE_RESEARCH",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "semantic_debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "CONCEPT_EXPERIMENT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "9367e180ea7979f3bc91b0e000e1035b1d0dcd5f",
+      "size": 7808,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "CONCEPT_EXPERIMENT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "6228bcb05c673c47815c22059a46069b57baa6bf",
+      "size": 8122,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
-      "sha": "f65cac3a7a8a811646b8e45066b7384174893c49",
-      "size": 7764,
+      "sha": "6fc1c76c7ef257ce2a49640c4ac7e67b92941a69",
+      "size": 479,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "semantic_status": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "PRIVATE_RESEARCH",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "semantic_debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
@@ -9516,8 +9616,7 @@
       "semantic_status": "TEST_SPECIFICATION",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "PRIVATE_RESEARCH",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "semantic_debt": []
+      "canonicality": "NON_CANONICAL_PRIVATE"
     },
     {
       "path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
@@ -9536,23 +9635,52 @@
       "canonicality": "NON_CANONICAL"
     },
     {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "36bab51f392d4e87ca8801eaba4c9e27c5c2a3f9",
+      "size": 7253,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
+      "lifecycle": "HISTORICAL_PAIRED_PRIVATE",
+      "coarse_role": "RESEARCH",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "content_state": "S14A_CLASSIFIED",
+      "sha": "70a151e28f16588f7976a1184f0e72ac7c10547c",
+      "size": 7759,
+      "top_level": "research",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 1,
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE"
+    },
+    {
       "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
-      "sha": "4b415554e6794584b074c53b9659ea5a43509e63",
-      "size": 7220,
+      "sha": "57126a3e1fc9ecfff5aee260737a24b3be4f37e5",
+      "size": 470,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_EN_ONLY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "semantic_status": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
       "content_state": "S14A_CLASSIFIED",
       "research_program": "PRIVATE_RESEARCH",
-      "canonicality": "NON_CANONICAL_PRIVATE",
-      "semantic_debt": [
-        "KO_ORIGINAL_1_LANGUAGE_GATE"
-      ]
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_EN.md",
@@ -10638,8 +10766,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "4170f2ee0c007ac0b6d4d53cc6122081cad8433d",
-      "size": 503738,
+      "sha": "99a15c6b6346e17d933aed38e16107a9abc68395",
+      "size": 511275,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10932,8 +11060,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "939250670290a8202bc076e5493daa688a1c5f02",
-      "size": 19330,
+      "sha": "9598cc4af4f6b11879e81cef1b2ae554f43cfcd5",
+      "size": 20490,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10988,8 +11116,8 @@
     },
     {
       "path": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
-      "sha": "617eb077ae192418803b2ca09a52559458698ca4",
-      "size": 3990,
+      "sha": "6971d7fdfbd075d76a925834063a282668a43b51",
+      "size": 6964,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11063,8 +11191,8 @@
       "master_toc_v0_1_direct_ref": false,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED",
-      "sha": "50f14ff9566e16ea0b784aa3c0c242999c40f36d",
-      "size": 24484,
+      "sha": "82973a1f181c94d9e73b668b09e0dc0def1e86df",
+      "size": 24944,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11142,8 +11270,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "bed2638a7ac2a4f7e505a43e83aca2c03c41dd87",
-      "size": 140041,
+      "sha": "74c0adfc8ff265e89ced5158b4811fd114441d2a",
+      "size": 141307,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -14221,7 +14349,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
+  "path_snapshot_commit_sha": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -14341,5 +14469,13 @@
         "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
       ]
     }
+  },
+  "s14a_current_census": {
+    "status": "COMPLETE",
+    "research_paths": 65,
+    "unclassified": 0,
+    "open_language_debts": 0,
+    "anchor_commit": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
+    "anchor_tree": "f68be8f72d81b58994665edb501de565b10afca6"
   }
 }
