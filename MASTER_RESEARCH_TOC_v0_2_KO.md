@@ -77,7 +77,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- PART 1 폐쇄 후 현재 구조 동기화 path set: **1041 blobs = 268 / 234 / 270 / 117 / 152**
+- PART 1 폐쇄 후 현재 구조 동기화 path set: **1044 blobs = 268 / 234 / 273 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.3은 PART 1 검토 의미단위와 PART 2 typed evidence를 연결하는 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
@@ -103,6 +103,8 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - S04에서 evidence-laundering 의미규칙을 분리했고 `engine/evaluation_ledger.py`에 fail-closed validator, `tests/test_evaluation_ledger.py`에 회귀 테스트가 존재함을 확인했다. 단 `.github/workflows/research-ci.yml`은 명시적으로 STORAGE-ONLY/manual 사양이며 실제 실행 PASS와 저장소 전체 consumer 강제는 입증되지 않았다. 따라서 **validator 설계는 KEEP, repository-wide/runtime enforcement는 HOLD**다.
 
 - S05에서 known executable/test/config surface **77개**(production Python 30 + test Python 42 + workflow 2 + runtime JSON 3)를 정적 스캔했다. raw typed-edge degree를 confidence/support로 바꾸는 별도 직접 consumer는 발견되지 않았다. 다만 동적/간접 로더 부재와 실제 pytest/CI 성공은 미검증이므로 **STATIC PASS / EXECUTION HOLD**다. 다음은 S06 provenance·lineage 독립성 감사다.
+
+- S06에서 59개 evidence node를 출처계보 기준으로 재감사했다. **58개는 Project Intersection 내부 origin, 1개는 external prior-art map**, 독립 외부 재현 node/lineage와 positive-support edge는 모두 **0**이다. 내부 방법 다양성은 보존하지만 외부독립으로 승격하지 않는다. 다음은 S07 최소 외부재현 프로토콜이다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
