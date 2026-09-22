@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "5cb084d2eb450745501c80048192c1f9db7f13e4",
-    "path_snapshot_commit_sha": "a7f195b2f06a66637cd84c357510e1af11802da9",
-    "blobs": 996,
+    "path_snapshot_tree_sha": "00b70f9a35ca6b11229e79556191b0f01e5d1129",
+    "path_snapshot_commit_sha": "706b6272269e43165821324f22408b2bd0616985",
+    "blobs": 998,
     "shard_counts": {
       "1": 259,
       "2": 234,
-      "3": 234,
+      "3": 236,
       "4": 117,
       "5": 152
     },
-    "note": "S11 refreshed the structural/content anchor after EISC lineage separation; later state-only writes may alter state-file SHAs without changing the covered path set.",
+    "note": "S12 refreshed the structural/content anchor after adding KO/EN residual-audit artifacts; later state-only writes may alter state-file SHAs without changing the covered path set.",
     "observed_current_blob_paths": 998,
-    "snapshot_refresh_required": true,
-    "observation_note": "S12 adds KO/EN residual-coverage audit files. Structural anchor remains 996 until post-S12 refresh."
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at 998 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_ANCHOR_996__CURRENT_MAIN_WILL_BE_998_AFTER_S12_AUDIT_FILES__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Refresh structural inventory to 998 paths, synchronize Master TOC/Part 1, then run PART 1 S13 root superseded-lineage debt re-audit.",
+  "completion_claim": "CURRENT_998_PATH_SET_SYNCHRONIZED_AFTER_S12_RESOURCE_CONSTITUTION_AUDIT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Run PART 1 S13 root superseded-lineage debt re-audit; close stale debt only after checking actual root/archive/pointer state.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -411,6 +411,21 @@
         ],
         "semantic_units_added": 0,
         "boundary_nodes_added": 1
+      },
+      "s12_structural_refresh": {
+        "status": "COMPLETE",
+        "blob_paths": 998,
+        "shard_counts": {
+          "1": 259,
+          "2": 234,
+          "3": 236,
+          "4": 117,
+          "5": 152
+        },
+        "new_paths": [
+          "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+          "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md"
+        ]
       }
     }
   },
@@ -426,6 +441,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT"
+    "last_verified_stage": "PART_1_S12_CURRENT_998_PATH_STRUCTURAL_REFRESH"
   }
 }

@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "5cb084d2eb450745501c80048192c1f9db7f13e4",
+  "path_snapshot_tree_sha": "00b70f9a35ca6b11229e79556191b0f01e5d1129",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 996,
+  "total_entries": 998,
   "batches": {
     "PART_1": {
       "count": 259,
@@ -511,7 +511,7 @@
       ]
     },
     "PART_3": {
-      "count": 234,
+      "count": 236,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -569,6 +569,8 @@
         "audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_KO.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
+        "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+        "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md",
         "audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_EN.md",
         "audits/STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md",
         "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md",
@@ -2142,8 +2144,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "a7f195b2f06a66637cd84c357510e1af11802da9",
-  "path_snapshot_note": "996-path anchor refreshed after S11 EISC current/provenance separation.",
+  "path_snapshot_commit_sha": "706b6272269e43165821324f22408b2bd0616985",
+  "path_snapshot_note": "998-path anchor refreshed after S12 Resource Constitution residual coverage audit.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2327,6 +2329,25 @@
       "GAP-N"
     ],
     "unified_canon_restore": "KILL",
+    "next": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
+  },
+  "s12_structural_snapshot_refresh": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "anchor_commit_sha": "706b6272269e43165821324f22408b2bd0616985",
+    "anchor_tree_sha": "00b70f9a35ca6b11229e79556191b0f01e5d1129",
+    "blob_paths": 998,
+    "shard_counts": {
+      "1": 259,
+      "2": 234,
+      "3": 236,
+      "4": 117,
+      "5": 152
+    },
+    "new_paths": [
+      "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
+      "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md"
+    ],
     "next": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
   }
 }
