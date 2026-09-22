@@ -64,6 +64,20 @@ S06 기준 현재:
 
 를 본다.
 
+## S08 재감사 — reproduction과 replication 분리
+
+S08에서 더 강한 반례가 확인됐다.
+
+외부 실행자가 Project Intersection과 다른 조직/개체여도 **프로젝트가 제공한 동일 구현·동일 테스트·동일 데이터**를 그대로 실행하면, 구현 오류의 계보는 공유될 수 있다. 따라서 이를 독립 외부복제로 세면 executor identity만 바꾼 pseudo-replication이 가능하다.
+
+이에 다음을 분리한다.
+
+- **EXTERNAL_REPRODUCTION**: 프로젝트 제공 artifact를 외부에서 다시 실행. 계산 재현성은 검증할 수 있으나 positive-support 독립복제로 승격하지 않는다.
+- **INDEPENDENT_SYNTHETIC_REPLICATION**: 외부 계보가 구현을 독립적으로 재구성해 같은 synthetic claim을 검사한다.
+- **INDEPENDENT_EMPIRICAL_REPLICATION**: 외부 계보가 현실 자료/관측으로 사전고정 claim을 검사한다.
+
+따라서 독립복제 후보에는 `implementation_independence=YES`가 추가로 필요하다. 단순히 외부 실행자라는 이유만으로는 부족하다.
+
 ## Transfer / 일반화
 
 일반화 주장은 최소한 서로 다른 **2개 environment_id**의 증거를 요구한다.
