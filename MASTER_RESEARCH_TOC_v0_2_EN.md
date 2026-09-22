@@ -73,7 +73,7 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Current structural synchronization after PART 1 closure: **1047 blobs = 268 / 234 / 276 / 117 / 152**
+- Current structural synchronization after PART 1 closure: **1054 blobs = 268 / 234 / 281 / 119 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.3 is the active partial graph joining reviewed PART 1 semantic units to typed PART 2 evidence and does not claim repository-wide semantic completeness.
@@ -98,6 +98,8 @@ The master index no longer grows as one monolithic document. Each shard provides
 - S06 re-audited the 59 evidence nodes by provenance lineage. **58 are Project Intersection-internal origin and 1 is an external prior-art map**; independent external replication nodes/lineages and positive-support edges are all **0**. A follow-up implementation audit found a future regression path in which positive edges were not bound tightly enough to source-node external-independence lineage. The validator now requires external/direct-validation source flags, exact canonical lineage binding, and distinct-lineage independent-confirmation counts. Regression tests are stored, but executed PASS remains unobserved, so **execution verification is HOLD**.
 
 - S07 defined two future positive-support candidates: `INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS` and `INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS`, with support scope, replication protocol, executor/control lineage, provenance, and falsification boundary required before activation. Active positive-support types remain **0**; defining the protocol does not create evidence. Next: **S08 replication packet / independent reproduction interface**.
+
+- S08 separated external reproduction from independent replication. External rerun of the same project implementation/tests/data is classified as **EXTERNAL_REPRODUCTION** and supports computational reproducibility only. Independent-replication candidates require a separately implemented lineage (`implementation_independence=YES`) plus prospective precommitment integrity. `engine/replication_packet.py` and regression tests are stored; the existing E007 public bundle is recorded as **REPRODUCED / not independent external replication / not positive-support eligible**. Repository test execution remains unobserved, so **EXECUTION HOLD** remains. Next: **S09 replication-packet attack audit + first prospective pilot selection**.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
