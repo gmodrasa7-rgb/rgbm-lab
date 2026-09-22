@@ -1,7 +1,7 @@
 # PART 2 S04 Evidence Laundering / Graph Consumer Gate — English Original 2
 ### 2026-09-22
 
-Status: **SEMANTIC CONTRACT COMPLETE / MACHINE ENFORCEMENT HOLD**
+Status: **SEMANTIC CONTRACT COMPLETE / EXECUTABLE VALIDATOR PRESENT / REPOSITORY-WIDE ENFORCEMENT HOLD**
 
 The v0.3 relation graph contains **59** PART 2 evidence nodes and **188** typed evidence edges.
 
@@ -38,3 +38,20 @@ Machine-readable semantic contract: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json
 Therefore the S04 evidence-laundering semantics are complete, while the claim that all consumers are actually enforced remains **HOLD**.
 
 Next: `PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS`.
+
+
+## Concurrent-commit reconciliation
+After the interruption shown in the screenshot, commit `18f24af4026b6e98668650067e0141c62b4df2d6` appeared in the repository and connected the S04 rules to a fail-closed validator in `engine/evaluation_ledger.py` plus regression tests in `tests/test_evaluation_ledger.py`.
+
+The earlier statement that no executable validator existed is therefore corrected.
+
+Current verified state:
+- executable validator: **PRESENT**
+- fail-closed unknown/overlapping edge-type checks: **PRESENT**
+- raw-degree-to-confidence prohibition API: **PRESENT**
+- regression tests: **PRESENT**
+- `.github/workflows/research-ci.yml`: **PRESENT**, but explicitly marked `STORAGE-ONLY MODE` and manual `workflow_dispatch` only
+- actually observed CI/test execution in this session: **NOT OBSERVED**
+- proof that every repository graph consumer must pass through the validator: **NOT COMPLETE**
+
+Therefore the validator design is **KEEP**, while repository-wide/runtime enforcement remains **HOLD**.
