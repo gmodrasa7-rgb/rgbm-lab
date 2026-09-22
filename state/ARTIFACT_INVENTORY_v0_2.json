@@ -2,19 +2,19 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "12a4806a100b5476f3a1493a49bacdf98b87cb25",
-  "path_snapshot_note": "1029-path structural/content anchor synchronized after PART 2 S03A artifacts. State-write commit may alter self-referential state-file SHAs without changing the path set.",
+  "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
+  "path_snapshot_note": "1035-path anchor after PART 2 S03C typed-evidence graph merge. Existing state writes may change self SHAs without changing the path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1029,
+    "blobs": 1035,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 76,
+      "audits": 80,
       "docs": 152,
       "edge_cases": 9,
       "engine": 28,
@@ -25,7 +25,7 @@
       "research": 65,
       "reviews": 19,
       "runtime": 23,
-      "state": 46,
+      "state": 48,
       "tests": 42,
       "theory": 168,
       "tools": 6
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 268,
       "2": 234,
-      "3": 258,
+      "3": 264,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 478,
-      "EN": 275,
-      "KO": 276
+      "UNSUFFIXED": 480,
+      "EN": 277,
+      "KO": 278
     }
   },
   "warnings": [
@@ -702,6 +702,62 @@
       "path": "audits/PART2_S03A_EXPERIMENT_RELATION_OVERLAY_2026-09-22_KO.md",
       "sha": "a669de820114bc892f2a3018169c625429bf0448",
       "size": 7130,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
+      "path": "audits/PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_2026-09-22_EN.md",
+      "sha": "02526c66e370045017a7461b4e8cf2908fb2a396",
+      "size": 6305,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
+      "path": "audits/PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_2026-09-22_KO.md",
+      "sha": "d798e3bf7772efd6a25925419acd621bdd38e883",
+      "size": 6559,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
+      "path": "audits/PART2_S03C_TYPED_EVIDENCE_GRAPH_MERGE_2026-09-22_EN.md",
+      "sha": "571f500ccdd62caed714c95ab260fb97a7c51091",
+      "size": 1320,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
+      "path": "audits/PART2_S03C_TYPED_EVIDENCE_GRAPH_MERGE_2026-09-22_KO.md",
+      "sha": "f49d0fd6697696cbd4e5a4b3ca87ca8ba11e37ea",
+      "size": 1690,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -11346,6 +11402,20 @@
       "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
     },
     {
+      "path": "state/PART2_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_v0_1.json",
+      "sha": "124715725b3943cb1ab1b2c8ce23fd50a7d1be87",
+      "size": 19787,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
+    },
+    {
       "path": "state/PATH_ALIAS_REGISTRY_v0_1.json",
       "sha": "0f91032b3e33dfb19e4a22f5ca610e65e809e48c",
       "size": 21618,
@@ -11498,6 +11568,20 @@
       "shard": 3,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
+    },
+    {
+      "path": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
+      "sha": "ec06a6fec5dff2b5aca9b0e914e652b85cf78bd4",
+      "size": 214807,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "shard": 3,
+      "semantic_status": "CURRENT_NEW_PATH_UNDER_ACTIVE_PART_REVIEW",
+      "content_state": "STRUCTURALLY_SYNCED_2026-09-22"
     },
     {
       "path": "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
