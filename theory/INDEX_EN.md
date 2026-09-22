@@ -7,9 +7,9 @@ Purpose: separate current core theory, supporting mechanisms, and historical/rec
 
 ## T0 — Top-level purpose
 
-- `FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
 
-v0.9 is the current entry canon. v0.1-v0.8 are historical/provenance.
+v0.10 is the current entry canon. v0.1-v0.9 are historical/provenance.
 
 ## T1 — Current core theory and operational definitions
 
@@ -66,7 +66,7 @@ Rule: **the current family entrypoint controls status.** Historical `CORE/HOLD` 
 
 | Family | Current entrypoint | Legacy handling |
 |---|---|---|
-| Final Purpose | v0.9 | v0.1–v0.6 compatibility pointers + archived bodies; v0.7–v0.8 historical bodies |
+| Final Purpose | v0.10 | v0.1–v0.6 compatibility pointers + archived bodies; v0.7–v0.9 historical bodies |
 | Open-World Objective Capture | v0.2 | v0.1 pointer + archived body |
 | Candidate-Set Closure | v0.2 | v0.1 historical body |
 | Dominance Successor | v0.3 | v0.1–v0.2 historical bodies |
@@ -74,7 +74,7 @@ Rule: **the current family entrypoint controls status.** Historical `CORE/HOLD` 
 | RECA | v0.2 | v0.1 historical body |
 | UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
 
-S06 corrected a concrete stale-pointer error: Final Purpose v0.1–v0.6 compatibility pointers still targeted v0.7 and now target **v0.9**. Historical root bodies now carry visible SUPERSEDED notices.
+S06 corrected a concrete stale-pointer error: Final Purpose v0.1–v0.6 compatibility pointers still targeted v0.7 and now target **v0.10**. Historical root bodies now carry visible SUPERSEDED notices.
 
 Historical/superseded does not mean false. It means not-current; unmatched ideas may be re-reviewed through the branch lifecycle.
 
