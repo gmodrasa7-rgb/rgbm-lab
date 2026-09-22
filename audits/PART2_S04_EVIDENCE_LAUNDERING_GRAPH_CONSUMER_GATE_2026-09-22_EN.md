@@ -1,7 +1,7 @@
 # PART 2 S04 Evidence Laundering / Graph Consumer Gate — English Original 2
 ### 2026-09-22
 
-Status: **COMPLETE / ACTIVE CONSUMER GATE**
+Status: **SEMANTIC CONTRACT COMPLETE / MACHINE ENFORCEMENT HOLD**
 
 The v0.3 relation graph contains **59** PART 2 evidence nodes and **188** typed evidence edges.
 
@@ -27,4 +27,14 @@ Disposition:
 - prior-art analogy → direct validation: **KILL**
 - confidence aggregation: **HOLD** until explicit positive-evidence semantics and independence/provenance rules exist.
 
-Machine gate: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json`
+Machine-readable semantic contract: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json`
+
+## Verification boundary
+- The graph's 59 evidence nodes / 188 typed evidence edges agree with the gate's edge-type census: **PASS**.
+- All nine evidence edge types remain separated from automatic positive-support promotion: **PASS**.
+- The JSON gate is not itself an executable validator. A graph pointer to the contract does not force downstream consumers to obey it.
+- Repository-wide consumer scanning, an executable validator, and CI enforcement have not yet been demonstrated.
+
+Therefore the S04 evidence-laundering semantics are complete, while the claim that all consumers are actually enforced remains **HOLD**.
+
+Next: `PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS`.
