@@ -1,0 +1,461 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "project-intersection/external-replication-packet/v0.1",
+  "title": "Project Intersection External Replication Packet v0.1",
+  "description": "Fail-closed handoff schema for an external lineage to reproduce or falsify a bounded Project Intersection claim without converting internal evidence density into support.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "packet_id",
+    "packet_status",
+    "target",
+    "independence",
+    "environment",
+    "preregistration",
+    "execution",
+    "result",
+    "review",
+    "promotion"
+  ],
+  "properties": {
+    "schema": {
+      "const": "project-intersection/external-replication-packet/v0.1"
+    },
+    "packet_id": {
+      "type": "string",
+      "minLength": 1
+    },
+    "packet_status": {
+      "enum": [
+        "TEMPLATE",
+        "PREREGISTERED",
+        "EXECUTED",
+        "REVIEWED",
+        "INVALIDATED",
+        "ARCHIVED"
+      ]
+    },
+    "target": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "semantic_node_id",
+        "claim_text",
+        "claim_scope",
+        "candidate_support_type",
+        "source_commit_sha",
+        "replication_protocol_ref",
+        "competing_hypothesis",
+        "falsification_boundary"
+      ],
+      "properties": {
+        "semantic_node_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_id": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "claim_text": {
+          "type": "string",
+          "minLength": 1
+        },
+        "claim_scope": {
+          "type": "string",
+          "minLength": 1
+        },
+        "candidate_support_type": {
+          "enum": [
+            "INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS",
+            "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS"
+          ]
+        },
+        "source_commit_sha": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{40}$"
+        },
+        "replication_protocol_ref": {
+          "type": "string",
+          "minLength": 1
+        },
+        "competing_hypothesis": {
+          "type": "string",
+          "minLength": 1
+        },
+        "falsification_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    },
+    "independence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executor_or_owner",
+        "executor_lineage_id",
+        "project_relationship",
+        "model_lineage_ids",
+        "evaluator_lineage_ids",
+        "data_lineage_ids",
+        "shared_dependencies",
+        "independence_justification",
+        "independent_external_replication_asserted"
+      ],
+      "properties": {
+        "executor_or_owner": {
+          "type": "string",
+          "minLength": 1
+        },
+        "executor_lineage_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "project_relationship": {
+          "type": "string",
+          "minLength": 1
+        },
+        "model_lineage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "evaluator_lineage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "data_lineage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "shared_dependencies": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "independence_justification": {
+          "type": "string",
+          "minLength": 1
+        },
+        "independent_external_replication_asserted": {
+          "type": "boolean"
+        }
+      }
+    },
+    "environment": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "environment_id",
+        "population_or_domain",
+        "endpoint",
+        "implementation_context"
+      ],
+      "properties": {
+        "environment_id": {
+          "type": "string",
+          "minLength": 1
+        },
+        "population_or_domain": {
+          "type": "string",
+          "minLength": 1
+        },
+        "endpoint": {
+          "type": "string",
+          "minLength": 1
+        },
+        "implementation_context": {
+          "type": "string",
+          "minLength": 1
+        },
+        "additional_environment_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "preregistration": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "frozen_before_execution",
+        "frozen_at",
+        "prediction_or_test",
+        "metrics",
+        "decision_rules",
+        "analysis_plan",
+        "allowed_deviations"
+      ],
+      "properties": {
+        "frozen_before_execution": {
+          "type": "boolean"
+        },
+        "frozen_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "prediction_or_test": {
+          "type": "string",
+          "minLength": 1
+        },
+        "metrics": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "minItems": 1,
+          "uniqueItems": true
+        },
+        "decision_rules": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "KEEP",
+            "MODIFY",
+            "HOLD",
+            "KILL"
+          ],
+          "properties": {
+            "KEEP": {
+              "type": "string",
+              "minLength": 1
+            },
+            "MODIFY": {
+              "type": "string",
+              "minLength": 1
+            },
+            "HOLD": {
+              "type": "string",
+              "minLength": 1
+            },
+            "KILL": {
+              "type": "string",
+              "minLength": 1
+            }
+          }
+        },
+        "analysis_plan": {
+          "type": "string",
+          "minLength": 1
+        },
+        "allowed_deviations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "execution": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "executed",
+        "started_at",
+        "finished_at",
+        "artifact_refs",
+        "artifact_hashes",
+        "random_seed_refs",
+        "deviations"
+      ],
+      "properties": {
+        "executed": {
+          "type": "boolean"
+        },
+        "started_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "finished_at": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "artifact_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "artifact_hashes": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "random_seed_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "deviations": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "result": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "status",
+        "outcome_summary",
+        "negative_or_null_findings",
+        "uncertainty_and_limits",
+        "support_scope"
+      ],
+      "properties": {
+        "status": {
+          "enum": [
+            "UNEXECUTED",
+            "REPLICATED",
+            "FAILED_TO_REPLICATE",
+            "NULL",
+            "MIXED",
+            "INVALID",
+            "UNRESOLVED"
+          ]
+        },
+        "outcome_summary": {
+          "type": "string"
+        },
+        "negative_or_null_findings": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "uncertainty_and_limits": {
+          "type": "string"
+        },
+        "support_scope": {
+          "type": "string"
+        }
+      }
+    },
+    "review": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "reviewed",
+        "reviewer_lineage_ids",
+        "independent_review_refs",
+        "conflicts_and_shared_lineages"
+      ],
+      "properties": {
+        "reviewed": {
+          "type": "boolean"
+        },
+        "reviewer_lineage_ids": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "independent_review_refs": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "conflicts_and_shared_lineages": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        }
+      }
+    },
+    "promotion": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "positive_edge_eligible",
+        "eligible_edge_type",
+        "blockers",
+        "scope_boundary"
+      ],
+      "properties": {
+        "positive_edge_eligible": {
+          "type": "boolean"
+        },
+        "eligible_edge_type": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "blockers": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1
+          },
+          "uniqueItems": true
+        },
+        "scope_boundary": {
+          "type": "string",
+          "minLength": 1
+        }
+      }
+    }
+  },
+  "x_project_intersection_invariants": [
+    "A self-asserted independence boolean is not sufficient; lineage disclosures and shared dependencies must be reviewed.",
+    "TEMPLATE or PREREGISTERED packets cannot create support.",
+    "UNEXECUTED, FAILED_TO_REPLICATE, NULL, MIXED, INVALID, or UNRESOLVED results cannot be sign-flipped into positive support.",
+    "Synthetic replication support is bounded to the constructed model/benchmark.",
+    "Empirical replication support is bounded to the declared population/domain and endpoint.",
+    "Post-result claim or endpoint changes create a new packet/version rather than retroactive success.",
+    "All negative/null findings and deviations are preserved."
+  ]
+}
