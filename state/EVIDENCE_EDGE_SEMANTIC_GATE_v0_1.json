@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
-  "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_SPEC__S06_LINEAGE_BOUND__S07_POSITIVE_PROTOCOL_DEFINED__REPOSITORY_WIDE_RUNTIME_ENFORCEMENT_HOLD",
+  "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_SPEC__S06_LINEAGE_BOUND__S07_S08_REPRODUCTION_SPLIT__REPOSITORY_WIDE_RUNTIME_ENFORCEMENT_HOLD",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
   "positive_support_edge_types": [],
@@ -238,7 +238,10 @@
       "project_claim_direct_validation=true"
     ],
     "canonical_lineage_binding": "edge.lineage_id MUST equal source evidence node source_lineage_group.",
-    "independent_confirmation_count_rule": "Count distinct validated lineage_id values, never positive edge count."
+    "independent_confirmation_count_rule": "Count distinct validated lineage_id values, never positive edge count.",
+    "replication_packet_requirement": "Any future positive-support source must reference a structurally valid project-intersection-replication-packet/v1 and pass separate S06/S07 review.",
+    "reproduction_exclusion": "EXTERNAL_REPRODUCTION is never positive-support eligible.",
+    "implementation_independence_rule": "Independent synthetic/empirical replication requires implementation_independence=YES; different executor identity alone is insufficient."
   },
   "enforcement_status": {
     "semantic_contract_defined": true,
@@ -285,7 +288,9 @@
           "claim_and_falsification_boundary_are_fixed_before_result_interpretation",
           "provenance_is_reviewable",
           "result_is_reproducible_from_supplied_artifacts",
-          "negative_or_null_result_is_preserved"
+          "negative_or_null_result_is_preserved",
+          "external_reproduction_of_project_supplied_implementation_is_not_positive_support",
+          "implementation_independence_is_yes"
         ]
       },
       "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS": {
@@ -304,7 +309,7 @@
     "activation_rule": "A candidate type is added to positive_support_edge_types only when at least one concrete evidence node passes its full type-specific gate. Defining the type does not create support.",
     "generalization_rule": "A positive edge supports only its declared support_scope. General promotion requires separate cross-environment and independent-external evidence gates.",
     "cross_environment_minimum": "A transfer/generalization claim requires at least two distinct environment_ids; this is a structural transfer check, not proof of universality.",
-    "independence_rule": "Different filenames, model names, providers, prompts, reviewers, or organizations are not automatically independent. Independence must be justified at the controlling source/evaluator/data lineage relevant to the claim.",
+    "independence_rule": "Different filenames, model names, providers, prompts, reviewers, or organizations are not automatically independent. Independence must be justified at the controlling source/evaluator/data lineage relevant to the claim. External reproduction of project-supplied implementation is tracked separately and cannot be relabeled as independent replication.",
     "failure_rule": "Failed, null, or narrowing replications remain evidence and cannot be deleted or sign-flipped because they block promotion."
   }
 }
