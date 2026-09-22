@@ -1,0 +1,263 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-22",
+  "status": "S14C_ROOT_META_NAVIGATION_CENSUS_COMPLETE",
+  "scope": "repository root",
+  "path_count": 35,
+  "counts": {
+    "REPOSITORY_OPERATION": 2,
+    "REPOSITORY_ARCHITECTURE": 2,
+    "ROOT_COMPATIBILITY_POINTER": 5,
+    "AUTHORSHIP_CITATION_METADATA": 2,
+    "CANONICAL_REPOSITORY_ROUTING": 2,
+    "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED": 1,
+    "COMMUNITY_GOVERNANCE": 2,
+    "CONTRIBUTION_WORKFLOW": 2,
+    "MACHINE_DOMAIN_ROUTING": 1,
+    "ACTIVE_FACET_NAVIGATION": 2,
+    "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL": 2,
+    "CURRENT_MASTER_TOC": 2,
+    "PROVENANCE_RECORD": 2,
+    "PUBLIC_INTENT_DECLARATION": 2,
+    "PRIMARY_REPOSITORY_ENTRYPOINT": 2,
+    "ACTIVE_EVIDENCE_DEBT_NAVIGATION": 2,
+    "ACTIVE_RESEARCH_MAP": 2
+  },
+  "interpretation_boundary": [
+    "Root metadata/navigation artifacts are not scientific evidence by their mere presence.",
+    "Master TOC, research map, facet index, and coverage matrix are navigation/control surfaces rather than theory truth.",
+    "README.md and other unsuffixed guide files may be compatibility pointers; KO/EN paired originals control meaning.",
+    "MASTER_RESEARCH_TOC_v0_1 remains a detailed reference layer; v0.2 is the current top-level master entry point.",
+    "CLAIMS.md remains language-gated legacy material and cannot independently promote claims."
+  ],
+  "corrections_in_s14c": [
+    "README_KO/EN reading order changed from MASTER_RESEARCH_TOC_v0_1 to current v0_2 and MASTER_TOC_COMPLETION_STATE_v0_2.",
+    "README.md normalized from duplicate full KO body to compatibility pointer.",
+    "MASTER_RESEARCH_TOC_v0_1 KO/EN explicitly marked detail/reference and not the top-level entrypoint."
+  ],
+  "validation": {
+    "classified_paths": 35,
+    "unclassified_paths": 0,
+    "byte_identical_duplicate_groups": 0,
+    "current_master_toc": [
+      "MASTER_RESEARCH_TOC_v0_2_KO.md",
+      "MASTER_RESEARCH_TOC_v0_2_EN.md"
+    ],
+    "detailed_reference_toc": [
+      "MASTER_RESEARCH_TOC_v0_1_KO.md",
+      "MASTER_RESEARCH_TOC_v0_1_EN.md"
+    ]
+  },
+  "entries": [
+    {
+      "path": ".gitignore",
+      "sha": "9bc03e232c7ca9b2c7bddb70c41a8f446e4369a0",
+      "size": 272,
+      "category": "REPOSITORY_OPERATION"
+    },
+    {
+      "path": "ARCHITECTURE_EN.md",
+      "sha": "7197c357538dbafc0f6748020d4ef50e9df90b99",
+      "size": 2614,
+      "category": "REPOSITORY_ARCHITECTURE"
+    },
+    {
+      "path": "ARCHITECTURE_KO.md",
+      "sha": "8beee5c4fe3f429a0e299b34f20913c927c54320",
+      "size": 2558,
+      "category": "REPOSITORY_ARCHITECTURE"
+    },
+    {
+      "path": "ARCHITECTURE.md",
+      "sha": "865c6df6378e8eefd63ca4a95d1c50e9dc588680",
+      "size": 357,
+      "category": "ROOT_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "AUTHORS.md",
+      "sha": "3af1f95b6ee6b5f641be8220fb24dd00c2954256",
+      "size": 826,
+      "category": "AUTHORSHIP_CITATION_METADATA"
+    },
+    {
+      "path": "CANONICAL_REPOSITORIES_EN.md",
+      "sha": "824e080a5f792ac99adc5b0e87ae15db29f19512",
+      "size": 2697,
+      "category": "CANONICAL_REPOSITORY_ROUTING"
+    },
+    {
+      "path": "CANONICAL_REPOSITORIES_KO.md",
+      "sha": "21a9379773aed960bba87fe3065701fc56209eea",
+      "size": 2681,
+      "category": "CANONICAL_REPOSITORY_ROUTING"
+    },
+    {
+      "path": "CANONICAL_REPOSITORIES.md",
+      "sha": "a8dc651532211e5ee9c573db3d97886e1ad3be9f",
+      "size": 230,
+      "category": "ROOT_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "CITATION.cff",
+      "sha": "3f949f27e4a9f4a44be90de6bf79b6e83c7f0c39",
+      "size": 775,
+      "category": "AUTHORSHIP_CITATION_METADATA"
+    },
+    {
+      "path": "CLAIMS.md",
+      "sha": "6a75c801a8fcaf45e71ec3cac18b58f7ff6792ee",
+      "size": 52808,
+      "category": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED"
+    },
+    {
+      "path": "CODE_OF_CONDUCT_EN.md",
+      "sha": "7ecd64a6ee3d76c76fccaf422f54d11bb8648a8c",
+      "size": 1750,
+      "category": "COMMUNITY_GOVERNANCE"
+    },
+    {
+      "path": "CODE_OF_CONDUCT_KO.md",
+      "sha": "c171ba9651bd242c1ef976fbb24b0842d28dde02",
+      "size": 1965,
+      "category": "COMMUNITY_GOVERNANCE"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "sha": "1d608e296a5c6f21904119e15009fdd981b77623",
+      "size": 179,
+      "category": "ROOT_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "CONTRIBUTING_EN.md",
+      "sha": "8fdab018bff34355bdc23e7ebd55aac17d32fb5b",
+      "size": 720,
+      "category": "CONTRIBUTION_WORKFLOW"
+    },
+    {
+      "path": "CONTRIBUTING_KO.md",
+      "sha": "797c1aa161ab623359601ee1d06bb8812c6b61d5",
+      "size": 856,
+      "category": "CONTRIBUTION_WORKFLOW"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "sha": "ab462cd879a530e05799486106e59b4aa5265ef1",
+      "size": 326,
+      "category": "ROOT_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "DOMAIN_MANIFEST.json",
+      "sha": "d8328b13849322584ba1a24e26653e6b91f836de",
+      "size": 500,
+      "category": "MACHINE_DOMAIN_ROUTING"
+    },
+    {
+      "path": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
+      "sha": "7c501ee28ab15b5119318b9d1907e75f02063252",
+      "size": 9247,
+      "category": "ACTIVE_FACET_NAVIGATION"
+    },
+    {
+      "path": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
+      "sha": "956b62b41b09fe36e475c6e6f025e631c9496f04",
+      "size": 10846,
+      "category": "ACTIVE_FACET_NAVIGATION"
+    },
+    {
+      "path": "MASTER_RESEARCH_TOC_v0_1_EN.md",
+      "sha": "38305a8ef4867a91289b0e8272ad917cd15bb2cf",
+      "size": 69215,
+      "category": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
+    },
+    {
+      "path": "MASTER_RESEARCH_TOC_v0_1_KO.md",
+      "sha": "50e1a53f1d61ec54127654224a436196c9df521d",
+      "size": 95138,
+      "category": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
+    },
+    {
+      "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
+      "sha": "3cb45d6da499137af23eca98bd8fa399c13c92f6",
+      "size": 7475,
+      "category": "CURRENT_MASTER_TOC"
+    },
+    {
+      "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
+      "sha": "4f256f6477507f9f780f8b8c2e49f199d517c8dd",
+      "size": 8138,
+      "category": "CURRENT_MASTER_TOC"
+    },
+    {
+      "path": "PROVENANCE_EN.md",
+      "sha": "ad24481876837bfea87e2bbd771c810ec4ed173f",
+      "size": 3157,
+      "category": "PROVENANCE_RECORD"
+    },
+    {
+      "path": "PROVENANCE_KO.md",
+      "sha": "936da8261284b100a1c5d13f54e53b57555ddd4f",
+      "size": 4742,
+      "category": "PROVENANCE_RECORD"
+    },
+    {
+      "path": "PUBLIC_INTEREST_DECLARATION_EN.md",
+      "sha": "680f245db792fc79ea1338c1f123b1c78edc9100",
+      "size": 790,
+      "category": "PUBLIC_INTENT_DECLARATION"
+    },
+    {
+      "path": "PUBLIC_INTEREST_DECLARATION_KO.md",
+      "sha": "7dd68f2ea93c72ad7929189dbd9a8c658167c9d5",
+      "size": 1039,
+      "category": "PUBLIC_INTENT_DECLARATION"
+    },
+    {
+      "path": "README_EN.md",
+      "sha": "1162e7cf654ff2d4774378686364d60288c88c44",
+      "size": 6672,
+      "category": "PRIMARY_REPOSITORY_ENTRYPOINT"
+    },
+    {
+      "path": "README_KO.md",
+      "sha": "fda25fb8cc422b352ab5320cdfbe9ed90d018570",
+      "size": 6101,
+      "category": "PRIMARY_REPOSITORY_ENTRYPOINT"
+    },
+    {
+      "path": "README.md",
+      "sha": "b1289fa456b93c7c71e055a66b7466e0b1762f59",
+      "size": 322,
+      "category": "ROOT_COMPATIBILITY_POINTER"
+    },
+    {
+      "path": "render.yaml",
+      "sha": "16ad5305845bbeba1e119a851c75378b2d653a76",
+      "size": 140,
+      "category": "REPOSITORY_OPERATION"
+    },
+    {
+      "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md",
+      "sha": "f860ffea7121832fb9743dd976348e3d054212de",
+      "size": 4457,
+      "category": "ACTIVE_EVIDENCE_DEBT_NAVIGATION"
+    },
+    {
+      "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
+      "sha": "05565d95448def598a7fff3e02f46f76aae8294b",
+      "size": 8885,
+      "category": "ACTIVE_EVIDENCE_DEBT_NAVIGATION"
+    },
+    {
+      "path": "RESEARCH_MAP_EN.md",
+      "sha": "8be15cde11ab3085317ec180ed548530dc7803c9",
+      "size": 8033,
+      "category": "ACTIVE_RESEARCH_MAP"
+    },
+    {
+      "path": "RESEARCH_MAP_KO.md",
+      "sha": "e4407c4870f1d8c8e57c52ee37e1e0c106712fa8",
+      "size": 10959,
+      "category": "ACTIVE_RESEARCH_MAP"
+    }
+  ]
+}
