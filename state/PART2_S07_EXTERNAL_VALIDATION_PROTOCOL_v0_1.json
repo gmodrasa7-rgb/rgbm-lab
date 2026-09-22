@@ -1,0 +1,75 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S07_EXTERNAL_VALIDATION_FRONTIER_DEFINED__NO_POSITIVE_SUPPORT_ACTIVATED",
+  "current_frontier": {
+    "independent_external_replication_nodes": 0,
+    "independent_external_replication_lineages": 0,
+    "positive_support_edges": 0,
+    "positive_support_edge_types_active": 0
+  },
+  "purpose": "Define the minimum provenance, independence, falsification, and scope conditions required before any evidence relation can become a positive-support edge.",
+  "candidate_positive_support_types": {
+    "INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS": {
+      "supports": "Behavior of the declared constructed model/benchmark under the reproduced protocol.",
+      "does_not_support": [
+        "real-world prevalence",
+        "real-world causal effect",
+        "human/AI population generalization",
+        "universal coexistence claims"
+      ]
+    },
+    "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS": {
+      "supports": "The declared claim within the observed population/domain, endpoint, protocol, and uncertainty boundary.",
+      "does_not_support": [
+        "unobserved populations",
+        "different environments without transfer evidence",
+        "universal theorem status"
+      ]
+    }
+  },
+  "minimum_common_fields": [
+    "source_class",
+    "population_or_domain",
+    "provenance",
+    "lineage_id",
+    "falsification_boundary",
+    "support_scope",
+    "replication_protocol_ref",
+    "executor_or_owner",
+    "independent_external_replication"
+  ],
+  "independence_conditions": [
+    "Relevant control/source lineage must be distinct from PROJECT_INTERSECTION_INTERNAL.",
+    "Shared datasets, evaluator lineage, benchmark generation, model ancestry, or analysis pipeline must be disclosed when they can correlate errors.",
+    "Distinct brand/provider/model names are not sufficient evidence of independence.",
+    "KO/EN mirrors, repeated runs from one causal source, and multiple outgoing edges are not independent confirmations."
+  ],
+  "scope_conditions": [
+    "Synthetic replication can support only the constructed model/benchmark behavior.",
+    "Empirical replication can support only the declared observed population/domain and endpoint.",
+    "Generalization or transfer requires separate evidence across at least two distinct environment_ids and remains bounded by those environments.",
+    "No positive edge establishes universal truth."
+  ],
+  "falsification_conditions": [
+    "A support claim must state what observed outcome would narrow, hold, modify, or kill it.",
+    "Negative/null results must remain in provenance and cannot be converted to positive support by aggregation.",
+    "Post-result redefinition of the claim or endpoint requires a new lineage/version rather than retroactive success."
+  ],
+  "activation_rule": "Candidate positive edge types are schema-only until a concrete evidence node passes the full gate. Current active positive_support_edge_types remains empty.",
+  "epistemic_status": {
+    "current_external_replication": "FALSE_SUPPORTED",
+    "current_positive_support": "FALSE_SUPPORTED",
+    "protocol_definition": "TRUE_SUPPORTED",
+    "protocol_empirical_adequacy": "UNRESOLVED",
+    "universality_from_future_positive_edge": "FALSE_SUPPORTED"
+  },
+  "disposition": {
+    "define_protocol": "KEEP",
+    "activate_positive_support_now": "KILL",
+    "external_prior_art_as_replication": "KILL",
+    "synthetic_replication_as_real_world_support": "KILL",
+    "bounded_external_replication": "KEEP_AS_FUTURE_ELIGIBLE_CLASS"
+  },
+  "next": "PART_2_S08_REPLICATION_PACKET_AND_INDEPENDENT_REPRODUCTION_INTERFACE"
+}

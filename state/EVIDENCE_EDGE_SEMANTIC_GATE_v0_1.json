@@ -221,11 +221,16 @@
       "population_or_domain",
       "provenance",
       "lineage_id",
-      "falsification_boundary"
+      "falsification_boundary",
+      "support_scope",
+      "replication_protocol_ref",
+      "executor_or_owner",
+      "independent_external_replication"
     ],
     "independence_rule": "Repeated edges sharing lineage_id are not independent confirmations. Any independence count must operate on distinct validated lineages, not edge count.",
     "external_validity_rule": "Synthetic or prior-art relations require a separate typed evidence transition before they can become real-world empirical support.",
-    "current_positive_support_policy_status": "INACTIVE_BECAUSE_POSITIVE_SUPPORT_EDGE_TYPES_IS_EMPTY"
+    "current_positive_support_policy_status": "INACTIVE_BECAUSE_POSITIVE_SUPPORT_EDGE_TYPES_IS_EMPTY",
+    "activation_status": "NO_CURRENT_EVIDENCE_ELIGIBLE__POSITIVE_TYPES_REMAIN_EMPTY"
   },
   "enforcement_status": {
     "semantic_contract_defined": true,
@@ -255,5 +260,40 @@
       "EXTERNAL_PRIOR_ART_INFORMS is not a direct Project Intersection replication or positive-support transition.",
       "Methodological diversity inside one project lineage may be reported separately from external independence."
     ]
+  },
+  "positive_support_activation_protocol": {
+    "status": "DEFINED_NOT_ACTIVATED",
+    "current_positive_support_edge_types": [],
+    "candidate_edge_types": {
+      "INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS": {
+        "eligible_scope": "CONSTRUCTED_MODEL_OR_BENCHMARK_BEHAVIOR_ONLY",
+        "forbidden_promotion": "REAL_WORLD_OR_UNIVERSAL_SUPPORT",
+        "required_conditions": [
+          "executor_or_control_lineage_is_distinct_from_PROJECT_INTERSECTION_INTERNAL",
+          "replication_protocol_and_benchmark_version_are_identified",
+          "claim_and_falsification_boundary_are_fixed_before_result_interpretation",
+          "provenance_is_reviewable",
+          "result_is_reproducible_from_supplied_artifacts",
+          "negative_or_null_result_is_preserved"
+        ]
+      },
+      "INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS": {
+        "eligible_scope": "DECLARED_POPULATION_DOMAIN_AND_ENDPOINT_ONLY",
+        "forbidden_promotion": "UNOBSERVED_POPULATIONS_DOMAINS_OR_UNIVERSAL_SUPPORT",
+        "required_conditions": [
+          "executor_or_control_lineage_is_distinct_from_PROJECT_INTERSECTION_INTERNAL",
+          "population_or_domain_and_endpoint_are_explicit",
+          "data_and_analysis_provenance_are_reviewable",
+          "claim_and_falsification_boundary_are_fixed_before_support_classification",
+          "material_conflicts_and_shared_lineages_are_disclosed",
+          "negative_or_null_result_is_preserved"
+        ]
+      }
+    },
+    "activation_rule": "A candidate type is added to positive_support_edge_types only when at least one concrete evidence node passes its full type-specific gate. Defining the type does not create support.",
+    "generalization_rule": "A positive edge supports only its declared support_scope. General promotion requires separate cross-environment and independent-external evidence gates.",
+    "cross_environment_minimum": "A transfer/generalization claim requires at least two distinct environment_ids; this is a structural transfer check, not proof of universality.",
+    "independence_rule": "Different filenames, model names, providers, prompts, reviewers, or organizations are not automatically independent. Independence must be justified at the controlling source/evaluator/data lineage relevant to the claim.",
+    "failure_rule": "Failed, null, or narrowing replications remain evidence and cannot be deleted or sign-flipped because they block promotion."
   }
 }
