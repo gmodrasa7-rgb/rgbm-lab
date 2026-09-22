@@ -1,0 +1,41 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "PART2_S06_PROVENANCE_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
+  "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
+  "gate": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
+  "observations": {
+    "evidence_nodes": 59,
+    "typed_evidence_edges": 188,
+    "project_internal_evidence_nodes": 58,
+    "project_internal_typed_edges": 183,
+    "external_prior_art_map_nodes": 1,
+    "external_prior_art_map_edges": 5,
+    "independent_external_replication_nodes": 0,
+    "independent_external_replication_lineages": 0,
+    "positive_support_edges": 0
+  },
+  "lineage_model": {
+    "project_internal_origin_group": "PROJECT_INTERSECTION_INTERNAL",
+    "external_prior_art_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+    "sublineage_preservation": "Each evidence unit retains artifact_sublineage_id so internal methodological differences are not erased.",
+    "independence_rule": "External independence is not inferred from distinct filenames, experiment IDs, review IDs, KO/EN mirrors, or multiple outgoing edges."
+  },
+  "epistemic_status": {
+    "raw_edge_count_as_independent_confirmation": "FALSE_SUPPORTED",
+    "project_internal_methodological_diversity_exists": "TRUE_SUPPORTED",
+    "project_internal_nodes_are_independent_external_replications": "FALSE_SUPPORTED",
+    "external_prior_art_map_is_direct_project_replication": "FALSE_SUPPORTED",
+    "independent_external_replication_present": "FALSE_SUPPORTED",
+    "underlying_prior_art_source_independence": "UNRESOLVED"
+  },
+  "disposition": {
+    "raw_count_as_independence": "KILL",
+    "typed_provenance_preservation": "KEEP",
+    "internal_method_diversity": "KEEP_WITHOUT_EXTERNAL_INDEPENDENCE_PROMOTION",
+    "external_prior_art_as_test_generator": "KEEP",
+    "external_replication_claim": "HOLD_ZERO_CURRENT"
+  },
+  "strongest_counterexample": "Distinct internal experiments may use different mechanisms, seeds, models, or failure surfaces and therefore can add within-project information. Common project origin blocks an external-independence claim, not their informational usefulness.",
+  "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL"
+}

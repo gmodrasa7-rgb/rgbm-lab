@@ -192,7 +192,11 @@
           "PROCESS_RECURRENCE_TARGETS": 1
         }
       }
-    ]
+    ],
+    "project_internal_evidence_nodes": 58,
+    "external_prior_art_map_nodes": 1,
+    "independent_external_replication_nodes": 0,
+    "independent_external_replication_lineages": 0
   },
   "disposition": {
     "raw_degree_as_confidence": "KILL",
@@ -235,5 +239,21 @@
     "runtime_automatic_enforcement": false,
     "decision": "HOLD_REPOSITORY_WIDE_RUNTIME_ENFORCEMENT",
     "reason": "The fail-closed validator, regression tests, and a manual workflow specification exist. The workflow is explicitly storage-only/manual, no verified run is observed here, and repository-wide consumer coverage has not been demonstrated."
+  },
+  "independence_policy": {
+    "status": "ACTIVE_SEMANTIC_POLICY",
+    "independent_confirmation_unit": "VALIDATED_EXTERNAL_SOURCE_LINEAGE_NOT_EDGE_COUNT",
+    "current_project_internal_origin_group": "PROJECT_INTERSECTION_INTERNAL",
+    "current_project_internal_evidence_nodes": 58,
+    "current_external_prior_art_map_nodes": 1,
+    "current_independent_external_replication_nodes": 0,
+    "current_independent_external_replication_lineages": 0,
+    "rules": [
+      "Multiple edges from the same evidence node count as one source artifact at most, never multiple independent confirmations.",
+      "Multiple project-internal evidence nodes remain inside the PROJECT_INTERSECTION_INTERNAL origin group unless an independently validated external lineage is explicitly recorded.",
+      "KO/EN mirrors and version copies are provenance variants, not independent replications.",
+      "EXTERNAL_PRIOR_ART_INFORMS is not a direct Project Intersection replication or positive-support transition.",
+      "Methodological diversity inside one project lineage may be reported separately from external independence."
+    ]
   }
 }

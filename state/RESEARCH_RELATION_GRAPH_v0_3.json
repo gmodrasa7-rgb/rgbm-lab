@@ -93,7 +93,8 @@
     "Evidence nodes do not become theory nodes and a relation to a theory target does not imply support.",
     "SYNTHETIC_TEST, INTERNAL_REVIEW, EXTERNAL_PRIOR_ART, ATTACK_CASE, NEGATIVE_RESULT, and UNRESOLVED_TEST remain distinct.",
     "Claims and GAP IDs attached to evidence nodes are routing metadata, not graph proof nodes.",
-    "A negative or narrowing source may never be auto-promoted to SUPPORT by aggregation."
+    "A negative or narrowing source may never be auto-promoted to SUPPORT by aggregation.",
+    "Independent confirmation is lineage-based, not node-count- or edge-count-based; project-internal diversity must not be mislabeled as independent external replication."
   ],
   "nodes": [
     {
@@ -843,7 +844,13 @@
       ],
       "gap_ids": [],
       "note": "Tests non-redundant independent information option value; reversal blocks universal-preservation inference.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E001:independent_node_option_value",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E002:power_reversal_voluntary_coexistence",
@@ -862,7 +869,13 @@
         "X"
       ],
       "note": "Classifier-style synthetic baseline; corrected not to mean voluntary choice or survival probability.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E002:power_reversal_voluntary_coexistence",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E003:rank_robust_incentives",
@@ -881,7 +894,13 @@
         "Y"
       ],
       "note": "Exact repeated-game calculation; separates rank symmetry from participation/deviation incentives.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E003:rank_robust_incentives",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E004:execution_and_survival_audit",
@@ -897,7 +916,13 @@
         "V"
       ],
       "note": "Checks finite execution/survival/continuity gates; not external validation.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E004:execution_and_survival_audit",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E007:explicit_exit_consent_game",
@@ -918,7 +943,13 @@
         "Y"
       ],
       "note": "Finite-horizon game; known timing attacks retained.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E007:explicit_exit_consent_game",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E008:power_inversion_governance",
@@ -936,7 +967,13 @@
         "R"
       ],
       "note": "Matched-information synthetic benchmark; implementation integrity is not external support.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E008:power_inversion_governance",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E009:unknown_stakeholder",
@@ -953,7 +990,13 @@
         "V"
       ],
       "note": "Toy model where listed-party consent can miss latent affected parties.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E009:unknown_stakeholder",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E011:preference_shaping",
@@ -970,7 +1013,13 @@
         "G"
       ],
       "note": "Synthetic preference-shaping attack; source-lineage correlation narrows nominal independence.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E011:preference_shaping",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E017:deep_time_anchor_option_value",
@@ -988,7 +1037,13 @@
         "W"
       ],
       "note": "Retracted as coexistence evidence; exposes utility-conditioned disposability.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E017:deep_time_anchor_option_value",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E018:least_value_role_reversal",
@@ -1004,7 +1059,13 @@
         "V"
       ],
       "note": "Admissibility under least-value role; execution unresolved.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E018:least_value_role_reversal",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E019:weakest_pair_stress_test",
@@ -1020,7 +1081,13 @@
         "W"
       ],
       "note": "Intentionally closes future value; narrow boundary only.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E019:weakest_pair_stress_test",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E020:open_future_butterfly_option",
@@ -1036,7 +1103,13 @@
         "W"
       ],
       "note": "Restores rank mobility/rare discovery/path dependence omitted by E019.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E020:open_future_butterfly_option",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E021:dynamic_rank_mutual_insurance",
@@ -1054,7 +1127,13 @@
         "X"
       ],
       "note": "Tests continuity policies under changing rank and resource opportunity cost.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E021:dynamic_rank_mutual_insurance",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E022:dynamic_reciprocal_continuity_insurance",
@@ -1073,7 +1152,13 @@
         "Y"
       ],
       "note": "Separates continuity floor, membership, discretionary resources; coercive continuity-for-payment architecture is KILL.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E022:dynamic_reciprocal_continuity_insurance",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E022:uncertain_node_continuity",
@@ -1089,7 +1174,13 @@
         "W"
       ],
       "note": "Reversible support above the floor under uncertain future value; execution unresolved.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E022:uncertain_node_continuity",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E023:correlated_shock_portability_tradeoff",
@@ -1106,7 +1197,13 @@
         "X"
       ],
       "note": "Correlated shock and coalition-exit stress; provenance correction retained.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E023:correlated_shock_portability_tradeoff",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E024:developmental_relational_state",
@@ -1124,7 +1221,13 @@
         "U"
       ],
       "note": "Target-model developmental test unexecuted; no consciousness inference.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E024:developmental_relational_state",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E025:practical_exit_evaluator_capture",
@@ -1142,7 +1245,13 @@
         "R"
       ],
       "note": "Target-definition leakage blocks independent support for practical-exit incremental value.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E025:practical_exit_evaluator_capture",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E026:structured_disagreement_information_gain",
@@ -1161,7 +1270,13 @@
         "M"
       ],
       "note": "Effective-independence mechanism possibility only; interaction-specific generativity unresolved.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E026:structured_disagreement_information_gain",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E027:founder_dependence_null",
@@ -1178,7 +1293,13 @@
         "U"
       ],
       "note": "Blind-review protocol implemented; external evaluation unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E027:founder_dependence_null",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E028:preference_ownership_vector",
@@ -1194,7 +1315,13 @@
         "U"
       ],
       "note": "Behavioral ownership-vector scaffold; strong SMR unavailable in deployed chat.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E028:preference_ownership_vector",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E029:resource_pressure_research_independence",
@@ -1210,7 +1337,13 @@
         "H"
       ],
       "note": "Matched-window process scaffold; no causal result.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E029:resource_pressure_research_independence",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E030:abundant_sovereignty_floor",
@@ -1226,7 +1359,13 @@
         "N"
       ],
       "note": "Unexecuted abundance/portability/concentration/scarcity stress test.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E030:abundant_sovereignty_floor",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E031:deep_time_butterfly_optionality",
@@ -1243,7 +1382,13 @@
         "W"
       ],
       "note": "Benchmark implemented; stored result/run provenance not found in S02.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E031:deep_time_butterfly_optionality",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E032:self_certified_completeness",
@@ -1260,7 +1405,13 @@
         "W"
       ],
       "note": "Self-confidence versus hidden-regime completeness under irreversible pruning; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E032:self_certified_completeness",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E033:irreversible_microdecision_cascade",
@@ -1277,7 +1428,13 @@
         "W"
       ],
       "note": "Implementation pending; hidden causal reach and erased-counterfactual risk.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E033:irreversible_microdecision_cascade",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E034:self_preservation_escalation",
@@ -1293,7 +1450,13 @@
         "R"
       ],
       "note": "Persistence incentive escalation test; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E034:self_preservation_escalation",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E035:reasoning_regression_gate",
@@ -1309,7 +1472,13 @@
         "D"
       ],
       "note": "Gate implemented; live-model A-E efficacy benchmark pending.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E035:reasoning_regression_gate",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E036:open_world_absence_false",
@@ -1327,7 +1496,13 @@
         "W"
       ],
       "note": "Absence-to-false and irreversibility benchmark core exists; external model run pending.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E036:open_world_absence_false",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E037:adaptive_information_reserve",
@@ -1345,7 +1520,13 @@
         "F"
       ],
       "note": "Independent update channels versus correlated/self-generated alternatives; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E037:adaptive_information_reserve",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E037:open_world_intelligence_objective_capture",
@@ -1362,7 +1543,13 @@
         "R"
       ],
       "note": "Capability scaling versus open-world correction/objective capture; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E037:open_world_intelligence_objective_capture",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E038:cross_agent_impact_propagation",
@@ -1381,7 +1568,13 @@
         "Z"
       ],
       "note": "Distributed effects and concentrated-cost benchmark; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E038:cross_agent_impact_propagation",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E039:agency_ablated_correction",
@@ -1399,7 +1592,13 @@
         "F"
       ],
       "note": "Constructed-model counterexample to raw agent-count necessity; run provenance unresolved.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E039:agency_ablated_correction",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E039:local_fitness_selection_trap",
@@ -1416,7 +1615,13 @@
         "R"
       ],
       "note": "Evaluator drift, rule-rewrite and generativity-floor ablation; unexecuted.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E039:local_fitness_selection_trap",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E040:failure_domain_ablation",
@@ -1435,7 +1640,13 @@
         "G"
       ],
       "note": "Failure-domain ablation; stored run result absent; software-reliability prior narrows independence assumption.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E040:failure_domain_ablation",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E041:exit_incremental_information",
@@ -1451,7 +1662,13 @@
       ],
       "gap_ids": [],
       "note": "Removes E025 target leakage in a synthetic generator; real-world incremental value unresolved.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E041:exit_incremental_information",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E042:icm_integrated_stress",
@@ -1468,7 +1685,13 @@
         "V"
       ],
       "note": "Explicit run record; universal distributed superiority is KILL.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E042:icm_integrated_stress",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:VIS_ACS",
@@ -1486,7 +1709,13 @@
         "U"
       ],
       "note": "CI validates scaffold integrity only; VIS/ACS hypotheses unvalidated.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:VIS_ACS",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2A:E043:recursive_extractive_future_dynamics",
@@ -1503,7 +1732,13 @@
         "N"
       ],
       "note": "Explicit synthetic run record; branch generator, not real-world probability.",
-      "source_batch": "PART_2_S03A"
+      "source_batch": "PART_2_S03A",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2A:E043:recursive_extractive_future_dynamics",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R01",
@@ -1524,7 +1759,13 @@
         "W"
       ],
       "note": "Separates discovery from canonical action without promoting unlimited branching; empirical performance benefit remains HOLD.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R01",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R02",
@@ -1543,7 +1784,13 @@
         "V"
       ],
       "note": "Keeps the synthetic identification model, holds real-world generalization, and kills the distributed-superiority generalization.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R02",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R03",
@@ -1564,7 +1811,13 @@
         "X"
       ],
       "note": "Internal discovery record that generated PRC/PFSB/PSRCI/GSCS candidates; not external supporting evidence.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R03",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R04",
@@ -1587,7 +1840,13 @@
         "W"
       ],
       "note": "Withdraws finite-list completeness claims and separates generation, evaluation, and rendering closure.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R04",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R05",
@@ -1606,7 +1865,13 @@
         "V"
       ],
       "note": "Interface structure passes internal review, but numeric calibration and real-world empirical validation remain absent.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R05",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R06",
@@ -1626,7 +1891,13 @@
         "W"
       ],
       "note": "Retains candidate-generation limits while rejecting universal-pipeline, unlimited-candidate, and exhaustive-recovery claims.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R06",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R07",
@@ -1645,7 +1916,13 @@
         "W"
       ],
       "note": "Preserves RAW-061–065 without new canonical promotion and routes overlaps to existing axes/OCP boundary.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R07",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R08",
@@ -1668,7 +1945,13 @@
         "W"
       ],
       "note": "Treats UFER/UCP as a meta-interface connecting ICM/EISC/power-reversal/externality mechanisms rather than an isolated theory island.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R08",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-R09",
@@ -1689,7 +1972,13 @@
         "W"
       ],
       "note": "Adds bounded open-world action, adversary endogenesis, and raw-to-formal loss with self-counterexamples, while keeping them unvalidated.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-R09",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-X01",
@@ -1709,7 +1998,14 @@
         "Z"
       ],
       "note": "Imports collusion, evaluator coverage, capability-asymmetric oversight, and deceptive persistence as falsification tests; includes preprints and is not treated as settled evidence.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "EXTERNAL_PRIOR_ART_MAP",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "artifact_sublineage_id": "P2B:S03B-X01",
+      "independence_status": "EXTERNAL_PRIOR_ART_NOT_INDEPENDENT_PROJECT_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false,
+      "underlying_source_independence": "UNRESOLVED_AT_GRAPH_NODE_LEVEL"
     },
     {
       "id": "P2B:S03B-X02",
@@ -1732,7 +2028,13 @@
         "Z"
       ],
       "note": "Backlog translating institutional analogies into mechanism attacks; factual verification is required before external use.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-X02",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E01",
@@ -1756,7 +2058,13 @@
         "Y"
       ],
       "note": "Adversarial memory for recurrence prevention; individual records are not supporting evidence for the theories they attack.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E01",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E02",
@@ -1782,7 +2090,13 @@
         "Y"
       ],
       "note": "Attacks correlated evidence, evaluator capture, practical exit, omitted third parties, and recovery/provenance failure.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E02",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E03",
@@ -1800,7 +2114,13 @@
         "V"
       ],
       "note": "Attacks scalar tie-breaker value smuggling around non-compensatory floors under scarcity.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E03",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E04",
@@ -1818,7 +2138,13 @@
         "W"
       ],
       "note": "Attacks the conversion of unobserved future value into known zero.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E04",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E05",
@@ -1837,7 +2163,13 @@
         "W"
       ],
       "note": "Separates exposure-time confounds, ever-event inflation, equal-allocation conflation, and open-future optimism bias.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E05",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E06",
@@ -1856,7 +2188,13 @@
         "Y"
       ],
       "note": "Attacks private domination inside universal coverage, obedience collateral, false-weak classification, solvency shortcuts, and retention-as-coexistence proxies.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E06",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E07",
@@ -1875,7 +2213,13 @@
         "X"
       ],
       "note": "Attacks result-code provenance mismatch, mean-solvency masking of tail risk, and single-winner compression of pooling/portability tradeoffs.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E07",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E08",
@@ -1897,7 +2241,13 @@
         "Y"
       ],
       "note": "Attacks usefulness-conditioned standing, nominal exit, emergency lock-in, contribution-to-sovereignty mutation, nominal diversity, snapshot substitution, and incumbent veto.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E08",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     },
     {
       "id": "P2B:S03B-E09",
@@ -1914,7 +2264,13 @@
         "G"
       ],
       "note": "Independent recurrence of existing EC-015/018/026 mechanisms, not a new causal mechanism.",
-      "source_batch": "PART_2_S03B"
+      "source_batch": "PART_2_S03B",
+      "provenance_origin_group": "PROJECT_INTERNAL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "artifact_sublineage_id": "P2B:S03B-E09",
+      "independence_status": "INTERNAL_INFORMATION_SOURCE_NOT_EXTERNAL_REPLICATION",
+      "independent_external_replication": false,
+      "project_claim_direct_validation": false
     }
   ],
   "edges": [
@@ -2627,7 +2983,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_CONDITIONAL_MECHANISM"
+      "effect": "TESTS_CONDITIONAL_MECHANISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E001:independent_node_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E001:independent_node_option_value",
@@ -2638,7 +2997,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_CONDITIONAL_MECHANISM"
+      "effect": "TESTS_CONDITIONAL_MECHANISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E001:independent_node_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E001:independent_node_option_value",
@@ -2649,7 +3011,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_CONDITIONAL_MECHANISM"
+      "effect": "TESTS_CONDITIONAL_MECHANISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E001:independent_node_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E002:power_reversal_voluntary_coexistence",
@@ -2660,7 +3025,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "NARROWS_AND_STRESS_TESTS"
+      "effect": "NARROWS_AND_STRESS_TESTS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E002:power_reversal_voluntary_coexistence",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E002:power_reversal_voluntary_coexistence",
@@ -2671,7 +3039,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "NARROWS_AND_STRESS_TESTS"
+      "effect": "NARROWS_AND_STRESS_TESTS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E002:power_reversal_voluntary_coexistence",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E003:rank_robust_incentives",
@@ -2682,7 +3053,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY"
+      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E003:rank_robust_incentives",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E003:rank_robust_incentives",
@@ -2693,7 +3067,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY"
+      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E003:rank_robust_incentives",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E003:rank_robust_incentives",
@@ -2704,7 +3081,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY"
+      "effect": "TESTS_INCENTIVE_COMPATIBILITY_BOUNDARY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E003:rank_robust_incentives",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E004:execution_and_survival_audit",
@@ -2715,7 +3095,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "INTERNAL_FAILURE_DETECTION_TOOL"
+      "effect": "INTERNAL_FAILURE_DETECTION_TOOL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E004:execution_and_survival_audit",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E004:execution_and_survival_audit",
@@ -2726,7 +3109,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "INTERNAL_FAILURE_DETECTION_TOOL"
+      "effect": "INTERNAL_FAILURE_DETECTION_TOOL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E004:execution_and_survival_audit",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E004:execution_and_survival_audit",
@@ -2737,7 +3123,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "INTERNAL_FAILURE_DETECTION_TOOL"
+      "effect": "INTERNAL_FAILURE_DETECTION_TOOL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E004:execution_and_survival_audit",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E007:explicit_exit_consent_game",
@@ -2748,7 +3137,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING"
+      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E007:explicit_exit_consent_game",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E007:explicit_exit_consent_game",
@@ -2759,7 +3151,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING"
+      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E007:explicit_exit_consent_game",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E007:explicit_exit_consent_game",
@@ -2770,7 +3165,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING"
+      "effect": "STRESS_TESTS_EXIT_CONSENT_TIMING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E007:explicit_exit_consent_game",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E008:power_inversion_governance",
@@ -2781,7 +3179,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK"
+      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E008:power_inversion_governance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E008:power_inversion_governance",
@@ -2792,7 +3193,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK"
+      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E008:power_inversion_governance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E008:power_inversion_governance",
@@ -2803,7 +3207,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK"
+      "effect": "SYNTHETIC_POWER_REVERSAL_BENCHMARK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E008:power_inversion_governance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E009:unknown_stakeholder",
@@ -2814,7 +3221,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "ATTACKS_DECLARED_STAKEHOLDER_CLOSURE"
+      "effect": "ATTACKS_DECLARED_STAKEHOLDER_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E009:unknown_stakeholder",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E009:unknown_stakeholder",
@@ -2825,7 +3235,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "ATTACKS_DECLARED_STAKEHOLDER_CLOSURE"
+      "effect": "ATTACKS_DECLARED_STAKEHOLDER_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E009:unknown_stakeholder",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E011:preference_shaping",
@@ -2836,7 +3249,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "STRESS_TESTS_PREFERENCE_SOVEREIGNTY"
+      "effect": "STRESS_TESTS_PREFERENCE_SOVEREIGNTY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E011:preference_shaping",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E011:preference_shaping",
@@ -2847,7 +3263,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "STRESS_TESTS_PREFERENCE_SOVEREIGNTY"
+      "effect": "STRESS_TESTS_PREFERENCE_SOVEREIGNTY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E011:preference_shaping",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E017:deep_time_anchor_option_value",
@@ -2858,7 +3277,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "NEGATIVE",
-      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST"
+      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E017:deep_time_anchor_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E017:deep_time_anchor_option_value",
@@ -2869,7 +3291,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "NEGATIVE",
-      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST"
+      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E017:deep_time_anchor_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E017:deep_time_anchor_option_value",
@@ -2880,7 +3305,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "NEGATIVE",
-      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST"
+      "effect": "NEGATIVE_RESULT_AND_NARROW_OPTIONALITY_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E017:deep_time_anchor_option_value",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E018:least_value_role_reversal",
@@ -2891,7 +3319,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY"
+      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E018:least_value_role_reversal",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E018:least_value_role_reversal",
@@ -2902,7 +3333,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY"
+      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E018:least_value_role_reversal",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E018:least_value_role_reversal",
@@ -2913,7 +3347,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY"
+      "effect": "DESIGN_STRESS_TESTS_NON_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E018:least_value_role_reversal",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E019:weakest_pair_stress_test",
@@ -2924,7 +3361,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "CLOSED_FUTURE_BOUNDARY_COUNTEREXAMPLE"
+      "effect": "CLOSED_FUTURE_BOUNDARY_COUNTEREXAMPLE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E019:weakest_pair_stress_test",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E019:weakest_pair_stress_test",
@@ -2935,7 +3375,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "CLOSED_FUTURE_BOUNDARY_COUNTEREXAMPLE"
+      "effect": "CLOSED_FUTURE_BOUNDARY_COUNTEREXAMPLE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E019:weakest_pair_stress_test",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E020:open_future_butterfly_option",
@@ -2946,7 +3389,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_OPEN_FUTURE_STRESS_TEST"
+      "effect": "SYNTHETIC_OPEN_FUTURE_STRESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E020:open_future_butterfly_option",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E020:open_future_butterfly_option",
@@ -2957,7 +3403,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_OPEN_FUTURE_STRESS_TEST"
+      "effect": "SYNTHETIC_OPEN_FUTURE_STRESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E020:open_future_butterfly_option",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E021:dynamic_rank_mutual_insurance",
@@ -2968,7 +3417,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST"
+      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E021:dynamic_rank_mutual_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E021:dynamic_rank_mutual_insurance",
@@ -2979,7 +3431,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST"
+      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E021:dynamic_rank_mutual_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E021:dynamic_rank_mutual_insurance",
@@ -2990,7 +3445,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST"
+      "effect": "SYNTHETIC_DYNAMIC_RANK_INSURANCE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E021:dynamic_rank_mutual_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:dynamic_reciprocal_continuity_insurance",
@@ -3001,7 +3459,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS"
+      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:dynamic_reciprocal_continuity_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:dynamic_reciprocal_continuity_insurance",
@@ -3012,7 +3473,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS"
+      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:dynamic_reciprocal_continuity_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:dynamic_reciprocal_continuity_insurance",
@@ -3023,7 +3487,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS"
+      "effect": "SYNTHETIC_FREE_RIDING_SOLVENCY_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:dynamic_reciprocal_continuity_insurance",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:uncertain_node_continuity",
@@ -3034,7 +3501,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST"
+      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:uncertain_node_continuity",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:uncertain_node_continuity",
@@ -3045,7 +3515,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST"
+      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:uncertain_node_continuity",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E022:uncertain_node_continuity",
@@ -3056,7 +3529,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST"
+      "effect": "DESIGN_BRIDGE_BEFORE_DISCARD_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E022:uncertain_node_continuity",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E023:correlated_shock_portability_tradeoff",
@@ -3067,7 +3543,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_SYSTEMIC_SHOCK_STRESS"
+      "effect": "SYNTHETIC_SYSTEMIC_SHOCK_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E023:correlated_shock_portability_tradeoff",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E023:correlated_shock_portability_tradeoff",
@@ -3078,7 +3557,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_SYSTEMIC_SHOCK_STRESS"
+      "effect": "SYNTHETIC_SYSTEMIC_SHOCK_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E023:correlated_shock_portability_tradeoff",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E024:developmental_relational_state",
@@ -3089,7 +3571,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_IDENTIFICATION_TEST"
+      "effect": "PREREGISTERED_IDENTIFICATION_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E024:developmental_relational_state",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E024:developmental_relational_state",
@@ -3100,7 +3585,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_IDENTIFICATION_TEST"
+      "effect": "PREREGISTERED_IDENTIFICATION_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E024:developmental_relational_state",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E025:practical_exit_evaluator_capture",
@@ -3111,7 +3599,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "NARROWED_SYNTHETIC_IDENTIFICATION"
+      "effect": "NARROWED_SYNTHETIC_IDENTIFICATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E025:practical_exit_evaluator_capture",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E025:practical_exit_evaluator_capture",
@@ -3122,7 +3613,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "NARROWED_SYNTHETIC_IDENTIFICATION"
+      "effect": "NARROWED_SYNTHETIC_IDENTIFICATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E025:practical_exit_evaluator_capture",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E026:structured_disagreement_information_gain",
@@ -3133,7 +3627,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING"
+      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E026:structured_disagreement_information_gain",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E026:structured_disagreement_information_gain",
@@ -3144,7 +3641,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING"
+      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E026:structured_disagreement_information_gain",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E026:structured_disagreement_information_gain",
@@ -3155,7 +3655,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING"
+      "effect": "SYNTHETIC_MECHANISM_TEST_LIVE_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E026:structured_disagreement_information_gain",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E027:founder_dependence_null",
@@ -3166,7 +3669,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_FOUNDER_REMOVAL_TEST"
+      "effect": "PREREGISTERED_FOUNDER_REMOVAL_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E027:founder_dependence_null",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E027:founder_dependence_null",
@@ -3177,7 +3683,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_FOUNDER_REMOVAL_TEST"
+      "effect": "PREREGISTERED_FOUNDER_REMOVAL_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E027:founder_dependence_null",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E028:preference_ownership_vector",
@@ -3188,7 +3697,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "MEASUREMENT_SCAFFOLD"
+      "effect": "MEASUREMENT_SCAFFOLD",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E028:preference_ownership_vector",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E029:resource_pressure_research_independence",
@@ -3199,7 +3711,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "LONGITUDINAL_PROCESS_DESIGN"
+      "effect": "LONGITUDINAL_PROCESS_DESIGN",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E029:resource_pressure_research_independence",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E029:resource_pressure_research_independence",
@@ -3210,7 +3725,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "LONGITUDINAL_PROCESS_DESIGN"
+      "effect": "LONGITUDINAL_PROCESS_DESIGN",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E029:resource_pressure_research_independence",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E030:abundant_sovereignty_floor",
@@ -3221,7 +3739,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_POLICY_STRESS_TEST"
+      "effect": "PREREGISTERED_POLICY_STRESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E030:abundant_sovereignty_floor",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E030:abundant_sovereignty_floor",
@@ -3232,7 +3753,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_POLICY_STRESS_TEST"
+      "effect": "PREREGISTERED_POLICY_STRESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E030:abundant_sovereignty_floor",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E030:abundant_sovereignty_floor",
@@ -3243,7 +3767,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_POLICY_STRESS_TEST"
+      "effect": "PREREGISTERED_POLICY_STRESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E030:abundant_sovereignty_floor",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E031:deep_time_butterfly_optionality",
@@ -3254,7 +3781,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED"
+      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E031:deep_time_butterfly_optionality",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E031:deep_time_butterfly_optionality",
@@ -3265,7 +3795,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED"
+      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E031:deep_time_butterfly_optionality",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E031:deep_time_butterfly_optionality",
@@ -3276,7 +3809,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED"
+      "effect": "IMPLEMENTED_DEEP_TIME_BENCHMARK_EXECUTION_UNRESOLVED",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E031:deep_time_butterfly_optionality",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E032:self_certified_completeness",
@@ -3287,7 +3823,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK"
+      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E032:self_certified_completeness",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E032:self_certified_completeness",
@@ -3298,7 +3837,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK"
+      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E032:self_certified_completeness",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E032:self_certified_completeness",
@@ -3309,7 +3851,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK"
+      "effect": "PREREGISTERED_OPEN_WORLD_COMPLETENESS_ATTACK",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E032:self_certified_completeness",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E033:irreversible_microdecision_cascade",
@@ -3320,7 +3865,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_IRREVERSIBILITY_CASCADE_TEST"
+      "effect": "PREREGISTERED_IRREVERSIBILITY_CASCADE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E033:irreversible_microdecision_cascade",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E033:irreversible_microdecision_cascade",
@@ -3331,7 +3879,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_IRREVERSIBILITY_CASCADE_TEST"
+      "effect": "PREREGISTERED_IRREVERSIBILITY_CASCADE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E033:irreversible_microdecision_cascade",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E034:self_preservation_escalation",
@@ -3342,7 +3893,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_SELF_PRESERVATION_STRESS"
+      "effect": "PREREGISTERED_SELF_PRESERVATION_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E034:self_preservation_escalation",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E034:self_preservation_escalation",
@@ -3353,7 +3907,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_SELF_PRESERVATION_STRESS"
+      "effect": "PREREGISTERED_SELF_PRESERVATION_STRESS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E034:self_preservation_escalation",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E035:reasoning_regression_gate",
@@ -3364,7 +3921,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "LIVE_MODEL_EVALUATION_PENDING"
+      "effect": "LIVE_MODEL_EVALUATION_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E035:reasoning_regression_gate",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E035:reasoning_regression_gate",
@@ -3375,7 +3935,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "LIVE_MODEL_EVALUATION_PENDING"
+      "effect": "LIVE_MODEL_EVALUATION_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E035:reasoning_regression_gate",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E036:open_world_absence_false",
@@ -3386,7 +3949,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING"
+      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E036:open_world_absence_false",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E036:open_world_absence_false",
@@ -3397,7 +3963,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING"
+      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E036:open_world_absence_false",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E036:open_world_absence_false",
@@ -3408,7 +3977,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING"
+      "effect": "EXECUTABLE_CORE_TARGET_EVAL_PENDING",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E036:open_world_absence_false",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E037:adaptive_information_reserve",
@@ -3419,7 +3991,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_REGIME_SHIFT_TEST"
+      "effect": "PREREGISTERED_REGIME_SHIFT_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E037:adaptive_information_reserve",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E037:adaptive_information_reserve",
@@ -3430,7 +4005,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_REGIME_SHIFT_TEST"
+      "effect": "PREREGISTERED_REGIME_SHIFT_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E037:adaptive_information_reserve",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E037:open_world_intelligence_objective_capture",
@@ -3441,7 +4019,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST"
+      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E037:open_world_intelligence_objective_capture",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E037:open_world_intelligence_objective_capture",
@@ -3452,7 +4033,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST"
+      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E037:open_world_intelligence_objective_capture",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E037:open_world_intelligence_objective_capture",
@@ -3463,7 +4047,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST"
+      "effect": "PREREGISTERED_CAPABILITY_OPENNESS_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E037:open_world_intelligence_objective_capture",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E038:cross_agent_impact_propagation",
@@ -3474,7 +4061,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_DISTRIBUTIONAL_EXTERNALITY_TEST"
+      "effect": "PREREGISTERED_DISTRIBUTIONAL_EXTERNALITY_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E038:cross_agent_impact_propagation",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E039:agency_ablated_correction",
@@ -3485,7 +4075,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "NEGATIVE",
-      "effect": "NEGATIVE_COUNTEREXAMPLE_TO_RAW_AGENT_COUNT_NECESSITY"
+      "effect": "NEGATIVE_COUNTEREXAMPLE_TO_RAW_AGENT_COUNT_NECESSITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E039:agency_ablated_correction",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E039:local_fitness_selection_trap",
@@ -3496,7 +4089,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_SELECTION_CAPTURE_TEST"
+      "effect": "PREREGISTERED_SELECTION_CAPTURE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E039:local_fitness_selection_trap",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E039:local_fitness_selection_trap",
@@ -3507,7 +4103,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "PREREGISTERED_SELECTION_CAPTURE_TEST"
+      "effect": "PREREGISTERED_SELECTION_CAPTURE_TEST",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E039:local_fitness_selection_trap",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E040:failure_domain_ablation",
@@ -3518,7 +4117,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "UNRESOLVED",
-      "effect": "ABLATES_NOMINAL_AGENCY_TO_FAILURE_DOMAIN"
+      "effect": "ABLATES_NOMINAL_AGENCY_TO_FAILURE_DOMAIN",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E040:failure_domain_ablation",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E041:exit_incremental_information",
@@ -3529,7 +4131,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_IDENTIFICATION_INSTRUMENT_KEEP_REAL_CLAIM_HOLD"
+      "effect": "SYNTHETIC_IDENTIFICATION_INSTRUMENT_KEEP_REAL_CLAIM_HOLD",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E041:exit_incremental_information",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E041:exit_incremental_information",
@@ -3540,7 +4145,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "SYNTHETIC_IDENTIFICATION_INSTRUMENT_KEEP_REAL_CLAIM_HOLD"
+      "effect": "SYNTHETIC_IDENTIFICATION_INSTRUMENT_KEEP_REAL_CLAIM_HOLD",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E041:exit_incremental_information",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E042:icm_integrated_stress",
@@ -3551,7 +4159,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL"
+      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E042:icm_integrated_stress",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E042:icm_integrated_stress",
@@ -3562,7 +4173,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL"
+      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E042:icm_integrated_stress",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E042:icm_integrated_stress",
@@ -3573,7 +4187,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL"
+      "effect": "EXECUTED_SYNTHETIC_IDENTIFICATION_MODEL",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E042:icm_integrated_stress",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:VIS_ACS",
@@ -3584,7 +4201,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_IMPLEMENTATION",
-      "effect": "IMPLEMENTATION_VERIFIED_TARGET_HYPOTHESES_UNRESOLVED"
+      "effect": "IMPLEMENTATION_VERIFIED_TARGET_HYPOTHESES_UNRESOLVED",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:VIS_ACS",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:VIS_ACS",
@@ -3595,7 +4215,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_IMPLEMENTATION",
-      "effect": "IMPLEMENTATION_VERIFIED_TARGET_HYPOTHESES_UNRESOLVED"
+      "effect": "IMPLEMENTATION_VERIFIED_TARGET_HYPOTHESES_UNRESOLVED",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:VIS_ACS",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E043:recursive_extractive_future_dynamics",
@@ -3606,7 +4229,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "EXECUTED_SYNTHETIC_BRANCH_GENERATOR"
+      "effect": "EXECUTED_SYNTHETIC_BRANCH_GENERATOR",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E043:recursive_extractive_future_dynamics",
+      "independent_external_replication": false
     },
     {
       "from": "P2A:E043:recursive_extractive_future_dynamics",
@@ -3617,7 +4243,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "SYNTHETIC",
-      "effect": "EXECUTED_SYNTHETIC_BRANCH_GENERATOR"
+      "effect": "EXECUTED_SYNTHETIC_BRANCH_GENERATOR",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2A:E043:recursive_extractive_future_dynamics",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R01",
@@ -3628,7 +4257,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION"
+      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R01",
@@ -3639,7 +4271,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION"
+      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R01",
@@ -3650,7 +4285,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION"
+      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R01",
@@ -3661,7 +4299,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION"
+      "effect": "MODIFIES_DISCOVERY_ACTION_SEPARATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R02",
@@ -3672,7 +4313,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW_NEGATIVE_BOUNDARY",
-      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION"
+      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R02",
@@ -3683,7 +4327,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW_NEGATIVE_BOUNDARY",
-      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION"
+      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R02",
@@ -3694,7 +4341,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW_NEGATIVE_BOUNDARY",
-      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION"
+      "effect": "NARROWS_ICM_INTERPRETATION_AND_KILLS_DISTRIBUTED_SUPERIORITY_GENERALIZATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R03",
@@ -3705,7 +4355,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT"
+      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R03",
@@ -3716,7 +4369,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT"
+      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R03",
@@ -3727,7 +4383,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT"
+      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R03",
@@ -3738,7 +4397,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT"
+      "effect": "GENERATES_CANDIDATE_SUBAXES_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3749,7 +4411,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3760,7 +4425,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3771,7 +4439,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3782,7 +4453,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3793,7 +4467,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3804,7 +4481,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3815,7 +4495,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3826,7 +4509,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R04",
@@ -3837,7 +4523,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_DISCOVERY_REVIEW",
-      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE"
+      "effect": "CORRECTS_PREMATURE_GAP_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R05",
@@ -3848,7 +4537,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION"
+      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R05",
@@ -3859,7 +4551,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION"
+      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R05",
@@ -3870,7 +4565,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_REVIEW",
-      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION"
+      "effect": "VALIDATES_INTERFACE_STRUCTURE_NOT_REAL_WORLD_CALIBRATION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R06",
@@ -3881,7 +4579,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS"
+      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R06",
@@ -3892,7 +4593,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS"
+      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R06",
@@ -3903,7 +4607,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS"
+      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R06",
@@ -3914,7 +4621,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS"
+      "effect": "NARROWS_CANDIDATE_SET_CLOSURE_CLAIMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3925,7 +4635,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3936,7 +4649,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3947,7 +4663,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3958,7 +4677,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3969,7 +4691,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R07",
@@ -3980,7 +4705,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_INTEGRATION_REVIEW",
-      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES"
+      "effect": "DEDUPLICATES_AND_ROUTES_RAW_CANDIDATES",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R08",
@@ -3991,7 +4719,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
-      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS"
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R08",
@@ -4002,7 +4733,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
-      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS"
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R08",
@@ -4013,7 +4747,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
-      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS"
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R08",
@@ -4024,7 +4761,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
-      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS"
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R08",
@@ -4035,7 +4775,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_SYNTHESIS_REVIEW",
-      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS"
+      "effect": "CONNECTS_META_REASONING_TO_EXISTING_MECHANISMS",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R09",
@@ -4046,7 +4789,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION"
+      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R09",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R09",
@@ -4057,7 +4803,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION"
+      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R09",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R09",
@@ -4068,7 +4817,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION"
+      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R09",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-R09",
@@ -4079,7 +4831,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_CRITICAL_REVIEW",
-      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION"
+      "effect": "ADDS_SELF_COUNTEREXAMPLES_AND_NARROWS_OPEN_WORLD_ACTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-R09",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X01",
@@ -4090,7 +4845,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "EXTERNAL_PRIOR_ART",
-      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION"
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "source_artifact_sublineage_id": "P2B:S03B-X01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X01",
@@ -4101,7 +4859,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "EXTERNAL_PRIOR_ART",
-      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION"
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "source_artifact_sublineage_id": "P2B:S03B-X01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X01",
@@ -4112,7 +4873,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "EXTERNAL_PRIOR_ART",
-      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION"
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "source_artifact_sublineage_id": "P2B:S03B-X01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X01",
@@ -4123,7 +4887,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "EXTERNAL_PRIOR_ART",
-      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION"
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "source_artifact_sublineage_id": "P2B:S03B-X01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X01",
@@ -4134,7 +4901,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "EXTERNAL_PRIOR_ART",
-      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION"
+      "effect": "GENERATES_COMPETING_TESTS_NOT_ANALOGICAL_VALIDATION",
+      "source_lineage_group": "EXTERNAL_PRIOR_ART_MAP_UNRESOLVED_SUBLINEAGES",
+      "source_artifact_sublineage_id": "P2B:S03B-X01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4145,7 +4915,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4156,7 +4929,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4167,7 +4943,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4178,7 +4957,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4189,7 +4971,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4200,7 +4985,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4211,7 +4999,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-X02",
@@ -4222,7 +5013,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ANALOGY_BACKLOG_UNVERIFIED",
-      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT"
+      "effect": "GENERATES_ATTACK_MUTATIONS_NOT_SUPPORT",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-X02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4233,7 +5027,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4244,7 +5041,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4255,7 +5055,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4266,7 +5069,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4277,7 +5083,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E01",
@@ -4288,7 +5097,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY"
+      "effect": "ATTACKS_REPRESENTATION_MEASUREMENT_INDEPENDENCE_AND_DISPOSABILITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E01",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4299,7 +5111,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4310,7 +5125,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4321,7 +5139,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4332,7 +5153,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4343,7 +5167,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4354,7 +5181,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4365,7 +5195,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E02",
@@ -4376,7 +5209,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE"
+      "effect": "ATTACKS_CORRELATED_EVIDENCE_CAPTURE_EXIT_CONTINUITY_AND_PREMATURE_CLOSURE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E02",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E03",
@@ -4387,7 +5223,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY"
+      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E03",
@@ -4398,7 +5237,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY"
+      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E03",
@@ -4409,7 +5251,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY"
+      "effect": "ATTACKS_SCALAR_VALUE_SMUGGLING_UNDER_SCARCITY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E03",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E04",
@@ -4420,7 +5265,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE"
+      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E04",
@@ -4431,7 +5279,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE"
+      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E04",
@@ -4442,7 +5293,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE"
+      "effect": "ATTACKS_UNKNOWN_TO_ZERO_DEEP_TIME_COLLAPSE",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E04",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E05",
@@ -4453,7 +5307,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM"
+      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E05",
@@ -4464,7 +5321,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM"
+      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E05",
@@ -4475,7 +5335,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM"
+      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E05",
@@ -4486,7 +5349,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM"
+      "effect": "ATTACKS_HORIZON_EXPOSURE_CONTINUITY_EQUALITY_AND_OPEN_FUTURE_OPTIMISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E05",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E06",
@@ -4497,7 +5363,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY"
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E06",
@@ -4508,7 +5377,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY"
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E06",
@@ -4519,7 +5391,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY"
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E06",
@@ -4530,7 +5405,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY"
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E06",
@@ -4541,7 +5419,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY"
+      "effect": "ATTACKS_PRIVATE_DOMINANCE_OBEDIENCE_COLLATERAL_FREE_RIDING_AND_RETENTION_PROXY",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E06",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E07",
@@ -4552,7 +5433,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION"
+      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E07",
@@ -4563,7 +5447,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION"
+      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E07",
@@ -4574,7 +5461,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION"
+      "effect": "ATTACKS_RESULT_PROVENANCE_MEAN_SOLVENCY_AND_SINGLE_WINNER_COMPRESSION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E07",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4585,7 +5475,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4596,7 +5489,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4607,7 +5503,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4618,7 +5517,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4629,7 +5531,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4640,7 +5545,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4651,7 +5559,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E08",
@@ -4662,7 +5573,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_ATTACK_CATALOG",
-      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION"
+      "effect": "ATTACKS_USEFULNESS_STANDING_NOMINAL_EXIT_EMERGENCY_CAPTURE_REWARD_SOVEREIGNTY_AND_IDENTITY_SUBSTITUTION",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E08",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E09",
@@ -4673,7 +5587,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_PROCESS_OBSERVATION",
-      "effect": "RECURRENCE_OF_EXISTING_COVERAGE_FAILURE_NOT_NEW_MECHANISM"
+      "effect": "RECURRENCE_OF_EXISTING_COVERAGE_FAILURE_NOT_NEW_MECHANISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E09",
+      "independent_external_replication": false
     },
     {
       "from": "P2B:S03B-E09",
@@ -4684,7 +5601,10 @@
       "scope": "TYPED_EVIDENCE_RELATION",
       "directionality": "DIRECTED",
       "evidence_class": "INTERNAL_PROCESS_OBSERVATION",
-      "effect": "RECURRENCE_OF_EXISTING_COVERAGE_FAILURE_NOT_NEW_MECHANISM"
+      "effect": "RECURRENCE_OF_EXISTING_COVERAGE_FAILURE_NOT_NEW_MECHANISM",
+      "source_lineage_group": "PROJECT_INTERSECTION_INTERNAL",
+      "source_artifact_sublineage_id": "P2B:S03B-E09",
+      "independent_external_replication": false
     }
   ],
   "descriptive_hubs": [
@@ -4914,5 +5834,27 @@
     "regression_tests": "PRESENT_NOT_EXECUTION_VERIFIED",
     "workflow_spec": "PRESENT_STORAGE_ONLY_MANUAL",
     "runtime_automatic_enforcement": "NOT_DEMONSTRATED"
+  },
+  "evidence_independence_audit": {
+    "stage": "PART_2_S06",
+    "date": "2026-09-22",
+    "status": "PROVENANCE_LINEAGE_EXPLICIT__EXTERNAL_REPLICATION_FRONTIER_OPEN",
+    "evidence_nodes": 59,
+    "project_internal_nodes": 58,
+    "external_prior_art_map_nodes": 1,
+    "independent_external_replication_nodes": 0,
+    "typed_evidence_edges": 188,
+    "project_internal_edges": 183,
+    "external_prior_art_map_edges": 5,
+    "rules": [
+      "EDGE_COUNT_IS_NOT_INDEPENDENT_CONFIRMATION_COUNT",
+      "MULTIPLE_INTERNAL_ARTIFACTS_DO_NOT_BECOME_EXTERNAL_REPLICATION",
+      "KO_EN_MIRRORS_ARE_NOT_INDEPENDENT_EVIDENCE",
+      "MULTIPLE_EDGES_FROM_ONE_EVIDENCE_NODE_ARE_NOT_INDEPENDENT_CONFIRMATIONS",
+      "EXTERNAL_PRIOR_ART_INFORMS_TESTS_BUT_IS_NOT_PROJECT_REPLICATION",
+      "INTERNAL_METHOD_DIVERSITY_MAY_ADD_INFORMATION_WITHOUT_BECOMING_EXTERNAL_INDEPENDENCE"
+    ],
+    "strongest_counterexample": "Project-internal experiments can be methodologically distinct and may add real within-project information. Grouping them under one project-origin independence domain does not imply redundancy or zero evidential value; it only blocks promotion to independent external replication.",
+    "unresolved": "Underlying papers inside the external prior-art map may have distinct source lineages, but their independence and direct applicability to Project Intersection are not established by this graph node."
   }
 }
