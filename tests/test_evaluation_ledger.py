@@ -300,6 +300,10 @@ def _positive_edge(source_id, lineage_id):
         "provenance": ["external://replication-report"],
         "lineage_id": lineage_id,
         "falsification_boundary": "fails if held-out effect is absent or reverses",
+        "support_scope": "declared benchmark/domain only",
+        "replication_protocol_ref": "external://protocol-v1",
+        "executor_or_owner": "external://executor-one",
+        "independent_external_replication": True,
     }
 
 
