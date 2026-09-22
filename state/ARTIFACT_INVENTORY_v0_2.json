@@ -2,19 +2,19 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "7d3627439b213b1a36abdda2782f127e075975b9",
-  "path_snapshot_note": "1015-path structural/content anchor after S14B theory lifecycle census. Later self-referential state writes may change state-file SHAs without changing the path set.",
+  "path_snapshot_tree_sha": "dffe80da456559040457314c48758ccf48db6e12",
+  "path_snapshot_note": "1018-path structural/content anchor after S14C root/meta/navigation census. Later self-referential state writes may change state-file SHAs without changing the path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1015,
+    "blobs": 1018,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 66,
+      "audits": 68,
       "docs": 152,
       "edge_cases": 9,
       "engine": 28,
@@ -25,7 +25,7 @@
       "research": 65,
       "reviews": 19,
       "runtime": 23,
-      "state": 42,
+      "state": 43,
       "tests": 42,
       "theory": 168,
       "tools": 6
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 268,
       "2": 234,
-      "3": 244,
+      "3": 247,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 474,
-      "EN": 270,
-      "KO": 271
+      "UNSUFFIXED": 475,
+      "EN": 271,
+      "KO": 272
     }
   },
   "warnings": [
@@ -127,12 +127,13 @@
       "top_level": "ROOT",
       "extension": ".gitignore",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "REPOSITORY_OPERATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "REPOSITORY_OPERATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "REPOSITORY_OPERATION"
     },
     {
       "path": "ARCHITECTURE_EN.md",
@@ -141,12 +142,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "REPOSITORY_ARCHITECTURE",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "REPOSITORY_ARCHITECTURE",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "REPOSITORY_ARCHITECTURE"
     },
     {
       "path": "ARCHITECTURE_KO.md",
@@ -155,12 +157,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "REPOSITORY_ARCHITECTURE",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "REPOSITORY_ARCHITECTURE",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "REPOSITORY_ARCHITECTURE"
     },
     {
       "path": "ARCHITECTURE.md",
@@ -169,12 +172,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ROOT_COMPATIBILITY_POINTER",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ROOT_COMPATIBILITY_POINTER",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ROOT_COMPATIBILITY_POINTER"
     },
     {
       "path": "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
@@ -563,6 +567,34 @@
       "content_state": "UNASSESSED",
       "sha": "df5c423c8dee67198a2b9ea75c6b708a73cf4119",
       "size": 3181,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 3
+    },
+    {
+      "path": "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_EN.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "783ff290c28da9f4b51c987fac6fdb8a0a790264",
+      "size": 2117,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 3
+    },
+    {
+      "path": "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_KO.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "b4a5562f7836eb91809bf17bc8eedb17ee5feb91",
+      "size": 2335,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -1107,12 +1139,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "AUTHORSHIP_CITATION_METADATA",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "AUTHORSHIP_CITATION_METADATA",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "AUTHORSHIP_CITATION_METADATA"
     },
     {
       "path": "CANONICAL_REPOSITORIES_EN.md",
@@ -1121,12 +1154,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CANONICAL_REPOSITORY_ROUTING",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CANONICAL_REPOSITORY_ROUTING",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CANONICAL_REPOSITORY_ROUTING"
     },
     {
       "path": "CANONICAL_REPOSITORIES_KO.md",
@@ -1135,12 +1169,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CANONICAL_REPOSITORY_ROUTING",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CANONICAL_REPOSITORY_ROUTING",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CANONICAL_REPOSITORY_ROUTING"
     },
     {
       "path": "CANONICAL_REPOSITORIES.md",
@@ -1149,12 +1184,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ROOT_COMPATIBILITY_POINTER",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ROOT_COMPATIBILITY_POINTER",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ROOT_COMPATIBILITY_POINTER"
     },
     {
       "path": "CITATION.cff",
@@ -1163,12 +1199,13 @@
       "top_level": "ROOT",
       "extension": ".cff",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "AUTHORSHIP_CITATION_METADATA",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "AUTHORSHIP_CITATION_METADATA",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "AUTHORSHIP_CITATION_METADATA"
     },
     {
       "path": "CLAIMS.md",
@@ -1177,12 +1214,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED"
     },
     {
       "path": "CODE_OF_CONDUCT_EN.md",
@@ -1191,12 +1229,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "COMMUNITY_GOVERNANCE",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "COMMUNITY_GOVERNANCE",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "COMMUNITY_GOVERNANCE"
     },
     {
       "path": "CODE_OF_CONDUCT_KO.md",
@@ -1205,12 +1244,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "COMMUNITY_GOVERNANCE",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "COMMUNITY_GOVERNANCE",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "COMMUNITY_GOVERNANCE"
     },
     {
       "path": "CODE_OF_CONDUCT.md",
@@ -1219,12 +1259,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ROOT_COMPATIBILITY_POINTER",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ROOT_COMPATIBILITY_POINTER",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ROOT_COMPATIBILITY_POINTER"
     },
     {
       "path": "CONTRIBUTING_EN.md",
@@ -1233,12 +1274,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CONTRIBUTION_WORKFLOW",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CONTRIBUTION_WORKFLOW",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CONTRIBUTION_WORKFLOW"
     },
     {
       "path": "CONTRIBUTING_KO.md",
@@ -1247,12 +1289,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CONTRIBUTION_WORKFLOW",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CONTRIBUTION_WORKFLOW",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CONTRIBUTION_WORKFLOW"
     },
     {
       "path": "CONTRIBUTING.md",
@@ -1261,12 +1304,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ROOT_COMPATIBILITY_POINTER",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ROOT_COMPATIBILITY_POINTER",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ROOT_COMPATIBILITY_POINTER"
     },
     {
       "path": "docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md",
@@ -3403,12 +3447,13 @@
       "top_level": "ROOT",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "MACHINE_DOMAIN_ROUTING",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "MACHINE_DOMAIN_ROUTING",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "MACHINE_DOMAIN_ROUTING"
     },
     {
       "path": "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
@@ -8695,12 +8740,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_FACET_NAVIGATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_FACET_NAVIGATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_FACET_NAVIGATION"
     },
     {
       "path": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
@@ -8709,40 +8755,43 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_FACET_NAVIGATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_FACET_NAVIGATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_FACET_NAVIGATION"
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_1_EN.md",
-      "sha": "db329fb65c177d0e6c80469d5af0382063decd57",
-      "size": 69178,
+      "sha": "38305a8ef4867a91289b0e8272ad917cd15bb2cf",
+      "size": 69215,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_1_KO.md",
-      "sha": "b112b75dad2908f3cfc7c21721475f934cdc58c6",
-      "size": 95085,
+      "sha": "50e1a53f1d61ec54127654224a436196c9df521d",
+      "size": 95138,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
@@ -8751,12 +8800,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_MASTER_TOC",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_MASTER_TOC",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CURRENT_MASTER_TOC"
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
@@ -8765,12 +8815,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_MASTER_TOC",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_MASTER_TOC",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "CURRENT_MASTER_TOC"
     },
     {
       "path": "PROVENANCE_EN.md",
@@ -8779,12 +8830,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PROVENANCE_RECORD",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PROVENANCE_RECORD",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PROVENANCE_RECORD"
     },
     {
       "path": "PROVENANCE_KO.md",
@@ -8793,12 +8845,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PROVENANCE_RECORD",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PROVENANCE_RECORD",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PROVENANCE_RECORD"
     },
     {
       "path": "PUBLIC_INTEREST_DECLARATION_EN.md",
@@ -8807,12 +8860,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PUBLIC_INTENT_DECLARATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PUBLIC_INTENT_DECLARATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PUBLIC_INTENT_DECLARATION"
     },
     {
       "path": "PUBLIC_INTEREST_DECLARATION_KO.md",
@@ -8821,12 +8875,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PUBLIC_INTENT_DECLARATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PUBLIC_INTENT_DECLARATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PUBLIC_INTENT_DECLARATION"
     },
     {
       "path": "public/E007_ONE_PAGE_TECHNICAL_PITCH.md",
@@ -9012,45 +9067,48 @@
     },
     {
       "path": "README_EN.md",
-      "sha": "99ecf7b794486ca56e93b3f3db8fb6d2ade772ba",
-      "size": 6549,
+      "sha": "1162e7cf654ff2d4774378686364d60288c88c44",
+      "size": 6672,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PRIMARY_REPOSITORY_ENTRYPOINT",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIMARY_REPOSITORY_ENTRYPOINT",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PRIMARY_REPOSITORY_ENTRYPOINT"
     },
     {
       "path": "README_KO.md",
-      "sha": "c114318aa82d99751a5393954d691ffdff8b8dae",
-      "size": 5973,
+      "sha": "fda25fb8cc422b352ab5320cdfbe9ed90d018570",
+      "size": 6101,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "PRIMARY_REPOSITORY_ENTRYPOINT",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIMARY_REPOSITORY_ENTRYPOINT",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "PRIMARY_REPOSITORY_ENTRYPOINT"
     },
     {
       "path": "README.md",
-      "sha": "c114318aa82d99751a5393954d691ffdff8b8dae",
-      "size": 5973,
+      "sha": "b1289fa456b93c7c71e055a66b7466e0b1762f59",
+      "size": 322,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ROOT_COMPATIBILITY_POINTER",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ROOT_COMPATIBILITY_POINTER",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ROOT_COMPATIBILITY_POINTER"
     },
     {
       "path": "references/2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md",
@@ -9087,12 +9145,13 @@
       "top_level": "ROOT",
       "extension": ".yaml",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "REPOSITORY_OPERATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "REPOSITORY_OPERATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "REPOSITORY_OPERATION"
     },
     {
       "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md",
@@ -9101,12 +9160,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_EVIDENCE_DEBT_NAVIGATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_EVIDENCE_DEBT_NAVIGATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_EVIDENCE_DEBT_NAVIGATION"
     },
     {
       "path": "RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md",
@@ -9115,12 +9175,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_EVIDENCE_DEBT_NAVIGATION",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_EVIDENCE_DEBT_NAVIGATION",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_EVIDENCE_DEBT_NAVIGATION"
     },
     {
       "path": "RESEARCH_MAP_EN.md",
@@ -9129,12 +9190,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_RESEARCH_MAP",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_RESEARCH_MAP",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_RESEARCH_MAP"
     },
     {
       "path": "RESEARCH_MAP_KO.md",
@@ -9143,12 +9205,13 @@
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ACTIVE_RESEARCH_MAP",
       "coarse_role": "ROOT_META_OR_OTHER",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ACTIVE_RESEARCH_MAP",
+      "content_state": "S14C_CLASSIFIED",
+      "root_path_category": "ACTIVE_RESEARCH_MAP"
     },
     {
       "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
@@ -10794,8 +10857,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "bf93d4298cb4360ee3e20fed58220ad383c3ee35",
-      "size": 516752,
+      "sha": "3212b1ed3f4a962af8251c66191ce28e3464a460",
+      "size": 530301,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11088,8 +11151,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "81eac04f65b8cf0548813380d4bc6ed411bd643b",
-      "size": 20293,
+      "sha": "9031863cd960cf0b3a402de2c612462f418cf167",
+      "size": 20466,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11283,6 +11346,20 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "000d17ae86f133c337d044b463535d3ea3edfbea",
+      "size": 8218,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "shard": 3
+    },
+    {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
       "sha": "8b32f3d2a876b658da5dbb1f77ac72930c722791",
       "size": 512825,
@@ -11298,8 +11375,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "44ea91a25e73f1567dcbf4c7d9ba4cf1cd8bbf6c",
-      "size": 142487,
+      "sha": "cb00b85ba854ee993742d4df202a78ceb7adfb42",
+      "size": 143095,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -14559,7 +14636,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "51c22b2f9ede5c243029ba536abf4287f3955182",
+  "path_snapshot_commit_sha": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -14696,5 +14773,13 @@
     "active_layer_duplicate_groups": 0,
     "anchor_commit": "51c22b2f9ede5c243029ba536abf4287f3955182",
     "anchor_tree": "7d3627439b213b1a36abdda2782f127e075975b9"
+  },
+  "s14c_root_meta_navigation_census": {
+    "status": "COMPLETE",
+    "root_paths": 35,
+    "classified_paths": 35,
+    "unclassified_paths": 0,
+    "anchor_commit": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
+    "anchor_tree": "dffe80da456559040457314c48758ccf48db6e12"
   }
 }

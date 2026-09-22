@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "7d3627439b213b1a36abdda2782f127e075975b9",
-    "path_snapshot_commit_sha": "51c22b2f9ede5c243029ba536abf4287f3955182",
-    "blobs": 1015,
+    "path_snapshot_tree_sha": "dffe80da456559040457314c48758ccf48db6e12",
+    "path_snapshot_commit_sha": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
+    "blobs": 1018,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 244,
+      "3": 247,
       "4": 117,
       "5": 152
     },
-    "note": "S14B added KO/EN audit plus theory lifecycle census state.",
-    "observed_current_blob_paths": 1015,
+    "note": "S14C added KO/EN audit plus root/meta/navigation census state.",
+    "observed_current_blob_paths": 1018,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1015 blobs."
+    "observation_note": "Current main path set synchronized at 1018 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1015_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_COMPLETE__S14B_THEORY_PATH_LIFECYCLE_COMPLETE__PART1_NOT_CLOSED_YET",
-  "next_gate": "Run PART 1 S14C: classify the 35 repository-root/meta/navigation paths by role and remove any stale root-level ambiguity before PART 1 closure assessment.",
+  "completion_claim": "CURRENT_1018_PATH_SET_SYNCHRONIZED__PART1_ALL_268_PATHS_ROLE_CLASSIFIED__FINAL_CLOSURE_ASSESSMENT_PENDING",
+  "next_gate": "Run PART 1 final closure assessment: verify 268/268 paths are role-classified across root/theory/research, preserve LC-017/LC-022 and other HOLD gaps as open research rather than classification debt, then advance to PART 2 if no structural/semantic-lifecycle debt remains.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S14B_COMPLETE_THEORY_168_PATHS_CLASSIFIED",
+      "status": "S14C_COMPLETE_ROOT_35_PATHS_CLASSIFIED__READY_FOR_FINAL_CLOSURE_ASSESSMENT",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S14B_THEORY_PATH_LIFECYCLE_CENSUS",
+      "latest_batch": "PART_1_S14C_ROOT_META_NAVIGATION_CENSUS",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -211,7 +211,7 @@
       },
       "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
+      "remaining_scope": "FINAL_CLOSURE_ASSESSMENT__BOUNDARY_RESIDUALS_REMAIN_RESEARCH_OPENINGS_NOT_CLASSIFICATION_DEBT",
       "version_lineage_cleanup": {
         "status": "COMPLETE",
         "classified_root_ko_paths": 18,
@@ -522,6 +522,14 @@
         "active_layer_duplicate_groups": 0,
         "intentional_archive_duplicate_groups": 1,
         "semantic_units_added": 0
+      },
+      "s14c_root_meta_navigation_census": {
+        "status": "COMPLETE",
+        "root_paths": 35,
+        "classified_paths": 35,
+        "unclassified_paths": 0,
+        "duplicate_groups": 0,
+        "semantic_units_added": 0
       }
     }
   },
@@ -537,6 +545,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S14B_1015_PATH_REFRESH"
+    "last_verified_stage": "PART_1_S14C_1018_PATH_REFRESH"
   }
 }

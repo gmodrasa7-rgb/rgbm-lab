@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "7d3627439b213b1a36abdda2782f127e075975b9",
+  "path_snapshot_tree_sha": "dffe80da456559040457314c48758ccf48db6e12",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1015,
+  "total_entries": 1018,
   "batches": {
     "PART_1": {
       "count": 268,
@@ -520,7 +520,7 @@
       ]
     },
     "PART_3": {
-      "count": 244,
+      "count": 247,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -550,6 +550,8 @@
         "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md",
         "audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_EN.md",
         "audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_KO.md",
+        "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_EN.md",
+        "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_KO.md",
         "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
         "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md",
         "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md",
@@ -760,6 +762,7 @@
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
         "state/RESEARCH_RELATION_GRAPH_v0_1.json",
         "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+        "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
         "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
@@ -2115,7 +2118,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S14C_ROOT_META_NAVIGATION_CENSUS",
+    "next_batch": "PART_1_FINAL_CLOSURE_ASSESSMENT",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2161,8 +2164,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "51c22b2f9ede5c243029ba536abf4287f3955182",
-  "path_snapshot_note": "1015-path anchor after S14B theory lifecycle census.",
+  "path_snapshot_commit_sha": "96845488b6d70aa8765d42d8f2b7ce9aaba98af0",
+  "path_snapshot_note": "1018-path anchor after S14C root/meta/navigation census.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2450,5 +2453,15 @@
     "theory_paths": 168,
     "classified": 168,
     "next": "PART_1_S14C_ROOT_META_NAVIGATION_CENSUS"
+  },
+  "s14c_root_meta_navigation_census": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "state": "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
+    "audit_ko": "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_KO.md",
+    "audit_en": "audits/PART1_S14C_ROOT_META_NAVIGATION_CENSUS_2026-09-22_EN.md",
+    "root_paths": 35,
+    "classified": 35,
+    "next": "PART_1_FINAL_CLOSURE_ASSESSMENT"
   }
 }
