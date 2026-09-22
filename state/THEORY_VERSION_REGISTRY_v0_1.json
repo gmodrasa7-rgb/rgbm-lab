@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "purpose": "separate current theory entrypoints from superseded historical bodies",
   "current_entrypoints": {
@@ -35,10 +35,6 @@
     "power_reversal": {
       "ko": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
       "en": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md"
-    },
-    "survival_infrastructure": {
-      "ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
-      "en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md"
     },
     "dominance_successor_dilemma": {
       "ko": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
@@ -126,6 +122,16 @@
       "literature_ko": "docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md",
       "upstream_of": "extractive_local_convergence",
       "status": "HOLD_SYNTHETICALLY_STRESS_TESTED_NOT_CALIBRATED"
+    },
+    "effective_independent_search_capacity": {
+      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+      "status": "KEEP_ACTIVE_SUBAXIS_NOT_EXTERNALLY_VALIDATED",
+      "lineage": "RECOVERED_ORIGIN_PROMOTED_TO_CURRENT_ENTRYPOINT_S11",
+      "recovered_ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "recovered_en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "archive_ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "archive_en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md"
     }
   },
   "superseded_policy": {
@@ -228,5 +234,23 @@
       "Historical bodies remain provenance and may contain ideas not fully carried forward.",
       "Re-promotion requires explicit branch-lifecycle review, not old filename discovery."
     ]
+  },
+  "relocated_non_theory_entrypoints": {
+    "survival_infrastructure": {
+      "semantic_domain": "METHOD_PROTOCOL",
+      "ko": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "en": "docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "legacy_theory_ko": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+      "legacy_theory_en": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+      "migration": "S09C1"
+    }
+  },
+  "s11_eisc_lineage_cleanup": {
+    "status": "COMPLETE",
+    "current": "v0.1",
+    "current_ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+    "current_en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+    "legacy_recovered_mode": "compatibility pointers with archived recovered bodies",
+    "evidence_change": "NONE"
   }
 }

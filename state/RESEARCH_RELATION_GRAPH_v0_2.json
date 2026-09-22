@@ -32,7 +32,8 @@
     "active_method_protocol_units": 2,
     "s09b_domain_reclassification": "COMPLETE_SURVIVAL_PROTOCOL_AND_CROSS_REASONING__RCL_SPLIT_REQUIRED",
     "s09c1_physical_method_migration": "COMPLETE_4_CURRENT_METHOD_FILES_PLUS_4_LEGACY_POINTERS",
-    "s10_recursive_coevolution_residual_audit": "COMPLETE_ABSORBED_NO_ACTIVE_RESIDUAL"
+    "s10_recursive_coevolution_residual_audit": "COMPLETE_ABSORBED_NO_ACTIVE_RESIDUAL",
+    "s11_eisc_lineage_cleanup": "COMPLETE_CURRENT_ENTRYPOINT_PLUS_ARCHIVED_RECOVERED_PROVENANCE"
   },
   "disposition_counts": {
     "MODIFY": 3,
@@ -55,7 +56,8 @@
     "s09b_dependency_audit_pass": true,
     "s09b_physical_moves_performed": false,
     "s09c1_physical_method_migration_pass": true,
-    "s10_recursive_coevolution_residual_audit_pass": true
+    "s10_recursive_coevolution_residual_audit_pass": true,
+    "s11_eisc_lineage_cleanup_pass": true
   },
   "interpretation_rules": [
     "An edge records a reviewed semantic relation, not causal proof or empirical validation.",
@@ -583,16 +585,21 @@
     },
     {
       "id": "P1S04-U06",
-      "name": "Effective Independent Search Capacity v0.1 Recovered",
+      "name": "Effective Independent Search Capacity v0.1",
       "type": "SEMANTIC_UNIT",
       "disposition": "KEEP",
-      "role": "ACTIVE_RECOVERED_EFFECTIVE_INDEPENDENCE_SUBAXIS",
-      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
-      "boundary": "EISC measures quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity by itself. The formula remains a scaffold, not a calibrated metric.",
+      "role": "ACTIVE_CURRENT_EFFECTIVE_INDEPENDENCE_SUBAXIS",
+      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
+      "boundary": "EISC remains a KEEP subaxis: quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity itself. S11 changes entrypoint/provenance separation only; formula and real-world effect remain unvalidated.",
       "strongest_counterexample": "Under matched resources, independent nodes do not reduce correlated failure or improve regime-shift recovery relative to centralized alternatives.",
       "minimum_test": "Matched-resource comparison of correlated copies vs heterogeneous independent nodes on held-out errors, recovery, coordination cost, and attack surface.",
-      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY"
+      "source_batch": "PART_1_S04_PREFERENCE_STANDING_EXTERNALITY_AND_COEVOLUTION_FAMILY",
+      "lineage_status": "RECOVERED_ORIGIN_CURRENT_ENTRYPOINT",
+      "recovered_provenance": {
+        "ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+        "en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md"
+      }
     },
     {
       "id": "P1S04-U07",

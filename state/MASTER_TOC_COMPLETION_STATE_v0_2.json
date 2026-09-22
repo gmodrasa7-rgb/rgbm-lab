@@ -28,9 +28,9 @@
       "5": 152
     },
     "note": "S10 post-refresh anchor captures current non-state content metadata for the unchanged 991-path set. The state-write commit itself may alter only self-referential state-file SHAs.",
-    "observed_current_blob_paths": 991,
-    "snapshot_refresh_required": false,
-    "observation_note": "No path additions/deletions after S09C2; S10 content/index changes were re-anchored to prevent stale blob metadata."
+    "observed_current_blob_paths": 996,
+    "snapshot_refresh_required": true,
+    "observation_note": "S11 added two current EISC entrypoints and three recovered archive bodies while preserving three legacy recovered pointer paths; structural anchor remains 991 until refresh."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_991_PATH_SET_REANCHORED_AFTER_S10__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S11: review EISC recovered-lineage placement so active current semantics are separated from recovered provenance without duplicating the theory.",
+  "completion_claim": "STRUCTURAL_ANCHOR_991__CURRENT_MAIN_OBSERVED_996_AFTER_S11_EISC_LINEAGE_SEPARATION__SNAPSHOT_REFRESH_REQUIRED__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Refresh structural inventory to the current 996-path tree, synchronize Part 1/master TOC, then run PART 1 S12 Resource Constitution residual coverage audit.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S10_COMPLETE_RECURSIVE_COEVOLUTION_RESIDUAL_ABSORPTION",
+      "status": "S11_COMPLETE_EISC_LINEAGE_SEPARATION",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT",
+      "latest_batch": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -210,7 +210,6 @@
         ]
       },
       "structural_debt": [
-        "EISC recovered lineage is semantically active; version/placement should eventually distinguish provenance from current role.",
         "Resource Constitution v0.1/v0.3 remain historical provenance reservoirs; re-promote only unmatched testable residuals.",
         "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
       ],
@@ -232,7 +231,7 @@
         "stored_edges": 74,
         "active_reviewed_edges": 55,
         "provenance_only_edges": 19,
-        "validation": "PASS_S10_RECURSIVE_COEVOLUTION_RESIDUAL_AUDIT",
+        "validation": "PASS_S11_EISC_LINEAGE_CLEANUP",
         "scope": "PARTIAL_CORE_ONLY",
         "semantic_completeness": false,
         "semantic_container_nodes": 2,
@@ -262,7 +261,8 @@
         "S09A_RESOLVED: SOVEREIGNTY_FIRST_DEEP_TIME mixed normative/empirical source split into independent normative floor and empirical optionality units.",
         "S09B_RESOLVED_SEMANTIC_DOMAIN: SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL is method/protocol, not theory; physical move deferred safely.",
         "S09B_RESOLVED_SEMANTIC_DOMAIN: CROSS_REASONING_RESONANCE_LOOP is a structured-disagreement method candidate directly tested by E026; physical move deferred safely.",
-        "S10_RESOLVED: RECURSIVE_COEVOLUTION_LOOP_v0_1 has no unmatched active residual; useful relationship-state vector absorbed into current method, legacy body retained as historical provenance."
+        "S10_RESOLVED: RECURSIVE_COEVOLUTION_LOOP_v0_1 has no unmatched active residual; useful relationship-state vector absorbed into current method, legacy body retained as historical provenance.",
+        "S11_RESOLVED: EISC now has current non-RECOVERED KO/EN entrypoints; recovered bodies are archived and legacy recovered paths are compatibility pointers. Evidence grade unchanged."
       ],
       "s09b_dependency_audit": {
         "status": "COMPLETE",
@@ -359,6 +359,16 @@
         ],
         "legacy_cvi_scalar": "REJECTED_AS_VALIDATED_METRIC",
         "semantic_units_added": 0
+      },
+      "s11_eisc_lineage_cleanup": {
+        "status": "COMPLETE",
+        "result": "CURRENT_ACTIVE_ENTRYPOINT_SEPARATED_FROM_RECOVERED_PROVENANCE",
+        "current_entrypoints": {
+          "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+          "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md"
+        },
+        "evidence_change": "NONE",
+        "semantic_units_added": 0
       }
     }
   },
@@ -374,6 +384,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S10_POST_CONTENT_METADATA_REFRESH"
+    "last_verified_stage": "PART_1_S11_EISC_LINEAGE_SEPARATION"
   }
 }

@@ -1077,7 +1077,7 @@
       "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
       "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
       "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
-      "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
       "docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
       "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
       "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
@@ -1819,14 +1819,19 @@
           },
           {
             "id": "P1S04-U06",
-            "name": "Effective Independent Search Capacity v0.1 Recovered",
-            "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-            "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+            "name": "Effective Independent Search Capacity v0.1",
+            "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+            "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
             "disposition": "KEEP",
-            "role": "ACTIVE_RECOVERED_EFFECTIVE_INDEPENDENCE_SUBAXIS",
-            "boundary": "EISC measures quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity by itself. The formula remains a scaffold, not a calibrated metric.",
+            "role": "ACTIVE_CURRENT_EFFECTIVE_INDEPENDENCE_SUBAXIS",
+            "boundary": "EISC remains a KEEP subaxis: quality-weighted, recoverable, low-correlation correction/search routes rather than agent count or diversity itself. S11 changes entrypoint/provenance separation only; formula and real-world effect remain unvalidated.",
             "strongest_counterexample": "Under matched resources, independent nodes do not reduce correlated failure or improve regime-shift recovery relative to centralized alternatives.",
-            "minimum_test": "Matched-resource comparison of correlated copies vs heterogeneous independent nodes on held-out errors, recovery, coordination cost, and attack surface."
+            "minimum_test": "Matched-resource comparison of correlated copies vs heterogeneous independent nodes on held-out errors, recovery, coordination cost, and attack surface.",
+            "lineage_status": "RECOVERED_ORIGIN_CURRENT_ENTRYPOINT",
+            "recovered_provenance": {
+              "ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+              "en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md"
+            }
           },
           {
             "id": "P1S04-U07",
@@ -2086,7 +2091,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S11_EISC_RECOVERED_LINEAGE_PLACEMENT_REVIEW",
+    "next_batch": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2248,5 +2253,25 @@
     "anchor_commit_sha": "ff565b971bda18be69b15003b54e198f537d3bfd",
     "anchor_tree_sha": "2b6c820ef8e3d886bd9d01d04082a7aefd297058",
     "blob_paths": 991
+  },
+  "s11_eisc_recovered_lineage_placement": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "current_entrypoints": {
+      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
+      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md"
+    },
+    "recovered_compatibility_paths": {
+      "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "unsuffixed": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md"
+    },
+    "archived_recovered_bodies": {
+      "ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+      "en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+      "unsuffixed": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md"
+    },
+    "evidence_change": "NONE",
+    "next": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT"
   }
 }
