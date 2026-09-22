@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S04_SEMANTIC_CONTRACT_COMPLETE__MACHINE_ENFORCEMENT_HOLD__S05_NEXT"
+      "status": "S04_SEMANTIC_CONTRACT_COMPLETE__VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD__S05_NEXT"
     },
     "PART_3": {
       "scope": [
@@ -95,7 +95,12 @@
     "consumer_contract": {
       "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
       "semantic_contract": "PASS",
-      "machine_enforcement": "HOLD",
+      "executable_validator": "PRESENT",
+      "regression_tests": "PRESENT_EXECUTION_NOT_OBSERVED",
+      "workflow_spec": "PRESENT_STORAGE_ONLY_MANUAL",
+      "repository_wide_consumer_scan": "NOT_COMPLETE",
+      "runtime_automatic_enforcement": "NOT_DEMONSTRATED",
+      "machine_enforcement": "HOLD_REPOSITORY_WIDE",
       "positive_support_edge_types": 0
     }
   },
@@ -104,8 +109,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "OBSERVED_1038_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S04_SEMANTIC_CONTRACT_COMPLETE__MACHINE_ENFORCEMENT_HOLD",
-  "next_gate": "Run PART 2 S05: locate all graph consumers, test whether any path converts raw/typed evidence degree into positive confidence, and add executable enforcement before claiming consumer compliance.",
+  "completion_claim": "OBSERVED_1038_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S04_SEMANTIC_CONTRACT_AND_VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD",
+  "next_gate": "Run PART 2 S05: enumerate graph consumers and execution paths, verify that each relevant consumer either invokes the fail-closed evidence gate or cannot derive confidence/support from raw typed-edge degree, then execute the validator/tests when compute becomes independently available.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
