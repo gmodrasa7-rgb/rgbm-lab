@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "12a4806a100b5476f3a1493a49bacdf98b87cb25",
+  "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1029,
+  "total_entries": 1035,
   "batches": {
     "PART_1": {
       "count": 268,
@@ -520,7 +520,7 @@
       ]
     },
     "PART_3": {
-      "count": 258,
+      "count": 264,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -560,6 +560,10 @@
         "audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_KO.md",
         "audits/PART2_S03A_EXPERIMENT_RELATION_OVERLAY_2026-09-22_EN.md",
         "audits/PART2_S03A_EXPERIMENT_RELATION_OVERLAY_2026-09-22_KO.md",
+        "audits/PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_2026-09-22_EN.md",
+        "audits/PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_2026-09-22_KO.md",
+        "audits/PART2_S03C_TYPED_EVIDENCE_GRAPH_MERGE_2026-09-22_EN.md",
+        "audits/PART2_S03C_TYPED_EVIDENCE_GRAPH_MERGE_2026-09-22_KO.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
         "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
@@ -762,6 +766,7 @@
         "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
         "state/PART2_EXPERIMENT_EVIDENCE_STATE_v0_1.json",
         "state/PART2_EXPERIMENT_RELATION_OVERLAY_v0_1.json",
+        "state/PART2_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_v0_1.json",
         "state/PATH_ALIAS_REGISTRY_v0_1.json",
         "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
         "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
@@ -773,6 +778,7 @@
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
         "state/RESEARCH_RELATION_GRAPH_v0_1.json",
         "state/RESEARCH_RELATION_GRAPH_v0_2.json",
+        "state/RESEARCH_RELATION_GRAPH_v0_3.json",
         "state/ROOT_META_NAVIGATION_CENSUS_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_1.json",
         "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
@@ -2176,7 +2182,7 @@
     }
   },
   "path_snapshot_commit_sha": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
-  "path_snapshot_note": "1029-path queue anchor synchronized after PART 2 S03A artifacts; existing-file state writes do not change path count.",
+  "path_snapshot_note": "1035-path queue anchor after PART 2 S03C typed-evidence merge.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2497,5 +2503,5 @@
     },
     "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
   },
-  "next_batch": "PART_2_S03B_REVIEW_REFERENCE_EDGE_CASE_RELATION_MAPPING"
+  "next_batch": "PART_2_S04_EVIDENCE_LAUNDERING_AND_GRAPH_CONSUMER_GATE"
 }
