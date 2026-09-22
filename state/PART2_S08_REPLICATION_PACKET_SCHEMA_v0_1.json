@@ -1,0 +1,181 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "schema": "project-intersection-replication-packet/v1",
+  "status": "ACTIVE_STRUCTURAL_SCHEMA__NO_EVIDENCE_PROMOTION",
+  "purpose": "Minimal machine-readable interface for external reproduction/replication while preserving precommitment, provenance, lineage, null/negative results, and bounded support scope.",
+  "packet_modes": {
+    "EXTERNAL_REPRODUCTION": {
+      "meaning": "External execution of project-supplied code/data/artifacts.",
+      "positive_support_eligible": false,
+      "reason": "Confirms computational reproducibility of the supplied artifact, not an independent implementation or independent empirical lineage."
+    },
+    "INDEPENDENT_SYNTHETIC_REPLICATION": {
+      "meaning": "External lineage independently implements/tests the declared synthetic mechanism or benchmark claim.",
+      "positive_support_eligible": "FUTURE_ONLY_AFTER_FULL_GATE",
+      "maximum_scope": "Declared constructed model/benchmark behavior."
+    },
+    "INDEPENDENT_EMPIRICAL_REPLICATION": {
+      "meaning": "External lineage tests the declared claim on real-world observations/data under a preregistered bounded protocol.",
+      "positive_support_eligible": "FUTURE_ONLY_AFTER_FULL_GATE",
+      "maximum_scope": "Declared population/domain, endpoint, protocol, and uncertainty boundary."
+    }
+  },
+  "required_top_level_fields": [
+    "schema",
+    "packet_id",
+    "packet_mode",
+    "claim",
+    "precommitment",
+    "artifact_boundary",
+    "execution",
+    "independence",
+    "result_record",
+    "provenance"
+  ],
+  "claim_required": [
+    "claim_id",
+    "claim_version",
+    "claim_text",
+    "support_scope",
+    "population_or_domain",
+    "falsification_boundary",
+    "replication_protocol_ref"
+  ],
+  "precommitment_required": [
+    "frozen_before_result_interpretation",
+    "endpoint",
+    "analysis_rule",
+    "result_blinding_mode",
+    "post_result_change_policy"
+  ],
+  "artifact_boundary_required": [
+    "source_commit_or_snapshot",
+    "input_artifacts",
+    "implementation_origin"
+  ],
+  "execution_required": [
+    "environment_id",
+    "runtime",
+    "dependency_lock_ref",
+    "commands",
+    "randomness_policy"
+  ],
+  "independence_required": [
+    "executor_or_owner",
+    "source_lineage_group",
+    "project_origin_relation",
+    "implementation_independence",
+    "data_independence",
+    "evaluator_independence",
+    "shared_lineage_disclosures",
+    "verification_status"
+  ],
+  "result_record_required": [
+    "run_status",
+    "result_class",
+    "output_artifacts",
+    "deviations",
+    "negative_null_preserved"
+  ],
+  "provenance_required": [
+    "created_at",
+    "packet_author_or_coordinator",
+    "source_refs",
+    "integrity_refs"
+  ],
+  "enums": {
+    "packet_mode": [
+      "EXTERNAL_REPRODUCTION",
+      "INDEPENDENT_SYNTHETIC_REPLICATION",
+      "INDEPENDENT_EMPIRICAL_REPLICATION"
+    ],
+    "result_blinding_mode": [
+      "BLIND_TO_ORIGINAL_OUTCOME",
+      "OUTCOME_VISIBLE_FOR_EXACT_REPRODUCTION",
+      "NOT_APPLICABLE"
+    ],
+    "run_status": [
+      "NOT_RUN",
+      "COMPLETED",
+      "FAILED_TO_RUN"
+    ],
+    "result_class": [
+      "NOT_RUN",
+      "REPRODUCED",
+      "SUPPORTED_WITHIN_SCOPE",
+      "NULL",
+      "NEGATIVE",
+      "CONTRADICTORY",
+      "MIXED",
+      "INCONCLUSIVE",
+      "EXECUTION_FAILURE"
+    ],
+    "verification_status": [
+      "SELF_DECLARED_UNVERIFIED",
+      "EXTERNAL_ATTESTATION_ATTACHED",
+      "INDEPENDENCE_AUDIT_ATTACHED"
+    ],
+    "tri_state": [
+      "YES",
+      "NO",
+      "PARTIAL",
+      "UNRESOLVED"
+    ]
+  },
+  "invariants": [
+    {
+      "id": "RP-01",
+      "rule": "EXTERNAL_REPRODUCTION MUST NOT set independent_external_replication=true or become a positive-support edge.",
+      "reason": "Re-running project artifacts tests reproducibility, not independence."
+    },
+    {
+      "id": "RP-02",
+      "rule": "Independent replication modes require a source_lineage_group distinct from PROJECT_INTERSECTION_INTERNAL and implementation_independence=YES.",
+      "reason": "Different executor identity alone does not remove shared implementation error."
+    },
+    {
+      "id": "RP-03",
+      "rule": "A packet is structurally valid even when its result is NULL, NEGATIVE, CONTRADICTORY, MIXED, or INCONCLUSIVE; these outcomes must not be deleted to obtain eligibility.",
+      "reason": "Replication packets are provenance containers, not success certificates."
+    },
+    {
+      "id": "RP-04",
+      "rule": "Claim, endpoint, support scope, falsification boundary, and analysis rule must be frozen before result interpretation; post-result changes create a new packet/version.",
+      "reason": "Prevents retrospective claim fitting."
+    },
+    {
+      "id": "RP-05",
+      "rule": "Self-declared independence is never upgraded by the validator to verified real-world independence.",
+      "reason": "Repository structure can check declarations and consistency, not causal/organizational independence."
+    },
+    {
+      "id": "RP-06",
+      "rule": "Positive-support eligibility is always separate from packet structural validity.",
+      "reason": "A reproducible packet can still be scientifically null, dependent, out-of-scope, or non-independent."
+    }
+  ],
+  "positive_support_bridge": {
+    "structurally_required_for_future_candidate": [
+      "packet_mode is an independent replication mode",
+      "run_status=COMPLETED",
+      "result_class=SUPPORTED_WITHIN_SCOPE",
+      "frozen_before_result_interpretation=true",
+      "implementation_independence=YES",
+      "source_lineage_group != PROJECT_INTERSECTION_INTERNAL",
+      "negative_null_preserved=true",
+      "verification_status != SELF_DECLARED_UNVERIFIED"
+    ],
+    "still_not_sufficient": [
+      "real independence must be externally evidenced",
+      "result artifacts and integrity refs must be inspected",
+      "S06/S07 evidence-edge gate must independently pass",
+      "support remains bounded to support_scope"
+    ]
+  },
+  "current_project_state": {
+    "active_positive_support_edge_types": 0,
+    "independent_external_replication_lineages": 0,
+    "note": "Schema definition does not change current evidence state."
+  }
+}
