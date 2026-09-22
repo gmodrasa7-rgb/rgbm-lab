@@ -17,15 +17,21 @@ class PositiveSupportPacketBindingError(CodedInvariantError):
 def build_structurally_eligible_packet_refs(
     packets: Iterable[Mapping[str, Any]],
 ) -> frozenset[str]:
-    """Derive packet refs only from successful external-packet validation.
+    """Derive conservative packet refs from successful external-packet validation.
 
     Inclusion means structural positive-edge eligibility only. It is not proof of
-    real-world causal independence, truth, or general validity.
+    real-world causal independence, truth, or general validity. Until semantic
+    shared-dependency review is implemented, any declared shared dependency is
+    held out of this registry rather than assumed harmless.
     """
     refs: set[str] = set()
     for packet in packets:
         summary = validate_packet(packet)
-        if summary["positive_edge_structurally_eligible"] is True:
+        shared_dependencies = packet.get("independence", {}).get("shared_dependencies", [])
+        if (
+            summary["positive_edge_structurally_eligible"] is True
+            and not shared_dependencies
+        ):
             refs.add(summary["packet_id"])
     return frozenset(refs)
 
