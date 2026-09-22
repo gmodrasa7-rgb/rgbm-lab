@@ -87,7 +87,7 @@ The master index no longer grows as one monolithic document. Each shard provides
 
 - S12 re-audited Resource Constitution v0.1/v0.3 against current descendants. LC-014/015/016/018/019/020/021 were merged with provenance, LC-017 and LC-022 remain boundary residuals, and Scale-Transition stays routed to existing GAP-N. The unified Resource Constitution was not restored as canon.
 
-- S04 separated evidence-laundering semantics. The 59 evidence nodes / 188 typed evidence edges match the gate census, and all nine evidence-edge types remain outside automatic positive-support promotion. However, a JSON semantic contract plus graph pointer is not executable enforcement, so **machine enforcement remains HOLD**. The commit-anchored path set is 1038; S05 is the graph-consumer enforcement scan/test stage.
+- S04 separated evidence-laundering semantics and an executable fail-closed validator now exists in `engine/evaluation_ledger.py` with regression tests in `tests/test_evaluation_ledger.py`. However, `.github/workflows/research-ci.yml` is explicitly a STORAGE-ONLY/manual specification; no executed PASS or repository-wide consumer enforcement is established. **KEEP the validator design; HOLD repository-wide/runtime enforcement.** S05 audits all graph-consumer paths.
 
 - S14A classified the current 65 `research/` paths and added the Role-Reversal English Original 2 plus KO/EN pairs for four private historical artifacts. Pair completion does not upgrade evidence or canon status.
 
