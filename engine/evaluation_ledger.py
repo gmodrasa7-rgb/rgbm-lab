@@ -2,12 +2,20 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Dict, List, Mapping, Tuple
+from typing import AbstractSet, Any, Dict, List, Mapping, Tuple
 
 try:
     from .invariant_errors import CodedInvariantError
+    from .positive_support_packet_binding import (
+        PositiveSupportPacketBindingError,
+        require_validated_replication_packet_binding,
+    )
 except ImportError:  # pragma: no cover
     from invariant_errors import CodedInvariantError
+    from positive_support_packet_binding import (
+        PositiveSupportPacketBindingError,
+        require_validated_replication_packet_binding,
+    )
 
 
 ALLOWED_DECISIONS = {"KEEP", "MODIFY", "KILL", "HOLD"}
@@ -103,6 +111,7 @@ def _meaningful_gate_value(value: Any) -> bool:
 def validate_evidence_graph_gate(
     graph: Mapping[str, Any],
     gate: Mapping[str, Any],
+    validated_packet_refs: AbstractSet[str] | None = None,
 ) -> Dict[str, Any]:
     """Fail closed before typed evidence edges are aggregated downstream."""
 
@@ -240,6 +249,23 @@ def validate_evidence_graph_gate(
                     "canonical_lineage": canonical_lineage,
                 },
             )
+            try:
+                require_validated_replication_packet_binding(
+                    source_node,
+                    edge,
+                    validated_packet_refs or set(),
+                )
+            except PositiveSupportPacketBindingError as exc:
+                raise EvidenceGraphGateError(
+                    str(exc),
+                    code="evaluation_ledger.graph_positive_packet_binding_invalid",
+                    context={
+                        "from": edge.get("from"),
+                        "to": edge.get("to"),
+                        "replication_packet_ref": edge.get("replication_packet_ref"),
+                        "binding_error_code": getattr(exc, "code", None),
+                    },
+                ) from exc
 
     observation = gate.get("current_graph_observation", {})
     if isinstance(observation, dict):
@@ -284,10 +310,11 @@ def summarize_evidence_target(
     graph: Mapping[str, Any],
     gate: Mapping[str, Any],
     target_id: str,
+    validated_packet_refs: AbstractSet[str] | None = None,
 ) -> Dict[str, Any]:
     """Preserve typed counts without converting degree into support/confidence."""
 
-    validate_evidence_graph_gate(graph, gate)
+    validate_evidence_graph_gate(graph, gate, validated_packet_refs)
     _gate_require(
         _nonempty_string(target_id),
         "target_id must be a non-empty string",
