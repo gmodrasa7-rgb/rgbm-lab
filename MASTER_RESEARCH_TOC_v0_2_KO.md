@@ -118,3 +118,13 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 
 ## 4. 완료 규칙
 각 분할마다 `구조 전수 → semantic unit → 관계 → content debt → 중복/오배치 후보`를 닫는다. 5개 모두 닫힌 뒤에만 v0.2를 semantic-coverage complete 후보로 판정한다. 외부·과거대화·연결저장소는 계속 OPEN_FRONTIER로 남긴다.
+
+
+## 2026-09-22 주목적 정렬 교정
+
+- 현재 최상위 목적 정본: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
+- v0.9의 OCP 고유 인구·매칭 구현이 보편 invariant에 혼입된 계층오류를 교정했다.
+- OCP 고유 수치·배치·관계설계는 OCP 저장소의 응용가설이며 본연구 invariant를 정의하지 않는다.
+- 감사: `audits/PURPOSE_ALIGNMENT_REAUDIT_2026-09-22_KO.md`
+- 기계상태: `state/PURPOSE_ALIGNMENT_STATE_v0_1.json`
+- 운영 우선순위: 메타정리는 직접 반증/외부 evidence를 가능하게 하는 범위로 제한한다.
