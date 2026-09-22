@@ -12,6 +12,16 @@ This is one of five shards used to prevent overload in the former monolithic TOC
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
+## S01 Current Progress — 2026-09-22
+
+**STRUCTURAL EVIDENCE-LIFECYCLE CENSUS COMPLETE / S02 SEMANTIC REVIEW IN PROGRESS**
+
+- Machine state: `state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json`
+- Audit Original 2: `audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_EN.md`
+- Required separations: program existence ≠ execution; code existence ≠ execution; result-named artifact ≠ verified run; synthetic ≠ real-world empirical evidence; review ≠ independent replication.
+- Next gate: classify all 39 experiment lineages semantically as `DESIGN_ONLY / EXECUTED_SYNTHETIC / EMPIRICAL / NEGATIVE / KILL / UNRESOLVED`, then classify review/reference independence.
+
+
 ## Questions for this shard
 1. Which artifacts are current canon, hypotheses, experiments, results, counterexamples, history, or pointers?
 2. Which files duplicate, supersede, attack, support, or operationalize the same semantic unit?
