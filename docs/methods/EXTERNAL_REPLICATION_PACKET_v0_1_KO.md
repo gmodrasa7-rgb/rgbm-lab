@@ -94,6 +94,21 @@ validator가 공개된 계보 충돌을 발견하지 못했다는 사실은 독�
 - 실제 독립성에 대한 강한 주장은 별도의 외부 provenance 확인 또는 독립 감사가 필요하다.
 - provenance 관측공간의 완전성이 입증되지 않은 경우, 미공개 계보의 부재는 `UNRESOLVED`로 남긴다.
 
+### `positive_edge_eligible`의 의미 경계
+
+필드 이름의 `positive` 또는 `eligible`을 실제 독립성이나 정본 evidence graph 승격 완료로 해석하지 않는다.
+
+`positive_edge_eligible = true`의 정확한 의미는 **제공된 provenance 관측범위 안에서 알려진 구조적 blocker를 통과한 후보 상태**뿐이다.
+
+따라서:
+
+`POSITIVE_EDGE_ELIGIBLE != PROVEN_INDEPENDENCE != GRAPH_PROMOTED_SUPPORT`
+
+- validator 통과만으로 `INDEPENDENT_*_SUPPORTS` edge를 정본 그래프에 자동 생성하지 않는다.
+- 미공개 계보가 `UNRESOLVED`이면 실제 독립성 주장은 계속 `UNRESOLVED`다.
+- 실제 support edge 승격에는 validator 결과와 별도로 provenance 완전성/외부 확인의 근거 및 승격 결정 기록이 필요하다.
+- 향후 스키마 버전에서는 `positive_edge_eligible`을 `provenance_bounded_structural_candidate`와 같은 비승격 의미 필드로 분리·이행하는 것을 우선 검토한다.
+
 ### 결과 후 성공조건 이동
 
 결과가 나온 뒤 claim, endpoint, metric을 바꿔 성공으로 만들면 기존 packet을 수정해 소급하지 않는다. 새 packet/version으로 분기한다.
