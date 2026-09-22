@@ -29,6 +29,18 @@
 4. 내용이 비어 있거나 이름뿐인 축은 무엇인가?
 5. 의미보존 후 격리할 중복·오배치·stale pointer는 무엇인가?
 
+## S02 현재 진행상태 — 2026-09-22
+
+**39 EXPERIMENT LINEAGES SEMANTICALLY CLASSIFIED / EXTERNAL VALIDATION OPEN**
+
+- 기계판독 상태: `state/PART2_EXPERIMENT_EVIDENCE_STATE_v0_1.json`
+- 감사 원본1: `audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_KO.md`
+- negative/KILL 결과(E017, E025 NARROW, E039 agency-ablation 등)를 삭제하지 않고 독립 상태로 보존했다.
+- `synthetic / internal review / external prior-art / independent replication`을 분리했다.
+- 현재 이 범위에서 Project Intersection 핵심을 **독립 현실검증**했다고 승격할 실험은 없다.
+- 다음 관문: S03에서 각 실험·검토·참조·edge-case를 claim/GAP에 연결하고 증거형이 붙은 relation edge를 생성한다.
+
+
 ## 경로 전수 색인
 [R] `edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json`
 [R] `edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json`
