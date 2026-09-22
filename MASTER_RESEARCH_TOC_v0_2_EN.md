@@ -26,6 +26,15 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 
 - Follow-up mitigation observation: `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_EN.md` — after explicit role reversal, the same basic ICM stated policy was retained across human/AI roles. **CASE-LEVEL MITIGATION SIGNAL / NOT BLIND / NOT INDEPENDENT**.
 
+## 0.2 Founder research-node profile / dependence test
+
+- Canonical profile: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_KO.md`
+- English Original 2: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_EN.md`
+- Machine state: `state/FOUNDER_RESEARCH_NODE_PROFILE_v0_1.json`
+- Follow-up experiment: `experiments/027_founder_dependence_null/FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_EN.md`
+- Current hypothesis: the user shows recurrent contribution as a live adversarial boundary/invariance auditor, while **founder indispensability remains unproven** and requires identity-blind marginal-contribution testing.
+
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
