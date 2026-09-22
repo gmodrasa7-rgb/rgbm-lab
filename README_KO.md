@@ -17,7 +17,7 @@
 전체 파일을 같은 무게로 읽지 않는다.
 
 1. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 전체 연구 통합 목차·5분할 과부하 제어 진입점
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md` — 최종 목적·불변조건
+2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md` — 최종 목적·불변조건
 3. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
 4. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — 현재 구조·의미검수 진행상태
 5. `state/REPOSITORY_NAVIGATION_v0_1.json` — 세부 기계 판독 분류
@@ -59,8 +59,8 @@ GitHub는 현재:
 ## 핵심 정본
 
 - 최종 목적·불변조건:
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md`
-  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
+  - `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md`
 - 자기이익 기반 공존:
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md`
   - `theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md`
