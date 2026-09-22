@@ -25,6 +25,7 @@
     "schema",
     "packet_id",
     "packet_mode",
+    "packet_phase",
     "claim",
     "precommitment",
     "artifact_boundary",
@@ -47,7 +48,9 @@
     "endpoint",
     "analysis_rule",
     "result_blinding_mode",
-    "post_result_change_policy"
+    "post_result_change_policy",
+    "record_status",
+    "integrity_ref"
   ],
   "artifact_boundary_required": [
     "source_commit_or_snapshot",
@@ -76,7 +79,8 @@
     "result_class",
     "output_artifacts",
     "deviations",
-    "negative_null_preserved"
+    "negative_null_preserved",
+    "precommitment_integrity_ref"
   ],
   "provenance_required": [
     "created_at",
@@ -121,6 +125,14 @@
       "NO",
       "PARTIAL",
       "UNRESOLVED"
+    ],
+    "packet_phase": [
+      "PRE_REGISTERED",
+      "RESULT_RECORDED"
+    ],
+    "precommitment_record_status": [
+      "PROSPECTIVE_PINNED",
+      "LEGACY_RECONSTRUCTED"
     ]
   },
   "invariants": [
@@ -153,6 +165,11 @@
       "id": "RP-06",
       "rule": "Positive-support eligibility is always separate from packet structural validity.",
       "reason": "A reproducible packet can still be scientifically null, dependent, out-of-scope, or non-independent."
+    },
+    {
+      "id": "RP-07",
+      "rule": "A future positive-support candidate requires PROSPECTIVE_PINNED precommitment with an immutable integrity reference preserved into the result record.",
+      "reason": "A legacy reconstruction can document provenance but cannot prove that the claim/endpoint was fixed before observing the result."
     }
   ],
   "positive_support_bridge": {
@@ -164,7 +181,10 @@
       "implementation_independence=YES",
       "source_lineage_group != PROJECT_INTERSECTION_INTERNAL",
       "negative_null_preserved=true",
-      "verification_status != SELF_DECLARED_UNVERIFIED"
+      "verification_status != SELF_DECLARED_UNVERIFIED",
+      "packet_phase=RESULT_RECORDED",
+      "precommitment.record_status=PROSPECTIVE_PINNED",
+      "result_record.precommitment_integrity_ref == precommitment.integrity_ref"
     ],
     "still_not_sufficient": [
       "real independence must be externally evidenced",
