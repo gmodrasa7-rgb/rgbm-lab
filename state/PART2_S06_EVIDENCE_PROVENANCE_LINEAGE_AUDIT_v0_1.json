@@ -1,7 +1,7 @@
 {
   "schema_version": "0.1",
   "effective_date": "2026-09-22",
-  "status": "PART2_S06_PROVENANCE_LINEAGE_AUDIT_COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
+  "status": "PART2_S06_PROVENANCE_LINEAGE_AUDIT_COMPLETE__LINEAGE_GATE_STRENGTHENED__EXECUTION_VERIFICATION_HOLD",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "gate": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
   "observations": {
@@ -27,7 +27,9 @@
     "project_internal_nodes_are_independent_external_replications": "FALSE_SUPPORTED",
     "external_prior_art_map_is_direct_project_replication": "FALSE_SUPPORTED",
     "independent_external_replication_present": "FALSE_SUPPORTED",
-    "underlying_prior_art_source_independence": "UNRESOLVED"
+    "underlying_prior_art_source_independence": "UNRESOLVED",
+    "future_positive_edge_lineage_laundering_after_fix": "BLOCKED_BY_STORED_VALIDATOR_LOGIC__EXECUTION_UNVERIFIED",
+    "true_external_lineage_authenticity": "OUTSIDE_REPOSITORY_METADATA_SUPPORT"
   },
   "disposition": {
     "raw_count_as_independence": "KILL",
@@ -37,5 +39,28 @@
     "external_replication_claim": "HOLD_ZERO_CURRENT"
   },
   "strongest_counterexample": "Distinct internal experiments may use different mechanisms, seeds, models, or failure surfaces and therefore can add within-project information. Common project origin blocks an external-independence claim, not their informational usefulness.",
-  "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL"
+  "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL",
+  "implementation_audit": {
+    "pre_fix_gap": "A future positive-support consumer could expose raw positive edge count without a lineage-based independent-confirmation count, and edge lineage metadata was not bound to the source evidence node's external/direct-validation status.",
+    "fix_commits": [
+      "be246f207828a293c59381c4586c92b20278faaa",
+      "825b1e0714e66653a6b3ffa21c607a03662a96c1",
+      "1ab11cccc03a350db7f097ef8e54d9d7071f4905",
+      "059dc1364cc3004d7197366e258d2913ddf094fc"
+    ],
+    "source_node_requirements": [
+      "independent_external_replication=true",
+      "project_claim_direct_validation=true",
+      "edge.lineage_id == source_node.source_lineage_group"
+    ],
+    "independent_confirmation_unit": "DISTINCT_VALIDATED_LINEAGE_ID",
+    "s07_metadata_reconciled": true,
+    "execution_verification": "HOLD_NOT_OBSERVED"
+  },
+  "residual_risks": [
+    "Stored regression tests have not been observed executing in this connector session.",
+    "Repository metadata can require lineage declarations but cannot by itself prove real-world organizational, causal, data, or evaluator independence.",
+    "External prior-art map contains multiple papers but remains a test-generation map, not direct Project Intersection replication.",
+    "Future consumers outside the canonical validator can still misuse raw artifacts unless they adopt the gate."
+  ]
 }
