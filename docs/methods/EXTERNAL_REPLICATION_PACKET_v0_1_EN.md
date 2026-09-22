@@ -33,6 +33,21 @@ Invariant:
 - Strong claims of actual independence require separate external provenance verification or independent audit.
 - Unless completeness of the provenance observation space is established, absence of undisclosed lineage remains `UNRESOLVED`.
 
+## Semantic boundary of `positive_edge_eligible`
+
+The words `positive` and `eligible` do not mean that actual independence has been established or that canonical evidence-graph promotion has occurred.
+
+`positive_edge_eligible = true` means only **candidate status after known structural blockers have been cleared within the supplied provenance observation boundary**.
+
+Therefore:
+
+`POSITIVE_EDGE_ELIGIBLE != PROVEN_INDEPENDENCE != GRAPH_PROMOTED_SUPPORT`
+
+- Validator passage alone must not automatically create an `INDEPENDENT_*_SUPPORTS` edge in the canonical graph.
+- If undisclosed lineage remains `UNRESOLVED`, actual independence remains `UNRESOLVED`.
+- Promotion to an actual support edge requires a separate basis for provenance completeness/external verification and an explicit promotion decision record.
+- A future schema version should preferentially migrate or split `positive_edge_eligible` into a non-promotional field such as `provenance_bounded_structural_candidate`.
+
 Creating this schema does not imply external replication exists. Current independent external replication remains zero and positive-support edges remain zero.
 
 The S08B validator can fail closed on disclosed lineage contamination; it does not claim to detect undisclosed lineage. Execution verification and external provenance verification remain separate stages.
