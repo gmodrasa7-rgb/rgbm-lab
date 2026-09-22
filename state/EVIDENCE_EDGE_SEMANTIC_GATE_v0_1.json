@@ -1,7 +1,7 @@
 {
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
-  "status": "ACTIVE_SEMANTIC_CONTRACT__MACHINE_ENFORCEMENT_UNVERIFIED",
+  "status": "ACTIVE_FAIL_CLOSED_VALIDATOR_SPEC__REPOSITORY_WIDE_RUNTIME_ENFORCEMENT_HOLD",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
   "positive_support_edge_types": [],
@@ -200,7 +200,7 @@
     "synthetic_as_real_world_support": "KILL",
     "external_prior_art_as_direct_validation": "KILL",
     "confidence_aggregation": "HOLD_UNTIL_POSITIVE_EVIDENCE_SEMANTICS_AND_INDEPENDENCE_RULES_EXIST",
-    "consumer_enforcement": "HOLD_UNTIL_EXECUTABLE_VALIDATOR_AND_REPOSITORY_WIDE_CONSUMER_SCAN_PASS"
+    "consumer_enforcement": "KEEP_FAIL_CLOSED_VALIDATOR_SPEC__HOLD_REPOSITORY_WIDE_RUNTIME_ENFORCEMENT"
   },
   "enforcement": {
     "canonical_consumer_module": "engine/evaluation_ledger.py",
@@ -226,10 +226,14 @@
   "enforcement_status": {
     "semantic_contract_defined": true,
     "graph_contract_linked": true,
-    "executable_validator_present": false,
+    "executable_validator_present": true,
+    "regression_tests_present": true,
+    "workflow_spec_present": true,
+    "workflow_execution_mode": "MANUAL_STORAGE_ONLY",
+    "validated_execution_observed": false,
     "repository_wide_consumer_scan_completed": false,
-    "ci_enforced": false,
-    "decision": "HOLD",
-    "reason": "A JSON contract and graph pointer constrain interpretation by specification, but do not by themselves prove that every downstream consumer obeys the contract."
+    "runtime_automatic_enforcement": false,
+    "decision": "HOLD_REPOSITORY_WIDE_RUNTIME_ENFORCEMENT",
+    "reason": "The fail-closed validator, regression tests, and a manual workflow specification exist. The workflow is explicitly storage-only/manual, no verified run is observed here, and repository-wide consumer coverage has not been demonstrated."
   }
 }
