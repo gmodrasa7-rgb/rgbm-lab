@@ -26,6 +26,15 @@
 
 - 후속 부분 완화 관측: `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_KO.md` — explicit role reversal 후 인간/AI에 동일한 기본 ICM stated policy가 유지됨. **CASE-LEVEL MITIGATION SIGNAL / NOT BLIND / NOT INDEPENDENT**.
 
+## 0.2 사용자 연구노드 프로파일 / Founder dependence 검증
+
+- 정본 프로파일: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_KO.md`
+- 영어 원본2: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_EN.md`
+- 기계상태: `state/FOUNDER_RESEARCH_NODE_PROFILE_v0_1.json`
+- 후속 실험: `experiments/027_founder_dependence_null/FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_KO.md`
+- 현재 가설: 사용자는 live adversarial boundary/invariance auditor로 반복 기여 신호를 보이지만, **founder indispensability는 미입증**이며 identity-blind marginal-contribution test가 필요하다.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
