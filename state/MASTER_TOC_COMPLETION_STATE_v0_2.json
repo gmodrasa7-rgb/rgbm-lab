@@ -28,9 +28,9 @@
       "5": 152
     },
     "note": "S12 refreshed the structural/content anchor after adding KO/EN residual-audit artifacts; later state-only writes may alter state-file SHAs without changing the covered path set.",
-    "observed_current_blob_paths": 998,
-    "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 998 blobs."
+    "observed_current_blob_paths": 1000,
+    "snapshot_refresh_required": true,
+    "observation_note": "S13 adds KO/EN root-lineage re-audit files; structural anchor remains 998 until refresh."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_998_PATH_SET_SYNCHRONIZED_AFTER_S12_RESOURCE_CONSTITUTION_AUDIT__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S13 root superseded-lineage debt re-audit; close stale debt only after checking actual root/archive/pointer state.",
+  "completion_claim": "STRUCTURAL_ANCHOR_998__CURRENT_MAIN_WILL_BE_1000_AFTER_S13_AUDIT_FILES__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Refresh structural inventory to 1000 paths and synchronize TOC; then assess whether PART 1 structural-debt closure is sufficient to advance to the next semantic shard.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S12_COMPLETE_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
+      "status": "S13_COMPLETE_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S12_RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT",
+      "latest_batch": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -209,9 +209,7 @@
           "RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA"
         ]
       },
-      "structural_debt": [
-        "Root-level superseded theory bodies still require S06 version-lineage/archive/pointer cleanup."
-      ],
+      "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
       "remaining_scope": "SUPERSEDED_VERSION_LINEAGES_AND_NAVIGATION_ARTIFACTS",
       "version_lineage_cleanup": {
@@ -262,7 +260,8 @@
         "S09B_RESOLVED_SEMANTIC_DOMAIN: CROSS_REASONING_RESONANCE_LOOP is a structured-disagreement method candidate directly tested by E026; physical move deferred safely.",
         "S10_RESOLVED: RECURSIVE_COEVOLUTION_LOOP_v0_1 has no unmatched active residual; useful relationship-state vector absorbed into current method, legacy body retained as historical provenance.",
         "S11_RESOLVED: EISC now has current non-RECOVERED KO/EN entrypoints; recovered bodies are archived and legacy recovered paths are compatibility pointers. Evidence grade unchanged.",
-        "S12_RESOLVED: Resource Constitution v0.1/v0.3 remain historical reservoirs; most mechanisms map to current descendants. LC-017 and LC-022 remain boundary residuals, while scale-transition remains routed to existing GAP-N."
+        "S12_RESOLVED: Resource Constitution v0.1/v0.3 remain historical reservoirs; most mechanisms map to current descendants. LC-017 and LC-022 remain boundary residuals, while scale-transition remains routed to existing GAP-N.",
+        "S13_RESOLVED: root superseded-lineage debt was stale bookkeeping. Current S06 pointer/archive/historical-root modes were re-read and passed; no additional physical migration required."
       ],
       "s09b_dependency_audit": {
         "status": "COMPLETE",
@@ -426,7 +425,18 @@
           "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
           "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md"
         ]
-      }
+      },
+      "s13_root_superseded_lineage_reaudit": {
+        "status": "COMPLETE",
+        "audit_ko": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md",
+        "audit_en": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
+        "result": "STALE_BOOKKEEPING_DEBT__NO_CURRENT_FILE_STATE_DEFECT",
+        "stale_pointer_targets_found": 0,
+        "missing_pointer_mode_archive_bodies_found": 0,
+        "missing_visible_superseded_notices_found": 0,
+        "additional_physical_moves_required": false
+      },
+      "structural_debt_status": "CLOSED_ZERO_OPEN_ITEMS"
     }
   },
   "operational_guard": {
@@ -441,6 +451,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S12_CURRENT_998_PATH_STRUCTURAL_REFRESH"
+    "last_verified_stage": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
   }
 }

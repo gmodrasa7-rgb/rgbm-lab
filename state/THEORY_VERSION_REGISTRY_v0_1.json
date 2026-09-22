@@ -252,5 +252,18 @@
     "current_en": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
     "legacy_recovered_mode": "compatibility pointers with archived recovered bodies",
     "evidence_change": "NONE"
+  },
+  "s13_root_lineage_reaudit": {
+    "status": "COMPLETE",
+    "audit_ko": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
+    "verified_modes": [
+      "COMPATIBILITY_POINTER_PLUS_ARCHIVED_BODY",
+      "VISIBLE_HISTORICAL_ROOT_BODY_WITH_SUPERSEDED_NOTICE"
+    ],
+    "stale_current_targets_found": 0,
+    "missing_required_archives_found": 0,
+    "missing_superseded_notices_found": 0,
+    "interpretation": "S06 cleanup remains valid; prior completion-state debt was stale bookkeeping."
   }
 }

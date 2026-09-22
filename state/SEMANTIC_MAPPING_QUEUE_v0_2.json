@@ -2098,7 +2098,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT",
+    "next_batch": "S13_STRUCTURAL_REFRESH_TO_1000",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2349,5 +2349,14 @@
       "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_KO.md"
     ],
     "next": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
+  },
+  "s13_root_superseded_lineage_debt_reaudit": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "audit_ko": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
+    "result": "STALE_BOOKKEEPING_DEBT_CLOSED",
+    "structural_debt_remaining": 0,
+    "next": "S13_STRUCTURAL_REFRESH_TO_1000"
   }
 }
