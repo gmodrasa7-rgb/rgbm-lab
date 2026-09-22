@@ -2,19 +2,19 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "f68be8f72d81b58994665edb501de565b10afca6",
-  "path_snapshot_note": "1012-path structural/content anchor after S14A bilingual/private language-gate cleanup. State-file SHAs may self-change on this commit without changing the path set.",
+  "path_snapshot_tree_sha": "7d3627439b213b1a36abdda2782f127e075975b9",
+  "path_snapshot_note": "1015-path structural/content anchor after S14B theory lifecycle census. Later self-referential state writes may change state-file SHAs without changing the path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1012,
+    "blobs": 1015,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 64,
+      "audits": 66,
       "docs": 152,
       "edge_cases": 9,
       "engine": 28,
@@ -25,7 +25,7 @@
       "research": 65,
       "reviews": 19,
       "runtime": 23,
-      "state": 41,
+      "state": 42,
       "tests": 42,
       "theory": 168,
       "tools": 6
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 268,
       "2": 234,
-      "3": 241,
+      "3": 244,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 473,
-      "EN": 269,
-      "KO": 270
+      "UNSUFFIXED": 474,
+      "EN": 270,
+      "KO": 271
     }
   },
   "warnings": [
@@ -535,6 +535,34 @@
       "content_state": "UNASSESSED",
       "sha": "36d26dd7a0a81a830e644805cf093adde2fb93f3",
       "size": 5072,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 3
+    },
+    {
+      "path": "audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_EN.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "d89800c9f6b83bdeb97e7c0e56effe89a727fbd0",
+      "size": 2881,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 3
+    },
+    {
+      "path": "audits/PART1_S14B_THEORY_PATH_LIFECYCLE_CENSUS_2026-09-22_KO.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "df5c423c8dee67198a2b9ea75c6b708a73cf4119",
+      "size": 3181,
       "top_level": "audits",
       "extension": ".md",
       "language_suffix": "KO",
@@ -1676,8 +1704,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md",
-      "sha": "6b5580cd060e8fb276fb3f484c3f1dcf2cce7dd8",
-      "size": 23513,
+      "sha": "6b5c28fa3a0bf9571f5c76977beddb08cc392a20",
+      "size": 24446,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -1690,8 +1718,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md",
-      "sha": "57bf74d7035dac94b9ecb8ca3fe9b50e5bf22265",
-      "size": 23373,
+      "sha": "c4993e699d43cc9f7531a6ed4e7784d5d4bcdb0e",
+      "size": 24306,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -1732,8 +1760,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_EN.md",
-      "sha": "69f4892e9ad451bd06e0adc18ea37fa5e69ead95",
-      "size": 18091,
+      "sha": "5ce72411c7503b97ee34e170847d934c4cd4433d",
+      "size": 18419,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "EN",
@@ -1746,8 +1774,8 @@
     },
     {
       "path": "docs/index/master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md",
-      "sha": "0e88c8c8133ec630e07cd1da36b2594114eb4798",
-      "size": 18107,
+      "sha": "618db40ab099bf9bb9c2e07fe3a997f0cfdf8c0a",
+      "size": 18435,
       "top_level": "docs",
       "extension": ".md",
       "language_suffix": "KO",
@@ -8718,8 +8746,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_EN.md",
-      "sha": "1fa20071955621570a7febb8b35b6466fb52a829",
-      "size": 7259,
+      "sha": "3cb45d6da499137af23eca98bd8fa399c13c92f6",
+      "size": 7475,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "EN",
@@ -8732,8 +8760,8 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_2_KO.md",
-      "sha": "e660d26c6ede4d48d444dd00df9df598ec2ff882",
-      "size": 7902,
+      "sha": "4f256f6477507f9f780f8b8c2e49f199d517c8dd",
+      "size": 8138,
       "top_level": "ROOT",
       "extension": ".md",
       "language_suffix": "KO",
@@ -10766,8 +10794,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "99a15c6b6346e17d933aed38e16107a9abc68395",
-      "size": 511275,
+      "sha": "bf93d4298cb4360ee3e20fed58220ad383c3ee35",
+      "size": 516752,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11060,8 +11088,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "9598cc4af4f6b11879e81cef1b2ae554f43cfcd5",
-      "size": 20490,
+      "sha": "81eac04f65b8cf0548813380d4bc6ed411bd643b",
+      "size": 20293,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11191,8 +11219,8 @@
       "master_toc_v0_1_direct_ref": false,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED",
-      "sha": "82973a1f181c94d9e73b668b09e0dc0def1e86df",
-      "size": 24944,
+      "sha": "ec7ffd45b02d12578f1e2e8e2de08cd8b6a2cfd8",
+      "size": 27134,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11270,8 +11298,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "74c0adfc8ff265e89ced5158b4811fd114441d2a",
-      "size": 141307,
+      "sha": "44ea91a25e73f1567dcbf4c7d9ba4cf1cd8bbf6c",
+      "size": 142487,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -11295,6 +11323,20 @@
       "shard": 3,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
+    },
+    {
+      "path": "state/THEORY_PATH_LIFECYCLE_CENSUS_v0_1.json",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "64638e717914b92fac946d8a876e7fd7f35f5c2d",
+      "size": 39274,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "shard": 3
     },
     {
       "path": "state/THEORY_VERSION_REGISTRY_v0_1.json",
@@ -11919,12 +11961,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md",
@@ -11933,12 +11976,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
@@ -11947,12 +11991,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_EN.md",
@@ -11961,12 +12006,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md",
@@ -11975,26 +12021,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
-      "sha": "1d2c12246ff555c7556c89dba27216bfab94676d",
-      "size": 7680,
+      "sha": "8bfd65980760c2e1da94e4d5885a8984eed3d40c",
+      "size": 499,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_EN.md",
@@ -12003,12 +12051,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md",
@@ -12017,12 +12066,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
@@ -12031,12 +12081,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
@@ -12045,12 +12096,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
@@ -12059,12 +12111,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
@@ -12073,12 +12126,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md",
@@ -12087,12 +12141,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
@@ -12101,12 +12156,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
@@ -12115,12 +12171,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
@@ -12129,12 +12186,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_RECOVERED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_RECOVERED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_RECOVERED_PROVENANCE"
     },
     {
       "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
@@ -12143,12 +12201,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_RECOVERED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_RECOVERED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_RECOVERED_PROVENANCE"
     },
     {
       "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
@@ -12157,12 +12216,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_RECOVERED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_RECOVERED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_RECOVERED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
@@ -12171,12 +12231,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
@@ -12185,12 +12246,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
@@ -12199,12 +12261,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
@@ -12213,12 +12276,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
@@ -12227,12 +12291,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
@@ -12241,12 +12306,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
@@ -12255,12 +12321,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
@@ -12269,12 +12336,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
@@ -12283,12 +12351,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
@@ -12297,12 +12366,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
@@ -12311,12 +12381,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
@@ -12325,12 +12396,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
@@ -12339,12 +12411,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
@@ -12353,12 +12426,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
@@ -12367,12 +12441,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
@@ -12381,12 +12456,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/archive/superseded/INDEX_EN.md",
@@ -12395,12 +12471,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVE_NAVIGATION_INDEX",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVE_NAVIGATION_INDEX",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVE_NAVIGATION_INDEX"
     },
     {
       "path": "theory/archive/superseded/INDEX_KO.md",
@@ -12409,26 +12486,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVE_NAVIGATION_INDEX",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVE_NAVIGATION_INDEX",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVE_NAVIGATION_INDEX"
     },
     {
       "path": "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
-      "sha": "74ad8f873d4d2477c052a24192edcb212d60a149",
-      "size": 398,
+      "sha": "d123596599f7e93726cb4e89eaf4c3f5e5efb968",
+      "size": 541,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "HISTORICAL_OR_SUPERSEDED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_PROVENANCE",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "ARCHIVED_SUPERSEDED_PROVENANCE"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
@@ -12437,12 +12516,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
@@ -12451,12 +12531,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
@@ -12465,12 +12546,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
@@ -12479,12 +12561,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_EN.md",
@@ -12493,12 +12576,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md",
@@ -12507,12 +12591,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
@@ -12521,12 +12606,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_EN.md",
@@ -12535,12 +12621,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1_KO.md",
@@ -12549,12 +12636,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md",
@@ -12563,12 +12651,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_EN.md",
@@ -12577,12 +12666,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1_KO.md",
@@ -12591,26 +12681,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
-      "sha": "e151f5e5d9a0168817eabad4390ee4044ce88293",
-      "size": 3528,
+      "sha": "14383026307b6154fe9122b994af992a3504896d",
+      "size": 413,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md",
@@ -12619,12 +12711,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md",
@@ -12633,12 +12726,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
@@ -12647,12 +12741,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
@@ -12661,12 +12756,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
@@ -12675,26 +12771,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
-      "sha": "01b4693246ef75c250c53456c87119592b6d121b",
-      "size": 311,
+      "sha": "022ec2e41e917b20666e12d6a2af33ffd3aa90e9",
+      "size": 491,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
@@ -12703,12 +12801,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
@@ -12717,12 +12816,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
@@ -12731,12 +12831,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
@@ -12745,12 +12846,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
@@ -12759,12 +12861,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md",
@@ -12773,12 +12876,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md",
@@ -12787,12 +12891,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
@@ -12801,12 +12906,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
@@ -12815,12 +12921,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RECOVERED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RECOVERED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RECOVERED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
@@ -12829,12 +12936,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RECOVERED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RECOVERED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RECOVERED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
@@ -12843,12 +12951,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RECOVERED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RECOVERED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RECOVERED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
@@ -12857,12 +12966,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_EN.md",
@@ -12871,12 +12981,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
@@ -12885,12 +12996,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
@@ -12899,12 +13011,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_EN.md",
@@ -12913,12 +13026,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
@@ -12927,12 +13041,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
@@ -12941,12 +13056,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
@@ -12955,12 +13071,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
@@ -12969,12 +13086,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
@@ -12983,12 +13101,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
@@ -12997,12 +13116,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
@@ -13011,12 +13131,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_EN.md",
@@ -13025,12 +13146,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
@@ -13039,12 +13161,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
@@ -13053,12 +13176,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
@@ -13067,12 +13191,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
@@ -13081,12 +13206,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
@@ -13095,12 +13221,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
@@ -13109,12 +13236,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
@@ -13123,12 +13251,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
@@ -13137,12 +13266,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
@@ -13151,12 +13281,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
@@ -13165,12 +13296,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
@@ -13179,12 +13311,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
@@ -13193,12 +13326,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
@@ -13207,12 +13341,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
@@ -13221,12 +13356,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
@@ -13235,12 +13371,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
@@ -13249,12 +13386,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
@@ -13263,12 +13401,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
@@ -13277,12 +13416,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
@@ -13291,12 +13431,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_EN.md",
@@ -13305,12 +13446,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
@@ -13319,12 +13461,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
@@ -13333,12 +13476,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_WORKING_LABEL_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "LEGACY_WORKING_LABEL_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "LEGACY_WORKING_LABEL_BODY"
     },
     {
       "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
@@ -13347,12 +13491,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_WORKING_LABEL_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "LEGACY_WORKING_LABEL_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "LEGACY_WORKING_LABEL_BODY"
     },
     {
       "path": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md",
@@ -13361,12 +13506,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
@@ -13375,12 +13521,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/INDEX_EN.md",
@@ -13389,12 +13536,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "NAVIGATION_INDEX",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "NAVIGATION_INDEX",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "NAVIGATION_INDEX"
     },
     {
       "path": "theory/INDEX_KO.md",
@@ -13403,12 +13551,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "NAVIGATION_INDEX",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "NAVIGATION_INDEX",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "NAVIGATION_INDEX"
     },
     {
       "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_EN.md",
@@ -13417,12 +13566,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md",
@@ -13431,12 +13581,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
@@ -13445,12 +13596,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_EN.md",
@@ -13459,12 +13611,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
@@ -13473,12 +13626,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_EN.md",
@@ -13487,12 +13641,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
@@ -13501,12 +13656,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_EN.md",
@@ -13515,12 +13671,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md",
@@ -13529,26 +13686,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
-      "sha": "a8626f660256ff804842989fad4bcb8d67962b4e",
-      "size": 3414,
+      "sha": "b92496b2dbba42c14f6f673c70a5a9d93f785663",
+      "size": 481,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "RECOVERED_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RECOVERED_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RECOVERED_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_EN.md",
@@ -13557,12 +13716,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md",
@@ -13571,12 +13731,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
@@ -13585,12 +13746,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/NON_DISPOSABILITY_FLOOR_v0_1_EN.md",
@@ -13599,12 +13761,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/NON_DISPOSABILITY_FLOOR_v0_1_KO.md",
@@ -13613,12 +13776,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/NON_DISPOSABILITY_FLOOR.md",
@@ -13627,12 +13791,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_EN.md",
@@ -13641,12 +13806,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
@@ -13655,12 +13821,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_EN.md",
@@ -13669,12 +13836,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
@@ -13683,12 +13851,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_EN.md",
@@ -13697,12 +13866,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
@@ -13711,12 +13881,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_EN.md",
@@ -13725,12 +13896,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
@@ -13739,12 +13911,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
@@ -13753,12 +13926,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_EN.md",
@@ -13767,12 +13941,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
@@ -13781,12 +13956,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
@@ -13795,12 +13971,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "HISTORICAL_ABSORBED_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_ABSORBED_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "HISTORICAL_ABSORBED_BODY"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
@@ -13809,12 +13986,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
@@ -13823,12 +14001,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md",
@@ -13837,12 +14016,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
@@ -13851,12 +14031,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
@@ -13865,12 +14046,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "HISTORICAL_RECOVERED_RESERVOIR",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RECOVERED_RESERVOIR",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "HISTORICAL_RECOVERED_RESERVOIR"
     },
     {
       "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
@@ -13879,12 +14061,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "HISTORICAL_RECOVERED_RESERVOIR",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RECOVERED_RESERVOIR",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "HISTORICAL_RECOVERED_RESERVOIR"
     },
     {
       "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
@@ -13893,12 +14076,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
@@ -13907,12 +14091,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
@@ -13921,12 +14106,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_EN.md",
@@ -13935,12 +14121,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md",
@@ -13949,12 +14136,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
@@ -13963,12 +14151,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_EN.md",
@@ -13977,12 +14166,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md",
@@ -13991,12 +14181,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
@@ -14005,12 +14196,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_EN.md",
@@ -14019,12 +14211,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md",
@@ -14033,12 +14226,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md",
@@ -14047,12 +14241,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_EN.md",
@@ -14061,12 +14256,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
@@ -14075,26 +14271,28 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
-      "sha": "cabb79a7d7357891cc4b6f6c05639474cfe04dfd",
-      "size": 376,
+      "sha": "c6ae839a0b6de92af11f511310032f96cc420f58",
+      "size": 518,
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "SUPERSEDED_METHOD_LINEAGE_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_METHOD_LINEAGE_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "SUPERSEDED_METHOD_LINEAGE_POINTER"
     },
     {
       "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
@@ -14103,12 +14301,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
@@ -14117,12 +14316,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RELOCATED_METHOD_COMPATIBILITY_POINTER",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
     },
     {
       "path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md",
@@ -14131,12 +14331,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
@@ -14145,12 +14346,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
@@ -14159,12 +14361,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
@@ -14173,12 +14376,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
@@ -14187,12 +14391,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
@@ -14201,12 +14406,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "VISIBLE_HISTORICAL_ROOT_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "VISIBLE_HISTORICAL_ROOT_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "VISIBLE_HISTORICAL_ROOT_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md",
@@ -14215,12 +14421,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
@@ -14229,12 +14436,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md",
@@ -14243,12 +14451,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md",
@@ -14257,12 +14466,13 @@
       "top_level": "theory",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "coarse_role": "THEORY",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
+      "content_state": "S14B_CLASSIFIED",
+      "theory_path_category": "CURRENT_OR_SUPPORTING_KO_EN_BODY"
     },
     {
       "path": "tools/build_public_e007_bundle.py",
@@ -14349,7 +14559,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
+  "path_snapshot_commit_sha": "51c22b2f9ede5c243029ba536abf4287f3955182",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -14477,5 +14687,14 @@
     "open_language_debts": 0,
     "anchor_commit": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
     "anchor_tree": "f68be8f72d81b58994665edb501de565b10afca6"
+  },
+  "s14b_theory_lifecycle_census": {
+    "status": "COMPLETE",
+    "theory_paths": 168,
+    "classified_paths": 168,
+    "open_ambiguous_unsuffixed_bodies": 0,
+    "active_layer_duplicate_groups": 0,
+    "anchor_commit": "51c22b2f9ede5c243029ba536abf4287f3955182",
+    "anchor_tree": "7d3627439b213b1a36abdda2782f127e075975b9"
   }
 }

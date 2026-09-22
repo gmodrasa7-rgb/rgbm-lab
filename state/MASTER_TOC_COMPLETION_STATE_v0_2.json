@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "f68be8f72d81b58994665edb501de565b10afca6",
-    "path_snapshot_commit_sha": "4fd48ff2a051df50cdc011ddfa34ccb4ac1630a7",
-    "blobs": 1012,
+    "path_snapshot_tree_sha": "7d3627439b213b1a36abdda2782f127e075975b9",
+    "path_snapshot_commit_sha": "51c22b2f9ede5c243029ba536abf4287f3955182",
+    "blobs": 1015,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 241,
+      "3": 244,
       "4": 117,
       "5": 152
     },
-    "note": "S14A finalization includes 65 research paths after explicit KO/EN pairing and compatibility pointers.",
-    "observed_current_blob_paths": 1012,
+    "note": "S14B added KO/EN audit plus theory lifecycle census state.",
+    "observed_current_blob_paths": 1015,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1012 blobs."
+    "observation_note": "Current main path set synchronized at 1015 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1012_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_65_OF_65_CLASSIFIED__LANGUAGE_DEBT_ZERO__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run PART 1 S14B: classify remaining theory/ navigation, compatibility-pointer, archive, and historical-body paths so structural paths are not mistaken for active semantic units.",
+  "completion_claim": "CURRENT_1015_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_COMPLETE__S14B_THEORY_PATH_LIFECYCLE_COMPLETE__PART1_NOT_CLOSED_YET",
+  "next_gate": "Run PART 1 S14C: classify the 35 repository-root/meta/navigation paths by role and remove any stale root-level ambiguity before PART 1 closure assessment.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S14A_COMPLETE_RESEARCH_65_PATHS_CLASSIFIED__LANGUAGE_DEBT_ZERO",
+      "status": "S14B_COMPLETE_THEORY_168_PATHS_CLASSIFIED",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S14A_RESEARCH_PROGRAM_CENSUS_FINALIZATION",
+      "latest_batch": "PART_1_S14B_THEORY_PATH_LIFECYCLE_CENSUS",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -211,7 +211,7 @@
       },
       "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "S14B_REMAINING_THEORY_NAV_POINTER_ARCHIVE__S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
+      "remaining_scope": "S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
       "version_lineage_cleanup": {
         "status": "COMPLETE",
         "classified_root_ko_paths": 18,
@@ -513,6 +513,15 @@
         "status": "COMPLETE",
         "en_original_2": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
         "evidence_change": "NONE"
+      },
+      "s14b_theory_path_lifecycle_census": {
+        "status": "COMPLETE",
+        "theory_paths": 168,
+        "classified_paths": 168,
+        "active_or_supporting_ko_en_paths": 76,
+        "active_layer_duplicate_groups": 0,
+        "intentional_archive_duplicate_groups": 1,
+        "semantic_units_added": 0
       }
     }
   },
@@ -528,6 +537,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S14A_FINAL_1012_PATH_ANCHOR"
+    "last_verified_stage": "PART_1_S14B_1015_PATH_REFRESH"
   }
 }
