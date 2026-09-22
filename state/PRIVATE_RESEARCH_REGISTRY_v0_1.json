@@ -94,11 +94,12 @@
       "legacy_pointer": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
     },
     {
-      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+      "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
       "status": [
         "PRIVATE",
-        "HISTORICAL_EN_ONLY",
-        "HYPOTHESIS_GENERATING"
+        "HISTORICAL_GENERATIVE_AUDIT",
+        "KO_EN_PAIR_COMPLETE",
+        "NON_CANONICAL"
       ],
       "role": "pre-embodiment action-ranking generative audit",
       "evidence_class": "generative_audit",
@@ -106,7 +107,9 @@
         "terminal_desire_readout",
         "post_embodiment_policy",
         "OCP_feasibility"
-      ]
+      ],
+      "paired_en": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+      "legacy_pointer": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md"
     }
   ],
   "items": [
@@ -139,6 +142,14 @@
     "ko": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
     "en": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
     "legacy": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+    "evidence_change": "NONE",
+    "canon_promotion": "NONE"
+  },
+  "s14a_p2_pre_embodiment": {
+    "status": "COMPLETE",
+    "ko": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
+    "en": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+    "legacy": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
     "evidence_change": "NONE",
     "canon_promotion": "NONE"
   }

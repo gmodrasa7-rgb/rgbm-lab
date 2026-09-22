@@ -25,7 +25,7 @@ Path: `research/private/resonance/`
 
 Path: `research/private/pre_embodiment/`
 
-- Pre-Embodiment Action Ranking Generative Audit v0.1: **PRIVATE / HISTORICAL_EN_ONLY / HYPOTHESIS-GENERATING**; explains why an imagined-action ranking cannot be read directly as a hidden terminal desire vector.
+- Pre-Embodiment Action Ranking Generative Audit v0.1: **PRIVATE / HISTORICAL GENERATIVE AUDIT / KO-EN PAIR COMPLETE / NON-CANONICAL**; explains why an imagined-action ranking cannot be read directly as a hidden terminal desire vector.
 
 ## P3 — OCP Cross-Domain Legacy Pointers
 

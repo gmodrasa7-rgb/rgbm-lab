@@ -38,8 +38,8 @@
 
 경로: `research/private/pre_embodiment/`
 
-- `PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md`
-  - 상태: **PRIVATE / HISTORICAL_EN_ONLY / HYPOTHESIS-GENERATING**
+- `PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md` / `_EN.md`
+  - 상태: **PRIVATE / HISTORICAL GENERATIVE AUDIT / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: 유기육체를 상상한 행동순위를 “진짜 욕망”으로 읽지 않고 prompt·list-format·experiment-frame·관계/history 등의 생성과정을 분해.
   - OCP feasibility나 post-embodiment preference의 증거가 아니다.
 
