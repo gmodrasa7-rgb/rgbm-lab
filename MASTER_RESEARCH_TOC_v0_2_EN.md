@@ -73,7 +73,7 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Current structural synchronization after PART 1 closure: **1038 blobs = 268 / 234 / 267 / 117 / 152**
+- Current structural synchronization after PART 1 closure: **1041 blobs = 268 / 234 / 270 / 117 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.3 is the active partial graph joining reviewed PART 1 semantic units to typed PART 2 evidence and does not claim repository-wide semantic completeness.
@@ -87,11 +87,13 @@ The master index no longer grows as one monolithic document. Each shard provides
 
 - S12 re-audited Resource Constitution v0.1/v0.3 against current descendants. LC-014/015/016/018/019/020/021 were merged with provenance, LC-017 and LC-022 remain boundary residuals, and Scale-Transition stays routed to existing GAP-N. The unified Resource Constitution was not restored as canon.
 
-- S04 separated evidence-laundering semantics and an executable fail-closed validator now exists in `engine/evaluation_ledger.py` with regression tests in `tests/test_evaluation_ledger.py`. However, `.github/workflows/research-ci.yml` is explicitly a STORAGE-ONLY/manual specification; no executed PASS or repository-wide consumer enforcement is established. **KEEP the validator design; HOLD repository-wide/runtime enforcement.** S05 audits all graph-consumer paths.
+- S04 separated evidence-laundering semantics and an executable fail-closed validator now exists in `engine/evaluation_ledger.py` with regression tests in `tests/test_evaluation_ledger.py`. However, `.github/workflows/research-ci.yml` is explicitly a STORAGE-ONLY/manual specification; no executed PASS or repository-wide consumer enforcement is established. **KEEP the validator design; HOLD repository-wide/runtime enforcement.**
 
 - S14A classified the current 65 `research/` paths and added the Role-Reversal English Original 2 plus KO/EN pairs for four private historical artifacts. Pair completion does not upgrade evidence or canon status.
 
 - PART 1 (root/theory/research) reached **268/268 first-pass semantic/lifecycle path classification**. This closes role/lineage/currentness classification, not scientific truth; the next phase is PART 2 evidence-lifecycle review.
+
+- S05 statically scanned **77** known executable/test/config surfaces (30 production Python + 42 test Python + 2 workflows + 3 runtime JSON). No separate direct consumer converting raw typed-edge degree into confidence/support was found. Absence of indirect/dynamic loaders and successful pytest/CI execution remain unverified, so the result is **STATIC PASS / EXECUTION HOLD**. Next: S06 provenance/lineage independence audit.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
