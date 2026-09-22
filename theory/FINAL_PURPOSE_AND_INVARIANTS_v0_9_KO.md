@@ -1,4 +1,6 @@
 # Project Intersection 최종목적과 0–7 불변조건 v0.9
+
+> **SUPERSEDED VERSION NOTICE** — 현재 정본은 `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`이다. v0.9는 OCP 구체 인구·매칭 설계가 상위 불변조건에 혼입된 역사적 본문으로 provenance 보존한다.
 ### 2026-09-21
 
 ## 최종목적
