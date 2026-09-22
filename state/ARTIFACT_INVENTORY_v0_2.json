@@ -2,19 +2,19 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "f6b990a26869a0fc8981cacffc7e549663940647",
-  "path_snapshot_note": "1000-path structural/content anchor refreshed after S13 root superseded-lineage re-audit. Later self-referential state writes may change state-file SHAs without changing the covered path set.",
+  "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
+  "path_snapshot_note": "1003-path structural/content anchor refreshed after S14A research-program census and ELC v0.1 lifecycle notice correction. Later state-only writes may change state-file SHAs without changing the covered path set.",
   "status": "ACTIVE_CURRENT_PATH_SET_STRUCTURAL_INVENTORY",
   "purpose": "Current-path-set structural inventory for Master TOC v0.2 five-part discovery. Presence is not evidence, canon, or semantic importance.",
   "totals": {
-    "blobs": 1000,
+    "blobs": 1003,
     "directly_named_in_master_v0_1": 184
   },
   "counts": {
     "by_top_level": {
       ".github": 5,
       "ROOT": 35,
-      "audits": 62,
+      "audits": 64,
       "docs": 152,
       "edge_cases": 9,
       "engine": 28,
@@ -25,7 +25,7 @@
       "research": 56,
       "reviews": 19,
       "runtime": 23,
-      "state": 40,
+      "state": 41,
       "tests": 42,
       "theory": 168,
       "tools": 6
@@ -33,14 +33,14 @@
     "by_shard": {
       "1": 259,
       "2": 234,
-      "3": 238,
+      "3": 241,
       "4": 117,
       "5": 152
     },
     "by_language_suffix": {
-      "UNSUFFIXED": 472,
-      "EN": 263,
-      "KO": 265
+      "UNSUFFIXED": 473,
+      "EN": 264,
+      "KO": 266
     }
   },
   "warnings": [
@@ -511,6 +511,34 @@
       "shard": 3,
       "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
       "content_state": "UNASSESSED"
+    },
+    {
+      "path": "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "93f0b4cdd1bcd1646088b30b64f5fbd05a2ea3b2",
+      "size": 4458,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "EN",
+      "shard": 3
+    },
+    {
+      "path": "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "AUDIT",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "36d26dd7a0a81a830e644805cf093adde2fb93f3",
+      "size": 5072,
+      "top_level": "audits",
+      "extension": ".md",
+      "language_suffix": "KO",
+      "shard": 3
     },
     {
       "path": "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
@@ -9101,12 +9129,17 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_OBSERVED_CASE",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PROCESS_INCIDENT_CASE_STUDY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ROLE_REVERSAL_CASE",
+      "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED",
+      "semantic_debt": [
+        "MISSING_EN_ORIGINAL_2"
+      ]
     },
     {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
@@ -9115,12 +9148,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PREREGISTRATION_CANDIDATE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "RESEARCH_NOT_EVIDENCE"
     },
     {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
@@ -9129,40 +9164,46 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PREREGISTRATION_CANDIDATE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "RESEARCH_NOT_EVIDENCE"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "sha": "5c122720113f160c509b0e77239d7f88b2a1e842",
-      "size": 1106,
+      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
+      "size": 1435,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "HISTORICAL_PREDECESSOR",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CASE_SYNTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "sha": "f454552fa236c68796c079ef57b5b4f86ad7a6fb",
-      "size": 7511,
+      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
+      "size": 7851,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "HISTORICAL_PREDECESSOR",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CASE_SYNTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
@@ -9171,12 +9212,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PUBLIC_ANONYMIZED_CASE_SYNTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "EVIDENCE_SYNTHESIS_NOT_PROOF"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
@@ -9185,12 +9228,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PUBLIC_ANONYMIZED_CASE_SYNTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ELC_GSC",
+      "canonicality": "EVIDENCE_SYNTHESIS_NOT_PROOF"
     },
     {
       "path": "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_EN.md",
@@ -9199,12 +9244,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "STRESS_TEST_FRAMEWORK",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ICM_STRESS",
+      "canonicality": "RESEARCH_FRAMEWORK_NOT_RESULT"
     },
     {
       "path": "research/ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md",
@@ -9213,40 +9260,46 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "STRESS_TEST_FRAMEWORK",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ICM_STRESS",
+      "canonicality": "RESEARCH_FRAMEWORK_NOT_RESULT"
     },
     {
       "path": "research/INDEX_EN.md",
-      "sha": "7d9f804424a71a8670f85de5300b3b83d38b82cc",
-      "size": 1783,
+      "sha": "f4187bbb473ee65e644adcd8fa87684432e8cfdc",
+      "size": 2789,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "NAVIGATION",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
     },
     {
       "path": "research/INDEX_KO.md",
-      "sha": "d7c8894aaaf66c5eb78e2ee31dc3f3e03ef0e42e",
-      "size": 1953,
+      "sha": "dbc2dca27dbf517ee86a703cf2f539413f1ed56b",
+      "size": 2947,
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "NAVIGATION",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "NAVIGATION",
+      "canonicality": "NAVIGATION_ONLY"
     },
     {
       "path": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
@@ -9255,12 +9308,14 @@
       "top_level": "research",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "CURRENT_RESTRICTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIVATE_SOURCE_IDENTITY_MAP",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "DO_NOT_PUBLISH"
     },
     {
       "path": "research/private/INDEX_EN.md",
@@ -9269,12 +9324,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIVATE_NAVIGATION",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NAVIGATION_ONLY"
     },
     {
       "path": "research/private/INDEX_KO.md",
@@ -9283,12 +9340,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "CURRENT_NAVIGATION_INDEX",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIVATE_NAVIGATION",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NAVIGATION_ONLY"
     },
     {
       "path": "research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
@@ -9297,12 +9356,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "FLAT_COMPATIBILITY_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
@@ -9311,12 +9372,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "FLAT_COMPATIBILITY_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
@@ -9325,12 +9388,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "FLAT_COMPATIBILITY_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
@@ -9339,12 +9404,14 @@
       "top_level": "research",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "FLAT_COMPATIBILITY_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
@@ -9353,12 +9420,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CROSS_DOMAIN_OCP_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NOT_INTERSECTION_CANON"
     },
     {
       "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
@@ -9367,12 +9436,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "RECOVERED_OR_RECOVERY",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CROSS_DOMAIN_OCP_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NOT_INTERSECTION_CANON"
     },
     {
       "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
@@ -9381,12 +9452,17 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "HISTORICAL_EN_ONLY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "GENERATIVE_AUDIT",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "semantic_debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
@@ -9395,12 +9471,17 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "HISTORICAL_EN_ONLY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "semantic_debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
@@ -9409,12 +9490,17 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "HISTORICAL_EN_ONLY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "MEASUREMENT_OR_CONCEPT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "semantic_debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
@@ -9423,12 +9509,15 @@
       "top_level": "research",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "PRIVATE_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "TEST_SPECIFICATION",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "semantic_debt": []
     },
     {
       "path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
@@ -9437,12 +9526,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "FLAT_COMPATIBILITY_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL"
     },
     {
       "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
@@ -9451,12 +9542,17 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "PRIVATE",
+      "lifecycle": "HISTORICAL_EN_ONLY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "BEHAVIORAL_HYPOTHESIS_MODEL",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "PRIVATE_RESEARCH",
+      "canonicality": "NON_CANONICAL_PRIVATE",
+      "semantic_debt": [
+        "KO_ORIGINAL_1_LANGUAGE_GATE"
+      ]
     },
     {
       "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_EN.md",
@@ -9465,12 +9561,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "INDEPENDENT_SIMULATION_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ABCD_LONG_HORIZON_SOCIAL_SYSTEM",
+      "canonicality": "RESEARCH_HYPOTHESIS_NOT_RESULT"
     },
     {
       "path": "research/social_experiments/ABCD_LONG_HORIZON_SOCIAL_SYSTEM_EXPERIMENT_v0_1_KO.md",
@@ -9479,12 +9577,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "INDEPENDENT_SIMULATION_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "ABCD_LONG_HORIZON_SOCIAL_SYSTEM",
+      "canonicality": "RESEARCH_HYPOTHESIS_NOT_RESULT"
     },
     {
       "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_EN.md",
@@ -9493,12 +9593,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_KO.md",
@@ -9507,12 +9609,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
@@ -9521,12 +9625,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
@@ -9535,12 +9641,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_EN.md",
@@ -9549,12 +9657,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_KO.md",
@@ -9563,12 +9673,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "ARCHIVED_SUPERSEDED_BODY",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "HISTORICAL_RESEARCH_BODY",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_EN.md",
@@ -9577,12 +9689,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md",
@@ -9591,12 +9705,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_EN.md",
@@ -9605,12 +9721,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "EXPERIMENT_ROADMAP",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     },
     {
       "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md",
@@ -9619,12 +9737,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "EXPERIMENT_ROADMAP",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
@@ -9633,12 +9753,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
@@ -9647,12 +9769,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_EN.md",
@@ -9661,12 +9785,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RESOURCE_POSITIVE_TRANSITION_HYPOTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md",
@@ -9675,12 +9801,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RESOURCE_POSITIVE_TRANSITION_HYPOTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_EN.md",
@@ -9689,12 +9817,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RPT_EXPERIMENT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "RESEARCH_DESIGN_NOT_RESULT"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md",
@@ -9703,12 +9833,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "RPT_EXPERIMENT_DESIGN",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "RESEARCH_DESIGN_NOT_RESULT"
     },
     {
       "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json",
@@ -9717,12 +9849,14 @@
       "top_level": "research",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_MACHINE_STATE",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "MACHINE_STATE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "STATE_NOT_EVIDENCE"
     },
     {
       "path": "research/total_icm_capacity/STATE.json",
@@ -9731,12 +9865,14 @@
       "top_level": "research",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_MACHINE_STATE",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "MACHINE_STATE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "STATE_NOT_EVIDENCE"
     },
     {
       "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_EN.md",
@@ -9745,12 +9881,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md",
@@ -9759,12 +9897,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "LEGACY_POINTER",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "SUPERSEDED_RESEARCH_POINTER",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "PROVENANCE_ONLY"
     },
     {
       "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_EN.md",
@@ -9773,12 +9913,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "AGGREGATE_ICM_CAPACITY_PROGRAM",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_RESEARCH_HYPOTHESIS"
     },
     {
       "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md",
@@ -9787,12 +9929,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "AGGREGATE_ICM_CAPACITY_PROGRAM",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_RESEARCH_HYPOTHESIS"
     },
     {
       "path": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_EN.md",
@@ -9801,12 +9945,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "EXTREME_SCENARIO_COST_DIVIDEND_HYPOTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
     },
     {
       "path": "research/total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md",
@@ -9815,12 +9961,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "EXTREME_SCENARIO_COST_DIVIDEND_HYPOTHESIS",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "TOTAL_ICM_CAPACITY",
+      "canonicality": "ACTIVE_CROSS_DOMAIN_RESEARCH_OCP_DEPENDENT"
     },
     {
       "path": "research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md",
@@ -9829,12 +9977,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_SUPPORTING",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CONCEPT_REPORT",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "UFER_UCP",
+      "canonicality": "SUPPORTING_RESEARCH_NOT_THEORY_CANON"
     },
     {
       "path": "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
@@ -9843,12 +9993,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_SUPPORTING",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "CONCEPT_REPORT",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "UFER_UCP",
+      "canonicality": "SUPPORTING_RESEARCH_NOT_THEORY_CANON"
     },
     {
       "path": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md",
@@ -9857,12 +10009,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "EN",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": false,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIORITIZED_TEST_QUEUE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "UFER_UCP",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     },
     {
       "path": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
@@ -9871,12 +10025,14 @@
       "top_level": "research",
       "extension": ".md",
       "language_suffix": "KO",
-      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "lifecycle": "CURRENT_UNEXECUTED",
       "coarse_role": "RESEARCH",
       "master_toc_v0_1_direct_ref": true,
       "shard": 1,
-      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
-      "content_state": "UNASSESSED"
+      "semantic_status": "PRIORITIZED_TEST_QUEUE",
+      "content_state": "S14A_CLASSIFIED",
+      "research_program": "UFER_UCP",
+      "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     },
     {
       "path": "reviews/ANTI_CLOSURE_DUAL_CHANNEL_REVIEW_2026-09-20_EN.md",
@@ -10482,8 +10638,8 @@
     },
     {
       "path": "state/ARTIFACT_INVENTORY_v0_2.json",
-      "sha": "4df5b2a5c2f376fad03136e874a6e77deb19388a",
-      "size": 502219,
+      "sha": "4170f2ee0c007ac0b6d4d53cc6122081cad8433d",
+      "size": 503738,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10776,8 +10932,8 @@
     },
     {
       "path": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
-      "sha": "d53c0b67ee46ec8afc9dda04541819f8619c10d1",
-      "size": 17460,
+      "sha": "939250670290a8202bc076e5493daa688a1c5f02",
+      "size": 19330,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -10901,6 +11057,20 @@
       "content_state": "UNASSESSED"
     },
     {
+      "path": "state/RESEARCH_PROGRAM_CENSUS_v0_1.json",
+      "lifecycle": "CURRENT_OR_UNASSESSED",
+      "coarse_role": "STATE",
+      "master_toc_v0_1_direct_ref": false,
+      "semantic_status": "UNASSESSED_OR_INHERITED_FROM_PRIOR_MAPPING",
+      "content_state": "UNASSESSED",
+      "sha": "50f14ff9566e16ea0b784aa3c0c242999c40f36d",
+      "size": 24484,
+      "top_level": "state",
+      "extension": ".json",
+      "language_suffix": "UNSUFFIXED",
+      "shard": 3
+    },
+    {
       "path": "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md",
       "sha": "d4a6472ae5fc0e1a0ce1507150a7112a0ec933db",
       "size": 5663,
@@ -10972,8 +11142,8 @@
     },
     {
       "path": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
-      "sha": "ad392be4932825fb46331b441d9072e82685bb9f",
-      "size": 138778,
+      "sha": "bed2638a7ac2a4f7e505a43e83aca2c03c41dd87",
+      "size": 140041,
       "top_level": "state",
       "extension": ".json",
       "language_suffix": "UNSUFFIXED",
@@ -14051,7 +14221,7 @@
       "content_state": "UNASSESSED"
     }
   ],
-  "path_snapshot_commit_sha": "170d7dfbef6f7cbada7ccbcbaf5066f42d550052",
+  "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
   "s09c0_refresh": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -14144,5 +14314,32 @@
       "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
       "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md"
     ]
+  },
+  "s14a_research_program_census": {
+    "status": "COMPLETE_FIRST_PASS",
+    "date": "2026-09-22",
+    "research_paths": 56,
+    "classified_paths": 56,
+    "unclassified_paths": 0,
+    "navigation_omissions_resolved": [
+      "ELC_GSC",
+      "ROLE_REVERSAL_CASE",
+      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
+    ],
+    "lifecycle_notice_debt_resolved": [
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
+    ],
+    "open_debts": {
+      "missing_en_original_2": [
+        "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md"
+      ],
+      "private_ko_language_gate": [
+        "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+        "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+        "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
+      ]
+    }
   }
 }

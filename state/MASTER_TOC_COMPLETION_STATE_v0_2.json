@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "f6b990a26869a0fc8981cacffc7e549663940647",
-    "path_snapshot_commit_sha": "170d7dfbef6f7cbada7ccbcbaf5066f42d550052",
-    "blobs": 1000,
+    "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
+    "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
+    "blobs": 1003,
     "shard_counts": {
       "1": 259,
       "2": 234,
-      "3": 238,
+      "3": 241,
       "4": 117,
       "5": 152
     },
-    "note": "S13 refreshed the structural/content anchor after root-lineage re-audit; later state-only writes may alter state-file SHAs without changing the covered path set.",
-    "observed_current_blob_paths": 1000,
+    "note": "S14A added a KO/EN audit pair and machine census state; ELC v0.1 lifecycle notices changed content only.",
+    "observed_current_blob_paths": 1003,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at exactly 1000 blobs."
+    "observation_note": "Current main path set synchronized at 1003 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1000_PATH_SET_SYNCHRONIZED__PART1_STRUCTURAL_DEBT_ZERO__PART1_SEMANTIC_CLOSURE_NOT_READY",
-  "next_gate": "Run PART 1 S14A: content-level semantic census of the 56 research/ artifacts, grouped by research program and lifecycle; do not treat path count as semantic completeness.",
+  "completion_claim": "CURRENT_1003_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_56_OF_56_CLASSIFIED__BILINGUAL_DEBTS_OPEN__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Run S14A-B1: create English Original 2 for the Role-Reversal ICM incident from the complete Korean source, then S14A-P review the four private EN-only historical artifacts before deciding whether to translate, archive, or keep language-gated.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S13_COMPLETE_STRUCTURAL_DEBT_ZERO__PART1_SEMANTIC_CLOSURE_NOT_READY",
+      "status": "S14A_RESEARCH_PROGRAM_CENSUS_COMPLETE__BILINGUAL_DEBTS_OPEN",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_CLOSURE_ASSESSMENT_AFTER_S13",
+      "latest_batch": "PART_1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -211,7 +211,7 @@
       },
       "structural_debt": [],
       "substantive_theory_first_pass": "COMPLETE",
-      "remaining_scope": "RESEARCH_PROGRAMS__REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE__ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
+      "remaining_scope": "S14A_BILINGUAL_DEBT__S14B_REMAINING_THEORY_NAV_POINTER_ARCHIVE__S14C_ROOT_META_NAVIGATION__BOUNDARY_RESIDUALS",
       "version_lineage_cleanup": {
         "status": "COMPLETE",
         "classified_root_ko_paths": 18,
@@ -485,6 +485,31 @@
           "S14B_REMAINING_THEORY_NAVIGATION_POINTER_ARCHIVE_CENSUS",
           "S14C_ROOT_META_AND_NAVIGATION_CENSUS"
         ]
+      },
+      "s14a_research_program_census": {
+        "status": "COMPLETE_FIRST_PASS",
+        "research_paths": 56,
+        "classified_paths": 56,
+        "unclassified_paths": 0,
+        "program_counts": {
+          "ROLE_REVERSAL_CASE": 1,
+          "ELC_GSC": 6,
+          "ICM_STRESS": 2,
+          "NAVIGATION": 2,
+          "PRIVATE_RESEARCH": 15,
+          "ABCD_LONG_HORIZON_SOCIAL_SYSTEM": 2,
+          "TOTAL_ICM_CAPACITY": 24,
+          "UFER_UCP": 4
+        },
+        "resolved_debts": [
+          "3 research index omissions",
+          "ELC v0.1 KO/EN lifecycle notice"
+        ],
+        "open_debts": {
+          "role_reversal_case_en_original_2": 1,
+          "private_historical_ko_original_1_language_gate": 4
+        },
+        "result_boundary": "Lifecycle and semantic-role census only; no hypothesis truth promotion."
       }
     }
   },
@@ -500,6 +525,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_CLOSURE_ASSESSMENT_AFTER_S13"
+    "last_verified_stage": "PART_1_S14A_RESEARCH_PROGRAM_CENSUS_STRUCTURAL_REFRESH"
   }
 }

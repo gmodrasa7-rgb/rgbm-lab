@@ -88,15 +88,8 @@
       "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
       "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
     ],
-    "lifecycle_notice_debt": [
-      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md"
-    ],
-    "navigation_omissions": [
-      "ELC_GSC",
-      "ROLE_REVERSAL_CASE",
-      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
-    ]
+    "lifecycle_notice_debt": [],
+    "navigation_omissions": []
   },
   "program_summary": {
     "NAVIGATION": "2 active top-level research indexes",
@@ -146,7 +139,7 @@
       "program": "ELC_GSC",
       "lifecycle": "HISTORICAL_PREDECESSOR",
       "semantic_class": "CASE_SYNTHESIS",
-      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+      "canonicality": "HISTORICAL_PREDECESSOR_WITH_VISIBLE_SUPERSEDED_NOTICE"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
@@ -155,7 +148,7 @@
       "program": "ELC_GSC",
       "lifecycle": "HISTORICAL_PREDECESSOR",
       "semantic_class": "CASE_SYNTHESIS",
-      "canonicality": "SUPERSEDED_BY_V0_2_BUT_NOTICE_DEBT"
+      "canonicality": "HISTORICAL_PREDECESSOR_WITH_VISIBLE_SUPERSEDED_NOTICE"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md",
@@ -629,5 +622,22 @@
       "semantic_class": "PRIORITIZED_TEST_QUEUE",
       "canonicality": "RESEARCH_QUEUE_NOT_RESULT"
     }
-  ]
+  ],
+  "resolved_debts": {
+    "research_index_navigation_omissions": [
+      "ELC_GSC",
+      "ROLE_REVERSAL_CASE",
+      "ABCD_LONG_HORIZON_SOCIAL_SYSTEM"
+    ],
+    "elc_v0_1_lifecycle_notice": [
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
+    ]
+  },
+  "current_anchor": {
+    "commit": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
+    "tree": "9399b907e59df33aa32743537b62cc68b18181ee",
+    "total_paths": 1003,
+    "research_paths": 56
+  }
 }

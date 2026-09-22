@@ -2,10 +2,10 @@
   "schema_version": "0.2",
   "effective_date": "2026-09-22",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "path_snapshot_tree_sha": "f6b990a26869a0fc8981cacffc7e549663940647",
+  "path_snapshot_tree_sha": "9399b907e59df33aa32743537b62cc68b18181ee",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1000,
+  "total_entries": 1003,
   "batches": {
     "PART_1": {
       "count": 259,
@@ -511,7 +511,7 @@
       ]
     },
     "PART_3": {
-      "count": 238,
+      "count": 241,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -537,6 +537,8 @@
         "audits/MASTER_TOC_5_PASS_RECOVERY_PLAN_2026-09-21_KO.md",
         "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_EN.md",
         "audits/MASTER_TOC_BOTTOM_UP_OMISSION_AUDIT_R5_2026-09-21_KO.md",
+        "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md",
+        "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md",
         "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_EN.md",
         "audits/process_integrity/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_2026-09-20_KO.md",
         "audits/process_integrity/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_2026-09-20_EN.md",
@@ -742,6 +744,7 @@
         "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
         "state/REPOSITORY_NAVIGATION_v0_1.json",
         "state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json",
+        "state/RESEARCH_PROGRAM_CENSUS_v0_1.json",
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md",
         "state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md",
         "state/RESEARCH_RELATION_GRAPH_v0_1.json",
@@ -2100,7 +2103,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS",
+    "next_batch": "PART_1_S14A_BILINGUAL_DEBT_MICROBATCH",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2146,8 +2149,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "170d7dfbef6f7cbada7ccbcbaf5066f42d550052",
-  "path_snapshot_note": "1000-path anchor refreshed after S13 root superseded-lineage re-audit.",
+  "path_snapshot_commit_sha": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",
+  "path_snapshot_note": "1003-path anchor refreshed after S14A research semantic census.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2393,5 +2396,23 @@
     "reviewed_semantic_units": 44,
     "warning": "Do not divide reviewed semantic units by structural paths as a semantic completion percentage; aliases, translations, archives and pointers make the denominator non-isomorphic.",
     "next": "PART_1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS"
+  },
+  "s14a_research_program_census": {
+    "status": "COMPLETE_FIRST_PASS",
+    "date": "2026-09-22",
+    "census": "state/RESEARCH_PROGRAM_CENSUS_v0_1.json",
+    "audit_ko": "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md",
+    "audit_en": "audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_EN.md",
+    "research_paths": 56,
+    "classified_paths": 56,
+    "resolved": [
+      "RESEARCH_INDEX_NAVIGATION_OMISSIONS",
+      "ELC_V0_1_LIFECYCLE_NOTICE"
+    ],
+    "open": [
+      "ROLE_REVERSAL_CASE_EN_ORIGINAL_2",
+      "PRIVATE_HISTORICAL_KO_ORIGINAL_1_LANGUAGE_GATE"
+    ],
+    "next": "PART_1_S14A_BILINGUAL_DEBT_MICROBATCH"
   }
 }
