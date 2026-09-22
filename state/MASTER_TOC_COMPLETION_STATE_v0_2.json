@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "7cca0f0a9f9d9a4d3a7c62c0e3ff7e0bb5e692f0",
-    "path_snapshot_commit_sha": "fa368161f02fc858ccc3a847e50b085009fc9fb3",
-    "blobs": 1020,
+    "path_snapshot_tree_sha": "2cca9e167b41f47c2bb9367de493a95294eb0239",
+    "path_snapshot_commit_sha": "2cca9e167b41f47c2bb9367de493a95294eb0239",
+    "blobs": 1023,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 249,
+      "3": 252,
       "4": 117,
       "5": 152
     },
-    "note": "PART 1 closure audit included in current structural/content anchor.",
-    "observed_current_blob_paths": 1020,
+    "note": "PART 1 closure retained; PART 2 S01 structural evidence-lifecycle census added and synchronized.",
+    "observed_current_blob_paths": 1023,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1020 blobs."
+    "observation_note": "Current main path set synchronized at 1023 blobs after PART 2 S01."
   },
   "five_part_status": {
     "PART_1": {
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "STRUCTURAL_INDEX_COMPLETE_SEMANTIC_REVIEW_IN_PROGRESS"
+      "status": "S01_STRUCTURAL_EVIDENCE_LIFECYCLE_CENSUS_COMPLETE__S02_SEMANTIC_REVIEW_IN_PROGRESS"
     },
     "PART_3": {
       "scope": [
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1020_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_QUEUED",
-  "next_gate": "Run PART 2 S01 evidence-lifecycle census across experiments/edge_cases/reviews/references, starting with path/program/status classification and explicit execution-evidence separation.",
+  "completion_claim": "CURRENT_1023_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_S01_STRUCTURAL_EVIDENCE_CENSUS_COMPLETE",
+  "next_gate": "Run PART 2 S02 semantic evidence-state review across all registered experiment lineages: design vs executed synthetic vs empirical/external vs negative/KILL vs unresolved; then classify review/reference independence.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -544,17 +544,20 @@
       }
     },
     "PART_2": {
-      "status": "QUEUED",
-      "latest_batch": null,
-      "structural_paths": 234,
-      "scope": [
-        "experiments",
-        "edge_cases",
-        "reviews",
-        "references"
+      "status": "S01_STRUCTURAL_EVIDENCE_LIFECYCLE_CENSUS_COMPLETE__S02_SEMANTIC_REVIEW_IN_PROGRESS",
+      "scope_paths": 234,
+      "machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
+      "audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
+      "audit_en": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_EN.md",
+      "evidence_non_equivalences": [
+        "PROGRAM_EXISTS != EXECUTED",
+        "CODE_EXISTS != EXECUTED",
+        "RESULT_NAMED_ARTIFACT_EXISTS != VERIFIED_RUN",
+        "SYNTHETIC_RESULT != REAL_WORLD_EMPIRICAL_EVIDENCE",
+        "REVIEW_EXISTS != INDEPENDENT_REPLICATION",
+        "REFERENCE_EXISTS != SUPPORT_FOR_PROJECT_CLAIM"
       ],
-      "objective": "Classify evidence lifecycle and prevent design, synthetic result, review, or reference presence from being promoted into stronger evidence than actually exists.",
-      "next_batch": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
+      "next_gate": "S02 semantic execution/evidence classification"
     }
   },
   "operational_guard": {
