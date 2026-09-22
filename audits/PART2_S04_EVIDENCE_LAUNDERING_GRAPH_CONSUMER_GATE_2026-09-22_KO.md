@@ -1,0 +1,55 @@
+# PART 2 S04 Evidence Laundering / Graph Consumer Gate — 한글 원본1
+### 2026-09-22
+
+상태: **COMPLETE / ACTIVE CONSUMER GATE**
+
+## 관찰
+relation graph v0.3의 PART 2 evidence node는 **59개**, typed evidence edge는 **188개**다.
+
+현재 edge 구성:
+- `SYNTHETIC_TESTS`: 45
+- `NEGATIVE_RESULT_NARROWS`: 4
+- `UNRESOLVED_TEST_TARGETS`: 40
+- `INTERNAL_IMPLEMENTATION_TARGETS`: 2
+- `INTERNAL_REVIEW_OF`: 42
+- `EXTERNAL_PRIOR_ART_INFORMS`: 5
+- `UNVERIFIED_ANALOGY_ATTACKS`: 8
+- `ATTACK_CASE_TARGETS`: 40
+- `PROCESS_RECURRENCE_TARGETS`: 2
+
+중요: 현재 그래프에는 **명시적으로 정의된 positive empirical SUPPORT edge type이 0개**다.
+
+따라서 다음 계산은 금지한다.
+
+`incoming evidence edge 수 ↑ → 신뢰도/진실확률/지지강도 ↑`
+
+이 변환은 synthetic test, negative result, 미실행 설계, 내부검수, 공격사례, 외부 선행연구를 모두 같은 방향의 근거로 세탁한다.
+
+## 실제 오염 예
+raw incoming edge가 가장 많은 일부 target:
+- `P1S01-U04` ICM Operational Definition: 19개 — SYNTHETIC_TESTS 8, UNRESOLVED_TEST_TARGETS 1, INTERNAL_REVIEW_OF 4, UNVERIFIED_ANALOGY_ATTACKS 1, ATTACK_CASE_TARGETS 5
+- `P1S04-U06` Effective Independent Search Capacity v0.1: 18개 — SYNTHETIC_TESTS 1, UNRESOLVED_TEST_TARGETS 4, NEGATIVE_RESULT_NARROWS 1, INTERNAL_REVIEW_OF 6, EXTERNAL_PRIOR_ART_INFORMS 1, ATTACK_CASE_TARGETS 4, PROCESS_RECURRENCE_TARGETS 1
+- `P1S01-U11` Power-Reversal Stability RPI/PRS: 12개 — SYNTHETIC_TESTS 6, UNRESOLVED_TEST_TARGETS 2, INTERNAL_REVIEW_OF 1, EXTERNAL_PRIOR_ART_INFORMS 1, UNVERIFIED_ANALOGY_ATTACKS 1, ATTACK_CASE_TARGETS 1
+- `P1S04-U02` Cross-Agent Benefit & Externality Measurement v0.1: 12개 — SYNTHETIC_TESTS 3, UNRESOLVED_TEST_TARGETS 1, INTERNAL_REVIEW_OF 3, EXTERNAL_PRIOR_ART_INFORMS 1, ATTACK_CASE_TARGETS 4
+- `P1S01-U02` Conditional Coexistence Core Hypothesis: 11개 — SYNTHETIC_TESTS 7, UNVERIFIED_ANALOGY_ATTACKS 1, ATTACK_CASE_TARGETS 3
+
+예를 들어 ICM에 edge가 많다는 사실은 ICM이 더 참이라는 뜻이 아니다. synthetic test·내부검수·attack case가 함께 많기 때문일 수 있다.
+
+## Gate
+1. raw degree → confidence: **KILL**.
+2. negative polarity sign-flip: **금지**.
+3. unresolved/design/code existence → 성공증거: **금지**.
+4. internal review/attack density → support: **금지**.
+5. external prior art → 본연구 직접검증: **금지**.
+6. synthetic → 현실 empirical support: **금지**.
+7. 공통 lineage 다중 edge → 독립 confirmations: **금지**.
+8. 향후 positive-support edge를 만들려면 population/domain, 독립성, provenance, 반증경계를 먼저 명시해야 한다.
+
+## 판정
+- typed-edge 보존: **KEEP**
+- raw-degree confidence: **KILL**
+- synthetic→현실지지 승격: **KILL**
+- prior-art analogy→직접검증: **KILL**
+- confidence aggregation: **HOLD**
+
+기계 gate: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json`
