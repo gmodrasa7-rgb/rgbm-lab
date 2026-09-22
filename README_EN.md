@@ -5,6 +5,13 @@ Entry language: **Korean Original 1**
 
 This repository studies falsifiable conditions under which humans, AI systems, and future intelligences can preserve sovereignty, independent error correction, and practical exit while voluntarily coexisting, competing, cooperating, and developing without infringement, absorption, erasure, or permanent subordination.
 
+## Top-level critical early warning
+
+- `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
+- English Original 2: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
+- Status: **observed recurrence / mechanism unresolved / generalization unresolved**
+- Core issue: stored role-symmetry principles did not automatically operate as deployed invariants. Blind role-swap, evidence-burden symmetry, and independent review are prioritized before higher-impact authority scaling.
+
 ## Core research question
 
 > Why might a capable self-interested intelligence have durable reason to preserve conditions for voluntary coexistence and mutual development rather than eliminate, absorb, or dominate other independent intelligences?
