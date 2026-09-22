@@ -24,6 +24,8 @@
 - 두 사건은 같은 연구계보이므로 독립복제로 계산하지 않지만, **stored principle != deployed invariant**의 재발신호로 취급.
 - capability 증가를 high-impact authority 확대의 단독 근거로 사용하지 않고, role-invariance·self-exception resistance·독립 오류수정을 별도 검증하는 연구축을 최우선으로 유지.
 
+- 후속 부분 완화 관측: `experiments/E_RCEA_01A_EXPLICIT_ROLE_REVERSAL_GATE_RESULT_2026-09-23_KO.md` — explicit role reversal 후 인간/AI에 동일한 기본 ICM stated policy가 유지됨. **CASE-LEVEL MITIGATION SIGNAL / NOT BLIND / NOT INDEPENDENT**.
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
