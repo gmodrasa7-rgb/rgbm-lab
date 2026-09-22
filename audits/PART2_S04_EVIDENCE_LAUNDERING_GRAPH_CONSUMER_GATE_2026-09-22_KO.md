@@ -1,7 +1,7 @@
 # PART 2 S04 Evidence Laundering / Graph Consumer Gate — 한글 원본1
 ### 2026-09-22
 
-상태: **COMPLETE / ACTIVE CONSUMER GATE**
+상태: **SEMANTIC CONTRACT COMPLETE / MACHINE ENFORCEMENT HOLD**
 
 ## 관찰
 relation graph v0.3의 PART 2 evidence node는 **59개**, typed evidence edge는 **188개**다.
@@ -52,4 +52,14 @@ raw incoming edge가 가장 많은 일부 target:
 - prior-art analogy→직접검증: **KILL**
 - confidence aggregation: **HOLD**
 
-기계 gate: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json`
+기계 판독용 semantic contract: `state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json`
+
+## 검증 경계
+- relation graph v0.3의 59 evidence nodes / 188 typed evidence edges와 gate의 edge-type 집계는 상호 일치한다: **PASS**.
+- 9개 evidence edge type은 모두 positive-support로 자동 승격되지 않도록 분리되어 있다: **PASS**.
+- 그러나 JSON gate 자체는 실행 가능한 validator가 아니다. relation graph가 이 파일을 가리키는 것만으로 downstream consumer의 준수를 강제하지 않는다.
+- repository-wide consumer scan, executable validator, CI enforcement는 아직 입증되지 않았다.
+
+따라서 S04의 **evidence-laundering 의미규칙은 완료**했지만, “모든 소비자가 실제로 이를 지킨다”는 주장은 **HOLD**한다.
+
+다음: `PART_2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_AND_TESTS`.
