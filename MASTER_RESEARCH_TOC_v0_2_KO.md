@@ -100,7 +100,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 
 - S03C 이후 relation graph v0.3은 109 nodes / 263 edges의 typed-evidence graph다.
 
-- S04에서 evidence-laundering 의미규칙을 분리했다. 59 evidence nodes / 188 typed evidence edges의 집계와 9개 edge type의 비양성 승격 규칙은 상호 일치한다. 다만 JSON semantic contract와 graph pointer는 실행 강제가 아니므로 **machine enforcement는 HOLD**다. 현재 path set은 1038이며 다음은 S05 graph-consumer enforcement scan/tests다.
+- S04에서 evidence-laundering 의미규칙을 분리했고 `engine/evaluation_ledger.py`에 fail-closed validator, `tests/test_evaluation_ledger.py`에 회귀 테스트가 존재함을 확인했다. 단 `.github/workflows/research-ci.yml`은 명시적으로 STORAGE-ONLY/manual 사양이며 실제 실행 PASS와 저장소 전체 consumer 강제는 입증되지 않았다. 따라서 **validator 설계는 KEEP, repository-wide/runtime enforcement는 HOLD**이고 다음은 S05 consumer 전수 경로 검수다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
