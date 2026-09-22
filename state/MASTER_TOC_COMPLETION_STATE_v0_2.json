@@ -18,19 +18,19 @@
   },
   "current_tree": {
     "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
-    "path_snapshot_commit_sha": "0e05cfc95e8821a1163ad267aad32299c9e775a6",
-    "blobs": 1035,
+    "path_snapshot_commit_sha": "c780ea1c9318ab2584ca39ee73030a6a0752ffdc",
+    "blobs": 1038,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 264,
+      "3": 267,
       "4": 117,
       "5": 152
     },
-    "note": "Observed main after S03C: 1035 blobs; existing state-file updates do not change path count.",
-    "observed_current_blob_paths": 1035,
-    "snapshot_refresh_required": false,
-    "observation_note": "Observed main path set synchronized at 1026 blobs before this state-file content update; path set remains unchanged by updating this existing file."
+    "note": "Commit-anchored main path set after PART 2 S04 artifacts: 1038 blobs. Exact tree SHA has not yet been refreshed in this connector session.",
+    "observed_current_blob_paths": 1038,
+    "snapshot_refresh_required": true,
+    "observation_note": "The 1035-path S03C anchor gained exactly three new S04 paths (KO audit, EN audit, semantic gate). Subsequent writes updated existing files only."
   },
   "five_part_status": {
     "PART_1": {
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S03C_TYPED_EVIDENCE_GRAPH_MERGED__S04_NEXT"
+      "status": "S04_SEMANTIC_CONTRACT_COMPLETE__MACHINE_ENFORCEMENT_HOLD__S05_NEXT"
     },
     "PART_3": {
       "scope": [
@@ -91,6 +91,12 @@
     "prior_v0_2": {
       "path": "state/RESEARCH_RELATION_GRAPH_v0_2.json",
       "status": "PART1_CORE_PROVENANCE"
+    },
+    "consumer_contract": {
+      "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
+      "semantic_contract": "PASS",
+      "machine_enforcement": "HOLD",
+      "positive_support_edge_types": 0
     }
   },
   "discovery_reservoir": {
@@ -98,8 +104,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "OBSERVED_1035_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_COMPLETE__PART2_S03C_TYPED_EVIDENCE_GRAPH_MERGED",
-  "next_gate": "Run PART 2 S04 evidence-laundering/graph-consumer audit: prove that negative, unresolved, internal-review, attack-case, and unverified-analogy edges cannot be aggregated as positive support or raw confidence.",
+  "completion_claim": "OBSERVED_1038_PATH_SET_COMMIT_ANCHORED__PART1_FIRST_PASS_COMPLETE__PART2_S04_SEMANTIC_CONTRACT_COMPLETE__MACHINE_ENFORCEMENT_HOLD",
+  "next_gate": "Run PART 2 S05: locate all graph consumers, test whether any path converts raw/typed evidence degree into positive confidence, and add executable enforcement before claiming consumer compliance.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
