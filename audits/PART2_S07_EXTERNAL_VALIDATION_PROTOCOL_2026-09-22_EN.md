@@ -13,6 +13,18 @@ Two future candidate classes are defined:
 
 Independence is not inferred from different filenames, model/provider names, prompts, reviewers, or organizations. Relevant shared data, benchmark generation, evaluator lineage, model ancestry, analysis pipeline, retrieval/source lineage, and control must be disclosed where they can correlate errors.
 
+## S08 re-audit — reproduction versus replication
+
+S08 exposed a stronger counterexample. An executor can be external while still running the exact Project Intersection implementation, tests, and data. In that case implementation errors remain on the same causal lineage. Counting this as independent replication would permit executor-identity laundering.
+
+The protocol therefore separates:
+
+- **EXTERNAL_REPRODUCTION**: external execution of project-supplied artifacts. This can establish computational reproducibility of the supplied artifact but is not eligible as independent positive support.
+- **INDEPENDENT_SYNTHETIC_REPLICATION**: an external lineage independently reimplements and tests the declared synthetic claim.
+- **INDEPENDENT_EMPIRICAL_REPLICATION**: an external lineage tests the preregistered claim on real-world observations/data.
+
+Independent replication therefore additionally requires `implementation_independence=YES`. External executor identity alone is insufficient.
+
 A transfer/generalization claim requires evidence across at least two distinct environment IDs. This is a structural minimum for calling something cross-environment transfer, not proof of universality.
 
 Positive evidence remains falsifiable. Failed, null, narrowing, subgroup-reversing, protocol-dependent, or evaluator-dependent results must remain in provenance. Post-result claim/endpoint changes create a new version/lineage rather than retroactive success.
