@@ -4902,5 +4902,11 @@
     "POINTER": 1,
     "HISTORICAL_ABSORBED_LEGACY": 1,
     "BOUNDARY_EXTERNAL": 1
+  },
+  "consumer_contract": {
+    "path": "state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json",
+    "status": "ACTIVE",
+    "raw_degree_as_confidence": "PROHIBITED",
+    "positive_support_edge_types": []
   }
 }
