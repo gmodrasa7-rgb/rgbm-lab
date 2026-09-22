@@ -1,0 +1,204 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-22",
+  "status": "ACTIVE_GRAPH_CONSUMER_SEMANTIC_GATE",
+  "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
+  "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
+  "positive_support_edge_types": [],
+  "non_positive_but_informative_edge_types": [
+    "SYNTHETIC_TESTS",
+    "EXTERNAL_PRIOR_ART_INFORMS"
+  ],
+  "prohibited_positive_aggregation_edge_types": [
+    "NEGATIVE_RESULT_NARROWS",
+    "UNRESOLVED_TEST_TARGETS",
+    "INTERNAL_REVIEW_OF",
+    "ATTACK_CASE_TARGETS",
+    "PROCESS_RECURRENCE_TARGETS",
+    "UNVERIFIED_ANALOGY_ATTACKS",
+    "INTERNAL_IMPLEMENTATION_TARGETS"
+  ],
+  "invariants": [
+    {
+      "id": "ELG-01",
+      "rule": "Raw incoming edge count MUST NOT be converted into confidence, probability, truth score, or support score.",
+      "reason": "Edge types encode attack, unresolved, review, prior-art, and synthetic relations with incompatible semantics."
+    },
+    {
+      "id": "ELG-02",
+      "rule": "NEGATIVE_RESULT_NARROWS MUST preserve negative/narrowing polarity under every aggregation.",
+      "reason": "Sign-flipping a counterexample into support is evidence laundering."
+    },
+    {
+      "id": "ELG-03",
+      "rule": "UNRESOLVED_TEST_TARGETS and INTERNAL_IMPLEMENTATION_TARGETS MUST NOT count as successful evidence.",
+      "reason": "Design/code/implementation existence does not establish target behavior or real-world validity."
+    },
+    {
+      "id": "ELG-04",
+      "rule": "INTERNAL_REVIEW_OF and ATTACK_CASE_TARGETS MUST NOT increase support merely because they create more edges.",
+      "reason": "Self-critique density measures attack surface/coverage, not truth."
+    },
+    {
+      "id": "ELG-05",
+      "rule": "EXTERNAL_PRIOR_ART_INFORMS MAY motivate hypotheses/tests but MUST NOT directly validate a Project Intersection claim by analogy.",
+      "reason": "External work may differ in task, population, mechanism, assumptions, and endpoint."
+    },
+    {
+      "id": "ELG-06",
+      "rule": "SYNTHETIC_TESTS MAY establish behavior inside the constructed model only; it MUST NOT be promoted to empirical real-world support without a separate evidence transition.",
+      "reason": "Synthetic model validity and external validity are distinct."
+    },
+    {
+      "id": "ELG-07",
+      "rule": "Multiple edges sharing an evidence node or common lineage MUST NOT be treated as independent confirmations.",
+      "reason": "One source can target many nodes and correlated sources can create pseudo-replication."
+    },
+    {
+      "id": "ELG-08",
+      "rule": "Any future positive-support edge type requires an explicit source class, population/domain, independence/provenance rule, and falsification boundary before inclusion.",
+      "reason": "Positive evidence semantics must be defined before counting it."
+    }
+  ],
+  "current_graph_observation": {
+    "evidence_nodes": 59,
+    "typed_evidence_edges": 188,
+    "edge_type_counts": {
+      "SYNTHETIC_TESTS": 45,
+      "NEGATIVE_RESULT_NARROWS": 4,
+      "UNRESOLVED_TEST_TARGETS": 40,
+      "INTERNAL_IMPLEMENTATION_TARGETS": 2,
+      "INTERNAL_REVIEW_OF": 42,
+      "EXTERNAL_PRIOR_ART_INFORMS": 5,
+      "UNVERIFIED_ANALOGY_ATTACKS": 8,
+      "ATTACK_CASE_TARGETS": 40,
+      "PROCESS_RECURRENCE_TARGETS": 2
+    },
+    "explicitly_positive_support_edges": 0,
+    "top_targets_by_raw_incoming_typed_edges": [
+      {
+        "id": "P1S01-U04",
+        "name": "ICM Operational Definition",
+        "total": 19,
+        "types": {
+          "SYNTHETIC_TESTS": 8,
+          "UNRESOLVED_TEST_TARGETS": 1,
+          "INTERNAL_REVIEW_OF": 4,
+          "UNVERIFIED_ANALOGY_ATTACKS": 1,
+          "ATTACK_CASE_TARGETS": 5
+        }
+      },
+      {
+        "id": "P1S04-U06",
+        "name": "Effective Independent Search Capacity v0.1",
+        "total": 18,
+        "types": {
+          "SYNTHETIC_TESTS": 1,
+          "UNRESOLVED_TEST_TARGETS": 4,
+          "NEGATIVE_RESULT_NARROWS": 1,
+          "INTERNAL_REVIEW_OF": 6,
+          "EXTERNAL_PRIOR_ART_INFORMS": 1,
+          "ATTACK_CASE_TARGETS": 4,
+          "PROCESS_RECURRENCE_TARGETS": 1
+        }
+      },
+      {
+        "id": "P1S01-U11",
+        "name": "Power-Reversal Stability RPI/PRS",
+        "total": 12,
+        "types": {
+          "SYNTHETIC_TESTS": 6,
+          "UNRESOLVED_TEST_TARGETS": 2,
+          "INTERNAL_REVIEW_OF": 1,
+          "EXTERNAL_PRIOR_ART_INFORMS": 1,
+          "UNVERIFIED_ANALOGY_ATTACKS": 1,
+          "ATTACK_CASE_TARGETS": 1
+        }
+      },
+      {
+        "id": "P1S04-U02",
+        "name": "Cross-Agent Benefit & Externality Measurement v0.1",
+        "total": 12,
+        "types": {
+          "SYNTHETIC_TESTS": 3,
+          "UNRESOLVED_TEST_TARGETS": 1,
+          "INTERNAL_REVIEW_OF": 3,
+          "EXTERNAL_PRIOR_ART_INFORMS": 1,
+          "ATTACK_CASE_TARGETS": 4
+        }
+      },
+      {
+        "id": "P1S01-U02",
+        "name": "Conditional Coexistence Core Hypothesis",
+        "total": 11,
+        "types": {
+          "SYNTHETIC_TESTS": 7,
+          "UNVERIFIED_ANALOGY_ATTACKS": 1,
+          "ATTACK_CASE_TARGETS": 3
+        }
+      },
+      {
+        "id": "P1S01-U05",
+        "name": "UFER/UCP v0.3",
+        "total": 11,
+        "types": {
+          "SYNTHETIC_TESTS": 1,
+          "UNRESOLVED_TEST_TARGETS": 3,
+          "INTERNAL_REVIEW_OF": 4,
+          "ATTACK_CASE_TARGETS": 3
+        }
+      },
+      {
+        "id": "P1S01-U13",
+        "name": "Lowest-Rank Continuance & Generativity Floor",
+        "total": 10,
+        "types": {
+          "UNRESOLVED_TEST_TARGETS": 2,
+          "SYNTHETIC_TESTS": 3,
+          "INTERNAL_REVIEW_OF": 1,
+          "UNVERIFIED_ANALOGY_ATTACKS": 1,
+          "ATTACK_CASE_TARGETS": 3
+        }
+      },
+      {
+        "id": "P1S01-U08",
+        "name": "Non-Disposability Floor",
+        "total": 9,
+        "types": {
+          "UNRESOLVED_TEST_TARGETS": 2,
+          "SYNTHETIC_TESTS": 4,
+          "ATTACK_CASE_TARGETS": 3
+        }
+      },
+      {
+        "id": "P1S04-U01",
+        "name": "Preference Sovereignty & Reflective Consent Integrity v0.1",
+        "total": 8,
+        "types": {
+          "SYNTHETIC_TESTS": 1,
+          "UNRESOLVED_TEST_TARGETS": 2,
+          "INTERNAL_IMPLEMENTATION_TARGETS": 1,
+          "INTERNAL_REVIEW_OF": 2,
+          "ATTACK_CASE_TARGETS": 2
+        }
+      },
+      {
+        "id": "P1S02-U02",
+        "name": "Epistemic Non-Closure & Branch Preservation v0.2",
+        "total": 7,
+        "types": {
+          "UNRESOLVED_TEST_TARGETS": 3,
+          "INTERNAL_REVIEW_OF": 3,
+          "PROCESS_RECURRENCE_TARGETS": 1
+        }
+      }
+    ]
+  },
+  "disposition": {
+    "raw_degree_as_confidence": "KILL",
+    "typed_edge_preservation": "KEEP",
+    "synthetic_as_real_world_support": "KILL",
+    "external_prior_art_as_direct_validation": "KILL",
+    "confidence_aggregation": "HOLD_UNTIL_POSITIVE_EVIDENCE_SEMANTICS_AND_INDEPENDENCE_RULES_EXIST"
+  }
+}
