@@ -5,7 +5,7 @@
   "path_snapshot_tree_sha": "7f4f97ae1ce3403f7150316b9dc863b26d2edb98",
   "status": "ACTIVE_FIVE_PART_PHASE_1B_QUEUE",
   "purpose": "Five-part semantic review queue synchronized to the current path snapshot. Path inclusion is not semantic promotion.",
-  "total_entries": 1041,
+  "total_entries": 1044,
   "batches": {
     "PART_1": {
       "count": 268,
@@ -520,7 +520,7 @@
       ]
     },
     "PART_3": {
-      "count": 270,
+      "count": 273,
       "paths": [
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md",
         "audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md",
@@ -568,6 +568,8 @@
         "audits/PART2_S04_EVIDENCE_LAUNDERING_GRAPH_CONSUMER_GATE_2026-09-22_KO.md",
         "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_EN.md",
         "audits/PART2_S05_GRAPH_CONSUMER_ENFORCEMENT_SCAN_2026-09-22_KO.md",
+        "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_EN.md",
+        "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_EN.md",
         "audits/REPOSITORY_CLASSIFICATION_AUDIT_2026-09-21_KO.md",
         "audits/RESOURCE_CONSTITUTION_RESIDUAL_COVERAGE_AUDIT_2026-09-22_EN.md",
@@ -773,6 +775,7 @@
         "state/PART2_EXPERIMENT_RELATION_OVERLAY_v0_1.json",
         "state/PART2_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_v0_1.json",
         "state/PART2_S05_GRAPH_CONSUMER_SCAN_v0_1.json",
+        "state/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_v0_1.json",
         "state/PATH_ALIAS_REGISTRY_v0_1.json",
         "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json",
         "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
@@ -2187,8 +2190,8 @@
       "repository_semantic_completeness": false
     }
   },
-  "path_snapshot_commit_sha": "bfb37ce565a370e42f5a9aeac091dfb8fc043106",
-  "path_snapshot_note": "1041-path commit-anchored queue after PART 2 S05 consumer scan; exact tree SHA refresh remains pending.",
+  "path_snapshot_commit_sha": "c3c38d990126584d1a0d02e12a7823e4fd566a91",
+  "path_snapshot_note": "1044-path commit-anchored queue after PART 2 S06 lineage audit; exact tree SHA refresh remains pending.",
   "s08_graph_attack_audit": {
     "status": "COMPLETE",
     "date": "2026-09-22",
@@ -2509,7 +2512,7 @@
     },
     "next": "PART_2_S01_EVIDENCE_LIFECYCLE_CENSUS"
   },
-  "next_batch": "PART_2_S06_EVIDENCE_PROVENANCE_LINEAGE_INDEPENDENCE_AUDIT",
+  "next_batch": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL",
   "s04_evidence_laundering_graph_consumer_gate": {
     "status": "SEMANTIC_CONTRACT_COMPLETE__EXECUTABLE_VALIDATOR_PRESENT__REPOSITORY_WIDE_ENFORCEMENT_HOLD",
     "date": "2026-09-22",
@@ -2540,5 +2543,22 @@
     "pytest_ci_execution": "UNRESOLVED",
     "indirect_dynamic_consumer_absence": "UNRESOLVED",
     "next": "PART_2_S06_EVIDENCE_PROVENANCE_LINEAGE_INDEPENDENCE_AUDIT"
+  },
+  "s06_evidence_provenance_lineage_audit": {
+    "status": "COMPLETE__EXTERNAL_REPLICATION_FRONTIER_OPEN",
+    "date": "2026-09-22",
+    "state": "state/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_v0_1.json",
+    "audit_ko": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md",
+    "audit_en": "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_EN.md",
+    "evidence_nodes": 59,
+    "typed_evidence_edges": 188,
+    "project_internal_evidence_nodes": 58,
+    "project_internal_typed_edges": 183,
+    "external_prior_art_map_nodes": 1,
+    "external_prior_art_map_edges": 5,
+    "independent_external_replication_nodes": 0,
+    "independent_external_replication_lineages": 0,
+    "positive_support_edges": 0,
+    "next": "PART_2_S07_EXTERNAL_VALIDATION_FRONTIER_AND_MINIMUM_REPLICATION_PROTOCOL"
   }
 }
