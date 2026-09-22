@@ -199,3 +199,88 @@ def test_general_promotion_requires_provenance_coupled_external_and_cross_enviro
     count, _ = validate_ledger(ledger)
     assert count == len(ledger["records"])
     assert promotion_candidates(ledger)[-1]["id"] == "valid-promotion-shape"
+
+
+
+GRAPH_PATH = ROOT / "state" / "RESEARCH_RELATION_GRAPH_v0_3.json"
+GRAPH_GATE_PATH = ROOT / "state" / "EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json"
+
+
+def _graph_and_gate():
+    return (
+        json.loads(GRAPH_PATH.read_text(encoding="utf-8")),
+        json.loads(GRAPH_GATE_PATH.read_text(encoding="utf-8")),
+    )
+
+
+def test_current_typed_evidence_graph_gate_validates_fail_closed():
+    from engine.evaluation_ledger import validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    summary = validate_evidence_graph_gate(graph, gate)
+    assert summary["evidence_nodes"] == 59
+    assert summary["typed_evidence_edges"] == 188
+    assert summary["positive_support_edges"] == 0
+    assert summary["raw_degree_as_confidence"] == "PROHIBITED"
+
+
+def test_high_raw_degree_does_not_become_support_or_confidence():
+    from engine.evaluation_ledger import summarize_evidence_target
+    graph, gate = _graph_and_gate()
+    summary = summarize_evidence_target(graph, gate, "P1S01-U04")
+    assert summary["raw_incoming_typed_edges"] == 19
+    assert summary["positive_support_edges"] == 0
+    assert summary["confidence"] is None
+
+
+def test_negative_unresolved_review_attack_and_analogy_edges_never_count_positive():
+    from engine.evaluation_ledger import summarize_evidence_target
+    graph, gate = _graph_and_gate()
+    for target_id in ("P1S04-U06", "P1S01-U11", "P1S01-U13"):
+        summary = summarize_evidence_target(graph, gate, target_id)
+        assert summary["positive_support_edges"] == 0
+        assert (
+            summary["non_positive_informative_edges"]
+            + summary["prohibited_positive_aggregation_edges"]
+            == summary["raw_incoming_typed_edges"]
+        )
+
+
+def test_raw_graph_confidence_api_is_explicitly_forbidden():
+    from engine.evaluation_ledger import EvidenceGraphGateError, raw_graph_confidence
+    graph, gate = _graph_and_gate()
+    with pytest.raises(EvidenceGraphGateError, match="raw graph degree cannot be converted to confidence"):
+        raw_graph_confidence(graph, gate, "P1S01-U04")
+
+
+def test_unknown_evidence_edge_type_fails_closed():
+    from engine.evaluation_ledger import EvidenceGraphGateError, validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    mutated = deepcopy(graph)
+    evidence_id = next(node["id"] for node in mutated["nodes"] if node.get("type") == "EVIDENCE_UNIT")
+    mutated["edges"].append({"from": evidence_id, "to": "P1S01-U04", "type": "MYSTERY_SUPPORT"})
+    with pytest.raises(EvidenceGraphGateError, match="unclassified edge types"):
+        validate_evidence_graph_gate(mutated, gate)
+
+
+def test_gate_categories_must_be_disjoint():
+    from engine.evaluation_ledger import EvidenceGraphGateError, validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    mutated = deepcopy(gate)
+    mutated["positive_support_edge_types"] = ["SYNTHETIC_TESTS"]
+    with pytest.raises(EvidenceGraphGateError, match="overlap gate categories"):
+        validate_evidence_graph_gate(graph, mutated)
+
+
+def test_future_positive_support_type_requires_metadata_policy():
+    from engine.evaluation_ledger import EvidenceGraphGateError, validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    mutated_gate = deepcopy(gate)
+    mutated_graph = deepcopy(graph)
+    mutated_gate["positive_support_edge_types"] = ["EMPIRICAL_SUPPORTS"]
+    mutated_gate["positive_support_requirements"]["required_edge_fields"] = []
+    evidence_id = next(node["id"] for node in mutated_graph["nodes"] if node.get("type") == "EVIDENCE_UNIT")
+    mutated_graph["edges"].append({"from": evidence_id, "to": "P1S01-U04", "type": "EMPIRICAL_SUPPORTS"})
+    mutated_gate["current_graph_observation"]["typed_evidence_edges"] += 1
+    mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 1
+    with pytest.raises(EvidenceGraphGateError, match="require explicit edge metadata"):
+        validate_evidence_graph_gate(mutated_graph, mutated_gate)

@@ -46,6 +46,10 @@ class LedgerValidationError(CodedInvariantError):
     default_code = "evaluation_ledger.validation_error"
 
 
+class EvidenceGraphGateError(CodedInvariantError):
+    default_code = "evaluation_ledger.evidence_graph_gate_error"
+
+
 def _require(
     condition: bool,
     message: str,
@@ -66,6 +70,250 @@ def _nonempty_list(value: Any) -> bool:
 
 def _unique_nonempty_list(value: Any) -> bool:
     return _nonempty_list(value) and len(value) == len(set(value))
+
+
+
+
+GRAPH_GATE_LIST_FIELDS = (
+    "positive_support_edge_types",
+    "non_positive_but_informative_edge_types",
+    "prohibited_positive_aggregation_edge_types",
+)
+
+
+def _gate_require(
+    condition: bool,
+    message: str,
+    *,
+    code: str,
+    context: Mapping[str, Any] | None = None,
+) -> None:
+    if not condition:
+        raise EvidenceGraphGateError(message, code=code, context=context)
+
+
+def _meaningful_gate_value(value: Any) -> bool:
+    if isinstance(value, str):
+        return bool(value.strip())
+    if isinstance(value, (list, tuple, set, dict)):
+        return bool(value)
+    return value is not None
+
+
+def validate_evidence_graph_gate(
+    graph: Mapping[str, Any],
+    gate: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """Fail closed before typed evidence edges are aggregated downstream."""
+
+    categories: Dict[str, set[str]] = {}
+    for field in GRAPH_GATE_LIST_FIELDS:
+        values = gate.get(field)
+        _gate_require(
+            _unique_nonempty_list(values) or values == [],
+            f"{field} must be a unique list of non-empty strings",
+            code="evaluation_ledger.graph_gate_type_list_invalid",
+            context={"field": field},
+        )
+        categories[field] = set(values)
+
+    category_names = list(categories)
+    for i, left in enumerate(category_names):
+        for right in category_names[i + 1 :]:
+            overlap = sorted(categories[left] & categories[right])
+            _gate_require(
+                not overlap,
+                f"evidence edge types overlap gate categories: {overlap}",
+                code="evaluation_ledger.graph_gate_category_overlap",
+                context={"left": left, "right": right, "overlap": overlap},
+            )
+
+    nodes = graph.get("nodes")
+    edges = graph.get("edges")
+    _gate_require(
+        isinstance(nodes, list) and isinstance(edges, list),
+        "graph must contain node and edge lists",
+        code="evaluation_ledger.graph_shape_invalid",
+    )
+
+    evidence_node_ids = {
+        node.get("id")
+        for node in nodes
+        if isinstance(node, dict)
+        and node.get("type") == "EVIDENCE_UNIT"
+        and _nonempty_string(node.get("id"))
+    }
+    _gate_require(
+        bool(evidence_node_ids),
+        "graph contains no EVIDENCE_UNIT nodes",
+        code="evaluation_ledger.graph_evidence_nodes_missing",
+    )
+
+    allowed_types = set().union(*categories.values())
+    evidence_edges = [
+        edge
+        for edge in edges
+        if isinstance(edge, dict) and edge.get("from") in evidence_node_ids
+    ]
+    unknown_types = sorted(
+        {
+            edge.get("type")
+            for edge in evidence_edges
+            if not _nonempty_string(edge.get("type"))
+            or edge.get("type") not in allowed_types
+        },
+        key=lambda value: str(value),
+    )
+    _gate_require(
+        not unknown_types,
+        f"evidence edges contain unclassified edge types: {unknown_types}",
+        code="evaluation_ledger.graph_gate_unknown_edge_type",
+        context={"unknown_types": unknown_types},
+    )
+
+    positive_types = categories["positive_support_edge_types"]
+    positive_edges = [edge for edge in evidence_edges if edge.get("type") in positive_types]
+
+    requirements = gate.get("positive_support_requirements", {})
+    _gate_require(
+        isinstance(requirements, dict),
+        "positive_support_requirements must be an object",
+        code="evaluation_ledger.graph_gate_positive_requirements_invalid",
+    )
+    required_fields = requirements.get("required_edge_fields", [])
+    _gate_require(
+        _unique_nonempty_list(required_fields) or required_fields == [],
+        "positive support required_edge_fields must be a unique string list",
+        code="evaluation_ledger.graph_gate_positive_fields_invalid",
+    )
+    if positive_types:
+        _gate_require(
+            bool(required_fields),
+            "positive support types require explicit edge metadata requirements",
+            code="evaluation_ledger.graph_gate_positive_policy_missing",
+        )
+        for edge in positive_edges:
+            missing = [
+                field
+                for field in required_fields
+                if not _meaningful_gate_value(edge.get(field))
+            ]
+            _gate_require(
+                not missing,
+                f"positive-support edge lacks required metadata: {missing}",
+                code="evaluation_ledger.graph_positive_edge_metadata_missing",
+                context={
+                    "from": edge.get("from"),
+                    "to": edge.get("to"),
+                    "type": edge.get("type"),
+                    "missing": missing,
+                },
+            )
+
+    observation = gate.get("current_graph_observation", {})
+    if isinstance(observation, dict):
+        checks = (
+            ("evidence_nodes", len(evidence_node_ids), "graph_gate_node_count_stale"),
+            ("typed_evidence_edges", len(evidence_edges), "graph_gate_edge_count_stale"),
+            ("explicitly_positive_support_edges", len(positive_edges), "graph_gate_positive_count_stale"),
+        )
+        for field, actual, suffix in checks:
+            declared = observation.get(field)
+            if declared is not None:
+                _gate_require(
+                    declared == actual,
+                    f"gate {field} count is stale",
+                    code=f"evaluation_ledger.{suffix}",
+                    context={"declared": declared, "actual": actual},
+                )
+
+    edge_type_counts: Dict[str, int] = {}
+    for edge in evidence_edges:
+        edge_type = str(edge["type"])
+        edge_type_counts[edge_type] = edge_type_counts.get(edge_type, 0) + 1
+
+    return {
+        "evidence_nodes": len(evidence_node_ids),
+        "typed_evidence_edges": len(evidence_edges),
+        "positive_support_edges": len(positive_edges),
+        "edge_type_counts": dict(sorted(edge_type_counts.items())),
+        "raw_degree_as_confidence": "PROHIBITED",
+        "confidence_aggregation": (
+            "AVAILABLE_ONLY_THROUGH_EXPLICIT_POSITIVE_SUPPORT_POLICY"
+            if positive_types
+            else "HOLD_NO_POSITIVE_SUPPORT_EDGE_TYPES_DEFINED"
+        ),
+    }
+
+
+def summarize_evidence_target(
+    graph: Mapping[str, Any],
+    gate: Mapping[str, Any],
+    target_id: str,
+) -> Dict[str, Any]:
+    """Preserve typed counts without converting degree into support/confidence."""
+
+    validate_evidence_graph_gate(graph, gate)
+    _gate_require(
+        _nonempty_string(target_id),
+        "target_id must be a non-empty string",
+        code="evaluation_ledger.graph_target_id_invalid",
+    )
+    evidence_node_ids = {
+        node.get("id")
+        for node in graph["nodes"]
+        if isinstance(node, dict) and node.get("type") == "EVIDENCE_UNIT"
+    }
+    incoming = [
+        edge
+        for edge in graph["edges"]
+        if isinstance(edge, dict)
+        and edge.get("from") in evidence_node_ids
+        and edge.get("to") == target_id
+    ]
+    by_type: Dict[str, int] = {}
+    for edge in incoming:
+        edge_type = str(edge["type"])
+        by_type[edge_type] = by_type.get(edge_type, 0) + 1
+
+    positive_types = set(gate["positive_support_edge_types"])
+    informative_types = set(gate["non_positive_but_informative_edge_types"])
+    prohibited_types = set(gate["prohibited_positive_aggregation_edge_types"])
+    return {
+        "target_id": target_id,
+        "raw_incoming_typed_edges": len(incoming),
+        "positive_support_edges": sum(1 for edge in incoming if edge.get("type") in positive_types),
+        "non_positive_informative_edges": sum(1 for edge in incoming if edge.get("type") in informative_types),
+        "prohibited_positive_aggregation_edges": sum(1 for edge in incoming if edge.get("type") in prohibited_types),
+        "edge_type_counts": dict(sorted(by_type.items())),
+        "confidence": None,
+        "confidence_status": "RAW_DEGREE_NOT_A_CONFIDENCE_METRIC",
+    }
+
+
+def raw_graph_confidence(
+    graph: Mapping[str, Any],
+    gate: Mapping[str, Any],
+    target_id: str,
+) -> float:
+    validate_evidence_graph_gate(graph, gate)
+    raise EvidenceGraphGateError(
+        f"raw graph degree cannot be converted to confidence for target {target_id}",
+        code="evaluation_ledger.raw_graph_confidence_prohibited",
+        context={"target_id": target_id},
+    )
+
+
+def load_evidence_graph_with_gate(
+    graph_path: str | Path,
+    gate_path: str | Path,
+) -> Tuple[Dict[str, Any], Dict[str, Any], Dict[str, Any]]:
+    with Path(graph_path).open("r", encoding="utf-8") as fh:
+        graph = json.load(fh)
+    with Path(gate_path).open("r", encoding="utf-8") as fh:
+        gate = json.load(fh)
+    summary = validate_evidence_graph_gate(graph, gate)
+    return graph, gate, summary
 
 
 def validate_record(record: Mapping[str, Any]) -> None:
@@ -329,21 +577,23 @@ def main() -> None:
         nargs="?",
         default="governance/EVALUATION_LEDGER_2026-09-13.json",
     )
+    parser.add_argument("--graph", default=None)
+    parser.add_argument("--evidence-gate", default=None)
     args = parser.parse_args()
     ledger = load_ledger(args.path)
     count, _ = validate_ledger(ledger)
-    print(
-        json.dumps(
-            {
-                "valid": True,
-                "records": count,
-                "promotion_candidates": len(promotion_candidates(ledger)),
-                "unresolved_survivors": [r["id"] for r in unresolved_survivors(ledger)],
-            },
-            indent=2,
-            sort_keys=True,
-        )
-    )
+    payload: Dict[str, Any] = {
+        "valid": True,
+        "records": count,
+        "promotion_candidates": len(promotion_candidates(ledger)),
+        "unresolved_survivors": [r["id"] for r in unresolved_survivors(ledger)],
+    }
+    if bool(args.graph) != bool(args.evidence_gate):
+        parser.error("--graph and --evidence-gate must be supplied together")
+    if args.graph and args.evidence_gate:
+        _, _, graph_summary = load_evidence_graph_with_gate(args.graph, args.evidence_gate)
+        payload["evidence_graph_gate"] = graph_summary
+    print(json.dumps(payload, indent=2, sort_keys=True))
 
 
 if __name__ == "__main__":

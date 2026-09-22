@@ -58,6 +58,12 @@ jobs:
           edge_cases/EDGE_CASE_DATABASE*.json
       - name: Validate base evidence promotion ledger
         run: python engine/evaluation_ledger.py governance/EVALUATION_LEDGER_2026-09-13.json
+      - name: Validate typed evidence graph consumer gate
+        run: >-
+          python engine/evaluation_ledger.py
+          governance/EVALUATION_LEDGER_2026-09-13.json
+          --graph state/RESEARCH_RELATION_GRAPH_v0_3.json
+          --evidence-gate state/EVIDENCE_EDGE_SEMANTIC_GATE_v0_1.json
       - name: Validate additive evidence-ledger chain
         run: >-
           python engine/evaluation_ledger_chain.py

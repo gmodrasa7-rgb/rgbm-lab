@@ -1,7 +1,7 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "effective_date": "2026-09-22",
-  "status": "ACTIVE_GRAPH_CONSUMER_SEMANTIC_GATE",
+  "status": "ACTIVE_FAIL_CLOSED_GRAPH_CONSUMER_SEMANTIC_GATE",
   "graph": "state/RESEARCH_RELATION_GRAPH_v0_3.json",
   "purpose": "Prevent evidence laundering when downstream consumers summarize or score typed evidence edges.",
   "positive_support_edge_types": [],
@@ -200,5 +200,26 @@
     "synthetic_as_real_world_support": "KILL",
     "external_prior_art_as_direct_validation": "KILL",
     "confidence_aggregation": "HOLD_UNTIL_POSITIVE_EVIDENCE_SEMANTICS_AND_INDEPENDENCE_RULES_EXIST"
+  },
+  "enforcement": {
+    "canonical_consumer_module": "engine/evaluation_ledger.py",
+    "validator": "validate_evidence_graph_gate",
+    "target_summary_api": "summarize_evidence_target",
+    "raw_confidence_api": "raw_graph_confidence",
+    "regression_tests": "tests/test_evaluation_ledger.py",
+    "ci_workflow": ".github/workflows/research-ci.yml",
+    "failure_policy": "FAIL_CLOSED_ON_UNKNOWN_OR_OVERLAPPING_EVIDENCE_EDGE_TYPE"
+  },
+  "positive_support_requirements": {
+    "required_edge_fields": [
+      "source_class",
+      "population_or_domain",
+      "provenance",
+      "lineage_id",
+      "falsification_boundary"
+    ],
+    "independence_rule": "Repeated edges sharing lineage_id are not independent confirmations. Any independence count must operate on distinct validated lineages, not edge count.",
+    "external_validity_rule": "Synthetic or prior-art relations require a separate typed evidence transition before they can become real-world empirical support.",
+    "current_positive_support_policy_status": "INACTIVE_BECAUSE_POSITIVE_SUPPORT_EDGE_TYPES_IS_EMPTY"
   }
 }
