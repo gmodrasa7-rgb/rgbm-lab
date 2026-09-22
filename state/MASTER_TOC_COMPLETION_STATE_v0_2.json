@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "2cca9e167b41f47c2bb9367de493a95294eb0239",
-    "path_snapshot_commit_sha": "2cca9e167b41f47c2bb9367de493a95294eb0239",
-    "blobs": 1023,
+    "path_snapshot_tree_sha": "0f282beddbd16cf31946c719569a395deeeac6ae",
+    "path_snapshot_commit_sha": "0e05cfc95e8821a1163ad267aad32299c9e775a6",
+    "blobs": 1026,
     "shard_counts": {
       "1": 268,
       "2": 234,
-      "3": 252,
+      "3": 255,
       "4": 117,
       "5": 152
     },
-    "note": "PART 1 closure retained; PART 2 S01 structural evidence-lifecycle census added and synchronized.",
-    "observed_current_blob_paths": 1023,
+    "note": "Observed main snapshot after PART 2 S02 artifacts and shard links; this state-file update itself does not change the path set.",
+    "observed_current_blob_paths": 1026,
     "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1023 blobs after PART 2 S01."
+    "observation_note": "Observed main path set synchronized at 1026 blobs before this state-file content update; path set remains unchanged by updating this existing file."
   },
   "five_part_status": {
     "PART_1": {
@@ -48,7 +48,7 @@
         "reviews",
         "references"
       ],
-      "status": "S01_STRUCTURAL_EVIDENCE_LIFECYCLE_CENSUS_COMPLETE__S02_SEMANTIC_REVIEW_IN_PROGRESS"
+      "status": "S02_EXPERIMENT_SEMANTIC_EVIDENCE_CLASSIFICATION_COMPLETE__S03_RELATION_MAPPING_IN_PROGRESS"
     },
     "PART_3": {
       "scope": [
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "CURRENT_1023_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_S01_STRUCTURAL_EVIDENCE_CENSUS_COMPLETE",
-  "next_gate": "Run PART 2 S02 semantic evidence-state review across all registered experiment lineages: design vs executed synthetic vs empirical/external vs negative/KILL vs unresolved; then classify review/reference independence.",
+  "completion_claim": "OBSERVED_1026_PATH_SET_SYNCHRONIZED__PART1_FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE__PART2_S02_EXPERIMENT_EVIDENCE_CLASSIFIED",
+  "next_gate": "Run PART 2 S03: map experiment/review/reference/edge-case semantic units to target claims and GAPs, then add relation-graph evidence edges typed as SYNTHETIC, INTERNAL_REVIEW, EXTERNAL_PRIOR_ART, NEGATIVE, or UNRESOLVED.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -544,20 +544,22 @@
       }
     },
     "PART_2": {
-      "status": "S01_STRUCTURAL_EVIDENCE_LIFECYCLE_CENSUS_COMPLETE__S02_SEMANTIC_REVIEW_IN_PROGRESS",
+      "status": "S02_EXPERIMENT_SEMANTIC_EVIDENCE_CLASSIFICATION_COMPLETE__S03_RELATION_MAPPING_IN_PROGRESS",
       "scope_paths": 234,
-      "machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
-      "audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
-      "audit_en": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_EN.md",
-      "evidence_non_equivalences": [
-        "PROGRAM_EXISTS != EXECUTED",
-        "CODE_EXISTS != EXECUTED",
-        "RESULT_NAMED_ARTIFACT_EXISTS != VERIFIED_RUN",
-        "SYNTHETIC_RESULT != REAL_WORLD_EMPIRICAL_EVIDENCE",
-        "REVIEW_EXISTS != INDEPENDENT_REPLICATION",
-        "REFERENCE_EXISTS != SUPPORT_FOR_PROJECT_CLAIM"
+      "s01_machine_state": "state/PART2_EVIDENCE_LIFECYCLE_CENSUS_v0_1.json",
+      "s01_audit_ko": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md",
+      "s01_audit_en": "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_EN.md",
+      "s02_machine_state": "state/PART2_EXPERIMENT_EVIDENCE_STATE_v0_1.json",
+      "s02_audit_ko": "audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_KO.md",
+      "s02_audit_en": "audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_EN.md",
+      "independent_real_world_core_validation": "NONE_PROMOTED_IN_S02",
+      "preservation_rules": [
+        "NEGATIVE_RESULTS_PRESERVED",
+        "KILL_RESULTS_PRESERVED",
+        "INTERNAL_REVIEW_NOT_REPLICATION",
+        "SYNTHETIC_NOT_EMPIRICAL"
       ],
-      "next_gate": "S02 semantic execution/evidence classification"
+      "next_gate": "S03 claim/GAP relation mapping with typed evidence edges"
     }
   },
   "operational_guard": {
