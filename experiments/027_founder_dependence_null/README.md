@@ -40,6 +40,16 @@ No claim of founder indispensability is permitted without repeated identity-blin
 Current verdict: **founder value plausible; founder indispensability unproven.**
 
 
+## 2026-09-23 research-node profile and marginal-value test
+
+- Profile KO: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_KO.md`
+- Profile EN: `governance/FOUNDER_RESEARCH_NODE_PROFILE_v0_1_EN.md`
+- E027-B KO: `FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_KO.md`
+- E027-B EN: `FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_EN.md`
+- Machine state: `state/FOUNDER_RESEARCH_NODE_PROFILE_v0_1.json`
+
+The profile's strongest current hypothesis is that the founder/user functions as a live adversarial boundary and invariance auditor. This remains an internal repeated signal, not an indispensability claim. E027-B is designed to compare archive+AI, live founder intervention, independent human review, and identity-blind founder outputs.
+
 ## 2026-09-18 implementation
 
 - `build_identity_free_pack.py` exports only a scientific whitelist.
