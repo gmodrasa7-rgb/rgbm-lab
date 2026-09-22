@@ -8,10 +8,16 @@
       "runtime",
       "tools"
     ],
-    "python_files_directly_scanned": 30,
     "ci_spec_inspected": ".github/workflows/research-ci.yml",
     "github_code_search_indexed": false,
-    "code_search_zero_results_used_as_completeness_evidence": false
+    "code_search_zero_results_used_as_completeness_evidence": false,
+    "production_python_files_directly_scanned": 30,
+    "test_python_files_scanned": 42,
+    "workflow_yaml_files_scanned": 2,
+    "runtime_json_config_state_entry_files_scanned": 3,
+    "known_executable_test_config_surfaces_scanned": 77,
+    "direct_reference_scan_result": "ONLY_CANONICAL_CONSUMER__REGRESSION_TESTS__DORMANT_MANUAL_WORKFLOW",
+    "scan_limitation": "Static path/name/content scan does not prove absence of indirect or dynamic consumers using generic loaders or different identifiers."
   },
   "observations": {
     "bypass_graph_consumers_found": 0,
@@ -35,7 +41,7 @@
   },
   "epistemic_status": {
     "implementation_exists": "TRUE_SUPPORTED",
-    "static_consumer_scan": "TRUE_SUPPORTED",
+    "static_consumer_scan": "TRUE_SUPPORTED_WITH_STATIC_SCAN_BOUNDARY",
     "graph_gate_consistency": "TRUE_SUPPORTED",
     "pytest_execution_success": "UNRESOLVED",
     "arbitrary_external_consumer_enforcement": "OUTSIDE_MODEL_SUPPORT"
