@@ -250,3 +250,13 @@ def test_shared_dependency_aliasing_disclosed_lineage_blocks_positive_support():
     ]
     with pytest.raises(ExternalReplicationPacketError, match="shared dependency directly aliases"):
         validate_packet(packet)
+
+
+def test_known_gap_semantic_shared_dependency_can_still_pass_structural_eligibility():
+    """Descriptive regression for S09A; this encodes a known gap, not desired policy."""
+    packet = _reviewed_replication()
+    packet["independence"]["shared_dependencies"] = [
+        "COMMON_EVALUATOR_SERVICE_USED_BY_EXECUTOR_AND_REVIEWER"
+    ]
+    result = validate_packet(packet)
+    assert result["positive_edge_structurally_eligible"] is True
