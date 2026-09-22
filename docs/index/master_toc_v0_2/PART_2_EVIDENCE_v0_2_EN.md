@@ -29,6 +29,18 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 4. Which axes are thin, stub-only, or missing substantive content?
 5. Which duplicates, misplaced artifacts, or stale pointers can later be quarantined without losing provenance?
 
+## S02 Current Progress — 2026-09-22
+
+**39 EXPERIMENT LINEAGES SEMANTICALLY CLASSIFIED / EXTERNAL VALIDATION OPEN**
+
+- Machine state: `state/PART2_EXPERIMENT_EVIDENCE_STATE_v0_1.json`
+- Audit Original 2: `audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_EN.md`
+- Negative/KILL outcomes are preserved as first-class evidence.
+- Synthetic results, internal review, external prior art, and independent replication are kept distinct.
+- No experiment in this scope is promoted to independent real-world validation of the Project Intersection core.
+- Next gate: S03 claim/GAP linkage and typed relation-graph evidence edges.
+
+
 ## Full path index
 [R] `edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json`
 [R] `edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json`
