@@ -215,7 +215,8 @@
     "ci_workflow": ".github/workflows/research-ci.yml",
     "failure_policy": "FAIL_CLOSED_ON_UNKNOWN_OR_OVERLAPPING_EVIDENCE_EDGE_TYPE",
     "s06_positive_source_binding": "Any future positive-support edge is accepted only when its source evidence node is marked independent_external_replication=true and project_claim_direct_validation=true, and edge.lineage_id exactly matches source_node.source_lineage_group.",
-    "s06_independent_confirmation_summary": "summarize_evidence_target exposes distinct lineage count as independent_confirmation_count."
+    "s06_independent_confirmation_summary": "summarize_evidence_target exposes distinct lineage count as independent_confirmation_count.",
+    "s08_packet_binding": "Canonical positive-support consumption calls engine/positive_support_packet_binding.py and fails closed when replication packet provenance is absent, mismatched, or not present in the validated registry."
   },
   "positive_support_requirements": {
     "required_edge_fields": [
@@ -227,7 +228,8 @@
       "support_scope",
       "replication_protocol_ref",
       "executor_or_owner",
-      "independent_external_replication"
+      "independent_external_replication",
+      "replication_packet_ref"
     ],
     "independence_rule": "Repeated edges sharing lineage_id are not independent confirmations. Any independence count must operate on distinct validated lineages, not edge count.",
     "external_validity_rule": "Synthetic or prior-art relations require a separate typed evidence transition before they can become real-world empirical support.",
@@ -241,7 +243,8 @@
     "independent_confirmation_count_rule": "Count distinct validated lineage_id values, never positive edge count.",
     "replication_packet_requirement": "Any future positive-support source must reference a structurally valid project-intersection-replication-packet/v1 and pass separate S06/S07 review.",
     "reproduction_exclusion": "EXTERNAL_REPRODUCTION is never positive-support eligible.",
-    "implementation_independence_rule": "Independent synthetic/empirical replication requires implementation_independence=YES; different executor identity alone is insufficient."
+    "implementation_independence_rule": "Independent synthetic/empirical replication requires implementation_independence=YES; different executor identity alone is insufficient.",
+    "packet_binding_rule": "Any positive-support source and edge MUST share the same non-empty replication_packet_ref, and that ref MUST be present in the separately validated packet registry supplied to the canonical consumer."
   },
   "enforcement_status": {
     "semantic_contract_defined": true,
@@ -257,7 +260,9 @@
     "reason": "S06 lineage-bound positive-source checks and lineage-based confirmation summaries are stored; S07 positive-support metadata protocol is also defined. No executed pytest/CI PASS is observed here, so repository-wide runtime enforcement remains HOLD.",
     "s06_lineage_binding_implemented": true,
     "s06_regression_tests_present": true,
-    "s06_execution_observed": false
+    "s06_execution_observed": false,
+    "s08_packet_binding_implemented": true,
+    "s08_packet_binding_execution_observed": false
   },
   "independence_policy": {
     "status": "ACTIVE_SEMANTIC_POLICY",
