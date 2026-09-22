@@ -13,7 +13,7 @@ PART 2 S04의 evidence semantic gate를 저장소 내부 실행코드가 우회�
 
 이 private 저장소는 GitHub code-search index가 비활성화되어 있다. 따라서 코드검색 0건을 완전검색의 증거로 사용하지 않았다.
 
-대신 현재 `engine/`, `runtime/`, `tools/` 아래 Python 실행파일 **30개 전부**를 직접 읽고 다음을 검사했다.
+대신 현재 `engine/`, `runtime/`, `tools/` 아래 production Python 실행파일 **30개 전부**를 직접 읽었다. 이어서 `tests/`의 Python **42개**, `.github/workflows/`의 YAML **2개**, `runtime/`의 JSON config/state-entry **3개**까지 별도 정적 스캔하여 총 **77개 executable/test/config surface**를 확인했다.
 
 - relation graph / evidence gate 직접 참조
 - JSON state loading
@@ -21,7 +21,7 @@ PART 2 S04의 evidence semantic gate를 저장소 내부 실행코드가 우회�
 - evidence aggregation
 - graph consumer 가능 경로
 
-또한 `.github/workflows/research-ci.yml`의 실행 명세를 확인했다.
+특히 `.github/workflows/research-ci.yml`의 실행 명세와 `tests/test_evaluation_ledger.py`의 graph-gate 회귀 테스트를 확인했다. 직접 graph/gate consumer 참조는 정본 `engine/evaluation_ledger.py`, 해당 테스트, dormant/manual workflow에서만 발견됐다.
 
 ## 결과
 
@@ -70,7 +70,7 @@ PART 2 S04의 evidence semantic gate를 저장소 내부 실행코드가 우회�
 
 ## 가장 강한 반례
 
-정적 코드스캔은 실행검증이 아니다.
+정적 코드스캔은 실행검증이 아니며, 키워드·경로를 쓰지 않는 동적/간접 로더까지 부재한다고 증명하지 않는다.
 
 남는 실패가능성:
 - Python import/typing/CLI 통합 오류
@@ -83,7 +83,7 @@ PART 2 S04의 evidence semantic gate를 저장소 내부 실행코드가 우회�
 ## 인식론적 상태
 
 - 구현 존재: **TRUE_SUPPORTED**
-- 30개 실행파일 정적 consumer scan: **TRUE_SUPPORTED**
+- 30개 production Python + 42개 test Python + 2개 workflow + 3개 runtime JSON = 77개 known executable/test/config surface 정적 scan: **TRUE_SUPPORTED**
 - 현재 graph/gate 59/188/0 정합성: **TRUE_SUPPORTED**
 - pytest/CI 실제 실행 성공: **UNRESOLVED**
 - 임의의 외부 consumer 강제: **OUTSIDE_MODEL_SUPPORT**
