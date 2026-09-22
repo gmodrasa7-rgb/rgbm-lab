@@ -43,6 +43,7 @@
 - `DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md` — 포식형 초지능의 후속지능 억제·순위역전 자기보험·단일지배계 자기봉쇄 가설군
 - `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_KO.md`
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
+- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md` — **S11 CURRENT / KEEP**. 단순 다양성·개체수 대신 quality×independence×recoverability 중심의 실효 독립 탐색·교정 하위축. 공식은 scaffold이며 외부검증 전
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
 - `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S10 HISTORICAL / absorbed mixed provenance**. 독립 활성 이론 잔여 없음. generic coexistence→Conditional Coexistence, structured disagreement→Cross-Reasoning, 연구연속성·장기관계 벡터→Survival-Infrastructure Protocol, physical extension→전용 protocol로 흡수. legacy CVI scalar 가중치는 검증 metric으로 폐기
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md` — S05 KEEP: E017 유래 재발방지 모델링 실패패턴; 공존원칙 자체가 아님
@@ -87,7 +88,7 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 
 대표:
 - `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **S09C1: MOVED / compatibility pointer** → `../docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`가 현재 KEEP_AS_METHOD 본문
-- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md` — recovered lineage지만 S04 기준 active KEEP 하위축; 단순 다양성이 아닌 실효 독립탐색역량
+- `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md` — **S11 recovered compatibility pointer**. 현재 활성 본문은 `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md`; 복구 원본문은 `archive/recovered/`에 보존
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md`
 - `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — S05 HISTORICAL: LR/PR·전환·anti-cartel·Coexistence Basin의 회수 parent reservoir
 - `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — S05 HISTORICAL: FEQ·비양도성·scale/growth/governance/copy-attack 설계 delta provenance
