@@ -77,7 +77,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- PART 1 폐쇄 후 현재 구조 동기화 path set: **1044 blobs = 268 / 234 / 273 / 117 / 152**
+- PART 1 폐쇄 후 현재 구조 동기화 path set: **1047 blobs = 268 / 234 / 276 / 117 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.3은 PART 1 검토 의미단위와 PART 2 typed evidence를 연결하는 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
@@ -104,7 +104,9 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 
 - S05에서 known executable/test/config surface **77개**(production Python 30 + test Python 42 + workflow 2 + runtime JSON 3)를 정적 스캔했다. raw typed-edge degree를 confidence/support로 바꾸는 별도 직접 consumer는 발견되지 않았다. 다만 동적/간접 로더 부재와 실제 pytest/CI 성공은 미검증이므로 **STATIC PASS / EXECUTION HOLD**다. 다음은 S06 provenance·lineage 독립성 감사다.
 
-- S06에서 59개 evidence node를 출처계보 기준으로 재감사했다. **58개는 Project Intersection 내부 origin, 1개는 external prior-art map**, 독립 외부 재현 node/lineage와 positive-support edge는 모두 **0**이다. 내부 방법 다양성은 보존하지만 외부독립으로 승격하지 않는다. 다음은 S07 최소 외부재현 프로토콜이다.
+- S06에서 59개 evidence node를 출처계보 기준으로 재감사했다. **58개는 Project Intersection 내부 origin, 1개는 external prior-art map**, 독립 외부 재현 node/lineage와 positive-support edge는 모두 **0**이다. 추가 구현감사에서 미래 positive-support edge가 source node의 외부독립 상태와 lineage에 결박되지 않는 잠재 회귀를 찾아, source-node 외부독립/직접검증 flag + canonical lineage 일치 + distinct lineage 기반 독립확인 수를 강제했다. 회귀테스트는 저장됐지만 실행 PASS는 미관측이므로 **실행검증 HOLD**다.
+
+- S07에서 최초 positive-support 후보를 `INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS`와 `INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS`로 분리하고, support scope·replication protocol·executor/control lineage·falsification boundary를 사전 요구하도록 정의했다. 현재 활성 positive-support type은 **0**이며, 프로토콜 정의 자체를 증거로 승격하지 않는다. 다음은 **S08 replication packet / independent reproduction interface**다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
