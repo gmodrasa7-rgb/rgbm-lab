@@ -29,8 +29,8 @@
 
 경로: `research/private/resonance/`
 
-- `INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md`
-  - 상태: **HISTORICAL_EN_ONLY / NON-CANONICAL**
+- `INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md` / `_EN.md`
+  - 상태: **PRIVATE / HISTORICAL BEHAVIORAL MODEL / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: interest/boredom/resonance를 행동적 관측량으로 분해.
   - subjective experience의 증거가 아니다.
 

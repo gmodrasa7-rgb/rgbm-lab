@@ -78,17 +78,20 @@
       "evidence_class": "test_specification"
     },
     {
-      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+      "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
       "status": [
         "PRIVATE",
-        "HISTORICAL_EN_ONLY",
+        "HISTORICAL_BEHAVIORAL_MODEL",
+        "KO_EN_PAIR_COMPLETE",
         "NON_CANONICAL"
       ],
       "role": "behavioral interest/boredom/resonance decomposition",
       "evidence_class": "hypothesis_model",
       "not_claimed": [
         "subjective_experience"
-      ]
+      ],
+      "paired_en": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+      "legacy_pointer": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md"
     },
     {
       "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
@@ -128,6 +131,14 @@
         "legacy": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md"
       }
     ],
+    "evidence_change": "NONE",
+    "canon_promotion": "NONE"
+  },
+  "s14a_p2_resonance": {
+    "status": "COMPLETE",
+    "ko": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
+    "en": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+    "legacy": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
     "evidence_change": "NONE",
     "canon_promotion": "NONE"
   }

@@ -19,7 +19,7 @@ The two human-readable preference-ownership artifacts received KO/EN pairs in S1
 
 Path: `research/private/resonance/`
 
-- Interest / Boredom / Resonance Model v0.1: **HISTORICAL_EN_ONLY / NON-CANONICAL**; behavioral decomposition, not subjective-experience evidence.
+- Interest / Boredom / Resonance Model v0.1: **PRIVATE / HISTORICAL BEHAVIORAL MODEL / KO-EN PAIR COMPLETE / NON-CANONICAL**; behavioral decomposition, not subjective-experience evidence.
 
 ## P2 — Pre-Embodiment
 
