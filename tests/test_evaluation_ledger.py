@@ -284,3 +284,68 @@ def test_future_positive_support_type_requires_metadata_policy():
     mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 1
     with pytest.raises(EvidenceGraphGateError, match="require explicit edge metadata"):
         validate_evidence_graph_gate(mutated_graph, mutated_gate)
+
+
+def _enable_positive_support(mutated_gate):
+    mutated_gate["positive_support_edge_types"] = ["EMPIRICAL_SUPPORTS"]
+
+
+def _positive_edge(source_id, lineage_id):
+    return {
+        "from": source_id,
+        "to": "P1S01-U04",
+        "type": "EMPIRICAL_SUPPORTS",
+        "source_class": "external_replication",
+        "population_or_domain": "held-out external environment",
+        "provenance": ["external://replication-report"],
+        "lineage_id": lineage_id,
+        "falsification_boundary": "fails if held-out effect is absent or reverses",
+    }
+
+
+def test_future_positive_support_rejects_internal_source_even_with_edge_metadata():
+    from engine.evaluation_ledger import EvidenceGraphGateError, validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    mutated_gate = deepcopy(gate)
+    mutated_graph = deepcopy(graph)
+    _enable_positive_support(mutated_gate)
+    evidence_id = next(node["id"] for node in mutated_graph["nodes"] if node.get("type") == "EVIDENCE_UNIT")
+    lineage_id = next(
+        node["source_lineage_group"]
+        for node in mutated_graph["nodes"]
+        if node.get("id") == evidence_id
+    )
+    mutated_graph["edges"].append(_positive_edge(evidence_id, lineage_id))
+    mutated_gate["current_graph_observation"]["typed_evidence_edges"] += 1
+    mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 1
+    with pytest.raises(EvidenceGraphGateError, match="independent external replication"):
+        validate_evidence_graph_gate(mutated_graph, mutated_gate)
+
+
+def test_positive_support_counts_independent_lineages_not_duplicate_edges():
+    from engine.evaluation_ledger import summarize_evidence_target
+    graph, gate = _graph_and_gate()
+    mutated_gate = deepcopy(gate)
+    mutated_graph = deepcopy(graph)
+    _enable_positive_support(mutated_gate)
+
+    evidence_nodes = [
+        node for node in mutated_graph["nodes"]
+        if node.get("type") == "EVIDENCE_UNIT"
+    ][:2]
+    shared_lineage = "lineage://external-lab-one"
+    for node in evidence_nodes:
+        node["source_lineage_group"] = shared_lineage
+        node["independent_external_replication"] = True
+        node["project_claim_direct_validation"] = True
+
+    for node in evidence_nodes:
+        mutated_graph["edges"].append(_positive_edge(node["id"], shared_lineage))
+
+    mutated_gate["current_graph_observation"]["typed_evidence_edges"] += 2
+    mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 2
+
+    summary = summarize_evidence_target(mutated_graph, mutated_gate, "P1S01-U04")
+    assert summary["positive_support_edges"] == 2
+    assert summary["independent_positive_support_lineages"] == 1
+    assert summary["independent_confirmation_count"] == 1
