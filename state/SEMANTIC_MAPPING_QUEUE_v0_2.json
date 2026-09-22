@@ -2103,7 +2103,7 @@
         ]
       }
     },
-    "next_batch": "PART_1_S14A_BILINGUAL_DEBT_MICROBATCH",
+    "next_batch": "PART_1_S14A_P_PRIVATE_LANGUAGE_GATE_REVIEW",
     "substantive_theory_first_pass": "COMPLETE_S01_TO_S05",
     "version_lineage_review": {
       "status": "COMPLETE_S06",
@@ -2414,5 +2414,13 @@
       "PRIVATE_HISTORICAL_KO_ORIGINAL_1_LANGUAGE_GATE"
     ],
     "next": "PART_1_S14A_BILINGUAL_DEBT_MICROBATCH"
+  },
+  "s14a_b1_role_reversal_bilingual_debt": {
+    "status": "COMPLETE",
+    "date": "2026-09-22",
+    "ko": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md",
+    "en": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
+    "evidence_status": "OBSERVED_PROCESS_INCIDENT__CAUSAL_MECHANISM_UNRESOLVED",
+    "next": "PART_1_S14A_P_PRIVATE_LANGUAGE_GATE_REVIEW"
   }
 }

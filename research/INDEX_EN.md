@@ -52,7 +52,7 @@ Role: separates the unknown-paradox research into an active reasoning mode (UFER
 ## R-F — Role-Reversal ICM process case
 
 - `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md` — observed process incident / causal mechanism unresolved.
-- English Original 2 missing: S14A bilingual debt.
+- `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md` — English Original 2. Evidence grade unchanged.
 
 ## R-G — A/B/C/D long-horizon social-system comparison
 

@@ -79,9 +79,7 @@
     }
   },
   "debts": {
-    "missing_en_original_2": [
-      "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md"
-    ],
+    "missing_en_original_2": [],
     "ko_language_gate": [
       "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
       "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
@@ -112,7 +110,8 @@
       "canonicality": "OBSERVATION_CAUSAL_MECHANISM_UNRESOLVED",
       "debt": [
         "MISSING_EN_ORIGINAL_2"
-      ]
+      ],
+      "paired_en": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md"
     },
     {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
@@ -632,7 +631,8 @@
     "elc_v0_1_lifecycle_notice": [
       "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
       "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
-    ]
+    ],
+    "role_reversal_case_en_original_2": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md"
   },
   "current_anchor": {
     "commit": "7f06a7b3cab2ec549f08aa259de31b4137dad9eb",

@@ -60,7 +60,7 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 ## R-F — Role-Reversal ICM 실제 과정사례
 
 - `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_KO.md` — observed process incident / causal mechanism unresolved.
-- EN Original 2 미작성: S14A bilingual debt.
+- `cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md` — English Original 2. 증거등급 변경 없음.
 
 ## R-G — A/B/C/D 장기 사회체제 비교
 

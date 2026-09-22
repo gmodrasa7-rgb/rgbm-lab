@@ -28,9 +28,9 @@
       "5": 152
     },
     "note": "S14A added a KO/EN audit pair and machine census state; ELC v0.1 lifecycle notices changed content only.",
-    "observed_current_blob_paths": 1003,
-    "snapshot_refresh_required": false,
-    "observation_note": "Current main path set synchronized at 1003 blobs."
+    "observed_current_blob_paths": 1004,
+    "snapshot_refresh_required": true,
+    "observation_note": "S14A-B1 added English Original 2 for the Role-Reversal ICM process incident. Structural anchor remains 1003 until the private language-gate microbatches are complete."
   },
   "five_part_status": {
     "PART_1": {
@@ -95,7 +95,7 @@
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
   "completion_claim": "CURRENT_1003_PATH_SET_SYNCHRONIZED__S14A_RESEARCH_56_OF_56_CLASSIFIED__BILINGUAL_DEBTS_OPEN__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Run S14A-B1: create English Original 2 for the Role-Reversal ICM incident from the complete Korean source, then S14A-P review the four private EN-only historical artifacts before deciding whether to translate, archive, or keep language-gated.",
+  "next_gate": "Run S14A-P: fully review the four private HISTORICAL_EN_ONLY human-readable artifacts and create Korean Original 1 / explicit English Original 2 pairs without promoting them to canon.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -174,9 +174,9 @@
   "semantic_review": {
     "status": "IN_PROGRESS",
     "PART_1": {
-      "status": "S14A_RESEARCH_PROGRAM_CENSUS_COMPLETE__BILINGUAL_DEBTS_OPEN",
+      "status": "S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT_RESOLVED__PRIVATE_LANGUAGE_GATES_OPEN",
       "reviewed_semantic_units": 44,
-      "latest_batch": "PART_1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS",
+      "latest_batch": "PART_1_S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT",
       "findings": {
         "modify": [
           "FINAL_PURPOSE_AND_INVARIANTS_v0_9",
@@ -506,10 +506,15 @@
           "ELC v0.1 KO/EN lifecycle notice"
         ],
         "open_debts": {
-          "role_reversal_case_en_original_2": 1,
+          "role_reversal_case_en_original_2": 0,
           "private_historical_ko_original_1_language_gate": 4
         },
         "result_boundary": "Lifecycle and semantic-role census only; no hypothesis truth promotion."
+      },
+      "s14a_b1": {
+        "status": "COMPLETE",
+        "en_original_2": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
+        "evidence_change": "NONE"
       }
     }
   },
@@ -525,6 +530,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S14A_RESEARCH_PROGRAM_CENSUS_STRUCTURAL_REFRESH"
+    "last_verified_stage": "PART_1_S14A_B1_ROLE_REVERSAL_BILINGUAL_DEBT"
   }
 }
