@@ -77,7 +77,7 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- PART 1 폐쇄 후 현재 구조 동기화 path set: **1047 blobs = 268 / 234 / 276 / 117 / 152**
+- PART 1 폐쇄 후 현재 구조 동기화 path set: **1054 blobs = 268 / 234 / 281 / 119 / 152**
 - 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.3은 PART 1 검토 의미단위와 PART 2 typed evidence를 연결하는 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
@@ -107,6 +107,8 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - S06에서 59개 evidence node를 출처계보 기준으로 재감사했다. **58개는 Project Intersection 내부 origin, 1개는 external prior-art map**, 독립 외부 재현 node/lineage와 positive-support edge는 모두 **0**이다. 추가 구현감사에서 미래 positive-support edge가 source node의 외부독립 상태와 lineage에 결박되지 않는 잠재 회귀를 찾아, source-node 외부독립/직접검증 flag + canonical lineage 일치 + distinct lineage 기반 독립확인 수를 강제했다. 회귀테스트는 저장됐지만 실행 PASS는 미관측이므로 **실행검증 HOLD**다.
 
 - S07에서 최초 positive-support 후보를 `INDEPENDENT_SYNTHETIC_REPLICATION_SUPPORTS`와 `INDEPENDENT_EMPIRICAL_REPLICATION_SUPPORTS`로 분리하고, support scope·replication protocol·executor/control lineage·falsification boundary를 사전 요구하도록 정의했다. 현재 활성 positive-support type은 **0**이며, 프로토콜 정의 자체를 증거로 승격하지 않는다. 다음은 **S08 replication packet / independent reproduction interface**다.
+
+- S08에서 external reproduction과 independent replication을 분리했다. 동일 프로젝트 구현·테스트·데이터를 외부 실행자가 재실행한 경우는 **EXTERNAL_REPRODUCTION**으로 분류하며 계산 재현성만 지지한다. 독립복제 후보는 별도 구현계보(`implementation_independence=YES`)와 prospective precommitment 무결성을 요구한다. `engine/replication_packet.py`와 회귀테스트를 저장했고, E007 기존 공개번들은 **REPRODUCED / 독립 외부복제 아님 / positive support 불가**로 worked example화했다. 실제 저장소 테스트 실행은 미관측이므로 **EXECUTION HOLD**다. 다음은 **S09 replication packet attack audit + first prospective pilot selection**이다.
 
 ## 3.1 현재 핵심 발견
 - 2026-09-21 재검사 시 기존 상태의 944 blob보다 실제 저장소가 증가해 있었다.
