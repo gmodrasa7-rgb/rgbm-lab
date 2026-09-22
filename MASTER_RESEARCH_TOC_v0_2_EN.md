@@ -73,7 +73,7 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Current structural synchronization after PART 1 closure: **1041 blobs = 268 / 234 / 270 / 117 / 152**
+- Current structural synchronization after PART 1 closure: **1044 blobs = 268 / 234 / 273 / 117 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.3 is the active partial graph joining reviewed PART 1 semantic units to typed PART 2 evidence and does not claim repository-wide semantic completeness.
@@ -94,6 +94,8 @@ The master index no longer grows as one monolithic document. Each shard provides
 - PART 1 (root/theory/research) reached **268/268 first-pass semantic/lifecycle path classification**. This closes role/lineage/currentness classification, not scientific truth; the next phase is PART 2 evidence-lifecycle review.
 
 - S05 statically scanned **77** known executable/test/config surfaces (30 production Python + 42 test Python + 2 workflows + 3 runtime JSON). No separate direct consumer converting raw typed-edge degree into confidence/support was found. Absence of indirect/dynamic loaders and successful pytest/CI execution remain unverified, so the result is **STATIC PASS / EXECUTION HOLD**. Next: S06 provenance/lineage independence audit.
+
+- S06 re-audited the 59 evidence nodes by provenance lineage. **58 are Project Intersection-internal origin and 1 is an external prior-art map**; independent external replication nodes/lineages and positive-support edges are all **0**. Within-project methodological diversity is preserved without promotion to external independence. Next: S07 minimum external-replication protocol.
 
 ## 4. Completion rule
 For each shard: structural inventory → semantic units → relations → content debt → duplicate/misplacement candidates. Only after all five close can v0.2 be considered a semantic-coverage-complete candidate. External sources, recoverable conversations, and linked repositories remain an OPEN_FRONTIER.
