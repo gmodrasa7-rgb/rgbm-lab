@@ -343,7 +343,8 @@
         "outcome_summary",
         "negative_or_null_findings",
         "uncertainty_and_limits",
-        "support_scope"
+        "support_scope",
+        "support_scope_class"
       ],
       "properties": {
         "status": {
@@ -373,6 +374,12 @@
         },
         "support_scope": {
           "type": "string"
+        },
+        "support_scope_class": {
+          "enum": [
+            "CONSTRUCTED_MODEL_OR_BENCHMARK_ONLY",
+            "DECLARED_EMPIRICAL_POPULATION_DOMAIN_ENDPOINT_ONLY"
+          ]
         }
       }
     },
@@ -422,7 +429,8 @@
         "positive_edge_eligible",
         "eligible_edge_type",
         "blockers",
-        "scope_boundary"
+        "scope_boundary",
+        "scope_class"
       ],
       "properties": {
         "positive_edge_eligible": {
@@ -445,6 +453,12 @@
         "scope_boundary": {
           "type": "string",
           "minLength": 1
+        },
+        "scope_class": {
+          "enum": [
+            "CONSTRUCTED_MODEL_OR_BENCHMARK_ONLY",
+            "DECLARED_EMPIRICAL_POPULATION_DOMAIN_ENDPOINT_ONLY"
+          ]
         }
       }
     }
@@ -457,5 +471,7 @@
     "Empirical replication support is bounded to the declared population/domain and endpoint.",
     "Post-result claim or endpoint changes create a new packet/version rather than retroactive success.",
     "All negative/null findings and deviations are preserved."
-  ]
+  ],
+  "x_project_intersection_validator": "engine/external_replication_packet.py",
+  "x_project_intersection_validator_status": "IMPLEMENTED_EXECUTION_UNVERIFIED"
 }
