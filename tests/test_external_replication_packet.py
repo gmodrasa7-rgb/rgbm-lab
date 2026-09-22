@@ -216,3 +216,37 @@ def test_empirical_positive_support_requires_data_lineage():
 def test_structural_eligibility_is_not_claimed_as_truth():
     result = validate_packet(_reviewed_replication())
     assert "not proof" in result["note"]
+
+
+def test_disclosed_reviewer_model_lineage_collision_blocks_positive_support():
+    packet = _reviewed_replication()
+    shared_lineage = "lineage://shared-foundation-model"
+    packet["independence"]["model_lineage_ids"] = [shared_lineage]
+    packet["review"]["reviewer_lineage_ids"] = [shared_lineage]
+    with pytest.raises(ExternalReplicationPacketError, match="overlaps disclosed"):
+        validate_packet(packet)
+
+
+def test_declared_lineage_conflict_blocks_positive_support():
+    packet = _reviewed_replication()
+    packet["review"]["conflicts_and_shared_lineages"] = [
+        "executor and reviewer share an undisclosed parent organization"
+    ]
+    with pytest.raises(ExternalReplicationPacketError, match="declared lineage conflicts"):
+        validate_packet(packet)
+
+
+def test_project_internal_support_lineage_blocks_positive_support():
+    packet = _reviewed_replication()
+    packet["independence"]["evaluator_lineage_ids"] = ["PROJECT_INTERSECTION_INTERNAL"]
+    with pytest.raises(ExternalReplicationPacketError, match="project-internal model/evaluator/data lineage"):
+        validate_packet(packet)
+
+
+def test_shared_dependency_aliasing_disclosed_lineage_blocks_positive_support():
+    packet = _reviewed_replication()
+    packet["independence"]["shared_dependencies"] = [
+        packet["independence"]["executor_lineage_id"]
+    ]
+    with pytest.raises(ExternalReplicationPacketError, match="shared dependency directly aliases"):
+        validate_packet(packet)
