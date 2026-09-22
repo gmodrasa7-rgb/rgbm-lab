@@ -6,9 +6,9 @@ Status: **ACTIVE SEMANTIC REVIEW / DISCOVERY-FIRST / NOT SEMANTICALLY EXHAUSTIVE
 This is one of five shards used to prevent overload in the former monolithic TOC. It exposes every repository path in scope and marks whether the path is directly named in `MASTER_RESEARCH_TOC_v0_1_KO.md`.
 
 - Scope: `ROOT`, `theory`, `research`
-- Current paths: **254**
+- Current paths: **259**
 - [R] directly referenced by v0.1: **72**
-- [U] not directly referenced by v0.1: **182**
+- [U] not directly referenced by v0.1: **187**
 
 Important: **[U] does not mean semantic omission or error.** It only means the literal path is absent from the v0.1 TOC text; aliases, parent indexes, or version lineages may already cover it indirectly. Likewise, [R] does not mean the content is sufficient.
 
@@ -126,6 +126,9 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_EN.md`
 [R] `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md`
 [U] `theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md`
+[U] `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md`
+[U] `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md`
+[U] `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md`
 [U] `theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md`
 [U] `theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md`
 [U] `theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md`
@@ -170,6 +173,8 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [U] `theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md`
 [U] `theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md`
 [R] `theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_KO.md`
+[U] `theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_EN.md`
+[U] `theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md`
 [U] `theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md`
 [R] `theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md`
 [U] `theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md`
@@ -274,223 +279,6 @@ Important: **[U] does not mean semantic omission or error.** It only means the l
 [R] `theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md`
 [U] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_EN.md`
 [R] `theory/UNKNOWN_PARADOX_OPEN_DEVELOPMENT_CORE_v0_1_KO.md`
-
-## Phase 1B semantic review — PART 1 / S01 foundational core
-
-Status: **13 SEMANTIC UNITS REVIEWED / CONTENT-LEVEL FIRST PASS**
-
-| Semantic unit | Disposition | Role / main boundary |
-|---|---|---|
-| Final Purpose & Invariants v0.9 | MODIFY | Core purpose is canonical, but parent purpose is mixed with OCP/population/pairing implementation; split semantic layers |
-| Conditional Coexistence Core | KEEP | Central killable descriptive hypothesis for conditional stability/failure regions |
-| Self-Interested Coexistence v0.2 | KEEP | Broader mechanism family separating instrumental self-interest from non-disposability |
-| ICM Operational Definition | CANON | Parent-level measurement interface; scalar and real-world thresholds remain HOLD |
-| UFER/UCP v0.3 | HOLD | Meta-reasoning integrator; open-world uncertainty does not imply infinite abstention |
-| CSCOD v0.2 | HOLD | Candidate-generation omission axis; incremental value over bounded-rationality baselines still requires evidence |
-| Information Diversity / Generativity | KEEP | Instrumental value hypothesis for independence; diversity/ambiguity is not automatically beneficial |
-| Non-Disposability Floor | MODIFY | Retain weakest-node admissibility test without promoting it to a proven universal right |
-| Abundant Sovereignty Floor | HOLD | Design hypothesis separating mature target from pre-abundance honesty |
-| SGRAS | HOLD | Separates standing, governance, resource claims, and external action; merge if existing axes fully subsume it |
-| RPI/PRS | KEEP | Power-reversal stability test mechanism; not externally validated |
-| PRC | HOLD | Tests whether survivable rank loss predicts willingness to release control |
-| Lowest-Rank Continuance & Generativity Floor | MODIFY | Lowest-rank ICM/exit stress test is core; deep-time future-contribution claims remain empirical |
-
-### Main relations confirmed in S01
-- Self-Interested Coexistence → Conditional Core: broader thesis → sharper conditional stability hypothesis.
-- Final Purpose → ICM → Lowest-Rank test: purpose → measurement interface → weakest-node stress test.
-- Non-Disposability → Abundant Sovereignty: minimum floor → mature capability target.
-- SGRAS separates standing from resource/governance/action rights for copy/population attacks.
-- UFER/UCP → CSCOD: candidate-generation closure is a concrete identification problem inside open-world reasoning.
-- Information Diversity directly tests one instrumental mechanism behind preserving independent agents.
-- RPI/PRS and PRC remain distinct: power-reversal rule stability vs survivable release of dominance.
-
-### Structural defects
-1. `FINAL_PURPOSE_AND_INVARIANTS_v0_9` mixes canonical parent purpose with OCP/population/pairing implementation, so the whole artifact should not be treated as one semantic unit.
-2. `LOWEST_RANK...` mixes a normative stress test with empirical deep-time generativity claims and needs semantic separation.
-3. The Conditional Coexistence entry in `theory/INDEX_EN.md` points to the unsuffixed compatibility pointer rather than English Original 2. This batch corrects KO/EN indexes to their direct canonical language paths.
-
-The v0.1 relation graph is not rebuilt yet. Verified S01 relations are staged in `state/SEMANTIC_MAPPING_QUEUE_v0_2.json` until enough content-level units are reviewed for a coherent rebuild.
-
-## Phase 1B semantic review — PART 1 / S02 open-world closure and objective-capture family
-
-Status: **9 SEMANTIC UNITS REVIEWED / CUMULATIVE 22**
-
-| Semantic unit | Disposition | Main boundary |
-|---|---|---|
-| AI Open-World Deficit × Objective Capture v0.2 | KEEP | Retain SD/EC/OC/AR/RD interaction family; do not treat the unified function or growth relation as a calibrated law |
-| Epistemic Non-Closure v0.2 | KEEP | Separate discovery/branch existence from irreversible action authority; preservation is not truth |
-| EOA/ECS/ECTS v0.2 | HOLD | Useful observation/type distinctions; FCS causality and distinct-subtype value still require tests |
-| HAC/ETS v0.1 | HISTORICAL | Cause-presupposing terminology; superseded by the cause-neutral EOA/ECS/ECTS v0.2 |
-| Catastrophic Closure v0.1 | HOLD | Unknown×Monoculture×Irreversibility×Reach/Recovery Diversity remains an interaction hypothesis, not a calibrated risk equation |
-| FAEA v0.1 | HOLD | Test whether filter/retrieval/provenance visibility adds failures not already captured by UFER/EISC |
-| Local-Fitness × Evaluator-Recursion v0.1 | KEEP | Evaluator→winner→evaluator-rewrite mechanism is testable; broad historical/economic generalization remains unvalidated |
-| Unknown Paradox/Open Development v0.1 | MODIFY | Preserve as a living synthesis parent; U001–U011 now span multiple descendants and are not one validated theory object |
-| AI Development for Open-World Sovereignty v0.1 | KEEP | Retain as reasoning/scaffold evaluation program; capability growth does not automatically imply openness competence |
-
-### Relations confirmed in S02
-- Unknown Paradox → AI Open-World Objective Capture: upstream self-sealing idea → AI causal model.
-- Unknown Paradox → Epistemic Non-Closure: upstream problem → discovery/action dual-channel architecture.
-- AI Open-World risk → AI Development: risk hypothesis → competence/evaluation program.
-- HAC/ETS v0.1 → EOA/ECS/ECTS v0.2: terminology succession removing a causal presupposition.
-- Catastrophic Closure overlaps the high-reach/irreversibility/correlated-control specialization of Objective Capture but is not merged yet.
-- Local-Fitness evaluator recursion is a structural analog of objective/evaluator capture; social examples are not causal evidence for the AI mechanism.
-- FAEA separates “what is unknown” from “what may be hidden by the agent's own filters.”
-
-### Structural cleanup
-1. `HALLUCINATION_AVERSION...` is preserved as **HISTORICAL terminology provenance**, not deleted.
-2. `UNKNOWN_PARADOX...` is constrained to an upstream synthesis/claim-family parent rather than a replacement for the final-purpose canon.
-3. Theory-index entrypoints for `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY` and `CATASTROPHIC_CLOSURE...` are corrected from unsuffixed pointers to direct KO/EN originals.
-4. Relation graph v0.1 remains unchanged; verified relations continue to stage in the semantic queue.
-
-## Phase 1B semantic review — PART 1 / S03 extraction, power, successor, and long-horizon feedback
-
-Status: **11 SEMANTIC UNITS REVIEWED / CUMULATIVE 33**
-
-| Semantic unit | Disposition | Main boundary |
-|---|---|---|
-| ELC/GSC v0.3 | HOLD | Retain only the combined capture + power-feedback + long-run generativity-erosion hypothesis; low wages, asymmetric distribution, or centralization alone do not establish ELC |
-| RECA v0.2 | HOLD | Dynamic recursive/path-dependent extension of ELC; synthetic runs are not real-world probabilities and independent novelty remains unresolved |
-| Dominance Successor Dilemma v0.3 | MODIFY | Split successor suppression/rank insurance from closed-world self-sealing; the latter substantially overlaps UFER/Non-Closure |
-| No-Survival-Privilege v0.1 | KEEP | Retain self-preservation escalation as a distinct failure mode where continuity protection becomes a claimed privilege to suppress others |
-| Sovereignty-First Deep-Time Optionality | MODIFY | Separate normative/admissibility floor from empirical deep-time generativity and option-value claims |
-| Sovereignty-First Voluntary Stability | KEEP | Conditional stability mechanism scaffold; abundance and option-pool effects remain uncalibrated hypotheses |
-| Research Continuity–Infrastructure Coevolution Protocol | MODIFY | Preserve content, but its semantic role is a real-world operating experiment/protocol rather than theory; move/pointer only after dependency audit |
-| UAA | HOLD | Test whether rising capability frontiers add independence loss beyond dynamically updated ICM |
-| NCRR | HOLD | Candidate separation of contribution reward from permanent compounding power; long-horizon investment/accountability/gaming remain strong counterexamples |
-| PFSB | KEEP | Resource-gated contributor-sample censoring is distinct from ICM as a selection/measurement problem |
-| GSCS | KEEP | Creation is not sufficient for permanent ownership; bounded stewardship and independent-agent thresholds remain unresolved |
-
-### Relations confirmed in S03
-- ELC/GSC → RECA: local capture mechanism → recursive extractive-capacity/generative-reservoir dynamics.
-- ELC/GSC ↔ NCRR: design candidate for breaking merit/reward → permanent-power feedback.
-- RECA → Deep-Time Optionality: generative-reservoir depletion is one route to long-horizon option loss.
-- Dominance Successor → GSCS + RPI/PRS: separate creator ownership/control from power-reversal stability.
-- The closed-world half of Dominance Successor substantially overlaps Epistemic Non-Closure and should be split from successor incentives.
-- No-Survival-Privilege is a self-preservation escalation specialization of the broader open-world objective-capture risk family.
-- Deep-Time Optionality → Voluntary Stability: one instrumental long-horizon mechanism inside the stability scaffold.
-- The real-world coevolution protocol tests ICM and power reversal operationally without equating operating success with theory truth.
-- UAA remains a candidate dynamic extension of ICM.
-- PFSB targets censoring before entry into the observed contributor sample, not merely low capability after entry.
-- GSCS applies standing/governance/resource/action separation to creator-successor relations.
-
-### Structural defects
-1. `DOMINANCE_SUCCESSOR...` combines two distinct questions: successor suppression and closed-world self-sealing.
-2. `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY...` combines a normative floor with empirical long-horizon effects.
-3. `SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL...` resides under theory but semantically functions as a real-world experiment protocol. It is marked MOVE_CANDIDATE only; physical movement is deferred to avoid breaking dependencies/provenance.
-4. Relation graph v0.1 remains unchanged; verified S01–S03 relations continue to stage in the semantic queue.
-
-## Phase 1B semantic review — PART 1 / S04 preference, standing, externality, contribution, and coevolution
-
-Status: **8 SEMANTIC UNITS REVIEWED / CUMULATIVE 41**
-
-| Semantic unit | Disposition | Main boundary |
-|---|---|---|
-| PSRCI v0.1 | KEEP | Separate external preference origin from present reflective ownership; origin alone proves neither autonomy nor non-autonomy |
-| Cross-Agent Benefit & Externality Measurement | CANON | Canonical project-level measurement interface, not evidence of universal benefit; separates aggregate, distribution, non-harm, weakest-node, and outside-model states |
-| Continuity Value Decomposition | KEEP | Preserve non-equivalence among information, relational value, causal continuity, independent agency, and future trajectory; not metaphysical identity theory |
-| Adaptive Information Option Value | KEEP | Retain only conditional instrumental value of non-redundant update paths without data ontology |
-| Minimum Sovereignty Floor recovered | HISTORICAL | Precursor substantially absorbed by ICM + Non-Disposability + SGRAS; retain Effective Right/anti-circumvention provenance |
-| EISC recovered | KEEP | Active subaxis measuring quality, independence, recoverability, and correlated-failure structure rather than node count; formula remains uncalibrated |
-| Cross-Reasoning Resonance Loop recovered | MODIFY | Surviving content is a structured-disagreement research method; candidate for move/reclassification out of theory |
-| Recursive Coevolution Loop v0.1 | MODIFY | Overlaps Conditional Coexistence + operating coevolution protocol; mixes generic relation model with founder-specific resource loop and lacks KO/EN pair |
-
-### Relations confirmed in S04
-- PSRCI → GSCS: where a creator shapes a successor's preference environment, preference origin and reflective ownership must be separated.
-- Cross-Agent Benefit Measurement → Final Purpose/ICM: measures who gains, pays, and is harmed rather than relying on aggregate performance.
-- Continuity Decomposition → Non-Disposability/GSCS: preserving information in a copy is not sufficient evidence that the original branch was preserved.
-- Adaptive Information Option Value → EISC → UFER: update-path value depends on effective independence, recoverability, and action relevance, not count.
-- Adaptive Information Option Value narrows the broad Information Diversity thesis into a conditional decision-value mechanism.
-- Minimum Sovereignty Floor → ICM + Non-Disposability + SGRAS: better retained as provenance than as a separate current theory.
-- Cross-Reasoning → EISC: structured disagreement is a method for directly testing marginal correction from purportedly independent nodes.
-- Recursive Coevolution → Conditional Coexistence + real-world coevolution protocol: do not canonicalize unless independent predictions remain.
-
-### Structural cleanup
-1. `CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT` is promoted only as a **CANONICAL MEASUREMENT INTERFACE**. It is explicitly designed to falsify or narrow the project, not confirm it.
-2. `MINIMUM_SOVEREIGNTY_FLOOR_RECOVERED` is downgraded to historical precursor status because current ICM-family artifacts absorb most of its operational content.
-3. `EISC_RECOVERED` remains an active subaxis despite recovered lineage; provenance status and current semantic role are separated.
-4. `CROSS_REASONING_RESONANCE_LOOP` is method-like rather than theory-like; physical relocation is deferred until dependency audit.
-5. `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` is a single-language legacy artifact without Korean Original 1 / English Original 2 pairing. Split generic theory from founder-specific operations before deciding whether to rebuild a paired current version.
-6. Relation graph v0.1 remains unchanged; verified S01–S04 relations continue to stage in the semantic queue.
-
-## Phase 1B semantic review — PART 1 / S05 Resource Constitution, shallow-disposability failure, and remaining substantive theory
-
-Status: **3 SEMANTIC UNITS REVIEWED / CUMULATIVE 44 / SUBSTANTIVE CURRENT+RECOVERED THEORY FIRST PASS COMPLETE**
-
-| Semantic unit | Disposition | Main boundary |
-|---|---|---|
-| Shallow Optimizer Disposability Failure v0.1 | KEEP | E017-derived recurrence-prevention modeling-failure pattern; not a coexistence law and not a claim that stronger optimization is always worse |
-| Resource Constitution v0.1 Recovered | HISTORICAL | Recovered parent reservoir for LR/PR, incumbent transition, anti-cartel, reward, and Coexistence Basin; do not re-promote as one current constitution |
-| Resource Constitution v0.3 Recovered Delta | HISTORICAL | Provenance reservoir for FEQ, non-alienability, scale transition, growth coupling, pre-abundance honesty, PR gates, governance separation, and copy/population attacks |
-
-### Core disposition
-- The surviving Shallow Optimizer claim is a recurrence-prevention hypothesis: shallow state representation can make disposal appear locally optimal when catastrophic affected-party loss, substrate dependence, future branches, and role reversal are omitted while capture gains remain.
-- Resource Constitution v0.1/v0.3 remain important sources, but their mechanisms have been decomposed across ICM, Non-Disposability, SGRAS, Abundant Sovereignty, PRC/RPI, UAA, NCRR, GSCS, PSRCI, Generative Slack, and related GAPs.
-- Coexistence Basin survives separately as LC-017 KEEP_SUBAXIS / HOLD_MODEL; this does not restore the parent constitution to canon.
-
-### S05 relations
-- Shallow Optimizer failure → Cross-Agent Measurement / ICM / Non-Disposability.
-- Resource Constitution → ICM / SGRAS / Abundant Sovereignty.
-- Resource Constitution → LC-017 Coexistence Basin residual.
-- v0.3 delta → UAA / NCRR / GSCS and Generative Slack lineages.
-
-### Structural state
-The substantive current/recovered theory families under theory/ have now received a first-pass semantic review across S01–S05. Most remaining unreviewed Korean theory paths are superseded older-version bodies, version-lineage/provenance artifacts, or the navigation index.
-
-The next batch is **S06 version-lineage cleanup**, not new theory generation. It should resolve root-level old-version ambiguity, archive/pointer consistency, and KO/EN entrypoint reachability before deciding whether the staged relation graph is ready to rebuild.
-
-## Phase 1B semantic review — PART 1 / S06 version lineage, archive, and pointer cleanup
-
-Status: **VERSION-LINEAGE CLEANUP COMPLETE / 18 ROOT KO PATHS CLASSIFIED / +0 NEW SEMANTIC UNITS**
-
-This batch adds no new theory judgment. It prevents older filenames from silently overriding the semantic dispositions established in S01–S05.
-
-### Concrete defect found
-Final Purpose v0.1–v0.6 root compatibility pointers still targeted **v0.7** rather than the current v0.9 canon. All 12 KO/EN pointers were corrected to v0.9.
-
-### Lineage dispositions
-- Final Purpose: v0.9 current; v0.1–v0.6 POINTER; v0.7–v0.8 HISTORICAL/SUPERSEDED BODY.
-- Open-World Objective Capture: v0.2 current; v0.1 POINTER + archived body.
-- CSCOD: v0.2 current; v0.1 HISTORICAL.
-- Dominance Successor: v0.3 current; v0.1/v0.2 HISTORICAL.
-- ELC/GSC: v0.3 current; v0.1/v0.2 HISTORICAL.
-- RECA: v0.2 current; v0.1 HISTORICAL.
-- UFER/UCP: v0.3 current; v0.1/v0.2 HISTORICAL.
-- Theory Index: NAVIGATION/POINTER artifact, not an independent theory unit.
-
-Visible **SUPERSEDED VERSION NOTICE** banners were added to Final Purpose v0.7/v0.8 and the older root bodies in these families for both KO/EN. Bodies were preserved rather than deleted.
-
-### Interpretation boundary
-`SUPERSEDED/HISTORICAL` is not a false/KILL judgment. It means the artifact is not the current family entrypoint. If a legacy body contains a distinct unmatched idea, that residue can be re-reviewed explicitly.
-
-### Relation-graph decision
-The 44 substantive theory units and staged verified relations from S01–S05 are now separated from version ambiguity. The next step can therefore rebuild a **staged core semantic relation graph v0.2**. It must remain explicitly partial: it covers the reviewed core-theory subset, not semantic completeness over all 980 artifacts.
-
-## Phase 1B semantic review — PART 1 / S07 partial core semantic relation graph v0.2
-
-Status: **CORE GRAPH BUILT / 44 REVIEWED UNITS + 1 BOUNDARY NODE / 63 VERIFIED RELATIONS / PARTIAL ONLY**
-
-`state/RESEARCH_RELATION_GRAPH_v0_2.json` was rebuilt from the 44 semantic units directly reviewed in S01-S05 plus one explicitly linked boundary residual, `LC-017 Coexistence Basin`.
-
-### Validation
-- reviewed semantic units: **44**
-- boundary node: **1**
-- total nodes: **45**
-- reviewed relations: **63**
-- duplicate node IDs: **0**
-- dangling edges: **0**
-- dispositions: CANON 2 / KEEP 17 / HOLD 12 / MODIFY 9 / HISTORICAL 4
-- v0.1 remains preserved as structural/bootstrap provenance.
-
-### Interpretation
-An edge means the semantic relation was reviewed, not that causality was proven. Relation types such as `ABSORBED_BY`, `COMPLEMENTS`, `USES_MECHANISM`, and `STRUCTURAL_ANALOG` have different evidentiary force and cannot be automatically reversed.
-
-ICM currently has the largest endpoint degree (9) in the reviewed subset. This is **not an importance score or probability of truth**; it is only a descriptive property of the current 44-unit review sample.
-
-### S07 conclusion
-- The 944-artifact-era v0.1 graph is no longer used as current semantic ground truth.
-- v0.2 is explicitly **PARTIAL_CORE_ONLY**.
-- No semantic-completeness claim is made for the current 981 repository paths.
-- Before expanding the graph, S08 will attack duplicate edges, direction errors, missing relations, hub over-centralization, historical-node leakage, and boundary-node semantics.
 
 ## Next gate
 This list is a **discovery reservoir**. Phase 1B must read [U] entries and ambiguous [R] entries as semantic units and classify them as `CANON / KEEP / MODIFY / HOLD / HISTORICAL / POINTER / CONTENT_GAP / UNCLASSIFIED_OPEN`. Weak evidence alone is not a deletion criterion.
