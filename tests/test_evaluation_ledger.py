@@ -290,7 +290,10 @@ def _enable_positive_support(mutated_gate):
     mutated_gate["positive_support_edge_types"] = ["EMPIRICAL_SUPPORTS"]
 
 
-def _positive_edge(source_id, lineage_id):
+PACKET_REF = "replication-packet://RP-EXT-001"
+
+
+def _positive_edge(source_id, lineage_id, packet_ref=PACKET_REF):
     return {
         "from": source_id,
         "to": "P1S01-U04",
@@ -304,6 +307,7 @@ def _positive_edge(source_id, lineage_id):
         "replication_protocol_ref": "external://protocol-v1",
         "executor_or_owner": "external://executor-one",
         "independent_external_replication": True,
+        "replication_packet_ref": packet_ref,
     }
 
 
@@ -342,6 +346,7 @@ def test_positive_support_counts_independent_lineages_not_duplicate_edges():
         node["source_lineage_group"] = shared_lineage
         node["independent_external_replication"] = True
         node["project_claim_direct_validation"] = True
+        node["replication_packet_ref"] = PACKET_REF
 
     for node in evidence_nodes:
         mutated_graph["edges"].append(_positive_edge(node["id"], shared_lineage))
@@ -349,7 +354,37 @@ def test_positive_support_counts_independent_lineages_not_duplicate_edges():
     mutated_gate["current_graph_observation"]["typed_evidence_edges"] += 2
     mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 2
 
-    summary = summarize_evidence_target(mutated_graph, mutated_gate, "P1S01-U04")
+    summary = summarize_evidence_target(
+        mutated_graph,
+        mutated_gate,
+        "P1S01-U04",
+        validated_packet_refs={PACKET_REF},
+    )
     assert summary["positive_support_edges"] == 2
     assert summary["independent_positive_support_lineages"] == 1
     assert summary["independent_confirmation_count"] == 1
+
+
+def test_positive_support_fails_closed_without_validated_packet_registry():
+    from engine.evaluation_ledger import EvidenceGraphGateError, validate_evidence_graph_gate
+    graph, gate = _graph_and_gate()
+    mutated_gate = deepcopy(gate)
+    mutated_graph = deepcopy(graph)
+    _enable_positive_support(mutated_gate)
+
+    source = next(
+        node for node in mutated_graph["nodes"]
+        if node.get("type") == "EVIDENCE_UNIT"
+    )
+    lineage_id = "lineage://external-lab-one"
+    source["source_lineage_group"] = lineage_id
+    source["independent_external_replication"] = True
+    source["project_claim_direct_validation"] = True
+    source["replication_packet_ref"] = PACKET_REF
+
+    mutated_graph["edges"].append(_positive_edge(source["id"], lineage_id))
+    mutated_gate["current_graph_observation"]["typed_evidence_edges"] += 1
+    mutated_gate["current_graph_observation"]["explicitly_positive_support_edges"] = 1
+
+    with pytest.raises(EvidenceGraphGateError, match="not in the separately validated packet registry"):
+        validate_evidence_graph_gate(mutated_graph, mutated_gate)
