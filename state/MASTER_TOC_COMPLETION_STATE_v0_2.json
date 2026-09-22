@@ -17,20 +17,20 @@
     "relation_graph_v0_1_artifact_nodes": 944
   },
   "current_tree": {
-    "path_snapshot_tree_sha": "00b70f9a35ca6b11229e79556191b0f01e5d1129",
-    "path_snapshot_commit_sha": "706b6272269e43165821324f22408b2bd0616985",
-    "blobs": 998,
+    "path_snapshot_tree_sha": "f6b990a26869a0fc8981cacffc7e549663940647",
+    "path_snapshot_commit_sha": "170d7dfbef6f7cbada7ccbcbaf5066f42d550052",
+    "blobs": 1000,
     "shard_counts": {
       "1": 259,
       "2": 234,
-      "3": 236,
+      "3": 238,
       "4": 117,
       "5": 152
     },
-    "note": "S12 refreshed the structural/content anchor after adding KO/EN residual-audit artifacts; later state-only writes may alter state-file SHAs without changing the covered path set.",
+    "note": "S13 refreshed the structural/content anchor after root-lineage re-audit; later state-only writes may alter state-file SHAs without changing the covered path set.",
     "observed_current_blob_paths": 1000,
-    "snapshot_refresh_required": true,
-    "observation_note": "S13 adds KO/EN root-lineage re-audit files; structural anchor remains 998 until refresh."
+    "snapshot_refresh_required": false,
+    "observation_note": "Current main path set synchronized at exactly 1000 blobs."
   },
   "five_part_status": {
     "PART_1": {
@@ -94,8 +94,8 @@
     "facet_count": 17,
     "latent_index": "docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md"
   },
-  "completion_claim": "STRUCTURAL_ANCHOR_998__CURRENT_MAIN_WILL_BE_1000_AFTER_S13_AUDIT_FILES__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
-  "next_gate": "Refresh structural inventory to 1000 paths and synchronize TOC; then assess whether PART 1 structural-debt closure is sufficient to advance to the next semantic shard.",
+  "completion_claim": "CURRENT_1000_PATH_SET_SYNCHRONIZED_AFTER_S13__PART1_STRUCTURAL_DEBT_ZERO__SEMANTIC_COMPLETENESS_NOT_CLAIMED",
+  "next_gate": "Assess PART 1 closure: structural debt is zero, but boundary residuals LC-017 and LC-022 remain HOLD and repository-wide semantic review is still open.",
   "five_pass_recovery": {
     "status": "PASS_5_COMPLETE_STRUCTURAL_RECOVERY_CLOSED_SEMANTIC_OPEN",
     "pass_1": "COMPLETE_READ_ONLY_CROSSCHECK",
@@ -436,7 +436,22 @@
         "missing_visible_superseded_notices_found": 0,
         "additional_physical_moves_required": false
       },
-      "structural_debt_status": "CLOSED_ZERO_OPEN_ITEMS"
+      "structural_debt_status": "CLOSED_ZERO_OPEN_ITEMS",
+      "s13_structural_refresh": {
+        "status": "COMPLETE",
+        "blob_paths": 1000,
+        "shard_counts": {
+          "1": 259,
+          "2": 234,
+          "3": 238,
+          "4": 117,
+          "5": 152
+        },
+        "new_paths": [
+          "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_EN.md",
+          "audits/ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT_2026-09-22_KO.md"
+        ]
+      }
     }
   },
   "operational_guard": {
@@ -451,6 +466,6 @@
       "DO_NOT_PROMOTE_PARTIAL_RELATION_GRAPH_TO_REPOSITORY_SEMANTIC_COMPLETENESS",
       "VERIFY_STATE_POINTERS_AND_COUNTS_BEFORE_ADVANCING_TO_THE_NEXT_BATCH"
     ],
-    "last_verified_stage": "PART_1_S13_ROOT_SUPERSEDED_LINEAGE_DEBT_REAUDIT"
+    "last_verified_stage": "PART_1_S13_CURRENT_1000_PATH_STRUCTURAL_REFRESH"
   }
 }
