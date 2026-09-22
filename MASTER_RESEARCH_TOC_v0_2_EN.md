@@ -73,10 +73,10 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Current structural synchronization after PART 1 closure: **1035 blobs = 268 / 234 / 264 / 117 / 152**
+- Current structural synchronization after PART 1 closure: **1038 blobs = 268 / 234 / 267 / 117 / 152**
 - This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
-- relation graph v0.2 is the active partial PART 1 semantic graph and does not claim repository-wide semantic completeness.
+- relation graph v0.3 is the active partial graph joining reviewed PART 1 semantic units to typed PART 2 evidence and does not claim repository-wide semantic completeness.
 
 
 - S09C0 (2026-09-22) refreshed the anchor to 987 paths, incorporating four conflict-incident/storage-protocol artifacts and the two KO/EN emergency ICM insurance artifacts added after the 981-path anchor.
@@ -86,6 +86,8 @@ The master index no longer grows as one monolithic document. Each shard provides
 - S11 separated current active EISC KO/EN entrypoints from recovered provenance and preserved recovered source bodies under `theory/archive/recovered/`; the scientific evidence grade was unchanged.
 
 - S12 re-audited Resource Constitution v0.1/v0.3 against current descendants. LC-014/015/016/018/019/020/021 were merged with provenance, LC-017 and LC-022 remain boundary residuals, and Scale-Transition stays routed to existing GAP-N. The unified Resource Constitution was not restored as canon.
+
+- S04 separated evidence-laundering semantics. The 59 evidence nodes / 188 typed evidence edges match the gate census, and all nine evidence-edge types remain outside automatic positive-support promotion. However, a JSON semantic contract plus graph pointer is not executable enforcement, so **machine enforcement remains HOLD**. The commit-anchored path set is 1038; S05 is the graph-consumer enforcement scan/test stage.
 
 - S14A classified the current 65 `research/` paths and added the Role-Reversal English Original 2 plus KO/EN pairs for four private historical artifacts. Pair completion does not upgrade evidence or canon status.
 
