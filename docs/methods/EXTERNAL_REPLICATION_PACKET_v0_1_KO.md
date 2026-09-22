@@ -80,6 +80,20 @@
 
 를 본다.
 
+### 미공개 계보의 관측 한계
+
+validator가 공개된 계보 충돌을 발견하지 못했다는 사실은 독립성이 입증됐다는 뜻이 아니다. 외부 조직·모델·평가자·데이터·도구 사이의 공통 상위 계보 또는 공유 dependency가 packet에 공개되지 않았다면 validator의 관측공간 밖에 남는다.
+
+따라서 다음 invariant를 적용한다.
+
+`NO_DISCLOSED_LINEAGE_CONFLICT != PROVEN_INDEPENDENCE`
+
+- 공개된 충돌이 있으면 positive eligibility를 fail-closed로 차단한다.
+- 공개된 충돌이 없다는 이유만으로 숨은 공통 계보의 부재를 TRUE로 승격하지 않는다.
+- 독립성 판정은 제공된 provenance 범위에 한정된 구조적 적격성이다.
+- 실제 독립성에 대한 강한 주장은 별도의 외부 provenance 확인 또는 독립 감사가 필요하다.
+- provenance 관측공간의 완전성이 입증되지 않은 경우, 미공개 계보의 부재는 `UNRESOLVED`로 남긴다.
+
 ### 결과 후 성공조건 이동
 
 결과가 나온 뒤 claim, endpoint, metric을 바꿔 성공으로 만들면 기존 packet을 수정해 소급하지 않는다. 새 packet/version으로 분기한다.
@@ -97,4 +111,4 @@ FAILED_TO_REPLICATE, NULL, MIXED는 실패한 packet이 아니라 **정보를 �
 - positive-support edge: 0
 - packet validator 실행검증: 아직 없음
 
-다음 S08B에서 이 JSON Schema를 실제 fail-closed validator와 회귀테스트로 연결한다.
+S08B validator는 공개된 계보 오염을 fail-closed로 차단할 수 있지만, 미공개 계보 자체를 탐지했다는 주장은 하지 않는다. 실행 검증과 외부 provenance 검증은 별도 단계다.
