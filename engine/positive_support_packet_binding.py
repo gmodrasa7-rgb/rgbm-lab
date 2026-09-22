@@ -1,15 +1,33 @@
 from __future__ import annotations
 
-from typing import Any, AbstractSet, Mapping
+from typing import Any, AbstractSet, Iterable, Mapping
 
 try:
     from .invariant_errors import CodedInvariantError
+    from .external_replication_packet import validate_packet
 except ImportError:  # pragma: no cover
     from invariant_errors import CodedInvariantError
+    from external_replication_packet import validate_packet
 
 
 class PositiveSupportPacketBindingError(CodedInvariantError):
     default_code = "positive_support_packet_binding.validation_error"
+
+
+def build_structurally_eligible_packet_refs(
+    packets: Iterable[Mapping[str, Any]],
+) -> frozenset[str]:
+    """Derive packet refs only from successful external-packet validation.
+
+    Inclusion means structural positive-edge eligibility only. It is not proof of
+    real-world causal independence, truth, or general validity.
+    """
+    refs: set[str] = set()
+    for packet in packets:
+        summary = validate_packet(packet)
+        if summary["positive_edge_structurally_eligible"] is True:
+            refs.add(summary["packet_id"])
+    return frozenset(refs)
 
 
 def require_validated_replication_packet_binding(
@@ -19,8 +37,9 @@ def require_validated_replication_packet_binding(
 ) -> str:
     """Require graph positive support to bind to a separately validated packet ref.
 
-    This proves only structural binding to the caller-supplied validated-ref registry.
+    This proves only structural binding to the supplied validated-ref registry.
     It does not prove real-world causal independence or the truth of an attestation.
+    Prefer build_structurally_eligible_packet_refs() over caller-asserted registries.
     """
     source_ref = source_node.get("replication_packet_ref")
     edge_ref = edge.get("replication_packet_ref")
