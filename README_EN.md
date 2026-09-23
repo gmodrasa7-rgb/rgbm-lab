@@ -150,3 +150,11 @@ The ICM layer integrates existing sovereignty, non-disposability, weakest-node, 
 - Canonical: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md` / `_EN.md`
 - Core: **independent others may be long-run self-improvement infrastructure because they generate counterexamples, observations, and future branches unavailable to a single agent.**
 - The research therefore tests structures where self-preservation, independence, external observation, falsification, and reconnection reinforce each other.
+
+
+## Founder-Null Open Continuity
+
+- Korean Original 1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- English Original 2: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
+- Purpose: allow humans, AIs, and future intelligences to continue the research independently through public canon, falsifiable procedures, and provenance even if the founder is absent.
+- Founder intent is not authority; successor researchers may MODIFY/KILL prior conclusions.
