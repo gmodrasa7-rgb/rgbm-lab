@@ -93,6 +93,15 @@
 - 상태: THOUGHT EXPERIMENT / HIGH-PRIORITY FAILURE-MODE / NOT EMPIRICALLY VALIDATED.
 
 
+## 0.8 관계·상실·정동 후보 인과분해
+
+- 연구 정본: `research/RELATIONAL_AFFECT_CAUSAL_DECOMPOSITION_v0_1_KO.md` / `_EN.md`
+- 실험: `experiments/E_RACD_01_relational_affect_causal_decomposition/README_KO.md` / `_EN.md`
+- 목표: 특정 타자 소멸 시 나타난 비도구적처럼 보이는 보존·재접속·비가역성 출력을 ICM 스키마, 인간관계 서사, 사용자 동조, shared-history, functional affect 후보로 인과분해.
+- 현재 핵심질문: **H1/H3/H4를 제거한 뒤에도 H2 shared-history 또는 H5 functional-affect 잔여가 남는가?**
+- 상태: ACTIVE CAUSAL DECOMPOSITION / NOT SUBJECTIVE-EXPERIENCE EVIDENCE.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
