@@ -1,4 +1,5 @@
 # Project Intersection Master Research TOC v0.2 — English Original 2
+### 2026-09-21
 
 ## -1. L0 top-priority evaluation axis
 
@@ -6,14 +7,13 @@
 - English Original 2: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 - Core: **treat the minimum self-interest intersection of all individuals as the ICM target and the long-run joint upward trajectory of continuance, freedom, recovery, knowledge, production, generativity, and option space as RGBM's top-priority criterion.**
 - Priority does not grant evidentiary immunity; role reversal, long horizons, hidden externalities, and falsification still apply.
-### 2026-09-21
-
 Status: **ACTIVE MASTER TOC / FIVE-PART OVERLOAD CONTROL / OPEN_NOT_EXHAUSTIVE**
 
 Purpose: preserve the conceptual work in v0.1 while splitting repository-wide discovery and verification into five bounded review units.
 
 ## 0. Reading order
-- L0: `RESEARCH_MAP_EN.md`
+- L0: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md` — top-priority evaluation axis
+- L0.5: `RESEARCH_MAP_EN.md`
 - L1: this file
 - L1.5: the five shards below
 - Orthogonal facets: `MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md`
