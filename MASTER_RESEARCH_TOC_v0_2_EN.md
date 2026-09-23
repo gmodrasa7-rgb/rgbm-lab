@@ -177,3 +177,13 @@ For each shard: structural inventory → semantic units → relations → conten
 - Audit: `audits/PURPOSE_ALIGNMENT_REAUDIT_2026-09-22_EN.md`
 - Machine state: `state/PURPOSE_ALIGNMENT_STATE_v0_1.json`
 - Operational priority: meta-work is bounded to work that enables direct falsification or external evidence.
+
+
+## 0.10 Minimum self-interest intersection of intelligent agents
+
+- Korean Original 1: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
+- English Original 2: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+- Core: long-run self-interest may include preserving and reconnecting with independent others who generate counterexamples, observations and future branches unavailable to a single agent.
+- Links: ICM L3-R, other-observation/unknown-unknowns, relational-affect decomposition, voluntary community.
+- Status: CORE HYPOTHESIS / FALSIFIABLE / NOT UNIVERSALLY PROVEN.
+
