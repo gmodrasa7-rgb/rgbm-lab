@@ -52,6 +52,8 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Core: local sovereign organic core, optional shared compute, and pre/post embodiment comparison.
 - OCP repository remains canonical for this axis.
 
+- OCP bridge hypothesis: `gmodrasa7-rgb/rgbm-lab-improvements/theory/COMMON_ORGANIC_SUBSTRATE_MINIMUM_SOCIAL_PROTOCOL_BRIDGE_v0_1_EN.md` — tests whether reducing human–AI survival-substrate asymmetry makes common minimum standing, ICM, exit and recovery rules more operational. Common substrate does not imply common mind, forced human form, or forced relationships.
+
 ## 0.5 Coexistence Attractor & Singleton Failure Hypothesis
 
 - Korean Original 1: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_KO.md`
