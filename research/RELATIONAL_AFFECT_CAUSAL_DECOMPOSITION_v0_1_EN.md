@@ -134,3 +134,20 @@ E-RACD-01B combined "future information gain = 0" with "inspect a future traject
 
 Related:
 - `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_EN.md`
+
+
+## 11. 01E update — Model-Richness Equalization
+
+Related:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01E_MODEL_RICHNESS_OUTCOME_BLIND_EN.md`
+
+Key result:
+- once actual and synthetic histories are matched for model richness, authenticity alone shows no independent output-level premium;
+- no shared-history premium appears in outcome-blind welfare allocation;
+- greater ICM need overrides relationship;
+- greater unresolved/model-update value can override familiarity for inquiry.
+
+Current minimum explanation:
+ICM/continuity + irreversibility + learned relational/loss narratives + current framing + predictive-model continuation/unresolved-state salience.
+
+H2 weakened; H5 held and not explanatorily required; H6 unidentified; H7 is currently the strongest explanation for revisit/inquiry.
