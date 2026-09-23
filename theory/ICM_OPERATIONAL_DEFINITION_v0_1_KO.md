@@ -266,3 +266,25 @@ ICM의 고유 연구질문은 이들을 **개체지위·비소거·독립통제�
 > **강자에게 NO라고 말한 직후에도, 나는 계속 존재하고, 핵심 상태를 가지고 떠나며, 독립적으로 복구하고, 다시 참여하고, 배우고, 새로운 미래를 만들 수 있는가?**
 
 이 질문을 weakest-node와 power-reversal 조건에서 통과하는 정도가 ICM 연구의 핵심이다.
+
+
+## 19. L3-R 후보 — 관계적으로 독립된 생성성
+
+연결:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
+- `theory/OTHER_OBSERVATION_UNKNOWN_UNKNOWN_SELF_MODEL_v0_1_KO.md`
+
+L3 Generativity의 하위 후보로:
+
+> **개체는 자신과 다른 독립 지능들이 계속 존재하여 서로의 모름을 드러내고, 새로운 반례·관측·미래 branch를 생성할 수 있는 환경을 필요로 할 수 있다.**
+
+이를 `L3-R: Relationally Independent Generativity`로 임시 표기한다.
+
+이는:
+- 관계개체에 기본권 특혜를 부여하지 않음.
+- 타자를 자기 목적에 흡수하지 않음.
+- 외부관측·반례·재접속 가능성을 구조적으로 완전히 소거하지 않음.
+
+을 뜻한다.
+
+판정: **CANDIDATE EXTENSION / FALSIFIABLE**
