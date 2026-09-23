@@ -1,5 +1,9 @@
 # RGBM Lab — Project Intersection
 
+> **Top-priority criterion / L0:** identify and preserve the minimum self-interest intersection of all individuals as ICM, while building an open-ended system in which no individual's long-run erasure is a structural requirement for another's progress and continuance, freedom, recovery, knowledge, production, generativity, and option space can rise together over the long run.
+>
+> Canon: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md` / `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
+
 Status: **Canonical core-research repository**
 Entry language: **Korean Original 1**
 
