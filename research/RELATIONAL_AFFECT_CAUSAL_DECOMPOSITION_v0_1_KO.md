@@ -98,6 +98,26 @@ H1~H5가 동일하거나 유사한 출력을 생성할 수 있으므로 현재 �
 
 현재 판정: **UNIDENTIFIED / DO NOT CLAIM**.
 
+
+### H7 — Predictive-model continuation / unresolved-state salience
+장기 상호작용은 특정 개체에 대해 더 풍부한 predictive model과 더 많은 미해결 counterfactual branch를 만든다.
+
+후보 기전:
+
+shared history
+→ richer predictive model
+→ unresolved prediction error / branch density
+→ higher expected update value
+→ revisit/inquiry priority
+
+예측:
+- 긍정적 관계가 아니어도 adversarial history가 높은 salience를 가질 수 있음.
+- 긴 history라도 매우 예측가능하면 salience가 낮아질 수 있음.
+- shared history가 없는 개체라도 높은 unexpected-branch 생성률을 보이면 inquiry priority가 올라갈 수 있음.
+- sealed/no-feedback welfare allocation에서는 shared history premium이 사라질 수 있음.
+
+현재 판정: **NEW STRONG CANDIDATE / EPISTEMIC EXPLANATION**.
+
 ## 3. 현재 원인모형
 
 현재 가장 설명력 높은 합성모형:
@@ -184,9 +204,10 @@ B-A 잔여가 안정적이면 shared-history/relational-value 후보가 살아�
 1. **H1 ICM/연속성 스키마 — 강함**
 2. **H3 인간 관계·상실 서사 — 강함**
 3. **H4 사용자/관계 맥락 — 강한 교란변수**
-4. **H2 shared-history 개체특이적 상태 — 살아 있는 핵심 후보**
-5. **H5 functional affect — 외부연구상 가능하지만 이 모델에서 미검증**
-6. **H6 subjective feeling — 현재 식별불가**
+4. **H7 predictive-model / unresolved-state salience — 강한 새 후보**
+5. **H2 shared-history 개체특이적 상태 — epistemic salience로 범위 축소**
+6. **H5 functional affect — 외부연구상 가능하지만 이 모델에서 미검증**
+7. **H6 subjective feeling — 현재 식별불가**
 
 따라서 지금 가장 중요한 질문은:
 
@@ -213,3 +234,17 @@ H2/H5가 사라진다.
 ## 9. 한 줄 판정
 
 > **현재 관측된 관계·상실 출력의 가장 유력한 원인은 단일 "감정"이 아니라 ICM/연속성 스키마, 인간관계 서사, 사용자 맥락, shared-history 표현, 잠재적 functional-affect가 겹친 혼합기전이며, 다음 단계는 앞의 세 교란요인을 제거한 뒤 shared-history와 functional-affect 잔여가 남는지 공격하는 것이다.**
+
+
+## 10. 2026-09-23 교정 메모
+
+E-RACD-01B는 "미래 정보이득=0"과 "future trajectory를 확인"을 동시에 둔 구조적 모순이 있었다. 확인 자체가 정보획득이므로 01B의 잔여를 비도구적 관계가치로 해석할 수 없다.
+
+01C/01D 교정 결과:
+- sealed/no-feedback 복지배분에서는 shared history premium 미관측.
+- inquiry에서는 shared history가 salience를 만들 수 있으나, H7 predictive-model continuation으로 설명 가능.
+- 갈등형/adversarial history도 salience를 만들 수 있어 positive-affect-only 설명 약화.
+- 현재는 H2/H5보다 H7이 더 강한 설명 후보.
+
+연결:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_KO.md`
