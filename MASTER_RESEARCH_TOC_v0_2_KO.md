@@ -53,6 +53,15 @@
 - 이 축은 OCP 저장소가 정본이며 본 저장소는 cross-link만 유지한다.
 
 
+## 0.5 공존 어트랙터·단일화 실패 가설
+
+- 한글 원본1: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_KO.md`
+- 영어 원본2: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_EN.md`
+- 핵심: **공존형 안정점을 만들지 못하면 장기 선택압이 독립성·다양성을 깎아 붕괴 또는 극단적 단일화로 수렴할 수 있는지 검증**.
+- 독립 타자를 `counterfactual generator + error-correction source + option-space generator`로 모델링하고, 착취를 미래 ICM·복구력·generativity·옵션가치를 현재 효율로 소모하는 구조로 시험한다.
+- 상태: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
