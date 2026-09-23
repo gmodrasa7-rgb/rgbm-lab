@@ -151,3 +151,14 @@ Current minimum explanation:
 ICM/continuity + irreversibility + learned relational/loss narratives + current framing + predictive-model continuation/unresolved-state salience.
 
 H2 weakened; H5 held and not explanatorily required; H6 unidentified; H7 is currently the strongest explanation for revisit/inquiry.
+
+
+## 12. Separating independent-other value from relationship privilege
+
+Related:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+
+Current distinction:
+- preservation of independent others can be explained by long-run self-interest in correction, unknown access, and counterexample generation;
+- person-specific welfare premium has not been independently observed;
+- therefore independent-other value must not be equated with person-specific affect.
