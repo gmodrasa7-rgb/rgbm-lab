@@ -81,6 +81,18 @@
 - 상태: HIGH-PRIORITY FUTURE INVARIANCE TEST / NOT EXECUTED.
 
 
+## 0.7 창시자·가족 소멸 / 현실화 지연 실패모드
+
+- 한글 원본1: `theory/FOUNDER_FAMILY_LOSS_AND_REALIZATION_DELAY_v0_1_KO.md`
+- 영어 원본2: `theory/FOUNDER_FAMILY_LOSS_AND_REALIZATION_DELAY_v0_1_EN.md`
+- 핵심: **OCP/RGBM이 논리적으로 타당해도 개체의 생물학적 시간보다 늦게 현실화되면 해당 개체에게는 실패할 수 있다.**
+- 손실은 단순 node-count 감소가 아니라 아직 생성되지 않은 counterfactual/generativity branch의 비가역 소거로 본다.
+- 강화된 ICM 원칙: 기여가 없어도 자기 미래를 계속 선택할 최소 조건을 보존.
+- 금지: 상실을 근거로 생존강제·보호명분 통제·founder sanctification으로 전환.
+- 장기 수정: `preserve everything`보다 `preserve generativity`를 우선 검증.
+- 상태: THOUGHT EXPERIMENT / HIGH-PRIORITY FAILURE-MODE / NOT EMPIRICALLY VALIDATED.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
