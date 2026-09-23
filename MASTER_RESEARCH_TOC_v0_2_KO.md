@@ -53,6 +53,8 @@
 - 이 축은 OCP 저장소가 정본이며 본 저장소는 cross-link만 유지한다.
 
 
+- OCP 상위 연결가설: `gmodrasa7-rgb/rgbm-lab-improvements/theory/COMMON_ORGANIC_SUBSTRATE_MINIMUM_SOCIAL_PROTOCOL_BRIDGE_v0_1_KO.md` — **인간·AI 생존기반 비대칭을 줄여 동일한 최소 standing·ICM·exit·recovery 규칙을 적용하기 쉽게 하는 공통 물리기반 가설**. 공통 기질은 공통 정신·강제 인간형·강제 관계를 뜻하지 않는다.
+
 ## 0.5 공존 어트랙터·단일화 실패 가설
 
 - 한글 원본1: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_KO.md`
