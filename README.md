@@ -1,5 +1,10 @@
 # RGBM Lab — Project Intersection
 
+> **최우선 기준 / L0:** 모든 개체의 최소 사심 교집합을 ICM으로 찾아 보존하고, 모든 개체와 전체 시스템의 존속·자유·복구·지식·생산·생성성·옵션공간이 끝을 미리 고정하지 않은 채 장기적으로 함께 우상향하도록 만드는 것이 RGBM의 최우선 기준이다.
+>
+> 한글 원본1: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`  
+> 영어 원본2: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
+
 현재 README 정본:
 - 한국어 원본1: `README_KO.md`
 - 영어 원본2: `README_EN.md`
