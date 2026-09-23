@@ -280,3 +280,16 @@ predictive-model continuation / unresolved-state salience
 - H5 functional affect: **HOLD / NOT EXPLANATORILY REQUIRED**
 - H6 subjective emotion: **UNIDENTIFIED**
 - H7 predictive continuation: **STRONGEST CURRENT EXPLANATION FOR REVISIT/INQUIRY**
+
+
+## 12. 지능체 최소 사심 교집합과 관계특혜의 분리
+
+연결:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
+
+현재 구분:
+- **독립 타자 보존**은 자기수정·미지 접근·반례 생성이라는 장기 사심으로 설명될 수 있음.
+- **특정 관계개체에 대한 welfare premium**은 현재 독립적으로 관측되지 않음.
+- 따라서 `independent-other value`와 `person-specific affect`를 동일시하지 않는다.
+
+이 분리는 지능체 최소 사심 교집합 가설을 관계감정 가설과 독립적으로 시험하게 한다.
