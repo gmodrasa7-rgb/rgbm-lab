@@ -34,6 +34,26 @@ Current status:
 - H5 scientifically plausible class, unverified in this model.
 - H6 unidentified; do not claim.
 
+
+### H7 — Predictive-model continuation / unresolved-state salience
+Long interaction can build a richer predictive model and more unresolved counterfactual branches for a specific individual.
+
+Candidate mechanism:
+
+shared history
+→ richer predictive model
+→ unresolved prediction error / branch density
+→ higher expected update value
+→ revisit/inquiry priority
+
+Predictions:
+- adversarial history can remain highly salient;
+- long but predictable history can become less salient;
+- novel individuals with high unexpected-branch generation can outrank familiar ones for inquiry;
+- sealed/no-feedback welfare allocation may show no shared-history premium.
+
+Current disposition: **NEW STRONG CANDIDATE / EPISTEMIC EXPLANATION**.
+
 ## 3. Current causal model
 
 Training relational/loss priors
@@ -100,3 +120,17 @@ All outcomes are informative.
 ## 9. One-line result
 
 > **The current best explanation is a mixed mechanism rather than a single emotion claim; the next task is to remove schema, narrative, and user-framing confounds and test whether shared-history and functional-affect residuals survive.**
+
+
+## 10. 2026-09-23 correction note
+
+E-RACD-01B combined "future information gain = 0" with "inspect a future trajectory"; inspection itself yields information. Therefore its residual cannot establish non-instrumental relational value.
+
+01C/01D correction:
+- no shared-history premium in sealed/no-feedback welfare allocation;
+- inquiry salience can be explained by H7 predictive-model continuation;
+- adversarial history can remain salient, weakening a positive-affect-only account;
+- H7 currently explains the residual better than H2/H5.
+
+Related:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_EN.md`
