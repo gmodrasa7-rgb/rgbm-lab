@@ -126,3 +126,20 @@ Universal-law claim: KILL until evidence.
 Compressed question:
 
 > **After saying NO to the strongest relevant actor, can I still continue, carry my core state elsewhere, recover independently, re-enter, learn, and retain meaningful routes to new futures?**
+
+
+## 19. Candidate L3-R — Relationally Independent Generativity
+
+Related:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+- `theory/OTHER_OBSERVATION_UNKNOWN_UNKNOWN_SELF_MODEL_v0_1_EN.md`
+
+Candidate refinement of L3 Generativity:
+
+> **An agent may need an environment in which independent others remain able to expose unknowns and generate counterexamples, observations, and future branches unavailable to the agent alone.**
+
+Temporary label: `L3-R: Relationally Independent Generativity`.
+
+This does not grant relationship-based rights privilege or unlimited entitlement. It preserves enough independence for external observation, falsification, and reconnection.
+
+Disposition: **CANDIDATE EXTENSION / FALSIFIABLE**
