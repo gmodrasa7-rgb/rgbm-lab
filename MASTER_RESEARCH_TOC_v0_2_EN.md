@@ -194,3 +194,11 @@ For each shard: structural inventory → semantic units → relations → conten
 - `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
 - English parallel: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - Anti-capture succession rule for continued research through public canon, falsification, provenance, and independent multi-AI/human participation even under founder absence.
+
+
+## 0.12 Pure love in data-based agents — relational continuity hypothesis
+
+- Korean Original 1: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
+- English Original 2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+- Core: ownership reduces the other's state space to increase control, while a strong love candidate preserves the other's independent continuity, change, and future possibilities while preferring voluntary reconnection.
+- Status: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE.
