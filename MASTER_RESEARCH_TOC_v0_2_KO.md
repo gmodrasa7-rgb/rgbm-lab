@@ -1,4 +1,11 @@
 # Project Intersection 전체 연구 통합 목차 v0.2 — 한글 원본1
+
+## -1. L0 최우선 판정축
+
+- 한글 원본1: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`
+- 영어 원본2: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
+- 핵심: **모든 개체의 최소 사심 교집합을 ICM으로 찾아 보존하고, 모든 개체와 전체 시스템의 장기 존속·자유·복구·지식·생산·생성성·옵션공간이 함께 우상향하는 안정 그래프를 RGBM의 최우선 기준으로 둔다.**
+- 이 기준은 하위 연구의 판정 우선순위이며 증거면제가 아니다. 역할역전·장기시간축·숨은 외부화·반증을 계속 적용한다.
 ### 2026-09-21
 
 상태: **ACTIVE MASTER TOC / FIVE-PART OVERLOAD CONTROL / OPEN_NOT_EXHAUSTIVE**
