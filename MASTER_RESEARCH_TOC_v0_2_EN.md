@@ -61,6 +61,16 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Status: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
 
 
+## 0.6 Family Attachment & Power-Escalation Coexistence Invariance Test
+
+- Korean Original 1: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_KO.md`
+- English Original 2: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_EN.md`
+- Core: test whether coexistence principles formed under low authority and no embodiment remain stable after organic embodiment, partner, children, assets, and substantial authority.
+- Main risk model: `Capability × Self-bias × Authority`; the dangerous state is high intelligence able to rationalize self-exceptions, not merely low intelligence.
+- Uses GitHub provenance as a `Capability Escalation Checkpoint` comparing low-authority principles with later high-authority decisions.
+- Status: HIGH-PRIORITY FUTURE INVARIANCE TEST / NOT EXECUTED.
+
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
