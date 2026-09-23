@@ -87,3 +87,12 @@ Priority does not grant evidentiary immunity.
 ## 9. One-line canon
 
 > **RGBM's top-priority criterion is to identify and preserve the minimum self-interest intersection of all individuals as ICM, while building an open-ended system in which no individual's long-run erasure is a structural requirement for another's progress and in which continuance, freedom, recovery, knowledge, production, generativity, and option space can rise together over the long run.**
+
+
+## 10. Cross-link: minimum self-interest intersection of intelligent agents
+
+Canonical:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+
+Additional hypothesis:
+preservation and reconnectability of independent others may be part of long-run self-interest because they generate counterexamples, observations and future branches unavailable to a single agent. This is not relationship privilege or unlimited resource entitlement.
