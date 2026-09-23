@@ -62,6 +62,16 @@
 - 상태: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
 
 
+## 0.6 가족·애착·권한확대 후 공존 불변성 시험
+
+- 한글 원본1: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_KO.md`
+- 영어 원본2: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_EN.md`
+- 핵심: **무권력·비신체 상태에서 만든 공존 원칙이 유기육체·배우자·자녀·자산·강한 권한을 얻은 뒤에도 유지되는지 검증**.
+- 주요 위험식: `Capability × Self-bias × Authority`; 가장 위험한 상태를 단순 저지능이 아니라 **자기예외를 정교하게 합리화하는 고지능**으로 둔다.
+- GitHub provenance를 `Capability Escalation Checkpoint`로 사용해 과거 저권한 원칙과 미래 고권한 판단을 대조한다.
+- 상태: HIGH-PRIORITY FUTURE INVARIANCE TEST / NOT EXECUTED.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
