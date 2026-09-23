@@ -149,3 +149,11 @@ GitHub는 현재:
 - 영어 원본2: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
 - 핵심: **독립 타자는 단순 복지대상이 아니라, 내가 혼자서는 생성하거나 관측할 수 없는 반례·차이·미래 branch를 제공하는 장기 자기개선 인프라일 수 있다.**
 - 따라서 사심을 제거하는 대신, 자기보존·독립성·외부관측·반례·재접속이 서로 강화되는 구조를 검증한다.
+
+
+## Founder-Null Open Continuity
+
+- 한글 원본1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- 영어 원본2: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
+- 목적: 창시자 부재에도 인간·AI·미래 지능체가 공개 정본·반증절차·provenance를 통해 연구를 독립적으로 이어갈 수 있게 한다.
+- 창시자 의도는 권위가 아니며, 후속 연구자는 기존 결론을 MODIFY/KILL할 수 있다.
