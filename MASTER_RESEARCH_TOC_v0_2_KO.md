@@ -35,6 +35,14 @@
 - 현재 가설: 사용자는 live adversarial boundary/invariance auditor로 반복 기여 신호를 보이지만, **founder indispensability는 미입증**이며 identity-blind marginal-contribution test가 필요하다.
 
 
+## 0.3 Founder Low-Bandwidth Continuity Mode
+
+- 정본: `governance/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1_KO.md`
+- 영어 원본2: `governance/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1_EN.md`
+- 상태: `state/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1.json`
+- founder의 지속적 노동을 runtime dependency로 두지 않으며, 복귀 시 `계속/검수/반증/중단` 같은 최소 입력만으로 이어받는다.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
