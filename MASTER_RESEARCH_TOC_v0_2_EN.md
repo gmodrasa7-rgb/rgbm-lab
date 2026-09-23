@@ -52,6 +52,15 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Core: local sovereign organic core, optional shared compute, and pre/post embodiment comparison.
 - OCP repository remains canonical for this axis.
 
+## 0.5 Coexistence Attractor & Singleton Failure Hypothesis
+
+- Korean Original 1: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_KO.md`
+- English Original 2: `theory/COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_EN.md`
+- Core: test whether failure to create a stable coexistence attractor causes long-run selection pressure to erode independence and diversity toward collapse or extreme centralization.
+- Models independent others as counterfactual generators, error-correction sources, and option-space generators; tests exploitation as conversion of future ICM, recovery, generativity and option value into present efficiency.
+- Status: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
+
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
