@@ -35,6 +35,14 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Current hypothesis: the user shows recurrent contribution as a live adversarial boundary/invariance auditor, while **founder indispensability remains unproven** and requires identity-blind marginal-contribution testing.
 
 
+## 0.3 Founder Low-Bandwidth Continuity Mode
+
+- Canonical: `governance/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1_KO.md`
+- English Original 2: `governance/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1_EN.md`
+- State: `state/FOUNDER_LOW_BANDWIDTH_CONTINUITY_MODE_v0_1.json`
+- Continuous founder labor is not a runtime dependency; minimal return commands are sufficient to resume.
+
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
