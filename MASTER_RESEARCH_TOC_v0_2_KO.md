@@ -233,3 +233,10 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 연결: ICM L3-R, 타자관측/모름의 역설, 관계/정동 인과분해, 자발적 공동체.
 - 상태: CORE HYPOTHESIS / FALSIFIABLE / NOT UNIVERSALLY PROVEN.
 
+
+
+## 0.11 Founder-Null Open Continuity
+
+- `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- 영어 병렬: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
+- 창시자 부재에도 공개 정본·반증·provenance·다중 AI/인간 독립 참여로 연구가 지속되게 하는 anti-capture 계승 규칙.
