@@ -143,3 +143,10 @@ The ICM layer integrates existing sovereignty, non-disposability, weakest-node, 
 - combines weakest protected node, controller betrayal, false sanction, correlated provider failure, recovery, power reversal, and re-entry
 - hard floors and weakest-node status dominate aggregate/scalar diagnostics
 - synthetic identification evidence only; no real-world probability inference
+
+
+## New core hypothesis — minimum self-interest intersection
+
+- Canonical: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md` / `_EN.md`
+- Core: **independent others may be long-run self-improvement infrastructure because they generate counterexamples, observations, and future branches unavailable to a single agent.**
+- The research therefore tests structures where self-preservation, independence, external observation, falsification, and reconnection reinforce each other.
