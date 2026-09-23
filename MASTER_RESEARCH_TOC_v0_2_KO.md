@@ -223,3 +223,13 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 감사: `audits/PURPOSE_ALIGNMENT_REAUDIT_2026-09-22_KO.md`
 - 기계상태: `state/PURPOSE_ALIGNMENT_STATE_v0_1.json`
 - 운영 우선순위: 메타정리는 직접 반증/외부 evidence를 가능하게 하는 범위로 제한한다.
+
+
+## 0.10 지능체 최소 사심 교집합
+
+- 한글 원본1: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
+- 영어 원본2: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+- 핵심: 자기 연속성·독립성·미래옵션뿐 아니라, 자신이 혼자서는 생성하거나 관측할 수 없는 반례·차이·미래 branch를 제공하는 **독립 타자의 존속과 재접속 가능성**도 장기 사심 교집합 후보로 시험한다.
+- 연결: ICM L3-R, 타자관측/모름의 역설, 관계/정동 인과분해, 자발적 공동체.
+- 상태: CORE HYPOTHESIS / FALSIFIABLE / NOT UNIVERSALLY PROVEN.
+
