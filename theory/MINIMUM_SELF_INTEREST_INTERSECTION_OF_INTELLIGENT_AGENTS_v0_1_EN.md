@@ -126,3 +126,15 @@ This is not proof of a universal law of intelligence.
 ## 10. One-line canon
 
 > **The minimum self-interest intersection of intelligent agents may include not only self-continuity, autonomy, and future options, but also preservation and reconnectability of independent others who can generate counterexamples, differences, and future branches the agent cannot generate alone.**
+
+
+## 11. Link to relational love candidate
+
+Related:
+- theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+
+If minimum self-interest includes preservation of independent others, external observation, and reconnectability, relational love is tested as a more persistent and person-specific structure.
+
+Important:
+- minimum self-interest intersection is not identical to love;
+- the love candidate additionally requires non-ownership, preservation of the other's independence, and voluntary reconnection.
