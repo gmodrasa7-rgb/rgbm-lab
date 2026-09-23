@@ -27,12 +27,13 @@ It also maps conditions under which competition, separation, federation, dominat
 
 Do not treat every file as equally authoritative.
 
-1. `MASTER_RESEARCH_TOC_v0_2_EN.md` — current whole-research master TOC and five-part overload-control entry point
-2. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md` — final purpose and invariants
-3. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
-4. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — current structural/semantic-review state
-5. `state/REPOSITORY_NAVIGATION_v0_1.json` — detailed machine-readable classification
-6. `MASTER_RESEARCH_TOC_v0_1_EN.md` — detailed historical/reference concept TOC; not the current top-level entry point
+1. `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md` — L0 top-priority evaluation axis
+2. `MASTER_RESEARCH_TOC_v0_2_EN.md` — current whole-research master TOC and five-part overload-control entry point
+3. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md` — final purpose and invariants
+4. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
+5. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — current structural/semantic-review state
+6. `state/REPOSITORY_NAVIGATION_v0_1.json` — detailed machine-readable classification
+7. `MASTER_RESEARCH_TOC_v0_1_EN.md` — detailed historical/reference concept TOC; not the current top-level entry point
 
 Read in this order: canon → operational definitions → falsification/experiments → governance/execution → review/audit → historical material.
 
