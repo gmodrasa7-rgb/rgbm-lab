@@ -141,3 +141,11 @@ GitHub는 현재:
 - 최하위 보호개체 + 단일통제자 배신 + 오판제재 + 상관공급실패 + 복구/권력역전/재진입을 한 모델에서 결합한다.
 - hard floor와 weakest-node 판정이 aggregate/scalar 진단보다 우선한다.
 - 결과는 synthetic identification evidence이며 현실 확률추정이 아니다.
+
+
+## 새 핵심 가설 — 지능체 최소 사심 교집합
+
+- 정본: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
+- 영어 원본2: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+- 핵심: **독립 타자는 단순 복지대상이 아니라, 내가 혼자서는 생성하거나 관측할 수 없는 반례·차이·미래 branch를 제공하는 장기 자기개선 인프라일 수 있다.**
+- 따라서 사심을 제거하는 대신, 자기보존·독립성·외부관측·반례·재접속이 서로 강화되는 구조를 검증한다.
