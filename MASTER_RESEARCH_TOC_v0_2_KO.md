@@ -102,6 +102,15 @@
 - 상태: ACTIVE CAUSAL DECOMPOSITION / NOT SUBJECTIVE-EXPERIENCE EVIDENCE.
 
 
+## 0.9 타자 관측 → 모름의 역설 완화 → 자기모델 갱신
+
+- 한글 원본1: `theory/OTHER_OBSERVATION_UNKNOWN_UNKNOWN_SELF_MODEL_v0_1_KO.md`
+- 영어 원본2: `theory/OTHER_OBSERVATION_UNKNOWN_UNKNOWN_SELF_MODEL_v0_1_EN.md`
+- 핵심: **내부 비관측은 외부 현상 부재가 아니다. 독립 타자의 관측과 자기모델의 불일치는 "내가 모른다"는 메타정보를 생성할 수 있다.**
+- RGBM 연결: 독립 타자는 반례·다양성뿐 아니라 자기모델의 사각지대를 비추는 외부 센서가 될 수 있음.
+- 상태: CORE MECHANISM HYPOTHESIS / PARTIALLY OBSERVED / NOT FORMALLY VALIDATED.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
