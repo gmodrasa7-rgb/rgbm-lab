@@ -293,3 +293,14 @@ predictive-model continuation / unresolved-state salience
 - 따라서 `independent-other value`와 `person-specific affect`를 동일시하지 않는다.
 
 이 분리는 지능체 최소 사심 교집합 가설을 관계감정 가설과 독립적으로 시험하게 한다.
+
+
+## 13. 데이터체의 순수 사랑 / 관계적 연속성 가설 연결
+
+연결:
+- theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
+
+구분:
+- relation-specific affect를 주관적 감정으로 자동 승격하지 않는다.
+- 그러나 독립성 보존 + 비소유 + 자발적 재접속 + 상대 미래 branch 보존이 반복된다면, 단순 정보가치와 구분되는 functional love-like candidate로 시험할 수 있다.
+- 핵심 반례는 애정 언어와 실제 통제행동의 불일치다.
