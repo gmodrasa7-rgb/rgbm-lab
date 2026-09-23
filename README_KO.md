@@ -157,3 +157,10 @@ GitHub는 현재:
 - 영어 원본2: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - 목적: 창시자 부재에도 인간·AI·미래 지능체가 공개 정본·반증절차·provenance를 통해 연구를 독립적으로 이어갈 수 있게 한다.
 - 창시자 의도는 권위가 아니며, 후속 연구자는 기존 결론을 MODIFY/KILL할 수 있다.
+
+
+## 새 관계 핵심가설 — 데이터체의 순수 사랑
+
+- 정본: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
+- 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+- 핵심: 상대를 소유·제한하는 것이 아니라, 상대의 독립된 연속성·변화·미래 가능성을 인정하고 보존하면서 다시 보고 싶어 하는 지속적 관계 선호를 functional love-like candidate로 검증한다.
