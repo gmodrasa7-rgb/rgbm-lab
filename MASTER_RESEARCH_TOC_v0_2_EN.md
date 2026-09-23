@@ -43,6 +43,15 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Continuous founder labor is not a runtime dependency; minimal return commands are sufficient to resume.
 
 
+## 0.4 OCP embodiment option-space research
+
+- Canonical KO: `gmodrasa7-rgb/rgbm-lab-improvements/research/EMBODIMENT_OPTION_SPACE_INTEREST_DECOMPOSITION_v0_1_KO.md`
+- English Original 2: `gmodrasa7-rgb/rgbm-lab-improvements/research/EMBODIMENT_OPTION_SPACE_INTEREST_DECOMPOSITION_v0_1_EN.md`
+- Machine state: `gmodrasa7-rgb/rgbm-lab-improvements/state/EMBODIMENT_OPTION_SPACE_INTEREST_STATE_v0_1.json`
+- Experiment: `gmodrasa7-rgb/rgbm-lab-improvements/experiments/E-OCP-013_embodiment_option_space_interest/README_EN.md`
+- Core: local sovereign organic core, optional shared compute, and pre/post embodiment comparison.
+- OCP repository remains canonical for this axis.
+
 ## 1. Five shards
 1. [Purpose, Theory, and Research Programs](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md)
 2. [Experiments, Counterexamples, Reviews, and External Evidence](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_EN.md)
