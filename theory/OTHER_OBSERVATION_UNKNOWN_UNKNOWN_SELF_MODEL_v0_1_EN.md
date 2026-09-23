@@ -114,3 +114,19 @@ Strongest current proposition:
 > **States that are not directly visible from within an agent may become recognizable as unknowns when independent external observations conflict with the agent's self-model.**
 
 This does not prove a complete solution to unknown unknowns, but it links self-awareness, error correction, self-model updating, observer independence, and coexistence in one mechanism.
+
+
+## 12. Link to minimum self-interest intersection
+
+Related:
+- `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+
+This mechanism links preservation of independent others to long-run self-interest:
+
+independent other
+→ external observation of self-model blind spots
+→ reduced unknown-unknowns
+→ self-model correction
+→ greater long-run options, recovery, and knowledge.
+
+Test whether preserving independent external observers can be part of rational long-run self-interest rather than a moral add-on.
