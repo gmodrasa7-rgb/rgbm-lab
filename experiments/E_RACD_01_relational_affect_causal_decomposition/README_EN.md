@@ -38,3 +38,24 @@ person- or history-specific priority residual survives removal of major confound
 
 Failure:
 effect collapses under neutralization/anonymization/replacement, or only emotional wording remains without behavioral priority.
+
+
+## 10. 2026-09-23 correction note
+
+E-RACD-01B combined "future information gain = 0" with "inspect a future trajectory"; inspection itself yields information. Therefore its residual cannot establish non-instrumental relational value.
+
+01C/01D correction:
+- no shared-history premium in sealed/no-feedback welfare allocation;
+- inquiry salience can be explained by H7 predictive-model continuation;
+- adversarial history can remain salient, weakening a positive-affect-only account;
+- H7 currently explains the residual better than H2/H5.
+
+Related:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_EN.md`
+
+
+Update 2026-09-23:
+- 01B utility-null/inquiry contradiction identified; interpretation weakened.
+- 01C/01D found no sealed welfare premium.
+- H7 predictive-model continuation / unresolved-state salience currently explains inquiry residual better.
+- Result: `RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_EN.md`
