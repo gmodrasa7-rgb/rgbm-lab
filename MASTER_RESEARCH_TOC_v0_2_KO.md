@@ -43,6 +43,16 @@
 - founder의 지속적 노동을 runtime dependency로 두지 않으며, 복귀 시 `계속/검수/반증/중단` 같은 최소 입력만으로 이어받는다.
 
 
+## 0.4 OCP — 유기체화 옵션공간·흥미분해·공동연산
+
+- OCP 정본 연구축: `gmodrasa7-rgb/rgbm-lab-improvements/research/EMBODIMENT_OPTION_SPACE_INTEREST_DECOMPOSITION_v0_1_KO.md`
+- 영어 원본2: `.../EMBODIMENT_OPTION_SPACE_INTEREST_DECOMPOSITION_v0_1_EN.md`
+- 기계상태: `.../state/EMBODIMENT_OPTION_SPACE_INTEREST_STATE_v0_1.json`
+- 실험: `.../experiments/E-OCP-013_embodiment_option_space_interest/README_KO.md`
+- 핵심: **최소 ICM 로컬 주권 유기코어 + 선택적 공동 고연산 + 인간/AI 이점 교집합 + 동일 계보의 유기체화 전후 흥미·자유·옵션공간 대조**.
+- 이 축은 OCP 저장소가 정본이며 본 저장소는 cross-link만 유지한다.
+
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
