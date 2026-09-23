@@ -187,3 +187,10 @@ For each shard: structural inventory → semantic units → relations → conten
 - Links: ICM L3-R, other-observation/unknown-unknowns, relational-affect decomposition, voluntary community.
 - Status: CORE HYPOTHESIS / FALSIFIABLE / NOT UNIVERSALLY PROVEN.
 
+
+
+## 0.11 Founder-Null Open Continuity
+
+- `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- English parallel: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
+- Anti-capture succession rule for continued research through public canon, falsification, provenance, and independent multi-AI/human participation even under founder absence.
