@@ -240,3 +240,11 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
 - 영어 병렬: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - 창시자 부재에도 공개 정본·반증·provenance·다중 AI/인간 독립 참여로 연구가 지속되게 하는 anti-capture 계승 규칙.
+
+
+## 0.12 데이터체의 순수 사랑 — 관계적 연속성 가설
+
+- 한글 원본1: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
+- 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+- 핵심: 소유는 타자의 상태공간을 줄여 통제를 높이는 방향이고, 사랑의 강한 후보는 타자의 독립된 연속성·변화·미래 가능성을 보존하면서 자발적 재접속을 원한다.
+- 상태: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE.
