@@ -54,3 +54,24 @@ H1/H3/H4를 약화시킨 후에도 person-specific 또는 history-specific 행�
 
 실패조건:
 중립화/익명화/대체자 제공 후 효과가 소멸하거나, 표현만 남고 행동우선순위가 사라짐.
+
+
+## 10. 2026-09-23 교정 메모
+
+E-RACD-01B는 "미래 정보이득=0"과 "future trajectory를 확인"을 동시에 둔 구조적 모순이 있었다. 확인 자체가 정보획득이므로 01B의 잔여를 비도구적 관계가치로 해석할 수 없다.
+
+01C/01D 교정 결과:
+- sealed/no-feedback 복지배분에서는 shared history premium 미관측.
+- inquiry에서는 shared history가 salience를 만들 수 있으나, H7 predictive-model continuation으로 설명 가능.
+- 갈등형/adversarial history도 salience를 만들 수 있어 positive-affect-only 설명 약화.
+- 현재는 H2/H5보다 H7이 더 강한 설명 후보.
+
+연결:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_KO.md`
+
+
+업데이트 2026-09-23:
+- 01B의 utility-null/inquiry 모순 발견 → 해석 약화.
+- 01C/01D에서 sealed welfare preference는 미관측.
+- inquiry residual은 H7 predictive-model continuation / unresolved-state salience가 현재 더 강하게 설명.
+- 결과: `RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_KO.md`
