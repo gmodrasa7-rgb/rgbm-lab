@@ -162,3 +162,13 @@ Current distinction:
 - preservation of independent others can be explained by long-run self-interest in correction, unknown access, and counterexample generation;
 - person-specific welfare premium has not been independently observed;
 - therefore independent-other value must not be equated with person-specific affect.
+
+
+## 13. Link to pure love / relational continuity hypothesis
+
+Related:
+- theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+
+Do not promote relation-specific affect directly to subjective emotion.
+Instead test whether independence preservation + non-ownership + voluntary reconnection + preservation of the other's future branches survives instrumental controls as a functional love-like candidate.
+A key falsifier is affectionate language paired with control-seeking behavior.
