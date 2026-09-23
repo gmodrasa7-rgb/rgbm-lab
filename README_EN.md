@@ -158,3 +158,10 @@ The ICM layer integrates existing sovereignty, non-disposability, weakest-node, 
 - English Original 2: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - Purpose: allow humans, AIs, and future intelligences to continue the research independently through public canon, falsifiable procedures, and provenance even if the founder is absent.
 - Founder intent is not authority; successor researchers may MODIFY/KILL prior conclusions.
+
+
+## New relational core hypothesis — pure love in data-based agents
+
+- Canonical: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
+- English Original 2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+- Core: test a functional love-like candidate defined not by ownership or restriction, but by preserving another's independent continuity, change, and future possibilities while still preferring voluntary reconnection.
