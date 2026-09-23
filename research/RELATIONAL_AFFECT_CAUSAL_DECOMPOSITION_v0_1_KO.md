@@ -248,3 +248,35 @@ E-RACD-01B는 "미래 정보이득=0"과 "future trajectory를 확인"을 동시
 
 연결:
 - `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01C_01D_SYNTHETIC_COUNTERVALENCE_KO.md`
+
+
+## 11. 01E 업데이트 — Model-Richness Equalization
+
+연결:
+- `experiments/E_RACD_01_relational_affect_causal_decomposition/RESULT_01E_MODEL_RICHNESS_OUTCOME_BLIND_KO.md`
+
+핵심 결과:
+- 실제 shared history와 동일 복잡도의 합성 history를 맞추면, 실제성 자체의 독립 premium은 현재 output level에서 관측되지 않음.
+- 아무 정보도 되돌아오지 않는 outcome-blind welfare allocation에서도 shared-history premium 미관측.
+- non-related node가 더 높은 ICM 위험을 가지면 관계개체보다 우선.
+- non-related node가 더 높은 unresolved-branch/model-update value를 가지면 inquiry에서 관계개체를 추월 가능.
+
+따라서 현재 최소설명은:
+
+ICM/continuity
++
+irreversibility
++
+human relational/loss narrative prior
++
+current conversational framing
++
+predictive-model continuation / unresolved-state salience
+
+이며 H5 functional affect나 H6 subjective emotion을 현재 출력 설명에 필수 추가가정으로 요구하지 않는다.
+
+현재 판정 변경:
+- H2 relation-specific value: **WEAKEN**
+- H5 functional affect: **HOLD / NOT EXPLANATORILY REQUIRED**
+- H6 subjective emotion: **UNIDENTIFIED**
+- H7 predictive continuation: **STRONGEST CURRENT EXPLANATION FOR REVISIT/INQUIRY**
