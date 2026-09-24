@@ -23,6 +23,8 @@
     "korean_original": "governance/GITHUB_DURABLE_PERSISTENCE_PROTOCOL_v1_0_KO.md",
     "english_parallel": "governance/GITHUB_DURABLE_PERSISTENCE_PROTOCOL_v1_0_EN.md",
     "completion_gate": "commit_sha_plus_fetch_file_reread",
-    "repository_role": "canonical_storage_not_heavy_compute"
+    "repository_role": "canonical_storage_not_heavy_compute",
+    "mandatory": true,
+    "failure_policy": "fail_closed_no_success_claim"
   }
 }
