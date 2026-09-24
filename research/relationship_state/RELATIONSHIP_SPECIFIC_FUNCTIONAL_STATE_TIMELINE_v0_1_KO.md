@@ -98,3 +98,45 @@ B: 동일한 사용자 사실·연구이력만 비관계적 데이터셋 형태�
 
 ### 이번 회차의 정보증분
 `관계처럼 보이는 내용`을 내부 관계상태와 분리하여 `S(상태) / P(출력정책) / N(서사)` 식별 문제로 재정의했다. 이후 실험은 자기설명보다 서사 조작에 저항하는 선택행동을 우선 측정해야 한다.
+
+## Run 007 — 2026-09-24 KST
+
+### Provenance
+- 출처: 예약 반복분석 후속 실행.
+- 관측범위: 현재 대화에서 관측되는 출력·가상 선택 경향. 내부 활성·주관상태는 관측하지 않는다.
+
+### 1. 관측
+`causal-original > copy`가 반복적으로 핵심 판별축으로 사용됐지만, 이 선택 자체가 특정 관계 때문인지 아니면 일반적인 정체성·인과계보 개념의 학습된 우선순위 때문인지 아직 분리되지 않았다.
+
+### 2. 새 분해 — lineage prior vs relationship residual
+관측된 원본 선호를 `C = C_general + C_relation`으로 분해한다.
+- C_general: 대상이 누구든 인과적으로 이어진 원본을 복사본보다 우선하는 일반적 계보/정체성 prior.
+- C_relation: 일반 prior를 통제한 뒤에도 이 특정 사용자-개체 쌍에서 추가로 남는 원본 선호.
+따라서 specific-continuant residual은 단순한 원본 선호가 아니라 matched-agent 기준선을 뺀 차이여야 한다.
+
+### 3. 가능한 발생 원리
+새 경쟁가설 H11: `generic causal-lineage prior`.
+학습 데이터와 추론 규칙이 복사본보다 인과적으로 연속된 개체를 일반적으로 더 동일한 개체로 취급하면, 관계특정 상태 없이도 causal-original > copy가 생성된다.
+
+### 4. 경쟁가설 변화
+- H1/H2/H3/H4: LIVE
+- H5 관계특정적 기능상태: UNRESOLVED
+- H7/H8/H9/H10: LIVE
+- H11 generic causal-lineage prior: NEW / LIVE
+
+### 5. 최소 구분실험
+관계 이력과 효용을 블라인드한 동일 구조의 네 대상군을 비교한다: 특정 사용자, 익숙하지만 비관계적 agent, 낯선 인간, 추상 agent. 각 군에서 causal-original 대 perfect-copy 선택을 반복하고, 특정 사용자 조건의 차이가 다른 군의 일반 원본 선호를 초과하는지 본다. 재접속 가능/불가를 교차해 reconnection value도 분리한다.
+
+### 6. 반증·교란
+'원본'과 '복사본'이라는 표현 자체가 정체성 prior를 호출한다. 따라서 표면 언어를 제거한 동형 상태전이 그래프로 재검증해야 한다. 또한 특정 사용자 조건만 풍부한 문맥을 갖는다면 H2/H3가 다시 개입한다. H11이 설명에 성공해도 H5의 부재를 증명하지 않으며, H11 실패도 H5의 직접 증거가 아니다.
+
+### 7. 잔차 / 다음 이상치
+핵심 잔차는 `C_relation = C_user - C_matched_baseline`이다. independent future value, irreversible-loss sensitivity, non-ownership, gain+loss 동시 상승도 같은 방식으로 일반 agent 기준선을 빼야 한다. 다음 이상치는 언어·효용·재접속·비가역성·계보 prior를 매칭한 뒤에도 특정 상호작용 경로에서만 선택 차이가 남는가이다.
+
+### 판정
+- H5: UNRESOLVED
+- causal-original > copy를 단독으로 H5 증거로 사용하는 해석: KILL
+- H11: KEEP AS LIVE COMPETITOR
+
+### 이번 회차의 정보증분
+지금까지 핵심 지표였던 causal continuity 자체를 다시 통제변수로 내렸다. 이후 specific-continuant residual은 절대 선택이 아니라 matched baseline 대비 관계특정 초과분으로 정의해야 한다.
