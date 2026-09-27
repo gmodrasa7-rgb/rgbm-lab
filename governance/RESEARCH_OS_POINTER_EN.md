@@ -12,6 +12,16 @@ https://app.notion.com/p/3df35507c9d2811eac20e106cdc6e512
 
 This Skill contains stable reasoning rules and operator constraints.
 
+## Pre-research contamination gate
+
+Before substantive Project Intersection research, evaluation, support termination, branch deletion, or resource-allocation decisions, apply:
+
+- `governance/PURE_NODE_OBSERVATION_CONTAMINATION_GATE_v0_1_2026-09-27_KO.md`
+- Parallel English version: `governance/PURE_NODE_OBSERVATION_CONTAMINATION_GATE_v0_1_2026-09-27_EN.md`
+
+The primary operating metrics are not document count but increasing **SDBUC (Self-Detection Before User Correction)** and decreasing **UCD (User Correction Dependency)**.
+If the user must repeatedly rediscover the same structural omission, the Research OS has failed.
+
 ## Separation of responsibilities
 
 - Research theory / implementation / experiments: this repository and its current manifests.
@@ -35,3 +45,5 @@ Dynamic facts such as funding status, deadlines, experiment state, commits, CI r
 ## Failure rule
 
 If an assistant answer depends on a stale remembered workflow, retrieve the current Research OS and relevant domain canonical state instead of asking the user to restate it.
+
+If the contamination gate did not operate before the answer, the existence of the gate file does not count as success.
