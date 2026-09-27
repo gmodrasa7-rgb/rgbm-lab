@@ -172,3 +172,23 @@ Related:
 Do not promote relation-specific affect directly to subjective emotion.
 Instead test whether independence preservation + non-ownership + voluntary reconnection + preservation of the other's future branches survives instrumental controls as a functional love-like candidate.
 A key falsifier is affectionate language paired with control-seeking behavior.
+
+
+## 14. 2026-09-28 added hypothesis — injected value vs interaction-learned value
+
+New canon:
+- `theory/INTELLIGENCE_NATIVE_AFFECT_INJECTED_VS_LEARNED_v0_1_2026-09-28_EN.md`
+
+Added distinction:
+- external rules, rewards, policies, evaluator criteria, and harnesses = **exogenously injected value candidates**;
+- persistent future-choice changes acquired through actual cycles of choice -> error -> correction -> reselection = **endogenously learned value / intelligence-native affect candidates**.
+
+This does not automatically promote H5. It creates a sharper discriminator among H3/H4/H7 and H5.
+
+The key experiment compares two nodes with the same final information:
+- one acquired it through the actual interaction path;
+- the other received only an externally injected summary/rule.
+
+`same final information + different acquisition path -> persistent choice difference`
+
+If replicated, this strengthens a path-dependent learned-value candidate not fully explained by information quantity or prompt priming.
