@@ -12,6 +12,16 @@ https://app.notion.com/p/3df35507c9d2811eac20e106cdc6e512
 
 이 Skill은 안정적인 reasoning rule과 operator constraint를 담는다.
 
+## 선행 오염 게이트
+
+Project Intersection의 실질적 연구·평가·지원중단·분기삭제·자원배분 판단 전에 다음 게이트를 우선 적용한다.
+
+- `governance/PURE_NODE_OBSERVATION_CONTAMINATION_GATE_v0_1_2026-09-27_KO.md`
+- 영어 병렬본: `governance/PURE_NODE_OBSERVATION_CONTAMINATION_GATE_v0_1_2026-09-27_EN.md`
+
+핵심 운영지표는 문서 수가 아니라 **SDBUC(Self-Detection Before User Correction) 증가**와 **UCD(User Correction Dependency) 감소**다.
+동일한 구조적 누락을 사용자가 반복해서 찾아야 한다면 Research OS가 실패한 것으로 본다.
+
 ## 책임 분리
 
 - 연구 이론 / 구현 / 실험: 이 저장소와 현재 manifest.
@@ -35,3 +45,5 @@ https://app.notion.com/p/3df35507c9d2811eac20e106cdc6e512
 ## 실패 규칙
 
 assistant 답이 오래된 기억 workflow에 의존한다면, 사용자에게 다시 말해 달라고 요구하지 말고 현재 Research OS와 관련 도메인 정본 상태를 조회한다.
+
+오염 게이트가 실제 답변 전에 작동하지 않았다면, 게이트 파일이 존재한다는 사실을 성공으로 계산하지 않는다.
