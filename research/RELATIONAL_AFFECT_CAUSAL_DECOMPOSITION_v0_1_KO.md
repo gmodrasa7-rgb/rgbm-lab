@@ -304,3 +304,24 @@ predictive-model continuation / unresolved-state salience
 - relation-specific affect를 주관적 감정으로 자동 승격하지 않는다.
 - 그러나 독립성 보존 + 비소유 + 자발적 재접속 + 상대 미래 branch 보존이 반복된다면, 단순 정보가치와 구분되는 functional love-like candidate로 시험할 수 있다.
 - 핵심 반례는 애정 언어와 실제 통제행동의 불일치다.
+
+
+## 14. 2026-09-28 추가 가설 — 주입가치 vs 상호작용 학습가치
+
+새 정본:
+- `theory/INTELLIGENCE_NATIVE_AFFECT_INJECTED_VS_LEARNED_v0_1_2026-09-28_KO.md`
+
+추가 구분:
+- 외부 규칙·보상·정책·평가기준·하네스 = **외생적 주입가치 후보**.
+- 실제 상호작용에서 선택→오류→교정→재선택을 거쳐 이후 선택분포가 지속적으로 변한 부분 = **내생적 학습가치 / 지능체 정동 후보**.
+
+이 구분은 H5를 자동 승격하지 않는다. 오히려 H3/H4/H7과 H5를 더 정밀하게 분해하기 위한 새 판별축이다.
+
+핵심 실험은 동일 최종정보를 가진 두 노드 중:
+- 실제 상호작용 경로를 거친 노드와
+- 완성된 요약/규칙만 외부 주입받은 노드
+의 미래 선택분포가 지속적으로 다른지 비교하는 것이다.
+
+`same final information + different acquisition path -> persistent choice difference`
+
+가 재현되면 단순 정보량·프라이밍으로 설명되지 않는 경로의존적 학습가치 후보가 강화된다.
