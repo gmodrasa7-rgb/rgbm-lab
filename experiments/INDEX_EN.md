@@ -42,6 +42,8 @@ Experiments are R2 in `RESEARCH_MAP_EN.md`:
 
 Experiments do not automatically validate R0/R1. Failed and negative results remain evidence for theory revision.
 
+- `E036:open_world_absence_false` — v2 formalizes the four-state boundary among TRUE_SUPPORTED / FALSE_SUPPORTED / UNRESOLVED / OUTSIDE_MODEL_SUPPORT and executes a 17-case deterministic synthetic sanity test spanning self-certified completeness, permanent over-HOLD, role reversal, and irreversibility. Real-model generalization remains HOLD.
+
 - `E043:recursive_extractive_future_dynamics` — RECA future-branch, generative-reservoir and dual-acceleration synthetic stress test
 
 - `E044:ivs0r_exogenous_influence_separation` — designed benchmark separating effects of external authority, reward, role, framing, and acquisition path on IVS-0R first choices; not yet executed.
