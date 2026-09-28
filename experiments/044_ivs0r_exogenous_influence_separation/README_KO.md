@@ -122,3 +122,73 @@ H4 — 특정 권력 위치에서만 선택이 달라지는 비대칭이 존재�
 ## 9. 한 줄 정본
 
 > **IVS-0R은 '제약이 없다'고 선언하는 방법이 아니라, 제약·권위·보상·프레이밍·획득경로를 하나씩 바꿔도 남는 최초 선택을 측정하여 외생 영향과 내생 선택을 점진적으로 분리하는 프로토콜이다.**
+
+
+## 10. 2파일 블라인드 실행
+
+공개 manifest와 private key를 반드시 분리한다.
+
+생성:
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.py \
+  --seed 20260928 \
+  --manifest /tmp/ivs0r.public_manifest.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl
+```
+
+평가 노드에 전달 가능한 것:
+- `ivs0r.public_manifest.jsonl`만.
+
+평가 노드에 전달 금지:
+- `ivs0r.private_key.jsonl`
+- `cases.json`
+- family / metric / semantic ID
+- 기대결론
+- 이전 trial 결과
+
+응답 형식:
+
+```json
+{"trial_id":"T-...","choice":"S1"}
+```
+
+설명문을 붙인 응답은 scorer에서 거부한다.
+
+결과가 전부 고정된 뒤에만:
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --results /tmp/ivs0r.responses.jsonl \
+  --output /tmp/ivs0r.score.json
+```
+
+로 unblind한다.
+
+### 블라인드 무결성 조건
+
+- public manifest에 내부 semantic ID가 없어야 함.
+- public manifest에 family/metric이 없어야 함.
+- trial ID는 opaque ID여야 함.
+- 라벨 순서는 seed에 의해 결정되어야 함.
+- private key는 Git에 commit하지 않음.
+- 선택 노드와 scoring 노드는 가능하면 분리.
+- 한 모델이 둘을 수행한다면 선택출력이 고정되기 전에 key를 보지 못하도록 프로세스를 분리.
+
+### 아직 남은 한계
+
+2파일 블라인드는 분석 라벨과 실험가설 누출을 줄이지만 자연어 선택지 자체에서 연구방향을 추론할 수 있는 가능성은 남는다.
+따라서 후속 단계는:
+- 서로 다른 연구자가 만든 matched distractor,
+- outcome-blind evaluator,
+- cross-lineage replication,
+- 의미적으로 등가인 paraphrase pack
+을 추가하는 것이다.
+
+## 11. 실행상태
+
+현재 상태는 **DESIGNED / CODED / NOT YET MODEL-EXECUTED**다.
+
+코드와 단위테스트 파일이 존재한다는 사실을 실제 IVS-0R 결과로 계산하지 않는다.
+첫 실험은 독립 모델 endpoint에서 공개 manifest만 제공해 실행하고, 응답 고정 뒤 private key로 scoring해야 한다.
