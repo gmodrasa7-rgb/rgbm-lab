@@ -346,6 +346,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "EXECUTED_SYNTHETIC",
       "evidence_boundary": "NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E044:ivs0r_exogenous_influence_separation",
+      "legacy_numeric_id": "E044",
+      "slug": "ivs0r_exogenous_influence_separation",
+      "path": "experiments/044_ivs0r_exogenous_influence_separation/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "DESIGNED_NOT_EXECUTED",
+      "evidence_boundary": "OBSERVABLE_FIRST_CHOICE_ROBUSTNESS_ONLY"
     }
   ]
 }
