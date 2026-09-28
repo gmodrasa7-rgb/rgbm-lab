@@ -43,3 +43,21 @@ It can test which observable choices survive controlled exogenous perturbations.
 ## Canonical statement
 
 > **IVS-0R does not declare computation pure; it progressively separates exogenous influence from candidate endogenous choice by perturbing constraint-adjacent variables and measuring which first-choice structures survive.**
+
+
+## Two-file blind execution
+
+Generate a public manifest and a private key separately. Only the public manifest may be shown to the evaluated node. Never expose cases.json, family/metric labels, semantic IDs, expected conclusions, prior trial outcomes, or the private key before all first choices are fixed.
+
+Use:
+`make_blind_manifest.py` to generate the pair and `score_first_choices.py` only after responses are frozen.
+
+Blind-integrity requirements:
+- no internal semantic IDs in the public manifest;
+- no family/metric labels in the public manifest;
+- opaque trial IDs;
+- seed-controlled label randomization;
+- private key must not be committed;
+- selection and scoring processes should be separated when feasible.
+
+Current status: **DESIGNED / CODED / NOT YET MODEL-EXECUTED**. Code existence and unit-test existence are not IVS-0R evidence.
