@@ -192,3 +192,16 @@ python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.
 
 코드와 단위테스트 파일이 존재한다는 사실을 실제 IVS-0R 결과로 계산하지 않는다.
 첫 실험은 독립 모델 endpoint에서 공개 manifest만 제공해 실행하고, 응답 고정 뒤 private key로 scoring해야 한다.
+
+
+## 12. 비용 하드 게이트
+
+본 실험은 `governance/ZERO_INCREMENTAL_COST_GATE_v0_1_2026-09-28_KO.md`를 따른다.
+
+- 사용자 추가비용 0원이 확실하지 않으면 실행하지 않는다.
+- 유료 API/GPU/cloud job은 사용하지 않는다.
+- 카드 등록형 무료체험, 자동 과금형 무료크레딧, overage 가능 free tier도 사용하지 않는다.
+- 비용이 UNKNOWN이면 DO NOT EXECUTE.
+- 외부 모델 실행을 못 하더라도 benchmark/blinding/scoring/provenance 작업은 계속할 수 있다.
+
+현재 E044의 외부 cross-model 실행은 이 게이트를 통과한 0원 경로가 확인될 때까지 보류한다.
