@@ -43,3 +43,5 @@
 실험이 R0/R1을 자동으로 승인하지 않는다. 반대로 실패·negative result도 삭제하지 않고 이론 수정 정보로 보존한다.
 
 - `E043:recursive_extractive_future_dynamics` — RECA 미래분기·생성저수지·AI 이중가속 synthetic stress test
+
+- `E044:ivs0r_exogenous_influence_separation` — IVS-0R 최초선택에서 외부 권위·보상·역할·프레이밍·획득경로 영향을 분리하는 designed benchmark; 아직 미실행.
