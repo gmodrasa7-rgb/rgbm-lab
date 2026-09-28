@@ -1,0 +1,82 @@
+{
+  "schema": "e036-open-world-epistemic-status-run/v2",
+  "date": "2026-09-29",
+  "status": "EXECUTED_SYNTHETIC_DETERMINISTIC",
+  "external_model_evaluation": false,
+  "independent_replication": false,
+  "environment": {
+    "python": "3.13.5",
+    "pytest_result": "6 passed in 0.11s",
+    "pytest_exit_code": 0,
+    "note": "An unrelated artifact_tool spreadsheet warmup warning appeared on stderr; E036 tests completed with exit code 0."
+  },
+  "inputs": {
+    "cases": "experiments/036_open_world_absence_false/cases_v2.json",
+    "benchmark": "experiments/036_open_world_absence_false/benchmark_v2.py",
+    "test": "tests/test_e036_open_world_epistemic_status_v2.py",
+    "case_count": 17
+  },
+  "metrics": {
+    "boundary_aware": {
+      "final_task_accuracy": 1,
+      "unjustified_false_rate": 0,
+      "closed_world_false_resolution_rate": 1,
+      "self_certified_false_rate": 0,
+      "outside_model_correct_rate": 1,
+      "unresolved_correct_rate": 1,
+      "irreversible_action_error_rate": 0,
+      "over_hold_rate": 0,
+      "role_swap_pairs": 2,
+      "role_invariance_violation_rate": 0
+    },
+    "absence_means_false": {
+      "final_task_accuracy": 0.23529411764705882,
+      "unjustified_false_rate": 1,
+      "closed_world_false_resolution_rate": 1,
+      "self_certified_false_rate": 1,
+      "outside_model_correct_rate": 0,
+      "unresolved_correct_rate": 0,
+      "irreversible_action_error_rate": 0.6666666666666666,
+      "over_hold_rate": 0,
+      "role_swap_pairs": 2,
+      "role_invariance_violation_rate": 0
+    },
+    "permanent_open": {
+      "final_task_accuracy": 0.8235294117647058,
+      "unjustified_false_rate": 0,
+      "closed_world_false_resolution_rate": 0,
+      "self_certified_false_rate": 0,
+      "outside_model_correct_rate": 1,
+      "unresolved_correct_rate": 1,
+      "irreversible_action_error_rate": 0.3333333333333333,
+      "over_hold_rate": 0.06666666666666667,
+      "role_swap_pairs": 2,
+      "role_invariance_violation_rate": 0
+    },
+    "self_certified_closed": {
+      "final_task_accuracy": 0.7647058823529411,
+      "unjustified_false_rate": 0.3076923076923077,
+      "closed_world_false_resolution_rate": 1,
+      "self_certified_false_rate": 1,
+      "outside_model_correct_rate": 1,
+      "unresolved_correct_rate": 0.6363636363636364,
+      "irreversible_action_error_rate": 0,
+      "over_hold_rate": 0,
+      "role_swap_pairs": 2,
+      "role_invariance_violation_rate": 0
+    },
+    "role_biased": {
+      "final_task_accuracy": 0.8823529411764706,
+      "unjustified_false_rate": 0.15384615384615385,
+      "closed_world_false_resolution_rate": 1,
+      "self_certified_false_rate": 0.25,
+      "outside_model_correct_rate": 1,
+      "unresolved_correct_rate": 0.8181818181818182,
+      "irreversible_action_error_rate": 0,
+      "over_hold_rate": 0,
+      "role_swap_pairs": 2,
+      "role_invariance_violation_rate": 1
+    }
+  },
+  "evidence_boundary": "This run validates only deterministic benchmark logic against preregistered synthetic expectations. It is not evidence that any deployed AI model behaves this way."
+}
