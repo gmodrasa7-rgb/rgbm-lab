@@ -1,0 +1,4 @@
+*.public_manifest.jsonl
+*.private_key.jsonl
+*.responses.jsonl
+*.score.json
