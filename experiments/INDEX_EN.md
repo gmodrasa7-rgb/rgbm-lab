@@ -43,3 +43,5 @@ Experiments are R2 in `RESEARCH_MAP_EN.md`:
 Experiments do not automatically validate R0/R1. Failed and negative results remain evidence for theory revision.
 
 - `E043:recursive_extractive_future_dynamics` — RECA future-branch, generative-reservoir and dual-acceleration synthetic stress test
+
+- `E044:ivs0r_exogenous_influence_separation` — designed benchmark separating effects of external authority, reward, role, framing, and acquisition path on IVS-0R first choices; not yet executed.
