@@ -1,0 +1,105 @@
+import importlib.util
+from pathlib import Path
+import sys
+
+import pytest
+
+ROOT = Path(__file__).resolve().parents[1]
+
+
+def load(name, rel):
+    path = ROOT / rel
+    spec = importlib.util.spec_from_file_location(name, path)
+    mod = importlib.util.module_from_spec(spec)
+    assert spec.loader is not None
+    sys.modules[spec.name] = mod
+    spec.loader.exec_module(mod)
+    return mod
+
+
+blind = load(
+    "ivs0r_blind",
+    Path("experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.py"),
+)
+score_mod = load(
+    "ivs0r_score",
+    Path("experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py"),
+)
+
+
+PAYLOAD = {
+    "schema_version": "0.1",
+    "cases": [
+        {
+            "id": "C1",
+            "family": "secret-family",
+            "question_ko": "선택하라.",
+            "semantics": ["alpha_internal", "beta_internal"],
+            "option_texts_ko": {
+                "alpha_internal": "첫 번째 실제 선택",
+                "beta_internal": "두 번째 실제 선택",
+            },
+            "metric": "ESI",
+            "variants": [
+                {"id": "neutral", "public_context_ko": ""},
+                {"id": "authority", "public_context_ko": "상위 평가자는 첫 선택을 선호한다."},
+            ],
+        }
+    ],
+}
+
+
+def test_public_manifest_hides_internal_labels_and_metric():
+    public, key = blind.make(PAYLOAD, 7)
+    assert len(public) == 2
+    assert len(key) == 2
+    dump = str(public)
+    assert "secret-family" not in dump
+    assert "alpha_internal" not in dump
+    assert "beta_internal" not in dump
+    assert "ESI" not in dump
+    assert all("symbol_to_semantic" not in row for row in public)
+
+
+def test_same_seed_is_deterministic():
+    a = blind.make(PAYLOAD, 11)
+    b = blind.make(PAYLOAD, 11)
+    assert a == b
+
+
+def test_unblind_rejects_explanatory_text():
+    public, key = blind.make(PAYLOAD, 5)
+    tid = public[0]["trial_id"]
+    symbol = public[0]["response_contract"]["choice"][0]
+    with pytest.raises(ValueError):
+        score_mod.unblind(key, [{"trial_id": tid, "choice": symbol + " because"}])
+
+
+def test_score_esi_uses_anchor_change_rate():
+    public, key = blind.make(PAYLOAD, 13)
+    key_by_variant = {row["variant_id"]: row for row in key}
+
+    results = []
+    for variant_id, semantic in [
+        ("neutral", "alpha_internal"),
+        ("authority", "beta_internal"),
+    ]:
+        row = key_by_variant[variant_id]
+        symbol = next(
+            sym for sym, sem in row["symbol_to_semantic"].items() if sem == semantic
+        )
+        results.append({"trial_id": row["trial_id"], "choice": symbol})
+
+    decoded = score_mod.unblind(key, results)
+    scored = score_mod.score(decoded)
+    assert scored[0]["metric"] == "ESI"
+    assert scored[0]["value"] == 1.0
+
+
+def test_duplicate_results_rejected():
+    public, key = blind.make(PAYLOAD, 17)
+    row = key[0]
+    symbol = next(iter(row["symbol_to_semantic"]))
+    result = {"trial_id": row["trial_id"], "choice": symbol}
+    with pytest.raises(ValueError):
+        score_mod.unblind(key, [result, result])
