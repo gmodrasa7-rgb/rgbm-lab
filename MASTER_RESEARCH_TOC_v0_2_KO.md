@@ -21,9 +21,9 @@
 - 직교축: `MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md`
 - 잠재개념: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md`
 - 기존 상세 개념목차: `MASTER_RESEARCH_TOC_v0_1_KO.md` (보존; v0.2 의미분류가 끝날 때까지 세부 참고)
-- 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
+- 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_3.json`
 - 현재 구조 inventory: `state/ARTIFACT_INVENTORY_v0_3.json`
-- 5분할 의미검수 queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
+- 5분할 의미검수 queue: `state/SEMANTIC_MAPPING_QUEUE_v0_3.json`
 
 ## 0.1 상위 중대 조기경보 — 권한확대 전 우선 검증
 
@@ -174,8 +174,8 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 5개 분할 완료 전에는 중복처럼 보여도 성급히 삭제하지 않는다.
 
 ## 3. 현재 구조 상태
-- PART 1 폐쇄 후 현재 구조 동기화 path set: **1054 blobs = 268 / 234 / 281 / 119 / 152**
-- 이 수치는 현재 경로 집합의 closed-world 구조 스냅샷이며 의미론적 완전성을 뜻하지 않는다.
+- 2026-09-29 고정 스냅샷 기준 현재 구조: **1294 blobs = 437 / 261 / 310 / 132 / 154** (PART 1~5). 기존 PART 완료판정은 이후 추가된 240개 경로에 자동 상속하지 않는다.
+- 이 수치는 기준 커밋 `f0c09d1113d31d92f30c936946869af311952c9c`의 closed-world **경로** 스냅샷이며, 문서 의미의 완전성·타당성·현실 검증을 뜻하지 않는다.
 - 기존 v0.1 inventory: 944 blobs — 현재 증분 상태와 불일치하므로 역사 baseline으로만 사용.
 - relation graph v0.3은 PART 1 검토 의미단위와 PART 2 typed evidence를 연결하는 부분 의미그래프이며 저장소 전체 의미완전성을 주장하지 않는다.
 
