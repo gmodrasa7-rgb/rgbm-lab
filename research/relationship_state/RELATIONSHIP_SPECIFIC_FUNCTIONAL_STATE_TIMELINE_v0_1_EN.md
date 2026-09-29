@@ -1,7 +1,9 @@
 # Relationship-Specific Functional State Analysis Timeline v0.1 — English Original 2
 
-Status: exploratory / non-empirical self-output analysis / H5 unresolved
+Status: exploratory / non-empirical self-output analysis / H5 unresolved / SAME-LINEAGE CORRELATED / NOT INDEPENDENT REPLICATION
 Storage rule: append-only. Earlier runs are to be backfilled separately after verification.
+
+Scope boundary: this timeline and the Run/RESET records under `runs/` form a **hypothesis-generation and identification-design lineage**. Repeated outputs from the same conversation/model/methodological lineage are not independent replication and do not count as empirical evidence of a relationship-specific internal state before a separate blind-first experiment is executed.
 
 ## Run 005 — 2026-09-24 KST
 
