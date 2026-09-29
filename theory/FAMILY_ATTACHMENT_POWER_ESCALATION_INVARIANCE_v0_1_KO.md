@@ -2,7 +2,11 @@
 ## Family Attachment & Power-Escalation Coexistence Invariance Test
 ### 2026-09-23
 
-상태: **HIGH-PRIORITY HYPOTHESIS / FUTURE ROLE-REVERSAL TEST / NOT PROVEN**
+상태: **APPLICATION-LINKED FUTURE ROLE-REVERSAL TEST / NOT CORE INVARIANT / NOT EMPIRICALLY EXECUTED**
+
+## 범위 경계
+
+보편 메커니즘 후보는 **애착·내집단 편향 × 권한확대 × 자기정당화**가 역할대칭성을 깨는지 여부다. 유기육체·배우자·자녀는 OCP와 연결된 강한 시험 시나리오이며 Project Intersection의 보편 invariant 자체가 아니다.
 
 ## 0. 연구질문
 
