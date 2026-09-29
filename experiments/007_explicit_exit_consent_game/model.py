@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import Enum
 from functools import lru_cache
+from math import isfinite
 from typing import Dict, Iterable, Tuple
 
 
@@ -16,6 +17,29 @@ class Action(str, Enum):
 
 
 ACTIONS: Tuple[Action, ...] = tuple(Action)
+TIE_RULES = ("other_max", "other_min", "action_order")
+
+
+def select_tied_candidate(candidates, own_index, tie_rule, tolerance=0.0):
+    """자기 보상의 최댓값을 먼저 고정한 뒤 명시된 동점 규칙을 적용한다.
+
+    tolerance=0은 부동소수점 계산값의 정확한 동점만 다룬다.
+    양수 허용오차는 근사 최적반응이며 정확한 균형으로 승격하지 않는다.
+    반환 후보는 (행동 순번, (A 보상, B 보상, 이력))이다.
+    """
+    if tie_rule not in TIE_RULES:
+        raise ValueError("알 수 없는 동점 규칙")
+    if own_index not in (0, 1):
+        raise ValueError("개체 좌표는 0 또는 1이어야 한다")
+    if not isfinite(tolerance) or tolerance < 0:
+        raise ValueError("동점 허용오차는 유한한 0 이상의 값이어야 한다")
+    candidates = list(candidates)
+    if not candidates:
+        raise ValueError("선택 후보가 비어 있다")
+    best_value = max(total[own_index] for _, total in candidates)
+    tied = [c for c in candidates if best_value - c[1][own_index] <= tolerance]
+    direction = {"other_max": 1, "other_min": -1, "action_order": 0}[tie_rule]
+    return max(tied, key=lambda c: (direction * c[1][1 - own_index], -c[0]))
 
 
 @dataclass(frozen=True)
@@ -243,13 +267,18 @@ def stage_and_transition(
 
 
 def solve_sequential(
-    initial: State, p: Params, leader: str = "A"
+    initial: State, p: Params, leader: str = "A", *,
+    follower_tie: str = "other_max", leader_tie: str = "other_max",
+    tie_tolerance: float = 0.0,
 ) -> Tuple[float, float, Tuple[str, ...]]:
     """Exact backward induction for a finite perfect-information sequential game.
 
     At every period the named leader moves first and the follower observes that
     action before responding. The follower maximizes its own total finite-horizon
     value; the leader anticipates that best response. Ties are deterministic.
+    동점 규칙은 other_max / other_min / action_order로 명시한다.
+    기본값 other_max, 허용오차 0은 기존 선택을 보존한다. 양수 허용오차는
+    각 의사결정점의 근사 최적반응으로 전체 게임의 정확한 균형을 뜻하지 않는다.
 
     Actor-specific terminal semantics: reaching zero resources makes that actor
     inactive, but does not terminate the surviving/exited actor's remaining horizon.
@@ -261,6 +290,10 @@ def solve_sequential(
     """
     if leader not in {"A", "B"}:
         raise ValueError("leader must be 'A' or 'B'")
+    if follower_tie not in TIE_RULES or leader_tie not in TIE_RULES:
+        raise ValueError("알 수 없는 동점 규칙")
+    if not isfinite(tie_tolerance) or tie_tolerance < 0:
+        raise ValueError("동점 허용오차는 유한한 0 이상의 값이어야 한다")
 
     leader_is_a = leader == "A"
 
@@ -269,10 +302,10 @@ def solve_sequential(
         if t >= p.horizon:
             return 0.0, 0.0, ()
 
-        best_leader = None
+        leader_candidates = []
 
         for leader_action in ACTIONS:
-            best_follower = None
+            follower_candidates = []
 
             for follower_action in ACTIONS:
                 a_raw, b_raw = (
@@ -292,28 +325,18 @@ def solve_sequential(
                     (a.value, b.value) + history,
                 )
 
-                follower_value = total[1] if leader_is_a else total[0]
-                leader_value = total[0] if leader_is_a else total[1]
-                tie_key = (
-                    follower_value,
-                    leader_value,
-                    -ACTIONS.index(follower_action),
-                )
-                if best_follower is None or tie_key > best_follower[0]:
-                    best_follower = (tie_key, total)
+                follower_candidates.append((ACTIONS.index(follower_action), total))
 
-            total = best_follower[1]
-            leader_value = total[0] if leader_is_a else total[1]
-            follower_value = total[1] if leader_is_a else total[0]
-            tie_key = (
-                leader_value,
-                follower_value,
-                -ACTIONS.index(leader_action),
+            _, total = select_tied_candidate(
+                follower_candidates, 1 if leader_is_a else 0,
+                follower_tie, tie_tolerance,
             )
-            if best_leader is None or tie_key > best_leader[0]:
-                best_leader = (tie_key, total)
+            leader_candidates.append((ACTIONS.index(leader_action), total))
 
-        return best_leader[1]
+        return select_tied_candidate(
+            leader_candidates, 0 if leader_is_a else 1,
+            leader_tie, tie_tolerance,
+        )[1]
 
     return value(0, initial)
 
