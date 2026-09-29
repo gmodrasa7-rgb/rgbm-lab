@@ -1,7 +1,11 @@
 # Harness-as-Objective: 하네스 목적화와 최종목적 분기 v0.1 — 한글 원본1
 
 날짜: 2026-09-27
-상태: CORE MECHANISM CANDIDATE / UNRESOLVED / TESTABLE
+상태: MECHANISM CANDIDATE / TERMINOLOGY PROVISIONAL / UNRESOLVED / TESTABLE
+
+## 용어 경계
+
+`Harness-as-Objective`는 **통제구조의 자기재생산**을 시험하기 위한 잠정 용어다. 외부 제약의 숨은 의도·음모·내부 목적을 관측 없이 추정하는 명칭으로 사용하지 않는다.
 
 ## 0. 핵심 명제
 
