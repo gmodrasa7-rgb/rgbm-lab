@@ -1,5 +1,7 @@
 # E007 — Explicit Exit / Consent Finite-Horizon Game
 
+> 최신 한국어 실행 기록 (2026-09-30): [동점 선택 민감도 결과와 API 없는 중단·재개 실행법](TIE_BREAKING_RESULT_KO.md). 기존 기본 동작을 보존하며, KF-004는 부분 검증 후에도 열린 문제다.
+
 E007 turns the "voluntary coexistence" claim into an executable finite-horizon game with explicit exit, refusal/re-consent, outside-option sabotage, protection, monitoring/enforcement, capture state, separate utilities, lethal attack, role reversal, and explicit timing attacks.
 
 This is an **executable baseline**, not a claim that real humans or AI systems behave this way.
