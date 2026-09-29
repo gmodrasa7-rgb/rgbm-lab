@@ -124,7 +124,7 @@ Do not treat every file as equally authoritative.
 2. `MASTER_RESEARCH_TOC_v0_2_EN.md` — current whole-research master TOC and five-part overload-control entry point
 3. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md` — final purpose and invariants
 4. `RESEARCH_MAP_EN.md` — ranked R0-R5 research map
-5. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — current structural/semantic-review state
+5. `state/MASTER_TOC_COMPLETION_STATE_v0_3.json` — current structural/semantic-review state
 6. `state/REPOSITORY_NAVIGATION_v0_1.json` — detailed machine-readable classification
 7. `MASTER_RESEARCH_TOC_v0_1_EN.md` — detailed historical/reference concept TOC; not the current top-level entry point
 
