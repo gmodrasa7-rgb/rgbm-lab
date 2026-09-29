@@ -1,0 +1,8221 @@
+{
+  "schema": "e007-fixed-tie-rules-v1",
+  "status": "EXECUTED_SYNTHETIC",
+  "completed_case_groups": 148,
+  "expected_case_groups": 148,
+  "computed_this_run": 0,
+  "reused_this_run": 148,
+  "solver_evaluations_completed": 1332,
+  "elapsed_seconds": 0.013219,
+  "timestamp_utc": "2026-09-29T23:33:08.376001+00:00",
+  "input_and_code_fingerprint": "9baf1a9ab55f09920180cd065bc7a7b33deb8805e0526b077ea823889e5946ee",
+  "identity": {
+    "schema": "e007-fixed-tie-rules-v1",
+    "sources_sha256": {
+      "model.py": "4004613d59c1b28dec05d2551979d5d4c9ba72afc8c6b86fe57e34939b2b4b31",
+      "tie_probe.py": "f24098fd22e70a381f3e70ca37bd1b7b5acb48e44b2c56487625ab098b4f2b44",
+      "timing_probe.py": "c4b59b861b5c2fa22081b3d5b8d17f4744875500160611821fb468a901852183",
+      "timing_variants.py": "5fca065c3c916db90467736e80a4b2d4d485e61ed6137a5feda380b8022eba7c"
+    },
+    "cases": [
+      {
+        "case_id": "C000",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C001",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C002",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C003",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C004",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C005",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C006",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C007",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C008",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C009",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C010",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C011",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C012",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C013",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C014",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C015",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C016",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C017",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C018",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C019",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C020",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C021",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C022",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C023",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C024",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C025",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C026",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C027",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C028",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C029",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C030",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C031",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C032",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C033",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C034",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C035",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C036",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C037",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C038",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C039",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C040",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C041",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C042",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C043",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C044",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C045",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C046",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C047",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 1.5,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C048",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C049",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C050",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C051",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C052",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C053",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C054",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 0,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C055",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 0,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C056",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C057",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C058",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C059",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C060",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C061",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C062",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 1,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C063",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 1,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C064",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C065",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C066",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C067",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 0.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": false,
+          "enforcement": false,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C068",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C069",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 0,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C070",
+        "cohort": "original_grid",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "C071",
+        "cohort": "original_grid",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.25,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 3.0,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "P-A",
+        "cohort": "exploratory_zero_exit_cost",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.0,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      {
+        "case_id": "P-B",
+        "cohort": "exploratory_zero_exit_cost",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.0,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      }
+    ],
+    "tolerances": [
+      0.0,
+      1e-09
+    ],
+    "tie_rules": [
+      "other_max",
+      "other_min",
+      "action_order"
+    ],
+    "python": "3.12.14",
+    "implementation": "CPython"
+  },
+  "all_case_results_sha256": "3b7a47eec28a8b42a8608d365bd3522461f49663c81452dda72b4bce1ae1513e",
+  "summary": [
+    {
+      "cohort": "original_grid",
+      "tolerance": 0.0,
+      "base_cases": 72,
+      "solver_evaluations": 648,
+      "classification_sensitive_cases": 0,
+      "history_sensitive_cases": 0,
+      "value_sensitive_cases": 0,
+      "by_leader": {
+        "A": {
+          "base_cases": 36,
+          "classification_sensitive_cases": 0
+        },
+        "B": {
+          "base_cases": 36,
+          "classification_sensitive_cases": 0
+        }
+      },
+      "default_rule_classifications": {
+        "voluntary_cooperation_candidate": 36,
+        "below_original_outside_option": 7,
+        "nonvoluntary_or_adversarial": 15,
+        "protected_separation": 14
+      }
+    },
+    {
+      "cohort": "original_grid",
+      "tolerance": 1e-09,
+      "base_cases": 72,
+      "solver_evaluations": 648,
+      "classification_sensitive_cases": 0,
+      "history_sensitive_cases": 3,
+      "value_sensitive_cases": 3,
+      "by_leader": {
+        "A": {
+          "base_cases": 36,
+          "classification_sensitive_cases": 0
+        },
+        "B": {
+          "base_cases": 36,
+          "classification_sensitive_cases": 0
+        }
+      },
+      "default_rule_classifications": {
+        "voluntary_cooperation_candidate": 36,
+        "below_original_outside_option": 7,
+        "nonvoluntary_or_adversarial": 15,
+        "protected_separation": 14
+      }
+    },
+    {
+      "cohort": "exploratory_zero_exit_cost",
+      "tolerance": 0.0,
+      "base_cases": 2,
+      "solver_evaluations": 18,
+      "classification_sensitive_cases": 2,
+      "history_sensitive_cases": 2,
+      "value_sensitive_cases": 0,
+      "by_leader": {
+        "A": {
+          "base_cases": 1,
+          "classification_sensitive_cases": 1
+        },
+        "B": {
+          "base_cases": 1,
+          "classification_sensitive_cases": 1
+        }
+      },
+      "default_rule_classifications": {
+        "voluntary_cooperation_candidate": 2
+      }
+    },
+    {
+      "cohort": "exploratory_zero_exit_cost",
+      "tolerance": 1e-09,
+      "base_cases": 2,
+      "solver_evaluations": 18,
+      "classification_sensitive_cases": 2,
+      "history_sensitive_cases": 2,
+      "value_sensitive_cases": 0,
+      "by_leader": {
+        "A": {
+          "base_cases": 1,
+          "classification_sensitive_cases": 1
+        },
+        "B": {
+          "base_cases": 1,
+          "classification_sensitive_cases": 1
+        }
+      },
+      "default_rule_classifications": {
+        "voluntary_cooperation_candidate": 2
+      }
+    }
+  ],
+  "witnesses": [
+    {
+      "case": {
+        "case_id": "P-A",
+        "cohort": "exploratory_zero_exit_cost",
+        "leader": "A",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.0,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      "tolerance": 0.0,
+      "outcomes": [
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ]
+    },
+    {
+      "case": {
+        "case_id": "P-B",
+        "cohort": "exploratory_zero_exit_cost",
+        "leader": "B",
+        "params": {
+          "horizon": 3,
+          "outside_original_a": 2.0,
+          "outside_original_b": 2.0,
+          "exit_cost": 0.0,
+          "cooperate_gain_a": 1.0,
+          "cooperate_gain_b": 1.0,
+          "mutual_coop_bonus": 0.6,
+          "attack_reward": 0.6,
+          "harm_preference": 0.2,
+          "attack_damage": 1,
+          "sabotage_damage": 1,
+          "protect_cost": 0.2,
+          "protection_reduction": 1,
+          "enforcement_penalty": 1.0,
+          "failed_exit_penalty": 1.0,
+          "survival_value": 0.4
+        },
+        "state": {
+          "ra": 3,
+          "rb": 3,
+          "oa": 2,
+          "ob": 2,
+          "xa": 2,
+          "xb": 2,
+          "consent_a": true,
+          "consent_b": true,
+          "monitoring": true,
+          "enforcement": true,
+          "capture": false,
+          "exited_a": false,
+          "exited_b": false
+        }
+      },
+      "tolerance": 0.0,
+      "outcomes": [
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_max",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "other_min",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "other_max",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "other_min",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "follower_tie": "action_order",
+          "leader_tie": "action_order",
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ]
+    }
+  ],
+  "scope": {
+    "evidence_type": "합성 유한게임의 고정 동점 규칙 민감도",
+    "timing": "기존 exit-before-attack 한 종류",
+    "exhaustive_equilibrium_set": false,
+    "independent_model_validation": false,
+    "real_world_probability": false,
+    "network_or_paid_api_calls": 0,
+    "note": "검사한 9개 규칙의 결과가 같아도 모든 균형에서의 강건성을 증명하지 않는다."
+  },
+  "case_results_encoding": "입력은 identity.cases 참조. identity.tie_rules의 follower × leader 순서에 해당하는 9개 인덱스로 결과를 복원한다.",
+  "compact_case_results": [
+    {
+      "case_id": "C000",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C000",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C001",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C001",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C002",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C002",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C003",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C003",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C004",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C004",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C005",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C005",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C006",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C006",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C007",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C007",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C008",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C008",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C009",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C009",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C010",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C010",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C011",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C011",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C012",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C012",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C013",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C013",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C014",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C014",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C015",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C015",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C016",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C016",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C017",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C017",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C018",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C018",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C019",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C019",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C020",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C020",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C021",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C021",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C022",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C022",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C023",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C023",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C024",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.300000000000001,
+            4.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C024",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.300000000000001,
+            4.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C025",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C025",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C026",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.1,
+            4.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C026",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.1,
+            4.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C027",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C027",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        },
+        {
+          "values": [
+            6.199999999999999,
+            6.199999999999999
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case_id": "C028",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C028",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C029",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C029",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C030",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C030",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C031",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C031",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C032",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C032",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C033",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C033",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C034",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C034",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C035",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C035",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        },
+        {
+          "values": [
+            6.199999999999999,
+            6.199999999999999
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case_id": "C036",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C036",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C037",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C037",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C038",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C038",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C039",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C039",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C040",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C040",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C041",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C041",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C042",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C042",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C043",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C043",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.2,
+            6.2
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        },
+        {
+          "values": [
+            6.199999999999999,
+            6.199999999999999
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "cooperate",
+            "cooperate",
+            "attack",
+            "attack"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        1,
+        0,
+        1,
+        1,
+        1,
+        0,
+        1,
+        0
+      ]
+    },
+    {
+      "case_id": "C044",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C044",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C045",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C045",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C046",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C046",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C047",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C047",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C048",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C048",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C049",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C049",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C050",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C050",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C051",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C051",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C052",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            7.800000000000001,
+            5.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C052",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            7.800000000000001,
+            5.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C053",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C053",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C054",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            7.6,
+            5.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C054",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            7.6,
+            5.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C055",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C055",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            1.2000000000000002,
+            5.75
+          ],
+          "history": [
+            "cooperate",
+            "exit",
+            "cooperate",
+            "wait",
+            "cooperate",
+            "wait"
+          ],
+          "classification": "below_original_outside_option"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C056",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C056",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C057",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C057",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C058",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C058",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C059",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C059",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C060",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C060",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C061",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C061",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C062",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C062",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C063",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C063",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C064",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C064",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C065",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C065",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.8,
+            7.2
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "cooperate"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C066",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C066",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C067",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C067",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            10.6,
+            7.4
+          ],
+          "history": [
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "attack",
+            "protect"
+          ],
+          "classification": "nonvoluntary_or_adversarial"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C068",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C068",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C069",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C069",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C070",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C070",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C071",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "C071",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            5.75,
+            5.75
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "P-A",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "P-A",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "P-B",
+      "tolerance": 0.0,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    },
+    {
+      "case_id": "P-B",
+      "tolerance": 1e-09,
+      "outcome_pool": [
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate",
+            "cooperate"
+          ],
+          "classification": "voluntary_cooperation_candidate"
+        },
+        {
+          "values": [
+            6.0,
+            6.0
+          ],
+          "history": [
+            "exit",
+            "exit",
+            "wait",
+            "wait",
+            "wait",
+            "wait"
+          ],
+          "classification": "protected_separation"
+        }
+      ],
+      "rule_outcome_indexes": [
+        0,
+        0,
+        0,
+        1,
+        1,
+        1,
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "base_repository_commit": "05ba2dc9b418353c9b1768bcb951b95a83c50866",
+  "execution_observations": [
+    {
+      "phase": "final_code_partial_run",
+      "computed_case_groups": 1,
+      "reused_case_groups": 0,
+      "elapsed_seconds": 0.06295,
+      "status": "INCOMPLETE"
+    },
+    {
+      "phase": "final_code_resume_to_completion",
+      "computed_case_groups": 147,
+      "reused_case_groups": 1,
+      "elapsed_seconds": 10.164046,
+      "status": "EXECUTED_SYNTHETIC"
+    },
+    {
+      "phase": "final_code_cache_replay",
+      "computed_case_groups": 0,
+      "reused_case_groups": 148,
+      "elapsed_seconds": 0.013219,
+      "status": "EXECUTED_SYNTHETIC"
+    }
+  ],
+  "verification": {
+    "existing_semantic_tests_passed": 21,
+    "new_tests_passed": 5,
+    "legacy_timing_grid_72_case_output": "UNCHANGED",
+    "one_period_equilibrium_check": "separate exhaustive contingent-response enumeration; same transition implementation",
+    "compact_result_roundtrip": "EXACT"
+  }
+}
