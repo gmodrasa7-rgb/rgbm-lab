@@ -218,6 +218,13 @@
       "ko": "research/private/INDEX_KO.md",
       "en": "research/private/INDEX_EN.md",
       "registry": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json"
+    },
+    "atomic_counterexamples": {
+      "ko": "research/atomic/INDEX_KO.md",
+      "en": "research/atomic/INDEX_EN.md",
+      "measurement_vector_ko": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
+      "measurement_vector_en": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
+      "interpretation": "one_serial_falsification_lineage_with_23_refinements_not_23_independent_replications"
     }
   },
   "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json",
