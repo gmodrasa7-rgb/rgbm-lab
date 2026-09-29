@@ -143,3 +143,47 @@ def test_validator_detects_missing_legacy_pointer(tmp_path):
     legacy.unlink()
 
     assert "MISSING_LEGACY_POINTER" in codes(validate_repository_structure(repo))
+
+
+def test_metadata_is_not_treated_as_a_file(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/THEORY_VERSION_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text())
+    data["current_entrypoints"]["final_purpose"].update({
+        "status": "HOLD", "experiment": "E043:example",
+        "attack_branch": "BR-017", "upstream_of": "another_theory", "lineage": "RECOVERED",
+    })
+    path.write_text(json.dumps(data))
+    assert validate_repository_structure(repo) == ()
+
+
+def test_missing_nonlanguage_reference_still_fails(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/THEORY_VERSION_REGISTRY_v0_1.json"
+    data = json.loads(path.read_text())
+    data["current_entrypoints"]["final_purpose"]["claim_registry"] = "state/missing.json"
+    path.write_text(json.dumps(data))
+    assert "MISSING_CURRENT_THEORY" in codes(validate_repository_structure(repo))
+
+
+@pytest.mark.parametrize("target", ["README_KO.md", "README_EN.md"])
+def test_pointer_requires_both_language_links(tmp_path, target):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "README.md"
+    path.write_text(path.read_text().replace("](" + target, "](missing.md"))
+    assert "ROOT_README_DRIFT" in codes(validate_repository_structure(repo))
+
+
+def test_mirror_mode_remains_strict(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_NAVIGATION_v0_1.json"
+    data = json.loads(path.read_text())
+    data["root_readme_mode"] = "mirror_ko"
+    path.write_text(json.dumps(data))
+    assert "ROOT_README_DRIFT" in codes(validate_repository_structure(repo))
+    (repo / "README.md").write_text((repo / "README_KO.md").read_text())
+    assert validate_repository_structure(repo) == ()

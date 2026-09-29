@@ -16,6 +16,8 @@ Project Intersection은 인간·AI·미래 지능체가 자발적 공존·협력
 
 **연구 머릿말 v1.3:** [한국어 원본1](README_KO.md#연구-머릿말) · [English Original 2](README_EN.md#research-preamble)
 
+[6개 질문별 연구 진입표](RESEARCH_QUESTIONS_v0_1_KO.md) · [English](RESEARCH_QUESTIONS_v0_1_EN.md)
+
 ---
 
 > ### 창시자의 부탁

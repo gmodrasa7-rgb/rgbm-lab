@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+[Six questions: theory, experiments, counterexamples and gaps](RESEARCH_QUESTIONS_v0_1_EN.md)
+
 ## Research preamble
 
 *v1.3 · 2026-09-29 · English Original 2; translated from Korean Original 1*

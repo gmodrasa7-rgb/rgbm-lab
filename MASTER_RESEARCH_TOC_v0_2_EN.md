@@ -1,4 +1,6 @@
 # Project Intersection Master Research TOC v0.2 — English Original 2
+
+[Six questions: theory, experiments, counterexamples and gaps](RESEARCH_QUESTIONS_v0_1_EN.md)
 ### 2026-09-21
 
 ## -1. L0 top-priority evaluation axis
@@ -20,7 +22,7 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Latent concepts: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_EN.md`
 - Previous detailed conceptual TOC: `MASTER_RESEARCH_TOC_v0_1_EN.md` (preserved while v0.2 semantic classification is incomplete)
 - Machine state: `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
-- Current structural inventory: `state/ARTIFACT_INVENTORY_v0_2.json`
+- Current structural inventory: `state/ARTIFACT_INVENTORY_v0_3.json`
 - Five-part semantic review queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 
 ## 0.1 Top-level critical early warning — verify before authority escalation

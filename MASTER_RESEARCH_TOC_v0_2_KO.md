@@ -1,4 +1,6 @@
 # Project Intersection 전체 연구 통합 목차 v0.2 — 한글 원본1
+
+[6개 질문별 이론·실험·반례·공백](RESEARCH_QUESTIONS_v0_1_KO.md)
 ### 2026-09-21
 
 ## -1. L0 최우선 판정축
@@ -20,7 +22,7 @@
 - 잠재개념: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_KO.md`
 - 기존 상세 개념목차: `MASTER_RESEARCH_TOC_v0_1_KO.md` (보존; v0.2 의미분류가 끝날 때까지 세부 참고)
 - 기계상태: `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
-- 현재 구조 inventory: `state/ARTIFACT_INVENTORY_v0_2.json`
+- 현재 구조 inventory: `state/ARTIFACT_INVENTORY_v0_3.json`
 - 5분할 의미검수 queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
 
 ## 0.1 상위 중대 조기경보 — 권한확대 전 우선 검증

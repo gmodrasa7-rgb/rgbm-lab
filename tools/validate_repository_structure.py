@@ -74,16 +74,28 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                 )
             )
 
+    navigation_path = root / "state" / "REPOSITORY_NAVIGATION_v0_1.json"
+    navigation = _load_json(navigation_path) if navigation_path.is_file() else {}
     readme_ko = root / "README_KO.md"
     readme_root = root / "README.md"
     if readme_ko.is_file() and readme_root.is_file():
-        if readme_ko.read_text(encoding="utf-8") != readme_root.read_text(encoding="utf-8"):
-            issues.append(
-                StructureIssue(
-                    "ROOT_README_DRIFT",
-                    "README.md must mirror Korean Original 1 README_KO.md exactly",
-                )
+        mode = navigation.get("root_readme_mode", "mirror_ko")
+        root_text = readme_root.read_text(encoding="utf-8")
+        valid = root_text == readme_ko.read_text(encoding="utf-8")
+        if mode == "bilingual_pointer":
+            targets = re.findall(r"\]\(([^)]+)\)", root_text)
+            valid = all(
+                any(target.split("#", 1)[0] == name for target in targets)
+                and (root / name).is_file()
+                for name in ("README_KO.md", "README_EN.md")
             )
+        elif mode != "mirror_ko":
+            valid = False
+        if not valid:
+            issues.append(StructureIssue(
+                "ROOT_README_DRIFT",
+                f"README.md violates declared root_readme_mode: {mode}",
+            ))
 
     navigation_path = root / "state" / "REPOSITORY_NAVIGATION_v0_1.json"
     if navigation_path.is_file():
@@ -208,7 +220,16 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                     )
                 )
                 continue
+            # 메타데이터는 경로가 아니다. 알 수 없는 필드는 계속 엄격히 검사한다.
+            # Metadata is not a path; unknown fields still receive strict checks.
+            metadata_fields = {"status", "attack_branch", "experiment", "upstream_of", "lineage"}
             for lang, rel in spec.items():
+                if lang in metadata_fields:
+                    if not isinstance(rel, str) or not rel:
+                        issues.append(StructureIssue(
+                            "INVALID_THEORY_METADATA", f"{family}.{lang} must be a nonempty string",
+                        ))
+                    continue
                 if not isinstance(rel, str) or not (root / rel).is_file():
                     issues.append(
                         StructureIssue(

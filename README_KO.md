@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+[6개 질문별 이론·실험·반례·공백](RESEARCH_QUESTIONS_v0_1_KO.md)
+
 ## 연구 머릿말
 
 *v1.3 · 2026-09-29 · 한국어 원본1*
