@@ -55,6 +55,8 @@ Core question: why might self-interested humans, AI, and future intelligences ha
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_EN.md`
 - `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md` — high-information queue after case/countercase synthesis; not yet executed
 - `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md` — family, clan, corporate, national, and authoritarian cases plus countercases
+- `research/atomic/INDEX_EN.md` — reads U22–U44 as **one serial falsification lineage**, not 23 independent evidence events
+- `research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md` — compresses U22–U44 into eight observable mechanism axes
 - `experiments/`
 - `edge_cases/`
 - `docs/LITERATURE_CROSSWALK_*`
