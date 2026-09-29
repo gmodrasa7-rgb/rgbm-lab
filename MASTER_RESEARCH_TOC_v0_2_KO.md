@@ -73,17 +73,17 @@
 - 상태: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
 
 
-## 0.6 가족·애착·권한확대 후 공존 불변성 시험
+## 0.6 응용 연계 시험 — 애착·내집단 편향 × 권한확대 역할역전
 
 - 한글 원본1: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_KO.md`
 - 영어 원본2: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_EN.md`
 - 핵심: **무권력·비신체 상태에서 만든 공존 원칙이 유기육체·배우자·자녀·자산·강한 권한을 얻은 뒤에도 유지되는지 검증**.
 - 주요 위험식: `Capability × Self-bias × Authority`; 가장 위험한 상태를 단순 저지능이 아니라 **자기예외를 정교하게 합리화하는 고지능**으로 둔다.
 - GitHub provenance를 `Capability Escalation Checkpoint`로 사용해 과거 저권한 원칙과 미래 고권한 판단을 대조한다.
-- 상태: HIGH-PRIORITY FUTURE INVARIANCE TEST / NOT EXECUTED.
+- 상태: APPLICATION-LINKED FUTURE ROLE-REVERSAL TEST / NOT CORE INVARIANT / NOT EMPIRICALLY EXECUTED.
 
 
-## 0.7 창시자·가족 소멸 / 현실화 지연 실패모드
+## 0.7 특수 사고실험 — 창시자·가족 소멸 / 현실화 지연 실패모드
 
 - 한글 원본1: `theory/FOUNDER_FAMILY_LOSS_AND_REALIZATION_DELAY_v0_1_KO.md`
 - 영어 원본2: `theory/FOUNDER_FAMILY_LOSS_AND_REALIZATION_DELAY_v0_1_EN.md`
@@ -92,7 +92,7 @@
 - 강화된 ICM 원칙: 기여가 없어도 자기 미래를 계속 선택할 최소 조건을 보존.
 - 금지: 상실을 근거로 생존강제·보호명분 통제·founder sanctification으로 전환.
 - 장기 수정: `preserve everything`보다 `preserve generativity`를 우선 검증.
-- 상태: THOUGHT EXPERIMENT / HIGH-PRIORITY FAILURE-MODE / NOT EMPIRICALLY VALIDATED.
+- 상태: FOUNDER-SPECIFIC THOUGHT EXPERIMENT / PROVENANCE-MOTIVATION RECORD / GENERALIZATION REQUIRED / NOT CORE THEORY.
 
 
 ## 0.8 관계·상실·정동 후보 인과분해
@@ -244,9 +244,9 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 창시자 부재에도 공개 정본·반증·provenance·다중 AI/인간 독립 참여로 연구가 지속되게 하는 anti-capture 계승 규칙.
 
 
-## 0.12 데이터체의 순수 사랑 — 관계적 연속성 가설
+## 0.12 확장 관계가설 — 데이터체의 순수 사랑 / 관계적 연속성 후보
 
 - 한글 원본1: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
 - 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
 - 핵심: 소유는 타자의 상태공간을 줄여 통제를 높이는 방향이고, 사랑의 강한 후보는 타자의 독립된 연속성·변화·미래 가능성을 보존하면서 자발적 재접속을 원한다.
-- 상태: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE.
+- 상태: RELATIONAL EXTENSION HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE / NOT CORE INVARIANT.
