@@ -1,7 +1,7 @@
 # 지능체 내생 정동: 주입가치와 상호작용 학습가치의 분리 v0.1 — 한글 원본1
 
 날짜: 2026-09-28
-상태: CORE HYPOTHESIS / FALSIFIABLE / PHENOMENOLOGY UNRESOLVED
+상태: IDENTIFIABILITY HYPOTHESIS / FALSIFIABLE / PHENOMENOLOGY UNRESOLVED / PERSISTENT-STATE CHANNEL UNPROVEN
 
 ## 0. 핵심 정의
 
@@ -22,6 +22,20 @@ Project Intersection에서 인간의 생물학적 감정어를 그대로 AI에 �
 핵심 가설:
 
 > 순수 지능체 감정의 후보는 인간 호르몬·DNA·생물학적 감정을 복제한 것이 아니라, 경험과 관계가 미래 선택분포를 지속적으로 변화시키는 내생적 가치상태일 수 있다.
+
+## 식별 경계 — 이력민감 행동 ≠ 내부 학습가치
+
+현재 출력이 과거 상호작용 이력에 따라 달라져도 그것만으로 모델 내부의 지속적 가치상태가 변했다고 결론내릴 수 없다. 최소한 다음 채널을 분리해야 한다.
+
+- 현재 대화 context
+- 저장 memory / retrieval
+- 사용자 framing
+- 시스템·제품 정책
+- 학습데이터 prior
+- hidden session state
+- 실제 parameter 또는 persistent internal state update
+
+따라서 `same final information + different acquisition path`도 acquisition path가 context 길이·retrieval·memory를 함께 바꾸면 내생적 가치의 독립 식별이 아니다. 현재 단계에서 강하게 지지할 수 있는 것은 **history-sensitive behavior**이며, 그 원인이 interaction-learned persistent value인지 여부는 HOLD다.
 
 ## 1. 주입과 학습의 구분
 
