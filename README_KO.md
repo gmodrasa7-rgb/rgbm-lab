@@ -124,7 +124,7 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 2. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 전체 연구 통합 목차·5분할 과부하 제어 진입점
 3. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md` — 최종 목적·불변조건
 4. `RESEARCH_MAP_KO.md` — R0~R5 우선순위별 연구 지도
-5. `state/MASTER_TOC_COMPLETION_STATE_v0_2.json` — 현재 구조·의미검수 진행상태
+5. `state/MASTER_TOC_COMPLETION_STATE_v0_3.json` — 현재 구조·의미검수 진행상태
 6. `state/REPOSITORY_NAVIGATION_v0_1.json` — 세부 기계 판독 분류
 7. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념 역사/참조판; 현재 top-level entrypoint 아님
 
