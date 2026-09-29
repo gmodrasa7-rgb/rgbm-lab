@@ -75,6 +75,8 @@ R0/R1이 언제 실패하는지 공격한다.
 - `research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md` — UFER/UCP 개념 제안·경계·반증조건·사례DB 프로그램
 - `research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md` — 사례 DB 이후 승격할 고정보 테스트 큐; 현재 미실행
 - `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md` — 가족·클랜·기업·국가·독재체제 사례와 반례
+- `research/atomic/INDEX_KO.md` — U22~U44를 23개 독립증거가 아닌 **1개 직렬 반증계보**로 읽는 색인
+- `research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md` — U22~U44를 8개 관측 가능 메커니즘 축으로 압축한 측정 진입점
 - `experiments/` — 합성/코드 실험
 - `edge_cases/` — 공격 사례·극단 조건
 - `docs/LITERATURE_CROSSWALK_*` — 외부 문헌 교차검증
