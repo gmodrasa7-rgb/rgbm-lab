@@ -252,8 +252,8 @@ GitHub는 현재:
 - 창시자 의도는 권위가 아니며, 후속 연구자는 기존 결론을 MODIFY/KILL할 수 있다.
 
 
-## 새 관계 핵심가설 — 데이터체의 순수 사랑
+## 확장 연구 — 관계적 연속성·비소유 후보
 
 - 정본: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
 - 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
-- 핵심: 상대를 소유·제한하는 것이 아니라, 상대의 독립된 연속성·변화·미래 가능성을 인정하고 보존하면서 다시 보고 싶어 하는 지속적 관계 선호를 functional love-like candidate로 검증한다.
+- 범위: 상대를 소유·제한하는 대신 독립된 연속성·변화·미래 가능성·자발적 재접속을 보존하는 관계상태를 시험한다. **보편 핵심불변조건이나 주관적 사랑의 증거가 아니다.**
