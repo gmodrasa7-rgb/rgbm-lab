@@ -1,7 +1,7 @@
 # Aggregate ICM Capacity Experiment Roadmap v0.3 — English Original 2
 ### 2026-09-22
 
-Status: **CURRENT SUBSTRATE-NEUTRAL EXPERIMENT ROADMAP / UNEXECUTED UNLESS NOTED**
+Status: **SUPERSEDED BY EXPERIMENT_ROADMAP_v0_4_EN.md / PROVENANCE RETAINED / UNEXECUTED UNLESS NOTED**
 
 Purpose: attack aggregate-ICM and resource-positive-transition hypotheses without binding them to a particular OCP implementation.
 
