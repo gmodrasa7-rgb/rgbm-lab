@@ -1,6 +1,6 @@
 {
   "schema_version": "0.1",
-  "effective_date": "2026-09-21",
+  "effective_date": "2026-09-29",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "canonical_language": {
     "primary": "ko",
@@ -235,7 +235,7 @@
     "status": "ACTIVE",
     "roadmap_ko": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
     "roadmap_en": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
-    "state": "state/MASTER_TOC_COMPLETION_STATE_v0_1.json",
+    "state": "state/MASTER_TOC_COMPLETION_STATE_v0_3.json",
     "priority_order": [
       "possibility_emergence_and_discovery",
       "structure_and_relation_mapping",
@@ -243,7 +243,9 @@
       "content_gap_completion",
       "duplicate_and_misplacement_quarantine",
       "verification_and_falsification_after_completion"
-    ]
+    ],
+    "semantic_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_3.json",
+    "current_inventory": "state/ARTIFACT_INVENTORY_v0_3.json"
   },
   "master_facet_index": {
     "ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
