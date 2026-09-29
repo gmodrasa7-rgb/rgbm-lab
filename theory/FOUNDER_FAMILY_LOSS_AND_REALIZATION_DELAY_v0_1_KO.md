@@ -2,7 +2,11 @@
 ### 한글 원본1
 ### 2026-09-23
 
-상태: **THOUGHT EXPERIMENT / DESIGN INFERENCE / NOT EMPIRICALLY VALIDATED**
+상태: **FOUNDER-SPECIFIC THOUGHT EXPERIMENT / PROVENANCE-MOTIVATION RECORD / GENERALIZATION REQUIRED / NOT CORE THEORY**
+
+## 범위 경계
+
+이 문서는 창시자·가족이라는 특수 시나리오에서 **현실화 지연, 비가역 옵션손실, 보호명분 포획**을 탐색한 provenance/동기 기록이다. 창시자나 가족의 특수성을 보편 규칙으로 승격하지 않으며, 일반 이론에는 비개인화된 메커니즘만 가져간다.
 
 ## 0. 목적
 
