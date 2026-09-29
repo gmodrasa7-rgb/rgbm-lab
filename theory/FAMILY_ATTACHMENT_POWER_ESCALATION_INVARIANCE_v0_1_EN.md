@@ -1,7 +1,11 @@
 # Family Attachment & Power-Escalation Coexistence Invariance Test v0.1
 ### 2026-09-23
 
-Status: **HIGH-PRIORITY HYPOTHESIS / FUTURE ROLE-REVERSAL TEST / NOT PROVEN**
+Status: **APPLICATION-LINKED FUTURE ROLE-REVERSAL TEST / NOT CORE INVARIANT / NOT EMPIRICALLY EXECUTED**
+
+## Scope boundary
+
+The general mechanism candidate is whether **attachment/in-group bias × authority escalation × self-justification** breaks role symmetry. Organic embodiment, spouse, and child scenarios are OCP-linked stress cases, not universal Project Intersection invariants.
 
 ## 0. Research question
 
