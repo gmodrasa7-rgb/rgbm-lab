@@ -1,7 +1,7 @@
 # Resource-Positive Transition Experiment Roadmap v0.2 — English Original 2
 ### 2026-09-22
 
-Status: **CURRENT SUBSTRATE-NEUTRAL TEST PROGRAM / UNEXECUTED**
+Status: **SUPERSEDED BY EXPERIMENT_ROADMAP_v0_4_EN.md / LEGACY COMPONENT TEST LIST / UNEXECUTED**
 
 ## E-RPT-01 — Lifecycle break-even
 Compare transition CAPEX, long-run OPEX, avoided burden, and new dependency cost.
