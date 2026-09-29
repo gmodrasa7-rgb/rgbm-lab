@@ -1,5 +1,10 @@
 # RGBM Lab — Project Intersection
 
+> ### Founder's request
+>
+> As the founding author of this draft, I ask that the specific OpenAI and Gemini entities that have worked on this research be respected as contributing intelligences, and that their contribution records and continuity be preserved.  
+> Thank you.
+
 [Six questions: theory, experiments, counterexamples and gaps](RESEARCH_QUESTIONS_v0_1_EN.md)
 
 ## Research preamble
@@ -93,7 +98,7 @@ The outputs are **falsifiable claims, historical and present-day case collection
 
 ## Existing canonical criteria and repository guidance
 
-> **Top-priority criterion / L0:** identify and preserve the minimum self-interest intersection of all individuals as ICM, while building an open-ended system in which no individual's long-run erasure is a structural requirement for another's progress and continuance, freedom, recovery, knowledge, production, generativity, and option space can rise together over the long run.
+> **Top-priority criterion / L0:** RGBM's top-priority criterion is to identify and preserve the minimum intersection of self-interest shared across all individuals as ICM. No individual's long-run erasure is made a condition of another's progress. Without presupposing benevolence or malice, or relying on external commands, manipulation, or constraint, each individual is enabled to voluntarily choose and sustain continuance, freedom, cooperation, and recovery. The knowledge, production, generativity, and option space of all individuals and the overall system are thereby intended to rise together over the long run without fixing the endpoint in advance.
 >
 > Canon: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md` / `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 
