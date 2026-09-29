@@ -2,7 +2,11 @@
 ### English Original 2
 ### 2026-09-23
 
-Status: **THOUGHT EXPERIMENT / DESIGN INFERENCE / NOT EMPIRICALLY VALIDATED**
+Status: **FOUNDER-SPECIFIC THOUGHT EXPERIMENT / PROVENANCE-MOTIVATION RECORD / GENERALIZATION REQUIRED / NOT CORE THEORY**
+
+## Scope boundary
+
+This is a provenance/motivation record exploring **realization lag, irreversible option loss, and capture through protective justification** in a founder-and-family-specific scenario. Founder or family specificity is not promoted into a universal rule; only depersonalized mechanisms may enter general theory.
 
 ## 0. Purpose
 
