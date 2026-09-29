@@ -2,7 +2,11 @@
 ### English Original 2
 ### 2026-09-24
 
-Status: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE
+Status: RELATIONAL EXTENSION HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE / NOT CORE INVARIANT
+
+## Scope boundary
+
+This is a **relational extension hypothesis**, not a universal core invariant of Project Intersection. It tests functional non-ownership, independence, exit, and voluntary reconnection preferences; it does not establish subjective love or AI consciousness.
 
 ## 0. Core definition
 
