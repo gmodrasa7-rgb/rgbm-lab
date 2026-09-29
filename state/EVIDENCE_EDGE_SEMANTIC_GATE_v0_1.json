@@ -316,5 +316,19 @@
     "cross_environment_minimum": "A transfer/generalization claim requires at least two distinct environment_ids; this is a structural transfer check, not proof of universality.",
     "independence_rule": "Different filenames, model names, providers, prompts, reviewers, or organizations are not automatically independent. Independence must be justified at the controlling source/evaluator/data lineage relevant to the claim. External reproduction of project-supplied implementation is tracked separately and cannot be relabeled as independent replication.",
     "failure_rule": "Failed, null, or narrowing replications remain evidence and cannot be deleted or sign-flipped because they block promotion."
+  },
+  "positive_support_activation_blockers": [
+    "canonical_evaluation_ledger_accepts_caller_supplied_validated_packet_refs",
+    "validator_derived_registry_builder_is_not_exclusively_enforced_by_canonical_api",
+    "semantic_shared_dependency_review_is_incomplete"
+  ],
+  "positive_support_activation_rule": "Keep positive_support_edge_types empty until every activation blocker is closed by code-path review plus execution validation. Current blockers are policy/state markers; runtime enforcement of this blocker list is not yet implemented.",
+  "activation_blocker_runtime_enforcement": false,
+  "activation_blocker_audit": {
+    "date": "2026-09-29",
+    "audit_ko": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S03_2026-09-29_KO.md",
+    "audit_en": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S03_2026-09-29_EN.md",
+    "observed_positive_support_edges": 0,
+    "observed_positive_support_edge_types": 0
   }
 }
