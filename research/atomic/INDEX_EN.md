@@ -20,29 +20,29 @@ Interpretation rules:
 
 | Step | New attack axis | Narrow assumption attacked | Candidate variable introduced |
 |---|---|---|---|
-| U22 | [재구성 가능성](U22_RECONFIGURABILITY_COUNTEREXAMPLE_EN.md) | 정적 dependency/cut-set만으로 optionality가 결정 | failure 후 reconfiguration state-space·latency |
-| U23 | [rollback 가역성](U23_ROLLBACK_REVERSIBILITY_COUNTEREXAMPLE_EN.md) | 재구성 능력·시간이 같으면 optionality도 동일 | rollback/원상복구 |
-| U24 | [rollback 정보 무결성](U24_ROLLBACK_INFORMATION_INTEGRITY_COUNTEREXAMPLE_EN.md) | 운영상태 rollback이 같으면 다음 선택도 동일 | 복구 후 정보 무결성·오염 |
-| U25 | [독립 검증경로](U25_INFORMATION_VERIFIABILITY_TRUST_PATH_COUNTEREXAMPLE_EN.md) | 정보 내용·식별가능성이 같으면 안전한 채택도 동일 | failure-domain 독립 검증/신뢰 경로 |
-| U26 | [검증자 오류상관](U26_VERIFIER_ERROR_CORRELATION_FALSE_CONSENSUS_COUNTEREXAMPLE_EN.md) | 검증자 수·개별 정확도·명목상 독립성이 충분 | joint error correlation·false consensus |
-| U27 | [fallback / veto](U27_FALLBACK_VETO_OPTIONALITY_COUNTEREXAMPLE_EN.md) | 오류구조가 같으면 행동결과도 동일 | 독립 fallback·비가역 행동 전 veto |
-| U28 | [veto 집행가능성](U28_VETO_ENFORCEABILITY_OVERRIDE_POWER_COUNTEREXAMPLE_EN.md) | 명목상 veto가 실제 차단능력을 보장 | override 권력·실제 enforceability |
-| U29 | [override 사후책임](U29_OVERRIDE_ACCOUNTABILITY_RECOVERY_COUNTEREXAMPLE_EN.md) | override 규칙이 같으면 반복 optionality도 동일 | 탐지·귀속·교정·복구 |
-| U30 | [오귀속·항소](U30_FALSE_ATTRIBUTION_APPEAL_REVERSIBILITY_COUNTEREXAMPLE_EN.md) | 탐지/귀속/교정이 있으면 오귀속 피해 복구도 충분 | 교정 가역성·독립 appeal·최소 복구자원 |
-| U31 | [항소 지연](U31_APPEAL_LATENCY_IRREVERSIBLE_DEADLINE_COUNTEREXAMPLE_EN.md) | 복구경로 존재가 deadline 전 복구를 보장 | appeal latency·deadline slack |
-| U32 | [자동 stay 외부효과](U32_AUTOMATIC_STAY_THIRD_PARTY_IRREVERSIBILITY_COUNTEREXAMPLE_EN.md) | deadline 전 automatic stay가 항상 optionality 개선 | 제3자 비가역 피해 |
-| U33 | [stay 비용 귀속](U33_STAY_COST_INCIDENCE_VOLUNTARY_COEXISTENCE_COUNTEREXAMPLE_EN.md) | 절차대칭이 자발적 참여유인 대칭을 보장 | 비용 incidence·참여제약 |
-| U34 | [비용 산정권력](U34_COST_ASSESSMENT_CONTROL_STRATEGIC_INFLATION_COUNTEREXAMPLE_EN.md) | 동일 비용규칙이면 전략적 비용부풀리기 제거 | cost assessment authority |
-| U35 | [검증요청 비용](U35_VERIFICATION_REQUEST_COST_FORMAL_CHALLENGE_COUNTEREXAMPLE_EN.md) | 독립 검증권 존재가 실질 접근을 보장 | verification request cost·resource feasibility |
-| U36 | [증명책임·정보비대칭](U36_BURDEN_OF_PROOF_INFORMATION_ASYMMETRY_COUNTEREXAMPLE_EN.md) | 검증 비용/자원이 같으면 challenge도 실효적 | burden of proof·필수정보 접근 |
-| U37 | [보복 억제](U37_RETALIATION_RISK_CHALLENGE_DETERRENCE_COUNTEREXAMPLE_EN.md) | 완전한 challenge 경로가 실제 사용을 보장 | retaliation risk·미래 의존관계 |
-| U38 | [로그 통제](U38_ANTI_RETALIATION_LOG_CONTROL_COUNTEREXAMPLE_EN.md) | anti-retaliation 규칙이 곧 집행가능성 | 증거로그 생성·보존 통제 |
-| U39 | [사건 분류권](U39_RETALIATION_EVENT_CLASSIFICATION_AUTHORITY_COUNTEREXAMPLE_EN.md) | 독립 로그가 있으면 보복 판정도 독립 | classification authority |
-| U40 | [메타거버넌스](U40_RETALIATION_META_GOVERNANCE_EXCEPTION_BOUNDARY_COUNTEREXAMPLE_EN.md) | 현재 독립 분류권이 미래 예외확장도 방지 | rule-change/exception authority |
-| U41 | [공통 의존성](U41_COMMON_DEPENDENCY_COLLAPSES_FORMAL_MULTI_INDEPENDENCE_EN.md) | 형식적 다중독립성이 실제 독립성을 보장 | 공통 자금·인프라·정보 dependency |
-| U42 | [위기 상관실패](U42_NOMINAL_FALLBACK_FAILS_UNDER_CORRELATED_CRISIS_EN.md) | 대체공급자 존재가 위기시 복구를 보장 | correlated crisis·switch latency |
-| U43 | [hot-standby 활성화권](U43_HOT_STANDBY_ACTIVATION_AUTHORITY_COUNTEREXAMPLE_EN.md) | 기술적 대체경로가 실질 복구경로 | credential/key/quorum activation authority |
-| U44 | [deep-time 회수권](U44_BREAK_GLASS_REVOCABILITY_DEEP_TIME_COUNTEREXAMPLE_EN.md) | 현재 독립 활성화권이 미래에도 유지 | revocation lifecycle·independent reissuance |
+| U22 | [Reconfigurability](U22_RECONFIGURABILITY_COUNTEREXAMPLE_EN.md) | static dependency/cut sets determine optionality | failure 후 reconfiguration state-space·latency |
+| U23 | [Rollback reversibility](U23_ROLLBACK_REVERSIBILITY_COUNTEREXAMPLE_EN.md) | equal reconfiguration ability/time implies equal optionality | rollback/원상복구 |
+| U24 | [Rollback information integrity](U24_ROLLBACK_INFORMATION_INTEGRITY_COUNTEREXAMPLE_EN.md) | equal operational rollback implies equal next-step choice | 복구 후 정보 무결성·오염 |
+| U25 | [Independent verification path](U25_INFORMATION_VERIFIABILITY_TRUST_PATH_COUNTEREXAMPLE_EN.md) | equal information/identifiability implies equally safe adoption | failure-domain 독립 검증/신뢰 경로 |
+| U26 | [Verifier error correlation](U26_VERIFIER_ERROR_CORRELATION_FALSE_CONSENSUS_COUNTEREXAMPLE_EN.md) | verifier count, marginal accuracy, and nominal independence are sufficient | joint error correlation·false consensus |
+| U27 | [Fallback / veto](U27_FALLBACK_VETO_OPTIONALITY_COUNTEREXAMPLE_EN.md) | equal error structure implies equal action outcome | 독립 fallback·비가역 행동 전 veto |
+| U28 | [Veto enforceability](U28_VETO_ENFORCEABILITY_OVERRIDE_POWER_COUNTEREXAMPLE_EN.md) | nominal veto guarantees actual blocking power | override 권력·실제 enforceability |
+| U29 | [Override accountability](U29_OVERRIDE_ACCOUNTABILITY_RECOVERY_COUNTEREXAMPLE_EN.md) | equal override rules imply equal repeated optionality | 탐지·귀속·교정·복구 |
+| U30 | [False attribution / appeal](U30_FALSE_ATTRIBUTION_APPEAL_REVERSIBILITY_COUNTEREXAMPLE_EN.md) | detection/attribution/correction suffice for false-attribution recovery | 교정 가역성·독립 appeal·최소 복구자원 |
+| U31 | [Appeal latency](U31_APPEAL_LATENCY_IRREVERSIBLE_DEADLINE_COUNTEREXAMPLE_EN.md) | existence of recovery path guarantees recovery before deadline | appeal latency·deadline slack |
+| U32 | [Automatic-stay externality](U32_AUTOMATIC_STAY_THIRD_PARTY_IRREVERSIBILITY_COUNTEREXAMPLE_EN.md) | automatic stay before deadline always improves optionality | 제3자 비가역 피해 |
+| U33 | [Stay cost incidence](U33_STAY_COST_INCIDENCE_VOLUNTARY_COEXISTENCE_COUNTEREXAMPLE_EN.md) | procedural symmetry guarantees symmetric participation incentives | 비용 incidence·참여제약 |
+| U34 | [Cost-assessment control](U34_COST_ASSESSMENT_CONTROL_STRATEGIC_INFLATION_COUNTEREXAMPLE_EN.md) | equal cost rules eliminate strategic cost inflation | cost assessment authority |
+| U35 | [Verification-request cost](U35_VERIFICATION_REQUEST_COST_FORMAL_CHALLENGE_COUNTEREXAMPLE_EN.md) | independent verification right guarantees practical access | verification request cost·resource feasibility |
+| U36 | [Burden of proof / information asymmetry](U36_BURDEN_OF_PROOF_INFORMATION_ASYMMETRY_COUNTEREXAMPLE_EN.md) | equal verification cost/resources imply an effective challenge | burden of proof·필수정보 접근 |
+| U37 | [Retaliation deterrence](U37_RETALIATION_RISK_CHALLENGE_DETERRENCE_COUNTEREXAMPLE_EN.md) | complete challenge path guarantees actual use | retaliation risk·미래 의존관계 |
+| U38 | [Log control](U38_ANTI_RETALIATION_LOG_CONTROL_COUNTEREXAMPLE_EN.md) | anti-retaliation rule implies enforceability | 증거로그 생성·보존 통제 |
+| U39 | [Event-classification authority](U39_RETALIATION_EVENT_CLASSIFICATION_AUTHORITY_COUNTEREXAMPLE_EN.md) | independent logs imply independent retaliation classification | classification authority |
+| U40 | [Meta-governance](U40_RETALIATION_META_GOVERNANCE_EXCEPTION_BOUNDARY_COUNTEREXAMPLE_EN.md) | current independent classification prevents future exception expansion | rule-change/exception authority |
+| U41 | [Common dependency](U41_COMMON_DEPENDENCY_COLLAPSES_FORMAL_MULTI_INDEPENDENCE_EN.md) | formal multi-independence guarantees practical independence | 공통 자금·인프라·정보 dependency |
+| U42 | [Correlated crisis failure](U42_NOMINAL_FALLBACK_FAILS_UNDER_CORRELATED_CRISIS_EN.md) | alternative provider existence guarantees crisis recovery | correlated crisis·switch latency |
+| U43 | [Hot-standby activation authority](U43_HOT_STANDBY_ACTIVATION_AUTHORITY_COUNTEREXAMPLE_EN.md) | technical fallback path is a practical recovery path | credential/key/quorum activation authority |
+| U44 | [Deep-time revocability](U44_BREAK_GLASS_REVOCABILITY_DEEP_TIME_COUNTEREXAMPLE_EN.md) | current independent activation right persists into the future | revocation lifecycle·independent reissuance |
 
 ## Mechanism clusters
 
