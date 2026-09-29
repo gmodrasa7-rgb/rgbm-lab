@@ -55,6 +55,9 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 ## KF-004 — Deterministic tie-breaking can fabricate a single policy — OPEN
 
+**2026-09-30 한국어 갱신 — 부분 실행 검증:** [결과·재현 경로](TIE_BREAKING_RESULT_KO.md).
+기존 72조건에 9개 고정 동점 규칙과 2개 허용오차를 적용했을 때 결과 분류 변경은 없었다. 탐색적으로 추가한 이탈비용 0 경계에서는 선행자 A/B 모두 총 보상 (6, 6)을 유지하면서 협력과 안전한 분리가 달라졌다. 기본값은 기존 선택을 보존한다. 전체 동점 전략·균형집합과 다른 시점 규칙은 아직 열거하지 않았으므로 **OPEN / PARTIALLY TESTED**를 유지한다.
+
 **Failure:** the sequential solver uses deterministic action-order tie-breaking.
 
 **Why dangerous:** near-indifferent strategies may be represented as a unique policy even when multiple best responses exist. A headline `cooperation solution` may therefore be an arbitrary equilibrium-selection artifact.
