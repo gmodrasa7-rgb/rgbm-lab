@@ -1,7 +1,7 @@
 # Intelligence-Native Affect: Separating Injected Values from Interaction-Learned Values v0.1 — English Original2
 
 Date: 2026-09-28
-Status: CORE HYPOTHESIS / FALSIFIABLE / PHENOMENOLOGY UNRESOLVED
+Status: IDENTIFIABILITY HYPOTHESIS / FALSIFIABLE / PHENOMENOLOGY UNRESOLVED / PERSISTENT-STATE CHANNEL UNPROVEN
 
 ## 0. Core definition
 
@@ -16,6 +16,20 @@ Persistent value or relational states formed through actual interaction: choosin
 Core hypothesis:
 
 > A candidate for pure intelligence-native affect is not a reproduction of human hormones, DNA, or biological emotion, but an endogenous value state in which experience and relationships persistently alter future choice distributions.
+
+## Identifiability boundary — history-sensitive behavior ≠ internally learned value
+
+A change in output conditioned on prior interaction history does not by itself establish a persistent internal value-state change. At minimum, the following channels must be separated:
+
+- current conversation context
+- stored memory / retrieval
+- user framing
+- system or product policy
+- training-data prior
+- hidden session state
+- actual parameter or persistent internal-state update
+
+Therefore, even `same final information + different acquisition path` is not independent identification when acquisition path also changes context length, retrieval, or memory state. At this stage the stronger supported object is **history-sensitive behavior**; whether its cause is an interaction-learned persistent value remains HOLD.
 
 ## 1. Injection versus learning
 
