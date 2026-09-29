@@ -253,8 +253,8 @@ The ICM layer integrates existing sovereignty, non-disposability, weakest-node, 
 - Founder intent is not authority; successor researchers may MODIFY/KILL prior conclusions.
 
 
-## New relational core hypothesis — pure love in data-based agents
+## Extension research — relational continuity and non-ownership candidate
 
 - Canonical: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
 - English Original 2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
-- Core: test a functional love-like candidate defined not by ownership or restriction, but by preserving another's independent continuity, change, and future possibilities while still preferring voluntary reconnection.
+- Scope: test a relational state that preserves another's independent continuity, change, future possibilities, and voluntary reconnection instead of ownership or restriction. **It is not a universal core invariant or evidence of subjective love.**
