@@ -81,16 +81,15 @@
     "semantic_complete": false,
     "external_validation_complete": false,
     "independent_replication_complete": false,
-    "current_incremental_review_debt_paths": 240,
-    "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status."
+    "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status.",
+    "source_snapshot_incremental_paths_since_v0_2": 240,
+    "remaining_incremental_semantic_debt": "NOT_YET_RECOUNTED_AFTER_S01_S02"
   },
   "next_work_order": [
-    "PART_1 incremental semantic review for 169 added paths, starting with root/theory/research items that affect top-level meaning.",
-    "PART_2 incremental evidence-lifecycle review for 27 added paths, preserving synthetic/empirical/independent distinctions.",
-    "PART_3 governance/audit/state review for 29 added paths.",
-    "PART_4 execution surface review for 13 added paths, including adapters.",
-    "PART_5 docs review for 2 added paths.",
-    "After all five incremental reviews, re-evaluate duplicate/misplacement quarantine and only then consider semantic-coverage completion."
+    "PART_1 S03: audit newly added research/checkpoints as lineages, separating serial counterexample refinement, implementation checkpoint, execution evidence, and independent replication.",
+    "Reconcile U01-U21 checkpoint lineage with U22-U44 atomic index without counting checkpoint files as independent scientific support.",
+    "Audit S08B replication-packet/evaluation-ledger checkpoints for code-state vs executed-state separation.",
+    "Only after PART_1 incremental closure, advance to the 27 added PART_2 paths."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -101,5 +100,47 @@
     "A 1,294-path census is not 1,294 completed semantic reviews.",
     "Earlier PART completion does not automatically cover 240 later-added paths.",
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
-  ]
+  ],
+  "semantic_review_progress": {
+    "status": "PART_1_INCREMENTAL_REVIEW_ACTIVE",
+    "batches": [
+      {
+        "id": "S01",
+        "audit_ko": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S01_2026-09-29_KO.md",
+        "audit_en": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S01_2026-09-29_EN.md",
+        "scope": "new top-level root/theory/research semantic units with repository-wide meaning impact",
+        "result": "hierarchy_and_evidence_scope_corrected",
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S02",
+        "audit_ko": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S02_2026-09-29_KO.md",
+        "audit_en": "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S02_2026-09-29_EN.md",
+        "scope": "research/atomic U22-U44",
+        "result": "ONE_SERIAL_FALSIFICATION_LINEAGE_WITH_23_REFINEMENTS__AUTOMATIC_EXTENSION_HOLD",
+        "index_ko": "research/atomic/INDEX_KO.md",
+        "index_en": "research/atomic/INDEX_EN.md",
+        "measurement_vector_ko": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
+        "measurement_vector_en": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
+        "empirical_promotion": "NONE"
+      }
+    ],
+    "next": "PART_1_INCREMENTAL_S03_RESEARCH_CHECKPOINT_LINEAGE_AND_EVIDENCE_LIFECYCLE"
+  },
+  "known_post_snapshot_additions": {
+    "note": "These paths were created after the fixed 1,294-path source snapshot during this semantic-repair batch. They are explicitly tracked rather than silently treated as part of the source snapshot.",
+    "paths": [
+      "state/SEMANTIC_MAPPING_QUEUE_v0_3.json",
+      "state/MASTER_TOC_COMPLETION_STATE_v0_3.json",
+      "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S01_2026-09-29_KO.md",
+      "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S01_2026-09-29_EN.md",
+      "research/atomic/INDEX_KO.md",
+      "research/atomic/INDEX_EN.md",
+      "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S02_2026-09-29_KO.md",
+      "audits/PART1_INCREMENTAL_SEMANTIC_AUDIT_S02_2026-09-29_EN.md",
+      "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
+      "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md"
+    ],
+    "path_count": 10
+  }
 }
