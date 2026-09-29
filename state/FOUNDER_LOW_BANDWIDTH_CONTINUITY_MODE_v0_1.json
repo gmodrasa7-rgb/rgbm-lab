@@ -1,6 +1,6 @@
 {
-  "version": "0.1",
-  "date": "2026-09-23",
+  "version": "0.2",
+  "date": "2026-09-30",
   "mode": "founder_low_bandwidth_continuity",
   "founder_participation": "optional",
   "autonomous_background_work": false,
@@ -23,5 +23,22 @@
     "중단",
     "한 줄 아이디어/오류"
   ],
-  "rule": "founder absence must not block falsification, narrowing, killing, or extension"
+  "rule": "founder absence must not block falsification, narrowing, killing, or extension",
+  "usage_saving": {
+    "enabled": true,
+    "language": "한국어 단일 정본. 영어는 실제 외부 제출·명시 요청 때만 생성.",
+    "retrieval": "이 파일과 현재 질문의 근거부터 확인. 같은 세션의 검증된 내용은 재사용. 필요한 원문·최신 외부 상태·쓰기 대상만 추가 조회.",
+    "execution": "한 질문을 검증·저장까지 완결. 반복 계산은 API 없는 코드와 체크포인트로 실행. 대형 로그는 파일에 보존하고 관련 차이·오류만 읽기.",
+    "depth": "반증·판정의 깊이는 유지한다. 새 증거나 모순이 있으면 필요한 범위로 검토를 넓힌다.",
+    "output": "핵심 결과·증거·다음 행동·막힌 점만 짧게 보고.",
+    "limitations": "이 지침은 계정 한도·모델·속도를 변경하지 않는다. 실제 사용량 절감은 아직 미측정."
+  },
+  "current_checkpoint": {
+    "question": "E007 동점 선택 의존성의 후속 검증",
+    "verified_commit": "86c86f3acad854b7482e9e29cf188c4946740e7c",
+    "evidence": "experiments/007_explicit_exit_consent_game/TIE_BREAKING_RESULT_KO.md",
+    "completed": "1332회 합성 계산·중단 재개·기존 결과 보존 검증. 같은 입력의 전면 재계산 불필요.",
+    "next": "사용자의 최신 요청을 우선한다. E007을 계속할 때만 작은 지평의 전체 동점 결과집합과 안전한 분리를 검사."
+  },
+  "priority_queue_status": "과거 후보 목록이며 최신 사용자 요청과 current_checkpoint보다 우선하지 않음"
 }
