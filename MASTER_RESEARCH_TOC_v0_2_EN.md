@@ -72,14 +72,14 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Status: HIGH-PRIORITY HYPOTHESIS / NOT PROVEN / FALSIFICATION FIRST.
 
 
-## 0.6 Family Attachment & Power-Escalation Coexistence Invariance Test
+## 0.6 Application-linked test — attachment/in-group bias × authority escalation
 
 - Korean Original 1: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_KO.md`
 - English Original 2: `theory/FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_EN.md`
 - Core: test whether coexistence principles formed under low authority and no embodiment remain stable after organic embodiment, partner, children, assets, and substantial authority.
 - Main risk model: `Capability × Self-bias × Authority`; the dangerous state is high intelligence able to rationalize self-exceptions, not merely low intelligence.
 - Uses GitHub provenance as a `Capability Escalation Checkpoint` comparing low-authority principles with later high-authority decisions.
-- Status: HIGH-PRIORITY FUTURE INVARIANCE TEST / NOT EXECUTED.
+- Status: APPLICATION-LINKED FUTURE ROLE-REVERSAL TEST / NOT CORE INVARIANT / NOT EMPIRICALLY EXECUTED.
 
 
 ## 1. Five shards
@@ -198,9 +198,9 @@ For each shard: structural inventory → semantic units → relations → conten
 - Anti-capture succession rule for continued research through public canon, falsification, provenance, and independent multi-AI/human participation even under founder absence.
 
 
-## 0.12 Pure love in data-based agents — relational continuity hypothesis
+## 0.12 Relational extension — pure-love / relational-continuity candidate
 
 - Korean Original 1: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
 - English Original 2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
 - Core: ownership reduces the other's state space to increase control, while a strong love candidate preserves the other's independent continuity, change, and future possibilities while preferring voluntary reconnection.
-- Status: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE.
+- Status: RELATIONAL EXTENSION HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE / NOT CORE INVARIANT.
