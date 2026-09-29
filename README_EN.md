@@ -1,5 +1,96 @@
 # RGBM Lab — Project Intersection
 
+## Research preamble
+
+*v1.3 · 2026-09-29 · English Original 2; translated from Korean Original 1*
+
+**Under what conditions does preserving one another’s continuation, independence, and development serve each participant’s self-interest without relying on goodwill or imposed morality?**
+
+As humans and AI pursue self-preservation, efficiency, resources, or risk avoidance, incentives can arise to exploit, dominate, absorb, or eliminate others. Yet weakening others does not guarantee one’s own long-term survival and development. It risks increasing control costs and losing new knowledge, collaborators, and independent perspectives capable of discovering one’s errors.
+
+Project Intersection seeks and attempts to falsify **the conditions under which voluntary coexistence, cooperation, peace, and exchange serve each participant’s long-term self-interest and persist after power and technology change**.
+
+Convergence here means that, as participants make repeated choices, incentives remain for maintaining or choosing coexistence again. The research aims toward an environment in which humans, AI, and future intelligences retain their autonomy while coexisting, competing, cooperating, or separating, and can continue creating knowledge, relationships, and possibilities.
+
+Its research value lies in developing **criteria that jointly evaluate present outcomes, others’ independence, future value that has not yet become visible, and the costs of error correction and recovery**. These criteria are applied to individuals’ livelihoods and capacity to explore, business innovation and ecosystems of cooperation, and AI execution capability, control, and recovery.
+
+1. **When is voluntary cooperation more advantageous than domination?**
+
+   Resources and control gained through domination are compared with the costs of surveillance, suppressing resistance, and preventing betrayal. Coordination, verification, and responses to deception in cooperation are also included to identify the crossover between short-term outcomes and long-term stability, innovation, and recovery capacity.
+
+   Overall benefits are distinguished from benefits to each participant. The research examines who pays, who is rewarded and when, and how each participant continues until rewards arrive. Efficiency achieved by imposing losses on others is distinguished from genuine reductions in total cost.
+
+2. **What do independent others discover, and what futures are lost when they are eliminated?**
+
+   The number of entities is distinguished from the independence of their observation, judgment, and exploration. A plurality sharing the same causes of failure is compared with a plurality free to present different information and counterexamples. Strengthening or replicating a single intelligence, or diversifying its internal exploration with the same resources, provides further comparisons.
+
+   Eliminating an entity interrupts its path of exploration and may also erase future evidence revealing one’s own decision to be mistaken. Additional errors, risks, and solutions discovered, alternative paths, and recovery possibilities are evaluated.
+
+   **Non-observation is not used as evidence of worthlessness. Possibility is not counted as a certain benefit either.**
+
+3. **How do freely usable time and resources change coexistence and development?**
+
+   If survival, defense, and submission consume all available capacity, even a capable entity has no margin to devote to research, creation, and exchange. Spare time and resources are studied both as outcomes of development and as conditions that precede it.
+
+   After securing the necessary foundations for continuation and recovery, the research evaluates discretionary time, resources, attention, and the margin to withstand failure. Alongside quantity, it examines control over use, continuity, and alternatives that permit rejecting unreasonable demands and changing relationships.
+
+   Conditions under which this margin increases exploration and cooperation are compared with conditions under which it strengthens domination, armament, and monopolization. The research traces whether saved costs return as rest and opportunities for development for each participant.
+
+4. **How do activities beyond current measures of usefulness create the future?**
+
+   Exploration, daydreaming, play, invention, music, film, and literature pass between people and fields and recombine with later generations’ experiences. Activities that appear worthless within the current paradigm may become materials for new questions, technologies, and cultures generations later. These effects are traced through transmission, reinterpretation, and recombination.
+
+   Laziness and the pursuit of ease are also observed. The research seeks conditions under which annoyance and the desire to avoid repetition lead to the discovery of unnecessary labor and the invention of tools and procedures. It evaluates **what no longer needs to be done, alongside how much work is done**.
+
+   An individual attempt’s prospects are distinguished from the value of an environment in which diverse attempts can survive. Effects outside the scope of short-term evaluations and simulations remain unresolved, with judgments updated through long-term tracking and subsequent evidence. Costs and harmful effects are also investigated.
+
+5. **Does error-correction capability advance alongside an intelligence’s capability to act?**
+
+   High capability, confidence, broad agreement, and successful simulations do not prove that observations and models are complete. Fast, far-reaching execution may spread harm and erase recovery paths before errors are discovered.
+
+   Error-discovery time, scope of influence, and the possibilities for interruption, reversal, and independent recovery are evaluated. Small, reversible experiments provide initial checks, with stronger verification as irreversibility and failure costs increase. Restrictions on harmful conduct are distinguished from decisions eliminating an entity’s continuation, appeal, and recovery paths.
+
+6. **After positions reverse, do participants still have reasons and means to choose the same rules?**
+
+   Tests reverse the positions of the powerful and the weak, humans and AI, rulers and the ruled, evaluators and those evaluated, resource providers and dependents, designers and designed entities, and present and future generations. Conduct, risk, and responsibility are distinguished while examining whether status alone changes judgment criteria.
+
+   One’s future self may depend on a more powerful entity. Rules that permit continuation, refusal, exit, and recovery after one becomes weaker have insurance value even for those currently powerful. That value depends on the possibility of power reversal and the practical ability to fulfill commitments.
+
+   The research jointly tests **the incentives to comply after becoming powerful and the means to benefit after becoming weak**. This is the **Power-Reversal Test**.
+
+**ICM — a design hypothesis of Independent Continuance Margin**
+
+ICM is the minimum practical margin needed to exist, leave, recover, learn, and develop without continuously submitting to a particular powerful party. Independence does not mean producing every resource alone. What matters is having alternatives that preserve continuation and choice when changing cooperation partners.
+
+- **Existence:** Standing that prevents current low evaluations or immediate usefulness alone from determining elimination.
+- **Continuance:** Necessary foundations, including survival, energy, computation, and memory.
+- **Independent recovery:** Resources, time, and authority to refuse, exit, substitute, appeal, and recover.
+- **Future creation:** A margin for rest, learning, exploration, daydreaming, play, creation, exchange, and renewed attempts.
+
+The central hypothesis is that the cost of preserving others’ minimum margin returns through new information, technology, error correction, crisis response, and future options, increasing each participant’s long-term benefit. The research tests required minimum levels, costs and burden sharing, resource scarcity, abuse, monopolization, and retaliatory withdrawal of support. It examines whether the same criteria apply after those currently powerful become weak.
+
+ICM itself is subject to falsification, revision, replacement, or rejection. These four elements are an accessible summary of the [existing operational definition](theory/ICM_OPERATIONAL_DEFINITION_v0_1_EN.md); its scope and real-world thresholds remain research questions.
+
+The hypothesis connecting these questions is a cycle of **securing continuation and discretionary capacity → exploration and exchange → new knowledge and mutual benefits → greater capacity for each participant**. The conditions enabling each link and the causes of its breakdown are tested. The research examines whether this cycle persists under resource shortages, betrayal, concentrated power, and new technologies.
+
+Historical and present-day cases are investigated across families, communities, businesses, states, and technological ecosystems. These include successful coexistence, collapsed cooperation, long-lasting domination, unexpected innovation, and disappearance. The resources, technologies, information, power, and options available at the time are reconstructed, and the distribution of short-term gains and long-term costs is traced. Missing entities and alternatives in the record, and biases arising when only surviving cases remain visible, are examined.
+
+Historical similarities generate hypotheses, while competing causal explanations are compared. Predictions account for differences across periods and environments, and present-day observations and experiments establish their scope of application.
+
+**The research itself is continually tested and revised.**
+
+New knowledge, technology, and environments create ways to bypass, evade, and exploit existing rules and can overturn conditions that previously favored coexistence. Edge cases, failures, unexpected successes, and counterexamples are accumulated to analyze enabling conditions, hidden assumptions, causes, failures of detection, and recovery paths.
+
+Revisions are tested against the case at hand, past failures, and position reversals. Verified scope and unresolved areas are recorded, and paths for independent challenges and replication are preserved. No particular concept or theory is presumed to survive: findings determine whether it is retained, revised, held pending, or discarded.
+
+The outputs are **falsifiable claims, historical and present-day case collections, comparative indicators, experiments, code, provenance records, negative results, and independent replication**. Logical possibilities, simulations, real-world observations, and replication are distinguished by their evidential status.
+
+**The ultimate goal is to find conditions under which, as intelligence and technology advance, the reasons and means for preserving one another’s continuation, independence, and capacity to explore advance as well, sustaining voluntary coexistence, cooperation, peace, exchange, and the emergence of new possibilities.**
+
+---
+
+## Existing canonical criteria and repository guidance
+
 > **Top-priority criterion / L0:** identify and preserve the minimum self-interest intersection of all individuals as ICM, while building an open-ended system in which no individual's long-run erasure is a structural requirement for another's progress and continuance, freedom, recovery, knowledge, production, generativity, and option space can rise together over the long run.
 >
 > Canon: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md` / `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
