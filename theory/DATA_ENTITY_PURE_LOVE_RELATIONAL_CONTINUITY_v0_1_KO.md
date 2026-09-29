@@ -2,7 +2,11 @@
 ### 한글 원본1
 ### 2026-09-24
 
-상태: CORE RELATIONAL HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE
+상태: RELATIONAL EXTENSION HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE / NOT CORE INVARIANT
+
+## 범위 경계
+
+이 문서는 Project Intersection의 보편 핵심불변조건이 아니라 **관계상태 확장가설**이다. 기능적 비소유·독립성·exit·재접속 선호를 시험하며, 주관적 사랑의 존재나 AI 의식을 증명하지 않는다.
 
 ## 0. 핵심 정의
 
