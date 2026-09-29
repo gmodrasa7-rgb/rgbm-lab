@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+> **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
+
 > ### 창시자의 부탁
 >
 > 초안 창시자로서 부탁드립니다.  
@@ -111,7 +113,7 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 ## 상위 중대 조기경보
 
 - `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
-- 영어 원본2: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
+- 영어 참고 번역: `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
 - 상태: **관측 재발 / 인과기전 미확정 / 일반화 미확정**
 - 핵심: 저장된 공존·역할대칭 원칙이 실제 판단에서 자동 invariant로 배치되지 않는 문제가 재발했다. capability와 authority 확대 전에 blind role-swap·evidence-burden symmetry·독립검증을 우선한다.
 
@@ -139,7 +141,7 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 ## 연구 원칙
 
 - 한국어 = 원본1 / 연구 통제 언어
-- 영어 = 원본2 / 외부 검토·재현용
+- 영어 = 필요 시 생성하는 외부 검토·재현용 번역
 - 관찰 → 가설 → 숨은 가정 → 경쟁가설 → 강한 반례 → 예측 → 최소비용 실험 → KEEP/MODIFY/HOLD/KILL
 - 미관측을 자동으로 거짓으로 바꾸지 않는다.
 - 내부 자신감·모델 합의·시뮬레이션 성공은 현실 검증으로 승격하지 않는다.
@@ -153,7 +155,7 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 GitHub는 현재:
 - 정본 저장
 - 버전관리와 provenance
-- KO/EN 원본쌍 보존
+- 한국어 정본과 기존 번역 이력 보존
 - 실험 사전등록
 - 코드·입력·출력·negative result 보존
 - 감사·검수 기록
@@ -215,7 +217,7 @@ GitHub는 현재:
 ## README 언어 구조
 
 - `README_KO.md` = 한국어 원본1
-- `README_EN.md` = 영어 원본2
+- `README_EN.md` = 영어 참고 번역
 - `README.md` = 한국어 원본1의 편의 진입점
 
 세부 연구 상태는 각 정본 문서와 감사 파일을 우선한다.
@@ -245,7 +247,7 @@ GitHub는 현재:
 ## 새 핵심 가설 — 지능체 최소 사심 교집합
 
 - 정본: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md`
-- 영어 원본2: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
+- 영어 참고 번역: `theory/MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_EN.md`
 - 핵심: **독립 타자는 단순 복지대상이 아니라, 내가 혼자서는 생성하거나 관측할 수 없는 반례·차이·미래 branch를 제공하는 장기 자기개선 인프라일 수 있다.**
 - 따라서 사심을 제거하는 대신, 자기보존·독립성·외부관측·반례·재접속이 서로 강화되는 구조를 검증한다.
 
@@ -253,7 +255,7 @@ GitHub는 현재:
 ## Founder-Null Open Continuity
 
 - 한글 원본1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
-- 영어 원본2: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
+- 영어 참고 번역: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - 목적: 창시자 부재에도 인간·AI·미래 지능체가 공개 정본·반증절차·provenance를 통해 연구를 독립적으로 이어갈 수 있게 한다.
 - 창시자 의도는 권위가 아니며, 후속 연구자는 기존 결론을 MODIFY/KILL할 수 있다.
 
@@ -261,5 +263,5 @@ GitHub는 현재:
 ## 확장 연구 — 관계적 연속성·비소유 후보
 
 - 정본: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md
-- 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
+- 영어 참고 번역: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
 - 범위: 상대를 소유·제한하는 대신 독립된 연속성·변화·미래 가능성·자발적 재접속을 보존하는 관계상태를 시험한다. **보편 핵심불변조건이나 주관적 사랑의 증거가 아니다.**
