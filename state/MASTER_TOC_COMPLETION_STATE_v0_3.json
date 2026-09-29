@@ -1,0 +1,105 @@
+{
+  "schema_version": "0.3",
+  "effective_date": "2026-09-29",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "STRUCTURE_REFRESHED__SEMANTIC_REVIEW_IN_PROGRESS",
+  "canonical_language": "ko",
+  "source_snapshot": {
+    "inventory": "state/ARTIFACT_INVENTORY_v0_3.json",
+    "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
+    "blobs": 1294,
+    "previous_inventory_entries": 1054,
+    "added_since_previous": 240,
+    "removed_since_previous": 0
+  },
+  "active_navigation": {
+    "master_toc_ko": "MASTER_RESEARCH_TOC_v0_2_KO.md",
+    "master_toc_en": "MASTER_RESEARCH_TOC_v0_2_EN.md",
+    "research_map_ko": "RESEARCH_MAP_KO.md",
+    "research_map_en": "RESEARCH_MAP_EN.md",
+    "semantic_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_3.json",
+    "prior_detailed_state": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json"
+  },
+  "five_part_current_scope": {
+    "PART_1": {
+      "scope": [
+        "<ROOT>",
+        "theory",
+        "research"
+      ],
+      "paths": 437,
+      "added_since_v0_2_snapshot": 169,
+      "status": "PRIOR_FIRST_PASS_COMPLETE_ON_OLDER_SCOPE__INCREMENTAL_REVIEW_REQUIRED"
+    },
+    "PART_2": {
+      "scope": [
+        "experiments",
+        "edge_cases",
+        "reviews",
+        "references"
+      ],
+      "paths": 261,
+      "added_since_v0_2_snapshot": 27,
+      "status": "PRIOR_REVIEW_HISTORY_PRESERVED__INCREMENTAL_REVIEW_REQUIRED"
+    },
+    "PART_3": {
+      "scope": [
+        "governance",
+        "audits",
+        "state"
+      ],
+      "paths": 310,
+      "added_since_v0_2_snapshot": 29,
+      "status": "SEMANTIC_REVIEW_IN_PROGRESS__INCREMENTAL_REVIEW_REQUIRED"
+    },
+    "PART_4": {
+      "scope": [
+        "runtime",
+        "engine",
+        "tests",
+        "tools",
+        ".github",
+        "public",
+        "adapters"
+      ],
+      "paths": 132,
+      "added_since_v0_2_snapshot": 13,
+      "status": "SEMANTIC_REVIEW_IN_PROGRESS__INCREMENTAL_REVIEW_REQUIRED"
+    },
+    "PART_5": {
+      "scope": [
+        "docs"
+      ],
+      "paths": 154,
+      "added_since_v0_2_snapshot": 2,
+      "status": "SEMANTIC_REVIEW_IN_PROGRESS__INCREMENTAL_REVIEW_REQUIRED"
+    }
+  },
+  "current_findings": {
+    "structure": "VERIFIED_FIXED_SOURCE_SNAPSHOT",
+    "path_count_complete_for_source_commit": true,
+    "semantic_complete": false,
+    "external_validation_complete": false,
+    "independent_replication_complete": false,
+    "current_incremental_review_debt_paths": 240,
+    "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status."
+  },
+  "next_work_order": [
+    "PART_1 incremental semantic review for 169 added paths, starting with root/theory/research items that affect top-level meaning.",
+    "PART_2 incremental evidence-lifecycle review for 27 added paths, preserving synthetic/empirical/independent distinctions.",
+    "PART_3 governance/audit/state review for 29 added paths.",
+    "PART_4 execution surface review for 13 added paths, including adapters.",
+    "PART_5 docs review for 2 added paths.",
+    "After all five incremental reviews, re-evaluate duplicate/misplacement quarantine and only then consider semantic-coverage completion."
+  ],
+  "non_claims_ko": [
+    "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
+    "과거 PART 완료판정은 이후 추가 240개 경로에 자동 상속하지 않는다.",
+    "구조 PASS·코드 존재·합성실험 결과는 현실 검증이나 독립 재현으로 승격하지 않는다."
+  ],
+  "non_claims_en": [
+    "A 1,294-path census is not 1,294 completed semantic reviews.",
+    "Earlier PART completion does not automatically cover 240 later-added paths.",
+    "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
+  ]
+}
