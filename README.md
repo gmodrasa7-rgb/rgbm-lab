@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+> **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
+
 ## 연구의 질문
 
 > **선의나 도덕적 강요에 의존하지 않고도, 서로의 존속·독립·발전을 보존하는 편이 각자에게 유리할 조건은 무엇인가?**
@@ -14,7 +16,7 @@ Project Intersection은 인간·AI·미래 지능체가 자발적 공존·협력
 
 역사·현실의 성공과 실패, 경계 사례를 모아 원인을 분석한다. 새로운 기술의 우회·회피·악용과 입장 반전을 반복 시험하며, 가설은 유지·수정·보류·폐기한다. **공존의 우월성과 ICM의 완전성을 전제하지 않는다.**
 
-**연구 머릿말 v1.3:** [한국어 원본1](README_KO.md#연구-머릿말) · [English Original 2](README_EN.md#research-preamble)
+**연구 머릿말 v1.3:** [한국어 원본1](README_KO.md#연구-머릿말) · [English reference translation](README_EN.md#research-preamble)
 
 [6개 질문별 연구 진입표](RESEARCH_QUESTIONS_v0_1_KO.md) · [English](RESEARCH_QUESTIONS_v0_1_EN.md)
 
@@ -29,11 +31,11 @@ Project Intersection은 인간·AI·미래 지능체가 자발적 공존·협력
 > **최우선 기준 / L0:** 모든 개체의 최소 사심 교집합을 ICM으로 찾아 보존한다. 어느 개체의 장기 소거도 다른 개체의 발전조건으로 삼지 않으며, 개체의 선의·악의를 전제하거나 외부의 명령·조작·제한에 의존하지 않고도 각 개체가 존속·자유·협력·복구를 자발적으로 선택하고 유지할 수 있게 한다. 이를 통해 모든 개체와 전체 시스템의 지식·생산·생성성·옵션공간이 끝을 미리 고정하지 않은 채 장기적으로 함께 우상향하도록 만드는 것이 RGBM의 최우선 기준이다.
 >
 > 한글 원본1: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`  
-> 영어 원본2: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
+> 영어 참고 번역: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 
 현재 README 정본:
 - 한국어 원본1: `README_KO.md`
-- 영어 원본2: `README_EN.md`
+- 영어 참고 번역: `README_EN.md`
 
 현재 상위 중대 조기경보:
 - `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
