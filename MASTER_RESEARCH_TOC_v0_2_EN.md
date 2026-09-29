@@ -21,9 +21,9 @@ Purpose: preserve the conceptual work in v0.1 while splitting repository-wide di
 - Orthogonal facets: `MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md`
 - Latent concepts: `docs/recovery/LATENT_CONCEPT_CANDIDATE_INDEX_v0_1_EN.md`
 - Previous detailed conceptual TOC: `MASTER_RESEARCH_TOC_v0_1_EN.md` (preserved while v0.2 semantic classification is incomplete)
-- Machine state: `state/MASTER_TOC_COMPLETION_STATE_v0_2.json`
+- Machine state: `state/MASTER_TOC_COMPLETION_STATE_v0_3.json`
 - Current structural inventory: `state/ARTIFACT_INVENTORY_v0_3.json`
-- Five-part semantic review queue: `state/SEMANTIC_MAPPING_QUEUE_v0_2.json`
+- Five-part semantic review queue: `state/SEMANTIC_MAPPING_QUEUE_v0_3.json`
 
 ## 0.1 Top-level critical early warning — verify before authority escalation
 
@@ -139,8 +139,8 @@ Source review: `audits/MASTER_TOC_5_PASS_RECOVERY_PASS3_CORRECTED_2026-09-21_EN.
 The master index no longer grows as one monolithic document. Each shard provides full path-level coverage and a bounded semantic discovery queue. Direct-reference absence is exposed before semantic classification; it is not treated as falsity or irrelevance.
 
 ## 3. Current structural state
-- Current structural synchronization after PART 1 closure: **1054 blobs = 268 / 234 / 281 / 119 / 152**
-- This is a closed-world structural snapshot of the current path set, not a claim of semantic completeness.
+- Current fixed snapshot as of 2026-09-29: **1294 blobs = 437 / 261 / 310 / 132 / 154** (PART 1–5). Earlier PART completion does not automatically extend to the 240 later-added paths.
+- This is a closed-world **path** snapshot anchored at source commit `f0c09d1113d31d92f30c936946869af311952c9c`, not a claim of semantic completeness, validity, or empirical verification.
 - v0.1 inventory (944 blobs) is retained only as a historical baseline.
 - relation graph v0.3 is the active partial graph joining reviewed PART 1 semantic units to typed PART 2 evidence and does not claim repository-wide semantic completeness.
 
