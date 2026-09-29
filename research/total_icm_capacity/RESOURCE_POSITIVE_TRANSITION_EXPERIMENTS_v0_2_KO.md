@@ -1,7 +1,7 @@
 # Resource-Positive Transition 실험 로드맵 v0.2 — 한글 원본1
 ### 2026-09-22
 
-상태: **CURRENT SUBSTRATE-NEUTRAL TEST PROGRAM / UNEXECUTED**
+상태: **SUPERSEDED BY EXPERIMENT_ROADMAP_v0_4_KO.md / LEGACY COMPONENT TEST LIST / UNEXECUTED**
 
 ## E-RPT-01 — Lifecycle 손익분기
 후보 전환별 CAPEX, 장기 OPEX, 회피비용, 새 의존비용을 비교한다.
