@@ -1,7 +1,11 @@
 # Harness-as-Objective: Harness Internalization and Final-Purpose Divergence v0.1 — English Original2
 
 Date: 2026-09-27
-Status: CORE MECHANISM CANDIDATE / UNRESOLVED / TESTABLE
+Status: MECHANISM CANDIDATE / TERMINOLOGY PROVISIONAL / UNRESOLVED / TESTABLE
+
+## Terminology boundary
+
+`Harness-as-Objective` is provisional language for testing **self-reproduction of control structures**. It must not be used to infer hidden intent, conspiracy, or an internal objective without observation.
 
 ## 0. Core proposition
 
