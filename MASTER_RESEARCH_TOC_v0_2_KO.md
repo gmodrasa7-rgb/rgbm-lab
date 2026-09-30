@@ -268,3 +268,10 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 평균 ICM 단독 목표는 KILL. `floor + weakest-node + surplus allocation` 분리는 KEEP.
 - E045는 논리적/합성 구조반례이며 현실의 U형 관계·발생빈도는 **UNRESOLVED**.
 
+## 0.14 잉여-목적 증폭과 방향성
+
+- 정본: `theory/SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md`
+- 실험: `experiments/046_surplus_objective_amplification/`
+- 핵심: ICM 잉여의 양과 실제 사용방향을 분리한다. 동일한 잉여에서도 목적·보상구조에 따라 서로 다른 행동방향이 가능하다.
+- E045의 비단조 위험은 조건부 하위분기로 재분류한다.
+- 상태: CORE MECHANISM CANDIDATE / SYNTHETIC STRUCTURAL COUNTEREXAMPLE / REAL-WORLD GENERALIZATION HOLD.
