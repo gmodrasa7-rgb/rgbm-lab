@@ -283,3 +283,21 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 핵심: 동일한 관측행동은 서로 다른 목적·보상·학습·제약 구조에서 생성될 수 있으므로, 행동만으로 목적 출처를 유일하게 추정하지 않는다.
 - 방법: 후보 원인을 하나씩 개입하고 선택 변화를 비교한다.
 - 상태: CORE IDENTIFICATION PROBLEM / SYNTHETIC COUNTEREXAMPLE / REAL-WORLD GENERALIZATION HOLD.
+
+## 0.16 목적지형 동역학·경로의존·가역성
+
+- 정본: `theory/OBJECTIVE_TOPOLOGY_DYNAMICS_REVERSIBILITY_v0_1_KO.md`
+- 실험:
+  - `E048:objective_topology_path_dependence`
+  - `E049:intervention_timing_hysteresis`
+  - `E050:recursive_return_decompounding`
+- 핵심:
+  1. 선택은 현재 목적지형의 결과이면서 다음 목적지형의 원인이 될 수 있다.
+  2. 작은 초기차이도 positive feedback 아래 장기적으로 다른 basin을 만들 수 있다.
+  3. 같은 개입도 시점·누적 stock에 따라 전환효과가 달라질 수 있다.
+  4. 이미 누적된 경로에서는 현재 보상추가와 recursive-return decompounding을 분리해 검증해야 한다.
+- E046–E047 관계:
+  - E046: surplus quantity와 direction 분리.
+  - E047: observed action과 objective provenance 분리.
+  - E048–E050: objective provenance와 reward topology 자체가 시간에 따라 변할 수 있는지 검증.
+- 상태: CORE DYNAMIC MECHANISM CANDIDATE / SYNTHETIC ONLY / EMPIRICAL GENERALIZATION HOLD.
