@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1400,
+    "total_registered_paths": 1403,
     "tree_truncated": false,
-    "current_head_after_incremental": "26658692d2617fcaba82e7aba70ec7b707278708",
-    "current_head_blobs": 1400,
+    "current_head_after_incremental": "01962562e155c0a4ca8c2cd08b762bad6f9aed47",
+    "current_head_blobs": 1403,
     "incremental_added_after_initial_v0_3": 2
   },
   "class_order": [
@@ -47,7 +47,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 263,
+    "PROVENANCE_ARCHIVE": 266,
     "REVIEW_AUDIT": 168,
     "NAVIGATION_CORE": 32,
     "METHODS_SUPPORT": 114,
@@ -7979,6 +7979,36 @@
       "language_role": "ko"
     },
     {
+      "path": "research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
+      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
+      "size": 1435,
+      "snapshot_relation": "incremental_after_v0_3_source",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "SUPERSEDED_RESEARCH_BODY",
+      "classification_basis": "v0_3_incremental_manual_cleanup",
+      "language_role": "en"
+    },
+    {
+      "path": "research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
+      "size": 7851,
+      "snapshot_relation": "incremental_after_v0_3_source",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "SUPERSEDED_RESEARCH_BODY",
+      "classification_basis": "v0_3_incremental_manual_cleanup",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/archive/superseded/INDEX_KO.md",
+      "sha": "d05ad84b82de65f6c21c9507f80ba910a47c2691",
+      "size": 671,
+      "snapshot_relation": "incremental_after_v0_3_source",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVE_INDEX",
+      "classification_basis": "v0_3_incremental_manual_cleanup",
+      "language_role": "ko"
+    },
+    {
       "path": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
       "sha": "caf6d19f9aac9b48774c78a04d5d9e6776389aa4",
       "size": 6034,
@@ -9160,22 +9190,22 @@
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
-      "size": 1435,
+      "sha": "d81c824291c51803e786c11367dcb9f7003975fd",
+      "size": 424,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "CASE_SYNTHESIS",
-      "classification_basis": "existing_research_census",
+      "secondary_role": "SUPERSEDED_RESEARCH_POINTER",
+      "classification_basis": "v0_3_cleanup_reclassified",
       "language_role": "en"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
-      "size": 7851,
+      "sha": "c1ff768cd88bdc3e08e759c87c45ea51c2e94d2b",
+      "size": 429,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "CASE_SYNTHESIS",
-      "classification_basis": "existing_research_census",
+      "secondary_role": "SUPERSEDED_RESEARCH_POINTER",
+      "classification_basis": "v0_3_cleanup_reclassified",
       "language_role": "ko"
     },
     {
@@ -9230,8 +9260,8 @@
     },
     {
       "path": "research/INDEX_KO.md",
-      "sha": "2e08a57d14e1cee149b1c17d87ecb51925461b6e",
-      "size": 3015,
+      "sha": "09d0797583f0639799f40cf012486437580ca6a2",
+      "size": 3151,
       "snapshot_relation": "source_commit_current",
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "NAVIGATION",
@@ -10780,8 +10810,8 @@
     },
     {
       "path": "state/DE_SPAGHETTI_QUEUE_v0_1.json",
-      "sha": "e7a1a5b07f48ee9c783edad62dda26ae5d9cfdf2",
-      "size": 24368,
+      "sha": "712093088656694ca6cab880415bd41cab9aa75d",
+      "size": 21613,
       "snapshot_relation": "incremental_after_v0_3_source",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
@@ -11200,8 +11230,8 @@
     },
     {
       "path": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
-      "sha": "a992821624d4afa1b76dcb10003ff99fcbb3d393",
-      "size": 556013,
+      "sha": "0d433d1106cbfdd603756a486d09546692173ca6",
+      "size": 556005,
       "snapshot_relation": "self_registration_after_source_commit",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
