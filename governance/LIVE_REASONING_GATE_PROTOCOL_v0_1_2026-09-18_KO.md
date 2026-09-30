@@ -56,6 +56,25 @@ Repository CI는 나쁜 연구 claim이 canonical이 되는 것을 막을 수 �
    - 실패분기를 지운 뒤 반례가 없다고 세는 reasoning은 fail-closed HOLD.
 
 
+### Assistant Universal Edge Kernel
+
+Project Intersection의 61개 edge case만으로는 assistant 전체 실패표면을 덮지 못한다. 실제 대화·도구·저장·증거판정 사건에서 반복된 구조를 상위 10개 fast rule로 추가한다.
+
+A1 질문보존 — 실제 질문을 더 쉬운 대리문제로 축소하지 않는다.
+A2 표상-실재 분리 — 라벨·점수·상태표시를 실제 causal state와 동일시하지 않는다.
+A3 미지-0 분리 — 미관측·미검색·미회수를 0/거짓/완전으로 바꾸지 않는다.
+A4 독립성 — 개수·이름보다 source/evaluator/tool/provenance 공통원인을 본다.
+A5 동적강건성 — 한 사례·평균·snapshot PASS를 장기·전역 성공으로 승격하지 않는다.
+A6 역할대칭 — 역할교환으로 증거부담·예외기준이 달라지는지 검사한다.
+A7 증거상태 — 설계·코드·실행·CI·합성·외부·현실증거를 분리한다.
+A8 원칙배치 — 저장된 교정·규칙이 이번 추론에서 실제 활성화됐는지 검사한다.
+A9 행동검증 — tool call·쓰기·예약·검색시도를 완료로 간주하지 않고 결과상태를 검증한다.
+A10 실패계보 — 실패를 삭제하지 않고 원인·재현·복구·재발검사로 보존한다.
+
+이 10개는 현재까지 관측된 assistant 전체 작업실패를 압축한 **operational universal kernel**이다. 미래 모든 실패를 완전포괄한다는 주장이 아니며, 새 실패가 현재 10개로 설명되지 않으면 kernel 자체를 수정한다.
+
+Project Intersection의 U1–U5는 이 상위 kernel 아래의 도메인 특화 fast path다.
+
 ### Edge Intersection Microkernel + Lazy Failure Memory
 
 매 live 추론마다 과거 실패파일 전체를 읽는 방식은 비용·지연·retrieval failure를 만든다. 그래서 61개 edge case / 33 family에서 공통구조를 U1–U5 다섯 원자로 압축해 `engine/live_reasoning_packet.py`에 상시 하드코딩했다.
