@@ -759,15 +759,32 @@
   "generated_on_branch": "cleanup/repository-index-20260930",
   "anchor_main_commit": "26658692d2617fcaba82e7aba70ec7b707278708",
   "p2_semantic_exposed_provenance": {
-    "status": "REFINED_2026-09-30",
+    "status": "COMPLETE_2026-09-30",
     "rule": "PROVENANCE_ARCHIVE outside archive/history/checkpoints/incidents/recovery is not automatically misplaced. research/private/* is an intentional private historical/non-canonical zone. compatibility pointers are allowed in legacy paths.",
     "reviewed_non_pointer_candidates": 14,
     "intentional_private_provenance_bodies": 8,
     "reclassified_navigation_or_governance": 3,
     "corrected_pointer_role": 1,
-    "physical_archive_candidates": [
+    "physical_archive_candidates": [],
+    "physical_archive_completed": [
       "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
       "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
-    ]
+    ],
+    "archive_location": "research/archive/"
+  },
+  "navigation_toc_phase": {
+    "status": "COMPLETE_2026-09-30",
+    "current_branch": "cleanup/repository-index-20260930",
+    "verified_head_before_registry_sync": "359d87b433ee43d221a5108c72f2b3150655b09d",
+    "blobs": 1428,
+    "directories": 94,
+    "registered_paths": 1428,
+    "missing_paths": 0,
+    "stale_paths": 0,
+    "non_experiment_directories_without_INDEX_KO": 0,
+    "experiment_directories_without_local_index": 23,
+    "experiment_index_policy": "accepted_by_design: experiments/INDEX_KO.md + per-experiment README/contents; do not create empty INDEX files merely for symmetry",
+    "master_toc_links": 95,
+    "broken_master_toc_links": 0
   }
 }
