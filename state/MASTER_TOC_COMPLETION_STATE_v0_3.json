@@ -85,13 +85,13 @@
     "independent_replication_complete": false,
     "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status.",
     "source_snapshot_incremental_paths_since_v0_2": 240,
-    "remaining_incremental_semantic_debt": "NOT_YET_RECOUNTED_AFTER_S01_S02"
+    "remaining_incremental_semantic_debt": "NOT_YET_RECOUNTED_AFTER_S01_S02_S03"
   },
   "next_work_order": [
-    "PART_1 S03: audit newly added research/checkpoints as lineages, separating serial counterexample refinement, implementation checkpoint, execution evidence, and independent replication.",
-    "Reconcile U01-U21 checkpoint lineage with U22-U44 atomic index without counting checkpoint files as independent scientific support.",
-    "Audit S08B replication-packet/evaluation-ledger checkpoints for code-state vs executed-state separation.",
-    "Only after PART_1 incremental closure, advance to the 27 added PART_2 paths."
+    "Recount PART_1 post-snapshot additions after S01-S03 and identify residual semantic units not yet reviewed.",
+    "Do not count U-series checkpoint files as independent scientific support; use the integrated U02-U44 serial lineage.",
+    "Keep S08B implementation-state separate from execution-state; close caller-supplied validated_packet_refs risk before any positive-support activation.",
+    "Only after residual PART_1 debt is explicitly closed, advance to added PART_2 paths."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -104,7 +104,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_1_INCREMENTAL_REVIEW_ACTIVE",
+    "status": "PART_1_INCREMENTAL_REVIEW_S03_COMPLETE__RESIDUAL_RECOUNT_REQUIRED",
     "batches": [
       {
         "id": "S01",
@@ -125,9 +125,22 @@
         "measurement_vector_ko": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
         "measurement_vector_en": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S03",
+        "scope": "research/checkpoints — 62 files / 31 KO-EN pairs",
+        "result": "THREE_LINEAGES_IDENTIFIED__NO_INDEPENDENT_EVIDENCE_COUNT_INFLATION",
+        "index_ko": "research/checkpoints/INDEX_KO.md",
+        "index_en": "research/checkpoints/INDEX_EN.md",
+        "lineage_summary": [
+          "P1S01 U02-U21 is the early half of one U02-U44 serial falsification lineage.",
+          "S08B five checkpoints form one positive-support provenance-binding implementation/audit lineage; future-activation API binding blocker remains.",
+          "evaluation_ledger recovery checkpoints are operational incident/recovery provenance, not scientific support; runtime equivalence remains unresolved."
+        ],
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_1_INCREMENTAL_S03_RESEARCH_CHECKPOINT_LINEAGE_AND_EVIDENCE_LIFECYCLE"
+    "next": "PART_1_INCREMENTAL_RESIDUAL_SCAN_AND_RECOUNT"
   },
   "known_post_snapshot_additions": {
     "note": "These paths were created after the fixed 1,294-path source snapshot during this semantic-repair batch. They are explicitly tracked rather than silently treated as part of the source snapshot.",
