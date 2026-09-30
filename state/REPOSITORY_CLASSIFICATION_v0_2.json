@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 58,
-    "total_confirmed_paths": 1352,
+    "confirmed_post_snapshot_additions": 60,
+    "total_confirmed_paths": 1354,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 256,
+    "PROVENANCE_ARCHIVE": 258,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 29,
     "METHODS_SUPPORT": 113,
@@ -11924,6 +11924,26 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/archive/superseded/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+      "sha": "caa9935ee3099fd65a2fb5b98a8a1b499e55d4b3",
+      "size": 2537,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+      "sha": "50aa07a3ad32523283b5a47c67ec770a137bc644",
+      "size": 5025,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/INDEX_EN.md",
       "sha": "46750edc2dcd52c1582147b0e4d8879adc55e59b",
       "size": 509,
@@ -12769,9 +12789,10 @@
       "size": 2549,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "LEGACY_WORKING_LABEL_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "legacy working-label body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
@@ -12779,9 +12800,10 @@
       "size": 8525,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "LEGACY_WORKING_LABEL_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "legacy working-label body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/HARNESS_AS_OBJECTIVE_FINAL_PURPOSE_DIVERGENCE_v0_1_2026-09-27_EN.md",
@@ -13608,7 +13630,8 @@
       "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion",
       "dominance_successor_v0_1_v0_2_archive_pointer_conversion",
       "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion",
-      "final_purpose_v0_7_v0_9_archive_pointer_conversion"
+      "final_purpose_v0_7_v0_9_archive_pointer_conversion",
+      "hac_ets_v0_1_archive_pointer_conversion"
     ]
   },
   "bookkeeping_corrections": [
