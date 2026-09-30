@@ -11,6 +11,14 @@
 - de-spaghetti queue: state/DE_SPAGHETTI_QUEUE_v0_1.json
 - 1,398 current blobs와 1,398 registered paths가 누락 0 / stale 0으로 검증된 시점이 있다.
 
+## 0.1 정리 브랜치 고정 규칙
+- 정리 작업은 `cleanup/repository-index-20260930`에서 수행한다.
+- 기준 main commit: `26658692d2617fcaba82e7aba70ec7b707278708`.
+- main이 다른 연구·자동화로 갱신되어도 정리 중 snapshot을 재시작하지 않는다.
+- 작은 배치 수정 → read-back → 역할 레지스트리 동기화 순서를 지킨다.
+- 정리 완료 후에만 anchor..최신 main diff를 재검증해 병합한다.
+- 한 실행의 재귀 Contents API 순회와 대량 write를 금지한다.
+
 ## 1. 현재 핵심 구조문제
 1. 활성 표면에 PROVENANCE_ARCHIVE 역할 경로 105개가 노출.
 2. 활성 경로끼리 exact-SHA duplicate 10그룹.
