@@ -28,21 +28,21 @@
 ## 확인된 경로 분포
 
 - **NAVIGATION_CORE**: 29
-- **THEORY_ACTIVE**: 94
+- **THEORY_ACTIVE**: 92
 - **RESEARCH_DESIGN**: 77
 - **EVIDENCE_TESTS**: 294
 - **GOVERNANCE_PROCESS**: 126
 - **EXECUTION_REPRODUCTION**: 121
 - **STATE_REGISTRY**: 65
 - **REVIEW_AUDIT**: 166
-- **PROVENANCE_ARCHIVE**: 248
+- **PROVENANCE_ARCHIVE**: 256
 - **METHODS_SUPPORT**: 113
 - **PUBLIC_OUTPUT**: 13
 
-총 **1346개 확인 경로**를 재분류했다.
+총 **1352개 확인 경로**를 재분류했다.
 
 - 기반: 검증된 1,294-path 고정 스냅샷.
-- 이후 명시적으로 확인한 생성 경로: 52개.
+- 이후 명시적으로 확인한 생성 경로: 58개.
 - 이 숫자는 현재 HEAD를 새로 전수 tree-enumeration한 closed-world 선언이 아니다.
 
 ## 읽기 흐름
@@ -100,3 +100,5 @@
 - 2026-09-30 5차: `UFER/UCP v0.1·v0.2` KO/EN 원본문 4개를 `theory/archive/superseded/`로 격리하고, 기존 루트 경로는 compatibility pointer로 축소했다. 현재 v0.3 진입점은 변경하지 않았다.
 
 - bookkeeping 교정: 이 재분류 문서와 `state/REPOSITORY_CLASSIFICATION_v0_2.json` 자체가 최초 생성 시 자기 목록에서 빠진 것을 확인해 2경로를 추가했다.
+
+- 2026-09-30 6차: `Final Purpose v0.7~v0.9` KO/EN 원본문 6개를 archive로 격리하고 루트는 v0.10 compatibility pointer로 축소했다. 동시에 stale census 때문에 v0.9가 `THEORY_ACTIVE`로 남아 있던 오류를 `PROVENANCE_ARCHIVE`로 교정했다.
