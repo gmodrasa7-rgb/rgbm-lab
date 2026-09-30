@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1409,
+    "total_registered_paths": 1414,
     "tree_truncated": false,
-    "current_head_after_incremental": "49e0100c90e0a4f3ac58621a1e4cb5cfc7ce6e9b",
-    "current_head_blobs": 1409,
+    "current_head_after_incremental": "6c52c57108395f277f941b16d39a80363f5b0b4c",
+    "current_head_blobs": 1414,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 41,
+    "NAVIGATION_CORE": 46,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -169,6 +169,16 @@
       "secondary_role": "REPOSITORY_OPERATION",
       "classification_basis": "existing_root_census",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "adapters/INDEX_KO.md",
+      "sha": "6b1bb81b136ff2d6cca6a4a13c9bd54850e79e8e",
+      "size": 306,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "adapters/openai_compatible_node.py",
@@ -3159,6 +3169,16 @@
       "secondary_role": "EDGE_CASE",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "edge_cases/INDEX_KO.md",
+      "sha": "38837b4978adfdea9f26d2564af56bed77b280bb",
+      "size": 906,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json",
@@ -6841,6 +6861,16 @@
       "language_role": "ko"
     },
     {
+      "path": "governance/incidents/INDEX_KO.md",
+      "sha": "b790fd52ad68c09ee6264a2970e35934b3317aea",
+      "size": 881,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "governance/incidents/SCHEDULED_RUN_PERSISTENCE_GAP_2026-09-25_EN.md",
       "sha": "84b3bc19e13bf11b77b445ace90be00345ddaa6f",
       "size": 1881,
@@ -8531,6 +8561,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/cases/INDEX_KO.md",
+      "sha": "730c365b22ec1004267e780907f52e8b32095a96",
+      "size": 376,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
       "sha": "68c3ca4e3b8d023c81e64631d9164dbce18267ac",
       "size": 25163,
@@ -9908,6 +9948,16 @@
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "INDEPENDENT_SIMULATION_DESIGN",
       "classification_basis": "existing_research_census",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/social_experiments/INDEX_KO.md",
+      "sha": "cb383d6173c0c7662c14e6ddbbdb25df0c12d150",
+      "size": 489,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
