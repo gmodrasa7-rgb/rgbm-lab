@@ -2,14 +2,16 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "8fe4bfd97dada7753bcb3b2c6c3537d28f403d85",
-  "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
+  "generated_at_head": "793cb292a2fcd8c494df69d7acc9747908de8dfa",
+  "status": "RESOLVED_CURRENTLY_INCREMENTAL_WATCH",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
     "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
     "role_classification": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
     "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-    "path_coverage_verified": "1398 current blobs == 1398 registered paths at verification head 5ef95fb24d4ead56312b291507d0ece37743d3a0"
+    "path_coverage_verified": "1419 current blobs == 1419 registered paths at verification head 793cb292a2fcd8c494df69d7acc9747908de8dfa",
+    "current_path_authority": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "closed_world_inventory_semantics": "state/ARTIFACT_INVENTORY_v0_4.json is a complete historical snapshot for its own source_commit, not the live path authority"
   },
   "priorities": [
     {
@@ -18,7 +20,8 @@
       "description_ko": "활성 경로끼리 동일 blob SHA를 공유하는 중복. 삭제보다 무접미사 호환본을 KO 정본 포인터로 축소하는 것을 우선.",
       "groups": 0,
       "items": [],
-      "status": "RESOLVED_CURRENTLY"
+      "status": "RESOLVED_AFTER_IVS0R_REAUDIT",
+      "ivs0r_reaudit_note": "13 unsuffixed files that duplicated EN bodies were replaced by KO-canonical compatibility pointers at 793cb292; .github/pull_request_template.md remains an explicit operational mirror."
     },
     {
       "rank": 2,

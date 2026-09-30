@@ -191,6 +191,53 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                 )
             )
 
+    # Korean is the live canonical language. Unsuffixed files may remain for
+    # compatibility, but must not silently become a second English body.
+    if classification_path.is_file():
+        classification = _load_json(classification_path)
+        entry_by_path = {
+            entry.get("path"): entry
+            for entry in classification.get("entries", [])
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str)
+        }
+        explicit_operational_mirrors = {
+            ".github/pull_request_template.md",
+        }
+        for rel, entry in sorted(entry_by_path.items()):
+            if not rel.endswith(".md") or rel.endswith(("_KO.md", "_EN.md")):
+                continue
+            base = rel[:-3]
+            ko_rel = base + "_KO.md"
+            en_rel = base + "_EN.md"
+            root_path = root / rel
+            ko_path = root / ko_rel
+            en_path = root / en_rel
+            if not (root_path.is_file() and ko_path.is_file() and en_path.is_file()):
+                continue
+
+            root_text = root_path.read_text(encoding="utf-8")
+            en_text = en_path.read_text(encoding="utf-8")
+            secondary_role = str(entry.get("secondary_role", ""))
+
+            if rel not in explicit_operational_mirrors and root_text == en_text:
+                issues.append(
+                    StructureIssue(
+                        "UNSUFFIXED_EN_DUPLICATE_BODY",
+                        f"unsuffixed body duplicates EN despite KO sibling: {rel}",
+                    )
+                )
+
+            if (
+                "독립 본문 정본이 아니다." in root_text
+                and "POINTER" not in secondary_role.upper()
+            ):
+                issues.append(
+                    StructureIssue(
+                        "UNSUFFIXED_POINTER_ROLE_MISMATCH",
+                        f"compatibility pointer lacks pointer role classification: {rel}",
+                    )
+                )
+
     start_here = root / "START_HERE_KO.md"
     agents = root / "AGENTS.md"
     if start_here.is_file():

@@ -87,3 +87,10 @@
 - current 여부는 이 INDEX, 관련 registry, 파일 상태표기를 함께 확인한다.
 - 새 파일을 추가하면 이 INDEX와 구조 레지스트리를 필요한 범위에서 갱신한다.
 - archive/history/recovery는 현재 본문과 구분한다.
+
+## 스냅샷과 현재 상태 구분
+
+- `ARTIFACT_INVENTORY_v0_4.json`은 source commit `4e0de309bb052dbb7a078191f7fd10642383b829`에 대한 closed-world 스냅샷이다. 현재 브랜치의 live path authority가 아니다.
+- 현재 경로 완전성은 `REPOSITORY_CLASSIFICATION_v0_3.json`과 실제 recursive tree의 path-set 일치로 판정한다.
+- ordinary content 수정은 전수 재스캔을 요구하지 않는다. 구조변경 때만 관련 index/classification을 증분 동기화한다.
+

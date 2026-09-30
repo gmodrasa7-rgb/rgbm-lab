@@ -101,3 +101,19 @@
 - 저장소에 파일이 더 이상 추가되지 않는다는 뜻이 아니다.
 - 이후 새 파일은 전체 전수 재귀검사 대신 마지막 anchor 이후 diff로 증분 반영한다.
 - 새 semantic family가 생기면 동일한 current / reference / pointer / archive 규칙을 적용한다.
+
+## 8. IVS-0R 독립 재감사 — 2026-09-30
+
+기존 **RESOLVED_CURRENTLY** 판정을 보호하지 않고 현재 `main`을 다시 전수 대조했다.
+
+- 재귀 tree: `truncated=false`, blob **1419**.
+- `state/REPOSITORY_CLASSIFICATION_v0_3.json`: **1419/1419** 경로 등록.
+- `FULL_PATH_INDEX_v0_1_KO.md`: **1419/1419** 실제 경로 노출.
+- `REPOSITORY_ROLE_INDEX_v0_3_KO.md`: **1419/1419** 실제 경로 노출.
+- `ARTIFACT_INVENTORY_v0_4.json`은 source commit `4e0de309...`의 closed-world 역사 스냅샷이며 live path authority가 아님을 명시한다.
+- 독립 SHA 대조에서 무접미사 본문이 `_EN`과 동일한 활성 13개 family를 추가 발견했다.
+- commit `793cb292...`: 13개 무접미사 본문을 삭제·이동 없이 한국어 정본 + 영어 참고본을 가리키는 compatibility pointer로 축소했다.
+- `.github/pull_request_template.md`는 GitHub 동작상 필요한 명시적 operational mirror로 예외 유지한다.
+- 다음 재발방지: validator가 무접미사=EN 본문 회귀와 pointer-role 불일치를 자동 탐지하도록 고정한다.
+
+판정: **MODIFY → 구조 정리는 유지하되, 완료판정은 자동 회귀검사와 증분 anchor가 동반될 때만 유효.**

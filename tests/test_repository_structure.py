@@ -255,3 +255,31 @@ def test_validator_detects_stale_classification_path(tmp_path):
     assert "STALE_CLASSIFICATION_PATH" in codes(
         validate_repository_structure(repo)
     )
+
+
+def test_validator_detects_unsuffixed_english_body_duplicate(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    target = repo / "experiments/001_independent_node_option_value/README.md"
+    english = repo / "experiments/001_independent_node_option_value/README_EN.md"
+    target.write_text(english.read_text(encoding="utf-8"), encoding="utf-8")
+    assert "UNSUFFIXED_EN_DUPLICATE_BODY" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_unsuffixed_pointer_role_drift(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    target = next(
+        item for item in data["entries"]
+        if item.get("path") == "experiments/001_independent_node_option_value/README.md"
+    )
+    target["secondary_role"] = "EXPERIMENT_ARTIFACT"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "UNSUFFIXED_POINTER_ROLE_MISMATCH" in codes(
+        validate_repository_structure(repo)
+    )
+

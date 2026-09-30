@@ -80,13 +80,24 @@
       "all local indexes exist",
       "new links resolve",
       "local index exposes current artifact",
-      "legacy pointer retained where required"
+      "legacy pointer retained where required",
+      "unsuffixed KO/EN families are compatibility pointers unless explicitly operationally exempt",
+      "no unsuffixed body silently reverts to an EN duplicate when a KO sibling exists"
     ]
   },
   "forbidden": [
     "new large research bodies at repository root",
     "automatic KO+EN+unsuffixed triple body duplication",
     "deleting provenance merely because superseded",
-    "full repository rescan for ordinary content-only edits"
-  ]
+    "full repository rescan for ordinary content-only edits",
+    "unsuffixed full body identical to _EN when _KO sibling exists, except explicit operational mirror",
+    "treating historical ARTIFACT_INVENTORY snapshots as live path authority"
+  ],
+  "snapshot_baselines": {
+    "artifact_inventory": {
+      "path": "state/ARTIFACT_INVENTORY_v0_4.json",
+      "source_commit": "4e0de309bb052dbb7a078191f7fd10642383b829",
+      "semantics": "closed-world historical snapshot for its source commit; not the live path authority"
+    }
+  }
 }
