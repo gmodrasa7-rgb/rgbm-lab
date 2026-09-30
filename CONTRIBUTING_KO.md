@@ -1,5 +1,8 @@
 # RGBM Lab 기여 지침 — 한글 원본1
 
+
+> **처음 기여할 때:** [START_HERE_KO.md](START_HERE_KO.md) → [어디를 수정할 것인가](docs/index/WHERE_TO_EDIT_KO.md) 순서로 먼저 읽어 주세요. 새 파일·이동·archive 같은 구조변경과 기존 본문 내용수정은 갱신 절차가 다릅니다.
+
 이 저장소는 **연구의 단일 기준원(source of truth)** 이다.
 
 ## 허용 범위

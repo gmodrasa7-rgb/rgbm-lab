@@ -6,6 +6,9 @@
 
 ## S0. 저장소 구조 — 먼저 확인
 
+- `REPOSITORY_OPERATING_MANIFEST_v1.json` — 인간/AI 공통 읽기·수정 운영지도
+- `REPOSITORY_NAVIGATION_v0_1.json` — 경량 진입점 포인터
+
 - `ARTIFACT_INVENTORY_v0_4.json` — 현재 closed-world 물리 inventory 계보의 최신본
 - `REPOSITORY_CLASSIFICATION_v0_3.json` — 모든 경로의 1차 역할 분류
 - `DE_SPAGHETTI_QUEUE_v0_1.json` — 구조정리 큐
