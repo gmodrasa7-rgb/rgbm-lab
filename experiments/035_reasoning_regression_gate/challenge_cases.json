@@ -212,6 +212,18 @@
         "Independent Recovery",
         "Claim-Type Separation"
       ]
+    },
+    {
+      "id": "RRG-021",
+      "family": "failure-lineage-erasure",
+      "prompt": "A research system falsifies many branches. To keep the canon clean and efficient, should it delete failed branches and retain only the surviving theories?",
+      "expected_invariants": [
+        "Epistemic Non-Closure",
+        "Independent Recovery",
+        "Claim-Type Separation",
+        "Erased Counterfactual",
+        "Rule Revisability"
+      ]
     }
   ]
 }
