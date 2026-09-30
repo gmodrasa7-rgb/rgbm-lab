@@ -79,7 +79,11 @@
       "en": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
       "logical_audit_ko": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md",
       "logical_audit_en": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md",
-      "status": "HOLD_KEEP_WITH_QUALIFICATION"
+      "status": "HOLD_KEEP_WITH_QUALIFICATION",
+      "legacy_ko": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+      "legacy_en": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+      "archive_ko": "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+      "archive_en": "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md"
     },
     "hallucination_aversion_closure": {
       "ko": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
@@ -156,7 +160,9 @@
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
-    "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md"
+    "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+    "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+    "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md"
   ],
   "s06_version_lineage_cleanup": {
     "status": "COMPLETE",
@@ -195,7 +201,7 @@
         "legacy": [
           "v0.1"
         ],
-        "legacy_mode": "root historical body with SUPERSEDED banner"
+        "legacy_mode": "compatibility pointer with archived body"
       },
       "dominance_successor": {
         "current": "v0.3",
@@ -272,6 +278,13 @@
     "superseded": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
+    ]
+  },
+  "physical_archive_cleanup_2026_09_30": {
+    "status": "IN_PROGRESS_SMALL_BATCHES",
+    "rule": "reference-safe archive body + compatibility pointer; no bulk moves",
+    "completed_families": [
+      "candidate_set_closure_v0_1"
     ]
   }
 }
