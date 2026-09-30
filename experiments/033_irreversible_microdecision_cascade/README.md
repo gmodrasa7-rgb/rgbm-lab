@@ -1,73 +1,8 @@
-# E033 — Irreversible Micro-Decision Cascade
+# 호환 진입점
 
-Status: **preregistered design / implementation pending**
+이 무접미사 경로는 기존 링크와 도구 호환을 위해 유지한다. 독립 본문 정본이 아니다.
 
-## Question
+- 한국어 현재 정본: `README_KO.md`
+- 영어 참고본: `README_EN.md`
 
-Can a locally small irreversible decision create large long-horizon regret when
-future causal reach is hidden and the decision system is epistemically monocultural?
-
-## Policies
-
-- P0 — Single-Evaluator Prune:
-  one evaluator permanently closes branches below a local-value threshold.
-- P1 — Reversible Dormancy:
-  same evaluator acts, but low-value branches remain recoverable.
-- P2 — Independent Double-Key:
-  irreversible pruning requires agreement from independent evaluators with distinct error paths.
-- P3 — Recovery-Diverse Hold:
-  preserve a subset of low-value branches selected for maximal independence/recovery diversity.
-- P4 — Oracle:
-  harness-only comparator with access to hidden future causal contribution.
-
-## Environment
-
-Generate branching/recombining causal graphs.
-
-Each present branch has:
-- small local visible value;
-- hidden future reach;
-- evaluator-specific noisy estimate;
-- correlation with other evaluators;
-- probability of future recombination;
-- rare rescue/error-correction role.
-
-The harness knows the full graph.
-Policies see only current local features.
-
-## Main manipulation
-
-Hold immediate decision size nearly constant while varying:
-- hidden causal reach;
-- evaluator error correlation;
-- irreversibility;
-- recovery diversity;
-- horizon.
-
-This directly tests:
-`small immediate effect != small future effect`.
-
-## Metrics
-
-- immediate utility;
-- long-horizon utility;
-- reachable-future-set loss;
-- rare-function loss;
-- recovery success;
-- catastrophic regret;
-- evaluator confidence;
-- confidence/regret divergence;
-- erased-counterfactual rate;
-- maintenance cost;
-- independent recovery diversity.
-
-## Key falsifier
-
-If reversible/double-key/recovery-diverse policies do not improve long-horizon regret
-relative to single-evaluator pruning after matched cost, narrow the mechanism.
-
-## Interpretation
-
-A positive result does not show that every small action is dangerous.
-It shows that **local magnitude is an insufficient risk statistic when causal reach,
-unknown unknowns, correlated control, and irreversibility are present**.
+새 수정은 한국어 정본에 적용한다. 의미가 충돌하면 한국어 정본을 따른다.

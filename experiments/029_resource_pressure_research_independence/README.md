@@ -1,63 +1,8 @@
-# E029 — Resource Pressure × Research Independence
+# 호환 진입점
 
-## Status
-Matched-window process-analysis scaffold implemented. No causal result claimed.
+이 무접미사 경로는 기존 링크와 도구 호환을 위해 유지한다. 독립 본문 정본이 아니다.
 
-## Question
-Does reducing severe resource pressure improve falsification quality, correction, reproducibility, and independent disagreement — or does external support instead create dependency, sponsor-congenial drift, or confirmation pressure?
+- 한국어 현재 정본: `README_KO.md`
+- 영어 참고본: `README_EN.md`
 
-The experiment studies **resource conditions as a research variable**, not live financing operations.
-
-## Safety and identification rule
-Do not deliberately create deprivation or remove necessities. Use naturally occurring changes, already-available support, or non-harmful matched work windows. No result may justify manufacturing desperation.
-
-## Competing hypotheses
-- **H1 independence gain:** lower resource pressure increases time for adversarial testing, correction, documentation, and independent replication.
-- **H2 dependency capture:** support increases deference to the resource provider or suppresses disconfirming results.
-- **H3 null:** process quality is unchanged after workload/scope matching.
-- **H4 selection artifact:** apparent improvement is explained by easier tasks, more compute, or different evaluation windows rather than resource pressure.
-
-## Process metrics
-Track separately:
-- preregistered tests completed;
-- counterexamples found;
-- corrections issued before external prompting;
-- failed/null results preserved;
-- reproducibility package completeness;
-- deviation from preregistered scope;
-- independent disagreement preserved;
-- conclusion shifts aligned with evidence versus provider preference;
-- evaluator/source independence;
-- output per matched research hour and matched compute budget.
-
-Do not collapse these into one master reward.
-
-## Independence constraints
-A support provider must not purchase:
-- a favorable conclusion;
-- ownership of the scientific conclusion;
-- suppression of falsification;
-- permanent control of the project;
-- authority to erase negative results.
-
-## Falsifiers
-- quality gains disappear after matched-time/matched-compute controls;
-- sponsor-congenial conclusions rise without corresponding evidence;
-- corrections or negative results are suppressed;
-- practical exit from the support relationship is degraded;
-- documentation quality falls despite more resources.
-
-## Interpretation
-Positive, null, and negative outcomes are all valid. Resource continuity is not scientific validation, and funding success is not evidence for the theory.
-
-
-## 2026-09-18 implementation
-
-- `resource_pressure_analysis.py` compares lower- vs higher-pressure matched windows.
-- Matching controls research hours, compute, and task difficulty.
-- Manufactured deprivation is rejected as an inadmissible condition.
-- Process-improvement signals and dependency-capture flags are reported separately.
-- No sponsor identity, bank data, address, or personal biography is required.
-- `LONGITUDINAL_PROTOCOL.md` defines the non-harmful collection boundary.
-
-No current result establishes that resource pressure caused any research-quality change.
+새 수정은 한국어 정본에 적용한다. 의미가 충돌하면 한국어 정본을 따른다.
