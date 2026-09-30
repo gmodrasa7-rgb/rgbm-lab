@@ -1,16 +1,8 @@
-# Extractive Local Convergence Historical and Organizational Cases v0.1
+# ELC Historical Cases v0.1 — historical pointer
 
-> **S14A SUPERSEDED/HISTORICAL NOTICE** — This v0.1 case document is retained for provenance. The current public anonymized case synthesis is `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md`. Names and historical wording below do not override the current public disposition; new citations should use v0.2.
+이 경로는 과거 inbound link와 provenance 호환을 위해 유지한다.
 
-### 2026-09-21
+- 현재판: `EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_EN.md`
+- v0.1 원본문 보존: `archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md`
 
-Status: **CASE SYNTHESIS / SUPPORT + COUNTERCASES**
-
-Cases include Danish family succession, Japanese adopted heirs as a counterexample, clan/guild knowledge transmission, Nokia, Japan's wage/labour/research/startup/productivity pattern, Nazi scientist expulsion, Soviet Lysenkoism, the Cultural Revolution, and U.S. university research disinvestment as a non-extractive boundary case.
-
-Japan is treated as a cluster of mechanism-relevant public observations, with causal attribution unresolved: decades of wage stagnation, labour-market dualism, lower training for non-regular workers, low mobility, precarious early-career research, substantial R&D inputs but weaker high-impact output, relatively low VC, and sluggish productivity conversion.
-
-Status: **CASE SYNTHESIS / NOT PROOF**.
-
-
-Named-entity caution: these cases do not classify any named country, company, or institution as exploitative or as an ELC system. Source-backed observations are separated from ELC/GSC interpretation and alternative explanations.
+새 인용·검수는 현재판을 우선한다. v0.1 내용이 필요할 때만 archive 원본문을 사용한다.
