@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "a1dd6fad454862b61ed1ce3eada41b97f836b294",
+  "generated_at_head": "8fe4bfd97dada7753bcb3b2c6c3537d28f403d85",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -547,7 +547,13 @@
     {
       "rank": 5,
       "id": "P5_PHYSICAL_MOVES",
-      "description_ko": "reference graph 확인 후 semantic family 단위 archive 이동. 대량 rename/delete 금지."
+      "description_ko": "reference graph 확인 후 semantic family 단위 archive 이동. 대량 rename/delete 금지.",
+      "status": "RESOLVED_CURRENTLY",
+      "resolution": {
+        "large_exposed_historical_bodies": 0,
+        "remaining_exposed_provenance_nonpointer_bodies": 0,
+        "note": "ELC v0.1 was archived; other historical surfaces are compatibility/reference pointers or already isolated under archive/history/recovery/private."
+      }
     }
   ],
   "resolved_structural_defects": [
@@ -572,6 +578,23 @@
     "P3 exact EN-duplicate non-entrypoint bodies normalized to compatibility pointers",
     "RESEARCH_OS_POINTER.md stale unsuffixed body replaced with latest KO/EN pointer",
     "P3 language-family audit reached 0 unresolved among 98 unmarked+KO families",
-    "P4 all 16 local INDEX_KO files now declare curated-not-exhaustive boundary and point to exhaustive indices"
-  ]
+    "P4 all 16 local INDEX_KO files now declare curated-not-exhaustive boundary and point to exhaustive indices",
+    "P5 final scan found zero exposed provenance non-pointer bodies outside archive/history/recovery/private",
+    "Final structural validation: 1403 current blobs == 1403 registered paths; missing 0; stale 0",
+    "Experiment registry reconciled: 48 physical dirs == 48 registry dirs"
+  ],
+  "overall_status": "RESOLVED_CURRENTLY",
+  "final_validation": {
+    "head": "8fe4bfd97dada7753bcb3b2c6c3537d28f403d85",
+    "tree_truncated": false,
+    "blobs": 1403,
+    "registered_paths": 1403,
+    "path_missing": 0,
+    "path_stale": 0,
+    "active_exact_duplicate_groups": 0,
+    "unresolved_language_families": 0,
+    "physical_experiment_dirs": 48,
+    "registry_experiment_dirs": 48,
+    "exposed_provenance_nonpointer_bodies": 0
+  }
 }
