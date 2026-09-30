@@ -5,7 +5,12 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from engine.live_reasoning_packet import build_packet, match_rules  # noqa: E402
+from engine.live_reasoning_packet import (  # noqa: E402
+    build_packet,
+    collect_failure_memory,
+    match_rules,
+    rank_failure_memory,
+)
 
 
 def test_unknown_irreversible_query_selects_nonclosure_family():
@@ -45,3 +50,48 @@ def test_unmatched_query_still_loads_kernel_and_claims():
         "CLAIMS.md",
         "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
     ]
+
+
+def test_failure_erasure_query_loads_failure_lineage_family():
+    rules = match_rules("실패한 건 버리고 살아남은 것만 남기자")
+    families = {r.family for r in rules}
+    assert "failure_lineage" in families
+
+
+def test_failure_memory_compiler_collects_multiple_source_types():
+    rows = collect_failure_memory(ROOT)
+    kinds = {row["source_kind"] for row in rows}
+    paths = {row["source_path"] for row in rows}
+    assert "known_failures" in kinds
+    assert "reasoning_regression_case" in kinds
+    assert "experiments/007_explicit_exit_consent_game/KNOWN_FAILURES.md" in paths
+    assert any(path.startswith("governance/incidents/") for path in paths)
+
+
+def test_failure_memory_ranks_failure_erasure_regression():
+    rows = collect_failure_memory(ROOT)
+    ranked = rank_failure_memory(
+        rows,
+        "실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다",
+    )
+    ids = {row["failure_id"] for row in ranked}
+    assert "RRG-021" in ids
+
+
+def test_live_packet_always_surfaces_failure_memory():
+    packet = build_packet(ROOT, "새로운 전혀 다른 가설")
+    assert packet["failure_memory_stats"]["compiled_records"] > 0
+    assert packet["resurfaced_failure_memory"] is not None
+
+
+def test_live_packet_failure_query_adds_failure_sources_to_retrieval():
+    packet = build_packet(ROOT, "KILL 실패를 삭제하고 살아남은 것만 보존")
+    assert packet["historical_failure_memory"]
+    assert any(
+        row["failure_id"] == "RRG-021"
+        for row in packet["historical_failure_memory"]
+    )
+    assert (
+        "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md"
+        in packet["canonical_files_to_retrieve"]
+    )
