@@ -386,6 +386,36 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "EXECUTED_SYNTHETIC",
       "evidence_boundary": "IDENTIFICATION_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E048:objective_topology_path_dependence",
+      "legacy_numeric_id": "E048",
+      "slug": "objective_topology_path_dependence",
+      "path": "experiments/048_objective_topology_path_dependence/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "MULTIPLE_BASIN_STRUCTURAL_COUNTEREXAMPLE_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E049:intervention_timing_hysteresis",
+      "legacy_numeric_id": "E049",
+      "slug": "intervention_timing_hysteresis",
+      "path": "experiments/049_intervention_timing_hysteresis/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "TIMING_SENSITIVITY_AND_HYSTERESIS_STRUCTURAL_EXAMPLE_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E050:recursive_return_decompounding",
+      "legacy_numeric_id": "E050",
+      "slug": "recursive_return_decompounding",
+      "path": "experiments/050_recursive_return_decompounding/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "DESIGN_AXIS_COMPARISON_NOT_EMPIRICALLY_CALIBRATED"
     }
   ]
 }
