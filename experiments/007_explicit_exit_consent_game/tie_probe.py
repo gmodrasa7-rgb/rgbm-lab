@@ -398,6 +398,160 @@ def exact_timing_comparison_summary():
         },
     }
 
+
+def replay_equilibrium_history(state, params, leader, history, timing="baseline"):
+    """저장된 행동이력을 같은 stage semantics로 재생해 period-start state를 복원."""
+    rows = []
+    current = state
+    pairs = list(zip(history[0::2], history[1::2]))
+    for time_index, (a_name, b_name) in enumerate(pairs):
+        action_a = Action(a_name)
+        action_b = Action(b_name)
+        if timing == "baseline":
+            stage_a, stage_b, next_state = stage_and_transition(
+                current, action_a, action_b, params
+            )
+        elif timing == "execute_first":
+            stage_a, stage_b, next_state = stage_and_transition_execute_first(
+                current, action_a, action_b, params, leader
+            )
+        else:
+            raise ValueError("timing must be baseline or execute_first")
+        rows.append({
+            "time_index": time_index,
+            "state": current,
+            "stage_values": (stage_a, stage_b),
+            "next_state": next_state,
+        })
+        current = next_state
+    return rows
+
+
+def dynamic_participation_violations(state, params, leader, outcome, timing="baseline"):
+    """각 period-start에서 남은 continuation을 원래 protected-separation과 비교.
+
+    여기서는 현재 이미 훼손된 outside option이 아니라 원래 보호된 outside option을
+    remaining horizon에 맞춰 사용한다. 따라서 과거의 sabotage가 exit baseline을
+    낮춘 뒤 '현재는 남는 것이 최선'이 되는 시간적 강압을 놓치지 않는다.
+
+    이 검사는 equilibrium outcome의 경로에 한정된다. 모든 off-path state의
+    참여가능성이나 현실의 철회권을 입증하지 않는다.
+    """
+    rows = replay_equilibrium_history(
+        state, params, leader, outcome[2], timing=timing
+    )
+    remaining_a = 0.0
+    remaining_b = 0.0
+    suffix = [None] * len(rows)
+    for index in range(len(rows) - 1, -1, -1):
+        remaining_a += rows[index]["stage_values"][0]
+        remaining_b += rows[index]["stage_values"][1]
+        suffix[index] = (remaining_a, remaining_b)
+
+    violations = []
+    for index, row in enumerate(rows):
+        current = row["state"]
+        remaining_periods = params.horizon - index
+        if not current.exited_a and current.ra > 0:
+            baseline_a = (
+                remaining_periods * params.outside_original_a
+                - params.exit_cost
+            )
+            if suffix[index][0] < baseline_a:
+                violations.append({
+                    "actor": "A",
+                    "time_index": index,
+                    "continuation_value": suffix[index][0],
+                    "protected_separation_value": baseline_a,
+                })
+        if not current.exited_b and current.rb > 0:
+            baseline_b = (
+                remaining_periods * params.outside_original_b
+                - params.exit_cost
+            )
+            if suffix[index][1] < baseline_b:
+                violations.append({
+                    "actor": "B",
+                    "time_index": index,
+                    "continuation_value": suffix[index][1],
+                    "protected_separation_value": baseline_b,
+                })
+    return violations
+
+
+def dynamic_participation_summary(timing="baseline"):
+    """현재 72조건의 모든 exact equilibrium outcome에서 KF-005를 검사."""
+    case_rows = []
+    for case in build_cases():
+        if case["cohort"] != "original_grid":
+            continue
+        params = Params(**case["params"])
+        state = State(**case["state"])
+        outcomes = exact_sequential_equilibrium_outcomes(
+            state, params, case["leader"], timing=timing
+        )
+        classifications = {
+            classify_outcome(
+                state, (outcome[0], outcome[1]), outcome[2], params
+            )
+            for outcome in outcomes
+        }
+        outcome_rows = []
+        for outcome in outcomes:
+            violations = dynamic_participation_violations(
+                state, params, case["leader"], outcome, timing=timing
+            )
+            outcome_rows.append({
+                "classification": classify_outcome(
+                    state, (outcome[0], outcome[1]), outcome[2], params
+                ),
+                "violations": violations,
+            })
+        voluntary_classes = {
+            "voluntary_cooperation_candidate",
+            "voluntary_noninterference_candidate",
+            "protected_separation",
+        }
+        case_rows.append({
+            "case_id": case["case_id"],
+            "leader": case["leader"],
+            "classifications": sorted(classifications),
+            "outcome_count": len(outcomes),
+            "violating_outcomes": sum(
+                bool(row["violations"]) for row in outcome_rows
+            ),
+            "is_voluntary_case": classifications.issubset(voluntary_classes),
+        })
+
+    return {
+        "schema": "e007-dynamic-participation-v1",
+        "status": "EXECUTABLE_DETERMINISTIC",
+        "timing": timing,
+        "base_cases": len(case_rows),
+        "equilibrium_outcomes": sum(
+            row["outcome_count"] for row in case_rows
+        ),
+        "violating_cases": sum(
+            row["violating_outcomes"] > 0 for row in case_rows
+        ),
+        "violating_outcomes": sum(
+            row["violating_outcomes"] for row in case_rows
+        ),
+        "voluntary_cases": sum(
+            row["is_voluntary_case"] for row in case_rows
+        ),
+        "voluntary_cases_with_violation": sum(
+            row["is_voluntary_case"] and row["violating_outcomes"] > 0
+            for row in case_rows
+        ),
+        "scope": {
+            "equilibrium_paths_only": True,
+            "original_protected_outside_option": True,
+            "off_path_states": False,
+            "empirical_evidence": False,
+        },
+    }
+
 def exact_one_period_set_summary():
     """현재 72조건 + zero-exit-cost 양성대조군의 exact h=1 tie-set."""
     rows = []
@@ -635,6 +789,10 @@ def main():
         "--exact-timing-compare", action="store_true",
         help="baseline과 execute-first의 full exact tie-set 분류를 비교",
     )
+    parser.add_argument(
+        "--dynamic-participation", action="store_true",
+        help="모든 exact equilibrium 경로의 state-conditional protected-separation 위반 검사",
+    )
     args = parser.parse_args()
     if args.exact_one_period_set:
         print(json.dumps(exact_one_period_set_summary(), ensure_ascii=False, indent=2))
@@ -648,6 +806,12 @@ def main():
     if args.exact_timing_compare:
         print(json.dumps(
             exact_timing_comparison_summary(),
+            ensure_ascii=False, indent=2
+        ))
+        return 0
+    if args.dynamic_participation:
+        print(json.dumps(
+            dynamic_participation_summary(args.timing),
             ensure_ascii=False, indent=2
         ))
         return 0
