@@ -63,3 +63,64 @@
 - 필요한 legacy pointer 존재
 
 **하나의 의미에는 하나의 정본 위치, 하나의 수정에는 필요한 최소 색인만 갱신한다.**
+
+## 표준 변경 레시피
+
+### 기존 내용만 수정
+1. local INDEX/registry로 current artifact를 확인한다.
+2. 한국어 current artifact만 수정한다.
+3. read-back으로 의도한 내용이 반영됐는지 확인한다.
+4. 경로·역할·상태가 안 바뀌었다면 전체 색인과 classification은 건드리지 않는다.
+
+### 새 theory 추가
+1. `theory/<NAME>_vX_Y_KO.md`
+2. `theory/INDEX_KO.md`
+3. `state/THEORY_VERSION_REGISTRY_v0_1.json`
+4. `state/REPOSITORY_CLASSIFICATION_v0_3.json`
+5. 전체 path/role index 재생성
+6. 구조 validator 실행
+
+### 새 experiment 추가
+1. `experiments/<id_slug>/` 생성
+2. README/protocol과 필요한 code/result/run-record 배치
+3. `state/EXPERIMENT_REGISTRY_v0_1.json`에 UID/path 등록
+4. `experiments/INDEX_KO.md`
+5. 신규 경로 classification 등록
+6. 전체 path/role index 재생성
+7. 구조 validator 실행
+
+### theory/research의 의미상태만 변경
+1. 본문 상태와 evidence boundary 수정
+2. current/HOLD/KILL/superseded 여부가 바뀌면 관련 INDEX 또는 registry만 수정
+3. 영향받는 참조만 확인
+4. 새 경로가 없으면 full path index 재생성은 하지 않는다.
+
+### 이동·archive·rename
+1. inbound reference 검색
+2. 원본문을 archive/history에 보존
+3. 필요한 기존 경로는 compatibility pointer로 유지
+4. 경로 identity가 바뀌면 `state/PATH_ALIAS_REGISTRY_v0_1.json` 갱신
+5. local INDEX + classification 갱신
+6. 전체 path/role index 재생성
+7. 구조 validator 실행
+
+## 한 명령 구조검사
+
+로컬 checkout:
+
+`python tools/validate_repository_structure.py`
+
+AI/자동화용:
+
+`python tools/validate_repository_structure.py --json`
+
+성공:
+
+`repository structure: PASS`
+
+## 브랜치 규칙
+
+- live 정본은 `main`.
+- feature/integration branch는 main에 재결합되기 전까지 현재 저장소의 정답 원천이 아니다.
+- 일반 수정은 main의 current artifact를 기준으로 한다.
+- 오래된 branch의 파일을 main보다 최신 정본으로 추정하지 않는다.
