@@ -211,5 +211,23 @@
       "Arroyabe & Schumann, Oxford Bulletin of Economics and Statistics 84(4), 2022, On the Estimation of True State Dependence in the Persistence of Innovation",
       "Moreno & Rodríguez, Industrial and Corporate Change 20(5), 2011, Does history matter for the relationship between R&D, innovation, and productivity?"
     ]
+  },
+  "phase1_measurement_boundary_2026_10_01": {
+    "direct_outcome_label": "future_patent_production_not_total_innovation",
+    "prohibited_equivalences": [
+      "patent_count_equals_total_innovation",
+      "lower_patenting_equals_lower_innovation",
+      "patent_stock_predictive_value_equals_causal_knowledge_stock_effect"
+    ],
+    "competing_hypothesis_H4_PATENT_PROPENSITY": "Persistent patenting propensity, industry/time regime, firm size, appropriation strategy, or measurement mechanics explain H-to-Y prediction.",
+    "required_sensitivity": [
+      "industry_or_technology_by_time_patenting_regime",
+      "firm_size",
+      "patent_count_vs_technology_field_diversity",
+      "low_patent_propensity_industry_exclusion_inclusion",
+      "mechanical_autocorrelation_from_patent_based_H_and_patent_based_Y",
+      "at_least_one_normalized_or_orthogonalized_H_definition"
+    ],
+    "promotion_limit": "SEC+USPTO Phase1 can at most support dynamics of patent production until an external non-patent innovation outcome is added."
   }
 }
