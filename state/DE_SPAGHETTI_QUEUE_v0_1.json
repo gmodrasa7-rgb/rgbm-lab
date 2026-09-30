@@ -813,5 +813,22 @@
   "next_priority": {
     "id": "P3_GOVERNANCE_ROLE_DECOMPOSITION",
     "description_ko": "governance/ 직접 파일 111개가 모두 GOVERNANCE_ARTIFACT로 뭉친 상태를 runtime control / research hypothesis / state-ledger / provenance·compatibility로 세분화. 물리 이동보다 의미분류를 먼저 수행."
+  },
+  "universal_read_edit_layer": {
+    "status": "COMPLETE_2026-09-30",
+    "human_entrypoint": "START_HERE_KO.md",
+    "ai_entrypoint": "AGENTS.md",
+    "semantic_map": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "edit_router": "docs/index/WHERE_TO_EDIT_KO.md",
+    "machine_manifest": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    "local_index_policy": "all major domains expose INDEX_KO.md including engine/runtime",
+    "regression_guards": [
+      "required local index missing",
+      "unregistered repository file",
+      "stale classification path",
+      "broken operating manifest path",
+      "unregistered universal core"
+    ],
+    "rule": "ordinary content-only edits do not trigger closed-world rescans; structural edits do"
   }
 }
