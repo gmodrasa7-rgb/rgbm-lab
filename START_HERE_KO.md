@@ -22,7 +22,8 @@
 | `reviews/` | 특정 주장·이론 검토 | `reviews/INDEX_KO.md` |
 | `audits/` | 구조·증거·과정 감사 | `audits/INDEX_KO.md` |
 | `governance/` | 연구 운영규칙·거버넌스 연구 | `governance/INDEX_KO.md` |
-| `engine/`, `runtime/` | 실행·검증 코드 | 해당 README/소스 |
+| `engine/` | 검증·반증·재현 엔진 | `engine/INDEX_KO.md` |
+| `runtime/` | provider-neutral 실행·노드·연속성 | `runtime/INDEX_KO.md` |
 | `tests/`, `tools/` | 회귀검사·유틸리티 | 각 `INDEX_KO.md` |
 | `state/` | 기계판독 상태·레지스트리 | `state/INDEX_KO.md` |
 | `docs/` | 방법·문헌·복구·역사·색인 | `docs/INDEX_KO.md` |
