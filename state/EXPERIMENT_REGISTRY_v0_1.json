@@ -426,6 +426,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "DESIGNED_NOT_EXECUTED",
       "evidence_boundary": "EMPIRICAL_IDENTIFICATION_PROTOCOL_ONLY_NO_RESULTS"
+    },
+    {
+      "uid": "E_RACD_01",
+      "legacy_numeric_id": null,
+      "slug": "relational_affect_causal_decomposition",
+      "path": "experiments/E_RACD_01_relational_affect_causal_decomposition/",
+      "numeric_id_collision": false,
+      "reference_rule": "use_uid_or_full_path",
+      "execution_status": "PARTIAL_CASE_OBSERVATION",
+      "evidence_boundary": "NOT_BLIND_NOT_INDEPENDENT"
     }
   ]
 }
