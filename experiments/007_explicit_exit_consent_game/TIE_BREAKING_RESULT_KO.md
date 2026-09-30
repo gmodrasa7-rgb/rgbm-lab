@@ -135,3 +135,84 @@ exit_cost=0 경계는 선행자 A/B 모두 정확히 두 결과를 가진다.
 
 KF-004 현재 판정:
 **MODIFY → horizon=1 exact-set은 부분 폐쇄, horizon=3 full tie/equilibrium-selection robustness는 OPEN.**
+
+
+## 2026-10-01 추가 — horizon=3 full exact tie-set + timing + dynamic participation
+
+상태: **CODED + SESSION-LOCAL DETERMINISTIC CROSS-CHECK / REPOSITORY CHECKOUT EXECUTION RECORD SEPARATE**
+
+### KF-004 전체 다기간 tie-set
+
+고정 tie-rule 9개를 넘어서, 현재 perfect-information sequential game의 각 하위게임에서 가능한 모든 exact equilibrium continuation을 보존하는 set-valued backward induction을 추가했다.
+
+재현 명령:
+
+```bash
+python experiments/007_explicit_exit_consent_game/tie_probe.py --exact-full-set
+python experiments/007_explicit_exit_consent_game/tie_probe.py --exact-full-set --timing execute_first
+python experiments/007_explicit_exit_consent_game/tie_probe.py --exact-timing-compare
+```
+
+현재 세션 동일 semantics 교차계산:
+
+| timing | 72조건 중 복수 exact outcome | 한 조건 최대 outcome | tie-set 내부 분류변경 |
+|---|---:|---:|---:|
+| baseline | 19 | 64 | 0 |
+| execute-first | 36 | 6 | 0 |
+
+baseline의 72조건 분류:
+- voluntary cooperation: 36
+- nonvoluntary/adversarial: 15
+- protected separation: 14
+- below original outside option: 7
+
+execute-first:
+- voluntary cooperation: 36
+- nonvoluntary/adversarial: 12
+- below original outside option: 24
+
+**중요:** tie-selection을 완전히 열어도 각 timing 안에서는 현재 72조건의 coarse classification이 갈리지 않았다. 그러나 timing을 baseline에서 execute-first로 바꾸면 **17/72 조건이 분류를 변경**했다.
+
+17건의 방향:
+- protected separation → below original outside option: 14
+- nonvoluntary/adversarial → below original outside option: 3
+
+따라서 현재 grid에서는 **KF-004보다 KF-002 timing 구조가 더 큰 분류 불안정성**이다.
+
+zero-exit-cost 양성대조군은 horizon=3에서도 A/B 선행 각각 4개 exact outcome을 갖고, 모두 (6,6)이다:
+- 3개는 협력 후 서로 다른 시점의 안전한 분리 포함 cooperative candidate
+- 1개는 즉시 protected separation
+
+즉 안전한 분리와 협력의 동등성은 다기간 full exact set에서도 살아남는다.
+
+### KF-005 state-conditional participation
+
+모든 exact equilibrium 경로에서 각 period-start의 남은 continuation value를 **남은 기간 × 원래 protected outside option - exit cost**와 비교하는 검사를 추가했다. 현재 이미 훼손된 outside option을 기준으로 삼지 않아, sabotage 뒤 "이제 남는 것이 최선"으로 바뀌는 시간적 강압을 숨기지 않는다.
+
+```bash
+python experiments/007_explicit_exit_consent_game/tie_probe.py --dynamic-participation
+python experiments/007_explicit_exit_consent_game/tie_probe.py --dynamic-participation --timing execute_first
+```
+
+현재 세션 교차계산:
+
+| timing | exact outcomes | 위반 사례 | voluntary 사례 | voluntary인데 중간 위반 |
+|---|---:|---:|---:|---:|
+| baseline | 301 | 19 | 50 | **0** |
+| execute-first | 252 | 36 | 36 | **0** |
+
+따라서 현재 72조건과 equilibrium-path 범위에서는 **end-to-end voluntary 분류가 숨은 중간 protected-separation 위반을 놓친 사례를 찾지 못했다.**
+
+하지만 다음은 닫히지 않는다:
+- off-path reachable state 전체;
+- 현실의 실제 철회권;
+- private information/deception;
+- simultaneous move;
+- stochastic enforcement;
+- copy/substitution;
+- 다른 parameter universe.
+
+판정:
+- **KF-004: MODIFY → 현재 72조건의 horizon=3 full exact tie-set 분류강건성은 KEEP. 일반 equilibrium-selection 문제는 더 넓은 모형에서 OPEN.**
+- **KF-005: MODIFY → 현재 grid의 equilibrium-path dynamic participation은 PASS; 보편적 동적 참여보장은 OPEN.**
+- **KF-002: 우선순위 상승. timing이 현재 관측된 더 큰 분류 민감도다.**
