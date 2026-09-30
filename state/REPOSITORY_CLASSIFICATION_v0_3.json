@@ -46,10 +46,10 @@
   },
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
-    "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 263,
+    "GOVERNANCE_PROCESS": 127,
+    "PROVENANCE_ARCHIVE": 260,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 57,
+    "NAVIGATION_CORE": 59,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -1395,9 +1395,9 @@
       "sha": "6a75c801a8fcaf45e71ec3cac18b58f7ff6792ee",
       "size": 52808,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "PROVENANCE_ARCHIVE",
+      "primary_class": "GOVERNANCE_PROCESS",
       "secondary_role": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED",
-      "classification_basis": "existing_root_census",
+      "classification_basis": "semantic_reaudit_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7735,9 +7735,9 @@
       "sha": "38305a8ef4867a91289b0e8272ad917cd15bb2cf",
       "size": 69215,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
-      "classification_basis": "existing_root_census",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "DETAIL_REFERENCE_TOC_HISTORICAL_LANGUAGE",
+      "classification_basis": "semantic_reaudit_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7745,9 +7745,9 @@
       "sha": "50e1a53f1d61ec54127654224a436196c9df521d",
       "size": 95138,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "PROVENANCE_ARCHIVE",
+      "primary_class": "NAVIGATION_CORE",
       "secondary_role": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
-      "classification_basis": "existing_root_census",
+      "classification_basis": "semantic_reaudit_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -13938,8 +13938,8 @@
       "size": 725,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "HISTORICAL_ABSORBED_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "semantic_reaudit_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
