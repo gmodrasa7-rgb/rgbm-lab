@@ -187,9 +187,28 @@
     "structural": [
       "recursive tree not truncated",
       "tree path set equals classification path set",
+      "all required local INDEX_KO.md entrypoints exist",
       "new links resolve",
       "local index exposes current artifact",
       "legacy pointer retained where required"
     ]
+  },
+  "local_indexes": {
+    "theory": "theory/INDEX_KO.md",
+    "research": "research/INDEX_KO.md",
+    "experiments": "experiments/INDEX_KO.md",
+    "edge_cases": "edge_cases/INDEX_KO.md",
+    "reviews": "reviews/INDEX_KO.md",
+    "audits": "audits/INDEX_KO.md",
+    "governance": "governance/INDEX_KO.md",
+    "engine": "engine/INDEX_KO.md",
+    "runtime": "runtime/INDEX_KO.md",
+    "tests": "tests/INDEX_KO.md",
+    "tools": "tools/INDEX_KO.md",
+    "state": "state/INDEX_KO.md",
+    "docs": "docs/INDEX_KO.md",
+    "references": "references/INDEX_KO.md",
+    "public": "public/INDEX_KO.md",
+    "adapters": "adapters/INDEX_KO.md"
   }
 }
