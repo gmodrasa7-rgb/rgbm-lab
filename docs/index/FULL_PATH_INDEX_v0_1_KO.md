@@ -4,25 +4,25 @@
 상태: **CLOSED-WORLD CURRENT-BRANCH PATH INDEX / STRUCTURAL INDEX / NOT SEMANTIC TRUTH MAP**
 
 - branch: `cleanup/repository-index-20260930`
-- source HEAD: `772d39668b1e555f34ead8367313615f0e7fec58`
-- blobs: **1428**
-- directories: **94**
+- source HEAD: `6df120e74b84247c98e154b569e4043e9ec7c049`
+- blobs: **1437**
+- directories: **95**
 - recursive tree truncated: **false**
 - 생성 규칙: source HEAD의 모든 blob path를 정확히 1회 나열한다.
-- 의미·현재성·증거등급은 `REPOSITORY_ROLE_INDEX_v0_3_KO.md`와 각 문서의 상태표기를 확인한다.
-- 이전의 “고정 snapshot + post-snapshot additions” 방식은 폐기했다. 이 문서는 재생성 시점 HEAD의 단일 전수목록이다.
+- 현재성·의미역할은 `REPOSITORY_ROLE_INDEX_v0_3_KO.md`와 `state/REPOSITORY_CLASSIFICATION_v0_3.json`을 확인한다.
+- 단순 내용수정 때는 이 문서를 재생성하지 않는다. 새 파일·이동·archive·역할변경 같은 구조수정 때만 재생성한다.
 
 ## 0. 상위 영역
 
 - experiments: 262
 - research: 238
 - theory: 219
-- docs: 162
+- docs: 168
 - governance: 156
 - audits: 112
-- state: 69
+- state: 70
 - tests: 49
-- <ROOT>: 41
+- <ROOT>: 43
 - engine: 32
 - runtime: 27
 - reviews: 20
@@ -32,7 +32,6 @@
 - .github: 5
 - references: 3
 - adapters: 2
-
 
 ## experiments — 262
 
@@ -762,7 +761,7 @@
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md`
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md`
 
-## docs — 162
+## docs — 168
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -838,6 +837,12 @@
 - `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
 - `docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md`
 - `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md`
+- `docs/index/WHERE_TO_EDIT_KO.md`
+- `docs/index/archive/INDEX_KO.md`
+- `docs/index/archive/MASTER_RESEARCH_TOC_v0_1_EN.md`
+- `docs/index/archive/MASTER_RESEARCH_TOC_v0_1_KO.md`
+- `docs/index/archive/MASTER_RESEARCH_TOC_v0_2_EN.md`
+- `docs/index/archive/MASTER_RESEARCH_TOC_v0_2_KO.md`
 - `docs/index/master_toc_v0_2/INDEX_KO.md`
 - `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md`
 - `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md`
@@ -1201,7 +1206,7 @@
 - `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_EN.md`
 - `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_KO.md`
 
-## state — 69
+## state — 70
 
 - `state/ARTIFACT_INVENTORY_v0_1.json`
 - `state/ARTIFACT_INVENTORY_v0_2.json`
@@ -1255,6 +1260,7 @@
 - `state/REPOSITORY_CLASSIFICATION_v0_2.json`
 - `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 - `state/REPOSITORY_NAVIGATION_v0_1.json`
+- `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
 - `state/RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json`
 - `state/RESEARCH_PROGRAM_CENSUS_v0_1.json`
 - `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_EN.md`
@@ -1325,9 +1331,10 @@
 - `tests/test_vis_acs_registry.py`
 - `tests/test_vis_acs_score.py`
 
-## <ROOT> — 41
+## <ROOT> — 43
 
 - `.gitignore`
+- `AGENTS.md`
 - `ARCHITECTURE.md`
 - `ARCHITECTURE_EN.md`
 - `ARCHITECTURE_KO.md`
@@ -1365,6 +1372,7 @@
 - `RESEARCH_MAP_KO.md`
 - `RESEARCH_QUESTIONS_v0_1_EN.md`
 - `RESEARCH_QUESTIONS_v0_1_KO.md`
+- `START_HERE_KO.md`
 - `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 - `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`
 - `render.yaml`
