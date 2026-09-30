@@ -35,6 +35,7 @@
 다음은 핵심 정본을 확장·공격·세분화하는 보조 계층이다. 파일 존재 자체가 정본 승격을 뜻하지 않는다.
 
 - `ABUNDANT_SOVEREIGNTY_FLOOR_v0_1_KO.md`
+- `ICM_SURPLUS_ALLOCATION_BIFURCATION_v0_1_KO.md` — ICM floor 전후의 결핍구동 추출과 잉여구동 포획을 분리한다. E045는 단조감소의 논리적 필연성을 깨는 합성 반례이며 현실 일반화는 HOLD.
 - `ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1_KO.md`
 - `AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1_KO.md`
 - `CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1_KO.md`
@@ -122,7 +123,7 @@ T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증�
 2. README / `RESEARCH_MAP_KO.md` / 감사기록이 특정 버전을 현재 핵심으로 명시하면 그 버전을 사용한다.
 3. 무접미사 파일이 같은 버전의 KO/EN과 함께 있어도 한국어 원본1을 우선한다.
 4. 오래된 버전은 삭제하지 않고 provenance로 보존한다.
-5. 사람이 읽는 현재 의미는 KO/EN 쌍을 요구한다. 역사자료는 예외일 수 있다.
+5. 2026-09-30 이후 최신 정본은 한국어 단일본을 사용한다. 영어는 외부 제출·협업·재현에 필요할 때 생성하며, 기존 영어본은 참고·역사 provenance로 보존한다.
 
 ## 연결
 
