@@ -198,3 +198,14 @@ P6. Generative Surplus의 수익률·개방성·재접속 가치가 높아지면
 ## 12. 압축 정본
 
 > **ICM의 목적은 평균을 높이는 데서 끝나지 않는다. 바닥 아래의 결핍이 착취압력을 만들 수 있고, 바닥 위의 잉여도 포획수익이 더 높으면 타자의 ICM을 흡수하는 자본으로 전환될 수 있다. 따라서 핵심은 ICM floor 보장과 함께 잉여가 생성·복구·자발적 협력으로 흐르도록 포획의 상대수익을 낮추는 구조를 찾는 것이다.**
+
+## 13. 외부 인접근거 — 검증된 서지정보
+
+이 문헌들은 ICM 또는 잉여구동 포획을 직접 검증한 것이 아니다. 결핍 측 메커니즘의 인접 근거로만 사용한다.
+
+1. Shah AK, Mullainathan S, Shafir E. “Some consequences of having too little.” *Science* 338(6107), 682–685 (2012). DOI: 10.1126/science.1222426. 희소성이 주의배분을 바꾸고 일부 문제에 과집중하면서 다른 문제를 방치하게 할 수 있음을 실험적으로 보고.
+2. Mani A, Mullainathan S, Shafir E, Zhao J. “Poverty impedes cognitive function.” *Science* 341(6149), 976–980 (2013). DOI: 10.1126/science.1238041. 빈곤 관련 부담과 인지자원 감소를 보고. 다만 Wicherts & Scholten의 통계·측정 비판(Science 342, 1169; DOI: 10.1126/science.1246680)과 저자 응답(DOI: 10.1126/science.1246799)이 있으므로 단독 확증으로 사용하지 않는다.
+3. Prediger S, Vollan B, Herrmann B. “Resource scarcity and antisocial behavior.” *Journal of Public Economics* 119, 1–9 (2014). DOI: 10.1016/j.jpubeco.2014.07.007. 장기 자원희소에 노출된 commons 사용자 표본에서 반사회적 행동과의 양의 관계를 보고.
+
+현재 이 문헌군이 지지하는 최대 범위는 **scarcity가 판단·경쟁·반사회적 행동에 영향을 줄 수 있다는 인접 메커니즘**이다. “낮은 ICM이면 착취한다” 또는 “높은 ICM이면 포획한다”는 보편명제는 지지하지 않는다.
+
