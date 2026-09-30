@@ -14,7 +14,7 @@
 
 ## 하위 상세 색인
 
-- [master_toc_v0_2/](master_toc_v0_2/) — 과거 5분할 상세검수 계보. 현재 최상위 진입점은 v1 통합목차다.
+- [master_toc_v0_2/INDEX_KO.md](master_toc_v0_2/INDEX_KO.md) — 과거 5분할 상세검수 계보. 현재 최상위 진입점은 v1 통합목차다.
 
 ## 원칙
 
