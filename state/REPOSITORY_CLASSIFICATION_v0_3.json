@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1400,
     "tree_truncated": false,
-    "current_head_after_incremental": "77b1746d329259e4de86e3f75c8ddacaba918dad",
+    "current_head_after_incremental": "4bbf8ab75da29c0932ea68b0d4641ea295c28a57",
     "current_head_blobs": 1400,
     "incremental_added_after_initial_v0_3": 2
   },
@@ -64,7 +64,8 @@
     "신규 경로는 path rule과 수동검토로 임시 귀속하며 의미감사에서 수정 가능하다.",
     "한국어가 최신 정본 언어다. 영어/무접미사 파일은 자동 정본이 아니다.",
     "PROVENANCE_ARCHIVE는 삭제대상이 아니라 현재층과 분리해 읽는 계보다.",
-    "물리 이동은 reference graph 검증 후 소단위로 수행한다."
+    "물리 이동은 reference graph 검증 후 소단위로 수행한다.",
+    "무접미사 본문이 EN과 exact duplicate이고 KO 정본이 존재하면 path는 유지한 채 compatibility pointer로 축소할 수 있다."
   ],
   "newly_classified_paths": [
     "audits/E044_EXECUTABILITY_AND_BLINDING_AUDIT_2026-09-30_KO.md",
@@ -2920,12 +2921,12 @@
     },
     {
       "path": "docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md",
-      "sha": "5f2d4d27a78c1a87d1afad86a2903c8773b458f0",
-      "size": 3404,
+      "sha": "7ff3cba7ff31c2349073e2e50abe98bc73232897",
+      "size": 434,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "RECOVERY_OR_HISTORY",
-      "classification_basis": "structural_rule",
+      "secondary_role": "RECOVERY_COMPATIBILITY_POINTER",
+      "classification_basis": "cleanup_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2950,12 +2951,12 @@
     },
     {
       "path": "docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md",
-      "sha": "494c4ee4637a1aec45c3292c9dd9423d0d8fb89b",
-      "size": 3532,
+      "sha": "1c79be45b0fb4f2f0a8c9f013c127072bf3b5476",
+      "size": 434,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "RECOVERY_OR_HISTORY",
-      "classification_basis": "structural_rule",
+      "secondary_role": "RECOVERY_COMPATIBILITY_POINTER",
+      "classification_basis": "cleanup_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
