@@ -1,0 +1,55 @@
+{
+  "experiment_uid": "E049:intervention_timing_hysteresis",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "TIMING_SENSITIVITY_AND_HYSTERESIS_STRUCTURAL_EXAMPLE_NOT_EMPIRICALLY_CALIBRATED",
+  "permanent_intervention": {
+    "g_bonus": 0.2,
+    "threshold_grid_step": 0.05,
+    "minimum_friction_by_start": {
+      "1": 0,
+      "5": 0,
+      "10": 0.1,
+      "15": 0.95,
+      "20": 1.6,
+      "30": 2.25,
+      "40": 2.45
+    }
+  },
+  "temporary_intervention": {
+    "g_bonus": 0.2,
+    "friction": 1,
+    "outcomes": {
+      "5": {
+        "2": "G",
+        "5": "G",
+        "10": "G",
+        "20": "G"
+      },
+      "10": {
+        "2": "G",
+        "5": "G",
+        "10": "G",
+        "20": "G"
+      },
+      "15": {
+        "2": "A",
+        "5": "A",
+        "10": "G",
+        "20": "G"
+      },
+      "20": {
+        "2": "A",
+        "5": "A",
+        "10": "A",
+        "20": "A"
+      },
+      "30": {
+        "2": "A",
+        "5": "A",
+        "10": "A",
+        "20": "A"
+      }
+    }
+  }
+}
