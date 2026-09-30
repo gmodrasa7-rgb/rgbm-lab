@@ -76,7 +76,7 @@
 | Dominance Successor | v0.3 | v0.1–v0.2 compatibility pointers + archive bodies |
 | ELC/GSC | v0.3 | v0.1–v0.2 compatibility pointers + archive bodies |
 | RECA | v0.2 | v0.1 compatibility pointer + archive body |
-| UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
+| UFER/UCP | v0.3 | v0.1–v0.2 compatibility pointers + archive bodies |
 
 S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던 오류를 **v0.10으로 교정**했다. root에 남은 과거 본문에는 SUPERSEDED 경고를 넣었다.
 
@@ -87,6 +87,7 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
 
 대표:
+- `archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md` / `...v0_2_KO.md` — 현재 v0.3으로 대체된 UFER/UCP 과거 원본문. 루트 v0.1·v0.2는 compatibility pointer
 - `archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md` / `...v0_2_KO.md` — 현재 v0.3으로 대체된 Dominance Successor 과거 원본문. 루트 v0.1·v0.2는 compatibility pointer
 - `archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md` / `...v0_2_KO.md` — 현재 v0.3으로 대체된 ELC/GSC 과거 원본문. 루트 v0.1·v0.2는 compatibility pointer
 - `archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md` — v0.2로 대체된 RECA v0.1 원본문. 루트 v0.1은 compatibility pointer로 유지
