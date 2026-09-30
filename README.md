@@ -1,5 +1,9 @@
 # RGBM Lab — Project Intersection
 
+> **처음 보는 사람·AI:** [START_HERE_KO.md](START_HERE_KO.md)  
+> **전체 구조:** [저장소 통합 목차](docs/index/MASTER_REPOSITORY_TOC_v1_KO.md)  
+> **수정·업데이트:** [어디를 수정할 것인가](docs/index/WHERE_TO_EDIT_KO.md)
+
 > **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
 
 ## 연구의 질문
@@ -41,8 +45,11 @@ Project Intersection은 인간·AI·미래 지능체가 자발적 공존·협력
 - `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_KO.md`
 - `CRITICAL_EARLY_WARNING_CAPABILITY_AMPLIFIED_RCEA_v0_1_EN.md`
 
-현재 상위 연구 진입점:
-- `MASTER_RESEARCH_TOC_v0_2_KO.md`
-- `MASTER_RESEARCH_TOC_v0_2_EN.md`
+현재 상위 저장소 진입점:
+- `START_HERE_KO.md`
+- `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
+- `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
+
+과거 `MASTER_RESEARCH_TOC_v0_1/v0_2` 루트 경로는 역사 상세목차 호환 포인터다.
 
 이 무접미사 README는 과거 링크와 Git provenance를 위한 호환 포인터다.
