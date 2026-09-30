@@ -6,6 +6,19 @@
 
 이 문서는 해당 폴더의 **현재 탐색 진입점**이다. 파일 존재만으로 정본·실행성·증거등급을 뜻하지 않는다.
 
+## 핵심 live authority
+
+| 질문 | 파일 |
+|---|---|
+| 인간·AI 공통 운영지도 | `REPOSITORY_OPERATING_MANIFEST_v1.json` |
+| 현재 path 역할·완전성 | `REPOSITORY_CLASSIFICATION_v0_3.json` |
+| current theory family | `THEORY_VERSION_REGISTRY_v0_1.json` |
+| experiment identity/status | `EXPERIMENT_REGISTRY_v0_1.json` |
+| legacy path 이동·호환 | `PATH_ALIAS_REGISTRY_v0_1.json` |
+| docs 분류 | `DOCS_REGISTRY_v0_1.json` |
+
+현재 live branch 권위는 `main`이다. 과거 snapshot이나 다른 branch를 현재 상태보다 우선하지 않는다.
+
 ## 하위 폴더
 
 - `state/replication_packets/`
