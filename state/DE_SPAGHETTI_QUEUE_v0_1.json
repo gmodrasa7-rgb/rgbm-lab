@@ -17,7 +17,8 @@
       "id": "P1_EXACT_ACTIVE_DUPLICATES",
       "description_ko": "활성 경로끼리 동일 blob SHA를 공유하는 중복. 삭제보다 무접미사 호환본을 KO 정본 포인터로 축소하는 것을 우선.",
       "groups": 0,
-      "items": []
+      "items": [],
+      "status": "RESOLVED_CURRENTLY"
     },
     {
       "rank": 2,
@@ -59,11 +60,11 @@
         },
         {
           "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-          "secondary_role": "CASE_SYNTHESIS"
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
         },
         {
           "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-          "secondary_role": "CASE_SYNTHESIS"
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
         },
         {
           "path": "research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
@@ -445,7 +446,53 @@
           "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
           "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
         }
-      ]
+      ],
+      "triage": {
+        "pointer_or_intentional_reference_count": 96,
+        "likely_full_body_gt1200_nonpointer_role_count": 8,
+        "likely_full_body_candidates": [
+          {
+            "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+            "size": 23432,
+            "secondary_role": "GENERATIVE_AUDIT"
+          },
+          {
+            "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
+            "size": 18660,
+            "secondary_role": "GENERATIVE_AUDIT"
+          },
+          {
+            "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
+            "size": 8122,
+            "secondary_role": "CONCEPT_EXPERIMENT_DESIGN"
+          },
+          {
+            "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+            "size": 7808,
+            "secondary_role": "CONCEPT_EXPERIMENT_DESIGN"
+          },
+          {
+            "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
+            "size": 7759,
+            "secondary_role": "BEHAVIORAL_HYPOTHESIS_MODEL"
+          },
+          {
+            "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+            "size": 7253,
+            "secondary_role": "BEHAVIORAL_HYPOTHESIS_MODEL"
+          },
+          {
+            "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
+            "size": 4765,
+            "secondary_role": "MEASUREMENT_METHOD"
+          },
+          {
+            "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+            "size": 4523,
+            "secondary_role": "MEASUREMENT_METHOD"
+          }
+        ]
+      }
     },
     {
       "rank": 3,
@@ -500,6 +547,7 @@
     "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md exact duplicate body -> compatibility pointer",
     "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md exact duplicate body -> compatibility pointer",
     "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md exact duplicate body -> compatibility pointer",
-    "governance/rrg_reviews/WORKFLOW.md exact duplicate body -> compatibility pointer"
+    "governance/rrg_reviews/WORKFLOW.md exact duplicate body -> compatibility pointer",
+    "ELC historical cases v0.1 KO/EN bodies -> research/archive/superseded; original paths -> compatibility pointers"
   ]
 }
