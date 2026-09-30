@@ -16,6 +16,21 @@
 
 따라서 오래된 문서의 944/1,054/1,294 등 경로 수는 해당 시점 provenance이며 현재 저장소 크기로 읽지 않는다.
 
+## 현재 검증 체크포인트 — 2026-09-30
+
+- live branch: `main`
+- recursive Git tree: **1,419 blobs / 95 directories / truncated=false**
+- `state/REPOSITORY_CLASSIFICATION_v0_3.json`: **1,419/1,419**, missing 0 / stale 0
+- `FULL_PATH_INDEX_v0_1_KO.md`: **1,419/1,419 unique paths**, missing 0 / stale 0
+- 독립 Contents 표본 대조: ROOT 60/60, theory 169/169, experiments 54/54, state 69/69
+- FULL_PATH_INDEX 기준 commit 이후 검증 시점까지 path add/remove/rename: **0**
+- 증분 의미계수: 기존 1,054-path 검수 provenance 이후 **240 + 125 = 365개 추가 경로 전부 PART 1–5에 계수 완료**
+- 상세 상태: `state/MASTER_TOC_COMPLETION_STATE_v0_3.json`
+
+이 체크포인트가 뜻하는 것은 **현재 저장소 U-A의 물리 경로 완전성과 이후 추가 경로의 의미계수 누락 0**이다. 모든 문서의 진실성, 현실 경험검증, 독립재현, 외부 source universe U-B~U-E의 완성을 뜻하지 않는다.
+
+기본 다음 행동은 새 메타문서를 늘리는 것이 아니라 **직접 반증·외부/현실 증거 확보**다. 구조 전수검사는 path-set 변경이나 validator drift가 있을 때만 다시 수행한다.
+
 ## T0. 처음 시작
 - [START_HERE_KO.md](../../START_HERE_KO.md)
 - [README_KO.md](../../README_KO.md)
