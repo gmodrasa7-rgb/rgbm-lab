@@ -88,12 +88,14 @@
     "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate",
     "part2_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; empirical validity/replication remain separate",
     "part3_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; process/structure evidence is not core empirical evidence",
-    "part4_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; implementation/test presence is not execution/replication evidence"
+    "part4_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; implementation/test presence is not execution/replication evidence",
+    "part5_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET",
+    "u_a_current_repository_status": "STRUCTURAL PATH COVERAGE CLOSED + ALL INCREMENTAL PATHS ACCOUNTED; semantic truth, empirical validation, independent replication, and external source universes U-B..U-E remain open"
   },
   "next_work_order": [
-    "Advance to PART_5 incremental review: docs.",
-    "Separate methods/literature/recovery/history/navigation from direct research evidence.",
-    "After PART_5, reconcile the current U-A repository accounting without declaring external source-universe completion."
+    "Do not restart full repository path census unless the path set changes or the structural validator detects drift.",
+    "Prefer direct falsification/external or empirical evidence over further metadata expansion unless a concrete blocker appears.",
+    "If continuing Master-TOC discovery, work on relation graph/content debt and external source universes U-B..U-E without treating current repository closure as world-complete."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -106,7 +108,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_4_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
+    "status": "U_A_CURRENT_REPOSITORY_INCREMENTAL_SEMANTIC_ACCOUNTING_CLOSED_FOR_1419_PATH_SET",
     "batches": [
       {
         "id": "S01",
@@ -339,9 +341,40 @@
         },
         "result": "SIX_LOCAL_INDEXES_ONLY__NAVIGATION_NOT_EVIDENCE",
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S12",
+        "scope": "PART_5 fixed v0.2→v0.3 delta — 2 paths",
+        "accounting": {
+          "external_replication_packet_method_ko_en": 2,
+          "total": 2
+        },
+        "result": "METHOD_INTERFACE_ONLY__NO_EXECUTION_OR_REPLICATION_CLAIM",
+        "interpretation": [
+          "The external replication packet defines provenance, preregistration, execution, result, and promotion boundaries.",
+          "The method explicitly records independent external replication=0 and positive-support edge=0 at that stage.",
+          "Method/interface definition is enabling infrastructure, not replication evidence."
+        ],
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S13",
+        "scope": "PART_5 live additions after fixed v0.3 source snapshot — 7 paths",
+        "accounting": {
+          "repository_navigation_and_cleanup_docs": 6,
+          "low_load_scan_protocol": 1,
+          "total": 7
+        },
+        "result": "SEVEN_STRUCTURE_NAVIGATION_METHOD_ARTIFACTS_ACCOUNTED",
+        "interpretation": [
+          "Master repository TOC, full-path index, role index, reclassification, edit router, and de-spaghetti plan are repository navigation/structure artifacts.",
+          "Low-load full-repository scan protocol is an operational method created to prevent connector/time-limit failures.",
+          "These files improve discoverability and recovery but do not add independent scientific evidence."
+        ],
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_5_INCREMENTAL_REVIEW",
+    "next": "U_A_RELATION_GRAPH_AND_CONTENT_DEBT_REFINEMENT_OR_PART2_DIRECT_EVIDENCE_WORK",
     "accounting": {
       "fixed_v02_to_v03_delta": {
         "total": 169,
@@ -392,6 +425,40 @@
         "S11": 6,
         "unaccounted": 0
       }
+    },
+    "part5_accounting": {
+      "fixed_v02_to_v03_delta": {
+        "total": 2,
+        "S12": 2,
+        "unaccounted": 0
+      },
+      "post_v03_source_snapshot_live_additions": {
+        "total": 7,
+        "S13": 7,
+        "unaccounted": 0
+      }
+    },
+    "full_incremental_accounting": {
+      "v02_to_v03": {
+        "PART_1": 169,
+        "PART_2": 27,
+        "PART_3": 29,
+        "PART_4": 13,
+        "PART_5": 2,
+        "total": 240,
+        "unaccounted": 0
+      },
+      "v03_source_snapshot_to_live_1419": {
+        "PART_1": 53,
+        "PART_2": 34,
+        "PART_3": 25,
+        "PART_4": 6,
+        "PART_5": 7,
+        "total": 125,
+        "unaccounted": 0
+      },
+      "combined_incremental_paths": 365,
+      "baseline_note": "The earlier 1,054-path scope retains its prior review provenance. This closure accounts for all 240 v0.2→v0.3 additions and all 125 later live additions; it is not a fresh line-by-line reread of the historical baseline."
     }
   },
   "known_post_snapshot_additions": {
