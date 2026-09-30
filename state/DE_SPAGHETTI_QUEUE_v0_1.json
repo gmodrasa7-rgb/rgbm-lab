@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "2ae30989b445396c66a36d3f1e2738d4b0f21a93",
+  "generated_at_head": "5d18696380b0d126db20f58888e01cb8dc35d941",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -789,44 +789,9 @@
   },
   "p1_safe_unmarked_en_duplicates_with_ko": {
     "status": "IN_PROGRESS",
-    "criterion": "unsuffixed body has exact blob sha equality with _EN sibling and a separate _KO sibling exists; preserve path as compatibility pointer",
-    "remaining_count": 25,
+    "criterion": "unsuffixed body exact == _EN sibling and separate _KO sibling exists",
+    "remaining_count": 20,
     "items": [
-      {
-        "path": "experiments/001_independent_node_option_value/README.md",
-        "en": "experiments/001_independent_node_option_value/README_EN.md",
-        "ko": "experiments/001_independent_node_option_value/README_KO.md",
-        "sha": "29b67020c7909e131c58dd8bdf8226dd48000f6d",
-        "size": 3430
-      },
-      {
-        "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
-        "en": "experiments/002_power_reversal_voluntary_coexistence/README_EN.md",
-        "ko": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
-        "sha": "e84f070e5cafaba3b04eaa8c315474389c79e9d2",
-        "size": 3062
-      },
-      {
-        "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
-        "en": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_EN.md",
-        "ko": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
-        "sha": "f87aac0d2edaf92faf855ce76fb839fe5b62fcb8",
-        "size": 800
-      },
-      {
-        "path": "experiments/003_rank_robust_incentives/E002_AUDIT.md",
-        "en": "experiments/003_rank_robust_incentives/E002_AUDIT_EN.md",
-        "ko": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
-        "sha": "882efe292a463d51678f9195010128a67c3518a5",
-        "size": 2407
-      },
-      {
-        "path": "experiments/008_power_inversion_governance/README.md",
-        "en": "experiments/008_power_inversion_governance/README_EN.md",
-        "ko": "experiments/008_power_inversion_governance/README_KO.md",
-        "sha": "0e2b1445276c4c6d85e59c352ad6359fd16f179a",
-        "size": 2091
-      },
       {
         "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
         "en": "experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md",
