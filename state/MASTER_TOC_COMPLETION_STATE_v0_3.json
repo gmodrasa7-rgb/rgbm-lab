@@ -2,7 +2,7 @@
   "schema_version": "0.3",
   "effective_date": "2026-09-29",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "status": "STRUCTURE_REFRESHED__SEMANTIC_REVIEW_IN_PROGRESS",
+  "status": "LIVE_STRUCTURE_1419_VERIFIED__SEMANTIC_REVIEW_IN_PROGRESS",
   "canonical_language": "ko",
   "source_snapshot": {
     "inventory": "state/ARTIFACT_INVENTORY_v0_3.json",
@@ -18,7 +18,9 @@
     "research_map_ko": "RESEARCH_MAP_KO.md",
     "research_map_en": "RESEARCH_MAP_EN.md",
     "semantic_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_3.json",
-    "prior_detailed_state": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json"
+    "prior_detailed_state": "state/MASTER_TOC_COMPLETION_STATE_v0_2.json",
+    "master_repository_toc_ko": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "master_toc_role": "detailed_snapshot_bound_research_map_not_live_repository_authority"
   },
   "five_part_current_scope": {
     "PART_1": {
@@ -142,5 +144,16 @@
       "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md"
     ],
     "path_count": 10
+  },
+  "live_structure_baseline": {
+    "effective_date": "2026-09-30",
+    "canonical_branch": "main",
+    "blobs": 1419,
+    "directories": 95,
+    "recursive_tree_truncated": false,
+    "live_path_authority": "current main recursive Git tree + state/REPOSITORY_CLASSIFICATION_v0_3.json path-set equality",
+    "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+    "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+    "note": "source_snapshot below is preserved as historical semantic-review provenance, not current live path authority"
   }
 }
