@@ -1,0 +1,55 @@
+{
+  "experiment_uid": "E046:surplus_objective_amplification",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED",
+  "model": "deterministic winner-take-all allocation; tie split",
+  "cases": [
+    {
+      "name": "same_surplus_capture",
+      "surplus": 2,
+      "winner": "capture",
+      "allocation": {
+        "capture": 2
+      }
+    },
+    {
+      "name": "same_surplus_generate",
+      "surplus": 2,
+      "winner": "generate",
+      "allocation": {
+        "generate": 2
+      }
+    },
+    {
+      "name": "same_surplus_mutual",
+      "surplus": 2,
+      "winner": "mutual",
+      "allocation": {
+        "mutual": 2
+      }
+    },
+    {
+      "name": "more_surplus_capture",
+      "surplus": 5,
+      "winner": "capture",
+      "allocation": {
+        "capture": 5
+      }
+    },
+    {
+      "name": "capture_friction",
+      "surplus": 5,
+      "winner": "generate",
+      "allocation": {
+        "generate": 5,
+        "capture": 0
+      }
+    }
+  ],
+  "conclusions": [
+    "same surplus can support opposite allocation directions under different objective topologies",
+    "more surplus can amplify the currently dominant direction without determining that direction",
+    "capture friction can redirect allocation without reducing surplus"
+  ]
+}
