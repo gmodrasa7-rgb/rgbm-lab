@@ -192,10 +192,10 @@
 ## T8. 코드·실행·재현
 
 ### T8.1 엔진
-- [engine/](../../engine/)
+- [engine/INDEX_KO.md](../../engine/INDEX_KO.md)
 
 ### T8.2 런타임
-- [runtime/](../../runtime/)
+- [runtime/INDEX_KO.md](../../runtime/INDEX_KO.md)
 
 ### T8.3 테스트
 - [tests/INDEX_KO.md](../../tests/INDEX_KO.md)
