@@ -356,6 +356,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "DESIGNED_NOT_EXECUTED",
       "evidence_boundary": "OBSERVABLE_FIRST_CHOICE_ROBUSTNESS_ONLY"
+    },
+    {
+      "uid": "E045:icm_surplus_allocation_bifurcation",
+      "legacy_numeric_id": "E045",
+      "slug": "icm_surplus_allocation_bifurcation",
+      "path": "experiments/045_icm_surplus_allocation_bifurcation/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
     }
   ]
 }
