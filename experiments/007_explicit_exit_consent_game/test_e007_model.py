@@ -165,3 +165,21 @@ if __name__ == "__main__":
     for test in tests:
         test()
     print(f"{len(tests)} tests passed")
+
+
+def test_enforcement_scalar_cannot_identify_failure_distribution():
+    systems = [(1.0, 1.0), (0.1, 10.0), (0.01, 100.0)]
+    expected = [q * penalty for q, penalty in systems]
+    unpunished = [1.0 - q for q, _ in systems]
+    assert expected == [1.0, 1.0, 1.0]
+    assert unpunished == [0.0, 0.9, 0.99]
+
+
+def test_current_model_cannot_identify_perfect_substitute_identity():
+    p = m.Params()
+    original = m.State()
+    substitute = m.State(**original.__dict__)
+    for leader in ("A", "B"):
+        assert m.solve_sequential(original, p, leader) == m.solve_sequential(
+            substitute, p, leader
+        )
