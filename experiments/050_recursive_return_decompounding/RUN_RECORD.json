@@ -1,0 +1,22 @@
+{
+  "experiment_uid": "E050:recursive_return_decompounding",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "DESIGN_AXIS_COMPARISON_NOT_EMPIRICALLY_CALIBRATED",
+  "intervention_start": 20,
+  "base_gain_g": 0.28,
+  "base_gain_a": 0.28,
+  "results": {
+    "baseline": "A",
+    "friction_2": "G",
+    "gbonus_1": "A",
+    "decompound_gain_a_0_05": "G",
+    "decompound_plus_g_0_2": "G",
+    "combined": "G"
+  },
+  "thresholds": {
+    "friction_only_min": 1.8,
+    "g_bonus_only_min": 1.8,
+    "gain_a_after_max_for_G_switch_approx": 0.08
+  }
+}
