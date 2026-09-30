@@ -131,3 +131,5 @@ T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증�
 - 실험 식별: `../experiments/INDEX_KO.md`
 - 과정 감사: `../audits/`
 - 기계 상태: `../state/REPOSITORY_NAVIGATION_v0_1.json`
+
+- `SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md` — E046 연결 연구축. 실행용량과 행동방향을 분리해 검증.
