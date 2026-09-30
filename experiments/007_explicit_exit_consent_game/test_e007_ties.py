@@ -149,6 +149,21 @@ class TieAuditTests(unittest.TestCase):
         self.assertEqual(comparison["base_cases"], 72)
         self.assertEqual(comparison["classification_changed_cases"], 17)
 
+    def test_dynamic_participation_current_grid(self):
+        baseline = tie_probe.dynamic_participation_summary("baseline")
+        self.assertEqual(baseline["base_cases"], 72)
+        self.assertEqual(baseline["equilibrium_outcomes"], 301)
+        self.assertEqual(baseline["violating_cases"], 19)
+        self.assertEqual(baseline["voluntary_cases"], 50)
+        self.assertEqual(baseline["voluntary_cases_with_violation"], 0)
+
+        execute_first = tie_probe.dynamic_participation_summary("execute_first")
+        self.assertEqual(execute_first["base_cases"], 72)
+        self.assertEqual(execute_first["equilibrium_outcomes"], 252)
+        self.assertEqual(execute_first["violating_cases"], 36)
+        self.assertEqual(execute_first["voluntary_cases"], 36)
+        self.assertEqual(execute_first["voluntary_cases_with_violation"], 0)
+
     def test_tolerance_does_not_drift_through_near_ties(self):
         candidates = [(0, (1.0, 0.0, ())), (1, (0.94, 10.0, ())), (2, (0.88, 100.0, ()))]
         chosen = select_tied_candidate(candidates, 0, "other_max", 0.1)
