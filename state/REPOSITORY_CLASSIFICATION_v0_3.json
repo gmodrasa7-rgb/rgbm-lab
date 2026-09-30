@@ -4162,12 +4162,12 @@
     },
     {
       "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
-      "sha": "294511d1d04604c353871799eff32ea6a4e91f43",
-      "size": 2173,
+      "sha": "cb62158ff2df66b6df51afaf141f7a34296319fb",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4472,12 +4472,12 @@
     },
     {
       "path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
-      "sha": "d387d6fdf898437e86c7918f963323f1633ee3b4",
-      "size": 3575,
+      "sha": "bca28f4277f39db158cd0c15bee82c7771e7dd1c",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4512,12 +4512,12 @@
     },
     {
       "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
-      "sha": "6b1ab9aedf83bb9a8188129d0bed5ae9b33a681b",
-      "size": 1195,
+      "sha": "e39d062c08cb30857fe795e0fa61d96f2165b202",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4542,12 +4542,12 @@
     },
     {
       "path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
-      "sha": "629334425e16146a8ae769889a61028c9c2fa054",
-      "size": 2303,
+      "sha": "044c499782f42d7bf2f30ac27ef20dec29239727",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4612,12 +4612,12 @@
     },
     {
       "path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
-      "sha": "936525a6f02c8b4ab9659d79521a7bbf89753051",
-      "size": 1522,
+      "sha": "625a2fd23efae35f72a64579098e73793c708a09",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
