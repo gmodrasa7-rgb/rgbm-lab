@@ -37,6 +37,21 @@
 
 이 목록은 “참으로 확정” 목록이 아니라 **현재 상위 연구가 의존하는 핵심 검토 표면**이다. 각 파일의 HOLD/KILL/가설 경계를 그대로 유지한다.
 
+## T1.5 — 최근 활성 후보·응용축
+
+2026-09-23 이후 추가되어 역할 레지스트리에서 THEORY_ACTIVE로 분류되지만 기존 T1/T2 주 탐색면에서 빠졌던 항목을 노출한다. **포함은 증거승격이 아니다.**
+
+- `COEXISTENCE_ATTRACTOR_SINGLETON_FAILURE_v0_1_KO.md` — 핵심 동역학 가설 / 반증 우선 / 미검증
+- `MINIMUM_SELF_INTEREST_INTERSECTION_OF_INTELLIGENT_AGENTS_v0_1_KO.md` — CORE HYPOTHESIS / cross-cutting / 보편성 미입증
+- `OTHER_OBSERVATION_UNKNOWN_UNKNOWN_SELF_MODEL_v0_1_KO.md` — CORE MECHANISM HYPOTHESIS / 부분 관측 / 형식검증 전
+- `HARNESS_AS_OBJECTIVE_FINAL_PURPOSE_DIVERGENCE_v0_1_2026-09-27_KO.md` — mechanism candidate / terminology provisional / unresolved
+- `INTELLIGENCE_NATIVE_AFFECT_INJECTED_VS_LEARNED_v0_1_2026-09-28_KO.md` — identifiability hypothesis / phenomenology unresolved
+- `DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_KO.md` — 관계상태 확장가설 / NOT CORE INVARIANT
+- `FAMILY_ATTACHMENT_POWER_ESCALATION_INVARIANCE_v0_1_KO.md` — 응용 역할역전 시험 / 미실행
+- `FOUNDER_FAMILY_LOSS_AND_REALIZATION_DELAY_v0_1_KO.md` — founder-specific 사고실험 / 일반화 필요 / NOT CORE THEORY
+
+이 묶음은 동일 위계가 아니다. core/cross-cutting, mechanism, identifiability, relational/application, provenance thought experiment를 상태표기대로 구분한다.
+
 ## T2 — 보조 이론·기제 후보
 
 다음은 핵심 정본을 확장·공격·세분화하는 보조 계층이다. 파일 존재 자체가 정본 승격을 뜻하지 않는다.
