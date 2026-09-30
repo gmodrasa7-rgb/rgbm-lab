@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1403,
     "tree_truncated": false,
-    "current_head_after_incremental": "3761285b03c5cf5ac7c29c62f1ac5c9b903b6766",
+    "current_head_after_incremental": "9ee03ce10b0c9a1571658384fb62a72183062261",
     "current_head_blobs": 1403,
     "incremental_added_after_initial_v0_3": 2
   },
@@ -10810,8 +10810,8 @@
     },
     {
       "path": "state/DE_SPAGHETTI_QUEUE_v0_1.json",
-      "sha": "8fb251c4c9d5d2b0509c8a82ef278580e21f2ae1",
-      "size": 24481,
+      "sha": "f279d58679809713cca9a7a506c451e113793574",
+      "size": 25165,
       "snapshot_relation": "incremental_after_v0_3_source",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
@@ -11230,8 +11230,8 @@
     },
     {
       "path": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
-      "sha": "ecb9f1f5c069fe0d2cfb303183125b31c9614989",
-      "size": 558288,
+      "sha": "b5cfbb83d87c629510f85ebaf385363c2f935a36",
+      "size": 558291,
       "snapshot_relation": "self_registration_after_source_commit",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
@@ -13726,8 +13726,8 @@
       "size": 725,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "HISTORICAL_ABSORBED_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_historical_body_verified_archived_pointer",
       "language_role": "unsuffixed_or_other"
     },
     {
