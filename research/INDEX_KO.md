@@ -70,3 +70,7 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 
 기계판독 census: `../state/RESEARCH_PROGRAM_CENSUS_v0_1.json`  
 감사: `../audits/PART1_S14A_RESEARCH_PROGRAM_SEMANTIC_CENSUS_2026-09-22_KO.md`
+
+## R-H — 연구 provenance archive
+
+- [archive/INDEX_KO.md](archive/INDEX_KO.md) — 현재 연구에 대체된 과거 연구본문. 새 인용은 current research entrypoint를 우선한다.
