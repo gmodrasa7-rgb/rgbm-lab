@@ -55,7 +55,7 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 
 - `ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md` / `_EN.md` — 미실행 preregistration candidate.
 - `EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md` / `_EN.md` — 현재 공개 익명화 case synthesis; 이론 증명이 아님.
-- v0.1 case pair는 historical predecessor로 유지하며 lifecycle notice 보강 대상.
+- v0.1 case pair는 historical predecessor다. 원본문은 `archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md` / `_EN.md`에 보존하고, 기존 v0.1 경로는 compatibility pointer로 유지한다.
 
 ## R-F — Role-Reversal ICM 실제 과정사례
 
