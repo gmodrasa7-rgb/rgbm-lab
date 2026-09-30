@@ -131,6 +131,15 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
         for label, rel in manifest.get("local_indexes", {}).items():
             check_manifest_path(f"local_indexes.{label}", rel)
 
+        def check_nested_manifest_paths(prefix: str, value: object) -> None:
+            if isinstance(value, str):
+                check_manifest_path(prefix, value)
+            elif isinstance(value, dict):
+                for key, child in value.items():
+                    check_nested_manifest_paths(f"{prefix}.{key}", child)
+
+        check_nested_manifest_paths("sub_indexes", manifest.get("sub_indexes", {}))
+
         zones = manifest.get("zones", {})
         if not isinstance(zones, dict):
             issues.append(
