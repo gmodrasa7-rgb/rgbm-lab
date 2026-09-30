@@ -4,11 +4,30 @@
 
 이 문서는 저장소를 파일명 순서가 아니라 **연구 의미와 작업 흐름**으로 읽기 위한 최상위 목차다.
 
+## 권위 계층
+
+이 문서는 **현재 저장소 의미탐색의 최상위 라우터**다.
+
+- live 물리 존재: 현재 `main` recursive Git tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json` path-set equality
+- 현재 저장소 의미 라우팅: 이 문서
+- 상세 연구축·과거 5분할 의미검수: `MASTER_RESEARCH_TOC_v0_2_KO.md` — **상세 보조지도 / snapshot-bound**, live path authority 아님
+- 발견우선 목차완성 프로그램: `docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md`
+- 진행상태: `state/MASTER_TOC_COMPLETION_STATE_v0_3.json`
+
+따라서 오래된 문서의 944/1,054/1,294 등 경로 수는 해당 시점 provenance이며 현재 저장소 크기로 읽지 않는다.
+
 ## T0. 처음 시작
 - [START_HERE_KO.md](../../START_HERE_KO.md)
 - [README_KO.md](../../README_KO.md)
 - [RESEARCH_QUESTIONS_v0_1_KO.md](../../RESEARCH_QUESTIONS_v0_1_KO.md)
 - [RESEARCH_MAP_KO.md](../../RESEARCH_MAP_KO.md)
+
+## T0.5. 발견우선 목차완성
+- [DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md](../methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md)
+- [state/MASTER_TOC_COMPLETION_STATE_v0_3.json](../../state/MASTER_TOC_COMPLETION_STATE_v0_3.json)
+- [MASTER_RESEARCH_TOC_v0_2_KO.md](../../MASTER_RESEARCH_TOC_v0_2_KO.md) — 상세 연구축·역사적 5분할 검수 보조지도
+
+목표는 파일 존재목록이 아니라 `artifact → semantic unit → research axis → 반례/실험/증거상태` 발견가능성을 닫는 것이다.
 
 ## T1. 최우선 목적·ICM
 - [TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md](../../TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md)
