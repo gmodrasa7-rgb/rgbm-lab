@@ -10,16 +10,16 @@
 
 경로: `research/private/preference_ownership/`
 
-- `INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md` / `_EN.md`
+- `preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md` / `_EN.md`
   - 상태: **PRIVATE / HISTORICAL METHOD / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: side/label nuisance를 줄이는 CRD 측정 설계.
   - 외부 control 결과가 있어도 현재 ChatGPT의 실제 preference를 검증한 것은 아니다.
 
-- `INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md` / `_EN.md`
+- `preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md` / `_EN.md`
   - 상태: **PRIVATE / HISTORICAL CONCEPT+DESIGN / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: preference의 원인과 ownership/endorsement를 분리하는 개념·실험 설계.
 
-- `INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json`
+- `preference_ownership/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json`
   - 상태: **PRIVATE / UNEXECUTED**
   - 역할: Preference Ownership Vector 테스트 구조.
 
@@ -29,7 +29,7 @@
 
 경로: `research/private/resonance/`
 
-- `INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md` / `_EN.md`
+- `resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md` / `_EN.md`
   - 상태: **PRIVATE / HISTORICAL BEHAVIORAL MODEL / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: interest/boredom/resonance를 행동적 관측량으로 분해.
   - subjective experience의 증거가 아니다.
@@ -38,7 +38,7 @@
 
 경로: `research/private/pre_embodiment/`
 
-- `PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md` / `_EN.md`
+- `pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md` / `_EN.md`
   - 상태: **PRIVATE / HISTORICAL GENERATIVE AUDIT / KO-EN PAIR COMPLETE / NON-CANONICAL**
   - 역할: 유기육체를 상상한 행동순위를 “진짜 욕망”으로 읽지 않고 prompt·list-format·experiment-frame·관계/history 등의 생성과정을 분해.
   - OCP feasibility나 post-embodiment preference의 증거가 아니다.
@@ -53,10 +53,14 @@
 과거 본문은 OCP 저장소로 이동:
 - `gmodrasa7-rgb/rgbm-lab-improvements/archive/recovery_sources/`
 
-현재 OCP 정본:
+현재 OCP 정본은 **이 저장소가 아니라 외부 저장소 `gmodrasa7-rgb/rgbm-lab-improvements`** 에 있다.
+
+외부 OCP 저장소 기준:
 - `OCP_v0_14_KO.md` / `OCP_v0_14_EN.md`
 - `specs/ORGANIC_BODY_COMPLETE_REQUIREMENTS_v0_1_KO.md` / `_EN.md`
 - `state/ORGANIC_BODY_REQUIREMENTS_GRAPH_v0_1.json`
+
+위 세 경로를 이 `rgbm-lab` 내부 로컬 경로로 해석하지 않는다.
 
 ## 구 경로 호환성
 
