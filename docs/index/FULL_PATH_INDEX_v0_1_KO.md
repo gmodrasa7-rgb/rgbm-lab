@@ -1646,14 +1646,17 @@
 
 ## POST-SNAPSHOT ADDITIONS
 
-source snapshot 이후 구조화·감사·색인 작업으로 추가된 경로다. 기준 current HEAD: e7bc768c215aa41327218289ef6d714668a318a7
+source snapshot 이후 구조화·감사·정리 작업으로 추가된 경로다. 기준 current HEAD: b7dc6feb858c55357cfecec12977a5b44d3543fc
 
 - `audits/REPOSITORY_CLOSED_WORLD_CROSSCHECK_2026-09-30_KO.md`
 - `docs/index/DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md`
 - `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
 - `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md`
+- `research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md`
+- `research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md`
+- `research/archive/superseded/INDEX_KO.md`
 - `state/ARTIFACT_INVENTORY_v0_4.json`
 - `state/DE_SPAGHETTI_QUEUE_v0_1.json`
 - `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 
-추가 경로 수: 7. 이 섹션 갱신은 기존 경로의 내용만 수정하며 새 path를 만들지 않는다.
+추가 경로 수: 10. 이 섹션 갱신은 기존 경로 내용만 수정하며 새 path를 만들지 않는다.
