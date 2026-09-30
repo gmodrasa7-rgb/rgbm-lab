@@ -2,7 +2,7 @@
 
 2026-09-29
 
-머릿말 → 이론 → 실험 → 반례·공백 순서로 읽는다. 기존 상세 목차와 역사 기록은 보존한다. 이 표는 검토한 대표 진입점의 연결이며 전체 1,294개 파일의 의미 검수가 끝났다는 뜻이 아니다.
+머릿말 → 이론 → 실험 → 반례·공백 순서로 읽는다. 기존 상세 목차와 역사 기록은 보존한다. 이 표는 검토한 대표 진입점의 연결이며 현재 live 저장소 전체의 의미 검수가 끝났다는 뜻이 아니다.
 
 | 질문 | 이론·실험 | 현재 증거 범위 | 강한 반례·다음 검증 |
 |---|---|---|---|
@@ -13,6 +13,6 @@
 | 5. 실행능력만큼 오류수정 능력도 발전하는가? | [이론](theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md) · [실험](experiments/036_open_world_absence_false/README_KO.md) | E036 v2에 17개 합성 사례·5개 기준정책 실행 기록이 있음. 이번 정리에서 새 모델 평가는 수행하지 않음. | 완전성 인증이 정확하다는 가정이 취약하다. 인증 오류·평가자 포획을 주입하고 인식 판정과 비가역 행동 허가를 분리해 검증한다. |
 | 6. 입장 반전 뒤에도 같은 규칙을 선택하는가? | [이론](theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md) · [실험](experiments/025_practical_exit_evaluator_capture/README.md) | 평가자 포획과 실질적 이탈의 합성 식별 모형. E002의 분류 통과율은 자발적 선택 증거가 아님. | 독립 감사자도 공통 편향·기반시설 포획을 겪을 수 있다. 동일 증거의 역할교환과 상관오류·감사비용 대조를 함께 시험한다. |
 
-전수 구조 목록: [고정 스냅샷 v0.3](state/ARTIFACT_INVENTORY_v0_3.json). 경로·해시 검증은 의미의 타당성·현실 검증을 뜻하지 않는다.
+현재 물리경로 전수: [FULL_PATH_INDEX](docs/index/FULL_PATH_INDEX_v0_1_KO.md) · 역할별 전수: [REPOSITORY_ROLE_INDEX](docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md) · 기계 역할 정본: `state/REPOSITORY_CLASSIFICATION_v0_3.json`. 과거 `ARTIFACT_INVENTORY` 숫자는 snapshot provenance이며, 경로·해시 검증은 의미의 타당성·현실 검증을 뜻하지 않는다.
 
 [읽기 순서 / Reading order](MASTER_RESEARCH_TOC_v0_2_KO.md) · [머릿말 / Preamble](README_KO.md)
