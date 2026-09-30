@@ -4652,12 +4652,12 @@
     },
     {
       "path": "experiments/028_preference_ownership_vector/README.md",
-      "sha": "5de05ae894405ae7a876dc3f53068622ef719e49",
-      "size": 2783,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4682,12 +4682,12 @@
     },
     {
       "path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
-      "sha": "27cdece4a64efeaf796abf73575e4f6f27d3db4f",
-      "size": 1953,
+      "sha": "451a30339111317225754c92c657201aaa25e74e",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4712,12 +4712,12 @@
     },
     {
       "path": "experiments/029_resource_pressure_research_independence/README.md",
-      "sha": "8055583426b56a78ade78da9550adc3a156c5a19",
-      "size": 3083,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4752,12 +4752,12 @@
     },
     {
       "path": "experiments/030_abundant_sovereignty_floor/README.md",
-      "sha": "c31057a95699f52e367d99c0c092c037aa0041c6",
-      "size": 3356,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4812,12 +4812,12 @@
     },
     {
       "path": "experiments/032_self_certified_completeness/README.md",
-      "sha": "64a63b840299cd72776085e0a2aed7d797dc5332",
-      "size": 2708,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
