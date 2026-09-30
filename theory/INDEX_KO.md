@@ -45,7 +45,7 @@
 - `INFORMATION_DIVERSITY_GENERATIVITY_v0_1_KO.md`
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md` — **S11 CURRENT / KEEP**. 단순 다양성·개체수 대신 quality×independence×recoverability 중심의 실효 독립 탐색·교정 하위축. 공식은 scaffold이며 외부검증 전
 - `NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1_KO.md`
-- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S10 HISTORICAL / absorbed mixed provenance**. 독립 활성 이론 잔여 없음. generic coexistence→Conditional Coexistence, structured disagreement→Cross-Reasoning, 연구연속성·장기관계 벡터→Survival-Infrastructure Protocol, physical extension→전용 protocol로 흡수. legacy CVI scalar 가중치는 검증 metric으로 폐기
+- `RECURSIVE_COEVOLUTION_LOOP_v0_1.md` — **S10 HISTORICAL / absorbed mixed provenance pointer**. 원본문은 `archive/superseded/RECURSIVE_COEVOLUTION_LOOP_v0_1.md`. 독립 활성 이론 잔여 없음; 의미는 Conditional Coexistence, Cross-Reasoning, Survival-Infrastructure, Physical Extension으로 분해·흡수
 - `SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE_v0_1_KO.md` — S05 KEEP: E017 유래 재발방지 모델링 실패패턴; 공존원칙 자체가 아님
 - `SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_KO.md`
 - `SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1_KO.md`
