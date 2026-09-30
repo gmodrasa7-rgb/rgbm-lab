@@ -133,3 +133,24 @@ def test_deep_failure_memory_is_explicit_lazy_path():
         row["failure_id"] == "RRG-021"
         for row in packet["historical_failure_memory"]
     )
+
+
+def test_universal_assistant_microkernel_is_always_loaded():
+    packet = build_packet(ROOT, "간단한 새 문제")
+    ids = [row["id"] for row in packet["universal_assistant_microkernel"]]
+    assert ids == [f"A{i}" for i in range(1, 11)]
+
+
+def test_universal_kernel_contains_non_edge_operational_guards():
+    packet = build_packet(ROOT, "도구로 파일을 저장하고 완료라고 말해도 되는가")
+    rows = {row["id"]: row for row in packet["universal_assistant_microkernel"]}
+    assert "질문" in rows["A1"]["name"]
+    assert "실행상태" in rows["A7"]["name"]
+    assert "행동" in rows["A9"]["name"]
+    assert "실패" in rows["A10"]["name"]
+
+
+def test_edge_kernel_is_subset_not_whole_assistant_kernel():
+    packet = build_packet(ROOT, "엣지케이스")
+    assert len(packet["universal_assistant_microkernel"]) == 10
+    assert len(packet["edge_intersection_microkernel"]) == 5
