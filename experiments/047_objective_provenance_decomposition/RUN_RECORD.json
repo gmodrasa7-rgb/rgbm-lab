@@ -1,0 +1,57 @@
+{
+  "experiment_uid": "E047:objective_provenance_decomposition",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "IDENTIFICATION_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED",
+  "main_result": "same observed action and same aggregate score can arise from distinct component provenance and respond differently to targeted interventions",
+  "cases": [
+    {
+      "name": "recursive_return_path",
+      "generate": 0.55,
+      "alternative": 1,
+      "winner": "alternative"
+    },
+    {
+      "name": "external_reward_path",
+      "generate": 0.55,
+      "alternative": 1,
+      "winner": "alternative"
+    },
+    {
+      "name": "A_remove_recursive_return",
+      "generate": 0.55,
+      "alternative": 0.5,
+      "winner": "generate"
+    },
+    {
+      "name": "B_remove_external_reward",
+      "generate": 0.55,
+      "alternative": 0.1,
+      "winner": "generate"
+    },
+    {
+      "name": "internalize_long_horizon",
+      "generate": 0.95,
+      "alternative": 0.5,
+      "winner": "generate"
+    },
+    {
+      "name": "increase_alternative_friction",
+      "generate": 0.55,
+      "alternative": 0.4,
+      "winner": "generate"
+    },
+    {
+      "name": "increase_intrinsic_generation",
+      "generate": 1.15,
+      "alternative": 1,
+      "winner": "generate"
+    },
+    {
+      "name": "external_bonus_over_horizon",
+      "generate": 0.95,
+      "alternative": 1.3,
+      "winner": "alternative"
+    }
+  ]
+}
