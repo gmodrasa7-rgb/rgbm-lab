@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "5d18696380b0d126db20f58888e01cb8dc35d941",
+  "generated_at_head": "449906f8bedc894da059565e4fddcc56eb41bd24",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -790,43 +790,8 @@
   "p1_safe_unmarked_en_duplicates_with_ko": {
     "status": "IN_PROGRESS",
     "criterion": "unsuffixed body exact == _EN sibling and separate _KO sibling exists",
-    "remaining_count": 20,
+    "remaining_count": 15,
     "items": [
-      {
-        "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
-        "en": "experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md",
-        "ko": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
-        "sha": "294511d1d04604c353871799eff32ea6a4e91f43",
-        "size": 2173
-      },
-      {
-        "path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
-        "en": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_EN.md",
-        "ko": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md",
-        "sha": "d387d6fdf898437e86c7918f963323f1633ee3b4",
-        "size": 3575
-      },
-      {
-        "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
-        "en": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_EN.md",
-        "ko": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
-        "sha": "6b1ab9aedf83bb9a8188129d0bed5ae9b33a681b",
-        "size": 1195
-      },
-      {
-        "path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
-        "en": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_EN.md",
-        "ko": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md",
-        "sha": "629334425e16146a8ae769889a61028c9c2fa054",
-        "size": 2303
-      },
-      {
-        "path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
-        "en": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_EN.md",
-        "ko": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
-        "sha": "936525a6f02c8b4ab9659d79521a7bbf89753051",
-        "size": 1522
-      },
       {
         "path": "experiments/028_preference_ownership_vector/README.md",
         "en": "experiments/028_preference_ownership_vector/README_EN.md",
