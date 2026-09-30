@@ -75,7 +75,7 @@
 | Candidate-Set Closure | v0.2 | v0.1 compatibility pointer + archive body |
 | Dominance Successor | v0.3 | v0.1–v0.2 historical bodies |
 | ELC/GSC | v0.3 | v0.1–v0.2 historical bodies |
-| RECA | v0.2 | v0.1 historical body |
+| RECA | v0.2 | v0.1 compatibility pointer + archive body |
 | UFER/UCP | v0.3 | v0.1–v0.2 historical bodies |
 
 S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던 오류를 **v0.10으로 교정**했다. root에 남은 과거 본문에는 SUPERSEDED 경고를 넣었다.
@@ -87,6 +87,7 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 이름에 `RECOVERED`가 있거나 최신 버전에 대체된 파일은 아이디어/provenance 원천이다.
 
 대표:
+- `archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md` — v0.2로 대체된 RECA v0.1 원본문. 루트 v0.1은 compatibility pointer로 유지
 - `archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md` — v0.2로 대체된 v0.1 원본문. 루트 v0.1은 compatibility pointer로 유지
 - `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **S09C1: MOVED / compatibility pointer** → `../docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`가 현재 KEEP_AS_METHOD 본문
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md` — **S11 recovered compatibility pointer**. 현재 활성 본문은 `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md`; 복구 원본문은 `archive/recovered/`에 보존
