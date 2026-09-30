@@ -5,6 +5,17 @@
 
 `research/`는 theory를 실제 연구 프로그램·스트레스 테스트·확장 연구로 연결하는 계층이다.
 
+## 하위 색인 지도
+
+- `atomic/INDEX_KO.md` — 원자화 반례·메커니즘 계보
+- `checkpoints/INDEX_KO.md` — 연구 진행 checkpoint/provenance
+- `private/INDEX_KO.md` — 비공개·비정본 장기 가설/측정 연구
+- `relationship_state/INDEX_KO.md` — 관계특정 기능상태 식별 연구
+- `total_icm_capacity/INDEX_KO.md` — 총 ICM 용량·자원양성 전환
+- `archive/superseded/INDEX_KO.md` — research superseded 원본문
+
+이 하위 INDEX들은 `research/INDEX_KO.md`의 세부 구조다. 전수 파일목록은 별도의 전체 path/role index를 사용한다.
+
 ## R-A — ICM 스트레스 연구
 
 - `ICM_STRESS_TEST_FRAMEWORK_v0_1_KO.md`
@@ -23,8 +34,8 @@
 - `total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md` / `_EN.md`
 
 현재 v0.1만 존재하는 별도 연구:
-- `RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md` / `_EN.md`
-- `UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md` / `_EN.md`
+- `total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md` / `_EN.md`
+- `total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md` / `_EN.md`
 
 구 v0.1 본문 중 v0.2에 대체된 family는 `total_icm_capacity/archive/`에 보존하고 옛 경로는 포인터로 유지한다.
 
