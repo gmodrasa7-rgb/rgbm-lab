@@ -291,6 +291,39 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                 )
             )
 
+        full_path_index = root / "docs" / "index" / "FULL_PATH_INDEX_v0_1_KO.md"
+        if full_path_index.is_file():
+            full_path_text = full_path_index.read_text(encoding="utf-8")
+            listed_list = re.findall(
+                r"^- \`([^\`]+)\`$",
+                full_path_text,
+                flags=re.MULTILINE,
+            )
+            listed_paths = set(listed_list)
+
+            if len(listed_list) != len(listed_paths):
+                issues.append(
+                    StructureIssue(
+                        "DUPLICATE_FULL_PATH_INDEX_PATH",
+                        "full path index contains duplicate path entries",
+                    )
+                )
+
+            for rel in sorted(actual_paths - listed_paths):
+                issues.append(
+                    StructureIssue(
+                        "MISSING_FULL_PATH_INDEX_PATH",
+                        f"repository file missing from full path index: {rel}",
+                    )
+                )
+            for rel in sorted(listed_paths - actual_paths):
+                issues.append(
+                    StructureIssue(
+                        "STALE_FULL_PATH_INDEX_PATH",
+                        f"full path index points to missing repository file: {rel}",
+                    )
+                )
+
     # Korean is the live canonical language. Unsuffixed files may remain for
     # compatibility, but must not silently become a second English body.
     if classification_path.is_file():
