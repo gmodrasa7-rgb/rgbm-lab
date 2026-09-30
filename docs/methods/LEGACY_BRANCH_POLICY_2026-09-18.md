@@ -1,25 +1,9 @@
-# Legacy Branch Policy — 2026-09-18
+# Legacy Branch Policy — compatibility pointer
 
-Status: active governance rule
+이 무접미사 경로는 기존 inbound link 호환을 위해 유지한다.
 
-Historical non-research operational branches are provenance only and are not active sources of truth.
+- 현재 한국어 정본: `LEGACY_BRANCH_POLICY_2026-09-18_KO.md`
+- 영어 reference/history: `LEGACY_BRANCH_POLICY_2026-09-18_EN.md`
 
-## Pre-split archive
-
-`archive/pre-domain-split-2026-09-18` exists for provenance and recovery only.
-
-## Rule for agents and humans
-
-Do not:
-- resume operational work on a legacy non-research branch;
-- merge a non-research legacy branch into `main`;
-- treat a newer commit on a legacy branch as canonical merely because its timestamp is newer.
-
-If historical material becomes research-relevant:
-1. identify the exact commit;
-2. extract only the research-appropriate abstraction;
-3. keep private operational material in its dedicated private source;
-4. preserve a research-safe provenance pointer when needed;
-5. do not silently rewrite scientific history.
-
-Branch deletion is not required for correctness; explicit non-canonical status plus full-tree CI boundary enforcement is the active safeguard.
+과거 이 경로의 전체 본문은 Git history와 영어 reference 파일에 보존된다.
+새 연구·검수·인용은 한국어 정본 경로를 우선한다.
