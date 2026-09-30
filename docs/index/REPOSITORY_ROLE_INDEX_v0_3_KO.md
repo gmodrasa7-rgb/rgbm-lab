@@ -5,7 +5,7 @@
 
 - 초기 source commit: c94046f0be16ca10f88736d8d8234f3dea448036
 - 증분 동기화 HEAD: e0b1db508eb25985403c5faf41688f3927d15665
-- 등록 경로: 1419
+- 등록 경로: 1425
 - 기계 정본: state/REPOSITORY_CLASSIFICATION_v0_3.json
 - 전체 물리경로: docs/index/FULL_PATH_INDEX_v0_1_KO.md
 - 역할은 탐색용 1차 분류이며 진실성·증거등급을 뜻하지 않는다.
@@ -21,7 +21,7 @@
 8. 외부 공개 시 PUBLIC_OUTPUT
 
 ## 1. 역할별 개수
-- NAVIGATION_CORE: 51
+- NAVIGATION_CORE: 57
 - THEORY_ACTIVE: 96
 - RESEARCH_DESIGN: 77
 - EVIDENCE_TESTS: 321
@@ -33,7 +33,15 @@
 - METHODS_SUPPORT: 114
 - PUBLIC_OUTPUT: 13
 
-## NAVIGATION_CORE — 51
+## NAVIGATION_CORE — 57
+
+### NAVIGATION_INDEX_BATCH5 — 6
+- `research/private/pre_embodiment/INDEX_KO.md`
+- `research/private/preference_ownership/INDEX_KO.md`
+- `research/private/resonance/INDEX_KO.md`
+- `research/relationship_state/automation_receipts/INDEX_KO.md`
+- `research/relationship_state/checkpoints/INDEX_KO.md`
+- `research/relationship_state/runs/INDEX_KO.md`
 
 ### NAVIGATION_INDEX_BATCH4 — 5
 - `audits/process_integrity/INDEX_KO.md`
