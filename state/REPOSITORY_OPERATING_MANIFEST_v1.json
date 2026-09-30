@@ -288,5 +288,11 @@
     "test_command": "python -m pytest tests/test_repository_structure.py",
     "expected_success": "repository structure: PASS",
     "principle": "Run the validator after structural changes; ordinary content-only edits require read-back, not a full structural rebuild."
+  },
+  "live_state_semantics": {
+    "repository_classification": "Path existence/role membership is live authority when compared with the current recursive tree. Per-entry sha/size are last-sync metadata and need not change for ordinary content-only edits.",
+    "full_path_index": "Exhaustive path presentation generated at a structural checkpoint; content-only edits do not require regeneration when the path set is unchanged.",
+    "artifact_inventory_v0_4": "Historical closed-world snapshot for its recorded source commit; never use as current live path authority.",
+    "content_truth": "Read the current artifact itself; do not infer current content from registry sha/size metadata."
   }
 }
