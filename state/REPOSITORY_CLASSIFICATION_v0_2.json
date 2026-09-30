@@ -12019,9 +12019,10 @@
       "size": 963,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
@@ -12029,9 +12030,10 @@
       "size": 2131,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_EN.md",
@@ -12249,9 +12251,10 @@
       "size": 10250,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
@@ -12259,9 +12262,10 @@
       "size": 14220,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
@@ -12269,9 +12273,10 @@
       "size": 15499,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
@@ -12279,9 +12284,10 @@
       "size": 21649,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_3_EN.md",
@@ -12419,9 +12425,10 @@
       "size": 2016,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
@@ -12429,9 +12436,10 @@
       "size": 9311,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
@@ -12439,9 +12447,10 @@
       "size": 1059,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
@@ -12449,9 +12458,10 @@
       "size": 3170,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_EN.md",
@@ -13179,9 +13189,10 @@
       "size": 1662,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
@@ -13189,9 +13200,10 @@
       "size": 9410,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_EN.md",
@@ -13429,9 +13441,10 @@
       "size": 1921,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
@@ -13439,9 +13452,10 @@
       "size": 3231,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
@@ -13449,9 +13463,10 @@
       "size": 3586,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "en"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
@@ -13459,9 +13474,10 @@
       "size": 12265,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
-      "language_role": "ko"
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko",
+      "post_snapshot_mutation": "root historical body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_EN.md",
@@ -13603,6 +13619,28 @@
         "docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md"
       ],
       "reason": "v0.2 registry and guide were created after the source snapshot and were omitted from their first generated entry list"
+    },
+    {
+      "id": "POINTER_ROLE_SYNC_2026_09_30",
+      "affected_paths": [
+        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
+        "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+        "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+        "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md"
+      ],
+      "reason": "physical cleanup converted historical root bodies to compatibility pointers; old lifecycle census labels were stale"
     }
   ]
 }
