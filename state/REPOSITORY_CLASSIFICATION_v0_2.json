@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 52,
-    "total_confirmed_paths": 1346,
+    "confirmed_post_snapshot_additions": 58,
+    "total_confirmed_paths": 1352,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 248,
+    "PROVENANCE_ARCHIVE": 256,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 29,
     "METHODS_SUPPORT": 113,
@@ -52,7 +52,7 @@
     "PUBLIC_OUTPUT": 13,
     "RESEARCH_DESIGN": 77,
     "STATE_REGISTRY": 65,
-    "THEORY_ACTIVE": 94
+    "THEORY_ACTIVE": 92
   },
   "rules": [
     "primary_class는 파일의 주 역할 하나만 지정한다. 다중 개념 소속은 facet/relation graph에서 처리한다.",
@@ -11864,6 +11864,66 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+      "sha": "36631993db53a99fa2678423e635b5a79e2dfa38",
+      "size": 16397,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+      "sha": "9befb7b6e418f4e5f0f35e363bdbaadf5211c024",
+      "size": 9039,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+      "sha": "33b7d9b477853aab2c8980e83e2036743550d334",
+      "size": 20192,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+      "sha": "cc2578c0b4621936a108ed634d4aff972caf72c0",
+      "size": 10885,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+      "sha": "deeeeeb4210440e19a0233d103dce98e7c3aafd3",
+      "size": 23695,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+      "sha": "80910356d29d49470d6b2aa9a04baf39ba7f4776",
+      "size": 12420,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/INDEX_EN.md",
       "sha": "46750edc2dcd52c1582147b0e4d8879adc55e59b",
       "size": 509,
@@ -12599,8 +12659,8 @@
       "size": 16511,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "en"
     },
     {
@@ -12609,8 +12669,8 @@
       "size": 18560,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "ko"
     },
     {
@@ -12619,8 +12679,8 @@
       "size": 20326,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "en"
     },
     {
@@ -12629,8 +12689,8 @@
       "size": 22442,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "VISIBLE_HISTORICAL_ROOT_BODY",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "ko"
     },
     {
@@ -12638,9 +12698,9 @@
       "sha": "deeeeeb4210440e19a0233d103dce98e7c3aafd3",
       "size": 23855,
       "snapshot_relation": "fixed_1294_snapshot",
-      "primary_class": "THEORY_ACTIVE",
-      "secondary_role": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
-      "classification_basis": "existing_theory_census",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "en"
     },
     {
@@ -12648,9 +12708,9 @@
       "sha": "80910356d29d49470d6b2aa9a04baf39ba7f4776",
       "size": 25942,
       "snapshot_relation": "fixed_1294_snapshot",
-      "primary_class": "THEORY_ACTIVE",
-      "secondary_role": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
-      "classification_basis": "existing_theory_census",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
       "language_role": "ko"
     },
     {
@@ -13531,7 +13591,8 @@
       "recursive_extractive_capacity_v0_1_archive_pointer_conversion",
       "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion",
       "dominance_successor_v0_1_v0_2_archive_pointer_conversion",
-      "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion"
+      "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion",
+      "final_purpose_v0_7_v0_9_archive_pointer_conversion"
     ]
   },
   "bookkeeping_corrections": [
