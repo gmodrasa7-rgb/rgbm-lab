@@ -53,3 +53,6 @@
 - `E046:surplus_objective_amplification` — 동일 잉여에서 목적값 지형에 따라 포획·생성·협력이 모두 가능함을 보이는 최소 합성반례. 잉여량과 방향을 분리한다.
 
 - `E047:objective_provenance_decomposition` — 관측결과와 원인구성을 분리하는 합성 식별 실험.
+- `E048:objective_topology_path_dependence` — 작은 초기차이가 positive feedback 아래 서로 다른 장기 basin으로 확대될 수 있는지 검사.
+- `E049:intervention_timing_hysteresis` — 동일 개입의 효과가 누적상태·시점·지속기간에 따라 달라지는지 검사.
+- `E050:recursive_return_decompounding` — 현재 보상조정과 재귀수익고리 약화가 동등한지 비교.
