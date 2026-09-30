@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1401,
+    "total_registered_paths": 1405,
     "tree_truncated": false,
-    "current_head_after_incremental": "e0b1db508eb25985403c5faf41688f3927d15665",
-    "current_head_blobs": 1401,
+    "current_head_after_incremental": "9e187d2e539ba12d7bfbd8a2c98cff8d7086f71d",
+    "current_head_blobs": 1405,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 33,
+    "NAVIGATION_CORE": 37,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -258,6 +258,16 @@
       "primary_class": "REVIEW_AUDIT",
       "secondary_role": "AUDIT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "audits/INDEX_KO.md",
+      "sha": "1d46e50fced6566f2d4839753bfdedf7f4dd5840",
+      "size": 2540,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -1778,6 +1788,16 @@
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
       "classification_basis": "v0_3_path_rule_plus_manual_review",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/INDEX_KO.md",
+      "sha": "046005471e5cb9eaf201f0990ddae4ebfc40e312",
+      "size": 1198,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -10361,6 +10381,16 @@
       "language_role": "ko"
     },
     {
+      "path": "reviews/INDEX_KO.md",
+      "sha": "6a45214af51c6af238e9105e8fa48dd6de9dd559",
+      "size": 1085,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_EN.md",
       "sha": "d5e283d742cf69d7eefd6ec8e44667a62db35e8e",
       "size": 1350,
@@ -10949,6 +10979,16 @@
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "state/INDEX_KO.md",
+      "sha": "62db78b4029000f36073bc273efd08f365c7aeab",
+      "size": 2986,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "state/LATENT_CONCEPT_CANDIDATE_REGISTRY_v0_1.json",
