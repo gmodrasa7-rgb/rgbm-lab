@@ -118,6 +118,37 @@ E044 IVS-0R과 연결하되, 현재 대화의 모델은 가설을 이미 보았�
 5. 결과가 나오기 전 KILL threshold 고정.
 6. 그 뒤에만 E048–E050 현실상태를 UPDATE.
 
+## 8.1 Phase 1 사전분석 고정 — G/H 축만 먼저 검사
+
+E051 전체를 한 번에 검증하지 않는다. 1단계는 **생성축(G/H)의 history dependence가 정적 보상모형에 비해 실제 추가정보를 주는가**만 검사한다.
+
+### 분석단위
+- 미국 상장기업 × 회계연도 패널.
+- 기업 식별은 SEC CIK를 기본키로 하고 특허 assignee entity-resolution은 별도 매핑표로 고정한다.
+- 매핑 실패·다대일·인수합병 변경은 사후 임의수정하지 않고 별도 상태로 기록한다.
+
+### 결과를 보기 전에 고정할 최소 변수
+- `G_t`: R&D 지출/매출 또는 R&D 지출/자산. 둘을 병렬 보고하고 하나로 합치지 않는다.
+- `H_t`: 과거 특허 stock의 감쇠합. 단순 건수와 품질가중 stock을 병렬 유지한다.
+- `Y_(t+1)`: 다음 기간 특허 생성 output. 단순 건수 외에 최소 1개 품질/신규성 지표를 병렬 사용한다.
+- capacity controls: 매출·자산·현금·부채 및 산업·연도 효과.
+- negative control: 미래 생성성과 직접 연결될 이유가 약한 사전고정 outcome 1개.
+
+### 1차 판별모형
+- static: 현재 `G_t` + capacity controls.
+- dynamic: static + `H_t`.
+- 비교는 동일 train/test split 또는 rolling-origin에서 out-of-sample 성능으로 한다.
+- dynamic 우위가 in-sample 적합도에서만 나타나면 양의 증거로 승격하지 않는다.
+
+### Phase 1 KILL/MODIFY
+다음이면 H1의 넓은 해석을 약화한다.
+1. 여러 합리적 H 정의에서 dynamic이 static보다 out-of-sample 개선을 보이지 않음.
+2. 효과가 특정 산업/특정 대기업 몇 곳에만 의존.
+3. entity-resolution 또는 patent propensity 통제에 민감해 부호·크기가 불안정.
+4. lagged stock 효과가 단순 자기상관·규모효과를 제거하면 사라짐.
+
+Phase 1 양성도 **G/H 측의 history dependence 후보**까지만 지지한다. A/K, 포획, hysteresis, decompounding의 현실증거로 승격하지 않는다.
+
 ## 9. 공개자료 후보
 
 - `PUBLIC_DATA_CANDIDATES_KO.md`
