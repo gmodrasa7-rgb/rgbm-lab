@@ -1644,3 +1644,12 @@
 - `tools/run_intersection.py`
 - `tools/validate_repository_structure.py`
 
+## POST-SNAPSHOT ADDITIONS
+
+source snapshot 이후 색인·감사 산출물로 추가된 경로다. 기준 current HEAD: de0abca940b2294b7ecbfebadea85241a48b610b
+
+- `audits/REPOSITORY_CLOSED_WORLD_CROSSCHECK_2026-09-30_KO.md`
+- `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
+- `state/ARTIFACT_INVENTORY_v0_4.json`
+
+추가 경로 수: 3. 이 섹션 반영 뒤 path set에는 새 경로가 더 생기지 않고 이 파일 자체만 수정된다.
