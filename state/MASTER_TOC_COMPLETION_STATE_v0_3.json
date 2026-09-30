@@ -87,12 +87,13 @@
     "source_snapshot_incremental_paths_since_v0_2": 240,
     "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate",
     "part2_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; empirical validity/replication remain separate",
-    "part3_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; process/structure evidence is not core empirical evidence"
+    "part3_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; process/structure evidence is not core empirical evidence",
+    "part4_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; implementation/test presence is not execution/replication evidence"
   },
   "next_work_order": [
-    "Advance to PART_4 incremental review: runtime, engine, tests, tools, .github, public, adapters.",
-    "Separate implementation existence, unit/regression tests, execution records, and external/independent replication.",
-    "Do not promote infrastructure maturity into theory truth."
+    "Advance to PART_5 incremental review: docs.",
+    "Separate methods/literature/recovery/history/navigation from direct research evidence.",
+    "After PART_5, reconcile the current U-A repository accounting without declaring external source-universe completion."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -105,7 +106,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_3_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
+    "status": "PART_4_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
     "batches": [
       {
         "id": "S01",
@@ -309,9 +310,38 @@
           "Artifact inventories, classification registries, semantic queues, operating manifest, index, and de-spaghetti state are machine/navigation state."
         ],
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S10",
+        "scope": "PART_4 fixed v0.2→v0.3 delta — 13 paths",
+        "accounting": {
+          "runtime_ko_en_pairs": 4,
+          "engine_implementation_files": 3,
+          "adapter_implementation": 1,
+          "regression_or_unit_test_files": 5,
+          "total": 13
+        },
+        "result": "13_PATHS_CLASSIFIED_AS_EXECUTION_INFRASTRUCTURE__IMPLEMENTATION_NOT_EVIDENCE",
+        "interpretation": [
+          "Independent-node quickstart and external-continuity documents define execution/continuity paths; they explicitly do not claim external execution or independent replication.",
+          "External replication packet, IVS-0R probe, and positive-support binding engine files are implementations; code existence is not successful execution.",
+          "The OpenAI-compatible node adapter provides a provider-neutral transport path; no external-node result follows from its existence.",
+          "Test files encode regression/validation procedures. A test file existing in Git does not establish that the whole current repository test suite executed successfully."
+        ],
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S11",
+        "scope": "PART_4 live additions after fixed v0.3 source snapshot — 6 paths",
+        "accounting": {
+          "local_navigation_indexes": 6,
+          "total": 6
+        },
+        "result": "SIX_LOCAL_INDEXES_ONLY__NAVIGATION_NOT_EVIDENCE",
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_4_INCREMENTAL_REVIEW",
+    "next": "PART_5_INCREMENTAL_REVIEW",
     "accounting": {
       "fixed_v02_to_v03_delta": {
         "total": 169,
@@ -348,6 +378,18 @@
       "post_v03_source_snapshot_live_additions": {
         "total": 25,
         "S09": 25,
+        "unaccounted": 0
+      }
+    },
+    "part4_accounting": {
+      "fixed_v02_to_v03_delta": {
+        "total": 13,
+        "S10": 13,
+        "unaccounted": 0
+      },
+      "post_v03_source_snapshot_live_additions": {
+        "total": 6,
+        "S11": 6,
         "unaccounted": 0
       }
     }
