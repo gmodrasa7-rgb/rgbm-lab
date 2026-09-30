@@ -75,3 +75,13 @@ private artifact를 본연구 current canon으로 승격하려면:
 
 기계판독:
 - `../../state/PRIVATE_RESEARCH_REGISTRY_v0_1.json`
+
+## 완전성 경계
+
+이 INDEX는 **현재 정본·중요 흐름을 위한 큐레이션 색인**이며 디렉터리의 모든 파일을 나열하는 전수 목록이 아니다.
+
+- 전체 물리경로 전수 목록: `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
+- 전체 역할별 전수 색인: `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md`
+- 기계판독 역할 레지스트리: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
+
+따라서 이 INDEX에 파일명이 없다는 사실만으로 누락·삭제·비존재로 판정하지 않는다.
