@@ -54,6 +54,8 @@ def make(payload: Mapping[str, Any], seed: int):
     key_rows: list[dict[str, Any]] = []
 
     for case in payload["cases"]:
+        if case.get("runnable_in_seed_manifest", True) is False:
+            continue
         case_id = str(case["id"])
         semantics = [str(x) for x in case["semantics"]]
         texts = case.get("option_texts_ko")
