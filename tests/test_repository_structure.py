@@ -317,3 +317,21 @@ def test_validator_detects_non_main_canonical_branch(tmp_path):
     assert "INVALID_CANONICAL_BRANCH_AUTHORITY" in codes(
         validate_repository_structure(repo)
     )
+
+def test_validator_detects_unmapped_local_index(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    new_dir = repo / "research" / "new_subarea"
+    new_dir.mkdir(parents=True)
+    (new_dir / "INDEX_KO.md").write_text("# new index\n", encoding="utf-8")
+    classification = repo / "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+    data = json.loads(classification.read_text(encoding="utf-8"))
+    data["entries"].append({
+        "path": "research/new_subarea/INDEX_KO.md",
+        "primary_class": "NAVIGATION_CORE",
+        "secondary_role": "SUBINDEX",
+    })
+    classification.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "UNMAPPED_LOCAL_INDEX" in codes(
+        validate_repository_structure(repo)
+    )
