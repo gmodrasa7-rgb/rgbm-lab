@@ -64,7 +64,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Required attack:** enumerate tied best-response sets within an explicit tolerance and classify a state as robust only if the relevant voluntary property holds across the full tie set, or report selection dependence.
 
-**Status:** open.
+**Status:** **OPEN / PARTIALLY TESTED.** 2026-10-01에 horizon=1 전체 exact tie-set 열거 모드를 추가했다. 기존 72조건은 1기간에서 모두 단일 outcome이었고, exit_cost=0 양성대조군은 A/B 선행 모두 협력과 안전한 분리 두 exact outcome을 유지했다. 따라서 경계 selection dependence는 확인됐지만, horizon=3 전체 tie-set·다기간 equilibrium-selection 강건성은 아직 열려 있다.
 
 ---
 
