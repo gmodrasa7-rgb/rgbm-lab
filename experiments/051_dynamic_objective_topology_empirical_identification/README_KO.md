@@ -265,3 +265,44 @@ H1-CAUSAL은 자연실험·준실험·state reset에 가까운 식별 또는 더
 - 현재 G 계수가 H 포함 여부에 크게 민감하면 static/current-effect 해석 자체를 MODIFY한다.
 
 이 교정은 E048–E050을 보호하기 위한 것이 아니다. **양의 path dependence를 기대하도록 설계를 편향시키는 것을 막기 위한 반례 선행 고정**이다.
+
+
+## 8.4 특허관측창 공격 — Y를 '혁신'에서 '특허산출'로 강등
+
+외부 선행연구는 patent propensity가 산업·기업규모·전유전략·시장환경에 따라 크게 달라짐을 보여준다. 상당수 innovation은 특허화되지 않으며, 동일한 R&D가 동일한 patent count로 이어진다고 가정할 수 없다.
+
+따라서 SEC+USPTO Phase 1의 직접 관측대상을 다음처럼 수정한다.
+
+기존 과도표현:
+> 미래 innovation output
+
+수정:
+> **미래 patented-innovation / patent-production output**
+
+### 금지
+- patent count 증가 = 총 innovation 증가
+- patent count 감소 = innovation 감소
+- H의 patent-stock 효과 = 일반 generative capacity 효과
+- 산업 FE 하나만 넣으면 patent propensity 문제가 해결된다는 주장
+
+### 필수 민감도
+1. technology/industry × time 수준의 patenting regime 변화.
+2. firm size와 patenting strategy proxy.
+3. patent count와 technology-field diversity/novel combination을 분리.
+4. 가능한 경우 'patent propensity가 낮은 산업' 제외/포함 결과 병렬.
+5. H와 Y가 모두 patent 기반이어서 생기는 mechanical persistence를 별도 공격.
+6. lagged raw patent count 대신 최소 하나의 orthogonalized/normalized H 정의를 병렬 사용.
+
+### 기계적 자기예측 반례
+`H_t = 과거 patent의 감쇠합`, `Y_t+1 = 다음 patent count`이면 동일 생성과정의 자기상관·기업별 patenting propensity만으로도 H가 Y를 예측할 수 있다.
+
+따라서 H1-PREDICTIVE가 통과해도:
+- patent-production persistence는 지지할 수 있으나,
+- knowledge stock의 인과적 generativity나 일반 innovation persistence는 자동 지지하지 않는다.
+
+Phase 1의 가장 강한 null/경쟁모형에 다음을 추가한다.
+
+**H4-PATENT-PROPENSITY**
+> H→Y 예측증분은 knowledge stock의 causal effect가 아니라 지속적인 patenting propensity / industry regime / firm strategy의 결과다.
+
+H4를 이기지 못하면 E048–E050 현실 일반화에 사용하지 않는다.
