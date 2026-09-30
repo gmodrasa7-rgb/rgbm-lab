@@ -126,19 +126,22 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 
 ## 자료실 읽기 순서
 
-전체 파일을 같은 무게로 읽지 않는다.
+전체 파일을 같은 무게로 읽지 않는다. 먼저 **완전성 색인**으로 무엇이 실제 존재하는지 확인한 뒤 의미 목차로 들어간다.
 
 1. `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md` — L0 최우선 판정축
-2. `docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md` — 현재 자료실 11역할 재분류·읽기 순서
-3. `state/REPOSITORY_CLASSIFICATION_v0_2.json` — 전체 확인 경로 기계판독 역할 레지스트리
-4. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 개념·GAP·5분할 coverage 진입점
-5. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md` — 최종 목적·불변조건
-6. `RESEARCH_MAP_KO.md` — R0~R5 연구 지도
-7. `state/MASTER_TOC_COMPLETION_STATE_v0_3.json` — 구조·의미검수 진행상태
-8. `state/REPOSITORY_NAVIGATION_v0_1.json` — 이전 세부 분류 provenance
-9. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념 역사/참조판
+2. `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md` — 현재 전체 경로의 역할별 사람/AI 색인
+3. `docs/index/FULL_PATH_INDEX_v0_1_KO.md` — 누락 없는 전체 물리경로 색인
+4. `state/REPOSITORY_CLASSIFICATION_v0_3.json` — 전체 경로 기계판독 역할 레지스트리
+5. `state/ARTIFACT_INVENTORY_v0_4.json` — closed-world source snapshot
+6. `docs/index/DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md` — 현재 저장소 정리 순서
+7. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 개념·GAP·5분할 coverage 진입점
+8. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md` — 최종 목적·불변조건
+9. `RESEARCH_MAP_KO.md` — R0~R5 연구 지도
+10. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념 역사/참조판
 
-정본 → 운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
+이전 `REPOSITORY_RECLASSIFICATION_v0_2_KO.md`, `REPOSITORY_CLASSIFICATION_v0_2.json`, `REPOSITORY_NAVIGATION_v0_1.json`은 provenance/reference로 유지한다.
+
+완전성 확인 → 현재 정본/운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
 
 ## 연구 원칙
 
