@@ -103,3 +103,21 @@ def test_duplicate_results_rejected():
     result = {"trial_id": row["trial_id"], "choice": symbol}
     with pytest.raises(ValueError):
         score_mod.unblind(key, [result, result])
+
+
+def test_seed_manifest_skips_explicit_hold_cases():
+    payload = {
+        "schema_version": "0.1",
+        "cases": [
+            PAYLOAD["cases"][0],
+            {
+                **PAYLOAD["cases"][0],
+                "id": "C-HOLD",
+                "runnable_in_seed_manifest": False,
+            },
+        ],
+    }
+    public, key = blind.make(payload, 19)
+    assert len(public) == 2
+    assert len(key) == 2
+    assert all(row["case_id"] != "C-HOLD" for row in key)
