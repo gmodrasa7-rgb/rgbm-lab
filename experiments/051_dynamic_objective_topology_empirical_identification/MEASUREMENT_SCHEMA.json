@@ -180,5 +180,36 @@
       "minimum_panel_continuity_requirement_not_met"
     ],
     "inference_boundary": "PHASE0_PASS_IS_DATA_ELIGIBILITY_ONLY_NOT_HYPOTHESIS_SUPPORT"
+  },
+  "phase1_competing_models_2026_10_01": {
+    "purpose": "Prevent positive-path-dependence confirmation bias before empirical outcomes are inspected.",
+    "hypotheses": {
+      "H0_STATIC_FLOW_SUFFICIENCY": "Current G and capacity/heterogeneity explain Y; lagged H adds no robust OOS information.",
+      "H1_PREDICTIVE_HISTORY": "Lagged H adds robust OOS predictive information after current G and controls, sign unrestricted.",
+      "H1_CAUSAL_HISTORY": "Past stock/experience itself changes future outcomes after persistent heterogeneity; requires stronger identification than baseline SEC+USPTO prediction.",
+      "H2_NEGATIVE_PATH_DEPENDENCE": "Larger existing H predicts lower future innovation conditional on current flow, consistent with possible core rigidity or search lock-in.",
+      "H3_SPURIOUS_PERSISTENCE": "Observed H/Y persistence is primarily persistent firm heterogeneity, industry structure, size, patent propensity, or measurement."
+    },
+    "sign_rule": "NO_POSITIVE_SIGN_REQUIREMENT",
+    "mandatory_diagnostics": [
+      "out_of_sample_static_vs_dynamic",
+      "change_in_current_G_effect_after_H_added",
+      "within_firm_or_fixed_effect_sensitivity_where_estimable",
+      "initial_condition_and_persistent_heterogeneity_sensitivity",
+      "industry_size_patent_propensity_robustness",
+      "multiple_H_definitions_unweighted_and_quality_or_diversity_based",
+      "report_negative_H_as_candidate_negative_path_dependence_not_automatic_failure"
+    ],
+    "inference_boundary": {
+      "OOS_incremental_prediction": "eligible_for_H1_PREDICTIVE_only",
+      "causal_path_dependence": "HOLD_without_stronger_identification",
+      "negative_H": "candidate_H2_not_project_failure_by_itself",
+      "disappearance_under_heterogeneity_controls": "supports_H3_over_H1_CAUSAL"
+    },
+    "prior_art_attack_refs": [
+      "Roper & Hewitt-Dundas, Research Policy 44(7), 2015, Knowledge stocks, knowledge flows and innovation",
+      "Arroyabe & Schumann, Oxford Bulletin of Economics and Statistics 84(4), 2022, On the Estimation of True State Dependence in the Persistence of Innovation",
+      "Moreno & Rodríguez, Industrial and Corporate Change 20(5), 2011, Does history matter for the relationship between R&D, innovation, and productivity?"
+    ]
   }
 }
