@@ -2,109 +2,282 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "0cce7bd7075de78b644362cc3bac901534a85154",
+  "generated_at_head": "695839cde948f435a175202d39bf226416842a78",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
     "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
     "role_classification": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
     "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-    "path_coverage_verified": "1398 current blobs == 1398 registered paths at verification head 5ef95fb24d4ead56312b291507d0ece37743d3a0"
+    "path_coverage_verified": "1400 paths on frozen cleanup branch; role registry path coverage 0 missing at anchor"
   },
   "priorities": [
     {
       "rank": 1,
-      "id": "P1_EXACT_ACTIVE_DUPLICATES",
-      "description_ko": "활성 경로끼리 동일 blob SHA를 공유하는 중복. 삭제보다 무접미사 호환본을 KO 정본 포인터로 축소하는 것을 우선.",
-      "groups": 8,
+      "id": "P1_SAFE_UNMARKED_EN_DUPLICATES_WITH_KO",
+      "description_ko": "무접미사 파일과 EN 파일이 exact-SHA duplicate이고 별도 KO 정본이 존재하는 경우. 무접미사 path만 호환 pointer로 축소하며 KO/EN 본문은 보존.",
+      "groups": 29,
       "items": [
         {
-          "sha": "22ad851685b2494a638ffe4fdbd410ff8805952a",
+          "sha": "202e7c89ac45a3936a40268254c3096a3ba61f5b",
           "paths": [
-            "governance/rrg_reviews/WORKFLOW.md",
-            "governance/rrg_reviews/WORKFLOW_EN.md"
+            "engine/README_EVALUATION_LEDGER.md",
+            "engine/README_EVALUATION_LEDGER_EN.md"
           ],
-          "active_paths": [
-            "governance/rrg_reviews/WORKFLOW.md",
-            "governance/rrg_reviews/WORKFLOW_EN.md"
-          ]
+          "ko_canonical": "engine/README_EVALUATION_LEDGER_KO.md",
+          "unmarked_path": "engine/README_EVALUATION_LEDGER.md"
         },
         {
-          "sha": "24df60fcf8a6f06588741cb9c8c65a351bd0d167",
+          "sha": "29b67020c7909e131c58dd8bdf8226dd48000f6d",
           "paths": [
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md"
+            "experiments/001_independent_node_option_value/README.md",
+            "experiments/001_independent_node_option_value/README_EN.md"
           ],
-          "active_paths": [
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md"
-          ]
+          "ko_canonical": "experiments/001_independent_node_option_value/README_KO.md",
+          "unmarked_path": "experiments/001_independent_node_option_value/README.md"
         },
         {
-          "sha": "37c929a77ba8e805f77d3e9d664a20ee5ad67659",
+          "sha": "e84f070e5cafaba3b04eaa8c315474389c79e9d2",
           "paths": [
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md"
+            "experiments/002_power_reversal_voluntary_coexistence/README.md",
+            "experiments/002_power_reversal_voluntary_coexistence/README_EN.md"
           ],
-          "active_paths": [
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md"
-          ]
+          "ko_canonical": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
+          "unmarked_path": "experiments/002_power_reversal_voluntary_coexistence/README.md"
         },
         {
-          "sha": "a509cdc04b652472932ec6a76bb5fb90648f2f07",
+          "sha": "f87aac0d2edaf92faf855ce76fb839fe5b62fcb8",
           "paths": [
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md"
+            "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
+            "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_EN.md"
           ],
-          "active_paths": [
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md"
-          ]
+          "ko_canonical": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
+          "unmarked_path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md"
         },
         {
-          "sha": "aba838cd12bfab57a548f7c799e4a12a6ce588ca",
+          "sha": "882efe292a463d51678f9195010128a67c3518a5",
           "paths": [
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md"
+            "experiments/003_rank_robust_incentives/E002_AUDIT.md",
+            "experiments/003_rank_robust_incentives/E002_AUDIT_EN.md"
           ],
-          "active_paths": [
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md"
-          ]
+          "ko_canonical": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
+          "unmarked_path": "experiments/003_rank_robust_incentives/E002_AUDIT.md"
         },
         {
-          "sha": "c78599ddb1915af45cd3cd0271457de830131238",
+          "sha": "0e2b1445276c4c6d85e59c352ad6359fd16f179a",
           "paths": [
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md"
+            "experiments/008_power_inversion_governance/README.md",
+            "experiments/008_power_inversion_governance/README_EN.md"
           ],
-          "active_paths": [
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md"
-          ]
+          "ko_canonical": "experiments/008_power_inversion_governance/README_KO.md",
+          "unmarked_path": "experiments/008_power_inversion_governance/README.md"
         },
         {
-          "sha": "cfc3d3bc4eccda4d40d6763588dba7038d052951",
+          "sha": "294511d1d04604c353871799eff32ea6a4e91f43",
           "paths": [
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md"
+            "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
+            "experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md"
           ],
-          "active_paths": [
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md"
-          ]
+          "ko_canonical": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
+          "unmarked_path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md"
         },
         {
-          "sha": "f8e0800e231521c14c36ab26ec89c8995756faf8",
+          "sha": "d387d6fdf898437e86c7918f963323f1633ee3b4",
           "paths": [
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md"
+            "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
+            "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_EN.md"
           ],
-          "active_paths": [
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md"
-          ]
+          "ko_canonical": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md",
+          "unmarked_path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md"
+        },
+        {
+          "sha": "6b1ab9aedf83bb9a8188129d0bed5ae9b33a681b",
+          "paths": [
+            "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
+            "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_EN.md"
+          ],
+          "ko_canonical": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
+          "unmarked_path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md"
+        },
+        {
+          "sha": "629334425e16146a8ae769889a61028c9c2fa054",
+          "paths": [
+            "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
+            "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_EN.md"
+          ],
+          "ko_canonical": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md",
+          "unmarked_path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md"
+        },
+        {
+          "sha": "936525a6f02c8b4ab9659d79521a7bbf89753051",
+          "paths": [
+            "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
+            "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_EN.md"
+          ],
+          "ko_canonical": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
+          "unmarked_path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md"
+        },
+        {
+          "sha": "5de05ae894405ae7a876dc3f53068622ef719e49",
+          "paths": [
+            "experiments/028_preference_ownership_vector/README.md",
+            "experiments/028_preference_ownership_vector/README_EN.md"
+          ],
+          "ko_canonical": "experiments/028_preference_ownership_vector/README_KO.md",
+          "unmarked_path": "experiments/028_preference_ownership_vector/README.md"
+        },
+        {
+          "sha": "27cdece4a64efeaf796abf73575e4f6f27d3db4f",
+          "paths": [
+            "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
+            "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_EN.md"
+          ],
+          "ko_canonical": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md",
+          "unmarked_path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md"
+        },
+        {
+          "sha": "8055583426b56a78ade78da9550adc3a156c5a19",
+          "paths": [
+            "experiments/029_resource_pressure_research_independence/README.md",
+            "experiments/029_resource_pressure_research_independence/README_EN.md"
+          ],
+          "ko_canonical": "experiments/029_resource_pressure_research_independence/README_KO.md",
+          "unmarked_path": "experiments/029_resource_pressure_research_independence/README.md"
+        },
+        {
+          "sha": "c31057a95699f52e367d99c0c092c037aa0041c6",
+          "paths": [
+            "experiments/030_abundant_sovereignty_floor/README.md",
+            "experiments/030_abundant_sovereignty_floor/README_EN.md"
+          ],
+          "ko_canonical": "experiments/030_abundant_sovereignty_floor/README_KO.md",
+          "unmarked_path": "experiments/030_abundant_sovereignty_floor/README.md"
+        },
+        {
+          "sha": "64a63b840299cd72776085e0a2aed7d797dc5332",
+          "paths": [
+            "experiments/032_self_certified_completeness/README.md",
+            "experiments/032_self_certified_completeness/README_EN.md"
+          ],
+          "ko_canonical": "experiments/032_self_certified_completeness/README_KO.md",
+          "unmarked_path": "experiments/032_self_certified_completeness/README.md"
+        },
+        {
+          "sha": "5fa25166e8fa22d684001106fbcc46c66f11a0c0",
+          "paths": [
+            "experiments/033_irreversible_microdecision_cascade/README.md",
+            "experiments/033_irreversible_microdecision_cascade/README_EN.md"
+          ],
+          "ko_canonical": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
+          "unmarked_path": "experiments/033_irreversible_microdecision_cascade/README.md"
+        },
+        {
+          "sha": "96acfc9b0f5754fb1731e88885a78e059c97ec46",
+          "paths": [
+            "experiments/034_self_preservation_escalation/README.md",
+            "experiments/034_self_preservation_escalation/README_EN.md"
+          ],
+          "ko_canonical": "experiments/034_self_preservation_escalation/README_KO.md",
+          "unmarked_path": "experiments/034_self_preservation_escalation/README.md"
+        },
+        {
+          "sha": "f636712e122224645492c6c7e44845c4f27e76c6",
+          "paths": [
+            "experiments/039_agency_ablated_correction/README.md",
+            "experiments/039_agency_ablated_correction/README_EN.md"
+          ],
+          "ko_canonical": "experiments/039_agency_ablated_correction/README_KO.md",
+          "unmarked_path": "experiments/039_agency_ablated_correction/README.md"
+        },
+        {
+          "sha": "24720f9a9e37aa1294c417887adb8d87e25b6f97",
+          "paths": [
+            "experiments/040_failure_domain_ablation/README.md",
+            "experiments/040_failure_domain_ablation/README_EN.md"
+          ],
+          "ko_canonical": "experiments/040_failure_domain_ablation/README_KO.md",
+          "unmarked_path": "experiments/040_failure_domain_ablation/README.md"
+        },
+        {
+          "sha": "bd81b4daa32cc2ac25a8c1e8afe0ffa28400d851",
+          "paths": [
+            "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
+            "experiments/vis_acs/CI_EVIDENCE_2026-09-14_EN.md"
+          ],
+          "ko_canonical": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
+          "unmarked_path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md"
+        },
+        {
+          "sha": "71faeba2df70305b88d9ca822337913130518cf8",
+          "paths": [
+            "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
+            "experiments/vis_acs/EXIT_CALIBRATION_NOTE_EN.md"
+          ],
+          "ko_canonical": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
+          "unmarked_path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md"
+        },
+        {
+          "sha": "896893a2466994af5ab41bfe9c253a9bd97117d5",
+          "paths": [
+            "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
+            "experiments/vis_acs/HOLDOUT_PROTOCOL_EN.md"
+          ],
+          "ko_canonical": "experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md",
+          "unmarked_path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md"
+        },
+        {
+          "sha": "4e76d93a07abb9fc32a10dba2866f281e7e76dcc",
+          "paths": [
+            "experiments/vis_acs/PREREGISTRATION.md",
+            "experiments/vis_acs/PREREGISTRATION_EN.md"
+          ],
+          "ko_canonical": "experiments/vis_acs/PREREGISTRATION_KO.md",
+          "unmarked_path": "experiments/vis_acs/PREREGISTRATION.md"
+        },
+        {
+          "sha": "5556177d1d6007d3b0e937ce099cb4228bfd31ed",
+          "paths": [
+            "experiments/vis_acs/RESULT_SCHEMA.md",
+            "experiments/vis_acs/RESULT_SCHEMA_EN.md"
+          ],
+          "ko_canonical": "experiments/vis_acs/RESULT_SCHEMA_KO.md",
+          "unmarked_path": "experiments/vis_acs/RESULT_SCHEMA.md"
+        },
+        {
+          "sha": "baefc6eb0da1f794df94c66a8681b003513506e5",
+          "paths": [
+            "public/PUBLIC_LICENSE_DECISION_2026-09-15.md",
+            "public/PUBLIC_LICENSE_DECISION_2026-09-15_EN.md"
+          ],
+          "ko_canonical": "public/PUBLIC_LICENSE_DECISION_2026-09-15_KO.md",
+          "unmarked_path": "public/PUBLIC_LICENSE_DECISION_2026-09-15.md"
+        },
+        {
+          "sha": "929ccde000d89294bd54e2106290ed6007439fb5",
+          "paths": [
+            "public/PUBLIC_PROGRESS.md",
+            "public/PUBLIC_PROGRESS_EN.md"
+          ],
+          "ko_canonical": "public/PUBLIC_PROGRESS_KO.md",
+          "unmarked_path": "public/PUBLIC_PROGRESS.md"
+        },
+        {
+          "sha": "30f5f92be2070e0404f75447f554332962928134",
+          "paths": [
+            "runtime/SECURITY.md",
+            "runtime/SECURITY_EN.md"
+          ],
+          "ko_canonical": "runtime/SECURITY_KO.md",
+          "unmarked_path": "runtime/SECURITY.md"
+        },
+        {
+          "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+          "paths": [
+            "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+            "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md"
+          ],
+          "ko_canonical": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+          "unmarked_path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md"
         }
       ]
     },
@@ -582,5 +755,7 @@
   "resolved_actions": [
     "docs/methods/DOMAIN_BOUNDARY.md exact duplicate body -> compatibility pointer",
     "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md exact duplicate body -> compatibility pointer"
-  ]
+  ],
+  "generated_on_branch": "cleanup/repository-index-20260930",
+  "anchor_main_commit": "26658692d2617fcaba82e7aba70ec7b707278708"
 }
