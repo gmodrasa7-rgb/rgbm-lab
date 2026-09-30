@@ -19,6 +19,20 @@
 - 정리 완료 후에만 anchor..최신 main diff를 재검증해 병합한다.
 - 한 실행의 재귀 Contents API 순회와 대량 write를 금지한다.
 
+
+## 0.2 2026-09-30 목차 단계 완료 상태
+
+- 통합 의미목차: `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
+- 현재 closed-world 구조: **1,428 blobs / 94 directories**
+- 역할 레지스트리 path coverage: **1,428 / 1,428, missing 0, stale 0**
+- 비실험 폴더 중 로컬 `INDEX_KO.md` 없는 탐색 공백: **0**
+- 개별 실험 폴더 23개는 `experiments/INDEX_KO.md`와 개별 README/본문으로 탐색하므로 빈 INDEX를 강제 생성하지 않는다.
+- 최상위 통합목차 링크: **95 / broken 0**
+- `FULL_PATH_INDEX_v0_1_KO.md`와 `REPOSITORY_ROLE_INDEX_v0_3_KO.md`는 이제 과거 snapshot에 덧붙이는 방식이 아니라 현재 정리 브랜치 전체를 전수 재생성한다.
+- exposed provenance 14건 재감사 결과: private 의도보존 8, 의미 재분류 4, ELC v0.1 물리 archive+legacy pointer 2. 실제 미처리 후보 **0**.
+
+다음 단계: exact duplicate·호환경로를 semantic family 단위로 계속 축소하고, current root/theory/governance 깊이를 정리한다.
+
 ## 1. 현재 핵심 구조문제
 1. 활성 표면에 PROVENANCE_ARCHIVE 역할 경로 105개가 노출.
 2. 활성 경로끼리 exact-SHA duplicate 10그룹.
