@@ -301,3 +301,16 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
   - E047: observed action과 objective provenance 분리.
   - E048–E050: objective provenance와 reward topology 자체가 시간에 따라 변할 수 있는지 검증.
 - 상태: CORE DYNAMIC MECHANISM CANDIDATE / SYNTHETIC ONLY / EMPIRICAL GENERALIZATION HOLD.
+
+## 0.17 동적 목적지형 실증 식별
+
+- 프로토콜: `E051:dynamic_objective_topology_empirical_identification`
+- 경로: `experiments/051_dynamic_objective_topology_empirical_identification/`
+- 목적: E048–E050의 합성 동역학을 현실 일반화하지 않고, history dependence·intervention timing·recursive-link specificity를 실제 자료에서 죽이거나 살릴 수 있는 식별기준을 고정한다.
+- 핵심 비교:
+  - static current-reward model
+  - lagged H/K stock model
+  - intervention × accumulated-stock interaction
+  - state reset
+  - reward-only change vs recursive-link removal
+- 상태: DESIGNED / NOT EXECUTED / NO EMPIRICAL RESULT.
