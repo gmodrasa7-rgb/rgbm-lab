@@ -56,29 +56,38 @@ Repository CI는 나쁜 연구 claim이 canonical이 되는 것을 막을 수 �
    - 실패분기를 지운 뒤 반례가 없다고 세는 reasoning은 fail-closed HOLD.
 
 
-### Historical Failure Memory Compiler
+### Edge Intersection Microkernel + Lazy Failure Memory
 
-`engine/live_reasoning_packet.py`는 이제 과거 실패를 기억에 맡기지 않는다.
+매 live 추론마다 과거 실패파일 전체를 읽는 방식은 비용·지연·retrieval failure를 만든다. 그래서 61개 edge case / 33 family에서 공통구조를 U1–U5 다섯 원자로 압축해 `engine/live_reasoning_packet.py`에 상시 하드코딩했다.
 
-하드코딩된 동작:
-1. explicit failure/incident/counterexample surface를 스캔한다.
-2. failure id / source / status / 구조태그 / 검색본문으로 정규화한다.
-3. 현재 질의와 lexical + structural tag overlap으로 유사실패를 랭킹한다.
-4. matched reasoning family가 지정한 canonical regression case는 언어차이 때문에 랭킹에서 밀려도 강제포함한다.
-5. 직접 매칭이 없어도 과거 실패 하나를 질의 hash로 결정론적으로 재표면화한다.
-6. 새 정본 승격은 과거 실패조회 여부와 transfer note가 없으면 RRG에서 차단한다.
+Fast path는 파일검색 없이 항상 먼저 묻는다.
 
-이 계층의 목적은 `기억이 나면 참고`를 없애는 것이다.
+1. U1 — 같은 것으로 둔 두 것이 실제로 같은가?
+2. U2 — 빠진 것·모르는 것을 0/거짓/안전으로 만들었는가?
+3. U3 — 여러 개가 실제 다른 failure domain인가?
+4. U4 — 시간·순서·꼬리·전역에서도 결과가 버티는가?
+5. U5 — 최약자도 실제 거부·이탈·복구가 가능한가?
 
-`실패기록 존재 → 자동 추출 → 현재 문제와 구조비교 → 원인전이 → 재발검사`
+상세 Historical Failure Memory는 **lazy deep path**다. 다음에서만 강제한다.
+- U1–U5 중 하나가 fail/unclear;
+- 비가역 또는 고영향 행동;
+- canonical KEEP/MODIFY 승격;
+- 현재 family mapping으로 덮이지 않는 새 실패;
+- 같은 실패가 반복되는데 원인이 설명되지 않음.
 
-를 기본 경로로 만든다.
+deep path에서는 기존 explicit failure/incident/counterexample surface를 스캔하고, lexical+structural tag ranking, canonical regression 강제포함, deterministic resurfacing을 수행한다.
+
+따라서 기본 경로는:
+
+`U1–U5 fast preflight → 필요할 때만 과거 실패 상세조회 → 원인전이 → 재발검사`
+
+이다.
 
 주의:
-- tag/lexical match는 의미동일성의 증명이 아니다.
-- resurfaced failure는 반례후보이지 현재 문제의 답이 아니다.
-- 잘못된 transfer도 기록·공격해야 한다.
-- 새로운 실패가 기존 taxonomy에 안 잡히면 taxonomy 자체를 수정대상으로 둔다.
+- U1–U5는 현재 61개 사례를 압축한 경험적 연구도구이지 미래 완전성 정리가 아니다.
+- 새 family가 mapping되지 않으면 test가 실패하도록 두고 microkernel을 재검토한다.
+- fast PASS는 진실증명이 아니다.
+- deep retrieval match도 인과동일성의 증명이 아니다.
 
 
 ## 2026-10-01 관측된 live gate 실패
