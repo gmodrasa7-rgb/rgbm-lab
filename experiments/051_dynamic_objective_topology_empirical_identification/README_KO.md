@@ -117,3 +117,9 @@ E044 IVS-0R과 연결하되, 현재 대화의 모델은 가설을 이미 보았�
 4. 사전분석계획 고정.
 5. 결과가 나오기 전 KILL threshold 고정.
 6. 그 뒤에만 E048–E050 현실상태를 UPDATE.
+
+## 9. 공개자료 후보
+
+- `PUBLIC_DATA_CANDIDATES_KO.md`
+- 1차 저비용 후보: SEC EDGAR + USPTO PatentsView.
+- LobbyView는 보조후보이며 lobbying expenditure를 A/포획의 직접측정치로 사용하지 않는다.
