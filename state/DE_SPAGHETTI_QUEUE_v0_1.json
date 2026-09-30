@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "26658692d2617fcaba82e7aba70ec7b707278708",
+  "generated_at_head": "993b6c76777372640af819d72d536b241e6ad542",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -499,7 +499,16 @@
       "id": "P3_LANGUAGE_COMPATIBILITY_FAMILIES",
       "description_ko": "KO/EN/무접미사 다중 형제군. 한국어 최신 정본 정책에 맞춰 current KO / EN reference / unmarked pointer로 단계적 정리.",
       "observed_groups": 417,
-      "note": "exact duplicate가 아닌 그룹은 의미동등성 검수 전 자동축소 금지."
+      "note": "exact duplicate가 아닌 그룹은 의미동등성 검수 전 자동축소 금지.",
+      "status": "RESOLVED_CURRENTLY",
+      "current_breakdown": {
+        "families_with_unmarked_and_ko": 98,
+        "compatibility_pointer": 75,
+        "history_or_archive": 3,
+        "preserved_entrypoint": 20,
+        "unresolved": 0
+      },
+      "rule": "KO canonical; EN reference/history; unsuffixed is either compatibility pointer, history, or intentionally preserved entrypoint."
     },
     {
       "rank": 4,
@@ -548,6 +557,9 @@
     "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md exact duplicate body -> compatibility pointer",
     "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md exact duplicate body -> compatibility pointer",
     "governance/rrg_reviews/WORKFLOW.md exact duplicate body -> compatibility pointer",
-    "ELC historical cases v0.1 KO/EN bodies -> research/archive/superseded; original paths -> compatibility pointers"
+    "ELC historical cases v0.1 KO/EN bodies -> research/archive/superseded; original paths -> compatibility pointers",
+    "P3 exact EN-duplicate non-entrypoint bodies normalized to compatibility pointers",
+    "RESEARCH_OS_POINTER.md stale unsuffixed body replaced with latest KO/EN pointer",
+    "P3 language-family audit reached 0 unresolved among 98 unmarked+KO families"
   ]
 }
