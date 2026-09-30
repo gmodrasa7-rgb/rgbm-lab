@@ -757,5 +757,17 @@
     "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md exact duplicate body -> compatibility pointer"
   ],
   "generated_on_branch": "cleanup/repository-index-20260930",
-  "anchor_main_commit": "26658692d2617fcaba82e7aba70ec7b707278708"
+  "anchor_main_commit": "26658692d2617fcaba82e7aba70ec7b707278708",
+  "p2_semantic_exposed_provenance": {
+    "status": "REFINED_2026-09-30",
+    "rule": "PROVENANCE_ARCHIVE outside archive/history/checkpoints/incidents/recovery is not automatically misplaced. research/private/* is an intentional private historical/non-canonical zone. compatibility pointers are allowed in legacy paths.",
+    "reviewed_non_pointer_candidates": 14,
+    "intentional_private_provenance_bodies": 8,
+    "reclassified_navigation_or_governance": 3,
+    "corrected_pointer_role": 1,
+    "physical_archive_candidates": [
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md"
+    ]
+  }
 }
