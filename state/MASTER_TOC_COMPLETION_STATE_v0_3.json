@@ -93,10 +93,11 @@
     "u_a_current_repository_status": "1419/1419 structural role/lifecycle accounting complete; PART1/2 deeper semantic/evidence review complete at first-pass boundary; PART3-5 substantive validity open; not a fresh line-by-line reread of all files"
   },
   "next_work_order": [
-    "Do not repeat full path census unless path-set drift occurs.",
-    "Do not spend priority on further metadata unless it removes a concrete evidence/execution blocker.",
-    "Prefer direct falsification, external/held-out execution, empirical calibration, and independent replication.",
-    "When PART3-5 artifacts materially affect a scientific conclusion, validate that specific governance/code/method/source artifact at use time rather than treating role classification as substantive truth."
+    "Do not add further repository metadata unless it removes a concrete evidence blocker.",
+    "E051: execute preregistered Phase0 only through a verified zero-incremental-cost official SEC/USPTO data path; no search-snippet substitution.",
+    "E044/E027: do not fake independence with the same model/session; wait for genuinely independent zero-cost executor/reviewer path.",
+    "E007: treat current results as synthetic boundaries only; timing remains more consequential than tie selection in the tested grid.",
+    "Prefer new external/held-out/empirical falsification over additional internal theory expansion."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -605,10 +606,17 @@
       "priority_interpretation": "Timing structure is a larger observed classifier instability than tie-selection in the current 72-case grid."
     },
     "E051": {
-      "status": "PHASE0_DATA_VIABILITY_PREREGISTERED__NO_EMPIRICAL_RESULT",
-      "official_sources_revalidated": "SEC data APIs + USPTO PatentsView ODP",
-      "blocker": "data.sec.gov companyfacts JSON inaccessible through current zero-incremental-cost execution path in this session",
-      "rule": "Do not substitute search snippets or inferred values for direct source extraction."
+      "status": "PHASE0_AND_COMPETING_MODELS_PREREGISTERED__NO_EMPIRICAL_RESULT",
+      "measurement_boundary": "PATENT_PRODUCTION_NOT_TOTAL_INNOVATION",
+      "strongest_competitors": [
+        "current knowledge flows dominate lagged stock",
+        "negative path dependence/core rigidity",
+        "persistent firm heterogeneity/spurious state dependence",
+        "patent propensity/measurement persistence"
+      ],
+      "causal_rule": "OOS prediction can support H1-PREDICTIVE only; H1-CAUSAL remains HOLD without stronger identification.",
+      "source_access_blocker": "Official SEC companyfacts direct JSON extraction unavailable in current verified zero-cost tool path.",
+      "next_unblocked_action": "Run Phase0 coverage/entity-resolution only when direct official data path is verifiably zero-cost; do not alter preregistration after outcome inspection."
     },
     "next_priority": [
       "Execute E051 Phase0 SEC tag coverage + PatentsView field coverage when a verified zero-cost direct data path is available.",
