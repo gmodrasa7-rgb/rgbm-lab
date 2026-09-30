@@ -146,8 +146,8 @@
 - [docs/literature/INDEX_KO.md](../literature/INDEX_KO.md)
 
 ### T6.4 검토·감사
-- [reviews/](../../reviews/)
-- [audits/](../../audits/)
+- [reviews/INDEX_KO.md](../../reviews/INDEX_KO.md)
+- [audits/INDEX_KO.md](../../audits/INDEX_KO.md)
 
 증거 읽기 순서:
 
@@ -210,7 +210,7 @@
 
 ## T9. 상태·레지스트리·기계판독 구조
 
-전체 기계상태: [state/](../../state/)
+전체 기계상태: [state/INDEX_KO.md](../../state/INDEX_KO.md)
 
 핵심:
 - [ARTIFACT_INVENTORY_v0_4.json](../../state/ARTIFACT_INVENTORY_v0_4.json) — closed-world 물리 inventory 기준
@@ -274,6 +274,8 @@ pointer는 현재 이론 본문으로 세지 않는다.
 ---
 
 ## T13. 완전성 검증층
+
+- [docs/index/INDEX_KO.md](INDEX_KO.md) — 저장소 탐색·정리 색인 묶음
 
 ### 의미 목차
 - 이 문서: 사람이 연구 구조를 이해하고 이동하는 최상위 목차
