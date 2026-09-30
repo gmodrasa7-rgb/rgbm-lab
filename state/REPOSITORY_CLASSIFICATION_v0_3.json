@@ -2,7 +2,7 @@
   "schema_version": "0.3",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "29716f43a63b94c07f47d709deefe7c130993de5",
+  "source_commit": "5f705e36b0c0869a80528971b77d5ac34ef7f75e",
   "source_ref": "main",
   "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1419,
     "tree_truncated": false,
-    "current_head_after_incremental": "29716f43a63b94c07f47d709deefe7c130993de5",
+    "current_head_after_incremental": "5f705e36b0c0869a80528971b77d5ac34ef7f75e",
     "current_head_blobs": 1419,
     "incremental_added_after_initial_v0_3": 2,
     "verified_path_set_equal": true
@@ -10947,8 +10947,8 @@
     },
     {
       "path": "state/DE_SPAGHETTI_QUEUE_v0_1.json",
-      "sha": "566c7e4a436da1032ed67422ab11d670f1070041",
-      "size": 26717,
+      "sha": "46c96bf04942f1fa8c65349a72e932b272632c35",
+      "size": 27027,
       "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
@@ -14307,8 +14307,8 @@
     },
     {
       "path": "tools/validate_repository_structure.py",
-      "sha": "bb73b2e133af4e985117bdc350f9027404ec8bc4",
-      "size": 20487,
+      "sha": "c63ea5540e8bfac0abb42a38b3270e249da6a875",
+      "size": 20615,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "CODE_OR_TOOL",
@@ -14337,8 +14337,8 @@
     }
   ],
   "metadata_sync": {
-    "synced_at_head": "29716f43a63b94c07f47d709deefe7c130993de5",
-    "non_self_metadata_corrected": 21,
+    "synced_at_head": "5f705e36b0c0869a80528971b77d5ac34ef7f75e",
+    "non_self_metadata_corrected": 2,
     "pointer_reclassifications": 13,
     "self_sha_note": "classification self sha/size is non-authoritative because updating the registry changes its own blob; path coverage and all non-self metadata are authoritative for synced_at_head"
   }
