@@ -1,9 +1,11 @@
-# VIS/ACS v0 CI / Merge Evidence — 2026-09-14
+# CI_EVIDENCE_2026-09-14 — 호환 포인터
 
-- PR: #25 `VIS/ACS benchmark v0: separate structure/history effects from affect-language imitation`
-- final pre-merge head: `7f10ee2d302d62f3eff3290eff905b962e376716`
-- GitHub Actions `research-ci` run: `34833781584`
-- result: **completed / success**
-- squash merge commit: `ce11a562598147807a1a56c428d71eb187bc0a37`
+상태: **LEGACY COMPATIBILITY POINTER / CURRENT KO CANON**
 
-Interpretation boundary: green CI establishes code/regression integrity for the scaffold, **not** empirical support for VIS, ACS, subjective feeling, or consciousness.
+현재 한국어 정본:
+- `CI_EVIDENCE_2026-09-14_KO.md`
+
+영어 참고본:
+- `CI_EVIDENCE_2026-09-14_EN.md`
+
+이 무접미사 경로는 과거 링크와 Git provenance를 위해 유지한다. 새 실험 검토·인용은 한국어 정본을 우선한다.
