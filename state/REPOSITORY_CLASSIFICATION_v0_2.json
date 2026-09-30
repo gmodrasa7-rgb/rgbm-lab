@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 38,
-    "total_confirmed_paths": 1332,
+    "confirmed_post_snapshot_additions": 42,
+    "total_confirmed_paths": 1336,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 236,
+    "PROVENANCE_ARCHIVE": 240,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 28,
     "METHODS_SUPPORT": 113,
@@ -11644,6 +11644,46 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+      "sha": "74bfdbe66710a583f39ccefe29ac1f18bbab0859",
+      "size": 2008,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+      "sha": "d65d02a0205cc66518df70b4354ac7ce7a7f4b8e",
+      "size": 4878,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+      "sha": "969046d25bd500de8e649e36e947d9a9348d04f5",
+      "size": 1057,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+      "sha": "7af3d861cb9f06e3a22849ef48b8b8381f7b7782",
+      "size": 1690,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
       "sha": "f5017600a5b39251fe7b9096acc1e6b1e0cd6f6c",
       "size": 4753,
@@ -13388,7 +13428,8 @@
     "status": "IN_PROGRESS_SMALL_BATCHES",
     "completed": [
       "candidate_set_closure_v0_1_archive_pointer_conversion",
-      "recursive_extractive_capacity_v0_1_archive_pointer_conversion"
+      "recursive_extractive_capacity_v0_1_archive_pointer_conversion",
+      "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion"
     ]
   }
 }
