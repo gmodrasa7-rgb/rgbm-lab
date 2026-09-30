@@ -1,37 +1,9 @@
-# Project Intersection Research OS Pointer
+# Project Intersection Research OS — compatibility pointer
 
-Status: active
-Role: stable reusable reasoning/operations workflow pointer
+이 무접미사 경로는 기존 inbound link 호환을 위해 유지한다.
 
-## Canonical workflow
+- 현재 한국어 정본: `RESEARCH_OS_POINTER_KO.md`
+- 영어 reference: `RESEARCH_OS_POINTER_EN.md`
 
-Notion Skill: **Project Intersection Research OS**
-
-URL:
-https://app.notion.com/p/3df35507c9d2811eac20e106cdc6e512
-
-This Skill contains stable reasoning rules and operator constraints.
-
-## Separation of responsibilities
-
-- Research theory / implementation / experiments: this repository and its current manifests.
-- Funding operations: the separate canonical funding repository.
-- Research OS / reusable reasoning workflow: the Notion Skill above.
-- Google Drive / Notion pages outside the Skill: mirrors, handoffs, restoration surfaces unless a current manifest says otherwise.
-- User's current explicit instruction always overrides older workflow text for what to do next.
-
-## Maintenance rule
-
-Do not ask the user to repeatedly copy/paste revised personalization text.
-
-When a stable methodology or operator constraint materially improves:
-1. test the change against known regressions;
-2. update the Notion Research OS Skill;
-3. update this pointer only if the Skill identity/location changes;
-4. keep volatile project facts out of the Skill.
-
-Dynamic facts such as funding status, deadlines, experiment state, commits, CI results, repository structure, and current model performance belong in their domain-specific canonical sources, not the Research OS.
-
-## Failure rule
-
-If an assistant answer depends on a stale remembered workflow, retrieve the current Research OS and relevant domain canonical state instead of asking the user to restate it.
+무접미사판의 과거 전체 내용은 Git history에 보존된다.
+현재 contamination gate와 운영규칙은 한국어 정본을 기준으로 한다.
