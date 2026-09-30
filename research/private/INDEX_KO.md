@@ -75,3 +75,8 @@ private artifact를 본연구 current canon으로 승격하려면:
 
 기계판독:
 - `../../state/PRIVATE_RESEARCH_REGISTRY_v0_1.json`
+
+## 하위 탐색
+- [pre_embodiment/INDEX_KO.md](pre_embodiment/INDEX_KO.md)
+- [preference_ownership/INDEX_KO.md](preference_ownership/INDEX_KO.md)
+- [resonance/INDEX_KO.md](resonance/INDEX_KO.md)
