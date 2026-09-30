@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 34,
-    "total_confirmed_paths": 1328,
+    "confirmed_post_snapshot_additions": 36,
+    "total_confirmed_paths": 1330,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 232,
+    "PROVENANCE_ARCHIVE": 234,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 28,
     "METHODS_SUPPORT": 113,
@@ -11614,6 +11614,26 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+      "sha": "ef58d16b5d1ef8dfd24d038d0a8645ae9d8b9e88",
+      "size": 961,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+      "sha": "b86885808409cb1ccaf33f0f9ea65c4d250ca869",
+      "size": 1333,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
       "sha": "716f91daa442bd41788dc03d9a26c233b9a6625a",
       "size": 325,
@@ -13343,5 +13363,11 @@
       "classification_basis": "manual_current",
       "language_role": "ko"
     }
-  ]
+  ],
+  "physical_cleanup": {
+    "status": "IN_PROGRESS_SMALL_BATCHES",
+    "completed": [
+      "candidate_set_closure_v0_1_archive_pointer_conversion"
+    ]
+  }
 }
