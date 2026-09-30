@@ -275,3 +275,11 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 핵심: ICM 잉여의 양과 실제 사용방향을 분리한다. 동일한 잉여에서도 목적·보상구조에 따라 서로 다른 행동방향이 가능하다.
 - E045의 비단조 위험은 조건부 하위분기로 재분류한다.
 - 상태: CORE MECHANISM CANDIDATE / SYNTHETIC STRUCTURAL COUNTEREXAMPLE / REAL-WORLD GENERALIZATION HOLD.
+
+## 0.15 목적 출처 분해와 관측행동 비식별성
+
+- 정본: `theory/OBJECTIVE_PROVENANCE_BEHAVIORAL_NONIDENTIFICATION_v0_1_KO.md`
+- 실험: `experiments/047_objective_provenance_decomposition/`
+- 핵심: 동일한 관측행동은 서로 다른 목적·보상·학습·제약 구조에서 생성될 수 있으므로, 행동만으로 목적 출처를 유일하게 추정하지 않는다.
+- 방법: 후보 원인을 하나씩 개입하고 선택 변화를 비교한다.
+- 상태: CORE IDENTIFICATION PROBLEM / SYNTHETIC COUNTEREXAMPLE / REAL-WORLD GENERALIZATION HOLD.
