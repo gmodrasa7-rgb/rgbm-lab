@@ -12,8 +12,11 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1398,
-    "tree_truncated": false
+    "total_registered_paths": 1400,
+    "tree_truncated": false,
+    "current_head_after_incremental": "573a467d98fef68cb0efaa99bcb87f53218ae74a",
+    "current_head_blobs": 1400,
+    "incremental_added_after_initial_v0_3": 2
   },
   "class_order": [
     "NAVIGATION_CORE",
@@ -46,12 +49,12 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 31,
+    "NAVIGATION_CORE": 32,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
     "RESEARCH_DESIGN": 77,
-    "STATE_REGISTRY": 68,
+    "STATE_REGISTRY": 69,
     "THEORY_ACTIVE": 96
   },
   "rules": [
@@ -1753,6 +1756,16 @@
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "SUPPORT_DOCUMENT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md",
+      "sha": "4b2508881492e412caf405459e7e57499385fc03",
+      "size": 3580,
+      "snapshot_relation": "incremental_after_v0_3_source",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "INDEX",
+      "classification_basis": "v0_3_incremental_path_rule",
       "language_role": "ko"
     },
     {
@@ -7857,8 +7870,8 @@
     },
     {
       "path": "README_KO.md",
-      "sha": "decd20b5b39618a7791689e434f108d44e9960da",
-      "size": 19691,
+      "sha": "48db939b2a389e0d2158cf868c3f7faff9106694",
+      "size": 20062,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "PRIMARY_REPOSITORY_ENTRYPOINT",
@@ -10766,6 +10779,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "state/DE_SPAGHETTI_QUEUE_v0_1.json",
+      "sha": "225776ad379cfe8f42f79f7e478ac1082a72c1c9",
+      "size": 24915,
+      "snapshot_relation": "incremental_after_v0_3_source",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "MACHINE_STATE_OR_REGISTRY",
+      "classification_basis": "v0_3_incremental_path_rule",
+      "language_role": "unmarked_or_code"
+    },
+    {
       "path": "state/DOCS_REGISTRY_v0_1.json",
       "sha": "23361ac3abfc67f29c3962b8a786f6c64496e9de",
       "size": 5294,
@@ -10817,8 +10840,8 @@
     },
     {
       "path": "state/EXPERIMENT_REGISTRY_v0_1.json",
-      "sha": "1c5446ac74d1073347585916e30ee990c3378732",
-      "size": 16476,
+      "sha": "1a5b06814051d27c15c0ae0c95afc12d1b196f6a",
+      "size": 16877,
       "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
