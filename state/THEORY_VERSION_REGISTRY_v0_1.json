@@ -125,7 +125,11 @@
       "method_ko": "docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md",
       "literature_ko": "docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md",
       "upstream_of": "extractive_local_convergence",
-      "status": "HOLD_SYNTHETICALLY_STRESS_TESTED_NOT_CALIBRATED"
+      "status": "HOLD_SYNTHETICALLY_STRESS_TESTED_NOT_CALIBRATED",
+      "legacy_ko": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+      "legacy_en": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+      "archive_ko": "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+      "archive_en": "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md"
     },
     "effective_independent_search_capacity": {
       "ko": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md",
@@ -162,7 +166,9 @@
     "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
     "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
     "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
-    "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md"
+    "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+    "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+    "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md"
   ],
   "s06_version_lineage_cleanup": {
     "status": "COMPLETE",
@@ -224,7 +230,7 @@
         "legacy": [
           "v0.1"
         ],
-        "legacy_mode": "root historical body with SUPERSEDED banner"
+        "legacy_mode": "compatibility pointer with archived body"
       },
       "unknown_frontier_expansion": {
         "current": "v0.3",
@@ -284,7 +290,8 @@
     "status": "IN_PROGRESS_SMALL_BATCHES",
     "rule": "reference-safe archive body + compatibility pointer; no bulk moves",
     "completed_families": [
-      "candidate_set_closure_v0_1"
+      "candidate_set_closure_v0_1",
+      "recursive_extractive_capacity_v0_1"
     ]
   }
 }
