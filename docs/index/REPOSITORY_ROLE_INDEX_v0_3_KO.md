@@ -4,18 +4,15 @@
 상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / SEMANTIC REVIEW IN PROGRESS**
 
 - branch: `cleanup/repository-index-20260930`
-- source HEAD: `6df120e74b84247c98e154b569e4043e9ec7c049`
-- 등록 경로: **1437**
-- 실제 blobs: **1437**
-- path-set expected difference: **0**
+- source HEAD: `2dbc9c0716c24d42bbff3f5c688ba23f3e56fbb6`
+- 등록 경로: **1439**
+- 실제 blobs: **1439**
 - 기계 정본: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
-- 사람/AI 첫 진입점: `START_HERE_KO.md`
-- 수정 라우팅: `docs/index/WHERE_TO_EDIT_KO.md`
-- 역할은 탐색용 1차 분류이며 진실성·증거등급을 뜻하지 않는다.
+- 전체 물리경로: `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
 
 ## 역할별 개수
 
-- NAVIGATION_CORE: 61
+- NAVIGATION_CORE: 63
 - THEORY_ACTIVE: 96
 - RESEARCH_DESIGN: 83
 - EVIDENCE_TESTS: 321
@@ -27,7 +24,7 @@
 - METHODS_SUPPORT: 114
 - PUBLIC_OUTPUT: 13
 
-## NAVIGATION_CORE — 61
+## NAVIGATION_CORE — 63
 
 ### ACTIVE_EVIDENCE_DEBT_NAVIGATION — 2
 - `RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_EN.md`
@@ -63,7 +60,7 @@
 ### MASTER_SEMANTIC_TOC — 1
 - `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
 
-### NAVIGATION_INDEX — 29
+### NAVIGATION_INDEX — 31
 - `adapters/INDEX_KO.md`
 - `audits/INDEX_KO.md`
 - `audits/process_integrity/INDEX_KO.md`
@@ -71,6 +68,7 @@
 - `docs/index/archive/INDEX_KO.md`
 - `docs/index/master_toc_v0_2/INDEX_KO.md`
 - `edge_cases/INDEX_KO.md`
+- `engine/INDEX_KO.md`
 - `governance/INDEX_KO.md`
 - `governance/incidents/INDEX_KO.md`
 - `public/INDEX_KO.md`
@@ -86,6 +84,7 @@
 - `research/social_experiments/INDEX_KO.md`
 - `research/total_icm_capacity/archive/INDEX_KO.md`
 - `reviews/INDEX_KO.md`
+- `runtime/INDEX_KO.md`
 - `state/INDEX_KO.md`
 - `state/replication_packets/INDEX_KO.md`
 - `tests/INDEX_KO.md`
