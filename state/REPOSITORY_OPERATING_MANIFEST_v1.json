@@ -1,0 +1,92 @@
+{
+  "schema_version": "1.0",
+  "effective_date": "2026-09-30",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "Universal human/AI repository read-edit-update routing manifest",
+  "canonical_language": {
+    "current": "ko",
+    "english": "on_demand_reference_only"
+  },
+  "primary_entrypoints": {
+    "human": "START_HERE_KO.md",
+    "semantic_map": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "edit_router": "docs/index/WHERE_TO_EDIT_KO.md",
+    "machine_map": "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+  },
+  "local_indexes": {
+    "theory": "theory/INDEX_KO.md",
+    "research": "research/INDEX_KO.md",
+    "experiments": "experiments/INDEX_KO.md",
+    "edge_cases": "edge_cases/INDEX_KO.md",
+    "reviews": "reviews/INDEX_KO.md",
+    "audits": "audits/INDEX_KO.md",
+    "governance": "governance/INDEX_KO.md",
+    "engine": "engine/INDEX_KO.md",
+    "runtime": "runtime/INDEX_KO.md",
+    "tests": "tests/INDEX_KO.md",
+    "tools": "tools/INDEX_KO.md",
+    "state": "state/INDEX_KO.md",
+    "docs": "docs/INDEX_KO.md",
+    "references": "references/INDEX_KO.md",
+    "public": "public/INDEX_KO.md",
+    "adapters": "adapters/INDEX_KO.md"
+  },
+  "special_registries": {
+    "theory_versions": "state/THEORY_VERSION_REGISTRY_v0_1.json",
+    "experiments": "state/EXPERIMENT_REGISTRY_v0_1.json",
+    "path_aliases": "state/PATH_ALIAS_REGISTRY_v0_1.json",
+    "repository_roles": "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+  },
+  "read_flow": [
+    "START_HERE_KO.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "<target-area>/INDEX_KO.md",
+    "<target-current-artifact>"
+  ],
+  "mutation_classes": {
+    "content_only": {
+      "required": [
+        "edit canonical artifact",
+        "read-back"
+      ],
+      "forbidden": [
+        "full repository rescan solely because text changed"
+      ]
+    },
+    "semantic_state_change": {
+      "required": [
+        "edit canonical artifact",
+        "update relevant local index or registry",
+        "validate affected references"
+      ]
+    },
+    "structural": {
+      "required": [
+        "update local INDEX_KO.md",
+        "update state/REPOSITORY_CLASSIFICATION_v0_3.json",
+        "regenerate FULL_PATH_INDEX",
+        "regenerate REPOSITORY_ROLE_INDEX",
+        "validate links and path sets"
+      ]
+    }
+  },
+  "completion_checks": {
+    "content_only": [
+      "read-back equals intended content"
+    ],
+    "structural": [
+      "recursive tree not truncated",
+      "tree path set equals classification path set",
+      "all local indexes exist",
+      "new links resolve",
+      "local index exposes current artifact",
+      "legacy pointer retained where required"
+    ]
+  },
+  "forbidden": [
+    "new large research bodies at repository root",
+    "automatic KO+EN+unsuffixed triple body duplication",
+    "deleting provenance merely because superseded",
+    "full repository rescan for ordinary content-only edits"
+  ]
+}
