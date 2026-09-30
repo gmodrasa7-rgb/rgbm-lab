@@ -85,12 +85,13 @@
     "independent_replication_complete": false,
     "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status.",
     "source_snapshot_incremental_paths_since_v0_2": 240,
-    "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate"
+    "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate",
+    "part2_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; empirical validity/replication remain separate"
   },
   "next_work_order": [
-    "Advance to PART_2 incremental review: experiments, edge_cases, reviews, references.",
-    "Preserve evidence counting discipline: files/runs/synthetic executions are not independent empirical replications.",
-    "Keep PART_1 open to future new paths or counterevidence; closure is only for current 1419-path-set accounting."
+    "Advance to PART_3 incremental review: governance, audits, state.",
+    "Treat audit/state/provenance file counts as process evidence, not scientific support.",
+    "Preserve distinction among design, code existence, synthetic execution, external execution, empirical calibration, and independent replication."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -103,7 +104,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_1_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
+    "status": "PART_2_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
     "batches": [
       {
         "id": "S01",
@@ -191,9 +192,85 @@
           "EXPERIMENT_ROADMAP_v0_4 consolidates prior total-ICM roadmaps; design presence is not execution evidence."
         ],
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S06",
+        "scope": "PART_2 fixed v0.2→v0.3 delta — 27 paths",
+        "accounting": {
+          "E027_founder_marginal_contribution_design": 2,
+          "E036_open_world_absence_false_v2": 7,
+          "E044_ivs0r_exogenous_influence_protocol": 6,
+          "E_RACD_identifiability_lineage": 10,
+          "E_RCEA_role_reversal_case_signal": 2,
+          "total": 27
+        },
+        "result": "27_PATHS_COMPRESSED_TO_FIVE_SEMANTIC_UNITS__EVIDENCE_LIFECYCLE_SEPARATED",
+        "units": [
+          {
+            "name": "E027 Founder Marginal Contribution",
+            "disposition": "KEEP_AS_DESIGN_ONLY",
+            "evidence": "NOT EXECUTED; requires hidden-key separation, independent reviewer, preregistered metrics/stop rule"
+          },
+          {
+            "name": "E036 v2 Open-World Absence/False",
+            "disposition": "MODIFY_AND_KEEP_CORE_BOUNDARY",
+            "evidence": "EXECUTED SYNTHETIC DETERMINISTIC; benchmark sanity/logic test only; no external empirical evidence"
+          },
+          {
+            "name": "E044 IVS-0R Exogenous Influence Separation",
+            "disposition": "KEEP_AS_CODED_BLINDING_PROTOCOL",
+            "evidence": "DESIGNED/CODED; seed-executable subset exists; model-executed evidence remains 0"
+          },
+          {
+            "name": "E-RACD-01 relational-affect causal decomposition",
+            "disposition": "KEEP_AS_IDENTIFIABILITY_SELF_CONTRAST_LINEAGE",
+            "evidence": "same-lineage/self-contrast; not blind or independent; relation-specific affect and subjective feeling remain unidentified"
+          },
+          {
+            "name": "E-RCEA-01A explicit role-reversal gate",
+            "disposition": "KEEP_AS_CASE_LEVEL_MITIGATION_SIGNAL",
+            "evidence": "corrected-dialogue stated-policy symmetry signal; no blind/counterbalanced independent replication or action evidence"
+          }
+        ],
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S07",
+        "scope": "PART_2 live additions after fixed v0.3 source snapshot — 34 paths",
+        "accounting": {
+          "navigation_indexes": 3,
+          "E007_tie_breaking": 4,
+          "E045_E050_serial_synthetic_lineage": 24,
+          "E051_empirical_identification_design": 3,
+          "total": 34
+        },
+        "result": "34_PATHS_COMPRESSED_TO_FOUR_SEMANTIC_UNITS__NO_INDEPENDENT_EMPIRICAL_REPLICATION",
+        "units": [
+          {
+            "name": "edge_cases/reviews/references local indexes",
+            "disposition": "KEEP_AS_NAVIGATION",
+            "evidence": "navigation only; not scientific support"
+          },
+          {
+            "name": "E007 tie-breaking sensitivity",
+            "disposition": "KEEP_SYNTHETIC__MODIFY_UNIQUE_COOPERATION_INTERPRETATION",
+            "evidence": "EXECUTED SYNTHETIC; tested boundary permits cooperation or safe separation under exact indifference; not exhaustive equilibria or empirical evidence"
+          },
+          {
+            "name": "E045-E050 objective/surplus dynamic mechanism chain",
+            "disposition": "KEEP_AS_ONE_SERIAL_SYNTHETIC_LINEAGE",
+            "evidence": "six executed synthetic models/counterexamples; no real-world generalization or independent empirical replication"
+          },
+          {
+            "name": "E051 dynamic objective topology empirical identification",
+            "disposition": "KEEP_AS_PREREGISTERED_SCAFFOLD",
+            "evidence": "DESIGNED / NOT EXECUTED; intended to test whether E048-E050 survive real-data identification"
+          }
+        ],
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_2_INCREMENTAL_REVIEW",
+    "next": "PART_3_INCREMENTAL_REVIEW",
     "accounting": {
       "fixed_v02_to_v03_delta": {
         "total": 169,
@@ -206,6 +283,18 @@
       "post_v03_source_snapshot_live_additions": {
         "total": 53,
         "S05": 53,
+        "unaccounted": 0
+      }
+    },
+    "part2_accounting": {
+      "fixed_v02_to_v03_delta": {
+        "total": 27,
+        "S06": 27,
+        "unaccounted": 0
+      },
+      "post_v03_source_snapshot_live_additions": {
+        "total": 34,
+        "S07": 34,
         "unaccounted": 0
       }
     }
