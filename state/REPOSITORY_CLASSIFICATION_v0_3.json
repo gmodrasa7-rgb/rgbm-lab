@@ -12,11 +12,11 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1400,
+    "total_registered_paths": 1401,
     "tree_truncated": false,
-    "current_head_after_incremental": "4bbf8ab75da29c0932ea68b0d4641ea295c28a57",
-    "current_head_blobs": 1400,
-    "incremental_added_after_initial_v0_3": 2
+    "current_head_after_incremental": "e0b1db508eb25985403c5faf41688f3927d15665",
+    "current_head_blobs": 1401,
+    "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
     "NAVIGATION_CORE",
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 32,
+    "NAVIGATION_CORE": 33,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -106,7 +106,8 @@
     "theory/ICM_SURPLUS_ALLOCATION_BIFURCATION_v0_1_KO.md",
     "theory/OBJECTIVE_PROVENANCE_BEHAVIORAL_NONIDENTIFICATION_v0_1_KO.md",
     "theory/OBJECTIVE_TOPOLOGY_DYNAMICS_REVERSIBILITY_v0_1_KO.md",
-    "theory/SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md"
+    "theory/SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md"
   ],
   "entries": [
     {
@@ -1777,6 +1778,16 @@
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
       "classification_basis": "v0_3_path_rule_plus_manual_review",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+      "sha": "21173215ce79105fde8d129765de2ba0a73fd6ab",
+      "size": 13828,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "MASTER_SEMANTIC_TOC",
+      "classification_basis": "manual_master_toc_2026-09-30",
       "language_role": "ko"
     },
     {
