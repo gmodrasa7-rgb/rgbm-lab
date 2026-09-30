@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1414,
+    "total_registered_paths": 1419,
     "tree_truncated": false,
-    "current_head_after_incremental": "6c52c57108395f277f941b16d39a80363f5b0b4c",
-    "current_head_blobs": 1414,
+    "current_head_after_incremental": "ae0474d4758aad84430908657f0ca305469271d0",
+    "current_head_blobs": 1419,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 46,
+    "NAVIGATION_CORE": 51,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -1101,6 +1101,16 @@
       "language_role": "ko"
     },
     {
+      "path": "audits/process_integrity/INDEX_KO.md",
+      "sha": "2e21bc5c6c82cdff504471c919b2cbc7820f59a1",
+      "size": 898,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "audits/process_integrity/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_2026-09-20_EN.md",
       "sha": "9fd7d4a11a5cda08cc3ef1a48535e15b0e6f1e93",
       "size": 1595,
@@ -1818,6 +1828,16 @@
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "MASTER_SEMANTIC_TOC",
       "classification_basis": "manual_master_toc_2026-09-30",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/master_toc_v0_2/INDEX_KO.md",
+      "sha": "c06279212058f1c2e0604e46ee88af3c86cedf8c",
+      "size": 680,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -9981,6 +10001,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/total_icm_capacity/archive/INDEX_KO.md",
+      "sha": "2e31ace41967daa503ff9cafded3cacee2163d8b",
+      "size": 437,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
       "sha": "024222d9c33fe848deacf213547475e24bfdbf2f",
       "size": 4731,
@@ -11311,6 +11341,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "state/replication_packets/INDEX_KO.md",
+      "sha": "84d1033352c144601dde0a4affaeada00717dcf3",
+      "size": 373,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "state/REPOSITORY_CLASSIFICATION_v0_2.json",
       "sha": "9110a71e99f7590cd2faa11730b2d642a65013e4",
       "size": 534776,
@@ -12129,6 +12169,16 @@
       "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER",
       "classification_basis": "existing_theory_census",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "theory/archive/INDEX_KO.md",
+      "sha": "c061af65271aa38bb5be517e753dee35af23fb70",
+      "size": 518,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
