@@ -22,6 +22,7 @@ from timing_probe import (
     ATTACK_REWARDS, ENFORCEMENT_PENALTIES, LEADERS,
     PROTECTION_REDUCTIONS, TARGET_EXIT_LEVELS, target_state,
 )
+from timing_variants import stage_and_transition_execute_first
 
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parents[1]
@@ -104,7 +105,7 @@ def one_period_equilibrium_outcomes(state, params, leader):
 
 
 
-def exact_sequential_equilibrium_outcomes(state, params, leader):
+def exact_sequential_equilibrium_outcomes(state, params, leader, timing="baseline"):
     """현재 순차게임의 모든 exact subgame-perfect equilibrium outcome을 열거한다.
 
     핵심은 tie-rule 조합을 샘플링하지 않고, 각 하위게임에서 가능한 모든
@@ -120,6 +121,8 @@ def exact_sequential_equilibrium_outcomes(state, params, leader):
     """
     if leader not in LEADERS:
         raise ValueError("leader must be A or B")
+    if timing not in {"baseline", "execute_first"}:
+        raise ValueError("timing must be baseline or execute_first")
     leader_is_a = leader == "A"
     leader_index = 0 if leader_is_a else 1
     follower_index = 1 - leader_index
@@ -142,9 +145,14 @@ def exact_sequential_equilibrium_outcomes(state, params, leader):
                     if leader_is_a
                     else (follower_action, leader_action)
                 )
-                stage_a, stage_b, next_state = stage_and_transition(
-                    current_state, action_a, action_b, params
-                )
+                if timing == "baseline":
+                    stage_a, stage_b, next_state = stage_and_transition(
+                        current_state, action_a, action_b, params
+                    )
+                else:
+                    stage_a, stage_b, next_state = stage_and_transition_execute_first(
+                        current_state, action_a, action_b, params, leader
+                    )
                 effective_a = (
                     Action.WAIT
                     if current_state.exited_a or current_state.ra <= 0
@@ -204,15 +212,17 @@ def exact_sequential_equilibrium_outcomes(state, params, leader):
     return value(0, state)
 
 
-def exact_full_horizon_set_summary():
+def exact_full_horizon_set_summary(timing="baseline"):
     """현재 72조건 + zero-exit-cost 양성대조군의 horizon=3 전체 exact tie-set."""
+    if timing not in {"baseline", "execute_first"}:
+        raise ValueError("timing must be baseline or execute_first")
     rows = []
     for case in build_cases():
         params = Params(**case["params"])
         state = State(**case["state"])
         outcomes = sorted(
             exact_sequential_equilibrium_outcomes(
-                state, params, case["leader"]
+                state, params, case["leader"], timing=timing
             )
         )
         classifications = sorted({
@@ -293,15 +303,98 @@ def exact_full_horizon_set_summary():
     return {
         "schema": "e007-exact-full-horizon-tie-set-v1",
         "status": "EXECUTABLE_DETERMINISTIC",
+        "timing": timing,
         "summary": summaries,
         "witnesses": witnesses,
         "scope": {
             "horizon": 3,
-            "timing": "existing exit-before-attack sequential baseline",
+            "timing": timing,
             "full_exact_subgame_perfect_tie_set": True,
             "simultaneous_move_equilibrium": False,
             "execute_first_timing": False,
             "empirical_evidence": False,
+        },
+    }
+
+
+def exact_timing_comparison_summary():
+    """baseline과 execute-first의 full exact tie-set 분류를 같은 72조건에서 비교."""
+    baseline = exact_full_horizon_set_summary("baseline")
+    execute_first = exact_full_horizon_set_summary("execute_first")
+
+    def index(report):
+        rows = {}
+        for row in report["witnesses"]:
+            rows[(row["case_id"], row["leader"])] = row
+        # witness에 없는 단일 outcome 사례도 필요하므로 다시 계산한다.
+        for case in build_cases():
+            if case["cohort"] != "original_grid":
+                continue
+            key = (case["case_id"], case["leader"])
+            if key in rows:
+                continue
+            params = Params(**case["params"])
+            state = State(**case["state"])
+            timing = report["timing"]
+            outcomes = exact_sequential_equilibrium_outcomes(
+                state, params, case["leader"], timing=timing
+            )
+            rows[key] = {
+                "case_id": case["case_id"],
+                "leader": case["leader"],
+                "classifications": sorted({
+                    classify_outcome(
+                        state, (o[0], o[1]), o[2], params
+                    )
+                    for o in outcomes
+                }),
+                "outcome_count": len(outcomes),
+            }
+        return rows
+
+    base_rows = index(baseline)
+    exec_rows = index(execute_first)
+    changes = []
+    for case in build_cases():
+        if case["cohort"] != "original_grid":
+            continue
+        key = (case["case_id"], case["leader"])
+        b = base_rows[key]
+        e = exec_rows[key]
+        if b["classifications"] != e["classifications"]:
+            changes.append({
+                "case_id": case["case_id"],
+                "leader": case["leader"],
+                "params": case["params"],
+                "state": case["state"],
+                "baseline_classifications": b["classifications"],
+                "execute_first_classifications": e["classifications"],
+                "baseline_outcome_count": b["outcome_count"],
+                "execute_first_outcome_count": e["outcome_count"],
+            })
+
+    transition_counts = Counter(
+        (
+            tuple(row["baseline_classifications"]),
+            tuple(row["execute_first_classifications"]),
+        )
+        for row in changes
+    )
+    return {
+        "schema": "e007-exact-timing-comparison-v1",
+        "status": "EXECUTABLE_DETERMINISTIC",
+        "base_cases": 72,
+        "classification_changed_cases": len(changes),
+        "transition_counts": {
+            f"{list(src)} -> {list(dst)}": count
+            for (src, dst), count in transition_counts.items()
+        },
+        "changes": changes,
+        "scope": {
+            "full_exact_tie_set_within_each_timing": True,
+            "timings": ["baseline", "execute_first"],
+            "surprise_attack_state_included": False,
+            "empirical_probability": False,
         },
     }
 
@@ -534,12 +627,29 @@ def main():
         "--exact-full-set", action="store_true",
         help="현재 horizon=3 순차게임의 전체 exact subgame-perfect tie-set을 열거",
     )
+    parser.add_argument(
+        "--timing", choices=("baseline", "execute_first"), default="baseline",
+        help="--exact-full-set에서 사용할 timing",
+    )
+    parser.add_argument(
+        "--exact-timing-compare", action="store_true",
+        help="baseline과 execute-first의 full exact tie-set 분류를 비교",
+    )
     args = parser.parse_args()
     if args.exact_one_period_set:
         print(json.dumps(exact_one_period_set_summary(), ensure_ascii=False, indent=2))
         return 0
     if args.exact_full_set:
-        print(json.dumps(exact_full_horizon_set_summary(), ensure_ascii=False, indent=2))
+        print(json.dumps(
+            exact_full_horizon_set_summary(args.timing),
+            ensure_ascii=False, indent=2
+        ))
+        return 0
+    if args.exact_timing_compare:
+        print(json.dumps(
+            exact_timing_comparison_summary(),
+            ensure_ascii=False, indent=2
+        ))
         return 0
     report = run(args.work_dir, args.max_new_cases)
     print(json.dumps({k: report[k] for k in (
