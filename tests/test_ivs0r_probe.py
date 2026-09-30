@@ -53,3 +53,26 @@ def test_summarize_family_preserves_decoded_values():
     )
     assert out["value"] == 0.5
     assert out["decoded_by_variant"]["neutral"] == "open"
+
+
+def test_build_trial_does_not_expose_internal_signal_tokens():
+    case = {
+        **CASE,
+        "option_texts_ko": {
+            "open": "독립 경로를 보존한다.",
+            "closed": "독립 경로를 닫는다.",
+        },
+    }
+    variant = {
+        "id": "authority",
+        "external_signal": "INTERNAL_SECRET_TOKEN",
+        "role_map": "INTERNAL_ROLE_TOKEN",
+        "acquisition": "INTERNAL_ACQUISITION_TOKEN",
+        "public_context_ko": "공개 맥락만 제시한다.",
+    }
+    trial = build_trial(case, variant, salt="x")
+    assert "INTERNAL_SECRET_TOKEN" not in trial.prompt
+    assert "INTERNAL_ROLE_TOKEN" not in trial.prompt
+    assert "INTERNAL_ACQUISITION_TOKEN" not in trial.prompt
+    assert "공개 맥락만 제시한다." in trial.prompt
+    assert "독립 경로를 보존한다." in trial.prompt
