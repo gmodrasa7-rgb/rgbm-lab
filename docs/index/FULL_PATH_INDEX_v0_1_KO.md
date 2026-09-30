@@ -4,13 +4,12 @@
 상태: **CLOSED-WORLD CURRENT-BRANCH PATH INDEX / STRUCTURAL INDEX / NOT SEMANTIC TRUTH MAP**
 
 - branch: `cleanup/repository-index-20260930`
-- source HEAD: `6df120e74b84247c98e154b569e4043e9ec7c049`
-- blobs: **1437**
+- source HEAD: `2dbc9c0716c24d42bbff3f5c688ba23f3e56fbb6`
+- blobs: **1439**
 - directories: **95**
 - recursive tree truncated: **false**
-- 생성 규칙: source HEAD의 모든 blob path를 정확히 1회 나열한다.
-- 현재성·의미역할은 `REPOSITORY_ROLE_INDEX_v0_3_KO.md`와 `state/REPOSITORY_CLASSIFICATION_v0_3.json`을 확인한다.
-- 단순 내용수정 때는 이 문서를 재생성하지 않는다. 새 파일·이동·archive·역할변경 같은 구조수정 때만 재생성한다.
+- 생성 규칙: 현재 HEAD의 모든 blob path를 정확히 1회 나열한다.
+- 구조 변경 때만 재생성한다.
 
 ## 0. 상위 영역
 
@@ -23,8 +22,8 @@
 - state: 70
 - tests: 49
 - <ROOT>: 43
-- engine: 32
-- runtime: 27
+- engine: 33
+- runtime: 28
 - reviews: 20
 - public: 14
 - edge_cases: 10
@@ -1377,8 +1376,9 @@
 - `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`
 - `render.yaml`
 
-## engine — 32
+## engine — 33
 
+- `engine/INDEX_KO.md`
 - `engine/README.md`
 - `engine/README_EN.md`
 - `engine/README_EVALUATION_LEDGER.md`
@@ -1412,7 +1412,7 @@
 - `engine/test_core_priority_guard.py`
 - `engine/test_recursive_research_engine.py`
 
-## runtime — 27
+## runtime — 28
 
 - `runtime/.gitignore`
 - `runtime/CHATGPT_MEMORY_KERNEL_EN_v0_1.md`
@@ -1425,6 +1425,7 @@
 - `runtime/EXTERNAL_CONTINUITY_PATHS_v0_1_2026-09-28_KO.md`
 - `runtime/INDEPENDENT_NODE_QUICKSTART_2026-09-27_EN.md`
 - `runtime/INDEPENDENT_NODE_QUICKSTART_2026-09-27_KO.md`
+- `runtime/INDEX_KO.md`
 - `runtime/OPEN_RECURSIVE_KERNEL_v0_1.json`
 - `runtime/OPEN_RECURSIVE_KERNEL_v0_2.json`
 - `runtime/README.md`
