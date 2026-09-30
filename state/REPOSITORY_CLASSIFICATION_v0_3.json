@@ -3442,12 +3442,12 @@
     },
     {
       "path": "engine/README_EVALUATION_LEDGER.md",
-      "sha": "202e7c89ac45a3936a40268254c3096a3ba61f5b",
-      "size": 1791,
+      "sha": "2a8ce04e3418ed3873a12625f32cf0dea1b54650",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "CODE_OR_TOOL",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7882,12 +7882,12 @@
     },
     {
       "path": "public/PUBLIC_LICENSE_DECISION_2026-09-15.md",
-      "sha": "baefc6eb0da1f794df94c66a8681b003513506e5",
-      "size": 2788,
+      "sha": "85562b6d15a804ea33f97e1bc87947b9fb39f0af",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PUBLIC_OUTPUT",
-      "secondary_role": "PUBLIC_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7912,12 +7912,12 @@
     },
     {
       "path": "public/PUBLIC_PROGRESS.md",
-      "sha": "929ccde000d89294bd54e2106290ed6007439fb5",
-      "size": 2566,
+      "sha": "442d966479db322c74f849977a6ef0bf4091b30f",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PUBLIC_OUTPUT",
-      "secondary_role": "PUBLIC_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -10872,12 +10872,12 @@
     },
     {
       "path": "runtime/SECURITY.md",
-      "sha": "30f5f92be2070e0404f75447f554332962928134",
-      "size": 1036,
+      "sha": "0b8069fc0a5da13fe71ad46a926768116b19d7e1",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "RUNTIME",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
