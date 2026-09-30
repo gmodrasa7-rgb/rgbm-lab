@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 50,
-    "total_confirmed_paths": 1344,
+    "confirmed_post_snapshot_additions": 52,
+    "total_confirmed_paths": 1346,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -46,12 +46,12 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 248,
     "REVIEW_AUDIT": 166,
-    "NAVIGATION_CORE": 28,
+    "NAVIGATION_CORE": 29,
     "METHODS_SUPPORT": 113,
     "EVIDENCE_TESTS": 294,
     "PUBLIC_OUTPUT": 13,
     "RESEARCH_DESIGN": 77,
-    "STATE_REGISTRY": 64,
+    "STATE_REGISTRY": 65,
     "THEORY_ACTIVE": 94
   },
   "rules": [
@@ -1791,6 +1791,16 @@
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "SUBINDEX",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "ROLE_RECLASSIFICATION_GUIDE",
+      "classification_basis": "self_registration_2026_09_30",
       "language_role": "ko"
     },
     {
@@ -10764,6 +10774,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "state/REPOSITORY_CLASSIFICATION_v0_2.json",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "ROLE_CLASSIFICATION_REGISTRY",
+      "classification_basis": "self_registration_2026_09_30",
+      "language_role": "neutral"
+    },
+    {
       "path": "state/REPOSITORY_NAVIGATION_v0_1.json",
       "sha": "afa68f629597ec7ab8cb31cb501c31d8fe63f68b",
       "size": 10247,
@@ -13513,5 +13533,15 @@
       "dominance_successor_v0_1_v0_2_archive_pointer_conversion",
       "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion"
     ]
-  }
+  },
+  "bookkeeping_corrections": [
+    {
+      "id": "SELF_REGISTRATION_2026_09_30",
+      "added_paths": [
+        "state/REPOSITORY_CLASSIFICATION_v0_2.json",
+        "docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md"
+      ],
+      "reason": "v0.2 registry and guide were created after the source snapshot and were omitted from their first generated entry list"
+    }
+  ]
 }
