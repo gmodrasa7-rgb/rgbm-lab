@@ -9,7 +9,7 @@
 - 전체 역할분류: state/REPOSITORY_CLASSIFICATION_v0_3.json
 - 역할별 사람용 색인: docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md
 - de-spaghetti queue: state/DE_SPAGHETTI_QUEUE_v0_1.json
-- 1,398 current blobs와 1,398 registered paths가 누락 0 / stale 0으로 검증된 시점이 있다.
+- 현재 정리 브랜치에서 1,433 blobs와 1,433 registered paths가 누락 0 / stale 0으로 검증되었다.
 
 ## 0.1 정리 브랜치 고정 규칙
 - 정리 작업은 `cleanup/repository-index-20260930`에서 수행한다.
@@ -23,15 +23,15 @@
 ## 0.2 2026-09-30 목차 단계 완료 상태
 
 - 통합 의미목차: `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
-- 현재 closed-world 구조: **1,428 blobs / 94 directories**
-- 역할 레지스트리 path coverage: **1,428 / 1,428, missing 0, stale 0**
+- 현재 closed-world 구조: **1,433 blobs / 95 directories**
+- 역할 레지스트리 path coverage: **1,433 / 1,433, missing 0, stale 0**
 - 비실험 폴더 중 로컬 `INDEX_KO.md` 없는 탐색 공백: **0**
 - 개별 실험 폴더 23개는 `experiments/INDEX_KO.md`와 개별 README/본문으로 탐색하므로 빈 INDEX를 강제 생성하지 않는다.
 - 최상위 통합목차 링크: **95 / broken 0**
 - `FULL_PATH_INDEX_v0_1_KO.md`와 `REPOSITORY_ROLE_INDEX_v0_3_KO.md`는 이제 과거 snapshot에 덧붙이는 방식이 아니라 현재 정리 브랜치 전체를 전수 재생성한다.
 - exposed provenance 14건 재감사 결과: private 의도보존 8, 의미 재분류 4, ELC v0.1 물리 archive+legacy pointer 2. 실제 미처리 후보 **0**.
 
-다음 단계: exact duplicate·호환경로를 semantic family 단위로 계속 축소하고, current root/theory/governance 깊이를 정리한다.
+완료: safe exact duplicate 29건 포인터화, 활성 미해결 duplicate 0, Master TOC v0.1/v0.2 원본문 archive 격리. 다음 단계: governance/theory의 평면 분류를 세분화하고 실제 이동은 reference graph 확인 뒤 최소화한다.
 
 ## 1. 현재 핵심 구조문제
 1. 활성 표면에 PROVENANCE_ARCHIVE 역할 경로 105개가 노출.
