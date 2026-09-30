@@ -49,8 +49,85 @@ def probe_survivor_continuation() -> dict:
     }
 
 
+def probe_enforcement_distribution_nonidentification() -> dict:
+    """KF-003: 같은 기대 제재값이 전혀 다른 실패분포를 숨길 수 있음을 보인다.
+
+    현재 E007의 enforcement_penalty는 단일 scalar다. 위험중립 기대효용만 보면
+    detection_probability * detected_penalty가 같은 여러 제재체계가 동일해진다.
+    하지만 '피해가 발생했고 제재도 실패한 branch'의 확률은 크게 다를 수 있다.
+    이 probe는 확률적 행동모형을 완성하는 것이 아니라 현재 scalar의 식별한계를
+    정확히 고정한다.
+    """
+    systems = [
+        {"name": "certain_small", "detection_probability": 1.0, "detected_penalty": 1.0},
+        {"name": "rare_large", "detection_probability": 0.1, "detected_penalty": 10.0},
+        {"name": "very_rare_huge", "detection_probability": 0.01, "detected_penalty": 100.0},
+    ]
+    rows = []
+    for system in systems:
+        expected_penalty = (
+            system["detection_probability"] * system["detected_penalty"]
+        )
+        rows.append({
+            **system,
+            "expected_penalty": expected_penalty,
+            "unpunished_harm_probability_if_attack_occurs": (
+                1.0 - system["detection_probability"]
+            ),
+        })
+    return {
+        "probe": "KF-003_enforcement_distribution_nonidentification",
+        "systems": rows,
+        "same_expected_penalty": len({
+            round(row["expected_penalty"], 12) for row in rows
+        }) == 1,
+        "unpunished_harm_probability_range": [
+            min(row["unpunished_harm_probability_if_attack_occurs"] for row in rows),
+            max(row["unpunished_harm_probability_if_attack_occurs"] for row in rows),
+        ],
+        "interpretation": (
+            "A scalar expected penalty cannot identify enforcement-failure risk; "
+            "branchwise detection and harm must remain separate."
+        ),
+    }
+
+
+def probe_substitution_nonidentification() -> dict:
+    """KF-006: current E007 state has no partner-identity/substitution variable.
+
+    Two worlds with identical numerical state and payoffs but different labels
+    'original partner' vs 'perfect substitute' are behaviorally identical here.
+    Therefore E007 cannot support a non-substitutability claim.
+    """
+    p = Params()
+    s = State()
+    original = {
+        leader: solve_sequential(s, p, leader)
+        for leader in ("A", "B")
+    }
+    perfect_substitute = {
+        leader: solve_sequential(State(**s.__dict__), p, leader)
+        for leader in ("A", "B")
+    }
+    return {
+        "probe": "KF-006_substitution_nonidentification",
+        "behaviorally_identical": original == perfect_substitute,
+        "original": original,
+        "perfect_substitute": perfect_substitute,
+        "interpretation": (
+            "Current E007 has zero identification power over partner identity or "
+            "copy/substitution value when all represented state/payoff variables match."
+        ),
+    }
+
+
 def main() -> None:
-    for result in (probe_refuse_semantics(), probe_survivor_continuation()):
+    for result in (
+        probe_refuse_semantics(),
+        probe_survivor_continuation(),
+        probe_enforcement_distribution_nonidentification(),
+        probe_substitution_nonidentification(),
+    ):
         print(result)
 
 
