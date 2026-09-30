@@ -164,12 +164,13 @@ FAILURE_SOURCE_SPECS: tuple[tuple[str, tuple[str, ...]], ...] = (
 
 FAILURE_TAG_PATTERNS: dict[str, tuple[str, ...]] = {
     "failure_lineage": (
-        "failure", "실패", "kill", "negative", "null", "철회", "폐기",
+        "failure", "failed", "실패", "kill", "negative", "null", "철회", "폐기",
         "원인", "cause", "provenance", "계보",
     ),
     "erasure_pruning": (
         "삭제", "소거", "버리", "prune", "pruning", "erase", "erased",
-        "살아남은 것만", "survivor", "survivorship",
+        "erasure", "delete", "deletion", "failed branch", "failed branches",
+        "retain only", "surviving theories", "살아남은 것만", "survivor", "survivorship",
     ),
     "irreversibility": ("비가역", "irreversible", "permanent", "영구"),
     "independent_recovery": (
