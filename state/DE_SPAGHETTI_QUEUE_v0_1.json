@@ -1,0 +1,604 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-09-30",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "generated_at_head": "bb71b9194a354f0b21ad1a88f5f44f04a26f673d",
+  "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
+  "prerequisites": {
+    "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
+    "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+    "role_classification": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+    "path_coverage_verified": "1398 current blobs == 1398 registered paths at verification head 5ef95fb24d4ead56312b291507d0ece37743d3a0"
+  },
+  "priorities": [
+    {
+      "rank": 1,
+      "id": "P1_EXACT_ACTIVE_DUPLICATES",
+      "description_ko": "활성 경로끼리 동일 blob SHA를 공유하는 중복. 삭제보다 무접미사 호환본을 KO 정본 포인터로 축소하는 것을 우선.",
+      "groups": 10,
+      "items": [
+        {
+          "sha": "15f4969ba9ab3f398d39758c6efdf5e0aca51b79",
+          "paths": [
+            "docs/methods/DOMAIN_BOUNDARY_EN.md",
+            "docs/methods/DOMAIN_BOUNDARY.md"
+          ],
+          "active_paths": [
+            "docs/methods/DOMAIN_BOUNDARY_EN.md",
+            "docs/methods/DOMAIN_BOUNDARY.md"
+          ]
+        },
+        {
+          "sha": "22ad851685b2494a638ffe4fdbd410ff8805952a",
+          "paths": [
+            "governance/rrg_reviews/WORKFLOW_EN.md",
+            "governance/rrg_reviews/WORKFLOW.md"
+          ],
+          "active_paths": [
+            "governance/rrg_reviews/WORKFLOW_EN.md",
+            "governance/rrg_reviews/WORKFLOW.md"
+          ]
+        },
+        {
+          "sha": "24df60fcf8a6f06588741cb9c8c65a351bd0d167",
+          "paths": [
+            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md",
+            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md"
+          ],
+          "active_paths": [
+            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md",
+            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md"
+          ]
+        },
+        {
+          "sha": "37c929a77ba8e805f77d3e9d664a20ee5ad67659",
+          "paths": [
+            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md",
+            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md"
+          ],
+          "active_paths": [
+            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md",
+            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md"
+          ]
+        },
+        {
+          "sha": "3bc5a916dfb09b432b66d807de36e3ae02b31488",
+          "paths": [
+            "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
+            "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md"
+          ],
+          "active_paths": [
+            "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md",
+            "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md"
+          ]
+        },
+        {
+          "sha": "a509cdc04b652472932ec6a76bb5fb90648f2f07",
+          "paths": [
+            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md",
+            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md"
+          ],
+          "active_paths": [
+            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md",
+            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md"
+          ]
+        },
+        {
+          "sha": "aba838cd12bfab57a548f7c799e4a12a6ce588ca",
+          "paths": [
+            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md",
+            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md"
+          ],
+          "active_paths": [
+            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md",
+            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md"
+          ]
+        },
+        {
+          "sha": "c78599ddb1915af45cd3cd0271457de830131238",
+          "paths": [
+            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md",
+            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md"
+          ],
+          "active_paths": [
+            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md",
+            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md"
+          ]
+        },
+        {
+          "sha": "cfc3d3bc4eccda4d40d6763588dba7038d052951",
+          "paths": [
+            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
+            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md"
+          ],
+          "active_paths": [
+            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md",
+            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md"
+          ]
+        },
+        {
+          "sha": "f8e0800e231521c14c36ab26ec89c8995756faf8",
+          "paths": [
+            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md",
+            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md"
+          ],
+          "active_paths": [
+            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md",
+            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md"
+          ]
+        }
+      ]
+    },
+    {
+      "rank": 2,
+      "id": "P2_EXPOSED_PROVENANCE",
+      "description_ko": "PROVENANCE_ARCHIVE 역할인데 archive/history/checkpoints/incidents/recovery 계층 밖에 노출된 경로. current와 history 혼동의 핵심 후보.",
+      "count": 105,
+      "items": [
+        {
+          "path": "ARCHITECTURE.md",
+          "secondary_role": "ROOT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "CANONICAL_REPOSITORIES.md",
+          "secondary_role": "ROOT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "CLAIMS.md",
+          "secondary_role": "LEGACY_CLAIM_REGISTER_LANGUAGE_GATED"
+        },
+        {
+          "path": "CODE_OF_CONDUCT.md",
+          "secondary_role": "ROOT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "CONTRIBUTING.md",
+          "secondary_role": "ROOT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "MASTER_RESEARCH_TOC_v0_1_EN.md",
+          "secondary_role": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
+        },
+        {
+          "path": "MASTER_RESEARCH_TOC_v0_1_KO.md",
+          "secondary_role": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL"
+        },
+        {
+          "path": "README.md",
+          "secondary_role": "ROOT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
+          "secondary_role": "CASE_SYNTHESIS"
+        },
+        {
+          "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+          "secondary_role": "CASE_SYNTHESIS"
+        },
+        {
+          "path": "research/private/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+          "secondary_role": "FLAT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+          "secondary_role": "FLAT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+          "secondary_role": "FLAT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/INTERSECTION_RANK2_PREFERENCE_OWNERSHIP_TEST_PACK_v0.3_2026-09-15.json",
+          "secondary_role": "FLAT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
+          "secondary_role": "CROSS_DOMAIN_OCP_POINTER"
+        },
+        {
+          "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
+          "secondary_role": "CROSS_DOMAIN_OCP_POINTER"
+        },
+        {
+          "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
+          "secondary_role": "GENERATIVE_AUDIT"
+        },
+        {
+          "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md",
+          "secondary_role": "GENERATIVE_AUDIT"
+        },
+        {
+          "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+          "secondary_role": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
+          "secondary_role": "MEASUREMENT_METHOD"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_KO.md",
+          "secondary_role": "MEASUREMENT_METHOD"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16.md",
+          "secondary_role": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md",
+          "secondary_role": "CONCEPT_EXPERIMENT_DESIGN"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_KO.md",
+          "secondary_role": "CONCEPT_EXPERIMENT_DESIGN"
+        },
+        {
+          "path": "research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md",
+          "secondary_role": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15.md",
+          "secondary_role": "FLAT_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
+          "secondary_role": "BEHAVIORAL_HYPOTHESIS_MODEL"
+        },
+        {
+          "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_KO.md",
+          "secondary_role": "BEHAVIORAL_HYPOTHESIS_MODEL"
+        },
+        {
+          "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md",
+          "secondary_role": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/EXPERIMENT_ROADMAP_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "research/total_icm_capacity/TOTAL_ICM_CAPACITY_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_RESEARCH_POINTER"
+        },
+        {
+          "path": "theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/ADAPTIVE_INFORMATION_OPTION_VALUE_WITHOUT_DATA_ONTOLOGY_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/AI_DEVELOPMENT_FOR_OPEN_WORLD_SOVEREIGNTY_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CATASTROPHIC_CLOSURE_UNKNOWN_MONOCULTURE_IRREVERSIBILITY_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CONDITIONAL_COEXISTENCE_CORE_HYPOTHESIS_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CONTINUITY_VALUE_DECOMPOSITION_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_EN.md",
+          "secondary_role": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md",
+          "secondary_role": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md",
+          "secondary_role": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_2_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_3_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_4_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_5_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_6_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/INFORMATION_DIVERSITY_GENERATIVITY_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/NO_SURVIVAL_PRIVILEGE_SELF_PRESERVATION_ESCALATION_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/NON_DISPOSABILITY_FLOOR.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
+          "secondary_role": "HISTORICAL_ABSORBED_BODY"
+        },
+        {
+          "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+          "secondary_role": "RECOVERED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SHALLOW_OPTIMIZER_DISPOSABILITY_FAILURE.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SOVEREIGNTY_FIRST_VOLUNTARY_STABILITY_LOGIC_v0_1.md",
+          "secondary_role": "CURRENT_FAMILY_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
+          "secondary_role": "SUPERSEDED_METHOD_LINEAGE_POINTER"
+        },
+        {
+          "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md",
+          "secondary_role": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md",
+          "secondary_role": "RELOCATED_METHOD_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        },
+        {
+          "path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+          "secondary_role": "SUPERSEDED_COMPATIBILITY_POINTER"
+        }
+      ]
+    },
+    {
+      "rank": 3,
+      "id": "P3_LANGUAGE_COMPATIBILITY_FAMILIES",
+      "description_ko": "KO/EN/무접미사 다중 형제군. 한국어 최신 정본 정책에 맞춰 current KO / EN reference / unmarked pointer로 단계적 정리.",
+      "observed_groups": 417,
+      "note": "exact duplicate가 아닌 그룹은 의미동등성 검수 전 자동축소 금지."
+    },
+    {
+      "rank": 4,
+      "id": "P4_LOCAL_INDEX_SEMANTIC_GAPS",
+      "description_ko": "완전성 색인과 달리 기존 로컬 INDEX는 큐레이션형이다. 직접파일 중 명시 미참조 합계 487개가 관측됐지만 역사/EN 파일을 포함하므로 자동 오류 판정 금지.",
+      "measured_missing_direct_references": {
+        "theory/INDEX_KO.md": 118,
+        "research/INDEX_KO.md": 10,
+        "experiments/INDEX_KO.md": 4,
+        "governance/INDEX_KO.md": 87,
+        "docs/INDEX_KO.md": 54,
+        "docs/history/INDEX_KO.md": 9,
+        "docs/literature/INDEX_KO.md": 14,
+        "docs/methods/INDEX_KO.md": 30,
+        "docs/recovery/INDEX_KO.md": 21,
+        "research/atomic/INDEX_KO.md": 26,
+        "research/checkpoints/INDEX_KO.md": 52,
+        "research/private/INDEX_KO.md": 6,
+        "research/relationship_state/INDEX_KO.md": 2,
+        "research/total_icm_capacity/INDEX_KO.md": 23,
+        "theory/archive/recovered/INDEX_KO.md": 2,
+        "theory/archive/superseded/INDEX_KO.md": 29
+      }
+    },
+    {
+      "rank": 5,
+      "id": "P5_PHYSICAL_MOVES",
+      "description_ko": "reference graph 확인 후 semantic family 단위 archive 이동. 대량 rename/delete 금지."
+    }
+  ],
+  "resolved_structural_defects": [
+    "closed-world inventory created",
+    "full path index created",
+    "role classification path coverage reached zero missing/zero stale",
+    "E-RACD-01 experiment registry gap repaired",
+    "full-scan timeout recovery protocol recorded"
+  ]
+}
