@@ -95,8 +95,8 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 - `CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md` — **S09C1: MOVED / compatibility pointer** → `../docs/methods/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED_KO.md`가 현재 KEEP_AS_METHOD 본문
 - `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md` — **S11 recovered compatibility pointer**. 현재 활성 본문은 `EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_KO.md`; 복구 원본문은 `archive/recovered/`에 보존
 - `MINIMUM_SOVEREIGNTY_FLOOR_v0_1_RECOVERED_KO.md`
-- `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — S05 HISTORICAL: LR/PR·전환·anti-cartel·Coexistence Basin의 회수 parent reservoir
-- `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — S05 HISTORICAL: FEQ·비양도성·scale/growth/governance/copy-attack 설계 delta provenance
+- `RESOURCE_CONSTITUTION_v0_1_RECOVERED.md` — recovered compatibility pointer. 원본문: `archive/recovered/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`; LR/PR·전환·anti-cartel·Coexistence Basin의 회수 parent reservoir
+- `RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md` — recovered compatibility pointer. 원본문: `archive/recovered/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`; FEQ·비양도성·scale/growth/governance/copy-attack 설계 delta provenance
 - `FINAL_PURPOSE_AND_INVARIANTS_v0_1~v0_6_*.md`
 - `AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1*.md`
 - `EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md`
