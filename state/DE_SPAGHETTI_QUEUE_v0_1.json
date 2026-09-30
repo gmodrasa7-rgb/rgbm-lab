@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "0cce7bd7075de78b644362cc3bac901534a85154",
+  "generated_at_head": "26658692d2617fcaba82e7aba70ec7b707278708",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -16,97 +16,8 @@
       "rank": 1,
       "id": "P1_EXACT_ACTIVE_DUPLICATES",
       "description_ko": "활성 경로끼리 동일 blob SHA를 공유하는 중복. 삭제보다 무접미사 호환본을 KO 정본 포인터로 축소하는 것을 우선.",
-      "groups": 8,
-      "items": [
-        {
-          "sha": "22ad851685b2494a638ffe4fdbd410ff8805952a",
-          "paths": [
-            "governance/rrg_reviews/WORKFLOW.md",
-            "governance/rrg_reviews/WORKFLOW_EN.md"
-          ],
-          "active_paths": [
-            "governance/rrg_reviews/WORKFLOW.md",
-            "governance/rrg_reviews/WORKFLOW_EN.md"
-          ]
-        },
-        {
-          "sha": "24df60fcf8a6f06588741cb9c8c65a351bd0d167",
-          "paths": [
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md"
-          ],
-          "active_paths": [
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md",
-            "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_EN.md"
-          ]
-        },
-        {
-          "sha": "37c929a77ba8e805f77d3e9d664a20ee5ad67659",
-          "paths": [
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md"
-          ],
-          "active_paths": [
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md",
-            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_EN.md"
-          ]
-        },
-        {
-          "sha": "a509cdc04b652472932ec6a76bb5fb90648f2f07",
-          "paths": [
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md"
-          ],
-          "active_paths": [
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md",
-            "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18_EN.md"
-          ]
-        },
-        {
-          "sha": "aba838cd12bfab57a548f7c799e4a12a6ce588ca",
-          "paths": [
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md"
-          ],
-          "active_paths": [
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md",
-            "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18_EN.md"
-          ]
-        },
-        {
-          "sha": "c78599ddb1915af45cd3cd0271457de830131238",
-          "paths": [
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md"
-          ],
-          "active_paths": [
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md",
-            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md"
-          ]
-        },
-        {
-          "sha": "cfc3d3bc4eccda4d40d6763588dba7038d052951",
-          "paths": [
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md"
-          ],
-          "active_paths": [
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md",
-            "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md"
-          ]
-        },
-        {
-          "sha": "f8e0800e231521c14c36ab26ec89c8995756faf8",
-          "paths": [
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md"
-          ],
-          "active_paths": [
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md",
-            "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md"
-          ]
-        }
-      ]
+      "groups": 0,
+      "items": []
     },
     {
       "rank": 2,
@@ -581,6 +492,14 @@
   ],
   "resolved_actions": [
     "docs/methods/DOMAIN_BOUNDARY.md exact duplicate body -> compatibility pointer",
-    "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md exact duplicate body -> compatibility pointer"
+    "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md exact duplicate body -> compatibility pointer",
+    "docs/methods/OPERATOR_PROFILE_KOREAN_NATURAL_LANGUAGE_ONLY_2026-09-18.md exact duplicate body -> compatibility pointer",
+    "docs/methods/OPEN_RESEARCH_RELEASE_LOOP_2026-09-18.md exact duplicate body -> compatibility pointer",
+    "docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md exact duplicate body -> compatibility pointer",
+    "governance/INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15.md exact duplicate body -> compatibility pointer",
+    "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1.md exact duplicate body -> compatibility pointer",
+    "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18.md exact duplicate body -> compatibility pointer",
+    "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md exact duplicate body -> compatibility pointer",
+    "governance/rrg_reviews/WORKFLOW.md exact duplicate body -> compatibility pointer"
   ]
 }
