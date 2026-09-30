@@ -376,6 +376,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "EXECUTED_SYNTHETIC",
       "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E047:objective_provenance_decomposition",
+      "legacy_numeric_id": "E047",
+      "slug": "objective_provenance_decomposition",
+      "path": "experiments/047_objective_provenance_decomposition/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "IDENTIFICATION_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
     }
   ]
 }
