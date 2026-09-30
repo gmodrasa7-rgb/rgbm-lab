@@ -1,4 +1,10 @@
-# Project Intersection 연구 지도 — 한글 원본1
+# Project Intersection
+
+> **현재 live 구조 권위 — 2026-09-30**
+> 현재 파일 존재·경로 완전성은 `main` recursive Git tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json`의 path-set 일치로 판정한다.
+> `state/ARTIFACT_INVENTORY_v0_3.json`과 아래 1,294-path 수치는 2026-09-29 의미검수 snapshot provenance이며 live path authority가 아니다.
+> 최상위 저장소 의미 라우터는 `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`; 이 문서는 연구 인과·검증 흐름의 상세지도다.
+ 연구 지도 — 한글 원본1
 ### 2026-09-21
 
 상태: **ACTIVE NAVIGATION CANON**
@@ -9,7 +15,8 @@
 ### 전체 목차 / 과부하 제어
 - `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 상위 Master TOC. 전체 저장소를 5개 검수 단위로 분할.
 - `state/MASTER_TOC_COMPLETION_STATE_v0_3.json` — 현재 tree/분할 상태.
-- `state/ARTIFACT_INVENTORY_v0_3.json` — 현재 구조 inventory.
+- `docs/index/FULL_PATH_INDEX_v0_1_KO.md` + `state/REPOSITORY_CLASSIFICATION_v0_3.json` — 현재 live 구조/path 역할 판정.
+- `state/ARTIFACT_INVENTORY_v0_3.json` — 2026-09-29 고정 snapshot provenance.
 - `state/SEMANTIC_MAPPING_QUEUE_v0_3.json` — 5분할 의미검수 queue.
 - `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념목차 역사/참조판. v0.2 의미검수 완료 전까지 병행 참조.
 
