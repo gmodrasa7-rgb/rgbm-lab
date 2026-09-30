@@ -79,5 +79,55 @@
     "preregistered_quasi_experiment": "CONDITIONAL_ON_IDENTIFICATION_ASSUMPTIONS",
     "randomized_intervention": "STRONGER_CAUSAL_EVIDENCE_WITH_DOMAIN_LIMITS",
     "cross_domain_replication": "REQUIRED_BEFORE_BROAD_GENERALIZATION"
+  },
+  "phase1_lock": {
+    "scope": "GENERATIVE_G_H_HISTORY_DEPENDENCE_ONLY",
+    "unit": "us_public_firm_x_fiscal_year",
+    "canonical_firm_id": "SEC_CIK",
+    "preregister_before_outcome_inspection": true,
+    "predictors": {
+      "G_t": [
+        "research_and_development_expense_over_revenue",
+        "research_and_development_expense_over_assets"
+      ],
+      "H_t": [
+        "decayed_prior_patent_stock_unweighted",
+        "decayed_prior_patent_stock_quality_weighted"
+      ]
+    },
+    "outcomes": [
+      "next_period_patent_count",
+      "next_period_patent_quality_or_novelty_metric"
+    ],
+    "controls": [
+      "revenue",
+      "assets",
+      "cash",
+      "debt",
+      "industry_effects",
+      "year_effects"
+    ],
+    "model_comparison": {
+      "static": "current_G_plus_capacity_controls",
+      "dynamic": "static_plus_H",
+      "evaluation": "same_out_of_sample_split_or_rolling_origin"
+    },
+    "failure_conditions": [
+      "no_out_of_sample_improvement_across_reasonable_H_definitions",
+      "effect_depends_on_small_set_of_firms_or_industries",
+      "entity_resolution_or_patent_propensity_controls_reverse_or_eliminate_result",
+      "lagged_stock_effect_disappears_after_size_and_autocorrelation_controls"
+    ],
+    "prohibited_inference": [
+      "A_or_K_capture_claim",
+      "hysteresis_claim",
+      "recursive_decompounding_claim",
+      "universal_human_or_AI_law"
+    ]
+  },
+  "official_source_revalidation": {
+    "date": "2026-09-30",
+    "sec": "data.sec.gov companyfacts/submissions + nightly bulk archives",
+    "uspto": "PatentsView via USPTO Open Data Portal; disambiguated data through 2025-12-31"
   }
 }
