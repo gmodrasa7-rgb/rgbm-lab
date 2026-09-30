@@ -1,7 +1,7 @@
 
 # E035 — Reasoning Regression Gate Replay Benchmark
 
-Status: **repository gate implemented / challenge corpus initialized / live-model A–E execution pending**
+Status: **repository gate implemented / historical failure-memory hardcoding added / live-model A–E execution pending**
 
 ## Research question
 
@@ -129,3 +129,55 @@ The repository now contains:
 
 The remaining experiment is the live/model comparison among conditions A–E.
 That test must determine whether the gate improves actual reasoning rather than merely repository hygiene.
+
+
+## Historical Failure Memory hardcoding — 2026-10-01
+
+E035/RRG now treats prior failures as a reusable machine input rather than relying on model memory.
+
+`engine/live_reasoning_packet.py` deterministically compiles records from explicit failure surfaces already in the repository:
+
+- `KNOWN_FAILURES*.md`;
+- governance/process incidents;
+- failure/counterexample checkpoints;
+- correction/attack logs;
+- the structured RRG challenge corpus;
+- canonical correction/regression policies.
+
+Each record keeps:
+- stable failure id;
+- source path and source kind;
+- title/status;
+- structural failure tags;
+- searchable source excerpt.
+
+Retrieval has three layers:
+
+1. lexical + structural-tag ranking against the current query;
+2. canonical regression cases explicitly named by a matched family are force-included even when Korean/English lexical overlap is weak;
+3. one historical failure is deterministically resurfaced even when no direct match exists, to attack ontology blindness.
+
+This is intentionally narrower than treating every negative sentence in the repository as a failure. The source surfaces are explicit and auditable.
+
+### Promotion hard gate
+
+For RRG reviews dated 2026-10-01 or later, `KEEP` or `MODIFY` requires:
+
+- `failure_memory_checked: true`;
+- `matched_failure_refs: [...]`;
+- non-empty `failure_transfer_notes`;
+- if no match exists, a non-empty `failure_memory_no_match_reason`.
+
+Historical pre-cutoff reviews are not invalidated retroactively.
+
+### What this does not prove
+
+- lexical/tag retrieval is not semantic completeness;
+- the failure compiler does not prove that all repository failures are indexed;
+- deterministic resurfacing can surface irrelevant cases and must be treated as a challenge, not evidence;
+- code/test presence is not runtime PASS;
+- E035 still needs held-out live/model A–E execution to measure RegressionRate, UserRescueRate, false blocks and transfer benefit.
+
+The intended loop is:
+
+`new problem → compile prior failures → retrieve structurally similar failures → transfer causal lesson → generate/modify hypothesis → test → append new failure lineage`.
