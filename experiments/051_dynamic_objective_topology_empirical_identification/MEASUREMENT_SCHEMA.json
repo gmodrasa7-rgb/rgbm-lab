@@ -1,0 +1,83 @@
+{
+  "protocol_uid": "E051:dynamic_objective_topology_empirical_identification",
+  "status": "DESIGNED_NOT_EXECUTED",
+  "unit_of_analysis": "agent_or_organization_x_time",
+  "required_fields": [
+    {
+      "name": "time",
+      "type": "ordinal_or_timestamp"
+    },
+    {
+      "name": "unit_id",
+      "type": "stable_identifier"
+    },
+    {
+      "name": "surplus_capacity",
+      "symbol": "S_t",
+      "role": "capacity_above_floor"
+    },
+    {
+      "name": "generative_allocation",
+      "symbol": "G_t",
+      "role": "generation_exploration_recovery_mutual"
+    },
+    {
+      "name": "appropriative_allocation",
+      "symbol": "A_t",
+      "role": "exclusive_or_recursive_advantage_allocation"
+    },
+    {
+      "name": "generative_stock",
+      "symbol": "H_t",
+      "role": "lagged_future_option_or_generation_stock"
+    },
+    {
+      "name": "recursive_advantage_stock",
+      "symbol": "K_t",
+      "role": "lagged_advantage_that_can_raise_future_A_return"
+    },
+    {
+      "name": "outside_option",
+      "symbol": "O_t",
+      "role": "practical_exit_or_alternative_path"
+    },
+    {
+      "name": "a_friction",
+      "symbol": "F_t",
+      "role": "friction_or_competition_against_recursive_A_return"
+    },
+    {
+      "name": "reward_g",
+      "symbol": "R_G_t",
+      "role": "current_observable_relative_return_G"
+    },
+    {
+      "name": "reward_a",
+      "symbol": "R_A_t",
+      "role": "current_observable_relative_return_A"
+    },
+    {
+      "name": "intervention",
+      "symbol": "I_t",
+      "role": "exogenous_or_quasi_exogenous_change"
+    },
+    {
+      "name": "next_allocation",
+      "symbol": "Y_t1",
+      "role": "future_choice_outcome"
+    }
+  ],
+  "identification_checks": [
+    "lagged_stock_incremental_predictive_value_after_current_reward_controls",
+    "intervention_x_stock_interaction",
+    "state_reset_comparison",
+    "reward_only_vs_recursive_link_removal",
+    "out_of_sample_static_vs_dynamic_model"
+  ],
+  "evidence_rules": {
+    "correlation_only": "NOT_CAUSAL",
+    "preregistered_quasi_experiment": "CONDITIONAL_ON_IDENTIFICATION_ASSUMPTIONS",
+    "randomized_intervention": "STRONGER_CAUSAL_EVIDENCE_WITH_DOMAIN_LIMITS",
+    "cross_domain_replication": "REQUIRED_BEFORE_BROAD_GENERALIZATION"
+  }
+}
