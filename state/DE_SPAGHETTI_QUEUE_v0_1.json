@@ -602,5 +602,19 @@
     "physical_experiment_dirs": 48,
     "registry_experiment_dirs": 48,
     "exposed_provenance_nonpointer_bodies": 0
+  },
+  "latest_revalidation": {
+    "effective_date": "2026-09-30",
+    "verified_head_before_state_record": "8cef23d41091482065c670a25e50b41de7d8b5ef",
+    "blobs": 1419,
+    "directories": 95,
+    "tree_truncated": false,
+    "classification_missing": 0,
+    "classification_stale": 0,
+    "full_path_index_missing": 0,
+    "full_path_index_stale": 0,
+    "contents_spotcheck": "ROOT 60/60; theory 169/169; experiments 54/54; state 69/69",
+    "path_changes_since_full_path_index_base": 0,
+    "verdict": "RESOLVED_CURRENTLY__MOVE_TO_SEMANTIC_REVIEW_S03"
   }
 }
