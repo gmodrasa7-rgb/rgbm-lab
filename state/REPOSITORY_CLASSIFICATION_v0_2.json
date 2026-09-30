@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 36,
-    "total_confirmed_paths": 1330,
+    "confirmed_post_snapshot_additions": 38,
+    "total_confirmed_paths": 1332,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 234,
+    "PROVENANCE_ARCHIVE": 236,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 28,
     "METHODS_SUPPORT": 113,
@@ -11784,6 +11784,26 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+      "sha": "471285bb53b92e0e4052c1ad055767e3b7e85f82",
+      "size": 1660,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
+      "sha": "a8cda856625ea4100a11456d6e6369047ae0b597",
+      "size": 4580,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_1.md",
       "sha": "d123596599f7e93726cb4e89eaf4c3f5e5efb968",
       "size": 541,
@@ -13367,7 +13387,8 @@
   "physical_cleanup": {
     "status": "IN_PROGRESS_SMALL_BATCHES",
     "completed": [
-      "candidate_set_closure_v0_1_archive_pointer_conversion"
+      "candidate_set_closure_v0_1_archive_pointer_conversion",
+      "recursive_extractive_capacity_v0_1_archive_pointer_conversion"
     ]
   }
 }
