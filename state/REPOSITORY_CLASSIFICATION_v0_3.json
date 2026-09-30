@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1433,
     "tree_truncated": false,
-    "current_head_after_incremental": "ef634a65d89042d5da71a11c65600596a24c8474",
+    "current_head_after_incremental": "6302f2a8f2b63da305484939d4bb59dac1c25b79",
     "current_head_blobs": 1433,
     "incremental_added_after_initial_v0_3": 3
   },
@@ -46,15 +46,15 @@
   },
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
-    "GOVERNANCE_PROCESS": 127,
-    "PROVENANCE_ARCHIVE": 270,
-    "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 57,
+    "GOVERNANCE_PROCESS": 41,
+    "PROVENANCE_ARCHIVE": 331,
+    "REVIEW_AUDIT": 171,
+    "NAVIGATION_CORE": 58,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
-    "RESEARCH_DESIGN": 77,
-    "STATE_REGISTRY": 69,
+    "RESEARCH_DESIGN": 83,
+    "STATE_REGISTRY": 84,
     "THEORY_ACTIVE": 96
   },
   "rules": [
@@ -6205,9 +6205,9 @@
       "sha": "f8e0800e231521c14c36ab26ec89c8995756faf8",
       "size": 2600,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6216,8 +6216,8 @@
       "size": 2502,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6225,9 +6225,9 @@
       "sha": "c7b7b1e27f781458eaa62450b6a42c9bdda426da",
       "size": 440,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6235,9 +6235,9 @@
       "sha": "83f19143c785565fa3a7d28792389515ad6d1aad",
       "size": 4918,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6246,8 +6246,8 @@
       "size": 5002,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6255,9 +6255,9 @@
       "sha": "2230d55f2d31ecc405a3b0dc6de6d9176710362d",
       "size": 337,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6265,9 +6265,9 @@
       "sha": "33cde012fd5216c787a86284f92f7757544f2b48",
       "size": 1114,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6275,9 +6275,9 @@
       "sha": "0e73a361d62a79a7b0692eef51eca4bc7c6ed1e1",
       "size": 1262,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6285,9 +6285,9 @@
       "sha": "e1ebab04dafc04b0d86218ace8bd8c9fcdc2f7b2",
       "size": 549,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6295,9 +6295,9 @@
       "sha": "81c08b421f450161dc5ecfdcb43c89e3855775d6",
       "size": 3543,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6306,8 +6306,8 @@
       "size": 3930,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6315,9 +6315,9 @@
       "sha": "c4df2532fe8fc2d46261b2712dfb3350d00254f9",
       "size": 332,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6325,9 +6325,9 @@
       "sha": "aad02bf8dafb3820ae565db5928648d1a8619639",
       "size": 2341,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6335,9 +6335,9 @@
       "sha": "4ec61ce7a6184cbec01010944997d7673f3f7c7e",
       "size": 2331,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6345,9 +6345,9 @@
       "sha": "4068d879a5c79be3769218ac96bbac7589dcf80a",
       "size": 4076,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6356,8 +6356,8 @@
       "size": 3442,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6365,9 +6365,9 @@
       "sha": "fe1ce63bcf952fc1dd998fde32db6dce5cfcdf23",
       "size": 2757,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6376,8 +6376,8 @@
       "size": 4426,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6385,9 +6385,9 @@
       "sha": "a3296e106779ac65c414fe09eba8fec225d547be",
       "size": 5063,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6395,9 +6395,9 @@
       "sha": "719c44b94046b25d3a7d2af757994b771a081969",
       "size": 5884,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6405,9 +6405,9 @@
       "sha": "da5050bd86b47d508e03c75d82d4b59331e9aa18",
       "size": 486,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6415,9 +6415,9 @@
       "sha": "a1b205f963d92d521c69658cd17f9a28bbd48474",
       "size": 468,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6425,9 +6425,9 @@
       "sha": "723d5101a3bc8ced09700b18f9c717c55f5a43ff",
       "size": 5208,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6435,9 +6435,9 @@
       "sha": "e3d5e5832171f60610ba941fd88c9bcd90b3c5ca",
       "size": 8822,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6445,9 +6445,9 @@
       "sha": "037d1a83dbb17328f19702a00b3c99f529399023",
       "size": 3970,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6455,9 +6455,9 @@
       "sha": "2f2c057fea719669ea93f15f35ef780cad33c2b7",
       "size": 4845,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6465,9 +6465,9 @@
       "sha": "f804e4ded6df6697d1cc44b09e0a89872d218d6d",
       "size": 5319,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6475,9 +6475,9 @@
       "sha": "2aa7a28ac379c4127d9fae81b99ae1506762469f",
       "size": 2933,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6485,9 +6485,9 @@
       "sha": "6da3e8f16cc9edb43b17a9c2fb921f1d05bd56cf",
       "size": 3189,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6495,9 +6495,9 @@
       "sha": "85e86fef88043f57e59356f58d626264ae724711",
       "size": 2870,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6505,9 +6505,9 @@
       "sha": "544892d6133a764ba727353f362adafa95792aa1",
       "size": 482,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6515,9 +6515,9 @@
       "sha": "8bce0e0d845805cd0679848e0558f8e0c582b029",
       "size": 3436,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6525,9 +6525,9 @@
       "sha": "de847ad80b6fb94a24cbde6a780e87ae3c1488bb",
       "size": 4818,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6535,9 +6535,9 @@
       "sha": "2c6e85d073ad21ff9bafa44a1a7c727f5d5959dc",
       "size": 2037,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6545,9 +6545,9 @@
       "sha": "9eea4ad9db7994c475ba319e3221845f277bc54a",
       "size": 6477,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6555,9 +6555,9 @@
       "sha": "c0a8c6e060362912ec0128911ed7a6663169164e",
       "size": 4075,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6565,9 +6565,9 @@
       "sha": "ae43bc71481f7d576d5bdc8d2d66d99ea722833e",
       "size": 4857,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_BODY",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6575,9 +6575,9 @@
       "sha": "d70107f1a442c1340bd132b1c0e32d27a5b31df2",
       "size": 1151,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6586,8 +6586,8 @@
       "size": 6688,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6595,9 +6595,9 @@
       "sha": "f6bd0014638adb7c278c41e4adf24807ada71a1a",
       "size": 7291,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6606,8 +6606,8 @@
       "size": 7219,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6615,9 +6615,9 @@
       "sha": "705e2cbc042db3f18e92978defa0d71d06a26721",
       "size": 298,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6625,9 +6625,9 @@
       "sha": "37c929a77ba8e805f77d3e9d664a20ee5ad67659",
       "size": 1590,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6636,8 +6636,8 @@
       "size": 1759,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6645,9 +6645,9 @@
       "sha": "d07db550ccf64c557b0818db9f2688d9f8017cc2",
       "size": 467,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6655,9 +6655,9 @@
       "sha": "5dc4641d60be76594cb055931bc8fb340561e8a9",
       "size": 7924,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6665,9 +6665,9 @@
       "sha": "3596d53396fb5a971df9897706f2296ac4011c90",
       "size": 9331,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6675,9 +6675,9 @@
       "sha": "973a4ccb99a441f496452573cd94731853a30952",
       "size": 912,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6686,8 +6686,8 @@
       "size": 2560,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6695,9 +6695,9 @@
       "sha": "0fa313a07b95790e5158bd3b0998c0e741091634",
       "size": 11215,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6705,9 +6705,9 @@
       "sha": "2a59b33a99f541b2d778f259336dc0ce4eedd48f",
       "size": 5455,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6715,9 +6715,9 @@
       "sha": "7508caa49b6b559a6794a90eb3cb3c9130f30c3d",
       "size": 2410,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6725,9 +6725,9 @@
       "sha": "b1a1efce483d5635b256be61dae76bf066b25020",
       "size": 7268,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -6735,9 +6735,9 @@
       "sha": "be221a23fbb9ea866c57356690e828dcba69d7ef",
       "size": 1941,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6746,8 +6746,8 @@
       "size": 3081,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6755,9 +6755,9 @@
       "sha": "d55e3720760b986a4acc9a1b7801627f8ee8a0f6",
       "size": 4511,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6766,8 +6766,8 @@
       "size": 4469,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6775,9 +6775,9 @@
       "sha": "26e0f0dfd46e755732652156edbb5a8fc59f81eb",
       "size": 8482,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6785,9 +6785,9 @@
       "sha": "04d9664ee771ed4033ae0ac57ebf8ef1a95db030",
       "size": 18479,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6795,9 +6795,9 @@
       "sha": "91a2ca21736f0abad2e1480d1b1145d0cb608a30",
       "size": 2874,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6806,8 +6806,8 @@
       "size": 3067,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6815,9 +6815,9 @@
       "sha": "a3634bfd09959c8a75f16a276aa61bbe9a808209",
       "size": 438,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6825,9 +6825,9 @@
       "sha": "61e63e5d84ae8d812b5f26e49236ca8984882e67",
       "size": 1294,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6836,8 +6836,8 @@
       "size": 2751,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6845,9 +6845,9 @@
       "sha": "c50d91d776b57be82623568a0339944ce41fe1ef",
       "size": 3595,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6856,8 +6856,8 @@
       "size": 4242,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6865,9 +6865,9 @@
       "sha": "b12a2adfe0a15f303f8a9a439019bdef610c4f68",
       "size": 4019,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6876,8 +6876,8 @@
       "size": 3822,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6885,9 +6885,9 @@
       "sha": "83bd6ff3912312d12b2f1712bc2b68374f91e90b",
       "size": 5032,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_AUDIT",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6895,9 +6895,9 @@
       "sha": "e6518ab36c4b9507ded152904f23ee6cfa55ab5e",
       "size": 5266,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "GOVERNANCE_AUDIT_OR_KILL_TEST",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6965,9 +6965,9 @@
       "sha": "9cc5e5daffee0462dcca28e077e38fa987d12845",
       "size": 2316,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_NAVIGATION",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6975,9 +6975,9 @@
       "sha": "010ab93c48516da5ae931f2c030e66304d6b20db",
       "size": 2759,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -6985,9 +6985,9 @@
       "sha": "24df60fcf8a6f06588741cb9c8c65a351bd0d167",
       "size": 2624,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -6995,9 +6995,9 @@
       "sha": "4fb7ade88dfee8255d91b39acee9f5f56a386d92",
       "size": 2755,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7005,9 +7005,9 @@
       "sha": "fe64bd599b5b5148d138749b151fd721e4cc0965",
       "size": 476,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7015,9 +7015,9 @@
       "sha": "c78599ddb1915af45cd3cd0271457de830131238",
       "size": 3341,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7026,8 +7026,8 @@
       "size": 3359,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7035,9 +7035,9 @@
       "sha": "2af3c088b5947c2dad37ed5b3867b8e661c8dd64",
       "size": 450,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7045,9 +7045,9 @@
       "sha": "8de45251ac9e9ffe7d1f821a1a9ddff1ab9b2976",
       "size": 16699,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -7055,9 +7055,9 @@
       "sha": "680b629710bbf3cd99dce710df9dc1080b020684",
       "size": 2784,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7066,8 +7066,8 @@
       "size": 5478,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7075,9 +7075,9 @@
       "sha": "d4b4f9cb1edd8a121d8988a8cca2d143587c994e",
       "size": 1165,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7086,8 +7086,8 @@
       "size": 2042,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7095,9 +7095,9 @@
       "sha": "7adc509bc5039ed9e1c3db6b2695eba454aab2e8",
       "size": 3926,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_AUDIT",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7105,9 +7105,9 @@
       "sha": "31b49d68fde9450cd203d8a6fff5fe4052598132",
       "size": 4149,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "GOVERNANCE_AUDIT_OR_KILL_TEST",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7115,9 +7115,9 @@
       "sha": "7442a2791770e2e90b39e44b24afbb2d405ed2c1",
       "size": 12625,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_AUDIT",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7125,9 +7125,9 @@
       "sha": "ea97e5c57d89c230c1af2bf77e44966b63f331b7",
       "size": 14681,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "GOVERNANCE_AUDIT_OR_KILL_TEST",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7135,9 +7135,9 @@
       "sha": "71c9527e59ec6a95df83f78c2e362b9ba1eceae1",
       "size": 540,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "AUDIT_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7145,9 +7145,9 @@
       "sha": "872d19696364a81b0a6c7609896fea459c00ad7a",
       "size": 455,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7155,9 +7155,9 @@
       "sha": "8393e381b31bc4618cc9455dc1817c9f206be642",
       "size": 4842,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7166,8 +7166,8 @@
       "size": 4862,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7175,9 +7175,9 @@
       "sha": "8d4c48069af43f8c56be13dfcc3f7fb1f27a4b35",
       "size": 5860,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7186,8 +7186,8 @@
       "size": 6841,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7195,9 +7195,9 @@
       "sha": "551101c35470c8cc07bac45ddd04686006f0461c",
       "size": 400,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7205,9 +7205,9 @@
       "sha": "a6e7e2f6fc7e62b5e258c40676eed938a6209f74",
       "size": 3491,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_RESEARCH",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7215,9 +7215,9 @@
       "sha": "f3a6788e1599e6d333d762fca9eba58a12e82f6b",
       "size": 4990,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "GOVERNANCE_RESEARCH_HYPOTHESIS",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7225,9 +7225,9 @@
       "sha": "c53d4c34969a309c3d1f0e1a27bbba4696a61657",
       "size": 317,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_SUPERSEDED_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7235,9 +7235,9 @@
       "sha": "5360a937122caeb994b0b8ca6f4393f08b070442",
       "size": 6943,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7246,8 +7246,8 @@
       "size": 7271,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7255,9 +7255,9 @@
       "sha": "0b3bab300a5103165fdfc395834da7d1ef5e2a6a",
       "size": 332,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7265,9 +7265,9 @@
       "sha": "02875e5d9639875877dbb37b622244cf6fbcc013",
       "size": 6044,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE_REGISTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7276,8 +7276,8 @@
       "size": 5946,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_REGISTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7285,9 +7285,9 @@
       "sha": "71beb0125b2f863be5f2df00154a6c9499b1546d",
       "size": 433,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7295,9 +7295,9 @@
       "sha": "64eba74368395f710af21ec814de6772df419647",
       "size": 981,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -7305,9 +7305,9 @@
       "sha": "24915638330f4f68fbb0c28cc495452632dd1275",
       "size": 2344,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7316,8 +7316,8 @@
       "size": 2517,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "EXTERNAL_RESEARCH_OS_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7326,8 +7326,8 @@
       "size": 1594,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "EXTERNAL_RESEARCH_OS_POINTER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7335,9 +7335,9 @@
       "sha": "8b5fd5064443aede30c3b1abf52776bf6b32a38b",
       "size": 7611,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -7345,9 +7345,9 @@
       "sha": "68187d78fac6b16efa38f409d019568199279a7d",
       "size": 4097,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "GOVERNANCE_STATE_LEDGER",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "neutral"
     },
     {
@@ -7745,9 +7745,9 @@
       "sha": "29f70f9aac3bf0cf79b937d55ad9fb3b1598797b",
       "size": 1122,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "GOVERNANCE_EN_REFERENCE",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "en"
     },
     {
@@ -7756,8 +7756,8 @@
       "size": 2037,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "GOVERNANCE_OPERATING_CONTROL",
+      "classification_basis": "governance_role_decomposition_2026-09-30",
       "language_role": "ko"
     },
     {
