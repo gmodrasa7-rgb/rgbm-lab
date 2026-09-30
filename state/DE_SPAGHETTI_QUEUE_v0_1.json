@@ -2,14 +2,14 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "e09251beca04cda3f2ac9ec24ee57e40d6985671",
+  "generated_at_head": "84479953fb6d560d6b65807ee27001ee4fcea9dc",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
     "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
     "role_classification": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
     "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-    "path_coverage_verified": "1400 paths on frozen cleanup branch; role registry path coverage 0 missing at anchor"
+    "path_coverage_verified": "1433 paths on frozen cleanup branch; role registry path coverage 0 missing / 0 stale"
   },
   "priorities": [
     {
@@ -774,37 +774,44 @@
   },
   "navigation_toc_phase": {
     "status": "COMPLETE_2026-09-30",
-    "current_branch": "cleanup/repository-index-20260930",
-    "verified_head_before_registry_sync": "359d87b433ee43d221a5108c72f2b3150655b09d",
-    "blobs": 1428,
-    "directories": 94,
-    "registered_paths": 1428,
+    "blobs": 1433,
+    "directories": 95,
+    "registered_paths": 1433,
     "missing_paths": 0,
     "stale_paths": 0,
     "non_experiment_directories_without_INDEX_KO": 0,
     "experiment_directories_without_local_index": 23,
-    "experiment_index_policy": "accepted_by_design: experiments/INDEX_KO.md + per-experiment README/contents; do not create empty INDEX files merely for symmetry",
-    "master_toc_links": 95,
-    "broken_master_toc_links": 0
+    "experiment_index_policy": "accepted by design: experiments/INDEX_KO.md + per-experiment README/contents"
   },
   "p1_safe_unmarked_en_duplicates_with_ko": {
     "status": "COMPLETE_2026-09-30",
-    "remaining_count": 0,
     "converted_to_compatibility_pointer": 29,
-    "criterion": "unsuffixed body exact == _EN sibling and separate _KO sibling exists"
+    "remaining_count": 0
   },
   "exact_duplicate_audit": {
     "status": "COMPLETE_2026-09-30",
     "exact_duplicate_groups_total": 2,
-    "pointer_only_groups": 1,
-    "intentional_runtime_mirror_groups": 1,
     "active_unresolved_duplicate_groups": 0,
-    "intentional_exception": {
-      "paths": [
-        ".github/pull_request_template.md",
-        ".github/pull_request_template_KO.md"
-      ],
-      "reason": "GitHub consumes the unsuffixed special path as the live PR template; KO file is the canonical language source. Exact duplication is required for runtime compatibility."
-    }
+    "intentional_runtime_mirror_groups": 1,
+    "pointer_only_groups": 1
+  },
+  "root_master_toc_cleanup": {
+    "status": "COMPLETE_2026-09-30",
+    "archived_bodies": [
+      "docs/index/archive/MASTER_RESEARCH_TOC_v0_1_KO.md",
+      "docs/index/archive/MASTER_RESEARCH_TOC_v0_1_EN.md",
+      "docs/index/archive/MASTER_RESEARCH_TOC_v0_2_KO.md",
+      "docs/index/archive/MASTER_RESEARCH_TOC_v0_2_EN.md"
+    ],
+    "legacy_root_paths_preserved_as_pointers": [
+      "MASTER_RESEARCH_TOC_v0_1_KO.md",
+      "MASTER_RESEARCH_TOC_v0_1_EN.md",
+      "MASTER_RESEARCH_TOC_v0_2_KO.md",
+      "MASTER_RESEARCH_TOC_v0_2_EN.md"
+    ]
+  },
+  "next_priority": {
+    "id": "P3_GOVERNANCE_ROLE_DECOMPOSITION",
+    "description_ko": "governance/ 직접 파일 111개가 모두 GOVERNANCE_ARTIFACT로 뭉친 상태를 runtime control / research hypothesis / state-ledger / provenance·compatibility로 세분화. 물리 이동보다 의미분류를 먼저 수행."
   }
 }
