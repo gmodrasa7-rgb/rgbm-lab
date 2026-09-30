@@ -81,3 +81,23 @@
   - 일반 활성 surface의 큰 historical body 후보는 ELC v0.1 archive 처리 후 **0**.
   - ELC historical cases v0.1 KO/EN 원본문은 `research/archive/superseded/`로 이동 보존, 기존 경로는 pointer.
 - 다음 우선순위: P3 language/compatibility family를 자동 삭제하지 않고, current KO / EN reference / unmarked pointer 규칙 위반만 선별.
+
+## 7. 현재 완료판정 — 2026-09-30
+
+상태: **RESOLVED_CURRENTLY**
+
+완료된 구조조건:
+- 전체 path inventory/index 구축.
+- 역할 레지스트리와 현재 tree path coverage 일치.
+- active exact-SHA duplicate: 0.
+- unmarked+KO 언어 family 미분류: 0.
+- experiment registry 물리경로 불일치: 0.
+- archive/history/recovery/private 밖의 provenance 비-pointer 본문: 0.
+- 16개 로컬 INDEX에 curated-vs-exhaustive 경계 명시.
+- ELC historical cases v0.1 원본문 archive 보존 + 기존 경로 pointer화.
+- 전수검사 timeout 재발 방지 프로토콜 적용.
+
+완료의 의미:
+- 저장소에 파일이 더 이상 추가되지 않는다는 뜻이 아니다.
+- 이후 새 파일은 전체 전수 재귀검사 대신 마지막 anchor 이후 diff로 증분 반영한다.
+- 새 semantic family가 생기면 동일한 current / reference / pointer / archive 규칙을 적용한다.
