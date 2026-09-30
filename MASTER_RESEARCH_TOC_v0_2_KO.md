@@ -1,5 +1,10 @@
 # Project Intersection 전체 연구 통합 목차 v0.2 — 한글 원본1
 
+> **현재 권위 경고 — 2026-09-30**
+> 이 문서는 상세 연구축과 과거 5분할 의미검수의 중요한 보조지도지만, **현재 live 저장소 path authority 또는 최상위 repository navigation authority가 아니다.**
+> 현재 최상위 의미 라우터는 `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`, live 존재 판정은 현재 `main` recursive tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json`이다.
+> 아래 944/1,054/1,294 등의 수치는 각 당시 snapshot provenance로만 읽는다.
+
 [6개 질문별 이론·실험·반례·공백](RESEARCH_QUESTIONS_v0_1_KO.md)
 ### 2026-09-21
 
@@ -9,7 +14,7 @@
 - 영어 원본2: `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 - 핵심: **모든 개체의 최소 사심 교집합을 ICM으로 찾아 보존하고, 모든 개체와 전체 시스템의 장기 존속·자유·복구·지식·생산·생성성·옵션공간이 함께 우상향하는 안정 그래프를 RGBM의 최우선 기준으로 둔다.**
 - 이 기준은 하위 연구의 판정 우선순위이며 증거면제가 아니다. 역할역전·장기시간축·숨은 외부화·반증을 계속 적용한다.
-상태: **ACTIVE MASTER TOC / FIVE-PART OVERLOAD CONTROL / OPEN_NOT_EXHAUSTIVE**
+상태: **ACTIVE DETAILED RESEARCH MAP / SNAPSHOT-BOUND / FIVE-PART PROVENANCE / OPEN_NOT_EXHAUSTIVE**
 > **정본 언어 주의 · 2026-09-30:** 이 문서에 남아 있는 과거의 ‘영어 원본2/병렬’ 표기는 해당 시점의 pairing provenance다. 현재 최신 정본 작성 의무는 한국어 단일본이며, 영어는 외부 제출·협업·재현에 필요할 때만 생성한다.
 
 
