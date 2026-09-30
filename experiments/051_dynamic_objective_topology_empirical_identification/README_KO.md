@@ -154,3 +154,50 @@ Phase 1 양성도 **G/H 측의 history dependence 후보**까지만 지지한다
 - `PUBLIC_DATA_CANDIDATES_KO.md`
 - 1차 저비용 후보: SEC EDGAR + USPTO PatentsView.
 - LobbyView는 보조후보이며 lobbying expenditure를 A/포획의 직접측정치로 사용하지 않는다.
+
+
+## 8.2 Phase 0 — 데이터 생존성 선행 KILL 게이트
+
+Phase 1 모델을 돌리기 전에 데이터가 질문을 실제로 식별할 수 있는지 먼저 죽여 본다.
+
+### P0-A SEC 표준태그 coverage
+- companyfacts의 `us-gaap:ResearchAndDevelopmentExpense` 존재/결측률을 firm-year로 측정.
+- **결측을 0으로 대체 금지.**
+- SEC companyfacts는 비커스텀 taxonomy facts를 집계하므로, 표준 R&D tag 부재는 'R&D 없음'이 아니라 '이 경로에서 비교가능하게 관측되지 않음'일 수 있다.
+- revenue/assets/cash/debt도 동일하게 tag coverage와 단위/기간 일관성을 먼저 검사한다.
+- coverage가 산업·규모·시기에 체계적으로 치우치면 Phase 1 모집단을 축소하거나 HOLD한다.
+
+### P0-B PatentsView 최소자료 경로
+- 1차 파이프라인은 ODP의 **Annualized Patent Data CSV**를 우선 사용해 assignee·granted patent·technology field 기반 count/분산 지표가 재현 가능한지 확인한다.
+- annualized 자료가 제공하지 않는 citation/claim-quality 필드는 결과를 본 뒤 임의로 대체하지 않는다.
+- citation-weighted H/Y가 필수라면 Granted Patent Disambiguated bulk로 별도 preregistration/version을 만든다.
+
+### P0-C CIK ↔ assignee entity resolution
+결과를 보기 전에 매핑 규칙을 고정한다.
+
+1. SEC submissions의 current/former legal names.
+2. PatentsView disambiguated organization identity/name.
+3. normalization은 법인접미사·구두점·대소문자까지만 1차 허용.
+4. exact/unique match와 ambiguous/multiple match를 분리.
+5. M&A/name-change는 별도 lineage로 남김.
+6. **특허 결과가 잘 맞도록 수동 match 수정 금지.**
+
+최소 보고:
+- exact/unique match율
+- ambiguous율
+- no-match율
+- 매핑 성공기업과 실패기업의 규모/산업 차이
+
+### P0-D 시간분할
+랜덤 train/test split을 기본값으로 쓰지 않는다.
+firm-year의 시계열 누출을 피하기 위해 **rolling-origin 또는 명시적 과거→미래 split**을 사용한다.
+
+### Phase 0 KILL/HOLD
+다음이면 본 분석 전에 중지·축소한다.
+- R&D 표준태그 coverage가 너무 낮거나 체계적 선택편향이 큼.
+- CIK↔assignee 매핑 실패/모호성이 결과 모집단을 지배함.
+- annualized patent 자료만으로 사전고정한 Y/H 정의를 만들 수 없음.
+- 미래정보가 entity resolution 또는 feature construction에 누출됨.
+- 결과를 보기 전 고정한 최소 패널 수/연속기간 요구를 충족하지 못함.
+
+Phase 0 통과는 가설지지가 아니다. **데이터가 질문을 시험할 자격이 있다는 뜻만** 가진다.
