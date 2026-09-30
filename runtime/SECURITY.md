@@ -1,45 +1,11 @@
-# Runtime Security Boundary
+# Runtime Security — 호환 포인터
 
-Date: 2026-09-18
+상태: **LEGACY COMPATIBILITY POINTER / CURRENT KO CANON**
 
-## Never commit secrets
+현재 한국어 정본:
+- `SECURITY_KO.md`
 
-Do not store:
-- API keys;
-- access tokens;
-- provider cookies;
-- private credentials;
-- raw private conversation exports
+영어 참고본:
+- `SECURITY_EN.md`
 
-inside this repository.
-
-Provider adapters must read credentials from the local environment or an authorized
-secret manager.
-
-## Runtime logs
-
-Runtime run logs may contain:
-- user queries;
-- canonical research context;
-- model outputs;
-- critic outputs;
-- evaluator notes.
-
-Therefore `runtime/runs/` is local-only by default and must not be committed.
-
-A result should enter canonical research only through the existing RRG
-branch -> review -> PR -> CI -> merge promotion path.
-
-## Authority boundary
-
-External models are untrusted reasoning nodes.
-
-No provider node may:
-- directly write canonical theory;
-- change the invariant kernel;
-- merge a pull request;
-- clear a hard blocker by side effect;
-- gain authority merely from higher model capability.
-
-The runtime hard gate owns admissibility checks.
-GitHub RRG owns canonical promotion.
+이 무접미사 경로는 과거 링크와 Git provenance를 위해 유지한다. 새 문서·검토·인용은 한국어 정본을 우선한다.
