@@ -283,3 +283,37 @@ def test_validator_detects_unsuffixed_pointer_role_drift(tmp_path):
         validate_repository_structure(repo)
     )
 
+def test_validator_detects_broken_zone_index(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["zones"]["theory"]["index"] = "theory/MISSING_INDEX_KO.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "BROKEN_OPERATING_MANIFEST_PATH" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_missing_change_recipe(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["change_recipes"].pop("add_experiment")
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "MISSING_CHANGE_RECIPE" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_non_main_canonical_branch(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["branch_authority"]["canonical_branch"] = "feature/example"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "INVALID_CANONICAL_BRANCH_AUTHORITY" in codes(
+        validate_repository_structure(repo)
+    )
