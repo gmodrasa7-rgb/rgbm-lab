@@ -1,10 +1,10 @@
 # 저장소 역할별 전체 색인 v0.3
 ### 2026-09-30
 
-상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / SEMANTIC REVIEW IN PROGRESS**
+상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / CURRENT CLEANUP RESOLVED**
 
 - 초기 source commit: c94046f0be16ca10f88736d8d8234f3dea448036
-- 증분 동기화 HEAD: 364fd863caef3736001329e99702b574dd762d2e
+- 증분 동기화 HEAD: 9ee03ce10b0c9a1571658384fb62a72183062261
 - 등록 경로: 1403
 - 기계 정본: state/REPOSITORY_CLASSIFICATION_v0_3.json
 - 전체 물리경로: docs/index/FULL_PATH_INDEX_v0_1_KO.md
@@ -1253,9 +1253,10 @@
 - `research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15.md`
 - `research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15.md`
 
-### COMPATIBILITY_POINTER — 2
+### COMPATIBILITY_POINTER — 3
 - `docs/recovery/RECOVERED_RESEARCH_BACKLOG_2026-09-18.md`
 - `docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18.md`
+- `theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
 
 ### CONCEPT_EXPERIMENT_DESIGN — 2
 - `research/private/preference_ownership/INTERSECTION_RANK2_ORIGIN_VS_OWNERSHIP_v0.3_2026-09-15_EN.md`
@@ -1298,9 +1299,6 @@
 ### GENERATIVE_AUDIT — 2
 - `research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md`
 - `research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_KO.md`
-
-### HISTORICAL_ABSORBED_BODY — 1
-- `theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
 
 ### HISTORICAL_RESEARCH_BODY — 6
 - `research/total_icm_capacity/archive/EXPERIMENT_ROADMAP_v0_1_EN.md`
@@ -1651,8 +1649,8 @@
 - `public/reviewer_safe_work_sample.md`
 
 ## 99. 현재 정리 원칙
-- 색인/분류에 없는 파일을 0으로 만든 뒤 물리이동한다.
+- 색인/분류에 없는 파일을 0으로 유지한다.
 - current / superseded / recovered / pointer를 같은 수준에서 읽지 않는다.
-- exact duplicate는 자동 삭제하지 않고 lineage를 먼저 확인한다.
+- 무접미사 호환 경로는 KO 정본/EN reference를 가리키는 pointer로 유지한다.
 - 대량 이동 대신 semantic family 단위로 이동하고 각 단계 read-back 검수한다.
 
