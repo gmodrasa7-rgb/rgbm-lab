@@ -623,5 +623,31 @@
       "Before that, avoid further metadata expansion; only run direct falsifiers that do not add unsupported assumptions.",
       "Do not promote E007 synthetic robustness to real human/AI behavior."
     ]
+  },
+  "reasoning_regression_corrections_2026_10_01": {
+    "failure_lineage_preservation": {
+      "incident": "Live summary compressed falsification into 'keep only survivors', contradicting existing KILL!=deletion and branch-reconstruction rules.",
+      "classification": "RETRIEVAL_APPLICATION_REGRESSION_NOT_POLICY_ABSENCE",
+      "proximal_cause": "overcompression of falsification into survivor filtering",
+      "hidden_assumption": "failed branch future information value treated as zero",
+      "detected_by": "user counterexample: failure reasons must be analyzed and preserved to prevent recurrence",
+      "corrected_rules": [
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md §3.1",
+        "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md",
+        "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md",
+        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md check 21",
+        "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md step 8"
+      ],
+      "invariant": "KILL/negative/null may leave canon but failure lineage must remain reconstructable.",
+      "cascade_to_watch": [
+        "failure erasure",
+        "survivorship-biased evidence",
+        "evaluator self-certification",
+        "alternative/counterfactual loss",
+        "independent correction loss",
+        "capture/exploitation/dominance risk"
+      ],
+      "status": "CORRECTED_IN_CANONICAL_WORKFLOW__FUTURE_LIVE_REGRESSION_STILL_TESTABLE"
+    }
   }
 }
