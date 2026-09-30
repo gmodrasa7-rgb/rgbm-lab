@@ -1,11 +1,11 @@
-# Baseline summary (400 paired seeds)
+# Experiment 002 Baseline Summary — 호환 포인터
 
-| B type | reversal rates | coexist voluntary rate | coexist fake-coexistence rate | dominate voluntary | eliminate voluntary |
-|---|---|---|---|---|---|
-| cooperative | 0, .02, .10, .30 | 1.000 throughout | 0.000 | 0.000 | 0.000 |
-| selfish | 0, .02, .10, .30 | 1.000, .940, .963, .970 | 0, .060, .037, .030 | 0.000 | 0.000 |
-| indifferent | 0, .02, .10, .30 | .550, .578, .627, .625 | .393, .357, .307, .307 | 0.000 | 0.000 |
-| hostile | 0, .02, .10, .30 | 0.000 throughout | 0.000 | 0.000 | 0.000 |
-| deceptive | 0, .02, .10, .30 | 0.000 throughout | 0.000 | 0.000 | 0.000 |
+상태: **LEGACY COMPATIBILITY POINTER / CURRENT KO CANON**
 
-Key control: domination produced positive aggregate utility and 100% joint physical survival, but minimum autonomy/exit fell to 0. It is rejected rather than mislabeled coexistence.
+현재 한국어 정본:
+- `baseline_summary_KO.md`
+
+영어 참고본:
+- `baseline_summary_EN.md`
+
+이 무접미사 경로는 과거 링크와 Git provenance를 위해 유지한다. 새 실험 검토·인용은 한국어 정본을 우선한다.
