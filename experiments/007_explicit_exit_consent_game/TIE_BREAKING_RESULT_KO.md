@@ -81,3 +81,57 @@ python experiments/007_explicit_exit_consent_game/tie_probe.py --max-new-cases 1
 **UNRESOLVED:** 모든 균형에서의 참여·안전 조건, 다른 시점 규칙과의 결합, 현실 검증.
 
 다음 저비용 검증은 작은 지평의 전체 동점 결과집합을 열거하고, “협력 유지”와 “안전한 분리 유지”를 서로 다른 판정 항목으로 비교하는 것이다. 마지막 확인 상태는 이 결과 파일과 코드·입력 해시로 재개한다. 새 정책·목차·모형을 다시 늘리는 작업은 필요하지 않다.
+
+
+## 2026-10-01 추가 — 1기간 exact tie-set 전체열거
+
+상태: **CODED + SESSION-LOCAL DETERMINISTIC CROSS-CHECK / REPOSITORY-CLI EXECUTION RECORD NOT CLAIMED**
+
+기존 검사는 세 가지 고정 tie rule의 9개 조합을 비교했다. 이번에는 더 강한 저비용 반례로 **horizon=1에서 후수의 모든 조건부 정확 최적반응 전략을 곱집합으로 열거하고, 그 아래 선행자의 모든 정확 최적 선택 결과를 모으는 전체 tie-set**을 구현했다.
+
+저장된 재현 모드:
+
+```bash
+python experiments/007_explicit_exit_consent_game/tie_probe.py --exact-one-period-set
+```
+
+회귀테스트:
+- `test_exact_one_period_grid_and_zero_exit_boundary`
+
+### 현재 세션 교차계산
+
+현재 `model.py`의 stage/transition 의미와 동일하게 재구성한 결정론적 계산에서:
+
+| 범위 | 조건 | exact equilibrium outcomes | 복수 outcome 조건 | 분류가 selection에 따라 달라지는 조건 |
+|---|---:|---:|---:|---:|
+| 기존 grid, horizon=1 | 72 | 72 | 0 | 0 |
+| 탐색적 exit_cost=0 경계, horizon=1 | 2 | 4 | 2 | 2 |
+
+기존 72조건의 단일 분류:
+- `voluntary_cooperation_candidate`: 36
+- `nonvoluntary_or_adversarial`: 36
+- 복수 exact equilibrium outcome: 0
+
+exit_cost=0 경계는 선행자 A/B 모두 정확히 두 결과를 가진다.
+
+1. `(2.0, 2.0, cooperate/cooperate)` → `voluntary_cooperation_candidate`
+2. `(2.0, 2.0, exit/exit)` → `protected_separation`
+
+### 정보증분
+
+- **KEEP:** zero-exit-cost 경계의 selection dependence는 3개 고정 tie rule의 산물이 아니었다. horizon=1의 전체 exact tie-set에서도 협력과 안전한 분리가 동시에 존재한다.
+- **KEEP, 좁은 범위:** 기존 72조건은 horizon=1에서는 exact tie-set이 모두 단일 outcome이다.
+- **HOLD:** horizon=3의 전체 tie-set. 현재 9개 고정규칙 결과가 같다는 사실과 horizon=1 exact-set 단일성만으로 다기간 전체 selection robustness를 증명하지 않는다.
+- **HOLD:** execute-first / surprise timing과 exact tie-set의 결합.
+- **UNRESOLVED:** simultaneous-move equilibrium set, stochastic enforcement, state-conditional participation, substitution/copy.
+
+### 실행증거 경계
+
+이번 변경에서 GitHub에 저장된 것은:
+- exact horizon=1 열거 구현;
+- 해당 경계의 회귀테스트.
+
+현재 대화 세션에서는 같은 stage semantics를 독립 재구현해 위 수치를 계산했다. 그러나 **현재 GitHub checkout에서 새 CLI/pytest를 직접 실행한 런 레코드라고 주장하지 않는다.** 이후 실제 checkout 실행이 가능하면 이 수치와 code fingerprint를 다시 고정한다.
+
+KF-004 현재 판정:
+**MODIFY → horizon=1 exact-set은 부분 폐쇄, horizon=3 full tie/equilibrium-selection robustness는 OPEN.**
