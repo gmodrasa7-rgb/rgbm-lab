@@ -71,7 +71,19 @@
       "slug": "explicit_exit_consent_game",
       "path": "experiments/007_explicit_exit_consent_game/",
       "numeric_id_collision": false,
-      "reference_rule": "numeric_id_or_uid_allowed"
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC_EXTENDED_2026_10_01",
+      "evidence_boundary": "FULL_EXACT_SEQUENTIAL_TIE_SET_CURRENT_72_GRID__TIMING_SENSITIVE__NOT_EMPIRICAL",
+      "latest_findings": {
+        "exact_horizon3_baseline": "72 cases; 19 multi-outcome; max 64 outcomes; 0 within-timing classification-sensitive cases",
+        "exact_horizon3_execute_first": "72 cases; 36 multi-outcome; max 6 outcomes; 0 within-timing classification-sensitive cases",
+        "timing_comparison": "17/72 classification changes baseline vs execute-first",
+        "dynamic_participation": "0 hidden intermediate protected-separation violations among currently voluntary classified cases in tested grid",
+        "KF003": "enforcement scalar cannot identify detection-failure distribution",
+        "KF004": "current 72-grid full exact sequential tie-set classification robust; broader equilibrium selection open",
+        "KF005": "current-grid equilibrium-path dynamic participation passes; general guarantee open",
+        "KF006": "partner identity/substitution nonidentifiable in current model"
+      }
     },
     {
       "uid": "E008:power_inversion_governance",
@@ -424,8 +436,9 @@
       "path": "experiments/051_dynamic_objective_topology_empirical_identification/",
       "numeric_id_collision": false,
       "reference_rule": "numeric_id_or_uid_allowed",
-      "execution_status": "DESIGNED_NOT_EXECUTED",
-      "evidence_boundary": "EMPIRICAL_IDENTIFICATION_PROTOCOL_ONLY_NO_RESULTS"
+      "execution_status": "PHASE0_DATA_VIABILITY_PREREGISTERED_NOT_EXECUTED",
+      "evidence_boundary": "NO_EMPIRICAL_RESULT",
+      "current_blocker": "Current session cannot directly retrieve data.sec.gov companyfacts JSON through available zero-cost web/container path; do not treat as source failure."
     },
     {
       "uid": "E_RACD_01",
