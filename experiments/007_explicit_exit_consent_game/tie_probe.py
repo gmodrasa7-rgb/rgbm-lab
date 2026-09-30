@@ -103,6 +103,208 @@ def one_period_equilibrium_outcomes(state, params, leader):
     return outcomes
 
 
+
+def exact_sequential_equilibrium_outcomes(state, params, leader):
+    """현재 순차게임의 모든 exact subgame-perfect equilibrium outcome을 열거한다.
+
+    핵심은 tie-rule 조합을 샘플링하지 않고, 각 하위게임에서 가능한 모든
+    equilibrium continuation을 보존하는 set-valued backward induction이다.
+
+    후보 x가 어떤 행동의 실제 최적반응으로 선택 가능하려면, 다른 행동마다
+    그 개체의 보상이 x 이하인 continuation을 하나 이상 선택할 수 있어야 한다.
+    따라서 각 행동별 가능한 payoff의 최솟값으로 realizability threshold를
+    계산하면 전략 곱집합을 직접 폭발시키지 않고 전체 outcome set을 보존할 수 있다.
+
+    이 함수는 현재 perfect-information sequential timing에 한정된다.
+    simultaneous-move equilibrium이나 execute-first timing을 포함하지 않는다.
+    """
+    if leader not in LEADERS:
+        raise ValueError("leader must be A or B")
+    leader_is_a = leader == "A"
+    leader_index = 0 if leader_is_a else 1
+    follower_index = 1 - leader_index
+
+    from functools import lru_cache
+
+    @lru_cache(maxsize=None)
+    def value(time_index, current_state):
+        if time_index >= params.horizon:
+            return ((0.0, 0.0, ()),)
+
+        follower_sets_by_leader_action = []
+
+        for leader_action in ACTIONS:
+            continuation_sets_by_follower_action = []
+
+            for follower_action in ACTIONS:
+                action_a, action_b = (
+                    (leader_action, follower_action)
+                    if leader_is_a
+                    else (follower_action, leader_action)
+                )
+                stage_a, stage_b, next_state = stage_and_transition(
+                    current_state, action_a, action_b, params
+                )
+                effective_a = (
+                    Action.WAIT
+                    if current_state.exited_a or current_state.ra <= 0
+                    else action_a
+                )
+                effective_b = (
+                    Action.WAIT
+                    if current_state.exited_b or current_state.rb <= 0
+                    else action_b
+                )
+                outcomes = []
+                for cont_a, cont_b, history in value(
+                    time_index + 1, next_state
+                ):
+                    outcomes.append(
+                        (
+                            stage_a + cont_a,
+                            stage_b + cont_b,
+                            (effective_a.value, effective_b.value) + history,
+                        )
+                    )
+                continuation_sets_by_follower_action.append(
+                    tuple(dict.fromkeys(outcomes))
+                )
+
+            follower_threshold = max(
+                min(
+                    outcome[follower_index]
+                    for outcome in outcome_set
+                )
+                for outcome_set in continuation_sets_by_follower_action
+            )
+
+            follower_realisable = []
+            for outcome_set in continuation_sets_by_follower_action:
+                for outcome in outcome_set:
+                    if outcome[follower_index] >= follower_threshold:
+                        follower_realisable.append(outcome)
+
+            follower_sets_by_leader_action.append(
+                tuple(dict.fromkeys(follower_realisable))
+            )
+
+        leader_threshold = max(
+            min(outcome[leader_index] for outcome in outcome_set)
+            for outcome_set in follower_sets_by_leader_action
+        )
+
+        realised = []
+        for outcome_set in follower_sets_by_leader_action:
+            for outcome in outcome_set:
+                if outcome[leader_index] >= leader_threshold:
+                    realised.append(outcome)
+
+        return tuple(dict.fromkeys(realised))
+
+    return value(0, state)
+
+
+def exact_full_horizon_set_summary():
+    """현재 72조건 + zero-exit-cost 양성대조군의 horizon=3 전체 exact tie-set."""
+    rows = []
+    for case in build_cases():
+        params = Params(**case["params"])
+        state = State(**case["state"])
+        outcomes = sorted(
+            exact_sequential_equilibrium_outcomes(
+                state, params, case["leader"]
+            )
+        )
+        classifications = sorted({
+            classify_outcome(
+                state, (row[0], row[1]), row[2], params
+            )
+            for row in outcomes
+        })
+        rows.append({
+            "case_id": case["case_id"],
+            "cohort": case["cohort"],
+            "leader": case["leader"],
+            "outcome_count": len(outcomes),
+            "classifications": classifications,
+            "equilibrium_outcomes": [
+                {
+                    "values": [row[0], row[1]],
+                    "history": list(row[2]),
+                    "classification": classify_outcome(
+                        state, (row[0], row[1]), row[2], params
+                    ),
+                }
+                for row in outcomes
+            ],
+        })
+
+    summaries = []
+    for cohort in ("original_grid", "exploratory_zero_exit_cost"):
+        group = [row for row in rows if row["cohort"] == cohort]
+        summaries.append({
+            "cohort": cohort,
+            "base_cases": len(group),
+            "equilibrium_outcomes": sum(
+                row["outcome_count"] for row in group
+            ),
+            "multi_equilibrium_cases": sum(
+                row["outcome_count"] > 1 for row in group
+            ),
+            "max_outcomes_in_one_case": max(
+                row["outcome_count"] for row in group
+            ),
+            "classification_sensitive_cases": sum(
+                len(row["classifications"]) > 1 for row in group
+            ),
+            "single_classification_counts": dict(Counter(
+                row["classifications"][0]
+                for row in group
+                if len(row["classifications"]) == 1
+            )),
+            "outcome_count_distribution": dict(Counter(
+                row["outcome_count"] for row in group
+            )),
+            "by_leader": {
+                leader: {
+                    "base_cases": sum(
+                        row["leader"] == leader for row in group
+                    ),
+                    "multi_equilibrium_cases": sum(
+                        row["leader"] == leader
+                        and row["outcome_count"] > 1
+                        for row in group
+                    ),
+                    "classification_sensitive_cases": sum(
+                        row["leader"] == leader
+                        and len(row["classifications"]) > 1
+                        for row in group
+                    ),
+                }
+                for leader in LEADERS
+            },
+        })
+
+    witnesses = [
+        row for row in rows
+        if row["outcome_count"] > 1
+        or len(row["classifications"]) > 1
+    ]
+    return {
+        "schema": "e007-exact-full-horizon-tie-set-v1",
+        "status": "EXECUTABLE_DETERMINISTIC",
+        "summary": summaries,
+        "witnesses": witnesses,
+        "scope": {
+            "horizon": 3,
+            "timing": "existing exit-before-attack sequential baseline",
+            "full_exact_subgame_perfect_tie_set": True,
+            "simultaneous_move_equilibrium": False,
+            "execute_first_timing": False,
+            "empirical_evidence": False,
+        },
+    }
+
 def exact_one_period_set_summary():
     """현재 72조건 + zero-exit-cost 양성대조군의 exact h=1 tie-set."""
     rows = []
@@ -328,9 +530,16 @@ def main():
         "--exact-one-period-set", action="store_true",
         help="horizon=1에서 모든 exact tie equilibrium-selection outcome을 열거",
     )
+    parser.add_argument(
+        "--exact-full-set", action="store_true",
+        help="현재 horizon=3 순차게임의 전체 exact subgame-perfect tie-set을 열거",
+    )
     args = parser.parse_args()
     if args.exact_one_period_set:
         print(json.dumps(exact_one_period_set_summary(), ensure_ascii=False, indent=2))
+        return 0
+    if args.exact_full_set:
+        print(json.dumps(exact_full_horizon_set_summary(), ensure_ascii=False, indent=2))
         return 0
     report = run(args.work_dir, args.max_new_cases)
     print(json.dumps({k: report[k] for k in (
