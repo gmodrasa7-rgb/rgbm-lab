@@ -335,3 +335,26 @@ def test_validator_detects_unmapped_local_index(tmp_path):
     assert "UNMAPPED_LOCAL_INDEX" in codes(
         validate_repository_structure(repo)
     )
+
+
+def test_validator_detects_missing_full_path_index_path(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "docs/index/FULL_PATH_INDEX_v0_1_KO.md"
+    text = path.read_text(encoding="utf-8")
+    text = text.replace("- \`START_HERE_KO.md\`\n", "", 1)
+    path.write_text(text, encoding="utf-8")
+    assert "MISSING_FULL_PATH_INDEX_PATH" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_stale_full_path_index_path(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "docs/index/FULL_PATH_INDEX_v0_1_KO.md"
+    with path.open("a", encoding="utf-8") as handle:
+        handle.write("\n- \`research/DOES_NOT_EXIST_KO.md\`\n")
+    assert "STALE_FULL_PATH_INDEX_PATH" in codes(
+        validate_repository_structure(repo)
+    )
