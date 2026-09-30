@@ -382,6 +382,24 @@ def build_packet(root: Path, query: str) -> dict:
     matched = match_rules(query)
     failure_records = collect_failure_memory(root)
     matched_failure_memory = rank_failure_memory(failure_records, query)
+
+    # A matched family can name canonical regression cases that are too semantically
+    # important to lose merely because Korean/English lexical overlap is weak.
+    forced_failure_ids = _dedupe(
+        [cid for rule in matched for cid in rule.challenge_ids]
+    )
+    failure_by_id = {row["failure_id"]: row for row in failure_records}
+    matched_ids = {row["failure_id"] for row in matched_failure_memory}
+    for failure_id in forced_failure_ids:
+        row = failure_by_id.get(failure_id)
+        if row is not None and failure_id not in matched_ids:
+            matched_failure_memory.append({
+                **row,
+                "match_score": 0,
+                "selection_reason": "matched_family_canonical_regression",
+            })
+            matched_ids.add(failure_id)
+
     resurfaced_failure_memory = deterministic_resurfaced_failure(
         failure_records, query
     )
