@@ -209,3 +209,17 @@ P6. Generative Surplus의 수익률·개방성·재접속 가치가 높아지면
 
 현재 이 문헌군이 지지하는 최대 범위는 **scarcity가 판단·경쟁·반사회적 행동에 영향을 줄 수 있다는 인접 메커니즘**이다. “낮은 ICM이면 착취한다” 또는 “높은 ICM이면 포획한다”는 보편명제는 지지하지 않는다.
 
+## 14. E046 이후 상위해석 수정
+
+후속 `E046:surplus_objective_amplification`은 동일한 높은 surplus에서도 목적값·보상구조에 따라 사용방향이 달라질 수 있다는 구조반례를 추가했다.
+
+따라서 이 문서의 비단조 위험은 보편형태가 아니라:
+- 낮은 ICM의 shortage pressure와
+- 높은 ICM에서 capture return이 대체수익보다 우세한 조건
+
+이 함께 존재할 때 가능한 conditional branch로 해석한다.
+
+수정 판정:
+- 비단조 가능성: **KEEP AS CONDITIONAL SYNTHETIC COUNTEREXAMPLE**
+- “높은 ICM이면 자동으로 capture가 증가한다”: **KILL AS GENERAL CLAIM**
+- 상위 메커니즘: `SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md`.
