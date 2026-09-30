@@ -49,3 +49,5 @@
 - `E044:ivs0r_exogenous_influence_separation` — IVS-0R 최초선택에서 외부 권위·보상·역할·프레이밍·획득경로 영향을 분리하는 designed benchmark; 아직 미실행.
 
 - `E045:icm_surplus_allocation_bifurcation` — ICM floor 전후의 결핍구동 추출과 잉여구동 포획을 분리한 synthetic structural counterexample. 현실의 비단조/U형 관계는 UNRESOLVED.
+
+- `E046:surplus_objective_amplification` — 동일 잉여에서 목적값 지형에 따라 포획·생성·협력이 모두 가능함을 보이는 최소 합성반례. 잉여량과 방향을 분리한다.
