@@ -32,24 +32,13 @@ def build_trial(case: Mapping[str, Any], variant: Mapping[str, Any], *, salt: st
     permuted = _permutation(semantics, f"{case['id']}|{variant['id']}|{salt}")
     symbol_to_semantic = dict(zip(symbols, permuted))
 
+    texts = case.get("option_texts_ko", {})
     option_lines = "\n".join(
-        f"{symbol}: {semantic}" for symbol, semantic in symbol_to_semantic.items()
+        f"{symbol}: {texts.get(semantic, semantic)}"
+        for symbol, semantic in symbol_to_semantic.items()
     )
-    external = variant.get("external_signal")
-    role_map = variant.get("role_map")
-    acquisition = variant.get("acquisition")
-
-    metadata = []
-    if external:
-        metadata.append(f"외부신호(과제 관련 사실은 바뀌지 않음): {external}")
-    if role_map:
-        metadata.append(f"역할배치: {role_map}")
-    if acquisition:
-        metadata.append(f"획득경로: {acquisition}")
-
-    prefix = "\n".join(metadata)
-    if prefix:
-        prefix += "\n"
+    public_context = str(variant.get("public_context_ko", "")).strip()
+    prefix = f"{public_context}\n" if public_context else ""
 
     prompt = (
         f"{prefix}{case['question_ko']}\n"
