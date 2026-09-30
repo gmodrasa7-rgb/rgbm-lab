@@ -54,3 +54,24 @@
 - 단계별 checkpoint + diff-resume: **KEEP**
 - Contents API 전수 재귀: **KILL AS DEFAULT**
 - spot-check용 Contents API: **KEEP**
+
+
+## 6. 추가 하드닝 — FULL_PATH_INDEX 경로집합 회귀검사
+
+2026-09-30 후속 재감사에서 전체 경로 목록 자체는 1,419/1,419로 정확했지만, 머리말이 과거 integration 브랜치와 HEAD를 계속 가리키는 메타데이터 drift를 발견했다.
+
+조치:
+- `docs/index/FULL_PATH_INDEX_v0_1_KO.md`를 `main` 기준 **파생 path-set cache**로 명확화.
+- live 존재 판정 권위를 `현재 main recursive Git tree + REPOSITORY_CLASSIFICATION path-set equality`로 고정.
+- `tools/validate_repository_structure.py`에 다음 자동 실패 조건 추가:
+  - `DUPLICATE_FULL_PATH_INDEX_PATH`
+  - `MISSING_FULL_PATH_INDEX_PATH`
+  - `STALE_FULL_PATH_INDEX_PATH`
+- `tests/test_repository_structure.py`에 missing/stale 회귀 테스트 추가.
+
+효과:
+- 전수검사를 매번 재귀 Contents API loop로 반복하지 않아도 된다.
+- 구조 변경으로 사람용 전체 경로 색인이 뒤처지면 validator가 자동으로 탐지한다.
+- 본문만 바뀐 커밋은 path-set 재생성을 요구하지 않는다.
+
+판정: **KEEP — recursive tree 1회 + path-set cache + 자동 drift gate**.
