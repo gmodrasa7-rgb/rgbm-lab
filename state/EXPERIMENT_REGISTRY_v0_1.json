@@ -366,6 +366,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "EXECUTED_SYNTHETIC",
       "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E046:surplus_objective_amplification",
+      "legacy_numeric_id": "E046",
+      "slug": "surplus_objective_amplification",
+      "path": "experiments/046_surplus_objective_amplification/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "EXECUTED_SYNTHETIC",
+      "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED"
     }
   ]
 }
