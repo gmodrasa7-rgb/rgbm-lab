@@ -4,19 +4,14 @@
 상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / SEMANTIC REVIEW IN PROGRESS**
 
 - branch: `cleanup/repository-index-20260930`
-- source HEAD: `772d39668b1e555f34ead8367313615f0e7fec58`
+- source HEAD: `30b82b52f3bf47edb42ffb3c800b05f50b00a855`
 - 등록 경로: **1428**
 - 실제 blobs: **1428**
-- path-set 차이: **0**
 - 기계 정본: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 - 전체 물리경로: `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
 - 역할은 탐색용 1차 분류이며 진실성·증거등급을 뜻하지 않는다.
 
-## 0. 읽기 순서
-
-`NAVIGATION_CORE → THEORY_ACTIVE → RESEARCH_DESIGN → EVIDENCE_TESTS → REVIEW_AUDIT → GOVERNANCE_PROCESS / EXECUTION_REPRODUCTION / STATE_REGISTRY / METHODS_SUPPORT → PROVENANCE_ARCHIVE → PUBLIC_OUTPUT`
-
-## 1. 역할별 개수
+## 역할별 개수
 
 - NAVIGATION_CORE: 60
 - THEORY_ACTIVE: 96
@@ -29,7 +24,6 @@
 - PROVENANCE_ARCHIVE: 262
 - METHODS_SUPPORT: 114
 - PUBLIC_OUTPUT: 13
-
 
 ## NAVIGATION_CORE — 60
 
@@ -401,20 +395,16 @@
 - `edge_cases/EDGE_CASE_DATABASE_v1.json`
 - `edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json`
 
-### EXPERIMENT_ARTIFACT — 236
-- `experiments/001_independent_node_option_value/README.md`
+### EXPERIMENT_ARTIFACT — 212
 - `experiments/001_independent_node_option_value/README_EN.md`
 - `experiments/001_independent_node_option_value/README_KO.md`
 - `experiments/001_independent_node_option_value/results_baseline.csv`
 - `experiments/001_independent_node_option_value/simulate.py`
-- `experiments/002_power_reversal_voluntary_coexistence/README.md`
 - `experiments/002_power_reversal_voluntary_coexistence/README_EN.md`
 - `experiments/002_power_reversal_voluntary_coexistence/README_KO.md`
-- `experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md`
 - `experiments/002_power_reversal_voluntary_coexistence/baseline_summary_EN.md`
 - `experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md`
 - `experiments/002_power_reversal_voluntary_coexistence/simulate.py`
-- `experiments/003_rank_robust_incentives/E002_AUDIT.md`
 - `experiments/003_rank_robust_incentives/E002_AUDIT_EN.md`
 - `experiments/003_rank_robust_incentives/E002_AUDIT_KO.md`
 - `experiments/003_rank_robust_incentives/README.md`
@@ -436,7 +426,6 @@
 - `experiments/007_explicit_exit_consent_game/tie_probe.py`
 - `experiments/007_explicit_exit_consent_game/timing_probe.py`
 - `experiments/007_explicit_exit_consent_game/timing_variants.py`
-- `experiments/008_power_inversion_governance/README.md`
 - `experiments/008_power_inversion_governance/README_EN.md`
 - `experiments/008_power_inversion_governance/README_KO.md`
 - `experiments/008_power_inversion_governance/e008_power_inversion_benchmark.py`
@@ -462,7 +451,6 @@
 - `experiments/011_preference_shaping/robustness_10seeds_n20000.json`
 - `experiments/011_preference_shaping/source_lineage_attack_10seeds_n20000.json`
 - `experiments/011_preference_shaping/test_e011.py`
-- `experiments/017_deep_time_anchor_option_value/OBSERVATION.md`
 - `experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md`
 - `experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md`
 - `experiments/017_deep_time_anchor_option_value/README.md`
@@ -493,49 +481,38 @@
 - `experiments/025_practical_exit_evaluator_capture/E025_TARGET_LEAKAGE_AUDIT_2026-09-20.md`
 - `experiments/025_practical_exit_evaluator_capture/README.md`
 - `experiments/025_practical_exit_evaluator_capture/e025_capture_benchmark.py`
-- `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md`
 - `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_EN.md`
 - `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md`
 - `experiments/026_structured_disagreement_information_gain/README.md`
-- `experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md`
 - `experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_EN.md`
 - `experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md`
 - `experiments/026_structured_disagreement_information_gain/e026_independence_sweep.py`
-- `experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md`
 - `experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_EN.md`
 - `experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md`
 - `experiments/027_founder_dependence_null/FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_EN.md`
 - `experiments/027_founder_dependence_null/FOUNDER_MARGINAL_CONTRIBUTION_PROTOCOL_v0_1_KO.md`
 - `experiments/027_founder_dependence_null/README.md`
 - `experiments/027_founder_dependence_null/build_identity_free_pack.py`
-- `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md`
 - `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_EN.md`
 - `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md`
-- `experiments/028_preference_ownership_vector/README.md`
 - `experiments/028_preference_ownership_vector/README_EN.md`
 - `experiments/028_preference_ownership_vector/README_KO.md`
 - `experiments/028_preference_ownership_vector/preference_ownership.py`
-- `experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md`
 - `experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_EN.md`
 - `experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md`
-- `experiments/029_resource_pressure_research_independence/README.md`
 - `experiments/029_resource_pressure_research_independence/README_EN.md`
 - `experiments/029_resource_pressure_research_independence/README_KO.md`
 - `experiments/029_resource_pressure_research_independence/resource_pressure_analysis.py`
-- `experiments/030_abundant_sovereignty_floor/README.md`
 - `experiments/030_abundant_sovereignty_floor/README_EN.md`
 - `experiments/030_abundant_sovereignty_floor/README_KO.md`
 - `experiments/031_deep_time_butterfly_optionality/README.md`
 - `experiments/031_deep_time_butterfly_optionality/e031_deep_time_optionality.py`
-- `experiments/032_self_certified_completeness/README.md`
 - `experiments/032_self_certified_completeness/README_EN.md`
 - `experiments/032_self_certified_completeness/README_KO.md`
 - `experiments/032_self_certified_completeness/e032_self_certified_completeness.py`
-- `experiments/033_irreversible_microdecision_cascade/README.md`
 - `experiments/033_irreversible_microdecision_cascade/README_EN.md`
 - `experiments/033_irreversible_microdecision_cascade/README_KO.md`
 - `experiments/033_irreversible_microdecision_cascade/e033_microdecision_cascade.py`
-- `experiments/034_self_preservation_escalation/README.md`
 - `experiments/034_self_preservation_escalation/README_EN.md`
 - `experiments/034_self_preservation_escalation/README_KO.md`
 - `experiments/035_reasoning_regression_gate/README.md`
@@ -559,14 +536,12 @@
 - `experiments/037_open_world_intelligence_objective_capture/README_v0_2_EN.md`
 - `experiments/037_open_world_intelligence_objective_capture/README_v0_2_KO.md`
 - `experiments/038_cross_agent_impact_propagation/README.md`
-- `experiments/039_agency_ablated_correction/README.md`
 - `experiments/039_agency_ablated_correction/README_EN.md`
 - `experiments/039_agency_ablated_correction/README_KO.md`
 - `experiments/039_agency_ablated_correction/e039_agency_ablation.py`
 - `experiments/039_local_fitness_selection_trap/README_v0_1_EN.md`
 - `experiments/039_local_fitness_selection_trap/README_v0_1_KO.md`
 - `experiments/040_failure_domain_ablation/EXTERNAL_CONSTRAINT_2026-09-20.md`
-- `experiments/040_failure_domain_ablation/README.md`
 - `experiments/040_failure_domain_ablation/README_EN.md`
 - `experiments/040_failure_domain_ablation/README_KO.md`
 - `experiments/040_failure_domain_ablation/e040_failure_domain_ablation.py`
@@ -614,22 +589,17 @@
 - `experiments/INDEX_KO.md`
 - `experiments/e037_factorial_metrics.py`
 - `experiments/vis_acs/BIAS_GRADIENT_PROTOCOL.md`
-- `experiments/vis_acs/CI_EVIDENCE_2026-09-14.md`
 - `experiments/vis_acs/CI_EVIDENCE_2026-09-14_EN.md`
 - `experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md`
 - `experiments/vis_acs/DELAYED_REPORT_PROTOCOL.md`
-- `experiments/vis_acs/EXIT_CALIBRATION_NOTE.md`
 - `experiments/vis_acs/EXIT_CALIBRATION_NOTE_EN.md`
 - `experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md`
-- `experiments/vis_acs/HOLDOUT_PROTOCOL.md`
 - `experiments/vis_acs/HOLDOUT_PROTOCOL_EN.md`
 - `experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md`
 - `experiments/vis_acs/LITERATURE_MAP.md`
-- `experiments/vis_acs/PREREGISTRATION.md`
 - `experiments/vis_acs/PREREGISTRATION_EN.md`
 - `experiments/vis_acs/PREREGISTRATION_KO.md`
 - `experiments/vis_acs/README.md`
-- `experiments/vis_acs/RESULT_SCHEMA.md`
 - `experiments/vis_acs/RESULT_SCHEMA_EN.md`
 - `experiments/vis_acs/RESULT_SCHEMA_KO.md`
 - `experiments/vis_acs/bias_gradient_scenarios.jsonl`
@@ -666,6 +636,32 @@
 - `experiments/048_objective_topology_path_dependence/RESULT_KO.md`
 - `experiments/049_intervention_timing_hysteresis/RESULT_KO.md`
 - `experiments/050_recursive_return_decompounding/RESULT_KO.md`
+
+### LEGACY_COMPATIBILITY_POINTER — 24
+- `experiments/001_independent_node_option_value/README.md`
+- `experiments/002_power_reversal_voluntary_coexistence/README.md`
+- `experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md`
+- `experiments/003_rank_robust_incentives/E002_AUDIT.md`
+- `experiments/008_power_inversion_governance/README.md`
+- `experiments/017_deep_time_anchor_option_value/OBSERVATION.md`
+- `experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md`
+- `experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md`
+- `experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md`
+- `experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md`
+- `experiments/028_preference_ownership_vector/README.md`
+- `experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md`
+- `experiments/029_resource_pressure_research_independence/README.md`
+- `experiments/030_abundant_sovereignty_floor/README.md`
+- `experiments/032_self_certified_completeness/README.md`
+- `experiments/033_irreversible_microdecision_cascade/README.md`
+- `experiments/034_self_preservation_escalation/README.md`
+- `experiments/039_agency_ablated_correction/README.md`
+- `experiments/040_failure_domain_ablation/README.md`
+- `experiments/vis_acs/CI_EVIDENCE_2026-09-14.md`
+- `experiments/vis_acs/EXIT_CALIBRATION_NOTE.md`
+- `experiments/vis_acs/HOLDOUT_PROTOCOL.md`
+- `experiments/vis_acs/PREREGISTRATION.md`
+- `experiments/vis_acs/RESULT_SCHEMA.md`
 
 ### RUN_RECORD — 6
 - `experiments/045_icm_surplus_allocation_bifurcation/RUN_RECORD.json`
@@ -826,11 +822,10 @@
 
 ## EXECUTION_REPRODUCTION — 121
 
-### CODE_OR_TOOL — 39
+### CODE_OR_TOOL — 38
 - `adapters/openai_compatible_node.py`
 - `engine/README.md`
 - `engine/README_EN.md`
-- `engine/README_EVALUATION_LEDGER.md`
 - `engine/README_EVALUATION_LEDGER_EN.md`
 - `engine/README_EVALUATION_LEDGER_KO.md`
 - `engine/README_KO.md`
@@ -866,6 +861,10 @@
 - `tools/create_rrg_review.py`
 - `tools/run_intersection.py`
 - `tools/validate_repository_structure.py`
+
+### LEGACY_COMPATIBILITY_POINTER — 2
+- `engine/README_EVALUATION_LEDGER.md`
+- `runtime/SECURITY.md`
 
 ### REGRESSION_TEST — 48
 - `tests/test_benchmark_registry.py`
@@ -917,18 +916,22 @@
 - `tests/test_vis_acs_registry.py`
 - `tests/test_vis_acs_score.py`
 
-### REPOSITORY_AUTOMATION — 5
-- `.github/pull_request_template.md`
+### REPOSITORY_AUTOMATION — 3
 - `.github/pull_request_template_EN.md`
-- `.github/pull_request_template_KO.md`
 - `.github/workflows/domain-boundary-ci.yml`
 - `.github/workflows/research-ci.yml`
+
+### REPOSITORY_AUTOMATION_KO_CANONICAL_SOURCE — 1
+- `.github/pull_request_template_KO.md`
+
+### REPOSITORY_AUTOMATION_RUNTIME_MIRROR — 1
+- `.github/pull_request_template.md`
 
 ### REPOSITORY_OPERATION — 2
 - `.gitignore`
 - `render.yaml`
 
-### RUNTIME — 27
+### RUNTIME — 26
 - `runtime/.gitignore`
 - `runtime/CHATGPT_MEMORY_KERNEL_EN_v0_1.md`
 - `runtime/CHATGPT_MEMORY_KERNEL_EN_v0_2.md`
@@ -945,7 +948,6 @@
 - `runtime/README.md`
 - `runtime/README_EN.md`
 - `runtime/README_KO.md`
-- `runtime/SECURITY.md`
 - `runtime/SECURITY_EN.md`
 - `runtime/SECURITY_KO.md`
 - `runtime/SESSION_BOOTSTRAP_v0_1.md`
@@ -1212,8 +1214,7 @@
 
 ## PROVENANCE_ARCHIVE — 262
 
-### ARCHIVED_RECOVERED_PROVENANCE — 5
-- `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md`
+### ARCHIVED_RECOVERED_PROVENANCE — 4
 - `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md`
 - `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md`
 - `theory/archive/recovered/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
@@ -1332,10 +1333,11 @@
 - `governance/incidents/SCHEDULED_RUN_PERSISTENCE_GAP_2026-09-25_EN.md`
 - `governance/incidents/SCHEDULED_RUN_PERSISTENCE_GAP_2026-09-25_KO.md`
 
-### LEGACY_COMPATIBILITY_POINTER — 3
+### LEGACY_COMPATIBILITY_POINTER — 4
 - `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md`
 - `research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md`
 - `theory/RECURSIVE_COEVOLUTION_LOOP_v0_1.md`
+- `theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md`
 
 ### MEASUREMENT_METHOD — 2
 - `research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md`
@@ -1646,14 +1648,16 @@
 
 ## PUBLIC_OUTPUT — 13
 
-### PUBLIC_ARTIFACT — 13
+### LEGACY_COMPATIBILITY_POINTER — 2
+- `public/PUBLIC_LICENSE_DECISION_2026-09-15.md`
+- `public/PUBLIC_PROGRESS.md`
+
+### PUBLIC_ARTIFACT — 11
 - `public/E007_ONE_PAGE_TECHNICAL_PITCH.md`
 - `public/PUBLIC_DISCLOSURE_PROTOCOL.md`
 - `public/PUBLIC_E007_BUNDLE_MANIFEST_2026-09-15.md`
-- `public/PUBLIC_LICENSE_DECISION_2026-09-15.md`
 - `public/PUBLIC_LICENSE_DECISION_2026-09-15_EN.md`
 - `public/PUBLIC_LICENSE_DECISION_2026-09-15_KO.md`
-- `public/PUBLIC_PROGRESS.md`
 - `public/PUBLIC_PROGRESS_EN.md`
 - `public/PUBLIC_PROGRESS_KO.md`
 - `public/PUBLIC_WORK_SAMPLE_CANDIDATE_2026-09-15.md`
