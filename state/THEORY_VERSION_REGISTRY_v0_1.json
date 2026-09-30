@@ -116,7 +116,19 @@
       "public_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
       "private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
       "publication_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
-      "status": "HOLD_INTERDISCIPLINARY_TESTABLE_REVISED"
+      "status": "HOLD_INTERDISCIPLINARY_TESTABLE_REVISED",
+      "legacy": [
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md"
+      ],
+      "archive": [
+        "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+        "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+        "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+        "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md"
+      ]
     },
     "recursive_extractive_capacity_accumulation": {
       "ko": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
@@ -168,7 +180,11 @@
     "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md",
     "theory/archive/superseded/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
     "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_KO.md",
-    "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md"
+    "theory/archive/superseded/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_1_EN.md",
+    "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_KO.md",
+    "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_1_EN.md",
+    "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_KO.md",
+    "theory/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_2_EN.md"
   ],
   "s06_version_lineage_cleanup": {
     "status": "COMPLETE",
@@ -223,7 +239,7 @@
           "v0.1",
           "v0.2"
         ],
-        "legacy_mode": "root historical bodies with SUPERSEDED banner"
+        "legacy_mode": "compatibility pointers with archived bodies"
       },
       "recursive_extractive_capacity": {
         "current": "v0.2",
@@ -291,7 +307,8 @@
     "rule": "reference-safe archive body + compatibility pointer; no bulk moves",
     "completed_families": [
       "candidate_set_closure_v0_1",
-      "recursive_extractive_capacity_v0_1"
+      "recursive_extractive_capacity_v0_1",
+      "extractive_local_convergence_v0_1_v0_2"
     ]
   }
 }
