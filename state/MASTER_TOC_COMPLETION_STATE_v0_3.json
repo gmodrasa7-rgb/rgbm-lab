@@ -86,12 +86,13 @@
     "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status.",
     "source_snapshot_incremental_paths_since_v0_2": 240,
     "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate",
-    "part2_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; empirical validity/replication remain separate"
+    "part2_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; empirical validity/replication remain separate",
+    "part3_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; process/structure evidence is not core empirical evidence"
   },
   "next_work_order": [
-    "Advance to PART_3 incremental review: governance, audits, state.",
-    "Treat audit/state/provenance file counts as process evidence, not scientific support.",
-    "Preserve distinction among design, code existence, synthetic execution, external execution, empirical calibration, and independent replication."
+    "Advance to PART_4 incremental review: runtime, engine, tests, tools, .github, public, adapters.",
+    "Separate implementation existence, unit/regression tests, execution records, and external/independent replication.",
+    "Do not promote infrastructure maturity into theory truth."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -104,7 +105,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_2_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
+    "status": "PART_3_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
     "batches": [
       {
         "id": "S01",
@@ -268,9 +269,49 @@
           }
         ],
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S08",
+        "scope": "PART_3 fixed v0.2→v0.3 delta — 29 paths",
+        "accounting": {
+          "audits_three_ko_en_pairs": 6,
+          "governance_seven_ko_en_pairs": 14,
+          "governance_incidents_two_ko_en_pairs": 4,
+          "machine_state_and_replication_packet": 5,
+          "total": 29
+        },
+        "result": "29_PATHS_CLASSIFIED_AS_GOVERNANCE_AUDIT_INCIDENT_STATE__NO_CORE_SCIENCE_EVIDENCE_INFLATION",
+        "evidence_boundaries": [
+          "E036 first external-replication packet is preregistered/unexecuted; external executor/lineage was not yet assigned, so it is not replication evidence.",
+          "Shared-dependency audit establishes a static validator counterexample and minimal branch reproduction; repository/runtime pytest remained unresolved in that record.",
+          "Purpose-alignment reaudit is an internal scope/structure correction, not empirical support for the project theory.",
+          "Founder-continuity, durable-persistence, provider-drift, contamination, and zero-cost documents are governance/operating rules or candidates, not scientific findings.",
+          "GitHub write interruption and scheduled-run persistence gap are observed operational incidents; they support repository-operation corrections only.",
+          "State/schema/packet JSON files encode machine state or preregistration and do not add independent evidence."
+        ],
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S09",
+        "scope": "PART_3 live additions after fixed v0.3 source snapshot — 25 paths",
+        "accounting": {
+          "audit_and_index_paths": 15,
+          "repository_scan_incident": 1,
+          "machine_state_inventory_classification_operating_paths": 9,
+          "total": 25
+        },
+        "result": "25_PATHS_ACCOUNTED_AS_PROCESS_STRUCTURAL_AND_MACHINE_STATE_ARTIFACTS",
+        "interpretation": [
+          "S01-S05 semantic-audit files document/review earlier semantic units; their file count is not independent scientific evidence.",
+          "E044 executability/blinding audit constrains what is runnable and preserves model-executed-evidence=0; it does not create E044 outcome evidence.",
+          "Repository closed-world/structure-repair audits establish path/structure properties only.",
+          "Full-repository-scan timeout is an operational incident and supports low-load scan orchestration, not a research-theory claim.",
+          "Artifact inventories, classification registries, semantic queues, operating manifest, index, and de-spaghetti state are machine/navigation state."
+        ],
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_3_INCREMENTAL_REVIEW",
+    "next": "PART_4_INCREMENTAL_REVIEW",
     "accounting": {
       "fixed_v02_to_v03_delta": {
         "total": 169,
@@ -295,6 +336,18 @@
       "post_v03_source_snapshot_live_additions": {
         "total": 34,
         "S07": 34,
+        "unaccounted": 0
+      }
+    },
+    "part3_accounting": {
+      "fixed_v02_to_v03_delta": {
+        "total": 29,
+        "S08": 29,
+        "unaccounted": 0
+      },
+      "post_v03_source_snapshot_live_additions": {
+        "total": 25,
+        "S09": 25,
         "unaccounted": 0
       }
     }
