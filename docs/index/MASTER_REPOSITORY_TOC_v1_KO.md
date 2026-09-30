@@ -268,7 +268,7 @@ pointer는 현재 이론 본문으로 세지 않는다.
 
 - [MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md](../../MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md) — 개념 facet
 - [RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md](../../RESEARCH_AXIS_COVERAGE_MATRIX_v0_1_KO.md) — 연구축 coverage/debt
-- [MASTER_RESEARCH_TOC_v0_2_KO.md](../../MASTER_RESEARCH_TOC_v0_2_KO.md) — 기존 상세 연구목차·역사적 진행기록
+- [MASTER_RESEARCH_TOC_v0_2_KO.md](archive/MASTER_RESEARCH_TOC_v0_2_KO.md) — 역사 상세 연구목차·진행기록 원본문
 - [5분할 PART 1](master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md)
 - [5분할 PART 2](master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md)
 - [5분할 PART 3](master_toc_v0_2/PART_3_GOVERNANCE_v0_2_KO.md)
