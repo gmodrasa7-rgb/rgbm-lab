@@ -1,0 +1,34 @@
+{
+  "experiment_uid": "E048:objective_topology_path_dependence",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "MULTIPLE_BASIN_STRUCTURAL_COUNTEREXAMPLE_NOT_EMPIRICALLY_CALIBRATED",
+  "parameters": {
+    "T": 80,
+    "beta": 5,
+    "rho": 0.92,
+    "gain": 0.28,
+    "base_g": 0.5,
+    "base_a": 0.5
+  },
+  "final": {
+    "g_seed": {
+      "H": 12.4723551896,
+      "K": 0.0104340206,
+      "alloc_g": 0.9999999735,
+      "alloc_a": 2.65e-8
+    },
+    "a_seed": {
+      "H": 0.0104340206,
+      "K": 12.4723551896,
+      "alloc_g": 2.65e-8,
+      "alloc_a": 0.9999999735
+    },
+    "exact_tie": {
+      "H": 6.2413877153,
+      "K": 6.2413877153,
+      "alloc_g": 0.5,
+      "alloc_a": 0.5
+    }
+  }
+}
