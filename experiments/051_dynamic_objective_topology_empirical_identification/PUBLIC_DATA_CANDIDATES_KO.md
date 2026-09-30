@@ -103,3 +103,32 @@ lobbying은 정보제공·규제대응·정당한 이해표현 등 여러 목적
 - LobbyView, Dataset and API documentation.
 
 이 파일은 자료가 있다는 사실과 측정가능성만 기록한다. 분석결과가 아니다.
+
+
+## 7. 2026-10-01 실행경로 교정
+
+공식원천 재검증 후 첫 실행경로를 더 좁힌다.
+
+### SEC
+공개 `data.sec.gov` submissions/companyfacts는 인증키 없이 접근 가능하고 bulk archive는 야간 재생성된다. companyfacts는 표준 taxonomy에 속한 entity-wide facts를 집계하므로 **custom-tag/비표준 표현 누락 가능성**을 명시적으로 처리한다.
+
+따라서:
+- `ResearchAndDevelopmentExpense` 미관측 = 0 으로 코딩 금지.
+- 먼저 firm-year coverage table을 만든다.
+- 표준tag 관측집단만 사용하면 selection boundary를 결과와 함께 고정한다.
+
+### USPTO PatentsView
+2026년 ODP 이전 후:
+- annualized CSV는 2025-12까지 갱신되어 있고 일반 PC에서도 다루기 쉬운 경로로 공식 안내된다.
+- granted/pre-grant disambiguated bulk도 2025-12-31까지 제공된다.
+- 첫 viability pass는 annualized CSV로 **assignee/year patent count + technology-field 다양성/신규조합 후보**만 만든다.
+- citation-weighted quality를 annualized 자료에 없는 필드로 억지 근사하지 않는다. 필요하면 bulk disambiguated 경로로 별도 단계화한다.
+
+### 우선순위
+1. SEC tag coverage audit.
+2. annualized PatentsView schema/연도/assignee coverage audit.
+3. CIK↔assignee blind entity-resolution audit.
+4. 위 세 가지가 통과한 뒤에만 패널결합.
+5. outcome 모델은 그 다음.
+
+이 순서는 '자료를 많이 모으기'보다 **측정 실패를 결과보다 먼저 발견**하기 위한 것이다.
