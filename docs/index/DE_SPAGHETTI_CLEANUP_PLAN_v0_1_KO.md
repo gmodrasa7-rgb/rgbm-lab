@@ -64,3 +64,20 @@
 - active surface의 full historical bodies 최소화.
 - duplicate body는 pointer/archive로 축소.
 - 모든 이동은 provenance와 inbound reference가 보존됨.
+
+## 6. 진행상태 — 2026-09-30
+
+- P0 inventory/index: **완료**
+  - closed-world inventory
+  - full path index
+  - role classification/index
+  - experiment registry gap 복구
+- P1 active exact-SHA duplicate: **10 → 0**
+  - 무접미사=EN 완전중복 본문을 KO 정본 pointer로 축소.
+  - 삭제/rename 없음.
+- P2 exposed provenance:
+  - 총 105경로 중 pointer/의도적 reference 96.
+  - 큰 본문 후보 8개는 모두 이미 `research/private/` 격리영역 안에 존재.
+  - 일반 활성 surface의 큰 historical body 후보는 ELC v0.1 archive 처리 후 **0**.
+  - ELC historical cases v0.1 KO/EN 원본문은 `research/archive/superseded/`로 이동 보존, 기존 경로는 pointer.
+- 다음 우선순위: P3 language/compatibility family를 자동 삭제하지 않고, current KO / EN reference / unmarked pointer 규칙 위반만 선별.
