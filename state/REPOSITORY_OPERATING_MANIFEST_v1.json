@@ -99,5 +99,194 @@
       "source_commit": "4e0de309bb052dbb7a078191f7fd10642383b829",
       "semantics": "closed-world historical snapshot for its source commit; not the live path authority"
     }
+  },
+  "branch_authority": {
+    "canonical_branch": "main",
+    "rule": "Default branch main is the live repository authority. Integration/feature branches are noncanonical until reconciled into main.",
+    "read_rule": "General readers and agents must not infer live state from a non-main branch unless the task explicitly targets that branch."
+  },
+  "authority_by_question": {
+    "what_exists_now": "recursive git tree + state/REPOSITORY_CLASSIFICATION_v0_3.json path-set equality",
+    "what_is_the_human_entrypoint": "START_HERE_KO.md",
+    "what_is_the_semantic_structure": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "where_should_i_edit": "docs/index/WHERE_TO_EDIT_KO.md",
+    "what_role_does_a_path_have": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "what_is_the_current_theory_version": "state/THEORY_VERSION_REGISTRY_v0_1.json + theory/INDEX_KO.md",
+    "what_is_the_experiment_identity_and_status": "state/EXPERIMENT_REGISTRY_v0_1.json + experiment README/RESULT/RUN_RECORD",
+    "where_did_a_legacy_path_move": "state/PATH_ALIAS_REGISTRY_v0_1.json",
+    "what_is_every_physical_path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+    "what_is_every_path_grouped_by_role": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+    "what_is_historical_only": "classification primary_class=PROVENANCE_ARCHIVE and local lifecycle notices"
+  },
+  "zones": {
+    "theory": {
+      "purpose": "current theories and operational definitions",
+      "index": "theory/INDEX_KO.md",
+      "write_when": "new or revised theory/definition",
+      "coupled_state": [
+        "state/THEORY_VERSION_REGISTRY_v0_1.json"
+      ]
+    },
+    "research": {
+      "purpose": "research programs, cases, roadmaps, stress frameworks",
+      "index": "research/INDEX_KO.md",
+      "write_when": "research design or case synthesis",
+      "coupled_state": []
+    },
+    "experiments": {
+      "purpose": "falsification, protocols, code, results, run records",
+      "index": "experiments/INDEX_KO.md",
+      "write_when": "new experiment or experiment result",
+      "coupled_state": [
+        "state/EXPERIMENT_REGISTRY_v0_1.json"
+      ]
+    },
+    "edge_cases": {
+      "purpose": "boundary and attack cases",
+      "index": "edge_cases/INDEX_KO.md",
+      "write_when": "counterexample or edge condition",
+      "coupled_state": []
+    },
+    "reviews": {
+      "purpose": "claim/theory review",
+      "index": "reviews/INDEX_KO.md",
+      "write_when": "review artifact",
+      "coupled_state": []
+    },
+    "audits": {
+      "purpose": "repository/evidence/process audit",
+      "index": "audits/INDEX_KO.md",
+      "write_when": "audit artifact",
+      "coupled_state": []
+    },
+    "governance": {
+      "purpose": "research operating rules and governance research",
+      "index": "governance/INDEX_KO.md",
+      "write_when": "operating rule or governance hypothesis",
+      "coupled_state": []
+    },
+    "engine": {
+      "purpose": "verification/falsification/research engine",
+      "index": "engine/INDEX_KO.md",
+      "write_when": "engine implementation",
+      "coupled_state": []
+    },
+    "runtime": {
+      "purpose": "provider-neutral runtime, node and continuity execution",
+      "index": "runtime/INDEX_KO.md",
+      "write_when": "runtime implementation",
+      "coupled_state": []
+    },
+    "tests": {
+      "purpose": "regression and invariant tests",
+      "index": "tests/INDEX_KO.md",
+      "write_when": "test or regression guard",
+      "coupled_state": []
+    },
+    "tools": {
+      "purpose": "repository/research utilities",
+      "index": "tools/INDEX_KO.md",
+      "write_when": "utility implementation",
+      "coupled_state": []
+    },
+    "state": {
+      "purpose": "machine-readable state and registries",
+      "index": "state/INDEX_KO.md",
+      "write_when": "machine state changes",
+      "coupled_state": []
+    },
+    "docs": {
+      "purpose": "methods, literature, recovery, history, explanatory support",
+      "index": "docs/INDEX_KO.md",
+      "write_when": "supporting documentation",
+      "coupled_state": [
+        "state/DOCS_REGISTRY_v0_1.json"
+      ]
+    },
+    "references": {
+      "purpose": "external references and attack sets",
+      "index": "references/INDEX_KO.md",
+      "write_when": "reference artifact",
+      "coupled_state": []
+    },
+    "public": {
+      "purpose": "external-facing outputs",
+      "index": "public/INDEX_KO.md",
+      "write_when": "public artifact; do not duplicate canon",
+      "coupled_state": []
+    },
+    "adapters": {
+      "purpose": "external model/runtime adapters",
+      "index": "adapters/INDEX_KO.md",
+      "write_when": "adapter implementation",
+      "coupled_state": []
+    }
+  },
+  "change_recipes": {
+    "edit_existing_content": {
+      "steps": [
+        "locate current artifact via local index/registry",
+        "edit canonical artifact",
+        "read-back"
+      ],
+      "do_not": [
+        "rebuild full indexes",
+        "full repository rescan"
+      ]
+    },
+    "add_theory": {
+      "steps": [
+        "create Korean current artifact under theory/",
+        "update theory/INDEX_KO.md",
+        "update state/THEORY_VERSION_REGISTRY_v0_1.json",
+        "register path in repository classification",
+        "regenerate exhaustive indexes",
+        "validate structure"
+      ]
+    },
+    "add_experiment": {
+      "steps": [
+        "create experiment directory and README/protocol",
+        "register unique UID/path in state/EXPERIMENT_REGISTRY_v0_1.json",
+        "update experiments/INDEX_KO.md",
+        "register new paths in repository classification",
+        "regenerate exhaustive indexes",
+        "validate structure"
+      ]
+    },
+    "add_supporting_doc": {
+      "steps": [
+        "place under correct docs subdomain",
+        "update local index only if it is a current/important entrypoint",
+        "update docs registry when category-tracked",
+        "register path in repository classification",
+        "regenerate exhaustive indexes",
+        "validate structure"
+      ]
+    },
+    "move_or_archive": {
+      "steps": [
+        "search inbound references",
+        "preserve original body in archive/history",
+        "leave compatibility pointer where required",
+        "update PATH_ALIAS_REGISTRY when path identity changes",
+        "update local index and classification",
+        "regenerate exhaustive indexes",
+        "validate structure"
+      ]
+    },
+    "change_semantic_status": {
+      "steps": [
+        "edit artifact status/evidence boundary",
+        "update only affected local index or registry",
+        "validate affected references"
+      ]
+    }
+  },
+  "verification": {
+    "local_command": "python tools/validate_repository_structure.py",
+    "test_command": "python -m pytest tests/test_repository_structure.py",
+    "expected_success": "repository structure: PASS",
+    "principle": "Run the validator after structural changes; ordinary content-only edits require read-back, not a full structural rebuild."
   }
 }
