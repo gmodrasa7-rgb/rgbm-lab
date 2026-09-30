@@ -85,13 +85,12 @@
     "independent_replication_complete": false,
     "stale_current_state_defect": "v0.2 state/queue covered 1,054 paths and must be treated as provenance, not current path-complete status.",
     "source_snapshot_incremental_paths_since_v0_2": 240,
-    "remaining_incremental_semantic_debt": "NOT_YET_RECOUNTED_AFTER_S01_S02_S03"
+    "remaining_incremental_semantic_debt": "PART_1_CURRENT_PATH_SET: 0 UNACCOUNTED PATHS; semantic truth/empirical validation remain separate"
   },
   "next_work_order": [
-    "Recount PART_1 post-snapshot additions after S01-S03 and identify residual semantic units not yet reviewed.",
-    "Do not count U-series checkpoint files as independent scientific support; use the integrated U02-U44 serial lineage.",
-    "Keep S08B implementation-state separate from execution-state; close caller-supplied validated_packet_refs risk before any positive-support activation.",
-    "Only after residual PART_1 debt is explicitly closed, advance to added PART_2 paths."
+    "Advance to PART_2 incremental review: experiments, edge_cases, reviews, references.",
+    "Preserve evidence counting discipline: files/runs/synthetic executions are not independent empirical replications.",
+    "Keep PART_1 open to future new paths or counterevidence; closure is only for current 1419-path-set accounting."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -104,7 +103,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "PART_1_INCREMENTAL_REVIEW_S03_COMPLETE__RESIDUAL_RECOUNT_REQUIRED",
+    "status": "PART_1_INCREMENTAL_REVIEW_CLOSED_FOR_CURRENT_1419_PATH_SET",
     "batches": [
       {
         "id": "S01",
@@ -138,9 +137,78 @@
           "evaluation_ledger recovery checkpoints are operational incident/recovery provenance, not scientific support; runtime equivalence remains unresolved."
         ],
         "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S04",
+        "scope": "Residual 41 paths from PART_1 v0.2→v0.3 delta after S01-S03",
+        "accounting": {
+          "relationship_state_lineage": 33,
+          "total_icm_program": 6,
+          "final_purpose_canon": 2,
+          "total": 41
+        },
+        "result": "RESIDUAL_41_COMPRESSED_TO_THREE_SEMANTIC_UNITS__NO_EVIDENCE_INFLATION",
+        "units": [
+          {
+            "name": "relationship-specific functional-state / RACD lineage",
+            "paths": 33,
+            "disposition": "KEEP_AS_EXPLORATORY_IDENTIFIABILITY_LINEAGE",
+            "evidence": "H5 UNRESOLVED; same-lineage correlated; no independent replication; Run/RESET count is not evidence count"
+          },
+          {
+            "name": "aggregate ICM capacity / resource-positive transition program",
+            "paths": 6,
+            "disposition": "KEEP_AS_HYPOTHESIS_AND_DESIGN_PROGRAM",
+            "evidence": "roadmap/design state; unexecuted items do not count as empirical support"
+          },
+          {
+            "name": "Final Purpose and Invariants v0.10",
+            "paths": 2,
+            "disposition": "KEEP_AS_NORMATIVE_DESIGN_CANON",
+            "evidence": "normative/design criterion, not empirical evidence"
+          }
+        ],
+        "empirical_promotion": "NONE"
+      },
+      {
+        "id": "S05",
+        "scope": "53 PART_1 paths added after fixed v0.3 source snapshot through 2026-09-30 live path set",
+        "accounting": {
+          "archive_or_relocation_provenance": 31,
+          "root_navigation_or_operations": 4,
+          "derived_navigation_or_semantic_synthesis": 12,
+          "new_theory_serial_lineage": 4,
+          "consolidated_total_icm_roadmap": 2,
+          "total": 53
+        },
+        "result": "LIVE_POST_SNAPSHOT_53_ACCOUNTED__NO_NEW_INDEPENDENT_EVIDENCE_COUNT",
+        "interpretation": [
+          "31 archive/relocation paths preserve provenance and do not create new scientific support.",
+          "AGENTS, START_HERE, and RESEARCH_QUESTIONS are operating/navigation surfaces, not evidence.",
+          "lineage indexes, local indexes, and Atomic Mechanism Vector are derived synthesis/navigation over already reviewed material.",
+          "ICM surplus bifurcation, surplus objective amplification, objective provenance non-identification, and objective topology dynamics form one E045-E050 serial synthetic mechanism lineage.",
+          "E045-E050 are executed synthetic models/counterexamples only; real-world generalization remains unresolved.",
+          "EXPERIMENT_ROADMAP_v0_4 consolidates prior total-ICM roadmaps; design presence is not execution evidence."
+        ],
+        "empirical_promotion": "NONE"
       }
     ],
-    "next": "PART_1_INCREMENTAL_RESIDUAL_SCAN_AND_RECOUNT"
+    "next": "PART_2_INCREMENTAL_REVIEW",
+    "accounting": {
+      "fixed_v02_to_v03_delta": {
+        "total": 169,
+        "S01": 20,
+        "S02": 46,
+        "S03": 62,
+        "S04": 41,
+        "unaccounted": 0
+      },
+      "post_v03_source_snapshot_live_additions": {
+        "total": 53,
+        "S05": 53,
+        "unaccounted": 0
+      }
+    }
   },
   "known_post_snapshot_additions": {
     "note": "These paths were created after the fixed 1,294-path source snapshot during this semantic-repair batch. They are explicitly tracked rather than silently treated as part of the source snapshot.",
