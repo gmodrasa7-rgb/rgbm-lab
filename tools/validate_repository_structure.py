@@ -8,6 +8,14 @@ from typing import Iterable
 
 
 REQUIRED_NAVIGATION_FILES = (
+    "START_HERE_KO.md",
+    "AGENTS.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "docs/index/WHERE_TO_EDIT_KO.md",
+    "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+    "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
     "README_KO.md",
     "README_EN.md",
     "README.md",
@@ -73,6 +81,102 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                     f"required navigation file missing: {rel}",
                 )
             )
+
+    universal_core = (
+        "START_HERE_KO.md",
+        "AGENTS.md",
+        "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+        "docs/index/WHERE_TO_EDIT_KO.md",
+        "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    )
+
+    manifest_path = root / "state" / "REPOSITORY_OPERATING_MANIFEST_v1.json"
+    if manifest_path.is_file():
+        manifest = _load_json(manifest_path)
+
+        def check_manifest_path(label: str, rel: object) -> None:
+            if not isinstance(rel, str) or not rel or "<" in rel:
+                return
+            target = root / rel
+            if rel.endswith("/"):
+                exists = target.is_dir()
+            elif rel.endswith((".md", ".json", ".py", ".yaml", ".yml")):
+                exists = target.is_file()
+            else:
+                return
+            if not exists:
+                issues.append(
+                    StructureIssue(
+                        "BROKEN_OPERATING_MANIFEST_PATH",
+                        f"{label} points to missing path: {rel}",
+                    )
+                )
+
+        for label, rel in manifest.get("primary_entrypoints", {}).items():
+            check_manifest_path(f"primary_entrypoints.{label}", rel)
+
+        for label, rel in manifest.get("special_registries", {}).items():
+            check_manifest_path(f"special_registries.{label}", rel)
+
+        for group, spec in manifest.get("update_routes", {}).items():
+            if not isinstance(spec, dict):
+                issues.append(
+                    StructureIssue(
+                        "INVALID_OPERATING_ROUTE",
+                        f"update route must be a mapping: {group}",
+                    )
+                )
+                continue
+            for label, rel in spec.items():
+                check_manifest_path(f"update_routes.{group}.{label}", rel)
+
+    classification_path = root / "state" / "REPOSITORY_CLASSIFICATION_v0_3.json"
+    if classification_path.is_file():
+        classification = _load_json(classification_path)
+        registered = {
+            entry.get("path")
+            for entry in classification.get("entries", [])
+            if isinstance(entry, dict)
+        }
+        for rel in universal_core:
+            if rel not in registered:
+                issues.append(
+                    StructureIssue(
+                        "UNREGISTERED_UNIVERSAL_CORE",
+                        f"universal navigation path missing from classification: {rel}",
+                    )
+                )
+
+    start_here = root / "START_HERE_KO.md"
+    agents = root / "AGENTS.md"
+    if start_here.is_file():
+        text = start_here.read_text(encoding="utf-8")
+        for required in (
+            "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+            "docs/index/WHERE_TO_EDIT_KO.md",
+            "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+        ):
+            if required not in text:
+                issues.append(
+                    StructureIssue(
+                        "UNIVERSAL_ENTRYPOINT_DRIFT",
+                        f"START_HERE_KO.md does not reference required entrypoint: {required}",
+                    )
+                )
+    if agents.is_file():
+        text = agents.read_text(encoding="utf-8")
+        for required in (
+            "START_HERE_KO.md",
+            "docs/index/WHERE_TO_EDIT_KO.md",
+            "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+        ):
+            if required not in text:
+                issues.append(
+                    StructureIssue(
+                        "UNIVERSAL_ENTRYPOINT_DRIFT",
+                        f"AGENTS.md does not reference required entrypoint: {required}",
+                    )
+                )
 
     navigation_path = root / "state" / "REPOSITORY_NAVIGATION_v0_1.json"
     navigation = _load_json(navigation_path) if navigation_path.is_file() else {}

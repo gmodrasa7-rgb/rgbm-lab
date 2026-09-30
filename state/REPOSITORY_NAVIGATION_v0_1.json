@@ -30,5 +30,37 @@
     "read-back"
   ],
   "full_scan_rule": "Only structural/closed-world tasks require full tree scan. Ordinary content edits do not.",
-  "archive_rule": "Superseded/recovered/historical bodies remain provenance; legacy paths may remain compatibility pointers."
+  "archive_rule": "Superseded/recovered/historical bodies remain provenance; legacy paths may remain compatibility pointers.",
+  "root_readme_mode": "bilingual_pointer",
+  "entrypoints": {
+    "ko": [
+      "START_HERE_KO.md",
+      "README_KO.md",
+      "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+      "docs/index/WHERE_TO_EDIT_KO.md"
+    ],
+    "en": [
+      "README_EN.md"
+    ]
+  },
+  "sub_indexes": {
+    "theory": {
+      "ko": "theory/INDEX_KO.md"
+    },
+    "research": {
+      "ko": "research/INDEX_KO.md"
+    },
+    "experiments": {
+      "ko": "experiments/INDEX_KO.md"
+    },
+    "governance": {
+      "ko": "governance/INDEX_KO.md"
+    },
+    "docs": {
+      "ko": "docs/INDEX_KO.md"
+    },
+    "state": {
+      "ko": "state/INDEX_KO.md"
+    }
+  }
 }

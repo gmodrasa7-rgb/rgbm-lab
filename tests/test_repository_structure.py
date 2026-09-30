@@ -187,3 +187,37 @@ def test_mirror_mode_remains_strict(tmp_path):
     assert "ROOT_README_DRIFT" in codes(validate_repository_structure(repo))
     (repo / "README.md").write_text((repo / "README_KO.md").read_text())
     assert validate_repository_structure(repo) == ()
+
+
+def test_validator_detects_missing_universal_entrypoint(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    (repo / "START_HERE_KO.md").unlink()
+    assert "MISSING_NAVIGATION_FILE" in codes(validate_repository_structure(repo))
+
+
+def test_validator_detects_broken_operating_manifest_path(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["primary_entrypoints"]["semantic_map"] = "docs/index/missing.md"
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "BROKEN_OPERATING_MANIFEST_PATH" in codes(
+        validate_repository_structure(repo)
+    )
+
+
+def test_validator_detects_unregistered_universal_core(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    path = repo / "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    data["entries"] = [
+        item for item in data["entries"]
+        if item.get("path") != "START_HERE_KO.md"
+    ]
+    path.write_text(json.dumps(data, indent=2), encoding="utf-8")
+    assert "UNREGISTERED_UNIVERSAL_CORE" in codes(
+        validate_repository_structure(repo)
+    )
