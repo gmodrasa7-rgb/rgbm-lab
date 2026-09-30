@@ -495,7 +495,10 @@
             "secondary_role": "MEASUREMENT_METHOD"
           }
         ]
-      }
+      },
+      "status": "RESOLVED_CURRENTLY_CLASSIFIED_EXCEPTIONS",
+      "remaining_actionable_count": 0,
+      "resolution_note": "105 candidates remain in the audit list for provenance, but current pointers/references/private/archive placement leaves no actionable active historical body outside intended layers."
     },
     {
       "rank": 3,

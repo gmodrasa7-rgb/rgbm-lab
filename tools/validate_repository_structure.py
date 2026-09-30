@@ -219,7 +219,11 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
             en_text = en_path.read_text(encoding="utf-8")
             secondary_role = str(entry.get("secondary_role", ""))
 
-            if rel not in explicit_operational_mirrors and root_text == en_text:
+            if (
+                rel not in explicit_operational_mirrors
+                and str(entry.get("primary_class", "")) != "PROVENANCE_ARCHIVE"
+                and root_text == en_text
+            ):
                 issues.append(
                     StructureIssue(
                         "UNSUFFIXED_EN_DUPLICATE_BODY",
