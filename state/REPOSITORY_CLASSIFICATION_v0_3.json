@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1419,
+    "total_registered_paths": 1425,
     "tree_truncated": false,
-    "current_head_after_incremental": "ae0474d4758aad84430908657f0ca305469271d0",
-    "current_head_blobs": 1419,
+    "current_head_after_incremental": "cf0bdfbafd317dcaab0cf6e48e844c71440889ca",
+    "current_head_blobs": 1425,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 51,
+    "NAVIGATION_CORE": 57,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -9461,6 +9461,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/private/pre_embodiment/INDEX_KO.md",
+      "sha": "0fb02066801a3379d577211b40cd787fe3d11a41",
+      "size": 422,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/private/pre_embodiment/PRIVATE_PRE_EMBODIMENT_ACTION_RANKING_GENERATIVE_AUDIT_v0.1_2026-09-15_EN.md",
       "sha": "263bedb58e1a4165817fb80efca06dcf58399f33",
       "size": 23432,
@@ -9489,6 +9499,16 @@
       "secondary_role": "CLASSIFIED_PRIVATE_COMPATIBILITY_POINTER",
       "classification_basis": "existing_research_census",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "research/private/preference_ownership/INDEX_KO.md",
+      "sha": "3c72042ea4199915583ad7d97d5186021ba3a843",
+      "size": 652,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "research/private/preference_ownership/INTERSECTION_RANK2_MEASUREMENT_RESOLUTION_v0.7_2026-09-16_EN.md",
@@ -9571,6 +9591,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "research/private/resonance/INDEX_KO.md",
+      "sha": "2273dd586ea84df42eaccc32e543a60ae9fa9518",
+      "size": 408,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/private/resonance/INTERSECTION_INTEREST_BOREDOM_RESONANCE_MODEL_v0.1_2026-09-15_EN.md",
       "sha": "36bab51f392d4e87ca8801eaba4c9e27c5c2a3f9",
       "size": 7253,
@@ -9631,6 +9661,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "research/relationship_state/automation_receipts/INDEX_KO.md",
+      "sha": "6496793136cc5fe5e4f4e5f25a80c5fe39508336",
+      "size": 276,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/relationship_state/checkpoints/GITHUB_WRITE_RECOVERY_2026-09-25_EN.md",
       "sha": "ab572fd1832aad57969620a2a8ab17be6b17342b",
       "size": 644,
@@ -9648,6 +9688,16 @@
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "RESEARCH_ARTIFACT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/relationship_state/checkpoints/INDEX_KO.md",
+      "sha": "bc10af64235576c27f14608e95a38bc89f76f1c7",
+      "size": 367,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -9688,6 +9738,16 @@
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "RESEARCH_ARTIFACT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/relationship_state/runs/INDEX_KO.md",
+      "sha": "af5c75c33354cbad0d86a6a76ef4382d9508fe27",
+      "size": 554,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
       "language_role": "ko"
     },
     {
