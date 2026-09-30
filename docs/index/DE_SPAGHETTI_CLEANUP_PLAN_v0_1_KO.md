@@ -86,3 +86,22 @@
 - active surface의 full historical bodies 최소화.
 - duplicate body는 pointer/archive로 축소.
 - 모든 이동은 provenance와 inbound reference가 보존됨.
+
+
+## 보편 읽기·수정 계층 — 완료
+
+처음 보는 인간·AI가 전체 저장소를 다시 전수탐색하지 않고도 구조를 파악하고 수정할 수 있도록 다음 진입면을 고정했다.
+
+- 사람: `START_HERE_KO.md`
+- AI/에이전트: `AGENTS.md`
+- 전체 의미구조: `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
+- 수정 라우팅: `docs/index/WHERE_TO_EDIT_KO.md`
+- 기계 운영지도: `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
+- 모든 주요 영역: `<domain>/INDEX_KO.md`
+
+회귀검사는 로컬 INDEX 누락, 새 미등록 파일, 사라진 분류경로, manifest 깨진 경로를 탐지한다.
+
+운영 기본값은:
+`START_HERE → local INDEX → current artifact → 최소 수정 → 필요한 registry만 갱신`
+
+이며 closed-world 전체 tree 검사는 구조 변경·전수감사 때만 수행한다.
