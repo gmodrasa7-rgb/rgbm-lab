@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1405,
+    "total_registered_paths": 1409,
     "tree_truncated": false,
-    "current_head_after_incremental": "9e187d2e539ba12d7bfbd8a2c98cff8d7086f71d",
-    "current_head_blobs": 1405,
+    "current_head_after_incremental": "49e0100c90e0a4f3ac58621a1e4cb5cfc7ce6e9b",
+    "current_head_blobs": 1409,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -49,7 +49,7 @@
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 263,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 37,
+    "NAVIGATION_CORE": 41,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -7771,6 +7771,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "public/INDEX_KO.md",
+      "sha": "bec6b71442b8e76275ad508363277e71b6893eb5",
+      "size": 791,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "public/index.html",
       "sha": "111116747c2b3e778fda63a7dc403c8c18c967be",
       "size": 6846,
@@ -7929,6 +7939,16 @@
       "secondary_role": "LITERATURE_OR_REFERENCE",
       "classification_basis": "structural_rule",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "references/INDEX_KO.md",
+      "sha": "00a9d0487b14d8a672a471d4b39487c12e613207",
+      "size": 607,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "references/INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md",
@@ -11421,6 +11441,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "tests/INDEX_KO.md",
+      "sha": "6c78e59144fd0076e74aae16191f801ed9f229a7",
+      "size": 1326,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "tests/test_benchmark_registry.py",
       "sha": "e21e311084d230915cef1192eda2fce4a331c0e9",
       "size": 5288,
@@ -14139,6 +14169,16 @@
       "secondary_role": "CODE_OR_TOOL",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "tools/INDEX_KO.md",
+      "sha": "dc1ea5d1afe170b811567c0b4868bc235fda05ef",
+      "size": 626,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "local_navigation_gap_closure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "tools/run_intersection.py",
