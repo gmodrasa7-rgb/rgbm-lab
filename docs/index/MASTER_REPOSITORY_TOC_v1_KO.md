@@ -118,8 +118,8 @@
 - [research/relationship_state/INDEX_KO.md](../../research/relationship_state/INDEX_KO.md)
 
 ### T5.3 역사·사례·사회체제
-- [research/cases/](../../research/cases/)
-- [research/social_experiments/](../../research/social_experiments/)
+- [research/cases/INDEX_KO.md](../../research/cases/INDEX_KO.md)
+- [research/social_experiments/INDEX_KO.md](../../research/social_experiments/INDEX_KO.md)
 - [EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md](../../research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md)
 
 ### T5.4 비공개·회수 연구
@@ -139,7 +139,7 @@
 실험 폴더 안의 `README / RESULT / RUN_RECORD / protocol / code`는 동일한 증거등급이 아니다.
 
 ### T6.2 Edge cases
-- [edge_cases/](../../edge_cases/)
+- [edge_cases/INDEX_KO.md](../../edge_cases/INDEX_KO.md)
 
 ### T6.3 외부근거·문헌
 - [references/INDEX_KO.md](../../references/INDEX_KO.md)
@@ -177,7 +177,7 @@
 
 ### T7.3 RRG·사고기록
 - [governance/rrg_reviews/](../../governance/rrg_reviews/)
-- [governance/incidents/](../../governance/incidents/)
+- [governance/incidents/INDEX_KO.md](../../governance/incidents/INDEX_KO.md)
 
 운영규칙과 연구대상인 거버넌스 가설을 같은 권위로 읽지 않는다.
 
@@ -196,7 +196,7 @@
 
 ### T8.4 도구·어댑터
 - [tools/INDEX_KO.md](../../tools/INDEX_KO.md)
-- [adapters/](../../adapters/)
+- [adapters/INDEX_KO.md](../../adapters/INDEX_KO.md)
 
 ### T8.5 저장소 자동화
 - [.github/workflows/](../../.github/workflows/)
