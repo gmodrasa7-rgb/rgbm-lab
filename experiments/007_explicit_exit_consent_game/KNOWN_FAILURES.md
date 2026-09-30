@@ -64,7 +64,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Required attack:** enumerate tied best-response sets within an explicit tolerance and classify a state as robust only if the relevant voluntary property holds across the full tie set, or report selection dependence.
 
-**Status:** **OPEN / PARTIALLY TESTED.** 2026-10-01에 horizon=1 전체 exact tie-set 열거 모드를 추가했다. 기존 72조건은 1기간에서 모두 단일 outcome이었고, exit_cost=0 양성대조군은 A/B 선행 모두 협력과 안전한 분리 두 exact outcome을 유지했다. 따라서 경계 selection dependence는 확인됐지만, horizon=3 전체 tie-set·다기간 equilibrium-selection 강건성은 아직 열려 있다.
+**Status:** **MODIFY / CURRENT GRID FULL-SET TESTED.** 2026-10-01에 horizon=3까지 set-valued backward induction으로 전체 exact sequential equilibrium outcome을 열거했다. 기존 72조건 중 19조건은 복수 outcome(최대 64개)이지만 tie-set 내부 coarse classification 변경은 0이었다. execute-first에서도 36조건이 복수 outcome이지만 내부 분류변경은 0이었다. 다만 exit_cost=0 경계에서는 협력과 protected separation이 함께 남는다. 따라서 현재 grid의 분류는 tie-selection에 강건하지만, 더 넓은 parameter universe·simultaneous move·다른 timing의 일반 equilibrium-selection 문제는 OPEN이다.
 
 ---
 
@@ -78,7 +78,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Required attack:** compute state-conditional continuation values against state-appropriate protected separation at every reachable decision state and report any history in which an actor would rationally prefer protected withdrawal.
 
-**Status:** open, narrowed after KF-007 fix.
+**Status:** **MODIFY / CURRENT GRID EQUILIBRIUM-PATH PASS.** 2026-10-01 full exact equilibrium 경로에서 남은 continuation을 남은 기간의 원래 protected-separation baseline과 매 시점 비교했다. baseline의 voluntary 50조건과 execute-first의 voluntary 36조건에서 중간 위반은 0이었다. 다만 off-path 전체 상태, 현실 철회권, private information과 더 넓은 parameter universe는 OPEN이다.
 
 ---
 
