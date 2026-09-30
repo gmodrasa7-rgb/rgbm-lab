@@ -6,7 +6,25 @@
   "current_entrypoints": {
     "final_purpose": {
       "ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
-      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md"
+      "en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md",
+      "legacy_ko": [
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md"
+      ],
+      "legacy_en": [
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
+      ],
+      "archive": [
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+        "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
+      ]
     },
     "self_interested_coexistence": {
       "ko": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md",
@@ -216,7 +234,13 @@
     "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
     "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
     "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
-    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md"
+    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_7_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_8_EN.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
+    "theory/archive/superseded/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
   ],
   "s06_version_lineage_cleanup": {
     "status": "COMPLETE",
@@ -332,7 +356,8 @@
     "superseded": [
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_9_EN.md"
-    ]
+    ],
+    "physical_archive_status": "v0.7-v0.9 root paths converted to compatibility pointers; archived bodies preserved"
   },
   "physical_archive_cleanup_2026_09_30": {
     "status": "IN_PROGRESS_SMALL_BATCHES",
@@ -342,7 +367,8 @@
       "recursive_extractive_capacity_v0_1",
       "extractive_local_convergence_v0_1_v0_2",
       "dominance_successor_v0_1_v0_2",
-      "unknown_frontier_expansion_v0_1_v0_2"
+      "unknown_frontier_expansion_v0_1_v0_2",
+      "final_purpose_v0_7_v0_9"
     ]
   }
 }
