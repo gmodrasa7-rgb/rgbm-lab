@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 42,
-    "total_confirmed_paths": 1336,
+    "confirmed_post_snapshot_additions": 46,
+    "total_confirmed_paths": 1340,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 240,
+    "PROVENANCE_ARCHIVE": 244,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 28,
     "METHODS_SUPPORT": 113,
@@ -11634,6 +11634,46 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
+      "sha": "c38e8daea83957343ac04c17950562ee972018af",
+      "size": 10222,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
+      "sha": "df4a2bf073f56a5caa9b5712bf57decc029ed1d9",
+      "size": 6743,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
+      "sha": "ea63e0f36467a09f7d218c4fd8183255dd77ec1c",
+      "size": 15425,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
+      "sha": "ce70f4e69a821e0c896a8ce9c06a8e40a0ac58e9",
+      "size": 10253,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/archive/superseded/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_1.md",
       "sha": "716f91daa442bd41788dc03d9a26c233b9a6625a",
       "size": 325,
@@ -13429,7 +13469,8 @@
     "completed": [
       "candidate_set_closure_v0_1_archive_pointer_conversion",
       "recursive_extractive_capacity_v0_1_archive_pointer_conversion",
-      "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion"
+      "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion",
+      "dominance_successor_v0_1_v0_2_archive_pointer_conversion"
     ]
   }
 }
