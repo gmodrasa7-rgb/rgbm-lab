@@ -113,6 +113,13 @@
 - 상태: CORE MECHANISM HYPOTHESIS / PARTIALLY OBSERVED / NOT FORMALLY VALIDATED.
 
 
+## 0.0 저장소 역할 재분류층
+
+- 사람용: `docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md`
+- 기계용: `state/REPOSITORY_CLASSIFICATION_v0_2.json`
+- 원칙: 5분할은 **경로 coverage shard**, 11역할 분류는 **artifact의 주 역할**이다. 현재성·증거등급·역사계보를 물리 폴더와 혼동하지 않는다.
+- 현재 재분류 범위: 검증된 1,294-path 스냅샷 + 이후 명시 확인 생성 경로 34개. 현재 HEAD 전체 tree의 closed-world 완전성을 주장하지 않는다.
+
 ## 1. 5분할
 1. [최종목적·이론·연구프로그램](docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md) — root/theory/research
 2. [실험·반례·검토·외부근거](docs/index/master_toc_v0_2/PART_2_EVIDENCE_v0_2_KO.md) — experiments/edge_cases/reviews/references
