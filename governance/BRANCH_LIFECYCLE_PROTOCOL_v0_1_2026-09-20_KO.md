@@ -43,6 +43,37 @@
 10. 분기가 최하위 평가체의 ICM·이탈(exit)·재진입(re-entry)·생성·기여 가능성 바닥(Generativity Floor)을 제거하는 경우 별도 비상쇄 실패로 기록한다.
 
 
+11. KILL/HOLD/negative/null 분기를 압축·archive하기 전에 **실패해부 최소계약**을 충족한다.
+12. 실패분기 제거가 현재 승자의 증거비율·평가권한·정본확신을 인위적으로 높이는지 **Failure-Erasure Cascade**를 검사한다.
+13. 같은 실패형이 다른 분기에서 재발했는데 연결되지 않으면 계보누락으로 판정한다.
+14. 재현 가능한 실패는 성공한 결과와 동일하게 1급 회귀자산으로 취급한다.
+
+## 실패 해부 최소계약
+
+KILL/HOLD/negative/null의 최소 기록:
+- `expected_claim`
+- `observed_failure`
+- `proximal_cause`
+- `structural_cause`
+- `hidden_assumption`
+- `validity_scope`
+- `survival_boundary`
+- `cross_branch_risk`
+- `regression_guard`
+- `reopen_condition`
+
+압축본이 이 필드를 직접 포함하지 않더라도 원문/상위 artifact를 통해 재구성 가능해야 한다.
+
+Failure-Erasure Cascade 경고:
+
+`failed branch erased`
+→ `survivorship-biased evidence`
+→ `evaluator self-certification`
+→ `alternative-loss`
+→ `independent correction capacity 감소`.
+
+이 연쇄가 감지되면 파일정리 자체를 연구진전으로 세지 않고 HOLD 후 원인계보를 먼저 복구한다.
+
 ## 상태전이 규칙
 
 상태는 현재값 하나로 덮어쓰지 않는다. 모든 전이는 `status_history`에 추가한다.
