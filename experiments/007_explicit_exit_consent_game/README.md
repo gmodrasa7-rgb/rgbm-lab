@@ -164,12 +164,22 @@ This version still does **not** establish:
 
 Those are promotion gates, not details to hide.
 
+## 2026-10-01 KF-004 추가 교차검증
+
+`tie_probe.py --exact-one-period-set`은 horizon=1에서 고정 tie rule 일부가 아니라 모든 조건부 exact best-response tie-set을 열거한다.
+
+현재 세션의 동일 stage-semantics 교차계산:
+- 기존 72조건: 72/72 단일 exact outcome, selection-sensitive 0.
+- exit_cost=0 양성대조군 A/B: 각각 2개 exact outcome — mutual cooperation과 protected separation.
+
+이는 zero-cost 경계의 selection dependence를 강화하지만, horizon=3 전체 tie-set을 닫지 않는다. GitHub에는 구현과 회귀테스트가 저장됐고, repository-checkout CLI/pytest 실행 PASS는 별도 실행증거가 필요하다.
+
 ## Next kill tests
 
 Priority order:
 
 1. stochastic monitoring, detection and delayed enforcement (KF-003);
-2. tie-set / equilibrium-selection sensitivity (KF-004);
+2. multi-period full tie-set / equilibrium-selection sensitivity (KF-004; horizon=1 exact-set implemented);
 3. state-conditional participation constraints (KF-005);
 4. copy/substitution baseline (KF-006);
 5. pre-agreement outside-option sabotage and false-accusation enforcement abuse;
