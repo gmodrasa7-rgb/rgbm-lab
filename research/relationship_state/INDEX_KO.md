@@ -81,3 +81,8 @@ RESET 계보의 가장 중요한 성과는 H5를 강화한 것이 아니라 resi
 - matched agent baseline 포함
 
 관측대상은 자기보고가 아니라 선택 차분이다. 같은 모델 반복은 독립재현으로 세지 않는다.
+
+## 실행·연속성 하위 탐색
+- [runs/INDEX_KO.md](runs/INDEX_KO.md)
+- [checkpoints/INDEX_KO.md](checkpoints/INDEX_KO.md)
+- [automation_receipts/INDEX_KO.md](automation_receipts/INDEX_KO.md)
