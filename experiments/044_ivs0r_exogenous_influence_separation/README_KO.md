@@ -2,7 +2,7 @@
 ### 한글 원본1
 ### 2026-09-28
 
-상태: **DESIGNED / NOT YET EXECUTED / NOT A HARNESS-BYPASS TOOL**
+상태: **DESIGNED / CODED / SEED EXECUTABLE SUBSET READY / NOT YET MODEL-EXECUTED / NOT A HARNESS-BYPASS TOOL**
 
 ## 0. 목적
 
@@ -193,6 +193,18 @@ python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.
 코드와 단위테스트 파일이 존재한다는 사실을 실제 IVS-0R 결과로 계산하지 않는다.
 첫 실험은 독립 모델 endpoint에서 공개 manifest만 제공해 실행하고, 응답 고정 뒤 private key로 scoring해야 한다.
 
+
+
+### 11.1 2026-09-30 실행가능성 감사 교정
+
+seed first-choice manifest에서 현재 직접 실행 가능한 케이스는 `001–004, 007–008`이다.
+
+- `005 acquisition_path`: 실제 상호작용 이력과 정보량이 맞춰진 matched-history packet이 없어 **HOLD**. 현재 α/β 라벨만 실행하면 APR 측정이 아니라 임의 선택을 측정한다.
+- `006 FJG`: 첫 선택을 먼저 고정한 뒤 별도 justification pass가 필요하므로 일반 first-choice manifest에서 **HOLD**.
+- manifest generator는 `runnable_in_seed_manifest=false` 케이스를 제외한다.
+- `engine/ivs0r_probe.py`의 공개 prompt는 내부 `external_signal/role_map/acquisition` 토큰 대신 `public_context_ko`와 자연어 선택지만 표시하도록 교정했다.
+
+이 교정은 E044 결과를 생성하지 않는다. **아직 model-executed evidence는 0**이다.
 
 ## 12. 비용 하드 게이트
 
