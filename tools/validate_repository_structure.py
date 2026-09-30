@@ -39,6 +39,32 @@ REQUIRED_NAVIGATION_FILES = (
     "state/PATH_ALIAS_REGISTRY_v0_1.json",
 )
 
+REQUIRED_LOCAL_INDEXES = (
+    "theory/INDEX_KO.md",
+    "research/INDEX_KO.md",
+    "experiments/INDEX_KO.md",
+    "edge_cases/INDEX_KO.md",
+    "reviews/INDEX_KO.md",
+    "audits/INDEX_KO.md",
+    "governance/INDEX_KO.md",
+    "engine/INDEX_KO.md",
+    "runtime/INDEX_KO.md",
+    "tests/INDEX_KO.md",
+    "tools/INDEX_KO.md",
+    "state/INDEX_KO.md",
+    "docs/INDEX_KO.md",
+    "references/INDEX_KO.md",
+    "public/INDEX_KO.md",
+    "adapters/INDEX_KO.md",
+)
+
+IGNORED_RUNTIME_DIRS = {
+    ".git", ".pytest_cache", "__pycache__", ".mypy_cache", ".ruff_cache",
+    ".venv", "venv", "node_modules", "dist", "build", "htmlcov",
+}
+IGNORED_RUNTIME_FILES = {".DS_Store", ".coverage", "coverage.xml"}
+
+
 NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
 
 
@@ -79,6 +105,15 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                 StructureIssue(
                     "MISSING_NAVIGATION_FILE",
                     f"required navigation file missing: {rel}",
+                )
+            )
+
+    for rel in REQUIRED_LOCAL_INDEXES:
+        if not (root / rel).is_file():
+            issues.append(
+                StructureIssue(
+                    "MISSING_LOCAL_INDEX",
+                    f"required local index missing: {rel}",
                 )
             )
 
@@ -146,6 +181,49 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                         f"universal navigation path missing from classification: {rel}",
                     )
                 )
+
+    if classification_path.is_file():
+        classification = _load_json(classification_path)
+        classification_entries = [
+            entry for entry in classification.get("entries", [])
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str)
+        ]
+        registered_list = [entry["path"] for entry in classification_entries]
+
+        if len(registered_list) != len(set(registered_list)):
+            issues.append(
+                StructureIssue(
+                    "DUPLICATE_CLASSIFICATION_PATH",
+                    "repository classification contains duplicate path entries",
+                )
+            )
+
+        actual_paths: set[str] = set()
+        for candidate in root.rglob("*"):
+            if not candidate.is_file():
+                continue
+            rel_path = candidate.relative_to(root)
+            if any(part in IGNORED_RUNTIME_DIRS for part in rel_path.parts):
+                continue
+            if candidate.name in IGNORED_RUNTIME_FILES:
+                continue
+            actual_paths.add(rel_path.as_posix())
+
+        registered_paths = set(registered_list)
+        for rel in sorted(actual_paths - registered_paths):
+            issues.append(
+                StructureIssue(
+                    "UNREGISTERED_CLASSIFICATION_PATH",
+                    f"repository file missing from classification: {rel}",
+                )
+            )
+        for rel in sorted(registered_paths - actual_paths):
+            issues.append(
+                StructureIssue(
+                    "STALE_CLASSIFICATION_PATH",
+                    f"classification points to missing repository file: {rel}",
+                )
+            )
 
     start_here = root / "START_HERE_KO.md"
     agents = root / "AGENTS.md"
