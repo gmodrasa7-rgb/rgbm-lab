@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 46,
-    "total_confirmed_paths": 1340,
+    "confirmed_post_snapshot_additions": 50,
+    "total_confirmed_paths": 1344,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 244,
+    "PROVENANCE_ARCHIVE": 248,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 28,
     "METHODS_SUPPORT": 113,
@@ -11894,6 +11894,46 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+      "sha": "aa32e971fa3a57c812aa653b8d860ce6a5c71559",
+      "size": 1889,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+      "sha": "c834dbb2cc9a21476a874b3750ee99eef66a065b",
+      "size": 1868,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md",
+      "sha": "31dd1b60ea78dfc416fafe76bb1ff5f770156b5d",
+      "size": 3573,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "en"
+    },
+    {
+      "path": "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+      "sha": "deb3396a39bc19070ff828c57f492fffcbbeb8f2",
+      "size": 6861,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_SUPERSEDED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
       "sha": "ef58d16b5d1ef8dfd24d038d0a8645ae9d8b9e88",
       "size": 963,
@@ -13470,7 +13510,8 @@
       "candidate_set_closure_v0_1_archive_pointer_conversion",
       "recursive_extractive_capacity_v0_1_archive_pointer_conversion",
       "extractive_local_convergence_v0_1_v0_2_archive_pointer_conversion",
-      "dominance_successor_v0_1_v0_2_archive_pointer_conversion"
+      "dominance_successor_v0_1_v0_2_archive_pointer_conversion",
+      "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion"
     ]
   }
 }
