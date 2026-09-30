@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1428,
+    "total_registered_paths": 1431,
     "tree_truncated": false,
-    "current_head_after_incremental": "30b82b52f3bf47edb42ffb3c800b05f50b00a855",
-    "current_head_blobs": 1428,
+    "current_head_after_incremental": "06472568ec2b763c2593f50baf00c65de470117a",
+    "current_head_blobs": 1431,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -47,9 +47,9 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 127,
-    "PROVENANCE_ARCHIVE": 262,
+    "PROVENANCE_ARCHIVE": 266,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 60,
+    "NAVIGATION_CORE": 59,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -1788,6 +1788,36 @@
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "SUPPORT_DOCUMENT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/archive/INDEX_KO.md",
+      "sha": "d8c4e76341a27a151e71d1e9c4b42814f8eac280",
+      "size": 539,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "root_toc_archive_2026-09-30",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/index/archive/MASTER_RESEARCH_TOC_v0_1_EN.md",
+      "sha": "38305a8ef4867a91289b0e8272ad917cd15bb2cf",
+      "size": 69215,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "HISTORICAL_DETAIL_TOC_BODY",
+      "classification_basis": "root_toc_archive_2026-09-30",
+      "language_role": "en"
+    },
+    {
+      "path": "docs/index/archive/MASTER_RESEARCH_TOC_v0_1_KO.md",
+      "sha": "50e1a53f1d61ec54127654224a436196c9df521d",
+      "size": 95138,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "HISTORICAL_DETAIL_TOC_BODY",
+      "classification_basis": "root_toc_archive_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -7732,22 +7762,22 @@
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_1_EN.md",
-      "sha": "38305a8ef4867a91289b0e8272ad917cd15bb2cf",
-      "size": 69215,
+      "sha": "c73353ff0aed101be31b27c561e5c7625e050700",
+      "size": 347,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "NAVIGATION_CORE",
-      "secondary_role": "DETAIL_REFERENCE_TOC_HISTORICAL_LANGUAGE",
-      "classification_basis": "semantic_reaudit_2026-09-30",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "root_toc_archive_pointer_2026-09-30",
       "language_role": "en"
     },
     {
       "path": "MASTER_RESEARCH_TOC_v0_1_KO.md",
-      "sha": "50e1a53f1d61ec54127654224a436196c9df521d",
-      "size": 95138,
+      "sha": "603622bc9ad7fdb9208c825103c50862fc8b6305",
+      "size": 376,
       "snapshot_relation": "source_commit_current",
-      "primary_class": "NAVIGATION_CORE",
-      "secondary_role": "DETAIL_REFERENCE_TOC_NOT_TOP_LEVEL",
-      "classification_basis": "semantic_reaudit_2026-09-30",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "root_toc_archive_pointer_2026-09-30",
       "language_role": "ko"
     },
     {
