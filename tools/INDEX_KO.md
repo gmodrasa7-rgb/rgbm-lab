@@ -20,3 +20,28 @@
 - current 여부는 이 INDEX, 관련 registry, 파일 상태표기를 함께 확인한다.
 - 새 파일을 추가하면 이 INDEX와 구조 레지스트리를 필요한 범위에서 갱신한다.
 - archive/history/recovery는 현재 본문과 구분한다.
+
+## 저장소 doctor
+
+구조변경 뒤:
+
+`python tools/validate_repository_structure.py`
+
+AI/자동화가 읽을 JSON:
+
+`python tools/validate_repository_structure.py --json`
+
+검사 범위:
+- universal entrypoint 존재
+- operating manifest 경로
+- local INDEX 존재
+- 실제 파일 path와 classification path 일치
+- experiment registry
+- theory version registry
+- path alias
+- KO/EN/무접미사 compatibility 규칙
+- main 정본 branch 선언
+- zone index와 연동 state
+- 필수 change recipe 존재
+
+일반 내용수정은 이 전체 검사를 매번 요구하지 않는다.
