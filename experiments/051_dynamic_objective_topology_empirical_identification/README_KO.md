@@ -201,3 +201,67 @@ firm-year의 시계열 누출을 피하기 위해 **rolling-origin 또는 명시
 - 결과를 보기 전 고정한 최소 패널 수/연속기간 요구를 충족하지 못함.
 
 Phase 0 통과는 가설지지가 아니다. **데이터가 질문을 시험할 자격이 있다는 뜻만** 가진다.
+
+
+## 8.3 외부 선행연구 공격 — H가 양수여야 한다는 가정 폐기
+
+2026-10-01 외부 선행연구 교차검토에서 Phase 1의 가장 위험한 숨은 가정을 찾았다.
+
+### 반례 1 — knowledge stock은 양의 자산이 아닐 수 있다
+Roper & Hewitt-Dundas (Research Policy, 2015)는 matched patent + innovation panel에서 기존 patent knowledge stock이 innovation output에 약한 음의 영향을 보이고, 현재 R&D 및 외부 knowledge search 같은 flow가 더 강하다고 보고했다.
+
+따라서 다음을 폐기한다.
+
+`H_t coefficient > 0`을 Dynamic Feedback의 필수 성공조건으로 사용.
+
+대신:
+- 양수: 누적 stock의 generative persistence 후보.
+- 0 근처: current flow/static sufficiency 후보.
+- 음수: core rigidity / negative path dependence 후보.
+- 어느 방향이든 OOS 증분과 robustness가 없으면 넓은 history-dependence claim은 약화.
+
+### 반례 2 — 관측된 persistence != true state dependence
+innovation persistence 문헌은 observed persistence가:
+- 과거 혁신의 구조적 효과(true state dependence)
+- 지속적인 기업특성/능력/spurious state dependence
+
+의 혼합일 수 있음을 반복 지적한다.
+
+Arroyabe & Schumann (Oxford Bulletin of Economics and Statistics, 2022)은 unrestricted firm heterogeneity를 더 엄격히 통제하면 true state dependence 추정이 기존 random-effects 접근보다 크게 낮아질 수 있음을 보였다.
+
+따라서:
+- lagged H가 OOS 예측을 개선해도 인과적 path dependence로 자동 승격하지 않는다.
+- firm persistent heterogeneity와 time-varying current flow를 경쟁설명으로 둔다.
+- 가능한 경우 firm fixed effects / within-firm 변화 / initial-condition sensitivity를 병렬 점검한다.
+- causal 표현은 별도 식별설계 없이는 금지한다.
+
+### 반례 3 — persistence를 빼면 current effect도 왜곡될 수 있다
+Moreno & Rodríguez (Industrial and Corporate Change, 2011)는 R&D·innovation persistence를 무시하면 현재 innovation의 productivity impact를 과대평가할 수 있음을 보고했다.
+
+따라서 static vs dynamic 비교의 목표는 'dynamic이 이기기'가 아니라:
+1. current G 효과가 H 추가 후 얼마나 변하는가.
+2. H의 OOS 증분이 있는가.
+3. 그 증분이 firm heterogeneity/industry/patent propensity를 통제해도 남는가.
+4. 양/음 어느 방향이든 다른 H 정의에서 재현되는가.
+
+### Phase 1 판정 수정
+
+H1을 두 단계로 분리한다.
+
+**H1-PREDICTIVE**
+> lagged H가 current G와 capacity controls를 넘어서 미래 Y의 out-of-sample 예측을 개선한다.
+
+**H1-CAUSAL**
+> 과거 stock/경험 자체가 다른 지속적 기업특성을 통제한 뒤 미래 선택·성과를 인과적으로 바꾼다.
+
+Phase 1 SEC+USPTO 패널만으로 기본 승격 가능한 것은 H1-PREDICTIVE까지다.
+H1-CAUSAL은 자연실험·준실험·state reset에 가까운 식별 또는 더 강한 패널 식별이 없으면 HOLD한다.
+
+### 새 KILL/MODIFY 규칙
+- H의 부호가 음수라는 이유만으로 history dependence를 KILL하지 않는다.
+- OOS 증분이 없고 current flow가 지배하면 H1-PREDICTIVE를 약화한다.
+- OOS 증분이 있어도 firm FE/within-firm 또는 합리적 heterogeneity control에서 사라지면 H1-CAUSAL을 지지하지 않는다.
+- patent propensity/산업/규모 통제에서 결과가 뒤집히면 patent-stock 측정가설을 MODIFY한다.
+- 현재 G 계수가 H 포함 여부에 크게 민감하면 static/current-effect 해석 자체를 MODIFY한다.
+
+이 교정은 E048–E050을 보호하기 위한 것이 아니다. **양의 path dependence를 기대하도록 설계를 편향시키는 것을 막기 위한 반례 선행 고정**이다.
