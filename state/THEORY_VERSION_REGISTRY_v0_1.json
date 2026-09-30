@@ -72,7 +72,19 @@
       "high_information_queue_ko": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
       "high_information_queue_en": "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_EN.md",
       "second_pass_audit_ko": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md",
-      "second_pass_audit_en": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md"
+      "second_pass_audit_en": "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_EN.md",
+      "legacy": [
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md"
+      ],
+      "archive": [
+        "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+        "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+        "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+        "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md"
+      ]
     },
     "foundational_logic_gaps": {
       "registry": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json",
@@ -200,7 +212,11 @@
     "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_KO.md",
     "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_1_EN.md",
     "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_KO.md",
-    "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md"
+    "theory/archive/superseded/DOMINANCE_SUCCESSOR_DILEMMA_CLOSED_WORLD_PARADOX_v0_2_EN.md",
+    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md",
+    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_EN.md",
+    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md",
+    "theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md"
   ],
   "s06_version_lineage_cleanup": {
     "status": "COMPLETE",
@@ -270,7 +286,7 @@
           "v0.1",
           "v0.2"
         ],
-        "legacy_mode": "root historical bodies with SUPERSEDED banner"
+        "legacy_mode": "compatibility pointers with archived bodies"
       }
     },
     "interpretation_boundary": [
@@ -325,7 +341,8 @@
       "candidate_set_closure_v0_1",
       "recursive_extractive_capacity_v0_1",
       "extractive_local_convergence_v0_1_v0_2",
-      "dominance_successor_v0_1_v0_2"
+      "dominance_successor_v0_1_v0_2",
+      "unknown_frontier_expansion_v0_1_v0_2"
     ]
   }
 }
