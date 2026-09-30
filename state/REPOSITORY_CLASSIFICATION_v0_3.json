@@ -126,8 +126,8 @@
       "size": 876,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "REPOSITORY_AUTOMATION",
-      "classification_basis": "structural_rule",
+      "secondary_role": "REPOSITORY_AUTOMATION_KO_CANONICAL_SOURCE",
+      "classification_basis": "intentional_github_runtime_mirror_2026-09-30",
       "language_role": "ko"
     },
     {
@@ -136,8 +136,8 @@
       "size": 876,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "REPOSITORY_AUTOMATION",
-      "classification_basis": "structural_rule",
+      "secondary_role": "REPOSITORY_AUTOMATION_RUNTIME_MIRROR",
+      "classification_basis": "intentional_github_runtime_mirror_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
