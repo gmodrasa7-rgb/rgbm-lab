@@ -53,14 +53,44 @@
     "experiments": {
       "ko": "experiments/INDEX_KO.md"
     },
+    "edge_cases": {
+      "ko": "edge_cases/INDEX_KO.md"
+    },
+    "reviews": {
+      "ko": "reviews/INDEX_KO.md"
+    },
+    "audits": {
+      "ko": "audits/INDEX_KO.md"
+    },
     "governance": {
       "ko": "governance/INDEX_KO.md"
+    },
+    "engine": {
+      "ko": "engine/INDEX_KO.md"
+    },
+    "runtime": {
+      "ko": "runtime/INDEX_KO.md"
+    },
+    "tests": {
+      "ko": "tests/INDEX_KO.md"
+    },
+    "tools": {
+      "ko": "tools/INDEX_KO.md"
+    },
+    "state": {
+      "ko": "state/INDEX_KO.md"
     },
     "docs": {
       "ko": "docs/INDEX_KO.md"
     },
-    "state": {
-      "ko": "state/INDEX_KO.md"
+    "references": {
+      "ko": "references/INDEX_KO.md"
+    },
+    "public": {
+      "ko": "public/INDEX_KO.md"
+    },
+    "adapters": {
+      "ko": "adapters/INDEX_KO.md"
     }
   }
 }
