@@ -3,6 +3,14 @@
 
 상태: **SOURCE SCOUT / NO EMPIRICAL RESULT**
 
+## 0. 2026-09-30 공식원천 재검증
+
+- SEC 공식 문서 기준 `data.sec.gov/submissions/CIK##########.json`과 `data.sec.gov/api/xbrl/companyfacts/CIK##########.json`가 공개 데이터 접근 경로이며, 대량 수집에는 nightly bulk ZIP 사용을 권장한다.
+- SEC companyfacts는 실시간 공시 반영형이고 bulk archive는 야간 재생성된다. EDGAR Next 제출용 토큰 API와 공개 `data.sec.gov` 읽기 API를 혼동하지 않는다.
+- USPTO 공식 PatentsView는 2026년 ODP(Open Data Portal)로 데이터 다운로드를 이전했다. 공식 페이지 기준 granted/pre-grant disambiguated data가 2025-12-31까지 갱신되어 있다.
+- 따라서 기존 “API/query/bulk download” 표현은 유지하되, 실제 재현 파이프라인은 **ODP bulk/annualized data를 우선**하고 legacy PatentsView endpoint 의존을 피한다.
+
+
 ## 1. SEC EDGAR — 실행가능 후보
 
 공식 EDGAR data API:
