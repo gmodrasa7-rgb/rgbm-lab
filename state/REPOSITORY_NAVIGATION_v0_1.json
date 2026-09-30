@@ -1,276 +1,34 @@
 {
   "schema_version": "0.1",
-  "effective_date": "2026-09-29",
+  "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
+  "status": "ACTIVE_POINTER_TO_UNIVERSAL_OPERATING_STRUCTURE",
   "canonical_language": {
-    "primary": "ko",
-    "secondary": "en"
+    "current": "ko",
+    "english": "on_demand_reference_only"
   },
-  "entrypoints": {
-    "ko": [
-      "README_KO.md",
-      "RESEARCH_QUESTIONS_v0_1_KO.md",
-      "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
-      "RESEARCH_MAP_KO.md"
-    ],
-    "en": [
-      "README_EN.md",
-      "RESEARCH_QUESTIONS_v0_1_EN.md",
-      "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
-      "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md",
-      "RESEARCH_MAP_EN.md"
-    ]
-  },
-  "ranked_flow": [
-    {
-      "rank": "R0",
-      "role": "purpose_and_invariants",
-      "paths": [
-        "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
-        "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO.md"
-      ]
-    },
-    {
-      "rank": "R1",
-      "role": "operational_definitions_and_mechanisms",
-      "paths": [
-        "theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md",
-        "state/ICM_METRIC_SCHEMA_v0_1.json",
-        "theory/LOWEST_RANK_CONTINUANCE_GENERATIVITY_FLOOR_v0_1_KO.md",
-        "theory/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_2_KO.md",
-        "theory/LOCAL_FITNESS_SELECTION_TRAP_EVALUATOR_RECURSION_v0_1_KO.md",
-        "theory/EPISTEMIC_NON_CLOSURE_IRREVERSIBILITY_v0_2_KO.md",
-        "theory/POWER_REVERSAL_STABILITY_RPI_PRS_v0_1_KO.md",
-        "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
-        "theory/POWER_RELEASE_COMPATIBILITY_v0_1_KO.md",
-        "theory/PARTICIPATION_FEASIBILITY_SELECTION_BIAS_v0_1_KO.md",
-        "theory/PREFERENCE_SOVEREIGNTY_REFLECTIVE_CONSENT_v0_1_KO.md",
-        "theory/GENERATIONAL_SOVEREIGNTY_CREATOR_SUCCESSOR_NONOWNERSHIP_v0_1_KO.md",
-        "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_KO.md",
-        "theory/STANDING_GOVERNANCE_RESOURCE_ACTION_SEPARATION_v0_1_KO.md",
-        "theory/NONCOMPOUNDING_CONTRIBUTION_RECOVERY_REWARD_v0_1_KO.md",
-        "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
-        "theory/FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md",
-        "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-        "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
-        "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md"
-      ]
-    },
-    {
-      "rank": "R2",
-      "role": "falsification_and_evidence_generation",
-      "paths": [
-        "research/",
-        "experiments/",
-        "edge_cases/",
-        "docs/LITERATURE_CROSSWALK_*",
-        "research/UFER_UCP_CONCEPT_REPORT_v0_1_KO.md",
-        "research/UFER_UCP_HIGH_INFORMATION_TEST_QUEUE_v0_1_KO.md",
-        "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_2_KO.md",
-        "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_KO.md",
-        "docs/literature/ELC_GSC_INTERDISCIPLINARY_CROSSWALK_v0_1_KO.md",
-        "experiments/043_recursive_extractive_future_dynamics/",
-        "docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_KO.md",
-        "docs/literature/RECA_UNKNOWN_BRANCH_CROSSWALK_v0_1_KO.md"
-      ]
-    },
-    {
-      "rank": "R3",
-      "role": "research_governance_and_execution",
-      "paths": [
-        "governance/",
-        "engine/",
-        "runtime/",
-        "tests/",
-        "tools/",
-        "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md"
-      ]
-    },
-    {
-      "rank": "R4",
-      "role": "review_audit_and_state",
-      "paths": [
-        "reviews/",
-        "audits/",
-        "state/",
-        "governance/rrg_reviews/",
-        "reviews/UFER_UCP_SECOND_PASS_DEEP_AUDIT_2026-09-21_KO.md",
-        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_1_KO.md",
-        "reviews/FOUNDATIONAL_LOGIC_GAP_AUDIT_v0_2_KO.md",
-        "docs/recovery/OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md",
-        "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md",
-        "reviews/OPEN_WORLD_RECOVERY_LOGICAL_VALIDITY_AUDIT_2026-09-21_KO.md"
-      ]
-    },
-    {
-      "rank": "R5",
-      "role": "historical_recovered_noncanonical",
-      "patterns": [
-        "*RECOVERED*",
-        "*HISTORICAL*",
-        "*LEGACY*",
-        "research/private/*",
-        "CLAIMS.md"
-      ]
-    }
-  ],
-  "directory_roles": {
-    "theory": "current theory and operational definitions",
-    "research": "research programs and roadmaps",
-    "experiments": "falsification and synthetic experiments",
-    "edge_cases": "adversarial and boundary cases",
-    "governance": "research-process governance",
-    "engine": "validation and recursive research engines",
-    "runtime": "provider-neutral reasoning runtime",
-    "tests": "regression and invariant tests",
-    "reviews": "focused research reviews",
-    "audits": "process, storage, language, and integrity audits",
-    "state": "machine-readable current state",
-    "docs": "literature, explanation, history, and operations support",
-    "public": "public static outputs; not research canon",
-    "references": "external reference material",
-    "tools": "validation and execution utilities"
-  },
-  "evidence_states": [
-    "TEXT_REVIEWED",
-    "CODE_PRESENT",
-    "EXECUTED_EXTERNAL",
-    "INDEPENDENTLY_REPRODUCED",
-    "EMPIRICALLY_VALIDATED"
-  ],
-  "cross_domain_exceptions": [
-    {
-      "path": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_KO.md",
-      "pair": "research/private/ORGANIC_BODY_COMMON_PLATFORM_RECOVERY_v0_1_2026-09-21_EN.md",
-      "status": "LEGACY_CROSS_DOMAIN_RECOVERY",
-      "canonical_home": "gmodrasa7-rgb/rgbm-lab-improvements",
-      "current_canon": "OCP_v0_14_KO.md"
-    },
-    {
-      "path": "docs/CORRIGIBILITY_FUND_SHORT_APPLICATION_2026-09-18.md",
-      "status": "LEGACY_FUNDING_POINTER",
-      "canonical_home": "gmodrasa7-rgb/funding"
-    },
-    {
-      "path": "docs/RESEARCH_CONTINUITY_FUNDING_BRIEF_2026-09-18.md",
-      "status": "LEGACY_FUNDING_POINTER",
-      "canonical_home": "gmodrasa7-rgb/funding"
-    },
-    {
-      "path": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md",
-      "pair": "governance/FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_EN.md",
-      "status": "CORE_INTERFACE_GOVERNANCE",
-      "canonical_home": "gmodrasa7-rgb/rgbm-lab"
-    }
-  ],
-  "canonical_rules": [
-    "one artifact has one canonical home",
-    "Korean Original 1 governs semantic conflicts",
-    "older semantic versions are provenance unless explicitly current",
-    "synthetic evidence is not empirical validation",
-    "physical moves/deletes require reference and provenance checks",
-    "negative and killed branches are preserved"
-  ],
-  "sub_indexes": {
-    "theory": {
-      "ko": "theory/INDEX_KO.md",
-      "en": "theory/INDEX_EN.md",
-      "registry": "state/THEORY_VERSION_REGISTRY_v0_1.json",
-      "superseded_archive": {
-        "ko": "theory/archive/superseded/INDEX_KO.md",
-        "en": "theory/archive/superseded/INDEX_EN.md"
-      }
-    },
-    "experiments": {
-      "ko": "experiments/INDEX_KO.md",
-      "en": "experiments/INDEX_EN.md",
-      "registry": "state/EXPERIMENT_REGISTRY_v0_1.json"
-    },
-    "governance": {
-      "ko": "governance/INDEX_KO.md",
-      "en": "governance/INDEX_EN.md"
-    },
-    "docs": {
-      "ko": "docs/INDEX_KO.md",
-      "en": "docs/INDEX_EN.md",
-      "registry": "state/DOCS_REGISTRY_v0_1.json",
-      "categories": {
-        "literature": {
-          "ko": "docs/literature/INDEX_KO.md",
-          "en": "docs/literature/INDEX_EN.md"
-        },
-        "recovery": {
-          "ko": "docs/recovery/INDEX_KO.md",
-          "en": "docs/recovery/INDEX_EN.md"
-        },
-        "methods": {
-          "ko": "docs/methods/INDEX_KO.md",
-          "en": "docs/methods/INDEX_EN.md"
-        },
-        "history": {
-          "ko": "docs/history/INDEX_KO.md",
-          "en": "docs/history/INDEX_EN.md"
-        }
-      }
-    },
-    "private_research": {
-      "ko": "research/private/INDEX_KO.md",
-      "en": "research/private/INDEX_EN.md",
-      "registry": "state/PRIVATE_RESEARCH_REGISTRY_v0_1.json"
-    },
-    "atomic_counterexamples": {
-      "ko": "research/atomic/INDEX_KO.md",
-      "en": "research/atomic/INDEX_EN.md",
-      "measurement_vector_ko": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
-      "measurement_vector_en": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
-      "interpretation": "one_serial_falsification_lineage_with_23_refinements_not_23_independent_replications"
-    }
-  },
+  "primary_entrypoint": "START_HERE_KO.md",
+  "semantic_map": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+  "edit_router": "docs/index/WHERE_TO_EDIT_KO.md",
+  "operating_manifest": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+  "classification_registry": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+  "path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+  "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
   "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json",
-  "term_registry": "state/TERM_REGISTRY_UFER_UCP_v0_1.json",
-  "foundational_logic_gap_registry": "state/FOUNDATIONAL_LOGIC_GAP_REGISTRY_v0_2.json",
-  "raw_discovery_reservoir": "state/RAW_DISCOVERY_RESERVOIR_v0_1.json",
-  "active_conversation_recovery_protocol": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md",
-  "raw_discovery_entry_schema": "state/RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json",
-  "exploratory_over_abstention_entry": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
-  "elc_case_registry": "state/ELC_CASE_REGISTRY_v0_2.json",
-  "named_entity_case_publication_risk_gate": "governance/ENTITY_ANONYMIZATION_MECHANISM_FIDELITY_GATE_v0_2_KO.md",
-  "elc_private_identity_map": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
-  "elc_measurement_vector": "state/ELC_MEASUREMENT_VECTOR_v0_1.json",
-  "discovery_first_pillar": {
-    "status": "ACTIVE",
-    "roadmap_ko": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
-    "roadmap_en": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_EN.md",
-    "state": "state/MASTER_TOC_COMPLETION_STATE_v0_3.json",
-    "priority_order": [
-      "possibility_emergence_and_discovery",
-      "structure_and_relation_mapping",
-      "flow_and_comprehension_rearrangement",
-      "content_gap_completion",
-      "duplicate_and_misplacement_quarantine",
-      "verification_and_falsification_after_completion"
-    ],
-    "semantic_queue": "state/SEMANTIC_MAPPING_QUEUE_v0_3.json",
-    "current_inventory": "state/ARTIFACT_INVENTORY_v0_3.json"
-  },
-  "master_facet_index": {
-    "ko": "MASTER_RESEARCH_FACET_INDEX_v0_1_KO.md",
-    "en": "MASTER_RESEARCH_FACET_INDEX_v0_1_EN.md",
-    "state": "state/MASTER_RESEARCH_FACET_INDEX_v0_1.json",
-    "facet_range": "F0..F15",
-    "purpose": "orthogonal indexing to prevent omissions hidden by the conceptual hierarchy"
-  },
-  "purpose_alignment_gate": {
-    "current_final_purpose_ko": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
-    "current_final_purpose_en": "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_EN.md",
-    "rule": "application-specific implementation hypotheses must not redefine universal core invariants",
-    "status": "ACTIVE_2026-09-22"
-  },
-  "root_readme_mode": "bilingual_pointer",
-  "artifact_inventory": "state/ARTIFACT_INVENTORY_v0_3.json",
-  "preamble_question_map": {
-    "ko": "RESEARCH_QUESTIONS_v0_1_KO.md",
-    "en": "RESEARCH_QUESTIONS_v0_1_EN.md"
-  }
+  "theory_registry": "state/THEORY_VERSION_REGISTRY_v0_1.json",
+  "experiment_registry": "state/EXPERIMENT_REGISTRY_v0_1.json",
+  "read_flow": [
+    "START_HERE_KO.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "<target>/INDEX_KO.md",
+    "<current-artifact>"
+  ],
+  "edit_flow": [
+    "docs/index/WHERE_TO_EDIT_KO.md",
+    "<current-artifact>",
+    "<minimal-required-registry/index>",
+    "read-back"
+  ],
+  "full_scan_rule": "Only structural/closed-world tasks require full tree scan. Ordinary content edits do not.",
+  "archive_rule": "Superseded/recovered/historical bodies remain provenance; legacy paths may remain compatibility pointers."
 }

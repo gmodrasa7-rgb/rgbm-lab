@@ -4,13 +4,18 @@
 
 이 폴더는 저장소 전체 구조를 읽고 정리하는 탐색 계층이다. 연구내용 자체보다 **어디에 무엇이 있고 어떤 순서로 읽을지**를 정의한다.
 
-## 읽기 순서
+## 읽기·수정 순서
 
-1. [MASTER_REPOSITORY_TOC_v1_KO.md](MASTER_REPOSITORY_TOC_v1_KO.md) — 최상위 의미 목차
-2. [REPOSITORY_ROLE_INDEX_v0_3_KO.md](REPOSITORY_ROLE_INDEX_v0_3_KO.md) — 모든 파일의 1차 역할
-3. [FULL_PATH_INDEX_v0_1_KO.md](FULL_PATH_INDEX_v0_1_KO.md) — 물리 경로 전수 색인
-4. [REPOSITORY_RECLASSIFICATION_v0_2_KO.md](REPOSITORY_RECLASSIFICATION_v0_2_KO.md) — 역할 재분류 원칙
-5. [DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md](DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md) — 구조정리 실행 계획
+1. [../../START_HERE_KO.md](../../START_HERE_KO.md) — 인간·AI 공통 진입점
+2. [MASTER_REPOSITORY_TOC_v1_KO.md](MASTER_REPOSITORY_TOC_v1_KO.md) — 최상위 의미 목차
+3. [WHERE_TO_EDIT_KO.md](WHERE_TO_EDIT_KO.md) — 수정 위치·업데이트 규칙
+4. [REPOSITORY_ROLE_INDEX_v0_3_KO.md](REPOSITORY_ROLE_INDEX_v0_3_KO.md) — 모든 파일의 1차 역할
+5. [FULL_PATH_INDEX_v0_1_KO.md](FULL_PATH_INDEX_v0_1_KO.md) — 물리 경로 전수 색인
+6. [REPOSITORY_RECLASSIFICATION_v0_2_KO.md](REPOSITORY_RECLASSIFICATION_v0_2_KO.md) — 역할 재분류 원칙
+7. [DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md](DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md) — 구조정리 실행 계획
+
+AI/자동화 운영지도:
+- `../../state/REPOSITORY_OPERATING_MANIFEST_v1.json`
 
 ## 하위 상세 색인
 

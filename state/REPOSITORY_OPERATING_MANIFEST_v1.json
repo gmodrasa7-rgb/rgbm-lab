@@ -1,0 +1,195 @@
+{
+  "schema_version": "1.0",
+  "effective_date": "2026-09-30",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "purpose": "Universal human/AI repository read-edit-update routing manifest",
+  "canonical_language": {
+    "current": "ko",
+    "english": "on_demand_reference_only"
+  },
+  "primary_entrypoints": {
+    "human": "START_HERE_KO.md",
+    "semantic_map": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "edit_router": "docs/index/WHERE_TO_EDIT_KO.md",
+    "machine_map": "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+  },
+  "bootstrap": {
+    "human": [
+      "START_HERE_KO.md",
+      "README_KO.md",
+      "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+      "<target-area>/INDEX_KO.md"
+    ],
+    "ai": [
+      "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+      "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+      "<target-area>/INDEX_KO.md",
+      "<target-current-artifact>"
+    ],
+    "closed_world_only_when_needed": [
+      "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+      "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md"
+    ]
+  },
+  "directory_roles": {
+    "theory": "current theories and operational definitions",
+    "research": "research programs, case studies, roadmaps",
+    "experiments": "falsification protocols, runs and results",
+    "edge_cases": "adversarial and boundary cases",
+    "reviews": "focused semantic/scientific reviews",
+    "audits": "repository, evidence and process audits",
+    "governance": "research operating rules and governance hypotheses",
+    "engine": "validation/research engines",
+    "runtime": "provider-neutral runtime",
+    "tests": "regression and invariant tests",
+    "tools": "repository/research utilities",
+    "state": "machine-readable current state and registries",
+    "docs": "navigation, methods, literature, recovery, history",
+    "references": "external reference artifacts",
+    "public": "public outputs, never higher authority than internal canon",
+    "adapters": "external runtime/model adapters"
+  },
+  "canonical_resolution": [
+    "prefer current Korean canonical artifact",
+    "use local INDEX_KO.md and version registry to resolve current entrypoint",
+    "compatibility pointers are not canonical bodies",
+    "archive/history/recovery/superseded/recovered are provenance unless explicitly reactivated",
+    "do not infer empirical validation from code presence or synthetic execution"
+  ],
+  "mutation_classes": {
+    "content_only": {
+      "triggers": [
+        "same path",
+        "same role",
+        "same lifecycle state",
+        "no new artifact"
+      ],
+      "required": [
+        "edit canonical artifact",
+        "read-back"
+      ],
+      "forbidden": [
+        "full repository rescan solely because text changed"
+      ]
+    },
+    "semantic_state_change": {
+      "triggers": [
+        "lifecycle status changed",
+        "current version changed",
+        "evidence class changed"
+      ],
+      "required": [
+        "edit canonical artifact",
+        "update local index or relevant registry",
+        "validate affected references"
+      ]
+    },
+    "structural": {
+      "triggers": [
+        "new path",
+        "move",
+        "archive",
+        "role change",
+        "compatibility pointer"
+      ],
+      "required": [
+        "update local INDEX_KO.md",
+        "update state/REPOSITORY_CLASSIFICATION_v0_3.json",
+        "regenerate FULL_PATH_INDEX",
+        "regenerate REPOSITORY_ROLE_INDEX",
+        "validate links and path sets"
+      ]
+    },
+    "large_cleanup": {
+      "required": [
+        "dedicated cleanup branch",
+        "fixed main anchor",
+        "single recursive tree snapshot",
+        "semantic-family batches",
+        "read-back after batches",
+        "compare with latest main before merge"
+      ]
+    }
+  },
+  "special_registries": {
+    "theory_versions": "state/THEORY_VERSION_REGISTRY_v0_1.json",
+    "experiments": "state/EXPERIMENT_REGISTRY_v0_1.json",
+    "path_aliases": "state/PATH_ALIAS_REGISTRY_v0_1.json",
+    "repository_roles": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "de_spaghetti_queue": "state/DE_SPAGHETTI_QUEUE_v0_1.json"
+  },
+  "update_routes": {
+    "new_theory": {
+      "home": "theory/",
+      "index": "theory/INDEX_KO.md",
+      "registry": "state/THEORY_VERSION_REGISTRY_v0_1.json"
+    },
+    "new_research": {
+      "home": "research/",
+      "index": "research/INDEX_KO.md"
+    },
+    "new_experiment": {
+      "home": "experiments/",
+      "index": "experiments/INDEX_KO.md",
+      "registry": "state/EXPERIMENT_REGISTRY_v0_1.json"
+    },
+    "new_review": {
+      "home": "reviews/",
+      "index": "reviews/INDEX_KO.md"
+    },
+    "new_audit": {
+      "home": "audits/",
+      "index": "audits/INDEX_KO.md"
+    },
+    "new_governance_rule": {
+      "home": "governance/",
+      "index": "governance/INDEX_KO.md"
+    },
+    "new_method": {
+      "home": "docs/methods/",
+      "index": "docs/methods/INDEX_KO.md"
+    },
+    "new_literature": {
+      "home": "docs/literature/",
+      "index": "docs/literature/INDEX_KO.md"
+    },
+    "historical_body": {
+      "home": "<same-domain>/archive/",
+      "rule": "preserve legacy path as pointer when inbound compatibility matters"
+    },
+    "machine_state": {
+      "home": "state/",
+      "index": "state/INDEX_KO.md"
+    }
+  },
+  "scan_protocol": {
+    "full_scan": "docs/methods/LOW_LOAD_FULL_REPOSITORY_SCAN_PROTOCOL_v0_1_KO.md",
+    "rule": "one recursive Git tree snapshot with truncated=false; do not recursively walk Contents API",
+    "incremental_default": "use anchored diff/path-specific checks instead of restarting full scan"
+  },
+  "write_protocol": {
+    "batch": "governance/GITHUB_BATCH_WRITE_PROTOCOL_v0_1_KO.md",
+    "small_change": "1-2 files may use contents API",
+    "multi_file_change": "prefer one atomic tree/commit/ref update"
+  },
+  "forbidden": [
+    "new large research bodies at repository root",
+    "automatic KO+EN+unsuffixed triple body duplication",
+    "treating legacy master TOCs as current entrypoints",
+    "deleting provenance merely because superseded",
+    "mass moves without semantic-family and inbound-reference review",
+    "full repository rescan for ordinary content-only edits"
+  ],
+  "completion_checks": {
+    "content_only": [
+      "read-back equals intended content"
+    ],
+    "structural": [
+      "recursive tree not truncated",
+      "tree path set equals classification path set",
+      "new links resolve",
+      "local index exposes current artifact",
+      "legacy pointer retained where required"
+    ]
+  }
+}

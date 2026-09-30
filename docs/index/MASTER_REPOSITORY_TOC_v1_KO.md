@@ -15,19 +15,25 @@
 
 ---
 
-## T0. 시작점 — 이 저장소를 처음 읽을 때
+## T0. 시작점 — 이 저장소를 처음 읽거나 수정할 때
 
-1. [README_KO.md](../../README_KO.md) — 연구의 쉬운 설명과 전체 목적
-2. [TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md](../../TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md) — L0 최우선 판정축
-3. [RESEARCH_QUESTIONS_v0_1_KO.md](../../RESEARCH_QUESTIONS_v0_1_KO.md) — 핵심 연구질문
-4. [RESEARCH_MAP_KO.md](../../RESEARCH_MAP_KO.md) — 연구계층·관계 지도
-5. [이 통합 목차](MASTER_REPOSITORY_TOC_v1_KO.md) — 전체 저장소 의미 탐색
-6. [역할별 전체 색인](REPOSITORY_ROLE_INDEX_v0_3_KO.md) — 모든 파일의 1차 역할
-7. [전체 경로 색인](FULL_PATH_INDEX_v0_1_KO.md) — 물리 경로 전수 목록
+1. [START_HERE_KO.md](../../START_HERE_KO.md) — 인간·AI 공통 사용법
+2. [README_KO.md](../../README_KO.md) — 연구의 쉬운 설명과 전체 목적
+3. [WHERE_TO_EDIT_KO.md](WHERE_TO_EDIT_KO.md) — 수정 위치·업데이트 규칙
+4. [REPOSITORY_OPERATING_MANIFEST_v1.json](../../state/REPOSITORY_OPERATING_MANIFEST_v1.json) — AI/도구용 기계지도
+5. [TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md](../../TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md) — L0 최우선 판정축
+6. [RESEARCH_QUESTIONS_v0_1_KO.md](../../RESEARCH_QUESTIONS_v0_1_KO.md) — 핵심 연구질문
+7. [RESEARCH_MAP_KO.md](../../RESEARCH_MAP_KO.md) — 연구계층·관계 지도
+8. [역할별 전체 색인](REPOSITORY_ROLE_INDEX_v0_3_KO.md) — 전수 역할 확인이 필요할 때
+9. [전체 경로 색인](FULL_PATH_INDEX_v0_1_KO.md) — 전수 물리경로 확인이 필요할 때
 
-읽기 원칙:
+기본 읽기:
+`START_HERE → 의미목차 → local INDEX → current artifact`
 
-`목적 → 이론 → 연구설계 → 실험/증거 → 감사/반례 → 운영/코드 → 역사·복구`
+기본 수정:
+`WHERE_TO_EDIT → current artifact → 최소 변경 → 필요한 registry/index만 갱신`
+
+---
 
 ---
 
@@ -286,7 +292,7 @@ pointer는 현재 이론 본문으로 세지 않는다.
 
 ### 물리 경로 전수색인
 - [FULL_PATH_INDEX_v0_1_KO.md](FULL_PATH_INDEX_v0_1_KO.md)
-- 존재하는 파일 경로의 closed-world snapshot + post-snapshot additions
+- 현재 정리 브랜치 HEAD의 모든 blob path를 전수 재생성한 closed-world 목록
 
 ### 기계 검증
 - [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
