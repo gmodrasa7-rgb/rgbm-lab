@@ -155,5 +155,33 @@
     "full_path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
     "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
     "note": "source_snapshot below is preserved as historical semantic-review provenance, not current live path authority"
+  },
+  "latest_structural_revalidation": {
+    "effective_date": "2026-09-30",
+    "verified_head": "8cef23d41091482065c670a25e50b41de7d8b5ef",
+    "recursive_tree": {
+      "entries": 1514,
+      "blobs": 1419,
+      "directories": 95,
+      "truncated": false
+    },
+    "path_set_checks": {
+      "repository_classification": "1419/1419; missing 0; stale 0",
+      "full_path_index": "1419/1419 unique paths; missing 0; stale 0",
+      "role_index": "1419 paths represented including .gitignore"
+    },
+    "independent_contents_spotcheck": {
+      "root": "60/60",
+      "theory": "169/169",
+      "experiments": "54/54",
+      "state": "69/69"
+    },
+    "diff_from_full_path_index_base": {
+      "base": "416bf1041f015786a7604ce32a1e69221aa7abbc",
+      "commits_ahead": 14,
+      "structural_path_changes": 0
+    },
+    "conclusion": "PHYSICAL_INDEX_COMPLETE_FOR_CURRENT_PATH_SET",
+    "next_work": "PART_1_INCREMENTAL_S03_RESEARCH_CHECKPOINT_LINEAGE_AND_EVIDENCE_LIFECYCLE"
   }
 }
