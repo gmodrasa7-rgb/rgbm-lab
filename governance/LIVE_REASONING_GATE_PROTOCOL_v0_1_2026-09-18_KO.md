@@ -49,6 +49,31 @@ Repository CI는 나쁜 연구 claim이 canonical이 되는 것을 막을 수 �
 7. **직접 canonicalize 금지**
    - theory/CLAIMS/constitution 승격은 branch → blob-bound RRG review → PR → successful CI → merge 경로
 
+8. **Failure-lineage check**
+   - KILL/null/negative/실행실패를 언급하면서 `버린다`, `삭제한다`, `살아남은 것만 남긴다` 같은 pruning 결론을 내리기 전 `BRANCH_LIFECYCLE_PROTOCOL`과 `CORRECTION_RETRACTION_CONTRIBUTION_POLICY`을 확인.
+   - 주장 강등과 실패계보 삭제를 분리.
+   - 최소한 실패원인·숨은 전제·범위·재개조건·회귀검사를 보존.
+   - 실패분기를 지운 뒤 반례가 없다고 세는 reasoning은 fail-closed HOLD.
+
+
+## 2026-10-01 관측된 live gate 실패
+
+Live 답변에서 `현실에서 깨기 → 독립 노드로 깨기 → 살아남은 것만 이론으로 남기기`라고 압축했다.
+
+이 출력은 저장소에 이미 존재하던:
+- `KILL은 삭제가 아니다`;
+- `Branch Reconstruction`;
+- `Erased Counterfactual`
+
+규칙을 회수·적용하지 못한 사례다.
+
+따라서 이 사건의 근본 분류는 **정책부재가 아니라 retrieval/application regression**이다.
+
+재발방지:
+- Project Intersection에서 hypothesis pruning을 권고하는 답변은 failure-lineage check를 통과해야 한다.
+- 기존 canonical policy가 live context에 없으면 기억에 의존해 요약하지 말고 canonical artifact를 fetch한다.
+- 압축문장이 provenance를 제거한다면 짧아도 품질개선으로 세지 않는다.
+
 ## Fail-closed behavior
 
 관련 canonical artifact를 회수할 수 없거나 hard blocker를 해결하지 못하면 올바른 상태는 confident exception이 아니라 **HOLD**다.
