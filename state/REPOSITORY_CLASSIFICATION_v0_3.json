@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1403,
     "tree_truncated": false,
-    "current_head_after_incremental": "cab490576b2f19ddc5f0a3ef1dddb01cabb34d4e",
+    "current_head_after_incremental": "364fd863caef3736001329e99702b574dd762d2e",
     "current_head_blobs": 1403,
     "incremental_added_after_initial_v0_3": 2
   },
@@ -1504,8 +1504,8 @@
       "size": 195,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -1604,8 +1604,8 @@
       "size": 188,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -1934,8 +1934,8 @@
       "size": 204,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2004,8 +2004,8 @@
       "size": 298,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2594,8 +2594,8 @@
       "size": 210,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2624,8 +2624,8 @@
       "size": 229,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2674,8 +2674,8 @@
       "size": 219,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2714,8 +2714,8 @@
       "size": 204,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -2744,8 +2744,8 @@
       "size": 204,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
-      "secondary_role": "SUPPORT_DOCUMENT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6134,8 +6134,8 @@
       "size": 337,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6194,8 +6194,8 @@
       "size": 332,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6494,8 +6494,8 @@
       "size": 298,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6694,8 +6694,8 @@
       "size": 438,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7004,8 +7004,8 @@
       "size": 540,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7124,8 +7124,8 @@
       "size": 332,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -7154,8 +7154,8 @@
       "size": 433,
       "snapshot_relation": "source_commit_current",
       "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "GOVERNANCE_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -10294,8 +10294,8 @@
       "size": 332,
       "snapshot_relation": "source_commit_current",
       "primary_class": "REVIEW_AUDIT",
-      "secondary_role": "REVIEW",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -10704,8 +10704,8 @@
       "size": 270,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "RUNTIME",
-      "classification_basis": "structural_rule",
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -11230,8 +11230,8 @@
     },
     {
       "path": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
-      "sha": "9d5bc85d5712cc4762976acf4385d7f59b8b330b",
-      "size": 557300,
+      "sha": "2b84001cadd472e7653565ba1f5175157face718",
+      "size": 557948,
       "snapshot_relation": "self_registration_after_source_commit",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
