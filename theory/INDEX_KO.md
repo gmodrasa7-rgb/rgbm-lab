@@ -9,7 +9,7 @@
 
 - `FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
 
-현재 v0.10이 진입 정본이다. v0.1~v0.9는 역사/provenance이며 현재 목적문을 덮어쓰지 않는다.
+현재 v0.10이 진입 정본이다. v0.1~v0.9는 역사/provenance이며 루트 경로는 compatibility pointer, 원본문은 `archive/superseded/`에 보존한다.
 
 ## T1 — 현재 핵심 이론·운영정의
 
@@ -70,7 +70,7 @@
 
 | family | 현재 진입점 | 구버전 처리 |
 |---|---|---|
-| Final Purpose | v0.10 | v0.1–v0.6 호환 pointer + archive body, v0.7–v0.9 historical body |
+| Final Purpose | v0.10 | v0.1–v0.9 compatibility pointers + archive bodies |
 | Open-World Objective Capture | v0.2 | v0.1 pointer + archive body |
 | Candidate-Set Closure | v0.2 | v0.1 compatibility pointer + archive body |
 | Dominance Successor | v0.3 | v0.1–v0.2 compatibility pointers + archive bodies |
