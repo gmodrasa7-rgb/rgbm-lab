@@ -295,7 +295,7 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
         if full_path_index.is_file():
             full_path_text = full_path_index.read_text(encoding="utf-8")
             listed_list = re.findall(
-                r"^- \`([^\`]+)\`$",
+                r"^- `([^`]+)`$",
                 full_path_text,
                 flags=re.MULTILINE,
             )
