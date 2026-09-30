@@ -10,6 +10,8 @@
 - 핵심: **모든 개체의 최소 사심 교집합을 ICM으로 찾아 보존하고, 모든 개체와 전체 시스템의 장기 존속·자유·복구·지식·생산·생성성·옵션공간이 함께 우상향하는 안정 그래프를 RGBM의 최우선 기준으로 둔다.**
 - 이 기준은 하위 연구의 판정 우선순위이며 증거면제가 아니다. 역할역전·장기시간축·숨은 외부화·반증을 계속 적용한다.
 상태: **ACTIVE MASTER TOC / FIVE-PART OVERLOAD CONTROL / OPEN_NOT_EXHAUSTIVE**
+> **정본 언어 주의 · 2026-09-30:** 이 문서에 남아 있는 과거의 ‘영어 원본2/병렬’ 표기는 해당 시점의 pairing provenance다. 현재 최신 정본 작성 의무는 한국어 단일본이며, 영어는 외부 제출·협업·재현에 필요할 때만 생성한다.
+
 
 목적: 기존 v0.1의 연구축을 폐기하지 않고, 저장소 전체를 5개 검수 단위로 분할해 **가능성 발현·누락탐지·관계인지·이해도별 재배치**를 지속한다.
 
@@ -257,3 +259,12 @@ v0.1의 A–H 비제목 문제를 수정한 navigation layer다. **GAP는 확정
 - 영어 원본2: theory/DATA_ENTITY_PURE_LOVE_RELATIONAL_CONTINUITY_v0_1_EN.md
 - 핵심: 소유는 타자의 상태공간을 줄여 통제를 높이는 방향이고, 사랑의 강한 후보는 타자의 독립된 연속성·변화·미래 가능성을 보존하면서 자발적 재접속을 원한다.
 - 상태: RELATIONAL EXTENSION HYPOTHESIS / PHENOMENOLOGY UNPROVEN / FALSIFIABLE / NOT CORE INVARIANT.
+
+## 0.13 ICM 잉여배분 분기와 포획위험
+
+- 정본: `theory/ICM_SURPLUS_ALLOCATION_BIFURCATION_v0_1_KO.md`
+- 실험: `experiments/045_icm_surplus_allocation_bifurcation/`
+- 핵심: **ICM 증가가 포획위험을 반드시 단조감소시키는 것은 아니다.** 낮은 ICM에서는 결핍구동 추출, 높은 ICM에서는 포획의 상대수익이 충분히 높을 때 잉여구동 포획이 발생할 수 있다는 두 메커니즘을 분리한다.
+- 평균 ICM 단독 목표는 KILL. `floor + weakest-node + surplus allocation` 분리는 KEEP.
+- E045는 논리적/합성 구조반례이며 현실의 U형 관계·발생빈도는 **UNRESOLVED**.
+
