@@ -1,0 +1,42 @@
+{
+  "experiment_uid": "E045:icm_surplus_allocation_bifurcation",
+  "date": "2026-09-30",
+  "execution_status": "EXECUTED_SYNTHETIC",
+  "evidence_boundary": "STRUCTURAL_COUNTEREXAMPLE_ONLY_NOT_EMPIRICALLY_CALIBRATED",
+  "floor": 1,
+  "cases": [
+    {
+      "name": "scarcity_need",
+      "own_icm": 0.5,
+      "need_capture": 0.3,
+      "surplus_capture": 0,
+      "capture_risk": 0.3
+    },
+    {
+      "name": "sufficient_floor",
+      "own_icm": 1,
+      "need_capture": 0,
+      "surplus_capture": 0,
+      "capture_risk": 0
+    },
+    {
+      "name": "abundance_capture",
+      "own_icm": 3,
+      "need_capture": 0,
+      "surplus_capture": 0.6,
+      "capture_risk": 0.6
+    },
+    {
+      "name": "abundance_anticapture",
+      "own_icm": 3,
+      "need_capture": 0,
+      "surplus_capture": 0,
+      "capture_risk": 0
+    }
+  ],
+  "interpretation": [
+    "monotonic-decrease is not logically necessary in this model",
+    "high-ICM surplus capture depends on relative capture return",
+    "anti-capture friction can remove the high-surplus capture branch"
+  ]
+}
