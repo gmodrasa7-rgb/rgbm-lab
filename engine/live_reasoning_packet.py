@@ -195,6 +195,19 @@ FAILURE_TAG_PATTERNS: dict[str, tuple[str, ...]] = {
     "selection": ("tie", "동점", "selection", "선택", "survivorship"),
 }
 
+ASSISTANT_EDGE_KERNEL = (
+    ("A1", "질문보존", "원래 질문을 더 쉬운 대리문제로 바꾸지 않는다."),
+    ("A2", "표상-실재 분리", "라벨·점수·상태표시를 실제 상태와 동일시하지 않는다."),
+    ("A3", "미지-0 분리", "미관측·미검색·미회수를 0·거짓·완전으로 바꾸지 않는다."),
+    ("A4", "독립성", "개수·이름보다 공통 source·평가자·도구·계보를 본다."),
+    ("A5", "동적강건성", "한 사례·평균·snapshot PASS를 전역·장기 성공으로 승격하지 않는다."),
+    ("A6", "역할대칭", "역할이 바뀌어도 증거부담과 규칙이 일관되는지 확인한다."),
+    ("A7", "증거상태", "설계·코드·실행·CI·합성·외부·현실증거를 분리한다."),
+    ("A8", "원칙배치", "저장된 규칙이 이번 추론에서 실제로 호출됐는지 확인한다."),
+    ("A9", "행동검증", "도구 호출·쓰기·예약·검색 시도 자체를 완료로 간주하지 않는다."),
+    ("A10", "실패계보", "실패를 버리지 않고 원인·재현·복구·재발검사로 남긴다."),
+)
+
 EDGE_INTERSECTION_MICROKERNEL: tuple[dict[str, object], ...] = (
     {
         "id": "U1",
@@ -558,6 +571,10 @@ def build_packet(root: Path, query: str, include_failure_memory: bool = False) -
         "always_loaded_invariants": [invariant_by_id[iid] for iid in selected_invariants],
         "high_salience_invariants": high_salience,
         "canonical_files_to_retrieve": selected_files,
+        "assistant_edge_kernel": [
+            {"id": i, "name": n, "rule": r}
+            for i, n, r in ASSISTANT_EDGE_KERNEL
+        ],
         "edge_intersection_microkernel": list(EDGE_INTERSECTION_MICROKERNEL),
         "edge_microkernel_fast_rule": "Ask U1-U5 first; use deep historical retrieval only for failed/unclear checks, irreversible/high-impact action, or canonical promotion.",
         "historical_regression_cases": challenge_rows,
@@ -606,6 +623,12 @@ def render_markdown(packet: dict) -> str:
         f"Query: {packet['query']}",
         f"Matched families: {', '.join(packet['matched_families']) or 'none'}",
         f"High-salience invariants: {', '.join(packet['high_salience_invariants']) or 'none; all 12 still apply'}",
+        "",
+        "## Assistant Universal Edge Kernel",
+    ]
+    for row in packet["assistant_edge_kernel"]:
+        lines.append(f"- {row['id']} {row['name']}: {row['rule']}")
+    lines += [
         "",
         "## Edge Intersection Microkernel",
     ]
