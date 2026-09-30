@@ -174,6 +174,15 @@ Those are promotion gates, not details to hide.
 
 이는 zero-cost 경계의 selection dependence를 강화하지만, horizon=3 전체 tie-set을 닫지 않는다. GitHub에는 구현과 회귀테스트가 저장됐고, repository-checkout CLI/pytest 실행 PASS는 별도 실행증거가 필요하다.
 
+## 2026-10-01 KF-003 / KF-006 식별한계
+
+두 open failure를 억지로 닫지 않고, 현재 모델이 무엇을 **식별할 수 없는지**를 executable probe로 고정했다.
+
+- **KF-003 enforcement distribution:** `q×penalty=1`로 기대 제재가 같은 (100%×1), (10%×10), (1%×100)은 현재 scalar enforcement에서 같은 기대값으로 압축되지만, 공격 발생 시 무제재 피해확률은 0%, 90%, 99%다. 따라서 branchwise detection failure/irreversible harm는 현재 scalar로 식별되지 않는다.
+- **KF-006 substitution:** 현재 State/Params에는 partner identity, copy fidelity, substitution cost/value가 없다. 표현된 모든 변수가 같으면 original partner와 perfect substitute는 solver상 동일하다. 따라서 E007은 비대체성을 지지하지 못한다.
+
+이 두 결과는 프로젝트 가설을 지지하는 결과가 아니라 **현재 E007의 주장범위를 좁히는 negative identification result**다.
+
 ## Next kill tests
 
 Priority order:
