@@ -90,12 +90,13 @@
     "part3_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; process/structure evidence is not core empirical evidence",
     "part4_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET; implementation/test presence is not execution/replication evidence",
     "part5_incremental_semantic_debt": "0 UNACCOUNTED PATHS FOR CURRENT 1419-PATH SET",
-    "u_a_current_repository_status": "STRUCTURAL PATH COVERAGE CLOSED + ALL INCREMENTAL PATHS ACCOUNTED; semantic truth, empirical validation, independent replication, and external source universes U-B..U-E remain open"
+    "u_a_current_repository_status": "1419/1419 structural role/lifecycle accounting complete; PART1/2 deeper semantic/evidence review complete at first-pass boundary; PART3-5 substantive validity open; not a fresh line-by-line reread of all files"
   },
   "next_work_order": [
-    "Do not restart full repository path census unless the path set changes or the structural validator detects drift.",
-    "Prefer direct falsification/external or empirical evidence over further metadata expansion unless a concrete blocker appears.",
-    "If continuing Master-TOC discovery, work on relation graph/content debt and external source universes U-B..U-E without treating current repository closure as world-complete."
+    "Do not repeat full path census unless path-set drift occurs.",
+    "Do not spend priority on further metadata unless it removes a concrete evidence/execution blocker.",
+    "Prefer direct falsification, external/held-out execution, empirical calibration, and independent replication.",
+    "When PART3-5 artifacts materially affect a scientific conclusion, validate that specific governance/code/method/source artifact at use time rather than treating role classification as substantive truth."
   ],
   "non_claims_ko": [
     "1,294개 경로 확보는 1,294개 문서의 의미 검수 완료가 아니다.",
@@ -108,7 +109,7 @@
     "Structural pass, code presence, and synthetic results do not imply empirical validation or independent replication."
   ],
   "semantic_review_progress": {
-    "status": "U_A_CURRENT_REPOSITORY_INCREMENTAL_SEMANTIC_ACCOUNTING_CLOSED_FOR_1419_PATH_SET",
+    "status": "U_A_1419_PATH_ROLE_LIFECYCLE_ACCOUNTING_COMPLETE__DEEP_VALIDATION_OPEN",
     "batches": [
       {
         "id": "S01",
@@ -515,5 +516,83 @@
     },
     "conclusion": "PHYSICAL_INDEX_COMPLETE_FOR_CURRENT_PATH_SET",
     "next_work": "PART_1_INCREMENTAL_S03_RESEARCH_CHECKPOINT_LINEAGE_AND_EVIDENCE_LIFECYCLE"
+  },
+  "baseline_1054_reaudit_2026_10_01": {
+    "source": "state/SEMANTIC_MAPPING_QUEUE_v0_2.json",
+    "total_paths": 1054,
+    "correction_reason": "Previous live closure wording could be misread as fresh line-by-line semantic reread of all 1,419 paths. This reaudit separates structural/lifecycle closure from deeper substantive validation.",
+    "parts": {
+      "PART_1": {
+        "paths": 268,
+        "status": "FIRST_PASS_SEMANTIC_LIFECYCLE_COMPLETE",
+        "basis": [
+          "audits/PART1_FINAL_CLOSURE_AUDIT_2026-09-22_KO.md",
+          "268/268 path role-classified at historical closure",
+          "current REPOSITORY_CLASSIFICATION_v0_3 contains all 268 baseline paths"
+        ],
+        "open": "truth, empirical validation, independent replication"
+      },
+      "PART_2": {
+        "paths": 234,
+        "status": "FIRST_PASS_EVIDENCE_LIFECYCLE_COMPLETE",
+        "basis": [
+          "audits/PART2_S01_EVIDENCE_LIFECYCLE_CENSUS_2026-09-22_KO.md: 234/234 structural census",
+          "audits/PART2_S02_EXPERIMENT_EVIDENCE_SEMANTIC_REVIEW_2026-09-22_KO.md: 39/39 experiment lineages classified",
+          "audits/PART2_S03A_EXPERIMENT_RELATION_OVERLAY_2026-09-22_KO.md: 39/39 experiment lineages mapped",
+          "audits/PART2_S03B_REVIEW_REFERENCE_EDGECASE_RELATION_OVERLAY_2026-09-22_KO.md: 30/30 non-experiment paths covered",
+          "audits/PART2_S06_EVIDENCE_PROVENANCE_LINEAGE_AUDIT_2026-09-22_KO.md: independent external replication lineage 0"
+        ],
+        "open": "external/held-out/independent empirical validation; positive support remains unactivated"
+      },
+      "PART_3": {
+        "paths": 281,
+        "status": "ROLE_LIFECYCLE_COMPLETE__SUBSTANTIVE_GOVERNANCE_VALIDITY_OPEN",
+        "current_role_accounting": {
+          "REVIEW_AUDIT": 129,
+          "GOVERNANCE_PROCESS": 97,
+          "STATE_REGISTRY": 55
+        },
+        "basis": [
+          "current REPOSITORY_CLASSIFICATION_v0_3 maps 281/281 baseline paths with no unmatched paths",
+          "governance/audits/state local indexes explicitly separate operating rules, candidate governance, audit traces, and machine state"
+        ],
+        "open": "whether each governance mechanism is effective in practice; audit/state artifacts are not scientific support"
+      },
+      "PART_4": {
+        "paths": 119,
+        "status": "ROLE_LIFECYCLE_COMPLETE__EXECUTION_VALIDITY_OPEN",
+        "current_role_accounting": {
+          "EXECUTION_REPRODUCTION": 106,
+          "PUBLIC_OUTPUT": 13
+        },
+        "basis": [
+          "current REPOSITORY_CLASSIFICATION_v0_3 maps 119/119 baseline paths",
+          "engine/runtime/tests/tools/public/adapters indexes separate code, runtime, regression tests, automation, and public outputs"
+        ],
+        "open": "code existence != successful execution; test existence != current full-suite PASS; public artifact != independent replication"
+      },
+      "PART_5": {
+        "paths": 152,
+        "status": "ROLE_LIFECYCLE_COMPLETE__METHOD_AND_SOURCE_VALIDITY_OPEN",
+        "current_role_accounting": {
+          "METHODS_SUPPORT": 109,
+          "PROVENANCE_ARCHIVE": 33,
+          "NAVIGATION_CORE": 10
+        },
+        "basis": [
+          "current REPOSITORY_CLASSIFICATION_v0_3 maps 152/152 baseline paths",
+          "docs indexes separate literature, methods, recovery/history, and navigation"
+        ],
+        "open": "method efficacy, literature/source accuracy, recovered material truth; recovery/history does not override current canon"
+      }
+    },
+    "global_interpretation": {
+      "path_role_lifecycle_coverage": "1054/1054 baseline + 365/365 later additions accounted = 1419/1419 current paths",
+      "fresh_line_by_line_semantic_reread_of_all_1419": false,
+      "all_theory_truth_validated": false,
+      "all_empirical_claims_validated": false,
+      "independent_replication_complete": false,
+      "exact_safe_claim": "All current paths have structural role/lifecycle accounting. PART 1 and PART 2 have deeper historical semantic/evidence reviews; PART 3-5 are closed only at role/lifecycle boundary, with substantive validity still open."
+    }
   }
 }
