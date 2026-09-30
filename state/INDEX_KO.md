@@ -50,7 +50,7 @@
 - `PART2_S08_REPLICATION_PACKET_INTERFACE_v0_1.json`
 - `PART2_S08_REPLICATION_PACKET_SCHEMA_v0_1.json`
 - `EXTERNAL_REPLICATION_PACKET_SCHEMA_v0_1.json`
-- `replication_packets/`
+- `replication_packets/INDEX_KO.md`
 
 ## S4. 관계그래프
 
