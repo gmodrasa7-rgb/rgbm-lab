@@ -35,14 +35,14 @@
 - **EXECUTION_REPRODUCTION**: 121
 - **STATE_REGISTRY**: 64
 - **REVIEW_AUDIT**: 166
-- **PROVENANCE_ARCHIVE**: 232
+- **PROVENANCE_ARCHIVE**: 234
 - **METHODS_SUPPORT**: 113
 - **PUBLIC_OUTPUT**: 13
 
-총 **1328개 확인 경로**를 재분류했다.
+총 **1330개 확인 경로**를 재분류했다.
 
 - 기반: 검증된 1,294-path 고정 스냅샷.
-- 이후 명시적으로 확인한 생성 경로: 34개.
+- 이후 명시적으로 확인한 생성 경로: 36개.
 - 이 숫자는 현재 HEAD를 새로 전수 tree-enumeration한 closed-world 선언이 아니다.
 
 ## 읽기 흐름
@@ -86,3 +86,7 @@
 5. 각 연구프로그램은 `INDEX_KO.md 1개 + 현재 가설/로드맵 + evidence 링크`를 기본 형태로 수렴.
 
 대량 이동은 하지 않는다. 역할 재분류로 먼저 읽기 그래프를 안정화한 뒤 참조가 검증된 묶음부터 물리 구조를 축소한다.
+
+## 물리정리 진행
+
+- 2026-09-30 1차: `Candidate-Set Closure v0.1` KO/EN 원본문을 `theory/archive/superseded/`로 격리하고, 기존 루트 경로는 compatibility pointer로 축소했다. 현재 v0.2 진입점은 변경하지 않았다.
