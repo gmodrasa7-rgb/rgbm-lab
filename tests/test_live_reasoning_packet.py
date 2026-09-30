@@ -154,3 +154,19 @@ def test_edge_kernel_is_subset_not_whole_assistant_kernel():
     packet = build_packet(ROOT, "엣지케이스")
     assert len(packet["universal_assistant_microkernel"]) == 10
     assert len(packet["edge_intersection_microkernel"]) == 5
+
+
+def test_assistant_edge_kernel_always_loaded():
+    packet = build_packet(ROOT, "일반 작업")
+    rows = packet["assistant_edge_kernel"]
+    assert [row["id"] for row in rows] == [f"A{i}" for i in range(1, 11)]
+
+
+def test_assistant_edge_kernel_is_broader_than_project_edge_kernel():
+    packet = build_packet(ROOT, "일반 작업")
+    assert len(packet["assistant_edge_kernel"]) == 10
+    assert len(packet["edge_intersection_microkernel"]) == 5
+    names = {row["name"] for row in packet["assistant_edge_kernel"]}
+    assert "질문보존" in names
+    assert "행동검증" in names
+    assert "실패계보" in names
