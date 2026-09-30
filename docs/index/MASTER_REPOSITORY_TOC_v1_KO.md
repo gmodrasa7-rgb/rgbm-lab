@@ -63,3 +63,27 @@
 `목적/ICM → 이론 → 연구 → 실험/반례 → review/audit → governance → engine/runtime → state → history/archive`
 
 새 파일은 이 흐름과 해당 local INDEX에서 발견 가능해야 한다.
+
+## T10. 하위 색인 트리
+
+상위 16개 local INDEX 아래의 세부 구조다.
+
+### docs/
+- [history/INDEX_KO.md](../history/INDEX_KO.md)
+- [literature/INDEX_KO.md](../literature/INDEX_KO.md)
+- [methods/INDEX_KO.md](../methods/INDEX_KO.md)
+- [recovery/INDEX_KO.md](../recovery/INDEX_KO.md)
+
+### research/
+- [atomic/INDEX_KO.md](../../research/atomic/INDEX_KO.md)
+- [checkpoints/INDEX_KO.md](../../research/checkpoints/INDEX_KO.md)
+- [private/INDEX_KO.md](../../research/private/INDEX_KO.md)
+- [relationship_state/INDEX_KO.md](../../research/relationship_state/INDEX_KO.md)
+- [total_icm_capacity/INDEX_KO.md](../../research/total_icm_capacity/INDEX_KO.md)
+- [archive/superseded/INDEX_KO.md](../../research/archive/superseded/INDEX_KO.md)
+
+### theory/
+- [archive/recovered/INDEX_KO.md](../../theory/archive/recovered/INDEX_KO.md)
+- [archive/superseded/INDEX_KO.md](../../theory/archive/superseded/INDEX_KO.md)
+
+이 트리는 세부 구조 탐색용이다. 파일 전수 확인은 T9의 전체 path/role index를 사용한다.
