@@ -61,6 +61,7 @@ Discovery 산출물은 비가역 행동을 허가하지 않으며 정본 사실�
 18. Ontology Diversity — 살아남은 분기가 하나의 분해/모델계열에만 의존하는가?
 19. Selection-Environment Audit — 어떤 평가함수가 현재 승자를 선택했으며 승자가 그 평가함수를 재작성할 수 있는가?
 20. Lowest-Rank Audit — 규칙이 최하위 평가체의 ICM·exit·re-entry·Generativity Floor를 제거하는가?
+21. **실패계보 보존(Failure-Lineage Preservation)** — KILL/null/negative/실행실패를 정본에서 내리는 과정이 실패원인·숨은 전제·재개조건·회귀검사를 함께 지우는가? 성공기록만 남겨 survivorship bias와 evaluator self-certification을 만드는가?
 
 
 ### 4.1 주요 주장 승격 시 필수 기록
@@ -77,6 +78,8 @@ Canonical Action에서 주요 주장을 승격하기 전 최소한 다음을 한
 - 최약노드 검사결과
 - 권력역전 검사결과
 - 유사구조의 과거 폐기(KILL) 가설
+- 영향받는 실패계보와 실패해부 보존 여부
+- 실패분기 제거가 성공기록 비율·평가자 권한을 인위적으로 높이는지
 - 새 증거·전제변경 여부
 - 최종 상태: KEEP / MODIFY / HOLD / KILL_UNDER_ASSUMPTIONS
 
@@ -99,6 +102,8 @@ Canonical Action에서는 다음을 하드블로커로 둔다. Discovery에는 �
 - 생존·권한 보존을 비교가능한 타자의 주권보다 상위로 둠;
 - 더 안전한 가역 대안이 시험되지 않았는데 비가역 폐쇄 선택;
 - **과거 폐기된 구조적 실패모드가 Canonical Action에서 새 증거 없이 다시 등장**.
+- KILL/null/negative branch를 실패해부 없이 삭제·비가시화해 현재 결론을 더 강하게 보이게 함.
+- 실패기록 소거 뒤 `반례가 없다` 또는 `성공만 남았다`를 정본 승격 근거로 사용.
 
 v0.2 추가 블로커:
 - 현재 정본 자체가 충돌분기가 거짓이라는 유일 근거;
@@ -108,6 +113,18 @@ v0.2 추가 블로커:
 - kernel을 공격할 독립경로 부재;
 - 현재 시장/순위/벤치마크(benchmark)를 전역가치로 자동 동일시;
 - 최하위 노드의 ICM/GF 손실을 총합이득(aggregate gain)으로 상쇄.
+
+
+### 6.1 2026-10-01 live regression 표본
+
+관측문:
+`깨기 → 살아남은 것만 이론으로 남기기`.
+
+판정:
+- falsification을 survivorship filter로 압축한 **reasoning regression**.
+- 기존 15 Branch Reconstruction, 10 Erased Counterfactual, 21 Failure-Lineage Preservation에 위배.
+- 올바른 변환은 `깨기 → 실패해부 → 원인일반화 → 회귀방지 → 수정/재개/정본강등`.
+- 이 표본은 이후 live output에서 동일한 pruning 언어를 탐지하는 회귀사례로 보존한다.
 
 ## 7. 목표
 
