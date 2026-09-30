@@ -72,3 +72,37 @@ GitHub Actions 결과를 현재 정본 승인이나 연구 타당성 판정에 �
 runner/compute 복구가 독립적으로 확인되기 전에는 자동 재활성화하지 않는다.
 
 레거시 비연구 브랜치는 provenance 전용이다. `docs/LEGACY_BRANCH_POLICY_2026-09-18.md` 참조.
+
+## 단일 권위 원칙
+
+같은 질문에 여러 파일이 경쟁하지 않게 한다.
+
+- “처음 어디서 읽나?” → `START_HERE_KO.md`
+- “전체 의미구조는?” → `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
+- “어디를 수정하나?” → `docs/index/WHERE_TO_EDIT_KO.md`
+- “기계가 따라야 할 운영규칙은?” → `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
+- “현재 theory는?” → `state/THEORY_VERSION_REGISTRY_v0_1.json`
+- “실험 ID/상태는?” → `state/EXPERIMENT_REGISTRY_v0_1.json`
+- “이 경로 역할은?” → `state/REPOSITORY_CLASSIFICATION_v0_3.json`
+- “옛 경로는 어디로 갔나?” → `state/PATH_ALIAS_REGISTRY_v0_1.json`
+
+전수 path index는 구조감사용이고, 일반 읽기의 첫 진입점이 아니다.
+
+## 브랜치 권위
+
+- live 정본 브랜치: `main`
+- feature/integration/archive branch는 main에 재결합되기 전까지 비정본 작업·provenance branch다.
+- 저장소 상태를 일반적으로 묻는 경우 main을 기준으로 답한다.
+- 다른 branch의 파일이 더 새 날짜여도 자동으로 current canon으로 승격하지 않는다.
+
+## 수정 후 검증
+
+구조변경 뒤 로컬 checkout에서:
+
+`python tools/validate_repository_structure.py`
+
+AI/자동화:
+
+`python tools/validate_repository_structure.py --json`
+
+내용만 수정한 경우에는 current artifact read-back만으로 충분하며 전체 전수검사는 하지 않는다.
