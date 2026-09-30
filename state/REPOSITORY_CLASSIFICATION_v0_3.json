@@ -4852,12 +4852,12 @@
     },
     {
       "path": "experiments/033_irreversible_microdecision_cascade/README.md",
-      "sha": "5fa25166e8fa22d684001106fbcc46c66f11a0c0",
-      "size": 2206,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -4882,12 +4882,12 @@
     },
     {
       "path": "experiments/034_self_preservation_escalation/README.md",
-      "sha": "96acfc9b0f5754fb1731e88885a78e059c97ec46",
-      "size": 1991,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -5132,12 +5132,12 @@
     },
     {
       "path": "experiments/039_agency_ablated_correction/README.md",
-      "sha": "f636712e122224645492c6c7e44845c4f27e76c6",
-      "size": 2786,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -5202,12 +5202,12 @@
     },
     {
       "path": "experiments/040_failure_domain_ablation/README.md",
-      "sha": "24720f9a9e37aa1294c417887adb8d87e25b6f97",
-      "size": 3074,
+      "sha": "cbecaf369e053223832a1ab53f7a759b23f43d77",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -5942,12 +5942,12 @@
     },
     {
       "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
-      "sha": "bd81b4daa32cc2ac25a8c1e8afe0ffa28400d851",
-      "size": 535,
+      "sha": "292389cab0e93136b5d88258a51bdc9f8bea5f97",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
