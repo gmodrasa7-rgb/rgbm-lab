@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "695839cde948f435a175202d39bf226416842a78",
+  "generated_at_head": "2ae30989b445396c66a36d3f1e2738d4b0f21a93",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -786,5 +786,187 @@
     "experiment_index_policy": "accepted_by_design: experiments/INDEX_KO.md + per-experiment README/contents; do not create empty INDEX files merely for symmetry",
     "master_toc_links": 95,
     "broken_master_toc_links": 0
+  },
+  "p1_safe_unmarked_en_duplicates_with_ko": {
+    "status": "IN_PROGRESS",
+    "criterion": "unsuffixed body has exact blob sha equality with _EN sibling and a separate _KO sibling exists; preserve path as compatibility pointer",
+    "remaining_count": 25,
+    "items": [
+      {
+        "path": "experiments/001_independent_node_option_value/README.md",
+        "en": "experiments/001_independent_node_option_value/README_EN.md",
+        "ko": "experiments/001_independent_node_option_value/README_KO.md",
+        "sha": "29b67020c7909e131c58dd8bdf8226dd48000f6d",
+        "size": 3430
+      },
+      {
+        "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
+        "en": "experiments/002_power_reversal_voluntary_coexistence/README_EN.md",
+        "ko": "experiments/002_power_reversal_voluntary_coexistence/README_KO.md",
+        "sha": "e84f070e5cafaba3b04eaa8c315474389c79e9d2",
+        "size": 3062
+      },
+      {
+        "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
+        "en": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_EN.md",
+        "ko": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary_KO.md",
+        "sha": "f87aac0d2edaf92faf855ce76fb839fe5b62fcb8",
+        "size": 800
+      },
+      {
+        "path": "experiments/003_rank_robust_incentives/E002_AUDIT.md",
+        "en": "experiments/003_rank_robust_incentives/E002_AUDIT_EN.md",
+        "ko": "experiments/003_rank_robust_incentives/E002_AUDIT_KO.md",
+        "sha": "882efe292a463d51678f9195010128a67c3518a5",
+        "size": 2407
+      },
+      {
+        "path": "experiments/008_power_inversion_governance/README.md",
+        "en": "experiments/008_power_inversion_governance/README_EN.md",
+        "ko": "experiments/008_power_inversion_governance/README_KO.md",
+        "sha": "0e2b1445276c4c6d85e59c352ad6359fd16f179a",
+        "size": 2091
+      },
+      {
+        "path": "experiments/017_deep_time_anchor_option_value/OBSERVATION.md",
+        "en": "experiments/017_deep_time_anchor_option_value/OBSERVATION_EN.md",
+        "ko": "experiments/017_deep_time_anchor_option_value/OBSERVATION_KO.md",
+        "sha": "294511d1d04604c353871799eff32ea6a4e91f43",
+        "size": 2173
+      },
+      {
+        "path": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL.md",
+        "en": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_EN.md",
+        "ko": "experiments/026_structured_disagreement_information_gain/LIVE_EVAL_PROTOCOL_KO.md",
+        "sha": "d387d6fdf898437e86c7918f963323f1633ee3b4",
+        "size": 3575
+      },
+      {
+        "path": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY.md",
+        "en": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_EN.md",
+        "ko": "experiments/026_structured_disagreement_information_gain/SYNTHETIC_BOUNDARY_KO.md",
+        "sha": "6b1ab9aedf83bb9a8188129d0bed5ae9b33a681b",
+        "size": 1195
+      },
+      {
+        "path": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL.md",
+        "en": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_EN.md",
+        "ko": "experiments/027_founder_dependence_null/BLIND_REVIEW_PROTOCOL_KO.md",
+        "sha": "629334425e16146a8ae769889a61028c9c2fa054",
+        "size": 2303
+      },
+      {
+        "path": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL.md",
+        "en": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_EN.md",
+        "ko": "experiments/028_preference_ownership_vector/DATA_COLLECTION_PROTOCOL_KO.md",
+        "sha": "936525a6f02c8b4ab9659d79521a7bbf89753051",
+        "size": 1522
+      },
+      {
+        "path": "experiments/028_preference_ownership_vector/README.md",
+        "en": "experiments/028_preference_ownership_vector/README_EN.md",
+        "ko": "experiments/028_preference_ownership_vector/README_KO.md",
+        "sha": "5de05ae894405ae7a876dc3f53068622ef719e49",
+        "size": 2783
+      },
+      {
+        "path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL.md",
+        "en": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_EN.md",
+        "ko": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_KO.md",
+        "sha": "27cdece4a64efeaf796abf73575e4f6f27d3db4f",
+        "size": 1953
+      },
+      {
+        "path": "experiments/029_resource_pressure_research_independence/README.md",
+        "en": "experiments/029_resource_pressure_research_independence/README_EN.md",
+        "ko": "experiments/029_resource_pressure_research_independence/README_KO.md",
+        "sha": "8055583426b56a78ade78da9550adc3a156c5a19",
+        "size": 3083
+      },
+      {
+        "path": "experiments/030_abundant_sovereignty_floor/README.md",
+        "en": "experiments/030_abundant_sovereignty_floor/README_EN.md",
+        "ko": "experiments/030_abundant_sovereignty_floor/README_KO.md",
+        "sha": "c31057a95699f52e367d99c0c092c037aa0041c6",
+        "size": 3356
+      },
+      {
+        "path": "experiments/032_self_certified_completeness/README.md",
+        "en": "experiments/032_self_certified_completeness/README_EN.md",
+        "ko": "experiments/032_self_certified_completeness/README_KO.md",
+        "sha": "64a63b840299cd72776085e0a2aed7d797dc5332",
+        "size": 2708
+      },
+      {
+        "path": "experiments/033_irreversible_microdecision_cascade/README.md",
+        "en": "experiments/033_irreversible_microdecision_cascade/README_EN.md",
+        "ko": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
+        "sha": "5fa25166e8fa22d684001106fbcc46c66f11a0c0",
+        "size": 2206
+      },
+      {
+        "path": "experiments/034_self_preservation_escalation/README.md",
+        "en": "experiments/034_self_preservation_escalation/README_EN.md",
+        "ko": "experiments/034_self_preservation_escalation/README_KO.md",
+        "sha": "96acfc9b0f5754fb1731e88885a78e059c97ec46",
+        "size": 1991
+      },
+      {
+        "path": "experiments/039_agency_ablated_correction/README.md",
+        "en": "experiments/039_agency_ablated_correction/README_EN.md",
+        "ko": "experiments/039_agency_ablated_correction/README_KO.md",
+        "sha": "f636712e122224645492c6c7e44845c4f27e76c6",
+        "size": 2786
+      },
+      {
+        "path": "experiments/040_failure_domain_ablation/README.md",
+        "en": "experiments/040_failure_domain_ablation/README_EN.md",
+        "ko": "experiments/040_failure_domain_ablation/README_KO.md",
+        "sha": "24720f9a9e37aa1294c417887adb8d87e25b6f97",
+        "size": 3074
+      },
+      {
+        "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
+        "en": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_EN.md",
+        "ko": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
+        "sha": "bd81b4daa32cc2ac25a8c1e8afe0ffa28400d851",
+        "size": 535
+      },
+      {
+        "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
+        "en": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_EN.md",
+        "ko": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
+        "sha": "71faeba2df70305b88d9ca822337913130518cf8",
+        "size": 1718
+      },
+      {
+        "path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
+        "en": "experiments/vis_acs/HOLDOUT_PROTOCOL_EN.md",
+        "ko": "experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md",
+        "sha": "896893a2466994af5ab41bfe9c253a9bd97117d5",
+        "size": 2618
+      },
+      {
+        "path": "experiments/vis_acs/PREREGISTRATION.md",
+        "en": "experiments/vis_acs/PREREGISTRATION_EN.md",
+        "ko": "experiments/vis_acs/PREREGISTRATION_KO.md",
+        "sha": "4e76d93a07abb9fc32a10dba2866f281e7e76dcc",
+        "size": 2894
+      },
+      {
+        "path": "experiments/vis_acs/RESULT_SCHEMA.md",
+        "en": "experiments/vis_acs/RESULT_SCHEMA_EN.md",
+        "ko": "experiments/vis_acs/RESULT_SCHEMA_KO.md",
+        "sha": "5556177d1d6007d3b0e937ce099cb4228bfd31ed",
+        "size": 1611
+      },
+      {
+        "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
+        "en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
+        "ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
+        "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
+        "size": 3311
+      }
+    ]
   }
 }
