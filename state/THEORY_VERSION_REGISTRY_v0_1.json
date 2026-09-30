@@ -375,7 +375,22 @@
       "dominance_successor_v0_1_v0_2",
       "unknown_frontier_expansion_v0_1_v0_2",
       "final_purpose_v0_7_v0_9",
-      "hac_ets_v0_1"
+      "hac_ets_v0_1",
+      "resource_constitution_recovered"
     ]
+  },
+  "recovered_reservoirs": {
+    "resource_constitution": {
+      "status": "PROVENANCE_ONLY_NOT_CURRENT_CANON",
+      "legacy_pointers": [
+        "theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+        "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
+      ],
+      "archived_bodies": [
+        "theory/archive/recovered/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+        "theory/archive/recovered/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md"
+      ],
+      "archive_index": "theory/archive/recovered/INDEX_KO.md"
+    }
   }
 }
