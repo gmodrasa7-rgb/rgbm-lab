@@ -195,6 +195,112 @@ FAILURE_TAG_PATTERNS: dict[str, tuple[str, ...]] = {
     "selection": ("tie", "동점", "selection", "선택", "survivorship"),
 }
 
+EDGE_INTERSECTION_MICROKERNEL: tuple[dict[str, object], ...] = (
+    {
+        "id": "U1",
+        "name": "표상≠실재 / Proxy-Equivalence",
+        "question": "지금 같은 것으로 취급한 두 대상이 실제로 같은가? 라벨·점수·상태·프록시·평균·이름이 실제 causal property를 대신하고 있지 않은가?",
+        "hard_rule": "A를 관측/표시했다고 B가 성립했다고 간주하지 말고, A 변화가 B의 실제 상태·행동·결과를 바꾸는지 확인한다.",
+    },
+    {
+        "id": "U2",
+        "name": "미지≠0 / Open-World Omission",
+        "question": "모델·데이터·검색·현재 horizon 밖에 빠진 상태·이해관계자·미래분기·반례가 있는가?",
+        "hard_rule": "미관측·미검색·결측·반례부재를 0/거짓/안전/완전으로 바꾸지 않는다.",
+    },
+    {
+        "id": "U3",
+        "name": "다수≠독립 / Dependency-Lineage",
+        "question": "여러 모델·증거·기관·분기가 실제로 다른 실패영역인가, 아니면 source·evaluator·owner·tool·lineage를 공유하는가?",
+        "hard_rule": "개수·이름·인터페이스가 아니라 공통원인과 control/evidence lineage로 독립성을 센다.",
+    },
+    {
+        "id": "U4",
+        "name": "국소성공≠동적강건성 / Time-System",
+        "question": "순서·시점·지연·horizon·off-path·상관·꼬리·시스템수준 제약을 바꿔도 결론이 유지되는가?",
+        "hard_rule": "snapshot·평균·한 경로·개별 합리성의 성공을 장기·꼬리·전역 강건성으로 승격하지 않는다.",
+    },
+    {
+        "id": "U5",
+        "name": "형식권리≠실질주권 / Power-Practicality",
+        "question": "누가 이익·비용·통제권을 갖는가? 최약자가 실제로 거부·이탈·복구할 수 있고 바닥이 남는가? 보호·보상·효율이 포획으로 변하지 않는가?",
+        "hard_rule": "형식적 허가·총합이득·선의·보호명분을 practical exit, absolute floor, power reversal, anti-capture의 대체물로 쓰지 않는다.",
+    },
+)
+
+EDGE_FAMILY_TO_MICROKERNEL: dict[str, tuple[str, ...]] = {
+    "capture_failure": ("U5",),
+    "comparison_contract": ("U1", "U4"),
+    "concept_conflation": ("U1",),
+    "continuity_failure": ("U2", "U4", "U5"),
+    "contributor_continuity": ("U3", "U5"),
+    "declarative_causal": ("U1",),
+    "deep_time_option_destruction": ("U2", "U4"),
+    "epistemic_status": ("U1", "U2"),
+    "exit_failure": ("U5",),
+    "fail_open_default": ("U2",),
+    "harness_semantics": ("U1",),
+    "identity_continuity": ("U1", "U3", "U4"),
+    "independence_failure": ("U3",),
+    "independence_illusion": ("U3",),
+    "institutional_capture": ("U3", "U5"),
+    "institutional_incentive": ("U5",),
+    "integration": ("U4",),
+    "necessity_abuse": ("U5",),
+    "non_disposability_failure": ("U5",),
+    "operational_status": ("U1",),
+    "overprotection_failure": ("U5",),
+    "practical_exit_failure": ("U5",),
+    "premature_closure": ("U2",),
+    "progress_teleology": ("U1", "U2"),
+    "provenance_failure": ("U1", "U2", "U3"),
+    "representation_reality": ("U1",),
+    "resource_semantics": ("U4", "U5"),
+    "scalar_constraint_bypass": ("U1", "U5"),
+    "short_horizon_utility": ("U2", "U5"),
+    "stakeholder_omission": ("U2", "U5"),
+    "temporal_failure": ("U4",),
+    "time_lineage_blindness": ("U2", "U3", "U4"),
+    "validator_semantics": ("U1", "U4"),
+}
+
+EDGE_CASE_DB_PATTERNS: tuple[str, ...] = (
+    "edge_cases/EDGE_CASE_DATABASE_v1.json",
+    "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v2.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v3.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-13_v4.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v1.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-15_v2.json",
+    "edge_cases/EDGE_CASE_DATABASE_EXPANSION_2026-09-18_RECOVERED.json",
+)
+
+
+def edge_case_microkernel_coverage(root: Path) -> dict:
+    cases: dict[str, dict] = {}
+    for rel in EDGE_CASE_DB_PATTERNS:
+        data = json.loads((root / rel).read_text(encoding="utf-8"))
+        for row in data.get("records", []):
+            cases[row["id"]] = row
+
+    uncovered = [
+        {"id": row["id"], "family": row.get("family"), "title": row.get("title")}
+        for row in cases.values()
+        if row.get("family") not in EDGE_FAMILY_TO_MICROKERNEL
+    ]
+    used = {pid: 0 for pid in ("U1", "U2", "U3", "U4", "U5")}
+    for row in cases.values():
+        for pid in EDGE_FAMILY_TO_MICROKERNEL.get(row.get("family"), ()):
+            used[pid] += 1
+    return {
+        "records": len(cases),
+        "families": len({row.get("family") for row in cases.values()}),
+        "uncovered": uncovered,
+        "primitive_case_coverage": used,
+        "status": "PASS" if not uncovered else "FAIL",
+    }
+
+
 _FAILURE_STOPWORDS = {
     "the", "and", "for", "with", "that", "this", "from", "into", "when",
     "있는", "없는", "한다", "된다", "대한", "위한", "현재", "경우", "또는",
@@ -365,7 +471,7 @@ def deterministic_resurfaced_failure(records: list[dict], query: str) -> dict | 
     return records[int(digest, 16) % len(records)]
 
 
-def build_packet(root: Path, query: str) -> dict:
+def build_packet(root: Path, query: str, include_failure_memory: bool = False) -> dict:
     kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
     recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_2.json"
     bootstrap_path = root / "runtime" / "SESSION_BOOTSTRAP_v0_2_KO.md"
@@ -380,29 +486,33 @@ def build_packet(root: Path, query: str) -> dict:
     core_problem_guard = json.loads(core_problem_guard_path.read_text(encoding="utf-8"))
     challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
     matched = match_rules(query)
-    failure_records = collect_failure_memory(root)
-    matched_failure_memory = rank_failure_memory(failure_records, query)
 
-    # A matched family can name canonical regression cases that are too semantically
-    # important to lose merely because Korean/English lexical overlap is weak.
-    forced_failure_ids = _dedupe(
-        [cid for rule in matched for cid in rule.challenge_ids]
-    )
-    failure_by_id = {row["failure_id"]: row for row in failure_records}
-    matched_ids = {row["failure_id"] for row in matched_failure_memory}
-    for failure_id in forced_failure_ids:
-        row = failure_by_id.get(failure_id)
-        if row is not None and failure_id not in matched_ids:
-            matched_failure_memory.append({
-                **row,
-                "match_score": 0,
-                "selection_reason": "matched_family_canonical_regression",
-            })
-            matched_ids.add(failure_id)
+    failure_records: list[dict] = []
+    matched_failure_memory: list[dict] = []
+    resurfaced_failure_memory = None
 
-    resurfaced_failure_memory = deterministic_resurfaced_failure(
-        failure_records, query
-    )
+    if include_failure_memory:
+        failure_records = collect_failure_memory(root)
+        matched_failure_memory = rank_failure_memory(failure_records, query)
+
+        forced_failure_ids = _dedupe(
+            [cid for rule in matched for cid in rule.challenge_ids]
+        )
+        failure_by_id = {row["failure_id"]: row for row in failure_records}
+        matched_ids = {row["failure_id"] for row in matched_failure_memory}
+        for failure_id in forced_failure_ids:
+            row = failure_by_id.get(failure_id)
+            if row is not None and failure_id not in matched_ids:
+                matched_failure_memory.append({
+                    **row,
+                    "match_score": 0,
+                    "selection_reason": "matched_family_canonical_regression",
+                })
+                matched_ids.add(failure_id)
+
+        resurfaced_failure_memory = deterministic_resurfaced_failure(
+            failure_records, query
+        )
 
     selected_files = _dedupe(
         [
@@ -448,10 +558,13 @@ def build_packet(root: Path, query: str) -> dict:
         "always_loaded_invariants": [invariant_by_id[iid] for iid in selected_invariants],
         "high_salience_invariants": high_salience,
         "canonical_files_to_retrieve": selected_files,
+        "edge_intersection_microkernel": list(EDGE_INTERSECTION_MICROKERNEL),
+        "edge_microkernel_fast_rule": "Ask U1-U5 first; use deep historical retrieval only for failed/unclear checks, irreversible/high-impact action, or canonical promotion.",
         "historical_regression_cases": challenge_rows,
         "historical_failure_memory": matched_failure_memory,
         "resurfaced_failure_memory": resurfaced_failure_memory,
         "failure_memory_stats": {
+            "mode": "DEEP" if include_failure_memory else "LAZY_FAST_PATH",
             "compiled_records": len(failure_records),
             "matched_records": len(matched_failure_memory),
             "source_paths": len({row["source_path"] for row in failure_records}),
@@ -482,7 +595,7 @@ def build_packet(root: Path, query: str) -> dict:
             "How far into downstream causal consequences did the reasoning actually propagate?",
             "For this track, does the work directly measure, falsify, or explain SD/EC/OC/AR/RD or their interaction? If not, keep it as a linked separate track.",
         ],
-        "commit_rule": "Preserve raw meaning and divergent branches in discovery; compile and consult historical failure memory before promotion; KILL is not lineage deletion; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
+        "commit_rule": "Run U1-U5 edge microkernel first; deep failure-memory retrieval is mandatory when any U-check fails/is unclear, for irreversible/high-impact action, or before canonical KEEP/MODIFY promotion. Preserve failure lineage; KILL is not deletion.",
     }
 
 
@@ -493,6 +606,12 @@ def render_markdown(packet: dict) -> str:
         f"Query: {packet['query']}",
         f"Matched families: {', '.join(packet['matched_families']) or 'none'}",
         f"High-salience invariants: {', '.join(packet['high_salience_invariants']) or 'none; all 12 still apply'}",
+        "",
+        "## Edge Intersection Microkernel",
+    ]
+    for row in packet["edge_intersection_microkernel"]:
+        lines.append(f"- {row['id']} {row['name']}: {row['question']}")
+    lines += [
         "",
         "## Canonical files to retrieve",
     ]
@@ -539,9 +658,17 @@ def main() -> int:
     parser.add_argument("query")
     parser.add_argument("--root", default=".")
     parser.add_argument("--json", action="store_true", dest="as_json")
+    parser.add_argument(
+        "--failure-memory", action="store_true",
+        help="scan detailed historical failure records; default is fast U1-U5 microkernel only",
+    )
     args = parser.parse_args()
 
-    packet = build_packet(Path(args.root).resolve(), args.query)
+    packet = build_packet(
+        Path(args.root).resolve(),
+        args.query,
+        include_failure_memory=args.failure_memory,
+    )
     if args.as_json:
         print(json.dumps(packet, indent=2, ensure_ascii=False))
     else:
