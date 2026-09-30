@@ -135,3 +135,5 @@ T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증�
 - `SURPLUS_OBJECTIVE_AMPLIFICATION_DIRECTIONALITY_v0_1_KO.md` — E046 연결 연구축. 실행용량과 행동방향을 분리해 검증.
 
 - `OBJECTIVE_PROVENANCE_BEHAVIORAL_NONIDENTIFICATION_v0_1_KO.md` — 관측행동과 목적 출처를 분리해 개입으로 식별하는 연구축.
+
+- `OBJECTIVE_TOPOLOGY_DYNAMICS_REVERSIBILITY_v0_1_KO.md` — E048–E050을 묶는 목적지형 동역학·경로의존·가역성 정본.
