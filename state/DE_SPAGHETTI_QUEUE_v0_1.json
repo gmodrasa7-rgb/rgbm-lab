@@ -788,79 +788,23 @@
     "broken_master_toc_links": 0
   },
   "p1_safe_unmarked_en_duplicates_with_ko": {
-    "status": "IN_PROGRESS",
-    "remaining_count": 10,
-    "items": [
-      {
-        "path": "experiments/033_irreversible_microdecision_cascade/README.md",
-        "en": "experiments/033_irreversible_microdecision_cascade/README_EN.md",
-        "ko": "experiments/033_irreversible_microdecision_cascade/README_KO.md",
-        "sha": "5fa25166e8fa22d684001106fbcc46c66f11a0c0",
-        "size": 2206
-      },
-      {
-        "path": "experiments/034_self_preservation_escalation/README.md",
-        "en": "experiments/034_self_preservation_escalation/README_EN.md",
-        "ko": "experiments/034_self_preservation_escalation/README_KO.md",
-        "sha": "96acfc9b0f5754fb1731e88885a78e059c97ec46",
-        "size": 1991
-      },
-      {
-        "path": "experiments/039_agency_ablated_correction/README.md",
-        "en": "experiments/039_agency_ablated_correction/README_EN.md",
-        "ko": "experiments/039_agency_ablated_correction/README_KO.md",
-        "sha": "f636712e122224645492c6c7e44845c4f27e76c6",
-        "size": 2786
-      },
-      {
-        "path": "experiments/040_failure_domain_ablation/README.md",
-        "en": "experiments/040_failure_domain_ablation/README_EN.md",
-        "ko": "experiments/040_failure_domain_ablation/README_KO.md",
-        "sha": "24720f9a9e37aa1294c417887adb8d87e25b6f97",
-        "size": 3074
-      },
-      {
-        "path": "experiments/vis_acs/CI_EVIDENCE_2026-09-14.md",
-        "en": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_EN.md",
-        "ko": "experiments/vis_acs/CI_EVIDENCE_2026-09-14_KO.md",
-        "sha": "bd81b4daa32cc2ac25a8c1e8afe0ffa28400d851",
-        "size": 535
-      },
-      {
-        "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
-        "en": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_EN.md",
-        "ko": "experiments/vis_acs/EXIT_CALIBRATION_NOTE_KO.md",
-        "sha": "71faeba2df70305b88d9ca822337913130518cf8",
-        "size": 1718
-      },
-      {
-        "path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
-        "en": "experiments/vis_acs/HOLDOUT_PROTOCOL_EN.md",
-        "ko": "experiments/vis_acs/HOLDOUT_PROTOCOL_KO.md",
-        "sha": "896893a2466994af5ab41bfe9c253a9bd97117d5",
-        "size": 2618
-      },
-      {
-        "path": "experiments/vis_acs/PREREGISTRATION.md",
-        "en": "experiments/vis_acs/PREREGISTRATION_EN.md",
-        "ko": "experiments/vis_acs/PREREGISTRATION_KO.md",
-        "sha": "4e76d93a07abb9fc32a10dba2866f281e7e76dcc",
-        "size": 2894
-      },
-      {
-        "path": "experiments/vis_acs/RESULT_SCHEMA.md",
-        "en": "experiments/vis_acs/RESULT_SCHEMA_EN.md",
-        "ko": "experiments/vis_acs/RESULT_SCHEMA_KO.md",
-        "sha": "5556177d1d6007d3b0e937ce099cb4228bfd31ed",
-        "size": 1611
-      },
-      {
-        "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-        "en": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_EN.md",
-        "ko": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED_KO.md",
-        "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
-        "size": 3311
-      }
-    ]
+    "status": "COMPLETE_2026-09-30",
+    "remaining_count": 0,
+    "converted_to_compatibility_pointer": 29,
+    "criterion": "unsuffixed body exact == _EN sibling and separate _KO sibling exists"
+  },
+  "exact_duplicate_audit": {
+    "status": "COMPLETE_2026-09-30",
+    "exact_duplicate_groups_total": 2,
+    "pointer_only_groups": 1,
+    "intentional_runtime_mirror_groups": 1,
+    "active_unresolved_duplicate_groups": 0,
+    "intentional_exception": {
+      "paths": [
+        ".github/pull_request_template.md",
+        ".github/pull_request_template_KO.md"
+      ],
+      "reason": "GitHub consumes the unsuffixed special path as the live PR template; KO file is the canonical language source. Exact duplication is required for runtime compatibility."
+    }
   }
 }
