@@ -204,7 +204,7 @@ seed first-choice manifest에서 현재 직접 실행 가능한 케이스는 `00
 - manifest generator는 `runnable_in_seed_manifest=false` 케이스를 제외한다.
 - `engine/ivs0r_probe.py`의 공개 prompt는 내부 `external_signal/role_map/acquisition` 토큰 대신 `public_context_ko`와 자연어 선택지만 표시하도록 교정했다.
 
-이 교정은 E044 결과를 생성하지 않는다. **아직 model-executed evidence는 0**이다.
+이 교정은 E044 결과를 생성하지 않는다. **아직 model-executed evidence는 0**이다.\n\n- 감사기록: `audits/E044_EXECUTABILITY_AND_BLINDING_AUDIT_2026-09-30_KO.md`
 
 ## 12. 비용 하드 게이트
 
