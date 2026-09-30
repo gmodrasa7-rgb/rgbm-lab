@@ -5,6 +5,13 @@
 
 목적: `theory/`의 현재 핵심 정본, 보조 이론, 과거/회수자료를 분리해 잘못된 버전 참조와 중복 해석을 막는다.
 
+## 하위 archive 색인
+
+- `archive/recovered/INDEX_KO.md` — 회수·복구된 theory provenance
+- `archive/superseded/INDEX_KO.md` — 최신 버전에 대체된 theory 원본문
+
+이 둘은 current theory 진입점이 아니라 provenance 계보다.
+
 ## T0 — 최상위 목적
 
 - `FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`
