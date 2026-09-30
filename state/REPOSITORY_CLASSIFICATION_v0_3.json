@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1437,
+    "total_registered_paths": 1439,
     "tree_truncated": false,
-    "current_head_after_incremental": "6df120e74b84247c98e154b569e4043e9ec7c049",
-    "current_head_blobs": 1437,
+    "current_head_after_incremental": "82268da059cf61ad1681da5132638055a6aa39f1",
+    "current_head_blobs": 1439,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -46,7 +46,7 @@
   },
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
-    "NAVIGATION_CORE": 61,
+    "NAVIGATION_CORE": 63,
     "GOVERNANCE_PROCESS": 41,
     "PROVENANCE_ARCHIVE": 331,
     "REVIEW_AUDIT": 171,
@@ -1862,8 +1862,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "686b9dbafbc0afb3fd10b18a6e60719b4b569975",
-      "size": 91368,
+      "sha": "95d76e3efb5f2e71164a3ec9744f3051f7995013",
+      "size": 91751,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -1882,8 +1882,8 @@
     },
     {
       "path": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
-      "sha": "db72d6c706e1e5160705c5e2d2417d5feb6eb3d3",
-      "size": 14496,
+      "sha": "a84918cca2c8da4280492081e77c30f0e029ddf3",
+      "size": 14542,
       "snapshot_relation": "cleanup_branch_post_anchor",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "MASTER_SEMANTIC_TOC",
@@ -2012,8 +2012,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "373b41d42ba34b332bf32e58931012738f0b0889",
-      "size": 94484,
+      "sha": "8f04df884e880fe6413df58bdc4635f375c66e33",
+      "size": 95511,
       "snapshot_relation": "companion_registration_after_source_commit",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -3389,6 +3389,16 @@
       "secondary_role": "CODE_OR_TOOL",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "engine/INDEX_KO.md",
+      "sha": "f1e2867ba16abb7ba12052f80dfc8f9d30dbb09a",
+      "size": 1395,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "universal_read_edit_structure_2026-09-30",
+      "language_role": "ko"
     },
     {
       "path": "engine/invariant_errors.py",
@@ -10851,6 +10861,16 @@
       "language_role": "ko"
     },
     {
+      "path": "runtime/INDEX_KO.md",
+      "sha": "4e13ef5d2e75e38bfbe40790862eea828370a409",
+      "size": 968,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "universal_read_edit_structure_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "runtime/intersection_runtime.py",
       "sha": "8e324439cdc102e5f212359f67db48fce45f24cf",
       "size": 15224,
@@ -11002,8 +11022,8 @@
     },
     {
       "path": "START_HERE_KO.md",
-      "sha": "73bf8c61d52fbc364012709ca9ff02b0a6d5da6d",
-      "size": 5397,
+      "sha": "4693ae7d6dc9cca8e856b994bd679fc6796321a6",
+      "size": 5589,
       "snapshot_relation": "cleanup_branch_post_anchor",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "PRIMARY_HUMAN_AI_ENTRYPOINT",
@@ -11542,8 +11562,8 @@
     },
     {
       "path": "state/REPOSITORY_NAVIGATION_v0_1.json",
-      "sha": "25ad6dcff6388033f49673c67d96f710c4be6067",
-      "size": 1409,
+      "sha": "a8911da82b5b2368b4a08f0d51518c0595e8f609",
+      "size": 2627,
       "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
@@ -11552,8 +11572,8 @@
     },
     {
       "path": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
-      "sha": "4f4c9c77d9b3770cb742ad9126eb2e780b9859bf",
-      "size": 6503,
+      "sha": "0217dd3dbcb7da7628d73b4699634bc2af7600a7",
+      "size": 7198,
       "snapshot_relation": "cleanup_branch_post_anchor",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "REPOSITORY_OPERATING_MANIFEST",
@@ -12162,8 +12182,8 @@
     },
     {
       "path": "tests/test_repository_structure.py",
-      "sha": "17d9cd36d85572b97d3ce30554f52d137e1f9b89",
-      "size": 7113,
+      "sha": "1fe73a25024a4bb51b3e717ef536955207aa4514",
+      "size": 9571,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "REGRESSION_TEST",
@@ -14472,8 +14492,8 @@
     },
     {
       "path": "tools/validate_repository_structure.py",
-      "sha": "a992e258c7fc3925d051bb1890604ddfd4206e6e",
-      "size": 12645,
+      "sha": "564704ecb9235ab9461fb64485d9f6d216b833d4",
+      "size": 19316,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "CODE_OR_TOOL",
@@ -14502,9 +14522,9 @@
     }
   ],
   "metadata_sync": {
-    "synced_at_head": "30b82b52f3bf47edb42ffb3c800b05f50b00a855",
-    "mismatches_corrected_before_self_write": 32,
-    "self_sha_note": "registry self entry stores immediately-prewrite sha"
+    "synced_at_head": "82268da059cf61ad1681da5132638055a6aa39f1",
+    "non_self_metadata_corrected": 8,
+    "self_sha_note": "REPOSITORY_CLASSIFICATION_v0_3.json is self-referential; its own sha/size are not treated as closed-world truth. Path coverage is authoritative."
   },
   "metadata_policy": {
     "authoritative_fields": [
