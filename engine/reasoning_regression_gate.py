@@ -20,6 +20,7 @@ CLAIM_TYPES = {
 REVERSIBILITY_LEVELS = {"reversible", "partially_reversible", "irreversible", "not_applicable"}
 ROLE_RESULTS = {"pass", "fail", "unclear", "not_applicable"}
 CONFLICT_STATUS = {"none", "managed", "unresolved"}
+FAILURE_MEMORY_ENFORCEMENT_DATE = "2026-10-01"
 
 
 class ReasoningRegressionGateError(ValueError):
@@ -95,6 +96,45 @@ def validate_challenges(challenges: dict[str, Any], label_map: dict[str, str]) -
             raise ReasoningRegressionGateError(
                 f"{cid}: unknown invariant labels: {unknown}"
             )
+
+
+def validate_failure_memory_review(review: dict[str, Any]) -> None:
+    """Require explicit historical-failure consultation for new promotable reviews.
+
+    The cutoff avoids invalidating historical review records while making the
+    requirement hard for new KEEP/MODIFY promotions.
+    """
+    decision = review.get("decision")
+    date = review.get("date", "")
+    if decision not in PROMOTABLE or date < FAILURE_MEMORY_ENFORCEMENT_DATE:
+        return
+
+    if review.get("failure_memory_checked") is not True:
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: post-{FAILURE_MEMORY_ENFORCEMENT_DATE} "
+            "promotable review requires failure_memory_checked=true"
+        )
+
+    refs = review.get("matched_failure_refs")
+    if not isinstance(refs, list):
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: matched_failure_refs must be a list"
+        )
+    if any(not _nonempty(ref) for ref in refs):
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: matched_failure_refs contains empty value"
+        )
+
+    if not _nonempty(review.get("failure_transfer_notes")):
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: failure_transfer_notes is required"
+        )
+
+    if not refs and not _nonempty(review.get("failure_memory_no_match_reason")):
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: no matched failures requires "
+            "failure_memory_no_match_reason"
+        )
 
 
 def validate_review(
@@ -204,6 +244,8 @@ def validate_review(
         raise ReasoningRegressionGateError(
             f"{review['artifact']}: prior_killed_hypotheses/new_evidence_refs must be lists"
         )
+
+    validate_failure_memory_review(review)
 
     if decision in PROMOTABLE:
         active = [key for key, value in blockers.items() if value]
