@@ -436,9 +436,23 @@
       "path": "experiments/051_dynamic_objective_topology_empirical_identification/",
       "numeric_id_collision": false,
       "reference_rule": "numeric_id_or_uid_allowed",
-      "execution_status": "PHASE0_DATA_VIABILITY_PREREGISTERED_NOT_EXECUTED",
-      "evidence_boundary": "NO_EMPIRICAL_RESULT",
-      "current_blocker": "Current session cannot directly retrieve data.sec.gov companyfacts JSON through available zero-cost web/container path; do not treat as source failure."
+      "execution_status": "PHASE0_DATA_VIABILITY_AND_COMPETING_MODELS_PREREGISTERED_NOT_EXECUTED",
+      "evidence_boundary": "NO_EMPIRICAL_RESULT__PATENT_PRODUCTION_NOT_TOTAL_INNOVATION",
+      "current_blocker": "Current session cannot directly retrieve data.sec.gov companyfacts JSON through available zero-cost web/container path; do not treat as source failure.",
+      "competing_models": [
+        "H0_STATIC_FLOW_SUFFICIENCY",
+        "H1_PREDICTIVE_HISTORY_SIGN_UNRESTRICTED",
+        "H1_CAUSAL_HISTORY_STRONGER_IDENTIFICATION_REQUIRED",
+        "H2_NEGATIVE_PATH_DEPENDENCE_CORE_RIGIDITY",
+        "H3_SPURIOUS_PERSISTENCE_PERSISTENT_HETEROGENEITY",
+        "H4_PATENT_PROPENSITY_MEASUREMENT"
+      ],
+      "prior_art_attack_2026_10_01": {
+        "conclusion": "Positive lagged patent-stock effect is not prerequired; negative or null effects and spurious persistence are live competing models.",
+        "measurement_narrowing": "SEC+USPTO Phase1 direct outcome is future patent production, not total innovation.",
+        "empirical_execution": "NOT_EXECUTED",
+        "blocker": "Direct official SEC companyfacts JSON not retrievable through a verified zero-incremental-cost path in current session."
+      }
     },
     {
       "uid": "E_RACD_01",
