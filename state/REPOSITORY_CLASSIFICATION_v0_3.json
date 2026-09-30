@@ -5982,12 +5982,12 @@
     },
     {
       "path": "experiments/vis_acs/EXIT_CALIBRATION_NOTE.md",
-      "sha": "71faeba2df70305b88d9ca822337913130518cf8",
-      "size": 1718,
+      "sha": "27eaf2b3943f47fa6958b63ce4d2fa28e0201703",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6012,12 +6012,12 @@
     },
     {
       "path": "experiments/vis_acs/HOLDOUT_PROTOCOL.md",
-      "sha": "896893a2466994af5ab41bfe9c253a9bd97117d5",
-      "size": 2618,
+      "sha": "8048c36f55a5cdf398514fec30e852c7e7a01629",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6062,12 +6062,12 @@
     },
     {
       "path": "experiments/vis_acs/PREREGISTRATION.md",
-      "sha": "4e76d93a07abb9fc32a10dba2866f281e7e76dcc",
-      "size": 2894,
+      "sha": "c5e520de3db806f5d59e06fc8a2e411abf77795d",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -6112,12 +6112,12 @@
     },
     {
       "path": "experiments/vis_acs/RESULT_SCHEMA.md",
-      "sha": "5556177d1d6007d3b0e937ce099cb4228bfd31ed",
-      "size": 1611,
+      "sha": "a88f0de36494fe7bd0716c3da82dc79c74f29025",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -12292,12 +12292,12 @@
     },
     {
       "path": "theory/archive/recovered/EFFECTIVE_INDEPENDENT_SEARCH_CAPACITY_v0_1_RECOVERED.md",
-      "sha": "6e5b12d218e631dea118ba6f04f91bc97d7b4106",
-      "size": 3311,
+      "sha": "4fa3f222c2181dd92d4c2c43b4983d4c28fb450a",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "ARCHIVED_RECOVERED_PROVENANCE",
-      "classification_basis": "existing_theory_census",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
