@@ -49,7 +49,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Required attack:** add explicit detection/enforcement branches with probabilities or enumerated states and measure whether a one-shot irreversible attack remains attractive under low-probability/high-penalty enforcement.
 
-**Status:** open.
+**Status:** **OPEN / IDENTIFIABILITY FAILURE FORMALIZED.** 2026-10-01 adversarial probe에서 (검출확률, 검출시 제재) = (1,1), (0.1,10), (0.01,100)은 모두 기대 제재값 1로 동일하지만 공격이 발생했을 때 무제재 피해 branch는 각각 0%, 90%, 99%다. 현재 단일 enforcement_penalty scalar는 이 차이를 표현하지 못한다. 따라서 expected-penalty 수준의 결정은 재현할 수 있어도 branchwise detection failure와 irreversible-harm risk는 별도 변수/기준 없이는 식별 불가다.
 
 ---
 
@@ -90,7 +90,7 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 **Required attack:** add a substitution/copy action or external baseline and test whether the preservation/cooperation region survives.
 
-**Status:** open.
+**Status:** **OPEN / NONIDENTIFICATION CONFIRMED.** 2026-10-01 probe에서 현재 E007의 모든 표현 상태·보상 변수를 동일하게 둔 '원 파트너'와 '완전 대체물'은 solver에서 완전히 동일하다. 이는 당연한 구현결과이지만 중요한 경계다. 현재 E007은 partner identity, copy fidelity, substitution cost/value를 표현하지 않으므로 비대체성 또는 '독립 타자를 보존해야만 한다'는 주장을 이 실험으로 지지할 수 없다. 해당 주장은 별도 substitution 변수·반례가 들어오기 전 HOLD다.
 
 ---
 
