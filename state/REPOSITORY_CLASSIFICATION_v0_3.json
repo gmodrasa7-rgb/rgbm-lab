@@ -12,10 +12,10 @@
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1425,
+    "total_registered_paths": 1428,
     "tree_truncated": false,
-    "current_head_after_incremental": "cf0bdfbafd317dcaab0cf6e48e844c71440889ca",
-    "current_head_blobs": 1425,
+    "current_head_after_incremental": "647a52d67bed7e3446dad4833659b48c21d1e054",
+    "current_head_blobs": 1428,
     "incremental_added_after_initial_v0_3": 3
   },
   "class_order": [
@@ -47,9 +47,9 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 127,
-    "PROVENANCE_ARCHIVE": 260,
+    "PROVENANCE_ARCHIVE": 262,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 59,
+    "NAVIGATION_CORE": 60,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -8081,6 +8081,36 @@
       "language_role": "ko"
     },
     {
+      "path": "research/archive/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
+      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
+      "size": 1435,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "HISTORICAL_RESEARCH_BODY",
+      "classification_basis": "de_spaghetti_archive_2026-09-30",
+      "language_role": "en"
+    },
+    {
+      "path": "research/archive/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
+      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
+      "size": 7851,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "HISTORICAL_RESEARCH_BODY",
+      "classification_basis": "de_spaghetti_archive_2026-09-30",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/archive/INDEX_KO.md",
+      "sha": "3b337564bb3dfcac980d6d4ec7a4333c2502fbce",
+      "size": 643,
+      "snapshot_relation": "cleanup_branch_post_anchor",
+      "primary_class": "NAVIGATION_CORE",
+      "secondary_role": "NAVIGATION_INDEX",
+      "classification_basis": "de_spaghetti_archive_2026-09-30",
+      "language_role": "ko"
+    },
+    {
       "path": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
       "sha": "caf6d19f9aac9b48774c78a04d5d9e6776389aa4",
       "size": 6034,
@@ -9272,22 +9302,22 @@
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
-      "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
-      "size": 1435,
+      "sha": "711cd512151d4bb7ae620ea25a09b51a9eb593b5",
+      "size": 390,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "CASE_SYNTHESIS",
-      "classification_basis": "existing_research_census",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "de_spaghetti_archive_pointer_2026-09-30",
       "language_role": "en"
     },
     {
       "path": "research/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
-      "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
-      "size": 7851,
+      "sha": "230048d2296cae17fd2fff02bc40d450f8b6d04b",
+      "size": 441,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "CASE_SYNTHESIS",
-      "classification_basis": "existing_research_census",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "de_spaghetti_archive_pointer_2026-09-30",
       "language_role": "ko"
     },
     {
