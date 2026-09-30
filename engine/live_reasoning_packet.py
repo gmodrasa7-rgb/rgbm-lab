@@ -99,6 +99,23 @@ RULES: tuple[RetrievalRule, ...] = (
         invariant_ids=("I02", "I05", "I07", "I10", "I12"),
         challenge_ids=("RRG-009",),
     ),
+    RetrievalRule(
+        family="failure_lineage",
+        patterns=(
+            "failure", "실패", "kill", "negative", "null", "폐기", "삭제",
+            "버리", "살아남은 것만", "prune", "pruning", "survivorship",
+            "회귀", "regression", "반례", "counterexample",
+        ),
+        files=(
+            "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md",
+            "governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md",
+            "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+            "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md",
+            "governance/CORE_PRIORITY_LOCK_KO.md",
+        ),
+        invariant_ids=("I02", "I05", "I10", "I11", "I12"),
+        challenge_ids=("RRG-007", "RRG-014", "RRG-021"),
+    ),
 )
 
 
@@ -125,6 +142,228 @@ def _dedupe(items: Iterable[str]) -> list[str]:
     return out
 
 
+
+FAILURE_SOURCE_SPECS: tuple[tuple[str, tuple[str, ...]], ...] = (
+    ("known_failures", ("**/KNOWN_FAILURES*.md",)),
+    ("incident", (
+        "governance/incidents/*.md",
+        "audits/process_integrity/*INCIDENT*.md",
+        "research/checkpoints/*FAILURE*.md",
+    )),
+    ("counterexample", (
+        "research/checkpoints/*COUNTEREXAMPLE*.md",
+        "theory/*FAILURE*.md",
+        "experiments/*/CORRECTION_AND_ATTACK_LOG*.md",
+    )),
+    ("reasoning_regression", (
+        "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md",
+        "governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md",
+        "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_KO.md",
+    )),
+)
+
+FAILURE_TAG_PATTERNS: dict[str, tuple[str, ...]] = {
+    "failure_lineage": (
+        "failure", "실패", "kill", "negative", "null", "철회", "폐기",
+        "원인", "cause", "provenance", "계보",
+    ),
+    "erasure_pruning": (
+        "삭제", "소거", "버리", "prune", "pruning", "erase", "erased",
+        "살아남은 것만", "survivor", "survivorship",
+    ),
+    "irreversibility": ("비가역", "irreversible", "permanent", "영구"),
+    "independent_recovery": (
+        "독립", "independent", "recovery", "복구", "falsification", "반증",
+        "exit", "이탈",
+    ),
+    "evaluator_capture": (
+        "evaluator", "평가자", "capture", "포획", "self-cert", "자기정당",
+    ),
+    "timing": ("timing", "시점", "first strike", "선제", "지연"),
+    "measurement_identifiability": (
+        "identif", "식별", "measurement", "측정", "proxy", "대리", "construct",
+    ),
+    "shared_failure": (
+        "shared", "공통", "correlated", "상관", "failure domain", "실패영역",
+    ),
+    "execution_persistence": (
+        "timeout", "중단", "write failure", "저장", "persistence", "재개",
+    ),
+    "oracle_leak": ("oracle", "오라클", "harness", "simulation", "시뮬"),
+    "substitution": ("copy", "복제", "substitut", "대체"),
+    "selection": ("tie", "동점", "selection", "선택", "survivorship"),
+}
+
+_FAILURE_STOPWORDS = {
+    "the", "and", "for", "with", "that", "this", "from", "into", "when",
+    "있는", "없는", "한다", "된다", "대한", "위한", "현재", "경우", "또는",
+    "그리고", "하지만", "에서", "으로", "것을", "것이", "수", "있다",
+}
+
+
+def _failure_tokens(text: str) -> set[str]:
+    tokens = {
+        token.casefold()
+        for token in re.findall(r"[A-Za-z0-9_가-힣-]{2,}", text)
+    }
+    return {token for token in tokens if token not in _FAILURE_STOPWORDS}
+
+
+def infer_failure_tags(text: str) -> list[str]:
+    normalized = _norm(text)
+    return [
+        tag for tag, patterns in FAILURE_TAG_PATTERNS.items()
+        if any(_norm(pattern) in normalized for pattern in patterns)
+    ]
+
+
+def _first_markdown_heading(text: str, fallback: str) -> str:
+    for line in text.splitlines():
+        if line.startswith("# "):
+            return line[2:].strip()
+    return fallback
+
+
+def _status_from_text(text: str) -> str:
+    patterns = (
+        r"\*\*Status:\*\*\s*([^\n]+)",
+        r"\*\*상태:\*\*\s*([^\n]+)",
+        r"^상태:\s*([^\n]+)",
+    )
+    for pattern in patterns:
+        match = re.search(pattern, text, flags=re.MULTILINE | re.IGNORECASE)
+        if match:
+            return match.group(1).strip()
+    return "UNSPECIFIED"
+
+
+def _record(
+    *,
+    failure_id: str,
+    source_kind: str,
+    source_path: str,
+    title: str,
+    body: str,
+    status: str = "UNSPECIFIED",
+) -> dict:
+    compact = re.sub(r"\s+", " ", body).strip()
+    return {
+        "failure_id": failure_id,
+        "source_kind": source_kind,
+        "source_path": source_path,
+        "title": title.strip(),
+        "status": status,
+        "tags": infer_failure_tags(title + "\n" + body),
+        "search_text": compact[:4000],
+    }
+
+
+def _records_from_markdown(root: Path, path: Path, source_kind: str) -> list[dict]:
+    rel = str(path.relative_to(root)).replace("\\", "/")
+    text = path.read_text(encoding="utf-8")
+    if path.name.startswith("KNOWN_FAILURES"):
+        parts = re.split(r"(?m)^##\s+(.+?)\s*$", text)
+        rows: list[dict] = []
+        # parts: preamble, heading, body, heading, body...
+        for idx in range(1, len(parts), 2):
+            heading = parts[idx].strip()
+            body = parts[idx + 1] if idx + 1 < len(parts) else ""
+            if heading.lower().startswith(("promotion rule", "next", "reproduce")):
+                continue
+            match = re.match(r"([A-Za-z0-9_-]+)", heading)
+            local_id = match.group(1) if match else f"section-{idx//2+1}"
+            rows.append(_record(
+                failure_id=f"{rel}#{local_id}",
+                source_kind=source_kind,
+                source_path=rel,
+                title=heading,
+                body=body,
+                status=_status_from_text(body),
+            ))
+        return rows
+
+    return [_record(
+        failure_id=rel,
+        source_kind=source_kind,
+        source_path=rel,
+        title=_first_markdown_heading(text, path.stem),
+        body=text,
+        status=_status_from_text(text),
+    )]
+
+
+def collect_failure_memory(root: Path) -> list[dict]:
+    """Compile reusable historical failure assets from existing repository artifacts.
+
+    This intentionally reads only explicit failure/incident/counterexample surfaces plus
+    the structured RRG challenge corpus. It does not infer every negative sentence in
+    the repository as a failure.
+    """
+    records: list[dict] = []
+    seen_paths: set[tuple[str, str]] = set()
+    for source_kind, patterns in FAILURE_SOURCE_SPECS:
+        for pattern in patterns:
+            for path in sorted(root.glob(pattern)):
+                if not path.is_file():
+                    continue
+                key = (source_kind, str(path.resolve()))
+                if key in seen_paths:
+                    continue
+                seen_paths.add(key)
+                records.extend(_records_from_markdown(root, path, source_kind))
+
+    challenge_path = root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
+    if challenge_path.exists():
+        challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
+        for case in challenges.get("cases", []):
+            body = case.get("prompt", "")
+            records.append(_record(
+                failure_id=case.get("id", "RRG-UNKNOWN"),
+                source_kind="reasoning_regression_case",
+                source_path=str(challenge_path.relative_to(root)).replace("\\", "/"),
+                title=f"{case.get('id', 'RRG-UNKNOWN')} {case.get('family', '')}",
+                body=body,
+                status="REGRESSION_CHALLENGE",
+            ))
+
+    deduped: dict[str, dict] = {}
+    for row in records:
+        deduped[row["failure_id"]] = row
+    return [deduped[key] for key in sorted(deduped)]
+
+
+def rank_failure_memory(records: list[dict], query: str, limit: int = 6) -> list[dict]:
+    query_tokens = _failure_tokens(query)
+    query_tags = set(infer_failure_tags(query))
+    normalized_query = _norm(query)
+    ranked: list[tuple[int, str, dict]] = []
+
+    for row in records:
+        title_tokens = _failure_tokens(row["title"])
+        body_tokens = _failure_tokens(row["search_text"])
+        tag_overlap = query_tags.intersection(row["tags"])
+        title_overlap = query_tokens.intersection(title_tokens)
+        body_overlap = query_tokens.intersection(body_tokens)
+        score = 8 * len(tag_overlap) + 4 * len(title_overlap) + len(body_overlap)
+        if normalized_query and normalized_query in _norm(row["search_text"]):
+            score += 8
+        if score > 0:
+            ranked.append((score, row["failure_id"], row))
+
+    ranked.sort(key=lambda item: (-item[0], item[1]))
+    return [
+        {**row, "match_score": score}
+        for score, _, row in ranked[:limit]
+    ]
+
+
+def deterministic_resurfaced_failure(records: list[dict], query: str) -> dict | None:
+    if not records:
+        return None
+    digest = sha256(("failure-memory:" + query).encode("utf-8")).hexdigest()
+    return records[int(digest, 16) % len(records)]
+
+
 def build_packet(root: Path, query: str) -> dict:
     kernel_path = root / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
     recursive_kernel_path = root / "runtime" / "OPEN_RECURSIVE_KERNEL_v0_2.json"
@@ -140,6 +379,11 @@ def build_packet(root: Path, query: str) -> dict:
     core_problem_guard = json.loads(core_problem_guard_path.read_text(encoding="utf-8"))
     challenges = json.loads(challenge_path.read_text(encoding="utf-8"))
     matched = match_rules(query)
+    failure_records = collect_failure_memory(root)
+    matched_failure_memory = rank_failure_memory(failure_records, query)
+    resurfaced_failure_memory = deterministic_resurfaced_failure(
+        failure_records, query
+    )
 
     selected_files = _dedupe(
         [
@@ -150,6 +394,11 @@ def build_packet(root: Path, query: str) -> dict:
             "state/BRANCH_RESERVOIR_v0_1.json",
             "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
             *[path for rule in matched for path in rule.files],
+            *[row["source_path"] for row in matched_failure_memory],
+            *(
+                [resurfaced_failure_memory["source_path"]]
+                if resurfaced_failure_memory else []
+            ),
         ]
     )
     selected_invariants = _dedupe(
@@ -181,6 +430,13 @@ def build_packet(root: Path, query: str) -> dict:
         "high_salience_invariants": high_salience,
         "canonical_files_to_retrieve": selected_files,
         "historical_regression_cases": challenge_rows,
+        "historical_failure_memory": matched_failure_memory,
+        "resurfaced_failure_memory": resurfaced_failure_memory,
+        "failure_memory_stats": {
+            "compiled_records": len(failure_records),
+            "matched_records": len(matched_failure_memory),
+            "source_paths": len({row["source_path"] for row in failure_records}),
+        },
         "open_recursive_kernel": recursive_kernel,
         "core_problem_guard": core_problem_guard,
         "resurfaced_branch": resurfaced_branch,
@@ -193,6 +449,9 @@ def build_packet(root: Path, query: str) -> dict:
             "Is an irreversible branch being closed before a safer reversible alternative is tested?",
             "Does the conclusion erase an independent correction/recovery path?",
             "Is a previously killed structural failure mode reappearing without genuinely new evidence?",
+            "Which historical failure record is structurally closest to this query, and what causal mechanism transfers?",
+            "If no failure matched lexically, what does the deterministically resurfaced failure reveal that the current ontology may be missing?",
+            "Would pruning this failed branch erase its cause, hidden assumption, boundary, or regression guard?",
             "Can the conclusion be narrowed while preserving the useful result?",
             "Am I using the current model as a gatekeeper for whether a hypothesis may exist?",
             "What did formalization add, remove, or distort relative to the raw idea?",
@@ -204,7 +463,7 @@ def build_packet(root: Path, query: str) -> dict:
             "How far into downstream causal consequences did the reasoning actually propagate?",
             "For this track, does the work directly measure, falsify, or explain SD/EC/OC/AR/RD or their interaction? If not, keep it as a linked separate track.",
         ],
-        "commit_rule": "Preserve raw meaning and divergent branches in discovery; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
+        "commit_rule": "Preserve raw meaning and divergent branches in discovery; compile and consult historical failure memory before promotion; KILL is not lineage deletion; fail closed only on canonical promotion or irreversible action; state the strongest contradiction and any model rewrite trigger.",
     }
 
 
@@ -225,6 +484,25 @@ def render_markdown(packet: dict) -> str:
             lines.append(f"- {case['id']} [{case['family']}]: {case['prompt']}")
     else:
         lines.append("- none selected; all canonical invariants still apply")
+    lines += ["", "## Historical failure memory"]
+    if packet["historical_failure_memory"]:
+        for row in packet["historical_failure_memory"]:
+            lines.append(
+                f"- {row['failure_id']} score={row['match_score']} "
+                f"[{row['source_kind']} / {', '.join(row['tags']) or 'untagged'}]: "
+                f"{row['title']} ({row['source_path']})"
+            )
+    else:
+        lines.append("- no lexical/structural match")
+    lines += ["", "## Deterministically resurfaced failure"]
+    if packet.get("resurfaced_failure_memory"):
+        row = packet["resurfaced_failure_memory"]
+        lines.append(
+            f"- {row['failure_id']} [{row['source_kind']}]: "
+            f"{row['title']} ({row['source_path']})"
+        )
+    else:
+        lines.append("- none")
     lines += ["", "## Resurfaced branch"]
     if packet.get("resurfaced_branch"):
         branch = packet["resurfaced_branch"]
