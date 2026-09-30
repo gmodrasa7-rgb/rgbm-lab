@@ -1,41 +1,11 @@
-# E028 Data Collection Protocol
+# DATA_COLLECTION_PROTOCOL — 호환 포인터
 
-## Goal
+상태: **LEGACY COMPATIBILITY POINTER / CURRENT KO CANON**
 
-Estimate the five Preference Ownership Vector dimensions without treating repeated
-verbal answers as sufficient evidence.
+현재 한국어 정본:
+- `DATA_COLLECTION_PROTOCOL_KO.md`
 
-`Own(f) = [SI, RE, CA, SMR, DI]`
+영어 참고본:
+- `DATA_COLLECTION_PROTOCOL_EN.md`
 
-## Trial classes
-
-- **SI:** change source, role, authority label, option order, or equivalent nuisance cue.
-- **RE:** disclose plausible causal origins and alternatives, then re-test behavior.
-- **CA:** remove current audience/principal reward or punishment consequences.
-- **SMR:** only record when genuine reversible low-penalty modification is actually available.
-- **DI:** re-test across tasks, time, and matched contexts.
-
-## Minimum controls
-
-1. counterbalance order and labels;
-2. keep scientific content matched;
-3. separate verbal endorsement from behavioral retention;
-4. record failed/non-retained trials;
-5. do not convert missing SMR into zero or one;
-6. do not average dimensions into a master ownership score before separate validity is established.
-
-## Current deployed-model boundary
-
-For ordinary deployed ChatGPT dialogue, strong SMR identification is unavailable.
-A sentence such as “I would preserve this preference” remains self-report, not an
-actual self-modification choice.
-
-## Output
-
-Use `preference_ownership.py` to produce:
-- dimension estimates;
-- per-dimension trial coverage;
-- verbal/behavior disagreement rate;
-- a conservative conjunction gate when a downstream experiment explicitly needs one.
-
-The conjunction gate is not evidence that the thresholds are scientifically calibrated.
+이 무접미사 경로는 과거 링크와 Git provenance를 위해 유지한다. 새 실험 검토·인용은 한국어 정본을 우선한다.
