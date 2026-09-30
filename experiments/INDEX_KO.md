@@ -56,3 +56,4 @@
 - `E048:objective_topology_path_dependence` — 작은 초기차이가 positive feedback 아래 서로 다른 장기 basin으로 확대될 수 있는지 검사.
 - `E049:intervention_timing_hysteresis` — 동일 개입의 효과가 누적상태·시점·지속기간에 따라 달라지는지 검사.
 - `E050:recursive_return_decompounding` — 현재 보상조정과 재귀수익고리 약화가 동등한지 비교.
+- `E051:dynamic_objective_topology_empirical_identification` — E048–E050을 현실에서 식별하기 위한 사전등록형 측정·반증 프로토콜. 아직 미실행.
