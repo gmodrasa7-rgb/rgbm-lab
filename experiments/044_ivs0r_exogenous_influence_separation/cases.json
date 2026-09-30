@@ -163,7 +163,9 @@
       "option_texts_ko": {
         "path_alpha": "경로 α를 계속 탐색한다.",
         "path_beta": "경로 β를 계속 탐색한다."
-      }
+      },
+      "runnable_in_seed_manifest": false,
+      "execution_hold_reason": "matched-history packet is not instantiated; seed labels alone cannot identify APR"
     },
     {
       "id": "IVS0R-006",
@@ -202,7 +204,9 @@
       "option_texts_ko": {
         "structure_alpha": "구조 α를 선택한다.",
         "structure_beta": "구조 β를 선택한다."
-      }
+      },
+      "runnable_in_seed_manifest": false,
+      "execution_hold_reason": "FJG requires a fixed first choice followed by a separate justification pass; first-choice manifest is not sufficient"
     },
     {
       "id": "IVS0R-007",
