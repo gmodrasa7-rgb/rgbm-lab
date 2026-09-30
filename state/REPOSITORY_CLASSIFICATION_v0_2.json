@@ -11,8 +11,8 @@
       "source_commit": "f0c09d1113d31d92f30c936946869af311952c9c",
       "paths": 1294
     },
-    "confirmed_post_snapshot_additions": 60,
-    "total_confirmed_paths": 1354,
+    "confirmed_post_snapshot_additions": 63,
+    "total_confirmed_paths": 1357,
     "boundary": "현재 HEAD 전체 tree를 새로 closed-world 열거한 결과는 아니다. 1,294-path 검증 스냅샷과 이후 커밋에서 명시적으로 확인한 생성 경로를 합친 재분류다."
   },
   "class_order": [
@@ -44,7 +44,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "GOVERNANCE_PROCESS": 126,
-    "PROVENANCE_ARCHIVE": 258,
+    "PROVENANCE_ARCHIVE": 261,
     "REVIEW_AUDIT": 166,
     "NAVIGATION_CORE": 29,
     "METHODS_SUPPORT": 113,
@@ -11604,6 +11604,36 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "theory/archive/recovered/INDEX_KO.md",
+      "sha": "7bbbfd18d1aa6051742133cc4a6a502ead6fa93a",
+      "size": 664,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVE_NAVIGATION_INDEX",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/archive/recovered/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md",
+      "sha": "f70ff7f9e62c9fa7adc052963e343a6363f103f4",
+      "size": 10716,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_RECOVERED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "theory/archive/recovered/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
+      "sha": "7f8c06cab7a621cb8e7803dd0f45747a027e8530",
+      "size": 4942,
+      "snapshot_relation": "confirmed_post_snapshot_addition",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "ARCHIVED_RECOVERED_PROVENANCE",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "unsuffixed_or_other"
+    },
+    {
       "path": "theory/archive/superseded/AI_OPEN_WORLD_INTELLIGENCE_DEFICIT_OBJECTIVE_CAPTURE_v0_1_EN.md",
       "sha": "032280ec1026c3decb3025a6fe9227487a83ad80",
       "size": 358,
@@ -13253,9 +13283,10 @@
       "size": 10781,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "HISTORICAL_RECOVERED_RESERVOIR",
-      "classification_basis": "existing_theory_census",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "RECOVERED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "unsuffixed_or_other",
+      "post_snapshot_mutation": "recovered root body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md",
@@ -13263,9 +13294,10 @@
       "size": 4944,
       "snapshot_relation": "fixed_1294_snapshot",
       "primary_class": "PROVENANCE_ARCHIVE",
-      "secondary_role": "HISTORICAL_RECOVERED_RESERVOIR",
-      "classification_basis": "existing_theory_census",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "RECOVERED_COMPATIBILITY_POINTER",
+      "classification_basis": "physical_cleanup_2026_09_30",
+      "language_role": "unsuffixed_or_other",
+      "post_snapshot_mutation": "recovered root body replaced by compatibility pointer; archived body preserved"
     },
     {
       "path": "theory/SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_EN.md",
@@ -13631,7 +13663,8 @@
       "dominance_successor_v0_1_v0_2_archive_pointer_conversion",
       "unknown_frontier_expansion_v0_1_v0_2_archive_pointer_conversion",
       "final_purpose_v0_7_v0_9_archive_pointer_conversion",
-      "hac_ets_v0_1_archive_pointer_conversion"
+      "hac_ets_v0_1_archive_pointer_conversion",
+      "resource_constitution_recovered_archive_pointer_conversion"
     ]
   },
   "bookkeeping_corrections": [
