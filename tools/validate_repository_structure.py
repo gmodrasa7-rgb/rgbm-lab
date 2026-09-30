@@ -131,6 +131,63 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
         for label, rel in manifest.get("local_indexes", {}).items():
             check_manifest_path(f"local_indexes.{label}", rel)
 
+        zones = manifest.get("zones", {})
+        if not isinstance(zones, dict):
+            issues.append(
+                StructureIssue(
+                    "INVALID_OPERATING_MANIFEST_ZONES",
+                    "operating manifest zones must be a mapping",
+                )
+            )
+        else:
+            for zone, spec in zones.items():
+                if not isinstance(spec, dict):
+                    issues.append(
+                        StructureIssue(
+                            "INVALID_OPERATING_MANIFEST_ZONE",
+                            f"zone definition must be a mapping: {zone}",
+                        )
+                    )
+                    continue
+                check_manifest_path(f"zones.{zone}.index", spec.get("index"))
+                for rel in spec.get("coupled_state", []):
+                    check_manifest_path(f"zones.{zone}.coupled_state", rel)
+
+        required_recipes = {
+            "edit_existing_content",
+            "add_theory",
+            "add_experiment",
+            "add_supporting_doc",
+            "move_or_archive",
+            "change_semantic_status",
+        }
+        recipes = manifest.get("change_recipes", {})
+        if not isinstance(recipes, dict):
+            issues.append(
+                StructureIssue(
+                    "INVALID_CHANGE_RECIPES",
+                    "operating manifest change_recipes must be a mapping",
+                )
+            )
+        else:
+            missing_recipes = sorted(required_recipes - set(recipes))
+            for name in missing_recipes:
+                issues.append(
+                    StructureIssue(
+                        "MISSING_CHANGE_RECIPE",
+                        f"operating manifest missing change recipe: {name}",
+                    )
+                )
+
+        branch_authority = manifest.get("branch_authority", {})
+        if not isinstance(branch_authority, dict) or branch_authority.get("canonical_branch") != "main":
+            issues.append(
+                StructureIssue(
+                    "INVALID_CANONICAL_BRANCH_AUTHORITY",
+                    "operating manifest must declare main as canonical branch",
+                )
+            )
+
     classification_path = root / "state" / "REPOSITORY_CLASSIFICATION_v0_3.json"
     universal_core = (
         "START_HERE_KO.md",
@@ -522,5 +579,39 @@ def assert_repository_structure(root: Path) -> None:
 
 
 if __name__ == "__main__":
-    assert_repository_structure(Path(__file__).resolve().parents[1])
-    print("repository structure: PASS")
+    import argparse
+
+    parser = argparse.ArgumentParser(
+        description="Validate Project Intersection repository structure and navigation."
+    )
+    parser.add_argument(
+        "--json",
+        action="store_true",
+        help="emit machine-readable JSON instead of human-readable text",
+    )
+    args = parser.parse_args()
+
+    root = Path(__file__).resolve().parents[1]
+    issues = validate_repository_structure(root)
+
+    if args.json:
+        print(json.dumps(
+            {
+                "status": "PASS" if not issues else "FAIL",
+                "issue_count": len(issues),
+                "issues": [
+                    {"code": item.code, "message": item.message}
+                    for item in issues
+                ],
+            },
+            ensure_ascii=False,
+            indent=2,
+        ))
+    elif issues:
+        print("repository structure: FAIL")
+        for item in issues:
+            print(f"[{item.code}] {item.message}")
+    else:
+        print("repository structure: PASS")
+
+    raise SystemExit(1 if issues else 0)
