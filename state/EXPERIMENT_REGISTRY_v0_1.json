@@ -416,6 +416,16 @@
       "reference_rule": "numeric_id_or_uid_allowed",
       "execution_status": "EXECUTED_SYNTHETIC",
       "evidence_boundary": "DESIGN_AXIS_COMPARISON_NOT_EMPIRICALLY_CALIBRATED"
+    },
+    {
+      "uid": "E051:dynamic_objective_topology_empirical_identification",
+      "legacy_numeric_id": "E051",
+      "slug": "dynamic_objective_topology_empirical_identification",
+      "path": "experiments/051_dynamic_objective_topology_empirical_identification/",
+      "numeric_id_collision": false,
+      "reference_rule": "numeric_id_or_uid_allowed",
+      "execution_status": "DESIGNED_NOT_EXECUTED",
+      "evidence_boundary": "EMPIRICAL_IDENTIFICATION_PROTOCOL_ONLY_NO_RESULTS"
     }
   ]
 }
