@@ -2,7 +2,7 @@
   "schema_version": "0.1",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "generated_at_head": "993b6c76777372640af819d72d536b241e6ad542",
+  "generated_at_head": "a1dd6fad454862b61ed1ce3eada41b97f836b294",
   "status": "ACTIVE_DE_SPAGHETTI_QUEUE",
   "prerequisites": {
     "closed_world_inventory": "state/ARTIFACT_INVENTORY_v0_4.json",
@@ -531,6 +531,17 @@
         "research/total_icm_capacity/INDEX_KO.md": 23,
         "theory/archive/recovered/INDEX_KO.md": 2,
         "theory/archive/superseded/INDEX_KO.md": 29
+      },
+      "status": "RESOLVED_BY_LAYER_SEPARATION",
+      "resolution": {
+        "local_index_count": 16,
+        "policy": "Local INDEX_KO files are curated semantic navigation, not exhaustive inventories.",
+        "exhaustive_sources": [
+          "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+          "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+          "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+        ],
+        "action": "Added explicit completeness-boundary notice to all 16 local INDEX_KO files; did not duplicate 487 filenames into curated indexes."
       }
     },
     {
@@ -560,6 +571,7 @@
     "ELC historical cases v0.1 KO/EN bodies -> research/archive/superseded; original paths -> compatibility pointers",
     "P3 exact EN-duplicate non-entrypoint bodies normalized to compatibility pointers",
     "RESEARCH_OS_POINTER.md stale unsuffixed body replaced with latest KO/EN pointer",
-    "P3 language-family audit reached 0 unresolved among 98 unmarked+KO families"
+    "P3 language-family audit reached 0 unresolved among 98 unmarked+KO families",
+    "P4 all 16 local INDEX_KO files now declare curated-not-exhaustive boundary and point to exhaustive indices"
   ]
 }
