@@ -294,5 +294,25 @@
     "full_path_index": "Exhaustive path presentation generated at a structural checkpoint; content-only edits do not require regeneration when the path set is unchanged.",
     "artifact_inventory_v0_4": "Historical closed-world snapshot for its recorded source commit; never use as current live path authority.",
     "content_truth": "Read the current artifact itself; do not infer current content from registry sha/size metadata."
+  },
+  "sub_indexes": {
+    "docs": {
+      "history": "docs/history/INDEX_KO.md",
+      "literature": "docs/literature/INDEX_KO.md",
+      "methods": "docs/methods/INDEX_KO.md",
+      "recovery": "docs/recovery/INDEX_KO.md"
+    },
+    "research": {
+      "atomic": "research/atomic/INDEX_KO.md",
+      "checkpoints": "research/checkpoints/INDEX_KO.md",
+      "private": "research/private/INDEX_KO.md",
+      "relationship_state": "research/relationship_state/INDEX_KO.md",
+      "total_icm_capacity": "research/total_icm_capacity/INDEX_KO.md",
+      "superseded_archive": "research/archive/superseded/INDEX_KO.md"
+    },
+    "theory": {
+      "recovered_archive": "theory/archive/recovered/INDEX_KO.md",
+      "superseded_archive": "theory/archive/superseded/INDEX_KO.md"
+    }
   }
 }
