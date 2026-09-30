@@ -56,6 +56,31 @@ Repository CI는 나쁜 연구 claim이 canonical이 되는 것을 막을 수 �
    - 실패분기를 지운 뒤 반례가 없다고 세는 reasoning은 fail-closed HOLD.
 
 
+### Historical Failure Memory Compiler
+
+`engine/live_reasoning_packet.py`는 이제 과거 실패를 기억에 맡기지 않는다.
+
+하드코딩된 동작:
+1. explicit failure/incident/counterexample surface를 스캔한다.
+2. failure id / source / status / 구조태그 / 검색본문으로 정규화한다.
+3. 현재 질의와 lexical + structural tag overlap으로 유사실패를 랭킹한다.
+4. matched reasoning family가 지정한 canonical regression case는 언어차이 때문에 랭킹에서 밀려도 강제포함한다.
+5. 직접 매칭이 없어도 과거 실패 하나를 질의 hash로 결정론적으로 재표면화한다.
+6. 새 정본 승격은 과거 실패조회 여부와 transfer note가 없으면 RRG에서 차단한다.
+
+이 계층의 목적은 `기억이 나면 참고`를 없애는 것이다.
+
+`실패기록 존재 → 자동 추출 → 현재 문제와 구조비교 → 원인전이 → 재발검사`
+
+를 기본 경로로 만든다.
+
+주의:
+- tag/lexical match는 의미동일성의 증명이 아니다.
+- resurfaced failure는 반례후보이지 현재 문제의 답이 아니다.
+- 잘못된 transfer도 기록·공격해야 한다.
+- 새로운 실패가 기존 taxonomy에 안 잡히면 taxonomy 자체를 수정대상으로 둔다.
+
+
 ## 2026-10-01 관측된 live gate 실패
 
 Live 답변에서 `현실에서 깨기 → 독립 노드로 깨기 → 살아남은 것만 이론으로 남기기`라고 압축했다.
