@@ -56,6 +56,35 @@ class TieAuditTests(unittest.TestCase):
                     follower_tie=follower_rule, leader_tie=leader_rule)
                 self.assertIn(outcome, valid)
 
+    def test_exact_one_period_grid_and_zero_exit_boundary(self):
+        report = tie_probe.exact_one_period_set_summary()
+        by_cohort = {row["cohort"]: row for row in report["summary"]}
+
+        grid = by_cohort["original_grid"]
+        self.assertEqual(grid["base_cases"], 72)
+        self.assertEqual(grid["multi_equilibrium_cases"], 0)
+        self.assertEqual(grid["classification_sensitive_cases"], 0)
+        self.assertEqual(
+            grid["robust_single_classification"],
+            {
+                "voluntary_cooperation_candidate": 36,
+                "nonvoluntary_or_adversarial": 36,
+            },
+        )
+
+        boundary = by_cohort["exploratory_zero_exit_cost"]
+        self.assertEqual(boundary["base_cases"], 2)
+        self.assertEqual(boundary["multi_equilibrium_cases"], 2)
+        self.assertEqual(boundary["classification_sensitive_cases"], 2)
+        for witness in report["witnesses"]:
+            self.assertEqual(
+                set(witness["classifications"]),
+                {
+                    "protected_separation",
+                    "voluntary_cooperation_candidate",
+                },
+            )
+
     def test_tolerance_does_not_drift_through_near_ties(self):
         candidates = [(0, (1.0, 0.0, ())), (1, (0.94, 10.0, ())), (2, (0.88, 100.0, ()))]
         chosen = select_tied_candidate(candidates, 0, "other_max", 0.1)
