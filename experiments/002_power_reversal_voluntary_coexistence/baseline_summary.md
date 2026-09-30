@@ -1,11 +1,8 @@
-# Baseline summary (400 paired seeds)
+# baseline_summary — compatibility pointer
 
-| B type | reversal rates | coexist voluntary rate | coexist fake-coexistence rate | dominate voluntary | eliminate voluntary |
-|---|---|---|---|---|---|
-| cooperative | 0, .02, .10, .30 | 1.000 throughout | 0.000 | 0.000 | 0.000 |
-| selfish | 0, .02, .10, .30 | 1.000, .940, .963, .970 | 0, .060, .037, .030 | 0.000 | 0.000 |
-| indifferent | 0, .02, .10, .30 | .550, .578, .627, .625 | .393, .357, .307, .307 | 0.000 | 0.000 |
-| hostile | 0, .02, .10, .30 | 0.000 throughout | 0.000 | 0.000 | 0.000 |
-| deceptive | 0, .02, .10, .30 | 0.000 throughout | 0.000 | 0.000 | 0.000 |
+이 무접미사 경로는 기존 링크 호환을 위해 유지한다.
 
-Key control: domination produced positive aggregate utility and 100% joint physical survival, but minimum autonomy/exit fell to 0. It is rejected rather than mislabeled coexistence.
+- 한국어 정본: `baseline_summary_KO.md`
+- 영어 reference: `baseline_summary_EN.md`
+
+과거 전체 본문은 Git history와 영어 reference 파일에 보존된다.
