@@ -3552,12 +3552,12 @@
     },
     {
       "path": "experiments/001_independent_node_option_value/README.md",
-      "sha": "29b67020c7909e131c58dd8bdf8226dd48000f6d",
-      "size": 3430,
+      "sha": "96cbd32a757a7bd75916c4725d2fa6a7ee4863b1",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -3602,12 +3602,12 @@
     },
     {
       "path": "experiments/002_power_reversal_voluntary_coexistence/baseline_summary.md",
-      "sha": "f87aac0d2edaf92faf855ce76fb839fe5b62fcb8",
-      "size": 800,
+      "sha": "dac5ab86ad9b4ea3107559d2cb2791df7217b603",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -3632,12 +3632,12 @@
     },
     {
       "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
-      "sha": "e84f070e5cafaba3b04eaa8c315474389c79e9d2",
-      "size": 3062,
+      "sha": "f8fd97242a4eb94ff1ab36e6c20463eb0a9d1bfe",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -3672,12 +3672,12 @@
     },
     {
       "path": "experiments/003_rank_robust_incentives/E002_AUDIT.md",
-      "sha": "882efe292a463d51678f9195010128a67c3518a5",
-      "size": 2407,
+      "sha": "5b77fda59bbc2a198fb3dae9b086b07698257d7f",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
@@ -3902,12 +3902,12 @@
     },
     {
       "path": "experiments/008_power_inversion_governance/README.md",
-      "sha": "0e2b1445276c4c6d85e59c352ad6359fd16f179a",
-      "size": 2091,
+      "sha": "b523ab24c11fc1a041c8d2a2b952a99658d8b6d5",
+      "size": null,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
+      "secondary_role": "LEGACY_COMPATIBILITY_POINTER",
+      "classification_basis": "safe_duplicate_pointer_conversion_2026-09-30",
       "language_role": "unsuffixed_or_other"
     },
     {
