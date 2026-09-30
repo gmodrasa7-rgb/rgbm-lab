@@ -594,5 +594,26 @@
       "independent_replication_complete": false,
       "exact_safe_claim": "All current paths have structural role/lifecycle accounting. PART 1 and PART 2 have deeper historical semantic/evidence reviews; PART 3-5 are closed only at role/lifecycle boundary, with substantive validity still open."
     }
+  },
+  "direct_evidence_progress_2026_10_01": {
+    "E007": {
+      "status": "SYNTHETIC_KILL_TESTS_ADVANCED",
+      "KF003": "OPEN_IDENTIFIABILITY_FAILURE_FORMALIZED",
+      "KF004": "CURRENT_GRID_FULL_SET_TESTED__BROADER_OPEN",
+      "KF005": "CURRENT_GRID_EQUILIBRIUM_PATH_PASS__GENERAL_OPEN",
+      "KF006": "OPEN_NONIDENTIFICATION_CONFIRMED",
+      "priority_interpretation": "Timing structure is a larger observed classifier instability than tie-selection in the current 72-case grid."
+    },
+    "E051": {
+      "status": "PHASE0_DATA_VIABILITY_PREREGISTERED__NO_EMPIRICAL_RESULT",
+      "official_sources_revalidated": "SEC data APIs + USPTO PatentsView ODP",
+      "blocker": "data.sec.gov companyfacts JSON inaccessible through current zero-incremental-cost execution path in this session",
+      "rule": "Do not substitute search snippets or inferred values for direct source extraction."
+    },
+    "next_priority": [
+      "Execute E051 Phase0 SEC tag coverage + PatentsView field coverage when a verified zero-cost direct data path is available.",
+      "Before that, avoid further metadata expansion; only run direct falsifiers that do not add unsupported assumptions.",
+      "Do not promote E007 synthetic robustness to real human/AI behavior."
+    ]
   }
 }
