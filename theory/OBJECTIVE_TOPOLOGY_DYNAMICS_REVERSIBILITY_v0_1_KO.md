@@ -165,3 +165,12 @@ ICM floor는 이 동역학의 바깥 보호층이다.
 ## 10. 압축 정본
 
 > **개체의 행동방향은 고정된 성향 하나가 아니라 현재 보상지형과 누적 상태의 함수일 수 있고, 선택은 다시 다음 보상지형을 만든다. 따라서 Project Intersection은 ICM의 양뿐 아니라 어떤 행동이 다음 행동의 상대수익을 자기강화하는지, 그 경로를 얼마나 일찍·작게·가역적으로 교정할 수 있는지를 연구해야 한다.**
+
+## 11. 실증 진입점
+
+합성결과를 현실근거와 분리하기 위해 다음 사전등록형 프로토콜로 연결한다.
+
+- `E051:dynamic_objective_topology_empirical_identification`
+- `experiments/051_dynamic_objective_topology_empirical_identification/MEASUREMENT_SCHEMA.json`
+
+E048–E050은 E051의 식별기준을 통과하기 전까지 현실 일반화 상태를 **HOLD**로 유지한다.
