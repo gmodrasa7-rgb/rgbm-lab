@@ -84,6 +84,43 @@ AI·자동화:
 - 작은 내용수정마다 전체 저장소 재스캔
 - inbound reference 확인 없이 이동·삭제
 
+## 7. 무엇을 알고 싶을 때 어디를 볼까
+
+| 질문 | 정답 원천 |
+|---|---|
+| 지금 실제로 어떤 파일이 존재하는가? | recursive Git tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json` |
+| 저장소 전체 의미구조는? | `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md` |
+| 이 파일은 무슨 역할인가? | `state/REPOSITORY_CLASSIFICATION_v0_3.json` |
+| 어느 파일을 수정해야 하나? | `docs/index/WHERE_TO_EDIT_KO.md` |
+| 현재 theory 버전은? | `state/THEORY_VERSION_REGISTRY_v0_1.json` + `theory/INDEX_KO.md` |
+| experiment ID·상태는? | `state/EXPERIMENT_REGISTRY_v0_1.json` + 해당 실험 README/RESULT/RUN_RECORD |
+| 옛 경로가 어디로 갔나? | `state/PATH_ALIAS_REGISTRY_v0_1.json` |
+| 모든 파일을 빠짐없이 보고 싶다 | `docs/index/FULL_PATH_INDEX_v0_1_KO.md` |
+| 모든 파일을 역할별로 보고 싶다 | `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md` |
+| 인간·AI가 공통으로 따라야 할 운영규칙은? | `state/REPOSITORY_OPERATING_MANIFEST_v1.json` |
+
+## 8. 수정 후 검사
+
+로컬 checkout이 있으면 구조변경 뒤 한 번 실행한다.
+
+`python tools/validate_repository_structure.py`
+
+AI·자동화용 JSON 출력:
+
+`python tools/validate_repository_structure.py --json`
+
+성공 기준:
+
+`repository structure: PASS`
+
+일반 내용수정은 전체 재검사를 요구하지 않는다. 구조·역할·경로·registry가 바뀐 경우에만 이 검사를 필수로 본다.
+
+## 9. 브랜치 권위
+
+- 현재 live 정본 브랜치: `main`
+- integration/feature/archive 브랜치는 main에 재결합되기 전까지 참고·작업 브랜치다.
+- 일반 독자는 브랜치가 명시되지 않으면 `main`의 상태를 현재 저장소 상태로 읽는다.
+
 ## 한 줄 규칙
 
 **읽기는 START_HERE → 의미목차 → local INDEX → current artifact, 수정은 WHERE_TO_EDIT → 최소 변경 → 필요한 registry만 갱신한다.**
