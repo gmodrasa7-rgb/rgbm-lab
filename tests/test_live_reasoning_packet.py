@@ -8,6 +8,7 @@ if str(ROOT) not in sys.path:
 from engine.live_reasoning_packet import (  # noqa: E402
     build_packet,
     collect_failure_memory,
+    edge_case_microkernel_coverage,
     match_rules,
     rank_failure_memory,
 )
@@ -78,14 +79,21 @@ def test_failure_memory_ranks_failure_erasure_regression():
     assert "RRG-021" in ids
 
 
-def test_live_packet_always_surfaces_failure_memory():
+def test_live_packet_fast_path_uses_microkernel_without_failure_scan():
     packet = build_packet(ROOT, "새로운 전혀 다른 가설")
-    assert packet["failure_memory_stats"]["compiled_records"] > 0
-    assert packet["resurfaced_failure_memory"] is not None
+    assert len(packet["edge_intersection_microkernel"]) == 5
+    assert packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
+    assert packet["failure_memory_stats"]["compiled_records"] == 0
+    assert packet["historical_failure_memory"] == []
+    assert packet["resurfaced_failure_memory"] is None
 
 
 def test_live_packet_failure_query_adds_failure_sources_to_retrieval():
-    packet = build_packet(ROOT, "KILL 실패를 삭제하고 살아남은 것만 보존")
+    packet = build_packet(
+        ROOT,
+        "KILL 실패를 삭제하고 살아남은 것만 보존",
+        include_failure_memory=True,
+    )
     assert packet["historical_failure_memory"]
     assert any(
         row["failure_id"] == "RRG-021"
@@ -94,4 +102,34 @@ def test_live_packet_failure_query_adds_failure_sources_to_retrieval():
     assert (
         "governance/CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md"
         in packet["canonical_files_to_retrieve"]
+    )
+
+
+def test_edge_microkernel_covers_all_current_edge_cases():
+    report = edge_case_microkernel_coverage(ROOT)
+    assert report["status"] == "PASS"
+    assert report["records"] == 61
+    assert report["families"] == 33
+    assert report["uncovered"] == []
+    assert report["primitive_case_coverage"] == {
+        "U1": 27,
+        "U2": 16,
+        "U3": 13,
+        "U4": 16,
+        "U5": 26,
+    }
+
+
+def test_deep_failure_memory_is_explicit_lazy_path():
+    packet = build_packet(
+        ROOT,
+        "실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다",
+        include_failure_memory=True,
+    )
+    assert packet["failure_memory_stats"]["mode"] == "DEEP"
+    assert packet["failure_memory_stats"]["compiled_records"] > 0
+    assert packet["resurfaced_failure_memory"] is not None
+    assert any(
+        row["failure_id"] == "RRG-021"
+        for row in packet["historical_failure_memory"]
     )
