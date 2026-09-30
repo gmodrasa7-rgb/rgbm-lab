@@ -1645,6 +1645,10 @@
 - `tools/validate_repository_structure.py`
 
 ## POST-SNAPSHOT ADDITIONS
+- `state/INDEX_KO.md`
+- `reviews/INDEX_KO.md`
+- `docs/index/INDEX_KO.md`
+- `audits/INDEX_KO.md`
 
 source snapshot 이후 구조화·감사·색인 작업으로 추가된 경로다. 기준 current HEAD: e0b1db508eb25985403c5faf41688f3927d15665
 
@@ -1657,4 +1661,4 @@ source snapshot 이후 구조화·감사·색인 작업으로 추가된 경로�
 - `state/DE_SPAGHETTI_QUEUE_v0_1.json`
 - `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 
-추가 경로 수: 8. 이 섹션 갱신은 기존 경로의 내용만 수정하며 새 path를 만들지 않는다.
+추가 경로 수: 12. 이 섹션 갱신은 기존 경로의 내용만 수정하며 새 path를 만들지 않는다.
