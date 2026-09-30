@@ -682,5 +682,36 @@
       "retrieval match is a challenge signal, not proof of causal equivalence"
     ],
     "validation_boundary": "Code and tests were added and read back from main; no GitHub Actions run was associated with the latest commit in this session, so runtime PASS is not claimed."
+  },
+  "edge_intersection_microkernel_2026_10_01": {
+    "status": "IMPLEMENTED_FAST_PATH__61_CASES_33_FAMILIES_MAPPED_UNCOVERED_0",
+    "purpose": "Avoid scanning historical edge/failure records on every reasoning turn while preserving a compact universal preflight.",
+    "primitives": {
+      "U1": "Proxy/representation is not causal reality.",
+      "U2": "Unknown/missing/unretrieved is not zero/false/safe/complete.",
+      "U3": "Multiplicity/name is not independent failure-domain lineage.",
+      "U4": "Local/snapshot/mean success is not dynamic/tail/system robustness.",
+      "U5": "Formal permission/aggregate gain/protection is not practical sovereignty for the weakest node."
+    },
+    "current_coverage": {
+      "records": 61,
+      "families": 33,
+      "U1": 27,
+      "U2": 16,
+      "U3": 13,
+      "U4": 16,
+      "U5": 26,
+      "uncovered": 0
+    },
+    "fast_path": "U1-U5 in-memory; no historical failure scan by default",
+    "deep_path_triggers": [
+      "any U1-U5 check fail or unclear",
+      "irreversible or high-impact action",
+      "canonical KEEP/MODIFY promotion",
+      "new unmapped edge-case family",
+      "repeated failure without explained cause"
+    ],
+    "deep_path": "historical failure compiler/ranking/resurfacing remains available and mandatory at promotion",
+    "completeness_boundary": "Current 61/33 coverage is not a proof that all future failure modes fit U1-U5."
   }
 }
