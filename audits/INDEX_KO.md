@@ -48,7 +48,7 @@
 - `STORAGE_WIDE_BILINGUAL_INVENTORY_2026-09-20_KO.md`
 - `BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_KO.md`
 - `GITHUB_STORAGE_ONLY_TRIAGE_2026-09-20_KO.md`
-- `process_integrity/`
+- `process_integrity/INDEX_KO.md`
 
 ## A5. 개별 실험 감사
 
