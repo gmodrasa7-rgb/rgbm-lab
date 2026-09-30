@@ -27,3 +27,7 @@
 
 - `UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_1_KO.md` / `_EN.md` — 현재 v0.3으로 대체된 UFER/UCP v0.1 원본문
 - `UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md` / `_EN.md` — 현재 v0.3으로 대체된 UFER/UCP v0.2 원본문
+
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md` / `_EN.md` — 현재 v0.10으로 대체된 v0.7 원본문
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_8_KO.md` / `_EN.md` — 현재 v0.10으로 대체된 v0.8 원본문
+- `FINAL_PURPOSE_AND_INVARIANTS_v0_9_KO.md` / `_EN.md` — 현재 v0.10으로 대체된 v0.9 원본문
