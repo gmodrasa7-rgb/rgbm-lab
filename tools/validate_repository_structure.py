@@ -140,6 +140,40 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
 
         check_nested_manifest_paths("sub_indexes", manifest.get("sub_indexes", {}))
 
+        declared_index_paths: set[str] = set()
+        for rel in manifest.get("local_indexes", {}).values():
+            if isinstance(rel, str):
+                declared_index_paths.add(rel)
+
+        def collect_nested_index_paths(value: object) -> None:
+            if isinstance(value, str):
+                declared_index_paths.add(value)
+            elif isinstance(value, dict):
+                for child in value.values():
+                    collect_nested_index_paths(child)
+
+        collect_nested_index_paths(manifest.get("sub_indexes", {}))
+
+        actual_index_paths = {
+            path.relative_to(root).as_posix()
+            for path in root.rglob("INDEX_KO.md")
+            if not any(part in IGNORED_RUNTIME_DIRS for part in path.relative_to(root).parts)
+        }
+        for rel in sorted(actual_index_paths - declared_index_paths):
+            issues.append(
+                StructureIssue(
+                    "UNMAPPED_LOCAL_INDEX",
+                    f"INDEX_KO.md exists but is not mapped in operating manifest: {rel}",
+                )
+            )
+        for rel in sorted(declared_index_paths - actual_index_paths):
+            issues.append(
+                StructureIssue(
+                    "STALE_MANIFEST_INDEX",
+                    f"operating manifest maps a missing INDEX_KO.md: {rel}",
+                )
+            )
+
         zones = manifest.get("zones", {})
         if not isinstance(zones, dict):
             issues.append(
