@@ -150,3 +150,46 @@ def test_promotable_review_cannot_leave_power_reversal_unclear():
 
     with pytest.raises(ReasoningRegressionGateError):
         validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_post_cutoff_promotable_review_requires_failure_memory_check():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "e" * 40)
+    review["date"] = "2026-10-01"
+    with pytest.raises(ReasoningRegressionGateError, match="failure_memory_checked"):
+        validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_post_cutoff_promotable_review_accepts_failure_memory_transfer():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "f" * 40)
+    review["date"] = "2026-10-01"
+    review["failure_memory_checked"] = True
+    review["matched_failure_refs"] = [
+        "RRG-021",
+        "experiments/007_explicit_exit_consent_game/KNOWN_FAILURES.md#KF-004",
+    ]
+    review["failure_transfer_notes"] = (
+        "Past failure erasure and equilibrium-selection failures were checked; "
+        "the present claim preserves lineage and does not infer uniqueness from one selector."
+    )
+    validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def test_post_cutoff_no_match_requires_explicit_reason():
+    kernel = _kernel()
+    mapping = invariant_label_map(kernel)
+    review = _valid_review("theory/example.md", "1" * 40)
+    review["date"] = "2026-10-01"
+    review["failure_memory_checked"] = True
+    review["matched_failure_refs"] = []
+    review["failure_transfer_notes"] = "No structurally transferable failure was found."
+    with pytest.raises(ReasoningRegressionGateError, match="no matched failures"):
+        validate_review(review, kernel=kernel, label_map=mapping)
+
+    review["failure_memory_no_match_reason"] = (
+        "The query concerns a new measurement interface outside prior indexed failure families."
+    )
+    validate_review(review, kernel=kernel, label_map=mapping)
