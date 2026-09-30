@@ -142,7 +142,7 @@
 - [edge_cases/](../../edge_cases/)
 
 ### T6.3 외부근거·문헌
-- [references/](../../references/)
+- [references/INDEX_KO.md](../../references/INDEX_KO.md)
 - [docs/literature/INDEX_KO.md](../literature/INDEX_KO.md)
 
 ### T6.4 검토·감사
@@ -192,17 +192,17 @@
 - [runtime/](../../runtime/)
 
 ### T8.3 테스트
-- [tests/](../../tests/)
+- [tests/INDEX_KO.md](../../tests/INDEX_KO.md)
 
 ### T8.4 도구·어댑터
-- [tools/](../../tools/)
+- [tools/INDEX_KO.md](../../tools/INDEX_KO.md)
 - [adapters/](../../adapters/)
 
 ### T8.5 저장소 자동화
 - [.github/workflows/](../../.github/workflows/)
 
 ### T8.6 공개 재현물
-- [public/](../../public/)
+- [public/INDEX_KO.md](../../public/INDEX_KO.md)
 
 코드 존재와 실제 실행 성공을 구분한다. CI·pytest·외부재현은 각각 별도 증거다.
 
