@@ -103,7 +103,7 @@ S06에서 Final Purpose v0.1–v0.6의 오래된 pointer가 v0.7을 가리키던
 
 T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증거·새 가정이 있을 때 분기 생애주기 규칙으로 재승격한다.
 
-- `HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md` — HAC/ETS 구용어 provenance; EOA/ECS/ECTS v0.2가 cause-neutral 후속
+- `HALLUCINATION_AVERSION_CLOSURE_EPISTEMIC_TYPE_SEPARATION_v0_1_KO.md` — HAC/ETS 구용어 compatibility pointer; 원본문은 `archive/superseded/`, EOA/ECS/FCS/ECTS v0.2가 cause-neutral 후속
 
 ## 물리 archive
 
