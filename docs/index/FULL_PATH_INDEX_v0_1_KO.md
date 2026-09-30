@@ -1,14 +1,16 @@
-# Project Intersection 전체 경로 색인 v0.1 — 현재 브랜치 전수 재생성본
+# Project Intersection 전체 경로 색인 v0.1 — main 경로 집합 파생 색인
 ### 2026-09-30
 
-상태: **CLOSED-WORLD CURRENT-BRANCH PATH INDEX / STRUCTURAL INDEX**
+상태: **CLOSED-WORLD PATH-SET CACHE / DERIVED NAVIGATION INDEX**
 
-- branch: `integration/universal-repository-navigation-20260930`
-- source HEAD: `c2466debd3443b6980e3e91b5a03ab8163f92f00`
+- canonical branch: `main`
+- verified base HEAD: `416bf1041f015786a7604ce32a1e69221aa7abbc`
 - blobs: **1419**
 - directories: **95**
 - recursive tree truncated: **false**
-- 현재 HEAD의 모든 blob path를 정확히 1회 나열한다.
+- 검증 시점의 `main` blob path를 정확히 1회 나열한다.
+- 이 문서는 사람이 읽는 파생 색인이다. live 존재 판정의 권위는 **현재 main recursive Git tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json` path-set equality**다.
+- 파일 추가·삭제·이동이 없고 본문만 수정된 커밋은 이 경로 집합의 완전성을 바꾸지 않는다.
 
 ## 0. 상위 영역
 
