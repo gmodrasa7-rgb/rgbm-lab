@@ -649,5 +649,38 @@
       ],
       "status": "CORRECTED_IN_CANONICAL_WORKFLOW__FUTURE_LIVE_REGRESSION_STILL_TESTABLE"
     }
+  },
+  "failure_memory_hardcoding_2026_10_01": {
+    "status": "IMPLEMENTED_IN_CODE__RUNTIME_CI_NOT_EXECUTED_IN_CURRENT_SESSION",
+    "problem": "Existing KILL!=deletion policy could still be skipped by live retrieval/application; model memory was insufficient.",
+    "compiler": "engine/live_reasoning_packet.py",
+    "promotion_gate": "engine/reasoning_regression_gate.py",
+    "challenge_case": "RRG-021 failure-lineage-erasure",
+    "source_surfaces": [
+      "KNOWN_FAILURES markdown",
+      "governance/process incidents",
+      "failure/counterexample checkpoints",
+      "correction/attack logs",
+      "RRG challenge corpus",
+      "canonical correction/regression policies"
+    ],
+    "retrieval_layers": [
+      "lexical plus structural-tag ranking",
+      "forced canonical regression cases from matched reasoning family",
+      "deterministic resurfacing when direct match is absent"
+    ],
+    "post_2026_10_01_promotion_requirements": [
+      "failure_memory_checked=true",
+      "matched_failure_refs list",
+      "failure_transfer_notes non-empty",
+      "failure_memory_no_match_reason when refs empty"
+    ],
+    "invariants": [
+      "KILL is status transition, not failure-lineage deletion",
+      "past failure must be reusable as regression data",
+      "absence of a match is not evidence that no relevant prior failure exists",
+      "retrieval match is a challenge signal, not proof of causal equivalence"
+    ],
+    "validation_boundary": "Code and tests were added and read back from main; no GitHub Actions run was associated with the latest commit in this session, so runtime PASS is not claimed."
   }
 }
