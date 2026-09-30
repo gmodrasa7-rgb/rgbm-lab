@@ -16,7 +16,8 @@ from pathlib import Path
 import platform
 import time
 
-from model import Params, TIE_RULES, classify_outcome, solve_sequential
+from model import (ACTIONS, Params, State, TIE_RULES, classify_outcome,
+                   solve_sequential, stage_and_transition)
 from timing_probe import (
     ATTACK_REWARDS, ENFORCEMENT_PENALTIES, LEADERS,
     PROTECTION_REDUCTIONS, TARGET_EXIT_LEVELS, target_state,
@@ -61,6 +62,142 @@ def build_cases():
                       "leader": leader, "params": asdict(Params(exit_cost=0.0)),
                       "state": asdict(target_state(leader, 2, 1.0))})
     return cases
+
+
+def one_period_equilibrium_outcomes(state, params, leader):
+    """1기간 게임에서 후수의 모든 조건부 최적반응 전략을 열거한다.
+
+    고정 tie-rule 몇 개가 아니라, 각 선행행동 뒤 가능한 모든 정확 최적반응을
+    곱집합으로 구성한 뒤 선행자의 모든 최적 선택을 모은다.
+    horizon=1에서만 exact equilibrium-selection set으로 사용한다.
+    """
+    if params.horizon != 1:
+        raise ValueError("exact one-period tie-set requires horizon=1")
+    if leader not in LEADERS:
+        raise ValueError("leader must be A or B")
+    own = 0 if leader == "A" else 1
+    replies = []
+    for leader_action in ACTIONS:
+        candidates = []
+        for follower_action in ACTIONS:
+            action_a, action_b = (
+                (leader_action, follower_action)
+                if leader == "A"
+                else (follower_action, leader_action)
+            )
+            ua, ub, _ = stage_and_transition(
+                state, action_a, action_b, params
+            )
+            candidates.append((ua, ub, (action_a.value, action_b.value)))
+        follower_best = max(row[1 - own] for row in candidates)
+        replies.append([
+            row for row in candidates if row[1 - own] == follower_best
+        ])
+
+    outcomes = set()
+    for follower_strategy in product(*replies):
+        leader_best = max(row[own] for row in follower_strategy)
+        outcomes.update(
+            row for row in follower_strategy if row[own] == leader_best
+        )
+    return outcomes
+
+
+def exact_one_period_set_summary():
+    """현재 72조건 + zero-exit-cost 양성대조군의 exact h=1 tie-set."""
+    rows = []
+    for case in build_cases():
+        params_dict = dict(case["params"])
+        params_dict["horizon"] = 1
+        params = Params(**params_dict)
+        state = State(**case["state"])
+        outcomes = sorted(one_period_equilibrium_outcomes(
+            state, params, case["leader"]
+        ))
+        classes = sorted({
+            classify_outcome(
+                state, (row[0], row[1]), row[2], params
+            )
+            for row in outcomes
+        })
+        rows.append({
+            "case_id": case["case_id"],
+            "cohort": case["cohort"],
+            "leader": case["leader"],
+            "equilibrium_outcomes": [
+                {
+                    "values": [row[0], row[1]],
+                    "history": list(row[2]),
+                    "classification": classify_outcome(
+                        state, (row[0], row[1]), row[2], params
+                    ),
+                }
+                for row in outcomes
+            ],
+            "outcome_count": len(outcomes),
+            "classifications": classes,
+        })
+
+    summaries = []
+    for cohort in ("original_grid", "exploratory_zero_exit_cost"):
+        group = [row for row in rows if row["cohort"] == cohort]
+        robust = Counter(
+            row["classifications"][0]
+            for row in group
+            if len(row["classifications"]) == 1
+        )
+        summaries.append({
+            "cohort": cohort,
+            "base_cases": len(group),
+            "equilibrium_outcomes": sum(
+                row["outcome_count"] for row in group
+            ),
+            "multi_equilibrium_cases": sum(
+                row["outcome_count"] > 1 for row in group
+            ),
+            "classification_sensitive_cases": sum(
+                len(row["classifications"]) > 1 for row in group
+            ),
+            "robust_single_classification": dict(robust),
+            "by_leader": {
+                leader: {
+                    "base_cases": sum(
+                        row["leader"] == leader for row in group
+                    ),
+                    "multi_equilibrium_cases": sum(
+                        row["leader"] == leader
+                        and row["outcome_count"] > 1
+                        for row in group
+                    ),
+                    "classification_sensitive_cases": sum(
+                        row["leader"] == leader
+                        and len(row["classifications"]) > 1
+                        for row in group
+                    ),
+                }
+                for leader in LEADERS
+            },
+        })
+
+    witnesses = [
+        row for row in rows
+        if row["outcome_count"] > 1
+        or len(row["classifications"]) > 1
+    ]
+    return {
+        "schema": "e007-exact-one-period-tie-set-v1",
+        "status": "EXECUTABLE_DETERMINISTIC",
+        "summary": summaries,
+        "witnesses": witnesses,
+        "scope": {
+            "horizon": 1,
+            "timing": "existing exit-before-attack baseline only",
+            "full_exact_tie_set_for_horizon": True,
+            "extends_to_horizon_3": False,
+            "simultaneous_move_equilibrium": False,
+            "empirical_evidence": False,
+        },
+    }
 
 
 def run_case(case, tolerance):
@@ -187,7 +324,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--work-dir", type=Path, default=ROOT / "runtime/runs/e007_tie_probe")
     parser.add_argument("--max-new-cases", type=int, help="이번 호출에서 새로 계산할 사례 묶음 상한")
+    parser.add_argument(
+        "--exact-one-period-set", action="store_true",
+        help="horizon=1에서 모든 exact tie equilibrium-selection outcome을 열거",
+    )
     args = parser.parse_args()
+    if args.exact_one_period_set:
+        print(json.dumps(exact_one_period_set_summary(), ensure_ascii=False, indent=2))
+        return 0
     report = run(args.work_dir, args.max_new_cases)
     print(json.dumps({k: report[k] for k in (
         "status", "completed_case_groups", "expected_case_groups", "computed_this_run",
