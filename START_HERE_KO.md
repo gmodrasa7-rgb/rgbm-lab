@@ -32,18 +32,18 @@
 ## 2. 처음 읽을 때
 
 사람:
-1. `README_KO.md` — 연구가 무엇인지
-2. `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md` — 전체 의미 구조
+1. [README_KO.md](README_KO.md) — 연구가 무엇인지
+2. [전체 의미 목차](docs/index/MASTER_REPOSITORY_TOC_v1_KO.md)
 3. 관심 영역의 `INDEX_KO.md`
 4. 실제 정본 파일
 5. 필요할 때만 review/audit/archive
 
 AI·자동화:
-1. `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
-2. `state/REPOSITORY_CLASSIFICATION_v0_3.json`
+1. [기계 운영지도](state/REPOSITORY_OPERATING_MANIFEST_v1.json)
+2. [전체 역할분류](state/REPOSITORY_CLASSIFICATION_v0_3.json)
 3. 관련 영역의 `INDEX_KO.md`
 4. 실제 정본 파일
-5. 구조변경이면 `docs/index/WHERE_TO_EDIT_KO.md`의 후처리 규칙 적용
+5. 구조변경이면 [수정 라우팅 가이드](docs/index/WHERE_TO_EDIT_KO.md)의 후처리 규칙 적용
 
 전체 파일 존재 여부를 확인해야 할 때만:
 - `docs/index/FULL_PATH_INDEX_v0_1_KO.md`
@@ -65,7 +65,7 @@ AI·자동화:
 ## 4. 수정하려면
 
 가장 먼저:
-- `docs/index/WHERE_TO_EDIT_KO.md`
+- [어디를 수정할 것인가](docs/index/WHERE_TO_EDIT_KO.md)
 
 핵심 규칙:
 - **기존 본문 내용만 고침** → 해당 정본 파일 수정 + read-back. 전체 색인 재생성 불필요.
