@@ -1,30 +1,8 @@
-# E026 Synthetic Mechanism Boundary
+# SYNTHETIC_BOUNDARY — compatibility pointer
 
-The executable benchmark `e026_independence_sweep.py` tests only a narrow part
-of E026:
+이 무접미사 경로는 기존 링크 호환을 위해 유지한다.
 
-- systematic lineage bias;
-- correlated error;
-- regime shift;
-- independent static pooling;
-- failure persistence and false correction.
+- 한국어 정본: `SYNTHETIC_BOUNDARY_KO.md`
+- 영어 reference: `SYNTHETIC_BOUNDARY_EN.md`
 
-It deliberately does **not** grant a bonus to live debate or Cross-Reasoning.
-The current structured-toy arm is numerically identical to the independent static
-pool arm. Therefore this toy cannot support an "interaction itself is generative"
-claim.
-
-What it can test:
-- whether nominally many same-lineage samples remain vulnerable to common-mode bias;
-- whether independent lineage sampling can reduce that failure under some shifts;
-- whether independence also creates false corrections and therefore has a cost.
-
-Still requiring real/model-based evaluation:
-- free-form debate vs structured disagreement;
-- live interaction vs matched static pooling;
-- source-lineage reversal;
-- evaluator independence;
-- hidden-assumption and counterexample quality;
-- whether one controller can internally simulate the same independent search.
-
-A positive synthetic result supports only mechanism plausibility, not C005/C010 in real systems.
+과거 전체 본문은 Git history와 영어 reference 파일에 보존된다.
