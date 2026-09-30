@@ -28,16 +28,18 @@
 경로:
 - `total_icm_capacity/`
 
-현재 우선 버전:
-- `total_icm_capacity/TOTAL_ICM_CAPACITY_v0_2_KO.md` / `_EN.md`
-- `total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_2_KO.md` / `_EN.md`
-- `total_icm_capacity/EXPERIMENT_ROADMAP_v0_2_KO.md` / `_EN.md`
+현재 진입점은 하위 색인 `total_icm_capacity/INDEX_KO.md`가 결정한다.
 
-현재 v0.1만 존재하는 별도 연구:
-- `total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_1_KO.md` / `_EN.md`
-- `total_icm_capacity/UNIVERSAL_HUMAN_TRANSITION_COST_DIVIDEND_v0_1_KO.md` / `_EN.md`
+현재 우선:
+- `total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_3_KO.md` — 현재 연구가설
+- `total_icm_capacity/EXPERIMENT_ROADMAP_v0_4_KO.md` — 현재 통합 실험 프로그램
 
-구 v0.1 본문 중 v0.2에 대체된 family는 `total_icm_capacity/archive/`에 보존하고 옛 경로는 포인터로 유지한다.
+보조·역사:
+- `TOTAL_ICM_CAPACITY_v0_2_KO.md` — aggregate capacity 프로그램의 기존 정본/보조축
+- `EXPERIMENT_ROADMAP_v0_3_KO.md`, `RESOURCE_POSITIVE_TRANSITION_EXPERIMENTS_v0_2_KO.md` — v0.4에 통합된 provenance
+- 더 오래된 v0.1/v0.2 family는 archive/pointer 규칙을 따른다.
+
+상위 INDEX는 버전번호를 독립적으로 고정하지 않고 하위 INDEX의 current 판정을 우선한다.
 
 ## R-C — 비공개 장기연구
 
