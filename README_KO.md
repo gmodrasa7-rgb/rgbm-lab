@@ -130,22 +130,43 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 
 ## 자료실 읽기 순서
 
-전체 파일을 같은 무게로 읽지 않는다. 먼저 **완전성 색인**으로 무엇이 실제 존재하는지 확인한 뒤 의미 목차로 들어간다.
+### 일반 인간·AI 읽기
 
-1. `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md` — L0 최우선 판정축
-2. `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md` — 현재 전체 경로의 역할별 사람/AI 색인
-3. `docs/index/FULL_PATH_INDEX_v0_1_KO.md` — 누락 없는 전체 물리경로 색인
-4. `state/REPOSITORY_CLASSIFICATION_v0_3.json` — 전체 경로 기계판독 역할 레지스트리
-5. `state/ARTIFACT_INVENTORY_v0_4.json` — closed-world source snapshot
-6. `docs/index/DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md` — 현재 저장소 정리 순서
-7. `MASTER_RESEARCH_TOC_v0_2_KO.md` — 개념·GAP·5분할 coverage 진입점
-8. `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md` — 최종 목적·불변조건
-9. `RESEARCH_MAP_KO.md` — R0~R5 연구 지도
-10. `MASTER_RESEARCH_TOC_v0_1_KO.md` — 세부 개념 역사/참조판
+전체 파일을 먼저 전수열람하지 않는다.
 
-이전 `REPOSITORY_RECLASSIFICATION_v0_2_KO.md`, `REPOSITORY_CLASSIFICATION_v0_2.json`, `REPOSITORY_NAVIGATION_v0_1.json`은 provenance/reference로 유지한다.
+1. `START_HERE_KO.md` — 저장소 구조·권위·수정규칙
+2. `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md` — 전체 의미지도
+3. 관심 영역의 `INDEX_KO.md`
+4. 실제 current artifact
+5. 필요할 때 관련 experiment/review/audit/archive
 
-완전성 확인 → 현재 정본/운영정의 → 반증/실험 → 거버넌스/실행 → 검수/감사 → 역사자료 순으로 읽는다.
+현재 theory·experiment·경로 판정이 필요하면 해당 machine registry를 함께 본다.
+
+- theory version → `state/THEORY_VERSION_REGISTRY_v0_1.json`
+- experiment identity/status → `state/EXPERIMENT_REGISTRY_v0_1.json`
+- path role → `state/REPOSITORY_CLASSIFICATION_v0_3.json`
+- legacy path → `state/PATH_ALIAS_REGISTRY_v0_1.json`
+
+### 전수 구조감사·누락검사 때만
+
+다음 대형 색인을 사용한다.
+
+- `docs/index/FULL_PATH_INDEX_v0_1_KO.md` — 전체 물리경로
+- `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md` — 역할별 전수색인
+- `state/REPOSITORY_CLASSIFICATION_v0_3.json` — 기계판독 역할 레지스트리
+
+`state/ARTIFACT_INVENTORY_v0_4.json`은 과거 source commit의 closed-world snapshot이며 현재 live path authority가 아니다.
+
+### 수정할 때
+
+- 수정 위치: `docs/index/WHERE_TO_EDIT_KO.md`
+- AI 운영지도: `state/REPOSITORY_OPERATING_MANIFEST_v1.json`
+- 구조변경 검증: `python tools/validate_repository_structure.py`
+
+기본 흐름:
+
+`START_HERE → 의미목차 → local INDEX → current artifact → 최소 수정 → read-back → 필요한 registry만 갱신`
+
 
 ## 연구 원칙
 
