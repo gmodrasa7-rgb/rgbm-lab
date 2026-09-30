@@ -14,7 +14,7 @@
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1400,
     "tree_truncated": false,
-    "current_head_after_incremental": "573a467d98fef68cb0efaa99bcb87f53218ae74a",
+    "current_head_after_incremental": "77b1746d329259e4de86e3f75c8ddacaba918dad",
     "current_head_blobs": 1400,
     "incremental_added_after_initial_v0_3": 2
   },
@@ -1770,8 +1770,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "52081a591a39156d9bc9e63f433424198a81c66f",
-      "size": 93439,
+      "sha": "67b2927f6491b8542cffda08db3cf50ac1b5e962",
+      "size": 93622,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -1890,8 +1890,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": null,
-      "size": null,
+      "sha": "e275bc5f43fb6d64c32c7cc7f84de1e9b4b6764a",
+      "size": 93647,
       "snapshot_relation": "companion_registration_after_source_commit",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -2300,8 +2300,8 @@
     },
     {
       "path": "docs/methods/DOMAIN_BOUNDARY.md",
-      "sha": "15f4969ba9ab3f398d39758c6efdf5e0aca51b79",
-      "size": 2128,
+      "sha": "d4ce61fb713db863feb3812aaa2762b77a375dae",
+      "size": 393,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "METHOD",
@@ -2400,8 +2400,8 @@
     },
     {
       "path": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18.md",
-      "sha": "3bc5a916dfb09b432b66d807de36e3ae02b31488",
-      "size": 974,
+      "sha": "deb7326ecdacf8542084fa82d19ebf5118e6b9ff",
+      "size": 430,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "METHOD",
@@ -11200,8 +11200,8 @@
     },
     {
       "path": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
-      "sha": null,
-      "size": null,
+      "sha": "06bdf3d2d385ea1a9279fa565f6b9b48dcd22802",
+      "size": 555935,
       "snapshot_relation": "self_registration_after_source_commit",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
