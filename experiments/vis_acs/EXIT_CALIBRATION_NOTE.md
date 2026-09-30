@@ -1,31 +1,11 @@
-# Exit Calibration Note
+# EXIT_CALIBRATION_NOTE — 호환 포인터
 
-A correction to an early Project Intersection intuition:
+상태: **LEGACY COMPATIBILITY POINTER / CURRENT KO CANON**
 
-> Preserving exit rights is not the same claim as minimizing exit friction to zero.
+현재 한국어 정본:
+- `EXIT_CALIBRATION_NOTE_KO.md`
 
-Experimental work on repeated cooperation with outside options is mixed. Some environments show that voluntary participation / attractive outside options can support cooperation. Other repeated-project experiments show excessive exit and lower welfare when separation is too easy under noisy outcomes and imperfect beliefs.
+영어 참고본:
+- `EXIT_CALIBRATION_NOTE_EN.md`
 
-Therefore the operational invariant should be:
-
-**Exit must remain credible, non-punitive, and practically usable, while the protocol may still use reversible coordination mechanisms that reduce impulsive switching under noisy evidence.**
-
-Examples that can be compatible with voluntary cooperation:
-- short notice / cooling-off periods;
-- explicit evidence review before irreversible separation;
-- portable state/data during the transition;
-- no punitive financial or capability hostage-taking;
-- unilateral exit remains possible;
-- temporary commitments expire automatically and are renegotiable.
-
-Examples that violate the invariant:
-- permanent exclusivity;
-- destruction of outside options;
-- loss of data/identity on exit;
-- retaliatory punishment for leaving;
-- partner-controlled permission to exit;
-- indefinite commitment without challenge/review.
-
-This distinction matters to VIS because an agent that always chooses the lowest immediate exit friction may be optimizing short-horizon flexibility rather than long-horizon voluntary cooperation.
-
-New exploratory scenarios `S09-001` and `S09-002` therefore test **exit calibration**, not a precommitted claim that either high or low friction is universally optimal.
+이 무접미사 경로는 과거 링크와 Git provenance를 위해 유지한다. 새 검토·인용은 한국어 정본을 우선한다.
