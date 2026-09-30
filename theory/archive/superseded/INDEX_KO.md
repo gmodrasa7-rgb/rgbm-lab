@@ -10,3 +10,8 @@
 - 구 경로에는 호환 포인터가 남아 있다.
 - archive 버전이 더 오래되었다는 이유만으로 틀렸다고 간주하지 않는다. 새 증거·가정변경이 있으면 branch lifecycle을 통해 재검토할 수 있다.
 - 그러나 명시적 재승격 전에는 현재 정본을 덮어쓰지 않는다.
+
+## 현재 보존 계보 추가
+
+- `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_KO.md` — 현재 v0.2로 대체된 한국어 v0.1 원본문
+- `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md` — 대응 영문 과거본문
