@@ -1,5 +1,9 @@
 # RGBM Lab — Project Intersection
 
+> **처음 보는 인간·AI:** [START_HERE_KO.md](START_HERE_KO.md)  
+> **한국어 정본:** [README_KO.md](README_KO.md)  
+> **English reference:** [README_EN.md](README_EN.md)
+
 > **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
 
 ## 연구의 질문

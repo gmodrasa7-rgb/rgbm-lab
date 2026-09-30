@@ -1,5 +1,20 @@
 # 저장소 아키텍처 — 한글 원본1
 
+## 보편 읽기·수정 구조
+
+저장소 내부 작업의 공통 진입점은 다음 네 층으로 고정한다.
+
+1. `START_HERE_KO.md` — 인간·AI 공통 시작점
+2. `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md` — 의미 구조
+3. `docs/index/WHERE_TO_EDIT_KO.md` — 변경 라우팅
+4. `state/REPOSITORY_OPERATING_MANIFEST_v1.json` — 기계판독 운영지도
+
+각 주요 도메인은 `INDEX_KO.md`를 local entrypoint로 가진다.
+
+`START_HERE → local INDEX → current artifact`
+
+내용만 수정할 때는 전체 저장소를 재스캔하지 않는다. 새 경로·이동·archive·role 변경이 있을 때만 classification과 전체 경로/역할 색인을 갱신한다.
+
 정본 도메인은 물리적으로 분리한다.
 
 - **Project Intersection / RGBM 본연구** — 이 저장소, `gmodrasa7-rgb/rgbm-lab`

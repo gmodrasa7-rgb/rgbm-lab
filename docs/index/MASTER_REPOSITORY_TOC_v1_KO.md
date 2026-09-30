@@ -1,0 +1,65 @@
+# Project Intersection 저장소 통합 의미목차 v1 — 한국어 정본
+
+상태: **ACTIVE MASTER SEMANTIC TOC**
+
+이 문서는 저장소를 파일명 순서가 아니라 **연구 의미와 작업 흐름**으로 읽기 위한 최상위 목차다.
+
+## T0. 처음 시작
+- [START_HERE_KO.md](../../START_HERE_KO.md)
+- [README_KO.md](../../README_KO.md)
+- [RESEARCH_QUESTIONS_v0_1_KO.md](../../RESEARCH_QUESTIONS_v0_1_KO.md)
+- [RESEARCH_MAP_KO.md](../../RESEARCH_MAP_KO.md)
+
+## T1. 최우선 목적·ICM
+- [TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md](../../TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md)
+- [theory/INDEX_KO.md](../../theory/INDEX_KO.md)
+- [theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md](../../theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md)
+- [theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md](../../theory/ICM_OPERATIONAL_DEFINITION_v0_1_KO.md)
+
+## T2. 이론·기제
+- [theory/INDEX_KO.md](../../theory/INDEX_KO.md)
+
+읽기: current entrypoint → 관련 반례/실험 → review/audit.
+
+## T3. 연구 프로그램·사례
+- [research/INDEX_KO.md](../../research/INDEX_KO.md)
+
+## T4. 실험·반례·증거
+- [experiments/INDEX_KO.md](../../experiments/INDEX_KO.md)
+- [edge_cases/INDEX_KO.md](../../edge_cases/INDEX_KO.md)
+- [reviews/INDEX_KO.md](../../reviews/INDEX_KO.md)
+- [audits/INDEX_KO.md](../../audits/INDEX_KO.md)
+
+## T5. 거버넌스·운영
+- [governance/INDEX_KO.md](../../governance/INDEX_KO.md)
+- [docs/index/WHERE_TO_EDIT_KO.md](WHERE_TO_EDIT_KO.md)
+
+## T6. 코드·실행·재현
+- [engine/INDEX_KO.md](../../engine/INDEX_KO.md)
+- [runtime/INDEX_KO.md](../../runtime/INDEX_KO.md)
+- [tests/INDEX_KO.md](../../tests/INDEX_KO.md)
+- [tools/INDEX_KO.md](../../tools/INDEX_KO.md)
+- [adapters/INDEX_KO.md](../../adapters/INDEX_KO.md)
+
+## T7. 기계상태
+- [state/INDEX_KO.md](../../state/INDEX_KO.md)
+- [state/REPOSITORY_OPERATING_MANIFEST_v1.json](../../state/REPOSITORY_OPERATING_MANIFEST_v1.json)
+- [state/REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
+- [state/EXPERIMENT_REGISTRY_v0_1.json](../../state/EXPERIMENT_REGISTRY_v0_1.json)
+- [state/THEORY_VERSION_REGISTRY_v0_1.json](../../state/THEORY_VERSION_REGISTRY_v0_1.json)
+
+## T8. 방법·문헌·외부자료·공개물
+- [docs/INDEX_KO.md](../INDEX_KO.md)
+- [references/INDEX_KO.md](../../references/INDEX_KO.md)
+- [public/INDEX_KO.md](../../public/INDEX_KO.md)
+
+## T9. 전체 저장소 확인
+- [FULL_PATH_INDEX_v0_1_KO.md](FULL_PATH_INDEX_v0_1_KO.md) — 물리 경로 전수
+- [REPOSITORY_ROLE_INDEX_v0_3_KO.md](REPOSITORY_ROLE_INDEX_v0_3_KO.md) — 역할별 전수
+- [state/REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json) — 기계 역할 레지스트리
+
+## 기본 구조
+
+`목적/ICM → 이론 → 연구 → 실험/반례 → review/audit → governance → engine/runtime → state → history/archive`
+
+새 파일은 이 흐름과 해당 local INDEX에서 발견 가능해야 한다.

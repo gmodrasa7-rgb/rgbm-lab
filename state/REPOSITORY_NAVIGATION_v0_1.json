@@ -3,12 +3,15 @@
   "effective_date": "2026-09-29",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "canonical_language": {
-    "primary": "ko",
-    "secondary": "en"
+    "current": "ko",
+    "english": "on_demand_reference_only"
   },
   "entrypoints": {
     "ko": [
+      "START_HERE_KO.md",
       "README_KO.md",
+      "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+      "docs/index/WHERE_TO_EDIT_KO.md",
       "RESEARCH_QUESTIONS_v0_1_KO.md",
       "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
       "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
@@ -225,6 +228,42 @@
       "measurement_vector_ko": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_KO.md",
       "measurement_vector_en": "research/atomic/ATOMIC_MECHANISM_VECTOR_v0_1_EN.md",
       "interpretation": "one_serial_falsification_lineage_with_23_refinements_not_23_independent_replications"
+    },
+    "research": {
+      "ko": "research/INDEX_KO.md"
+    },
+    "edge_cases": {
+      "ko": "edge_cases/INDEX_KO.md"
+    },
+    "reviews": {
+      "ko": "reviews/INDEX_KO.md"
+    },
+    "audits": {
+      "ko": "audits/INDEX_KO.md"
+    },
+    "engine": {
+      "ko": "engine/INDEX_KO.md"
+    },
+    "runtime": {
+      "ko": "runtime/INDEX_KO.md"
+    },
+    "tests": {
+      "ko": "tests/INDEX_KO.md"
+    },
+    "tools": {
+      "ko": "tools/INDEX_KO.md"
+    },
+    "state": {
+      "ko": "state/INDEX_KO.md"
+    },
+    "references": {
+      "ko": "references/INDEX_KO.md"
+    },
+    "public": {
+      "ko": "public/INDEX_KO.md"
+    },
+    "adapters": {
+      "ko": "adapters/INDEX_KO.md"
     }
   },
   "path_alias_registry": "state/PATH_ALIAS_REGISTRY_v0_1.json",
@@ -272,5 +311,25 @@
   "preamble_question_map": {
     "ko": "RESEARCH_QUESTIONS_v0_1_KO.md",
     "en": "RESEARCH_QUESTIONS_v0_1_EN.md"
-  }
+  },
+  "status": "ACTIVE_WITH_UNIVERSAL_READ_EDIT_LAYER",
+  "primary_entrypoint": "START_HERE_KO.md",
+  "semantic_map": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+  "edit_router": "docs/index/WHERE_TO_EDIT_KO.md",
+  "operating_manifest": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+  "classification_registry": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+  "path_index": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+  "role_index": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+  "read_flow": [
+    "START_HERE_KO.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "<target>/INDEX_KO.md",
+    "<current-artifact>"
+  ],
+  "edit_flow": [
+    "docs/index/WHERE_TO_EDIT_KO.md",
+    "<current-artifact>",
+    "<minimal-required-registry/index>",
+    "read-back"
+  ]
 }

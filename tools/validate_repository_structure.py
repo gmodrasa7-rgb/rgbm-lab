@@ -8,6 +8,14 @@ from typing import Iterable
 
 
 REQUIRED_NAVIGATION_FILES = (
+    "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+    "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+    "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    "docs/index/WHERE_TO_EDIT_KO.md",
+    "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+    "AGENTS.md",
+    "START_HERE_KO.md",
     "README_KO.md",
     "README_EN.md",
     "README.md",
@@ -30,6 +38,22 @@ REQUIRED_NAVIGATION_FILES = (
     "state/THEORY_VERSION_REGISTRY_v0_1.json",
     "state/PATH_ALIAS_REGISTRY_v0_1.json",
 )
+
+REQUIRED_LOCAL_INDEXES = (
+    "theory/INDEX_KO.md", "research/INDEX_KO.md", "experiments/INDEX_KO.md",
+    "edge_cases/INDEX_KO.md", "reviews/INDEX_KO.md", "audits/INDEX_KO.md",
+    "governance/INDEX_KO.md", "engine/INDEX_KO.md", "runtime/INDEX_KO.md",
+    "tests/INDEX_KO.md", "tools/INDEX_KO.md", "state/INDEX_KO.md",
+    "docs/INDEX_KO.md", "references/INDEX_KO.md", "public/INDEX_KO.md",
+    "adapters/INDEX_KO.md",
+)
+
+IGNORED_RUNTIME_DIRS = {
+    ".git", ".pytest_cache", "__pycache__", ".mypy_cache", ".ruff_cache",
+    ".venv", "venv", "node_modules", "dist", "build", "htmlcov",
+}
+IGNORED_RUNTIME_FILES = {".DS_Store", ".coverage", "coverage.xml"}
+
 
 NUMBERED_EXPERIMENT_RE = re.compile(r"^(\d{3})_(.+)$")
 
@@ -73,6 +97,130 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                     f"required navigation file missing: {rel}",
                 )
             )
+
+    for rel in REQUIRED_LOCAL_INDEXES:
+        if not (root / rel).is_file():
+            issues.append(
+                StructureIssue(
+                    "MISSING_LOCAL_INDEX",
+                    f"required local index missing: {rel}",
+                )
+            )
+
+    manifest_path = root / "state" / "REPOSITORY_OPERATING_MANIFEST_v1.json"
+    if manifest_path.is_file():
+        manifest = _load_json(manifest_path)
+
+        def check_manifest_path(label: str, rel: object) -> None:
+            if not isinstance(rel, str) or not rel or "<" in rel:
+                return
+            if not rel.endswith((".md", ".json", ".py", ".yaml", ".yml")):
+                return
+            if not (root / rel).is_file():
+                issues.append(
+                    StructureIssue(
+                        "BROKEN_OPERATING_MANIFEST_PATH",
+                        f"{label} points to missing path: {rel}",
+                    )
+                )
+
+        for label, rel in manifest.get("primary_entrypoints", {}).items():
+            check_manifest_path(f"primary_entrypoints.{label}", rel)
+        for label, rel in manifest.get("special_registries", {}).items():
+            check_manifest_path(f"special_registries.{label}", rel)
+        for label, rel in manifest.get("local_indexes", {}).items():
+            check_manifest_path(f"local_indexes.{label}", rel)
+
+    classification_path = root / "state" / "REPOSITORY_CLASSIFICATION_v0_3.json"
+    universal_core = (
+        "START_HERE_KO.md",
+        "AGENTS.md",
+        "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+        "docs/index/WHERE_TO_EDIT_KO.md",
+        "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    )
+    if classification_path.is_file():
+        classification = _load_json(classification_path)
+        classification_entries = [
+            entry for entry in classification.get("entries", [])
+            if isinstance(entry, dict) and isinstance(entry.get("path"), str)
+        ]
+        registered_list = [entry["path"] for entry in classification_entries]
+        registered_paths = set(registered_list)
+
+        for rel in universal_core:
+            if rel not in registered_paths:
+                issues.append(
+                    StructureIssue(
+                        "UNREGISTERED_UNIVERSAL_CORE",
+                        f"universal navigation path missing from classification: {rel}",
+                    )
+                )
+
+        if len(registered_list) != len(registered_paths):
+            issues.append(
+                StructureIssue(
+                    "DUPLICATE_CLASSIFICATION_PATH",
+                    "repository classification contains duplicate path entries",
+                )
+            )
+
+        actual_paths: set[str] = set()
+        for candidate in root.rglob("*"):
+            if not candidate.is_file():
+                continue
+            rel_path = candidate.relative_to(root)
+            if any(part in IGNORED_RUNTIME_DIRS for part in rel_path.parts):
+                continue
+            if candidate.name in IGNORED_RUNTIME_FILES:
+                continue
+            actual_paths.add(rel_path.as_posix())
+
+        for rel in sorted(actual_paths - registered_paths):
+            issues.append(
+                StructureIssue(
+                    "UNREGISTERED_CLASSIFICATION_PATH",
+                    f"repository file missing from classification: {rel}",
+                )
+            )
+        for rel in sorted(registered_paths - actual_paths):
+            issues.append(
+                StructureIssue(
+                    "STALE_CLASSIFICATION_PATH",
+                    f"classification points to missing repository file: {rel}",
+                )
+            )
+
+    start_here = root / "START_HERE_KO.md"
+    agents = root / "AGENTS.md"
+    if start_here.is_file():
+        text = start_here.read_text(encoding="utf-8")
+        for required in (
+            "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+            "docs/index/WHERE_TO_EDIT_KO.md",
+            "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+        ):
+            if required not in text:
+                issues.append(
+                    StructureIssue(
+                        "UNIVERSAL_ENTRYPOINT_DRIFT",
+                        f"START_HERE_KO.md does not reference required entrypoint: {required}",
+                    )
+                )
+    if agents.is_file():
+        text = agents.read_text(encoding="utf-8")
+        for required in (
+            "START_HERE_KO.md",
+            "docs/index/WHERE_TO_EDIT_KO.md",
+            "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+        ):
+            if required not in text:
+                issues.append(
+                    StructureIssue(
+                        "UNIVERSAL_ENTRYPOINT_DRIFT",
+                        f"AGENTS.md does not reference required entrypoint: {required}",
+                    )
+                )
 
     navigation_path = root / "state" / "REPOSITORY_NAVIGATION_v0_1.json"
     navigation = _load_json(navigation_path) if navigation_path.is_file() else {}
