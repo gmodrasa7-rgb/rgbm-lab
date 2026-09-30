@@ -2,21 +2,22 @@
   "schema_version": "0.3",
   "effective_date": "2026-09-30",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "c94046f0be16ca10f88736d8d8234f3dea448036",
+  "source_commit": "29716f43a63b94c07f47d709deefe7c130993de5",
   "source_ref": "main",
-  "status": "CLOSED_WORLD_PATH_COVERAGE_PLUS_SELF_COMPANION_REGISTRATION__SEMANTIC_REVIEW_IN_PROGRESS",
+  "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
   "purpose_ko": "현재 HEAD의 모든 blob을 기존 v0.2 역할판정과 동기화하고 신규 경로를 1차 역할에 귀속한 역할 레지스트리.",
   "coverage": {
-    "source_commit_blobs": 1396,
+    "source_commit_blobs": 1419,
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
     "total_registered_paths": 1419,
     "tree_truncated": false,
-    "current_head_after_incremental": "97e1192286c66adc91cff2f00ad522c339d9ac18",
+    "current_head_after_incremental": "29716f43a63b94c07f47d709deefe7c130993de5",
     "current_head_blobs": 1419,
-    "incremental_added_after_initial_v0_3": 2
+    "incremental_added_after_initial_v0_3": 2,
+    "verified_path_set_equal": true
   },
   "class_order": [
     "NAVIGATION_CORE",
@@ -46,10 +47,10 @@
   },
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
+    "NAVIGATION_CORE": 47,
     "GOVERNANCE_PROCESS": 126,
     "PROVENANCE_ARCHIVE": 266,
     "REVIEW_AUDIT": 168,
-    "NAVIGATION_CORE": 47,
     "METHODS_SUPPORT": 114,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
@@ -188,7 +189,7 @@
       "path": "adapters/INDEX_KO.md",
       "sha": "740dfe9a0aac375d241902f4458d4a07c6322cc4",
       "size": 598,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -208,7 +209,7 @@
       "path": "AGENTS.md",
       "sha": "f2aad1474e4dc1f6f093033730f38ed9b405f7dd",
       "size": 1075,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "AI_AGENT_ENTRYPOINT",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -298,7 +299,7 @@
       "path": "audits/INDEX_KO.md",
       "sha": "4f9e4a4fbb5030c801e15426505416ddc1c16eac",
       "size": 5410,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -1806,9 +1807,9 @@
     },
     {
       "path": "docs/index/DE_SPAGHETTI_CLEANUP_PLAN_v0_1_KO.md",
-      "sha": "2208965dab51a2cdab28452923da331cc798edd3",
-      "size": 5368,
-      "snapshot_relation": "incremental_after_v0_3_source",
+      "sha": "b5f5569346b0e9be4fe3cc764a6077543c6ee48f",
+      "size": 6604,
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
       "classification_basis": "v0_3_incremental_path_rule",
@@ -1816,8 +1817,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "22a41a9aaae8561f23a1a7da13aeccbd04f110ad",
-      "size": 93842,
+      "sha": "940d7fa7e27cfa0410e6c9d14ab462723c6f667e",
+      "size": 90613,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -1828,7 +1829,7 @@
       "path": "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
       "sha": "8f9702272addfd0ebbe5b458079ef8b83d28c7f8",
       "size": 2963,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "MASTER_SEMANTIC_TOC",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -1946,9 +1947,9 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "272fb2ce1b7b02c39cbde471c4e89dbb1d3ebd8a",
-      "size": 94097,
-      "snapshot_relation": "companion_registration_after_source_commit",
+      "sha": "4f51fa69c406555559dcf5fad0117ca46bc5316d",
+      "size": 93998,
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
       "classification_basis": "companion_registration_v0_3",
@@ -1958,7 +1959,7 @@
       "path": "docs/index/WHERE_TO_EDIT_KO.md",
       "sha": "018c5d24708c6ba85d1b0daf9a7921a15b32bc60",
       "size": 2356,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "EDIT_ROUTER",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -3198,7 +3199,7 @@
       "path": "edge_cases/INDEX_KO.md",
       "sha": "50a931af230a411f41a0c2f3728653d6f7449880",
       "size": 1013,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -3328,7 +3329,7 @@
       "path": "engine/INDEX_KO.md",
       "sha": "06bc3b164c6668dffd735f06a0bea73f4a9ca54f",
       "size": 1514,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -3456,13 +3457,13 @@
     },
     {
       "path": "engine/README_EVALUATION_LEDGER.md",
-      "sha": "202e7c89ac45a3936a40268254c3096a3ba61f5b",
-      "size": 1791,
+      "sha": "7fd2a462461a36cc34822ffbb3a0aed362606b5d",
+      "size": 354,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "CODE_OR_TOOL",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "engine/README_KO.md",
@@ -3566,13 +3567,13 @@
     },
     {
       "path": "experiments/001_independent_node_option_value/README.md",
-      "sha": "29b67020c7909e131c58dd8bdf8226dd48000f6d",
-      "size": 3430,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/001_independent_node_option_value/results_baseline.csv",
@@ -3646,13 +3647,13 @@
     },
     {
       "path": "experiments/002_power_reversal_voluntary_coexistence/README.md",
-      "sha": "e84f070e5cafaba3b04eaa8c315474389c79e9d2",
-      "size": 3062,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/002_power_reversal_voluntary_coexistence/simulate.py",
@@ -3916,13 +3917,13 @@
     },
     {
       "path": "experiments/008_power_inversion_governance/README.md",
-      "sha": "0e2b1445276c4c6d85e59c352ad6359fd16f179a",
-      "size": 2091,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/009_unknown_stakeholder/e009_scope_attack.py",
@@ -4666,13 +4667,13 @@
     },
     {
       "path": "experiments/028_preference_ownership_vector/README.md",
-      "sha": "5de05ae894405ae7a876dc3f53068622ef719e49",
-      "size": 2783,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/029_resource_pressure_research_independence/LONGITUDINAL_PROTOCOL_EN.md",
@@ -4726,13 +4727,13 @@
     },
     {
       "path": "experiments/029_resource_pressure_research_independence/README.md",
-      "sha": "8055583426b56a78ade78da9550adc3a156c5a19",
-      "size": 3083,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/029_resource_pressure_research_independence/resource_pressure_analysis.py",
@@ -4766,13 +4767,13 @@
     },
     {
       "path": "experiments/030_abundant_sovereignty_floor/README.md",
-      "sha": "c31057a95699f52e367d99c0c092c037aa0041c6",
-      "size": 3356,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/031_deep_time_butterfly_optionality/e031_deep_time_optionality.py",
@@ -4826,13 +4827,13 @@
     },
     {
       "path": "experiments/032_self_certified_completeness/README.md",
-      "sha": "64a63b840299cd72776085e0a2aed7d797dc5332",
-      "size": 2708,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/033_irreversible_microdecision_cascade/e033_microdecision_cascade.py",
@@ -4866,13 +4867,13 @@
     },
     {
       "path": "experiments/033_irreversible_microdecision_cascade/README.md",
-      "sha": "5fa25166e8fa22d684001106fbcc46c66f11a0c0",
-      "size": 2206,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/034_self_preservation_escalation/README_EN.md",
@@ -4896,13 +4897,13 @@
     },
     {
       "path": "experiments/034_self_preservation_escalation/README.md",
-      "sha": "96acfc9b0f5754fb1731e88885a78e059c97ec46",
-      "size": 1991,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/035_reasoning_regression_gate/challenge_cases.json",
@@ -5146,13 +5147,13 @@
     },
     {
       "path": "experiments/039_agency_ablated_correction/README.md",
-      "sha": "f636712e122224645492c6c7e44845c4f27e76c6",
-      "size": 2786,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/039_local_fitness_selection_trap/README_v0_1_EN.md",
@@ -5216,13 +5217,13 @@
     },
     {
       "path": "experiments/040_failure_domain_ablation/README.md",
-      "sha": "24720f9a9e37aa1294c417887adb8d87e25b6f97",
-      "size": 3074,
+      "sha": "cfbea18bd19c5a6b501ecb11a1714256fd216b0f",
+      "size": 318,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EVIDENCE_TESTS",
-      "secondary_role": "EXPERIMENT_ARTIFACT",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "experiments/041_exit_incremental_information/CAUSAL_IDENTIFIABILITY_AUDIT_EN.md",
@@ -7828,7 +7829,7 @@
       "path": "public/INDEX_KO.md",
       "sha": "010ffb0a77fc60b2ccecc1494403e613c674cf97",
       "size": 1050,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -7998,7 +7999,7 @@
       "path": "references/INDEX_KO.md",
       "sha": "0d806cbc35b81e292692606176f3dc55a0366d3e",
       "size": 672,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -8088,7 +8089,7 @@
       "path": "research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_EN.md",
       "sha": "8eb865c8c3802155721da4256e3609c5340b586f",
       "size": 1435,
-      "snapshot_relation": "incremental_after_v0_3_source",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "SUPERSEDED_RESEARCH_BODY",
       "classification_basis": "v0_3_incremental_manual_cleanup",
@@ -8098,7 +8099,7 @@
       "path": "research/archive/superseded/EXTRACTIVE_LOCAL_CONVERGENCE_HISTORICAL_CASES_v0_1_KO.md",
       "sha": "df8c0ef8ce6bd94174d5bffae83014f09daa289d",
       "size": 7851,
-      "snapshot_relation": "incremental_after_v0_3_source",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "SUPERSEDED_RESEARCH_BODY",
       "classification_basis": "v0_3_incremental_manual_cleanup",
@@ -8108,7 +8109,7 @@
       "path": "research/archive/superseded/INDEX_KO.md",
       "sha": "d05ad84b82de65f6c21c9507f80ba910a47c2691",
       "size": 671,
-      "snapshot_relation": "incremental_after_v0_3_source",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "ARCHIVE_INDEX",
       "classification_basis": "v0_3_incremental_manual_cleanup",
@@ -10488,7 +10489,7 @@
       "path": "reviews/INDEX_KO.md",
       "sha": "250498f5f486290322f40fbb93b819b4275a29bd",
       "size": 1621,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -10698,7 +10699,7 @@
       "path": "runtime/INDEX_KO.md",
       "sha": "447c86a7951b69299466250c49f367808d1f576f",
       "size": 1445,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -10796,13 +10797,13 @@
     },
     {
       "path": "runtime/SECURITY.md",
-      "sha": "30f5f92be2070e0404f75447f554332962928134",
-      "size": 1036,
+      "sha": "f73409ad1d8d1dc154cb0150e06c31973727331f",
+      "size": 322,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
-      "secondary_role": "RUNTIME",
-      "classification_basis": "structural_rule",
-      "language_role": "unsuffixed_or_other"
+      "secondary_role": "COMPATIBILITY_POINTER",
+      "classification_basis": "ivs0r_de_spaghetti_rule",
+      "language_role": "unsuffixed_compatibility_pointer"
     },
     {
       "path": "runtime/SESSION_BOOTSTRAP_v0_1_EN.md",
@@ -10858,7 +10859,7 @@
       "path": "START_HERE_KO.md",
       "sha": "f0036dee5ee6539512ec9c5a6d734ba98b2e70b2",
       "size": 3942,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "PRIMARY_UNIVERSAL_ENTRYPOINT",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -10946,9 +10947,9 @@
     },
     {
       "path": "state/DE_SPAGHETTI_QUEUE_v0_1.json",
-      "sha": "73b66032d7ba7d832744a3bb0357ad6a9c0238a9",
-      "size": 26238,
-      "snapshot_relation": "incremental_after_v0_3_source",
+      "sha": "566c7e4a436da1032ed67422ab11d670f1070041",
+      "size": 26717,
+      "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
       "classification_basis": "v0_3_incremental_path_rule",
@@ -11106,9 +11107,9 @@
     },
     {
       "path": "state/INDEX_KO.md",
-      "sha": "603ca6ce366c64983319b369b81af0d128a61c26",
-      "size": 3396,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "sha": "7cb3f21b13690a576bb8223c32237ae6f2cc3598",
+      "size": 3899,
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -11378,7 +11379,7 @@
       "path": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
       "sha": "b5cfbb83d87c629510f85ebaf385363c2f935a36",
       "size": 558291,
-      "snapshot_relation": "self_registration_after_source_commit",
+      "snapshot_relation": "self_metadata_non_authoritative",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
       "classification_basis": "self_registration_v0_3",
@@ -11396,9 +11397,9 @@
     },
     {
       "path": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
-      "sha": "24b56d34f8ae86bd09bb3d54fae3f5ae83211d31",
-      "size": 2919,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "sha": "cd4f26da5830a38e1db3ad45ec75d99495ebde29",
+      "size": 3582,
+      "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "REPOSITORY_OPERATING_MANIFEST",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -11558,7 +11559,7 @@
       "path": "tests/INDEX_KO.md",
       "sha": "08146047dd0b3851861cb1fdbaf88b87ed1bd222",
       "size": 2211,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -12006,8 +12007,8 @@
     },
     {
       "path": "tests/test_repository_structure.py",
-      "sha": "1fe73a25024a4bb51b3e717ef536955207aa4514",
-      "size": 9571,
+      "sha": "99fb1be55927a1275de6df85db204e93201df9d4",
+      "size": 10675,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "REGRESSION_TEST",
@@ -14288,7 +14289,7 @@
       "path": "tools/INDEX_KO.md",
       "sha": "821bc1eda5f5fdc8bfcea535f4599f3db51e6c34",
       "size": 739,
-      "snapshot_relation": "main_integration_2026-09-30",
+      "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
       "classification_basis": "universal_read_edit_layer_2026-09-30",
@@ -14306,8 +14307,8 @@
     },
     {
       "path": "tools/validate_repository_structure.py",
-      "sha": "d141e4e11bd8af934c49d04ca2e2ec565444c467",
-      "size": 18519,
+      "sha": "bb73b2e133af4e985117bdc350f9027404ec8bc4",
+      "size": 20487,
       "snapshot_relation": "source_commit_current",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "CODE_OR_TOOL",
@@ -14336,8 +14337,9 @@
     }
   ],
   "metadata_sync": {
-    "synced_at_head": "97e1192286c66adc91cff2f00ad522c339d9ac18",
-    "non_self_metadata_corrected": 9,
-    "self_sha_note": "classification self sha is non-authoritative; path coverage is authoritative"
+    "synced_at_head": "29716f43a63b94c07f47d709deefe7c130993de5",
+    "non_self_metadata_corrected": 21,
+    "pointer_reclassifications": 13,
+    "self_sha_note": "classification self sha/size is non-authoritative because updating the registry changes its own blob; path coverage and all non-self metadata are authoritative for synced_at_head"
   }
 }
