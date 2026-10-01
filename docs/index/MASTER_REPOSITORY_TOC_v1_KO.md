@@ -16,18 +16,19 @@
 
 따라서 오래된 문서의 944/1,054/1,294 등 경로 수는 해당 시점 provenance이며 현재 저장소 크기로 읽지 않는다.
 
-## 현재 검증 체크포인트 — 2026-09-30
+## 현재 검증 체크포인트 — 2026-10-02
 
 - live branch: `main`
-- recursive Git tree: **1,419 blobs / 95 directories / truncated=false**
-- `state/REPOSITORY_CLASSIFICATION_v0_3.json`: **1,419/1,419**, missing 0 / stale 0
-- `FULL_PATH_INDEX_v0_1_KO.md`: **1,419/1,419 unique paths**, missing 0 / stale 0
+- recursive Git tree: **1,434 blobs / 96 directories / truncated=false**
+- `state/REPOSITORY_CLASSIFICATION_v0_3.json`: **1,434/1,434**, missing 0 / stale 0
+- `FULL_PATH_INDEX_v0_1_KO.md`: **1,434/1,434 unique paths**, missing 0 / stale 0
 - 독립 Contents 표본 대조: ROOT 60/60, theory 169/169, experiments 54/54, state 69/69
-- FULL_PATH_INDEX 기준 commit 이후 검증 시점까지 path add/remove/rename: **0**
+- 2026-10-01 이후 추가된 한국어 연구·거버넌스·설명 경로 15개를 2026-10-02 구조 동기화에 편입. path 역할 등록과 지역 INDEX 노출까지 완료했으며, 개별 문서의 경험적 타당성·신규성은 각 문서 판정을 따른다.
+- 이번 구조 동기화 이후 path add/remove/rename: **0** (메타데이터 파일 본문 수정만 존재)
 - 증분 의미계수: 기존 1,054-path 검수 provenance 이후 **240 + 125 = 365개 추가 경로 전부 PART 1–5에 계수 완료**
 - 상세 상태: `state/MASTER_TOC_COMPLETION_STATE_v0_3.json`
 
-이 체크포인트가 뜻하는 것은 **현재 저장소 U-A의 물리 경로 완전성과 전체 1,419경로의 역할·생명주기 계수 누락 0**이다. PART 1·2는 과거의 더 깊은 의미/증거 검수가 존재하지만, PART 3–5는 역할·현재성·증거경계 수준의 폐쇄이며 각 운영규칙·코드·방법·문헌의 실질 타당성은 별도 검증 대상이다. **1,419개 전부를 이번에 처음부터 줄단위 재독해했다는 뜻이 아니다.** 모든 문서의 진실성, 현실 경험검증, 독립재현, 외부 source universe U-B~U-E의 완성을 뜻하지 않는다.
+이 체크포인트가 뜻하는 것은 **현재 저장소 U-A의 물리 경로 완전성과 전체 1,434경로의 역할·생명주기 계수 누락 0**이다. PART 1·2는 과거의 더 깊은 의미/증거 검수가 존재하지만, PART 3–5는 역할·현재성·증거경계 수준의 폐쇄이며 각 운영규칙·코드·방법·문헌의 실질 타당성은 별도 검증 대상이다. **1,434개 전부를 이번에 처음부터 줄단위 재독해했다는 뜻이 아니다.** 모든 문서의 진실성, 현실 경험검증, 독립재현, 외부 source universe U-B~U-E의 완성을 뜻하지 않는다.
 
 기본 다음 행동은 새 메타문서를 늘리는 것이 아니라 **직접 반증·외부/현실 증거 확보**다. 구조 전수검사는 path-set 변경이나 validator drift가 있을 때만 다시 수행한다.
 
