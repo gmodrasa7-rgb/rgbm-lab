@@ -78,3 +78,71 @@ switching-cost/foreclosure/hold-up 문헌에서 `강자가 상대 exit를 제한
 - Endogenous outside options in coordination games: experimental evidence.
 
 주의: 선행문헌이 practical-exit 일반효과를 선점한다는 근거이며, 좁은 exit-capability-preservation 후보의 독자성을 입증하는 근거가 아니다.
+
+
+## 2026-10-02 후속 선행이론 공격 — sign-reversal / strategic-flexibility ablation
+
+### 새 관찰
+초기 후보인 “강자가 상대의 exit-capability를 보존하면 미래 자기이익이 될 수 있다”는 문장은 여전히 너무 넓다. 다음 선행연구가 구성요소를 이미 차지한다.
+
+1. **강자의 배제 유인이 자기이익 때문에 부호반전할 수 있음.** Sibley & Weisman (1998)은 upstream monopolist가 downstream rival의 비용을 높여 얻는 이득과, 그 결과 upstream input 수요가 줄어 잃는 이득을 함께 모델링한다. 조건에 따라 monopolist는 rival 비용을 올리기보다 낮추려 할 수 있다. 따라서 “직접 포획이득보다 간접 자기이익이 커지면 강자의 배제 유인이 역전된다”는 일반형은 PI 신규 claim으로 둘 수 없다.
+
+2. **미래 hold-up을 피하기 위한 option/diversification 보존.** Chod, Trichakis & Tsoukalas (2019)는 buyer risk가 존재할 때 single sourcing이 미래 hold-up 취약성을 만들 수 있고, ex ante supplier diversification이 이를 완화할 수 있음을 보인다. 이는 미래 bargaining vulnerability 때문에 현재 선택지를 보존하는 자기보험 논리와 가깝다. 다만 focal buyer가 자기 공급선 포트폴리오를 보존하는 구조이지, 강자가 약자의 독립 exit-capability를 자발적으로 보존하는 구조는 아니다.
+
+3. **불확실성에서 switching option 자체가 기업가치를 가질 수 있음.** Choi et al. (2018)은 offshore outsourcing에서 flexibility와 uncertainty가 가치에 연결되고 switching cost가 그 효과를 조절한다는 경험결과를 보고한다. 따라서 “미래 불확실성 때문에 선택가능성/전환가능성을 보존하는 것이 가치 있다”는 일반 real-options 논리도 신규가 아니다.
+
+4. **약자의 outside option과 권력균형이 강자에게도 이익일 수 있음.** Ning (2025)은 stochastic joint project에서 uneven bargaining power와 outside option이 약자의 너무 이른 이탈을 만들 수 있고, 강한 proposer가 breakdown을 피하려 더 이른/후한 제안을 하며, 더 균형적인 bargaining power가 특정 상태에서 양측 모두에게 이익이 될 수 있음을 보인다. 따라서 “약자의 협상력·이탈가능성을 완전히 눌러버리는 것이 강자에게 항상 최적은 아니다”도 기존 동적 bargaining 안에서 이미 성립한다.
+
+### novelty 추가 축소
+따라서 다음은 **KILL as independent novelty**다.
+- 강자의 exclusion/predation incentive가 간접 자기이익 때문에 sign reversal할 수 있다는 일반명제.
+- 미래 불확실성 때문에 outside option/strategic flexibility를 보존할 가치가 있다는 일반명제.
+- 약자의 outside option·bargaining power가 joint surplus를 통해 강자에게도 이익이 될 수 있다는 일반명제.
+
+### 현재 살아남는 좁은 후보
+현재 검색에서 직접 동일 구조를 찾지 못한 잔여는 다음 결합이다.
+
+`Counterparty Exit-Capability Preservation under Endogenous Power Reversal`
+
+강자 S가 약자 W의 **독립적인 미래 exit-capability 자체를 지금 비가역적으로 파괴할 능력**을 갖고 있고,
+- 파괴는 S의 현재 capture rent를 높이지만,
+- W의 독립 correction / information / innovation / recovery contribution을 줄이며,
+- 미래 regime shift 또는 rank reversal에서 S가 사용할 독립 복구·협력·교환 경로까지 소거하고,
+- 그 지연된 자기손실이 현재 포획이득을 넘어서는 영역에서
+S가 W의 exit-capability를 보존하는가를 묻는다.
+
+이 결합도 신규성 입증 상태가 아니다. 이번 검색은 동등한 모델을 **미발견**한 것이지 부재를 증명한 것이 아니다.
+
+### 더 강한 KILL 조건
+다음 중 하나가 발견되면 잔여 후보를 더 축소하거나 KILL한다.
+1. 기존 dynamic foreclosure/hold-up 모델이 강자의 상대방 exit-destruction 선택과 미래 강자 자신의 payoff sign reversal을 이미 함께 모델링함.
+2. 기존 real-options/strategic-flexibility 모델이 focal agent 자신의 option이 아니라 **counterparty의 독립 option을 유지하는 투자**를 자기보험으로 직접 도출함.
+3. 기존 bargaining 모델이 미래 rank reversal 또는 regime shift를 넣고, 현재 강자가 약자의 exit capability를 보존하는 유일/주요 이유를 자신의 미래 recovery value로 식별함.
+
+### 최소 다음 실험
+2기간 toy model이 아니라 최소 3상태 동적 모델로 분리한다.
+- t0: S가 W의 exit-capability를 유지/훼손 선택.
+- t1: 현재 capture rent 실현.
+- t2: regime 유지 / 외부충격 / power reversal 중 하나 발생.
+
+비교량을 하나의 총점으로 합치지 않는다.
+- 현재 `ExitSabotageGain`
+- W의 비중복 correction/innovation contribution 손실
+- S의 미래 recovery-route 손실
+- reversal 이후 S의 outside option 변화
+- irreversible restoration cost
+
+핵심 판별은 단순 협력률이 아니라 **W의 option을 파괴하는 것이 S 자신의 장기 payoff 부호를 언제 뒤집는가**다.
+
+### 갱신 판정
+- broad practical-exit / outside-option novelty: **KILL**.
+- indirect self-interest sign reversal novelty: **KILL**.
+- strategic flexibility/option preservation novelty: **KILL**.
+- counterparty exit-capability preservation + endogenous power reversal + focal-agent recovery self-insurance 결합: **HOLD / NARROWER**.
+- Project Intersection 전체: 이 결과만으로 KILL 아님. 잔여 결합이 기존 문헌 재표현인지 계속 공격해야 한다.
+
+### 외부 근거 추가
+- Sibley, D. S. & Weisman, D. L. (1998). *Raising rivals' costs: The entry of an upstream monopolist into downstream markets*. Information Economics and Policy 10(4):451–470. DOI: 10.1016/S0167-6245(98)00012-2.
+- Chod, J., Trichakis, N. & Tsoukalas, G. (2019). *Supplier Diversification Under Buyer Risk*. Management Science 65(7):3150–3173. DOI: 10.1287/mnsc.2018.3095.
+- Choi, J. J., Ju, M., Kotabe, M., Trigeorgis, L. & Zhang, X. T. (2018). *Flexibility as firm value driver: Evidence from offshore outsourcing*. Global Strategy Journal 8(2):351–376. DOI: 10.1002/gsj.1181.
+- Ning, Z. E. (2025). *Bargaining Between Collaborators of a Stochastic Project*. RAND Journal of Economics 56(3):366–384. DOI: 10.1111/1756-2171.70003.
