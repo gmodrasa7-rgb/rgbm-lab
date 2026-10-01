@@ -1,12 +1,12 @@
 # Project Intersection 전체 경로 색인 v0.1 — main 경로 집합 파생 색인
-### 2026-09-30
+### 2026-10-02
 
 상태: **CLOSED-WORLD PATH-SET CACHE / DERIVED NAVIGATION INDEX**
 
 - canonical branch: `main`
-- verified base HEAD: `416bf1041f015786a7604ce32a1e69221aa7abbc`
-- blobs: **1419**
-- directories: **95**
+- verified base HEAD: `a4c43d8429e720c5ace132e479d5418528908030`
+- blobs: **1434**
+- directories: **96**
 - recursive tree truncated: **false**
 - 검증 시점의 `main` blob path를 정확히 1회 나열한다.
 - 이 문서는 사람이 읽는 파생 색인이다. live 존재 판정의 권위는 **현재 main recursive Git tree + `state/REPOSITORY_CLASSIFICATION_v0_3.json` path-set equality**다.
@@ -15,10 +15,10 @@
 ## 0. 상위 영역
 
 - experiments: 262
-- research: 229
-- theory: 218
-- docs: 161
-- governance: 155
+- research: 233
+- theory: 227
+- docs: 162
+- governance: 156
 - audits: 111
 - state: 69
 - tests: 49
@@ -1505,3 +1505,19 @@
 
 - `adapters/INDEX_KO.md`
 - `adapters/openai_compatible_node.py`
+
+- `docs/explainers/AI_POWER_BENEFIT_BOUNDARY_SELECTION_EXPLAINER_KO.md`
+- `governance/IRREVERSIBLE_OUTPUT_REPAIR_AND_NODE_PROTECTION_v0_1_KO.md`
+- `research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md`
+- `research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md`
+- `research/POWER_REVERSAL_SYMMETRY_NOT_INCENTIVE_STABILITY_v0_1_KO.md`
+- `research/ROLE_SYMMETRY_EMPIRICAL_ATTACK_MFN_v0_1_KO.md`
+- `theory/C009_CAUSAL_LINEAGE_FORK_TEST_v0_1_KO.md`
+- `theory/CORRECTION_BANDWIDTH_PIPELINE_TEST_v0_1_KO.md`
+- `theory/DOMINATION_DEFAULT_AND_TRANSITIONAL_POWER_PARADOX_v0_1_KO.md`
+- `theory/ICM_OUTSIDE_OPTION_CAPTURE_MEDIATION_TEST_v0_1_KO.md`
+- `theory/ICM_OUTSIDE_OPTION_EXTERNAL_VALIDITY_ATTACK_v0_1_KO.md`
+- `theory/OBSERVABILITY_EROSION_GRADIENT_IDENTIFICATION_TEST_v0_1_KO.md`
+- `theory/OEG_EXTERNAL_ATTACK_ACTIVE_VS_PASSIVE_SURVEILLANCE_v0_1_KO.md`
+- `theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md`
+- `theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md`
