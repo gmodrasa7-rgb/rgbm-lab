@@ -21,6 +21,7 @@
 - `CORRECTION_RETRACTION_CONTRIBUTION_POLICY_v0_1_KO.md`
 - `BIAS_CONTROL_PROTOCOL_2026-09-18_KO.md`
 - `CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md`
+- `IRREVERSIBLE_OUTPUT_REPAIR_AND_NODE_PROTECTION_v0_1_KO.md` — 고위험 출력의 비가역성·정정≠복구·독립 노드 보호를 다루는 현재 운영규칙
 
 G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장·분실하지 않게 하는 운영규칙이다.
 
