@@ -42,6 +42,12 @@
 
 둘 다 본문 중복이 아니라 `gmodrasa7-rgb/funding` 정본을 가리키는 provenance pointer다.
 
+### D5 — 설명·경계 해설
+경로: `docs/explainers/`
+
+현재 노출:
+- `explainers/AI_POWER_BENEFIT_BOUNDARY_SELECTION_EXPLAINER_KO.md` — 권력·이익·도태 구조를 개체별 통제권/수혜/비용/exit로 분해하는 설명자료. 독립 경험검증 문서가 아니다.
+
 ## 루트 호환 포인터
 
 2026-09-21 이전의 `docs/<filename>` 경로는 오래된 링크를 깨지 않기 위해 남겨 두었다.
