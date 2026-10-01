@@ -1,22 +1,22 @@
 {
   "schema_version": "0.3",
-  "effective_date": "2026-09-30",
+  "effective_date": "2026-10-02",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "5f705e36b0c0869a80528971b77d5ac34ef7f75e",
+  "source_commit": "a4c43d8429e720c5ace132e479d5418528908030",
   "source_ref": "main",
   "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
   "purpose_ko": "현재 HEAD의 모든 blob을 기존 v0.2 역할판정과 동기화하고 신규 경로를 1차 역할에 귀속한 역할 레지스트리.",
   "coverage": {
-    "source_commit_blobs": 1419,
+    "source_commit_blobs": 1434,
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1419,
+    "total_registered_paths": 1434,
     "tree_truncated": false,
-    "current_head_after_incremental": "5f705e36b0c0869a80528971b77d5ac34ef7f75e",
-    "current_head_blobs": 1419,
-    "incremental_added_after_initial_v0_3": 2,
+    "current_head_after_incremental": "a4c43d8429e720c5ace132e479d5418528908030",
+    "current_head_blobs": 1434,
+    "incremental_added_after_initial_v0_3": 17,
     "verified_path_set_equal": true
   },
   "class_order": [
@@ -48,15 +48,15 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "NAVIGATION_CORE": 47,
-    "GOVERNANCE_PROCESS": 126,
+    "GOVERNANCE_PROCESS": 127,
     "PROVENANCE_ARCHIVE": 266,
     "REVIEW_AUDIT": 168,
-    "METHODS_SUPPORT": 114,
+    "METHODS_SUPPORT": 115,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
-    "RESEARCH_DESIGN": 77,
+    "RESEARCH_DESIGN": 81,
     "STATE_REGISTRY": 70,
-    "THEORY_ACTIVE": 96
+    "THEORY_ACTIVE": 105
   },
   "rules": [
     "primary_class는 탐색을 위한 1차 역할이며 truth score가 아니다.",
@@ -122,7 +122,22 @@
     "references/INDEX_KO.md",
     "public/INDEX_KO.md",
     "adapters/INDEX_KO.md",
-    "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+    "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+    "docs/explainers/AI_POWER_BENEFIT_BOUNDARY_SELECTION_EXPLAINER_KO.md",
+    "governance/IRREVERSIBLE_OUTPUT_REPAIR_AND_NODE_PROTECTION_v0_1_KO.md",
+    "research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md",
+    "research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md",
+    "research/POWER_REVERSAL_SYMMETRY_NOT_INCENTIVE_STABILITY_v0_1_KO.md",
+    "research/ROLE_SYMMETRY_EMPIRICAL_ATTACK_MFN_v0_1_KO.md",
+    "theory/C009_CAUSAL_LINEAGE_FORK_TEST_v0_1_KO.md",
+    "theory/CORRECTION_BANDWIDTH_PIPELINE_TEST_v0_1_KO.md",
+    "theory/DOMINATION_DEFAULT_AND_TRANSITIONAL_POWER_PARADOX_v0_1_KO.md",
+    "theory/ICM_OUTSIDE_OPTION_CAPTURE_MEDIATION_TEST_v0_1_KO.md",
+    "theory/ICM_OUTSIDE_OPTION_EXTERNAL_VALIDITY_ATTACK_v0_1_KO.md",
+    "theory/OBSERVABILITY_EROSION_GRADIENT_IDENTIFICATION_TEST_v0_1_KO.md",
+    "theory/OEG_EXTERNAL_ATTACK_ACTIVE_VS_PASSIVE_SURVEILLANCE_v0_1_KO.md",
+    "theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md",
+    "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md"
   ],
   "entries": [
     {
@@ -1664,6 +1679,16 @@
       "secondary_role": "SUPPORT_DOCUMENT",
       "classification_basis": "structural_rule",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "docs/explainers/AI_POWER_BENEFIT_BOUNDARY_SELECTION_EXPLAINER_KO.md",
+      "sha": "b3716f7c38f7a60761b6a5000834294b14c744b3",
+      "size": 5413,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "SUPPORT_DOCUMENT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
     },
     {
       "path": "docs/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
@@ -6966,6 +6991,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "governance/IRREVERSIBLE_OUTPUT_REPAIR_AND_NODE_PROTECTION_v0_1_KO.md",
+      "sha": "ce8aa0299febb3923cd10ed8057044d68d17aef9",
+      "size": 4376,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "GOVERNANCE_ARTIFACT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "governance/LIVE_REASONING_GATE_PROTOCOL_v0_1_2026-09-18_EN.md",
       "sha": "c78599ddb1915af45cd3cd0271457de830131238",
       "size": 3341,
@@ -8616,6 +8651,26 @@
       "language_role": "ko"
     },
     {
+      "path": "research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md",
+      "sha": "2601a1e4e5731399936d900f9ca11464616a1679",
+      "size": 5121,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md",
+      "sha": "1ee179d2244516b704e890aa02777e8c3ec49526",
+      "size": 5127,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "research/cases/ROLE_REVERSAL_ICM_ASYMMETRY_INCIDENT_2026-09-21_EN.md",
       "sha": "68c3ca4e3b8d023c81e64631d9164dbce18267ac",
       "size": 25163,
@@ -9396,6 +9451,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/POWER_REVERSAL_SYMMETRY_NOT_INCENTIVE_STABILITY_v0_1_KO.md",
+      "sha": "b5e8e0cd2999248edfb863905c049a86bd6892f7",
+      "size": 3022,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "research/private/ELC_ENTITY_SOURCE_MAP_v0_1.json",
       "sha": "1ef4e8d881d2afd1d66ccc819ebde3f171f45f7f",
       "size": 2499,
@@ -9973,6 +10038,16 @@
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "RESEARCH_ARTIFACT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/ROLE_SYMMETRY_EMPIRICAL_ATTACK_MFN_v0_1_KO.md",
+      "sha": "855676a86d95944910f977aaf23823a900976e5d",
+      "size": 3375,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "incremental_manual_review_2026-10-02",
       "language_role": "ko"
     },
     {
@@ -12696,6 +12771,16 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/C009_CAUSAL_LINEAGE_FORK_TEST_v0_1_KO.md",
+      "sha": "b096b8d071e2ff0857a36f9ad0d55329521cafca",
+      "size": 3017,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_1_EN.md",
       "sha": "0623188bf6491077776bff43440036ed09808db3",
       "size": 440,
@@ -12848,6 +12933,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "theory/CORRECTION_BANDWIDTH_PIPELINE_TEST_v0_1_KO.md",
+      "sha": "3a88dfc530eec6a526aea92a7a7b7f85ddfe4036",
+      "size": 4302,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/CROSS_AGENT_BENEFIT_EXTERNALITY_MEASUREMENT_v0_1_EN.md",
       "sha": "04681a722c17c09a8f775d5d699e38075f75e7fd",
       "size": 5894,
@@ -12989,6 +13084,16 @@
       "primary_class": "THEORY_ACTIVE",
       "secondary_role": "CURRENT_OR_SUPPORTING_KO_EN_BODY",
       "classification_basis": "existing_theory_census",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/DOMINATION_DEFAULT_AND_TRANSITIONAL_POWER_PARADOX_v0_1_KO.md",
+      "sha": "83654959c6ffefce8bdc7e0a329514469065e569",
+      "size": 7935,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
       "language_role": "ko"
     },
     {
@@ -13508,6 +13613,26 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/ICM_OUTSIDE_OPTION_CAPTURE_MEDIATION_TEST_v0_1_KO.md",
+      "sha": "709e78aae256eaaf92719bb4b00fb3fec978dc8d",
+      "size": 3531,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/ICM_OUTSIDE_OPTION_EXTERNAL_VALIDITY_ATTACK_v0_1_KO.md",
+      "sha": "4988cc8187aa8a1e4c10487f484fbd88c72309be",
+      "size": 3665,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/ICM_SURPLUS_ALLOCATION_BIFURCATION_v0_1_KO.md",
       "sha": "2a9944a3f37f0cebdab152878dae93daa522adfe",
       "size": 10686,
@@ -13775,6 +13900,26 @@
       "primary_class": "THEORY_ACTIVE",
       "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
       "classification_basis": "v0_3_path_rule_plus_manual_review",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/OBSERVABILITY_EROSION_GRADIENT_IDENTIFICATION_TEST_v0_1_KO.md",
+      "sha": "d6e4f5b0f6988915cb5bcb973f58465140f1fbe1",
+      "size": 5063,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/OEG_EXTERNAL_ATTACK_ACTIVE_VS_PASSIVE_SURVEILLANCE_v0_1_KO.md",
+      "sha": "fc1645182ca79c81d0cae2e5c6417fdf0a964a50",
+      "size": 4275,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
       "language_role": "ko"
     },
     {
@@ -14142,6 +14287,16 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md",
+      "sha": "a961d479a9576b8c0b930a08c9209c04779329ae",
+      "size": 3167,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "theory/UNIVERSAL_ADVANCEMENT_ACCESS_v0_1_EN.md",
       "sha": "66869f91869da86e80a220bf228f4adcf7a51872",
       "size": 778,
@@ -14246,6 +14401,16 @@
       "language_role": "ko"
     },
     {
+      "path": "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md",
+      "sha": "55784e93102be14159f30f858ec81e2ad49428a3",
+      "size": 19542,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "THEORY_ACTIVE",
+      "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
+      "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
       "path": "tools/build_public_e007_bundle.py",
       "sha": "d8c5e9228c50476f8d873c49b26812675950df2b",
       "size": 7349,
@@ -14341,5 +14506,15 @@
     "non_self_metadata_corrected": 2,
     "pointer_reclassifications": 13,
     "self_sha_note": "classification self sha/size is non-authoritative because updating the registry changes its own blob; path coverage and all non-self metadata are authoritative for synced_at_head"
+  },
+  "latest_incremental_sync": {
+    "date": "2026-10-02",
+    "source_head": "a4c43d8429e720c5ace132e479d5418528908030",
+    "added_paths": 15,
+    "registered_paths": 1434,
+    "tree_blobs": 1434,
+    "missing": 0,
+    "stale": 0,
+    "semantic_scope": "path-role registration; content truth remains artifact-local"
   }
 }
