@@ -87,6 +87,20 @@
 - `CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md` — 후보생성 누락과 forced-choice closure를 별도 식별
 - `FILTER_AWARE_EPISTEMIC_AUTONOMY_v0_1_KO.md` — 자신의 기억·검색·필터 한계를 알고 교차검증하는 인식주권 후보
 
+## T2.5 — 2026-10-01 검증·공격 축
+
+다음은 현재 이론을 증명한 문서가 아니라 **식별·반례·외부공격·경계축**이다. 각 파일 내부의 KEEP/MODIFY/HOLD/KILL 및 증거유형 판정을 우선한다.
+
+- `C009_CAUSAL_LINEAGE_FORK_TEST_v0_1_KO.md`
+- `CORRECTION_BANDWIDTH_PIPELINE_TEST_v0_1_KO.md`
+- `DOMINATION_DEFAULT_AND_TRANSITIONAL_POWER_PARADOX_v0_1_KO.md`
+- `ICM_OUTSIDE_OPTION_CAPTURE_MEDIATION_TEST_v0_1_KO.md`
+- `ICM_OUTSIDE_OPTION_EXTERNAL_VALIDITY_ATTACK_v0_1_KO.md`
+- `OBSERVABILITY_EROSION_GRADIENT_IDENTIFICATION_TEST_v0_1_KO.md`
+- `OEG_EXTERNAL_ATTACK_ACTIVE_VS_PASSIVE_SURVEILLANCE_v0_1_KO.md`
+- `TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md`
+- `WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md`
+
 ## S06 — 버전 계보 정리
 
 판정 규칙: **family의 현재 진입점이 우선한다.** 구버전 본문 안에 과거의 `CORE/HOLD` 문구가 남아 있어도 현재 판정을 덮어쓰지 않는다.
