@@ -64,3 +64,12 @@ public URL 생성 전 정확히 하나를 기록해야 한다.
 - [ ] D — remain private
 
 funding urgency, CI success 또는 package 준비 요청으로 선택을 추론하지 않는다.
+
+
+## 2026-10-03 결정 및 공개 실행
+
+현재 사용자가 제안된 Apache-2.0 code / CC BY 4.0 text에 대해 ‘입장반전해서 판단후 해’로 판단·실행을 위임했다. 연구자 출처·비공개 경계와 검증자의 실행·수정·비판 가능성을 함께 고려해 Option A를 E007 공개 폴더에만 적용했다. 상업 재사용 허용, 보상·고용·개선물 환원 의무 없음, 준수 중 권한 철회 불가 및 Apache 특허 조항을 실행 전에 설명했다.
+
+공개 범위: https://github.com/gmodrasa7-rgb/project-intersection-public/tree/main/experiments/e007
+공개 commit: 4ab034f1139ba08f429e4e30747caea7ecc975b7
+실제 세부 파일 적용범위: 공개 LICENSE_STATUS.md. 원 비공개 저장소와 공개 폴더 밖 자료는 이 결정 대상이 아니다. 테스트 26개 및 72/31/17 재현 후 공개 파일 16개(폴더 15 + 결과 요약 1) 내용 일치 재조회 완료. 과거 미결정 기록은 당시 상태로 보존한다.
