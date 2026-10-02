@@ -306,3 +306,29 @@ Phase 1의 가장 강한 null/경쟁모형에 다음을 추가한다.
 > H→Y 예측증분은 knowledge stock의 causal effect가 아니라 지속적인 patenting propensity / industry regime / firm strategy의 결과다.
 
 H4를 이기지 못하면 E048–E050 현실 일반화에 사용하지 않는다.
+
+
+## 8.5 2026-10-03 측정 반례 — 누적 patent stock ≠ technological path dependence
+
+선행조사에서 E051의 `H_t=과거 특허 stock의 감쇠합`을 path dependence 자체의 측정치로 읽는 해석을 더 좁힌다.
+
+### 외부 반례
+- Yamaguchi et al. (Journal of Evolutionary Economics, 2025)은 미국 상장기업에서 현재 특허 포트폴리오와 과거 포트폴리오의 cosine proximity를 별도 측정했다. 과거 기술영역에 더 가까울수록 특허 **수량은 증가**하지만 특허 **품질은 감소**하는 trade-off를 보고했다.
+- Bröring et al. (World Patent Information, 2026)은 radical/incremental 특허 구성을 이용한 별도 path-dependence indicator `PD_t`를 제시하고, 낮은 `PD_t`가 emerging technology path 채택 증가와 연결된다고 보고했다.
+
+### 판정
+**MODIFY — H_t patent stock은 history exposure/accumulation proxy이지 path dependence의 직접 측정치가 아니다.**
+
+따라서 Phase 1에서:
+1. 감쇠 patent stock `H_stock`과 portfolio-proximity/reconfiguration `H_path`를 분리한다.
+2. `H_stock → patent quantity` 예측만으로 generative path dependence를 지지하지 않는다.
+3. 가능하면 IPC/CPC technology-vector의 과거 대비 cosine proximity 또는 동등한 reconfiguration 지표를 병렬 측정한다.
+4. quantity와 quality/novelty가 반대방향이면 하나의 innovation outcome으로 합치지 않는다.
+5. proximity도 patent propensity와 표본선택의 영향을 받으므로 조직 rigidity의 직접 관측으로 승격하지 않는다.
+
+### 구별예측
+- 단순 accumulation 설명: `H_stock`은 Y quantity를 예측하지만 `H_path` 추가 후 path-specific outcome 설명력이 거의 없다.
+- path-dependence 설명: 현재 R&D/규모/firm heterogeneity를 통제해도 `H_path`가 technology reconfiguration 또는 quality/novelty에 추가 정보를 준다.
+- measurement-artifact 설명: 효과가 patent-intensive firms/industries 또는 최소 patent-count threshold에 강하게 의존한다.
+
+이 변경은 E048–E050의 현실 타당성을 높이지 않는다. E051의 측정 construct conflation을 줄이는 사전 반증 규칙이다.
