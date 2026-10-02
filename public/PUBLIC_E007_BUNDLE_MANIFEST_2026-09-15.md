@@ -163,3 +163,8 @@ Still required before Public state:
 - real public URL verification.
 
 Until those are satisfied the state remains **Clean Publication Candidate**, not Public.
+
+
+## 2026-10-03 현재 코드 재검증 — 한국어 추가 기록
+
+source snapshot: `d7242191f284d713781129c1720e233c7bd4708d`. Python 3.12 / pytest 9.1.1에서 격리 빌드 및 재실행. 26 tests passed; 72/31/17 및 A 13/8, B 18/9 재현. 과거 24-test 기록은 역사적 결과로 보존하며 현재 테스트 수와 구분한다. 새 candidate는 문서 테스트 수 보정 및 CHECKSUMS.json을 포함한 13파일이며 과거 12파일 archive와 동일한 digest라고 주장하지 않는다. 프로젝트 구현 재실행으로 독립 과학 재현 아님. 공개 요약: https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/E007_TIMING_RESULT.md . 실행 코드의 공개 라이선스는 여전히 미결정이며 자동 부여하지 않았다.
