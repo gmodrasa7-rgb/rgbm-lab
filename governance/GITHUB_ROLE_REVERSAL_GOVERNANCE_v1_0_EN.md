@@ -2,7 +2,7 @@
 
 Status: **ACTIVE / MANDATORY**
 Semantic authority: Korean Original1
-Scope: research artifacts, claims, governance, indexes, manifests, automation outputs, compression, merge, archive, deletion, promotion, canonicalization, and recovery operations in `gmodrasa7-rgb/rgbm-lab`.
+Scope: research artifacts, claims, governance, indexes, manifests, automation outputs, compression, merge, archive, deletion, promotion, canonicalization, and recovery operations in `gmodrasa7-rgb/rgbm-lab` and any Project Intersection family repository whose `DOMAIN_MANIFEST.json` explicitly references this governance. Authority does not automatically extend to repositories without such a manifest reference.
 
 ## 1. Purpose
 
