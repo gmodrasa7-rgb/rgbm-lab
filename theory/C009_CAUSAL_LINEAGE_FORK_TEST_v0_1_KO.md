@@ -48,5 +48,24 @@
 
 이 실험은 copy=identity 또는 copy≠identity를 증명하지 않는다. 검증 대상은 더 좁다. **스냅샷 동일성만으로 운영적 연속성 보존을 충분히 판정할 수 있는가**이다.
 
+
+## 2026-10-02 외부 반례/경계 업데이트 — DBS 정체성 대리변수
+
+증거유형: 외부 문헌 기반 negative/identifiability boundary. C009의 운영적 계보가설을 직접 검증한 결과는 아니다.
+
+관찰:
+- Gilbert·Viaña·Ineichen의 문헌검토는 1,535편 이상을 검토했지만 DBS가 personality/identity/agency/authenticity/autonomy/self 변화를 유발한다는 주장에 비해 이를 직접 뒷받침하는 1차 경험연구가 매우 부족하다고 판정했다.
+- Pugh의 후속 개념분석은 DBS 후 관찰되는 행동·정서·성향 변화와 personality/identity/autonomy/authenticity/agency/self를 하나의 결과변수처럼 묶는 것을 경계하며 개념별 분리를 요구한다.
+
+판정:
+- **KILL(좁은 대리변수 강형)**: “점진적이거나 일부 가역적인 신경개입이라는 사실만으로 causal lineage 보존 또는 numerical identity를 판별할 수 있다.”
+- **C009 본체: UNRESOLVED 유지.** 위 문헌은 스냅샷 동일성 대 인과계보의 추가 운영가치를 직접 비교하지 않는다.
+- 점진성·가역성은 의료안전, 적응, rollback의 변수일 수 있으나 numerical identity의 경험적 판별기로 승격하지 않는다.
+- 행동·성격·자기보고 변화 역시 causal lineage 또는 numerical identity와 동일시하지 않는다.
+
+출처:
+- Gilbert F, Viaña JNM, Ineichen C. “Deflating the ‘DBS causes personality changes’ bubble.” Neuroethics. DOI: 10.1007/s12152-018-9373-8.
+- Pugh J. “Clarifying the Normative Significance of ‘Personality Changes’ Following Deep Brain Stimulation.” Science and Engineering Ethics 26 (2020):1655–1680. DOI: 10.1007/s11948-020-00207-3.
+
 ## 다음 단일 체크포인트
-실제 checkpoint/failover 또는 장기 실행 시스템에서 상태 복원 성공과 인과 계보 보존이 구별되는 사례 1개를 찾아 외부 타당성을 공격한다.
+실제 checkpoint/failover 또는 장기 실행 시스템에서 **동일 snapshot + 다른 lineage**가 recovery attribution 또는 external-side-effect consistency를 바꾸는 현실 사례 1개를 찾아 C009의 남은 운영적 잔차를 직접 KILL-test한다.
