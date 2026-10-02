@@ -2,7 +2,7 @@
 
 상태: **ACTIVE / MANDATORY**
 정본 언어: 한국어 원본1
-적용범위: `gmodrasa7-rgb/rgbm-lab`의 연구자료, claim, governance, index, manifest, 자동화 산출물, 압축·병합·archive·삭제·승격·정본화·복구 작업
+적용범위: `gmodrasa7-rgb/rgbm-lab` 및 각 저장소의 `DOMAIN_MANIFEST.json`이 이 거버넌스를 명시적으로 참조하는 Project Intersection 계열 GitHub 저장소의 자료, claim, governance, index, manifest, 자동화 산출물, 압축·병합·archive·삭제·승격·정본화·복구 작업. manifest 참조가 없는 저장소로 권한이 자동 확장되지는 않는다.
 
 ## 1. 목적
 
