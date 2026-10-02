@@ -49,3 +49,10 @@ outside option에 외생 충격이 있으면서 **고용주의 행위변수**도
 
 ## 다음 단일 체크포인트
 outside option 외생충격 전후의 employer capture/constraining conduct를 직접 관측한 empirical/natural-experiment 연구 1개로 H1을 판별한다.
+
+
+## 2026-10-03 persistence checkpoint
+- 경험적 delta: noncompete 제거 및 reputation portability 개입은 실제 switching을 증가시킨다.
+- 판정: 명목상 exit 허용을 practical exit의 충분한 대리변수로 쓰는 강형은 KILL. 범도메인 C002b는 UNRESOLVED, 신규성은 기존 switching-cost/lock-in 이론 때문에 NARROW.
+- 근거: Cowgill·Freiberg·Starr (2026) 약 14,000 job-offer field experiment; Ciotti·Hornuf·Stenzhorn (2025) online-labor lab-in-the-field.
+- 다음 checkpoint: welfare/IR을 가능한 한 고정하고 switching friction만 외생변화시킨 현실 연구에서 practical-exit의 incremental failure-detection value를 검증.
