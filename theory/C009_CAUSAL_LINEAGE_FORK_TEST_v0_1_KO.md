@@ -67,5 +67,34 @@
 - Gilbert F, Viaña JNM, Ineichen C. “Deflating the ‘DBS causes personality changes’ bubble.” Neuroethics. DOI: 10.1007/s12152-018-9373-8.
 - Pugh J. “Clarifying the Normative Significance of ‘Personality Changes’ Following Deep Brain Stimulation.” Science and Engineering Ethics 26 (2020):1655–1680. DOI: 10.1007/s11948-020-00207-3.
 
+
+## 2026-10-02 현실 시스템 KILL-test — snapshot 밖 external effect
+
+증거유형: 운영 시스템 문서 기반 mechanism/operational evidence. 인간의 수적 동일성에 대한 증거가 아니다.
+
+### 관찰
+Apache Flink의 fault-tolerance 문서는 checkpoint 복구가 source를 되감아 입력을 재생하며, exactly-once가 우선 보장하는 것은 managed state에 대한 효과라고 명시한다. end-to-end exactly-once가 되려면 source가 replayable이어야 하고 sink가 transactional 또는 idempotent여야 한다. 즉 내부 snapshot/state가 같아도 외부 sink에 이미 commit된 효과가 snapshot 경계 밖에 있으면 복구 결과의 중복/불일치 가능성이 남는다.
+
+### 경쟁가설
+운영상 필요한 모든 외부효과와 commit 상태가 snapshot/transaction domain 안에 완전히 포함된다면 별도 추상적 lineage 변수는 필요 없다. 완전한 상태+입력 위치+commit metadata가 충분할 수 있다.
+
+### 판정
+- **MODIFY/NARROW (C009 운영적 잔차)**: “causal lineage 그 자체가 항상 추가정보를 준다”는 강형은 지지되지 않는다.
+- 살아남는 최소구조는 **recovery-relevant causal history가 현재 snapshot에 충분히 표현되지 않은 open external-effect boundary에서 provenance/commit history가 추가정보를 준다**이다.
+- 반대로 외부효과가 transactional/idempotent하게 닫혀 있고 필요한 commit metadata가 상태에 포함되면 별도 lineage 변수는 중복일 수 있다.
+- numerical identity/copy 동일성에는 증거를 추가하지 않는다.
+
+### 검증가능 예측
+동일한 내부 snapshot S에서 외부 sink의 commit history만 다르게 만든 두 복구분기를 비교한다.
+1. non-transactional/non-idempotent sink에서는 replay 후 외부결과가 갈라질 수 있다.
+2. transactional/idempotent sink와 완전한 commit metadata 조건에서는 그 차이가 사라져야 한다.
+후자가 반복 재현되면 C009의 운영 claim은 ‘lineage’가 아니라 **state-boundary completeness / external-effect provenance** 문제로 더 축소한다.
+
+### 출처
+- Apache Flink, Fault Tolerance via State Snapshots: exactly-once state recovery와 end-to-end 조건(source replayable, sink transactional/idempotent).
+  https://nightlies.apache.org/flink/flink-docs-release-1.17/docs/learn-flink/fault_tolerance/
+- Apache Flink, Stateful Stream Processing: checkpoint alignment을 생략하면 restore 시 일부 record가 중복될 수 있음을 설명.
+  https://nightlies.apache.org/flink/flink-docs-release-1.12/concepts/stateful-stream-processing.html
+
 ## 다음 단일 체크포인트
-실제 checkpoint/failover 또는 장기 실행 시스템에서 **동일 snapshot + 다른 lineage**가 recovery attribution 또는 external-side-effect consistency를 바꾸는 현실 사례 1개를 찾아 C009의 남은 운영적 잔차를 직접 KILL-test한다.
+동일 내부 snapshot에서 **외부 commit history만 다르게 통제한 failure-injection 실험**의 실제 측정자료를 찾아, transactional/idempotent closure가 lineage 추가정보를 제거하는지 확인한다.
