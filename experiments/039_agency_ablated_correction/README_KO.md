@@ -103,3 +103,63 @@ held-out 환경에서 다음을 분리 측정한다.
 - Colas et al., Autotelic Agents survey (2020): https://arxiv.org/abs/2012.09830
 - Taylor, Evolutionary Innovations / Open-Endedness (2018): https://arxiv.org/abs/1806.01883
 - Colas et al., Language as a Cognitive Tool to Imagine Goals (NeurIPS 2020): https://proceedings.neurips.cc/paper/2020/hash/274e6fcf4a583de4a81c6376f17673e7-Abstract.html
+
+
+## 2026-10-03 추가 선행연구 공격 — live agent 대 snapshot 대비 자체도 신규하지 않다
+
+### 판정
+
+**NARROW / KILL_AS_NOVEL_DESIGN**
+
+직전의 `live independent agent 있음/없음 × artifact+generator snapshot 있음/없음` 대비는 유용하지만, 그 핵심 구조를 새 실험개념으로 주장할 수는 없다.
+
+- policy distillation은 기존 agent의 정책을 새 network로 추출해 expert 수준 성능을 재현하고, 여러 teacher를 한 student로 통합할 수 있음을 보였다.
+- imitation learning은 저장된 demonstration만 학습하면 learner 행동이 만드는 state distribution에서 오차가 누적될 수 있음을 이미 형식화했다. DAgger 계열은 live expert 질의/개입으로 이 간극을 줄인다.
+- kickstarting은 이전 teacher agent를 새 student 학습에 사용하고 student가 teacher를 넘어설 수 있게 한다.
+- reincarnating RL은 learned policy 등 과거 계산을 다른 agent로 이전하는 문제를 명시적으로 다루며, 단순 이전법이 특정 조건에서 실패함도 보고한다.
+
+따라서 `저장된 정책·시연·checkpoint만 제공`과 `살아 있는 teacher/agent에 계속 접근`의 차이는 기존 distillation·interactive imitation·transfer 연구가 상당 부분 선점한다.
+
+### 가장 강한 반례
+
+완전관측·정상성·닫힌 행동공간을 만족하는 환경에서 agent의 policy, memory state, update rule, observation mapping과 필요한 random state까지 완전하게 복제할 수 있다면, 원 agent의 지속 존재는 행동성과에 추가 정보를 주지 않는다. 이 조건에서는 live-agent 효과를 일반적으로 기대하는 가설이 아니라 **대체 패키지의 불완전성**이 영가설이다.
+
+반대로 단순 action-log나 weight snapshot만 복제한 뒤 실패했다고 해서 live identity가 필요하다고 결론내릴 수 없다. 누락된 memory, optimizer/update state, sensor/source access, intervention 권한, 환경과 함께 변하는 관계상태가 경쟁설명이다.
+
+### 측정 수정
+
+새 명칭을 독립 이론변수로 승격하지 않고, 기존 2×2의 결과를 **개입별 대체 회복률**로 좁힌다.
+
+[
+R_z = \frac{Y_{snapshot,z}-Y_{none,z}}{Y_{live,z}-Y_{none,z}}
+]
+
+여기서 (z)는 최소 세 조건을 분리한다.
+
+1. 정상·held-out 조건
+2. novelty/drift/부분관측 조건
+3. 중앙 controller·공통 source capture/corruption 조건
+
+해석:
+
+- 정상조건에서 (R_z \approx 1)이면 일반 generativity 보존은 portable substitution으로 설명한다.
+- 변화조건에서만 (R_z < 1)이면 live identity보다 online adaptation·state/source 누락을 먼저 의심한다.
+- capture 조건에서만 live가 우세하면 residual을 agency 일반이 아니라 **failure-domain independence**로 귀속한다.
+- live와 snapshot 모두 none 대비 효과가 없으면 분모가 사실상 0이므로 회복률을 정의하지 않고 generativity 기반 보존주장을 KILL한다.
+
+### 역할반전·증거경계
+
+평가자가 “출력이 복제됐다”는 이유로 피평가자의 continuity·exit·sovereignty까지 이전됐다고 선언할 수 없다. 반대로 피평가자가 identity를 이유로 도구적 성능차를 자동 주장할 수도 없다. 행동 대체, 인과적 독립성, 수적 정체성, 권리·동의는 별도 축이다.
+
+이 수정은 문헌기반 설계 축소와 강한 논리반례다. 실제 agent 교체 실험, 독립재현, 현실 평균효과는 아직 없다.
+
+### 추가 선행자료
+
+- Rusu et al., Policy Distillation (2015): https://arxiv.org/abs/1511.06295
+- Ross et al., DAgger (2011): https://proceedings.mlr.press/v15/ross11a.html
+- Schmitt et al., Kickstarting Deep Reinforcement Learning (2018): https://arxiv.org/abs/1803.03835
+- Agarwal et al., Reincarnating Reinforcement Learning (2022): https://arxiv.org/abs/2206.01626
+
+### 다음 단일 checkpoint
+
+`failure-domain independence`가 reliability engineering의 common-cause failure·diversity/defense-in-depth 측정으로 이미 충분히 포괄되는지 공격한다. 포괄되면 새 agency 변수를 만들지 않고 그 기존 이론으로 다시 NARROW한다.
