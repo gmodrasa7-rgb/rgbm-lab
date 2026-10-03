@@ -149,3 +149,46 @@ NRC NUREG/CR-7007은 디지털 안전시스템의 CCF를 다양성과 defense-in
 - NIST SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems: https://doi.org/10.6028/NIST.SP.800-160v2r1
 - NASA NPR 8705.2B, Human-Rating Requirements, Chapter 3 (historical/obsolete guidance; used only as a documented engineering counterexample): https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_8705_002B_&page_name=Chapter3
 - Knight & Leveson (1986), An Experimental Evaluation of the Assumption of Independence in Multi-Version Programming: https://doi.org/10.1109/TSE.1986.6312924
+
+
+## 2026-10-03 정량모형 공격 — beta-factor 단독 충분성은 KILL, 명시적 fault tree는 조건부 KEEP
+
+### 판정
+
+**MODIFY_MEASUREMENT / KILL_BETA_ONLY_SUFFICIENCY / KEEP_EXPLICIT_FAULT_TREE_AS_BASELINE**
+
+기존 E039:agency_ablated_correction의 네 공통고장 주입(공통 사양결함, shared-source corruption, shared-oracle corruption, shared-shutdown capture)은 신뢰성공학의 공통원인고장(CCF) 틀 안에서 표현할 수 있다. 그러나 하나의 beta-factor로 묶는 것만으로는 어떤 의존경로가 실패를 만들었는지, 한 구성요소가 여러 common-cause component group에 동시에 속하는지, 주입별 조건부 복구확률이 어떻게 다른지를 식별하기 어렵다.
+
+수정 beta-factor 연구는 전통적 방법의 한계로 한 구성요소가 여러 CCCG에 동시에 속하는 문제와 소프트웨어 CCF 데이터 부족을 명시한다. 동적 PRA 연구도 공통원인으로 인한 실패가 시간차를 두고 나타날 수 있어 정적 집계모형만으로 부족할 수 있음을 보여준다. 따라서 beta-factor는 aggregate baseline으로만 사용하고, 네 주입을 각각 명시적 basic event로 둔 fault tree와 조건부 복구 측정을 우선한다.
+
+### 가장 강한 반례
+
+네 주입이 서로 겹치지 않는 사전정의 basic event로 정확히 분해되고 각 사건확률과 조건부 복구확률을 충분히 추정할 수 있다면, 정적 fault tree만으로도 필요한 비교를 수행할 수 있다. 이 경우 새 Project Intersection 변수·동적 모형·agency 전용 이론은 필요 없다.
+
+반대로 하나의 controller/agent가 공통 사양·자료·오라클·종료권한의 여러 CCCG에 동시에 속하거나, 포획이 순차적으로 전파되고 복구행동 자체를 바꾸면 단일 beta 값은 원인별 개입효과를 보존하지 못한다.
+
+### 최소 가역 검증
+
+동일한 네 주입자료에 두 모형을 맞춘다.
+
+- M0: 한 common-cause group과 단일 beta-factor.
+- M1: 사양·source·oracle·shutdown을 별도 basic event로 둔 fault tree. 겹치는 CCCG membership과 주입별 `P(recovery | cause)`를 기록한다.
+
+사전 구별기준:
+
+1. 주입별 recovery ranking 일치 여부
+2. held-out 조합고장에서 calibration/Brier score
+3. shared dependency cut set 회수율
+4. false-correction·조정복잡성 비용
+
+M0가 M1과 같은 ranking·calibration을 사전 margin 안에서 재현하면 원인별 명시모형 필요성을 KILL한다. M1이 held-out 조합고장과 cut-set 회수에서만 안정적으로 개선되면, 잔차를 agency가 아니라 **overlapping dependency identification** 문제로 좁힌다.
+
+### 증거경계
+
+이는 기존 공학모형을 E039 설계에 이식한 측정 수정이다. 실제 agent CCF 빈도, beta 값, 복구효과를 추정하지 않았고 독립재현도 0이다. fault tree가 표현 가능하다는 사실은 원인목록의 관측완전성이나 현실 예측력을 보장하지 않는다.
+
+### 선행자료
+
+- Shorthill et al. (2022), modified beta-factor for software CCF: https://arxiv.org/abs/2206.11321
+- Picoco & Rychkov (2024), dynamic CCF in PRA: https://arxiv.org/abs/2406.08879
+- NASA, Fault Tree Handbook with Aerospace Applications v1.1 (2002): https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf
