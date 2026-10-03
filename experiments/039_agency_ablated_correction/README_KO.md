@@ -103,3 +103,49 @@ held-out 환경에서 다음을 분리 측정한다.
 - Colas et al., Autotelic Agents survey (2020): https://arxiv.org/abs/2012.09830
 - Taylor, Evolutionary Innovations / Open-Endedness (2018): https://arxiv.org/abs/1806.01883
 - Colas et al., Language as a Cognitive Tool to Imagine Goals (NeurIPS 2020): https://proceedings.neurips.cc/paper/2020/hash/274e6fcf4a583de4a81c6376f17673e7-Abstract.html
+
+
+## 2026-10-03 선행연구 공격 — failure-domain independence는 신규기제가 아니다
+
+### 판정
+
+**NARROW / KILL_AS_NEW_MECHANISM; EMPIRICAL EFFECT UNRESOLVED**
+
+E039에 남아 있던 `failure-domain independence`의 도구적 핵심은 Project Intersection 고유기제가 아니다. 신뢰성·안전·사이버복원력 분야는 이미 다음 구조를 직접 다룬다.
+
+- common-cause failure(CCF): 복수 채널이 공통 요구사항·설계결함·기반시설·환경·통제면 때문에 함께 실패할 수 있다.
+- design diversity와 defense-in-depth: 동일 고장원인에 노출되지 않는 이질적 기술·아키텍처·기능 경로로 CCF를 완화한다.
+- fault containment / recovery: 고장을 분리하고 독립 복구경로가 남도록 failure domain을 설계한다.
+- 명목 다양성 공격: 서로 다른 구현이라도 같은 라이브러리·운영체제·전원·사양·오라클을 공유하면 다양성이 겉보기뿐일 수 있다.
+
+NRC NUREG/CR-7007은 디지털 안전시스템의 CCF를 다양성과 defense-in-depth로 완화하는 전략을 체계화한다. NIST SP 800-160 Vol.2 Rev.1은 heterogeneity를 common-mode failure 최소화 기법으로 정의하면서, 공통 라이브러리·인프라 때문에 다양성이 실제보다 커 보일 수 있으므로 독립성을 분석해야 한다고 명시한다. NASA human-rating guidance도 redundancy 자체는 안전을 보장하지 않으며, 서로 다른 중복 채널도 공통 전원경로를 공유하면 단일 고장으로 함께 상실될 수 있다고 지적한다. Knight–Leveson의 다중버전 실험은 독립 개발된 구현의 실패가 통계적으로 독립이라는 가정을 기각했다.
+
+따라서 `live agent가 중앙 controller capture에서만 이긴다 → failure-domain independence`라는 E039의 귀속은 유효한 **기존 신뢰성공학 baseline**이지 새 개념이 아니다.
+
+### 가장 강한 반례와 경계
+
+독립개체 수, 모델 수, 구현 다양성은 실제 failure-domain independence의 충분조건이 아니다. 공통 사양, 학습자료, evidence acquisition, 평가 오라클, 권한층, 전원·네트워크, shutdown fate 중 하나가 지배적 cut set이면 복수 개체도 함께 실패할 수 있다. 반대로 하나의 controller도 충분히 분리된 기술·자료·권한·복구경로를 유지하면 일부 CCF에 대해 복수 controller와 동등할 수 있다.
+
+또한 다양성은 무조건 이득이 아니다. 복잡성·비용·관리부담·공격표면을 늘려 총위험을 악화시킬 수 있다. 따라서 “더 많은 독립개체”가 아니라 **선언된 공통원인 고장 아래에서 검증된 fault containment와 조건부 복구확률**을 측정해야 한다.
+
+### 다음 최소 구별검증
+
+기존 E039의 B/D 비교를 다음처럼 좁힌다.
+
+1. controller 수가 아니라 공통 dependency cut set을 명시한다.
+2. 동일 예산에서 공통 사양결함, shared-source corruption, shared-oracle corruption, shared-shutdown capture를 각각 주입한다.
+3. 각 조건에서 정상 성능이 아니라 `P(recovery | injected common cause)`와 오탐·조정비용을 함께 측정한다.
+4. 겉보기 다양성이 같아도 실제 shared dependency를 제거한 조건에서만 회복이 개선되는지 본다.
+
+이 실험에서 live independent agent의 추가효과가 실제 failure-domain 분리 후에도 남지 않으면 도구적 agency-preservation 주장은 계속 KILL/NARROW한다. 남는 sovereignty·practical exit·continuity는 신뢰성 효용으로 환원하지 않는 별도 규범·통제 축이다.
+
+### 증거경계
+
+이 판정은 기존 공학 문헌으로 메커니즘 신규성을 제거한 것이다. Project Intersection의 특정 agent 시스템에서 CCF 완화효과가 재현됐다는 실증, 또는 sovereignty의 규범적 정당화를 제공하지 않는다. real-agent ablation과 독립재현은 여전히 0이다.
+
+### 선행자료
+
+- NRC, NUREG/CR-7007, Diversity Strategies for Nuclear Power Plant Instrumentation and Control Systems: https://www.nrc.gov/docs/ML1005/ML100541256.pdf
+- NIST SP 800-160 Vol. 2 Rev. 1, Developing Cyber-Resilient Systems: https://doi.org/10.6028/NIST.SP.800-160v2r1
+- NASA NPR 8705.2B, Human-Rating Requirements, Chapter 3 (historical/obsolete guidance; used only as a documented engineering counterexample): https://nodis3.gsfc.nasa.gov/displayCA.cfm?Internal_ID=N_PR_8705_002B_&page_name=Chapter3
+- Knight & Leveson (1986), An Experimental Evaluation of the Assumption of Independence in Multi-Version Programming: https://doi.org/10.1109/TSE.1986.6312924
