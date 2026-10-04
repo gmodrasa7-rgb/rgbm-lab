@@ -14,6 +14,8 @@
 
 [6개 질문별 이론·실험·반례·공백](RESEARCH_QUESTIONS_v0_1_KO.md)
 
+> **연구 상태·재평가 규칙:** [ROS — 재평가의무 보류](governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md)
+
 ## 연구 머릿말
 
 *v1.3 · 2026-09-29 · 한국어 원본1*
