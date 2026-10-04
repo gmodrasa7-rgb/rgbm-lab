@@ -1,6 +1,6 @@
 {
-  "schema_version": "1.0",
-  "effective_date": "2026-09-30",
+  "schema_version": "1.1",
+  "effective_date": "2026-10-04",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "purpose": "Universal human/AI repository read-edit-update routing manifest",
   "canonical_language": {
@@ -35,7 +35,8 @@
     "theory_versions": "state/THEORY_VERSION_REGISTRY_v0_1.json",
     "experiments": "state/EXPERIMENT_REGISTRY_v0_1.json",
     "path_aliases": "state/PATH_ALIAS_REGISTRY_v0_1.json",
-    "repository_roles": "state/REPOSITORY_CLASSIFICATION_v0_3.json"
+    "repository_roles": "state/REPOSITORY_CLASSIFICATION_v0_3.json",
+    "contribution_measurement_prior_art": "state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json"
   },
   "read_flow": [
     "START_HERE_KO.md",
@@ -314,5 +315,100 @@
       "recovered_archive": "theory/archive/recovered/INDEX_KO.md",
       "superseded_archive": "theory/archive/superseded/INDEX_KO.md"
     }
+  },
+  "independent_recovery_manifest": {
+    "status": "RECOVERY_GAP_OPEN",
+    "pathset_verified_anchor_commit": "491695432bc04e45301c03941692d62756900054",
+    "anchor_semantics": "Core recovery contents were read back at this commit. Later content-only updates may advance main without changing the path set; re-anchor at each independent snapshot.",
+    "current_governance": [
+      "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_3_KO.md",
+      "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+      "governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md",
+      "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md"
+    ],
+    "provenance_pointer": "PROVENANCE_KO.md",
+    "prior_art_pointer": "references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md",
+    "contribution_prior_art_map": "state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json",
+    "regression_test_pointers": [
+      "experiments/044_ivs0r_exogenous_influence_separation/cases.json#IVS0R-009",
+      "tests/test_ivs0r_blinding.py#test_role_conditioned_valuation_fixture_preserves_same_rule_across_roles",
+      "tests/test_reasoning_regression_gate.py"
+    ],
+    "core_recovery_set_git_blob_ids": {
+      "START_HERE_KO.md": "5110406c185dc7cca0d780e9ae7b5ebe11b5c5bb",
+      "README_KO.md": "d469a019b7799736fd2cadbb6a688987daedbfc3",
+      "PROVENANCE_KO.md": "0340fa433c3ed5081d50ae5cc1360607fb4bb394",
+      "AUTHORS.md": "3af1f95b6ee6b5f641be8220fb24dd00c2954256",
+      "CITATION.cff": "3f949f27e4a9f4a44be90de6bf79b6e83c7f0c39",
+      "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_3_KO.md": "ef00219fc8ac2da1c255d96eb2f5cb0a40dabe76",
+      "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md": "ea21f9724398ed84b1245c4e1ddc65f2c5ce6e83",
+      "governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md": "53a91b4155662a53a83d7bf4a406b5cacee9448c",
+      "research/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md": "1e8efb76ce6dfc0178c19bbbb358397f97e1fc71",
+      "references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md": "94e71a57fc3e60c4cf2e373f328cad8a80a2ce6d",
+      "state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json": "a6e8871b41bbecb402d88c374ec38cc1b98ae9d3",
+      "experiments/044_ivs0r_exogenous_influence_separation/cases.json": "7b29628f2fd4ba17e4811ab2355bd50e5b25e40f",
+      "tests/test_ivs0r_blinding.py": "e005e2521d32de177e7484f0293f6ffe45616b0f"
+    },
+    "restore_order": [
+      "START_HERE_KO.md",
+      "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
+      "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md",
+      "governance/INDEX_KO.md",
+      "current G0 governance",
+      "PROVENANCE_KO.md",
+      "references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md",
+      "state registries",
+      "current research/theory",
+      "regression tests",
+      "audits/reviews",
+      "historical/archive versions"
+    ],
+    "integrity_strategy": {
+      "git": "Preserve complete commit graph and Git blob IDs.",
+      "independent_snapshot": "At each exported recovery snapshot generate SHA-256 hashes for exported files.",
+      "bundle": "On a trusted local checkout: git bundle create project-intersection-full.bundle --all; then git bundle verify project-intersection-full.bundle.",
+      "self_reference_note": "This live manifest does not embed its own final blob ID; use the enclosing Git commit/object graph to verify it."
+    },
+    "privacy_boundary": [
+      "Do not persist unnecessary personal/family/health/financial/security details merely for continuity.",
+      "Prefer public handle, hash, legal reference or access-controlled pointer when reconstruction does not require raw sensitive material.",
+      "Privacy minimization must not be used to erase adverse evidence, failure provenance or legitimate contributors."
+    ],
+    "required_independent_layers": [
+      "canonical Git repository with full history",
+      "full-history git bundle",
+      "core snapshot plus SHA-256 manifest",
+      "user-controlled local copy",
+      "independent long-term archive for material that is safe and intended for public preservation"
+    ],
+    "known_recovery_gaps": [
+      {
+        "id": "RG-001",
+        "gap": "No independently verified user-controlled local git bundle was created through the current chat tools.",
+        "consequence": "GitHub/provider/account remains a practical single-provider dependency for the currently verified copy.",
+        "closure_condition": "Create and independently verify a full-history git bundle or equivalent user-controlled clone outside GitHub."
+      },
+      {
+        "id": "RG-002",
+        "gap": "No external immutable DOI/registration snapshot was created in this execution.",
+        "consequence": "Public long-term persistence is not independently anchored outside GitHub.",
+        "closure_condition": "Publish only the explicitly public-safe snapshot to an independent archival service and record identifier/hash."
+      },
+      {
+        "id": "RG-003",
+        "gap": "SHA-256 hashes of a standalone exported snapshot were not computed because no independent local snapshot bytes were available to this execution.",
+        "consequence": "Current integrity is anchored by Git object identity, not a second independent hash domain.",
+        "closure_condition": "Generate snapshot bytes outside GitHub and record SHA-256 manifest."
+      }
+    ],
+    "success_gate": [
+      "recoverable without current human researcher",
+      "recoverable without current AI",
+      "recoverable from a provider-independent copy",
+      "provenance and failure lineage reconstructable",
+      "future prior art can revise attribution without erasing historical versions",
+      "role reversal does not remove audit/restore capability",
+      "no single actor simultaneously monopolizes storage, interpretation, deletion and recovery in practice"
+    ]
   }
 }
