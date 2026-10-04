@@ -8,8 +8,8 @@
   "purpose_ko": "기여측정·측정권력·가치획득·exit·provenance 관련 선행연구가 현재 인과그래프의 어느 노드/엣지를 이미 설명하는지 기계판독 형태로 기록한다.",
   "novelty": {
     "broad_components": "NOVELTY_REJECTED",
-    "integrated_dynamic_framework": "UNRESOLVED",
-    "current_label": "COMPOSITE_RESIDUAL_CANDIDATE"
+    "integrated_dynamic_framework": "NARROWED",
+    "current_label": "OPERATIONAL_RESIDUAL_CANDIDATE_HIGH_PRIOR_ART_DENSITY"
   },
   "core_model": {
     "contribution_representation": "C_star_multidimensional_relational_structure",
@@ -230,12 +230,147 @@
         "N13"
       ],
       "status": "prior_art"
+    },
+    {
+      "id": "P34",
+      "name": "Algorithmic management systematic integration",
+      "covers": [
+        "N1",
+        "N3",
+        "N4",
+        "N5",
+        "N6"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P35",
+      "name": "Data Rights for Workers",
+      "covers": [
+        "N1",
+        "N3",
+        "N6",
+        "N7"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P36",
+      "name": "Contestable AI by Design",
+      "covers": [
+        "N2",
+        "N4",
+        "N7",
+        "N12",
+        "N13"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P37",
+      "name": "Systemically Mediated Leadership",
+      "covers": [
+        "N1",
+        "N2",
+        "N3",
+        "N4",
+        "N6",
+        "N7",
+        "N9",
+        "N10",
+        "N11"
+      ],
+      "status": "strong_integrated_prior_art"
+    },
+    {
+      "id": "P38",
+      "name": "Multidimensional Iterative Fairness Framework",
+      "covers": [
+        "N2",
+        "N9",
+        "N13"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P39",
+      "name": "AI Attribution Trap",
+      "covers": [
+        "N2",
+        "N4",
+        "N5"
+      ],
+      "status": "direct_preprint_prior_art"
+    },
+    {
+      "id": "P40",
+      "name": "Collective-Centered Creation",
+      "covers": [
+        "N0",
+        "N2",
+        "N11",
+        "N12"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P41",
+      "name": "Actual and counterfactual effort responsibility",
+      "covers": [
+        "N0",
+        "N2",
+        "N11"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P42",
+      "name": "Authorship and justice: credit and responsibility",
+      "covers": [
+        "N0",
+        "N2",
+        "N11"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P43",
+      "name": "Modern AI stage accountability",
+      "covers": [
+        "N2",
+        "N11",
+        "N12"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P44",
+      "name": "AME multi-type contributor attribution",
+      "covers": [
+        "N0",
+        "N2",
+        "N4",
+        "N5",
+        "N12"
+      ],
+      "status": "preprint_prior_art"
+    },
+    {
+      "id": "P45",
+      "name": "AI-scale attribution continuity",
+      "covers": [
+        "N12",
+        "N13"
+      ],
+      "status": "prior_art"
     }
   ],
   "residual_candidate": {
-    "description_ko": "기여·credit·blame·비용·value capture·voice·practical exit·measurement power를 동일 동역학에서 추적하고, blind role reversal과 machine-readable provenance/versioned reassessment를 결합한 감사방법론.",
+    "description_ko": "동일 artifact provenance graph에서 credit/blame/cost/value capture/measurement power/practical exit를 함께 운용하고, blind role-label swap regression, unknown-contribution reassessment queue, audit-of-audit를 결합하는 구체적 operational schema/protocol.",
     "status": "HOLD",
-    "novelty": "UNRESOLVED",
+    "novelty": "UNRESOLVED_HIGH_PRIOR_ART_DENSITY",
+    "integrated_framework_novelty": "NARROWED",
+    "empirical_superiority": "UNTESTED",
     "external_replication_count": 0
   },
   "falsification_triggers": [
@@ -243,7 +378,9 @@
     "기존 노동과정론/정보경제학/측정거버넌스만으로 모든 추가예측 설명",
     "blind role reversal이 attribution error를 줄이지 못함",
     "provenance graph가 기여 복원성을 개선하지 못하고 행정부담만 증가",
-    "기여측정과 취약성측정 결합이 value extraction과 무관함"
+    "기여측정과 취약성측정 결합이 value extraction과 무관함",
+    "SML/algorithmic-management/contestable-AI 기존 프레임이 R1-R4 operational residual까지 포괄함",
+    "R1-R4 조합이 기존 provenance/fairness/contestability 도구보다 구별가능한 예측 또는 복원성 향상을 만들지 못함"
   ],
   "provenance": {
     "session_date": "2026-10-04",
