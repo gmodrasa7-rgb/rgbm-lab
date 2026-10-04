@@ -172,10 +172,10 @@ ICM 역시 반증·수정·대체·폐기 대상이다. 이 머릿말의 네 요
 
 - 한국어 = 원본1 / 연구 통제 언어
 - 영어 = 필요 시 생성하는 외부 검토·재현용 번역
-- 관찰 → 가설 → 숨은 가정 → 경쟁가설 → 강한 반례 → 예측 → 최소비용 실험 → KEEP/MODIFY/HOLD/KILL
+- 관찰 → 가설 → 숨은 가정 → 경쟁가설 → 강한 반례 → 예측 → 최소비용 실험 → ACTIVE/MODIFY/HOLD/ROS/NOVELTY_REJECTED/UNSUPPORTED/NARROWED/UNRESOLVED
 - 미관측을 자동으로 거짓으로 바꾸지 않는다.
 - 내부 자신감·모델 합의·시뮬레이션 성공은 현실 검증으로 승격하지 않는다.
-- negative result와 KILL된 분기도 보존한다.
+- negative result와 비활성·기각·축소·ROS 분기도 provenance와 재평가 가능성을 구분해 보존한다.
 - 현재 이론과 프로젝트 자체를 보호하지 않는다. 더 좋은 증거와 수정 가능성을 보호한다.
 
 ## 현재 GitHub 역할
@@ -287,7 +287,7 @@ GitHub는 현재:
 - 한글 원본1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
 - 영어 참고 번역: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - 목적: 창시자 부재에도 인간·AI·미래 지능체가 공개 정본·반증절차·provenance를 통해 연구를 독립적으로 이어갈 수 있게 한다.
-- 창시자 의도는 권위가 아니며, 후속 연구자는 기존 결론을 MODIFY/KILL할 수 있다.
+- 창시자 의도는 권위가 아니며, 후속 연구자는 동일한 증거기준으로 기존 결론을 MODIFY/NARROW/NOVELTY_REJECTED/UNSUPPORTED/ROS 등으로 갱신할 수 있다.
 
 
 ## 확장 연구 — 관계적 연속성·비소유 후보
