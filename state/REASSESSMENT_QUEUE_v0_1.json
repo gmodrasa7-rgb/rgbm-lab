@@ -1,0 +1,26 @@
+{
+  "schema_version": "0.1",
+  "status": "ACTIVE_POINTER_REGISTRY",
+  "canonical_policy": "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+  "purpose_ko": "ROS 상태 artifact를 찾고 관련 변화가 생겼을 때 재평가 후보를 식별하기 위한 기계판독 pointer. 상세 근거의 정본은 각 원 artifact에 있다.",
+  "invariants": [
+    "queue는 연구본문의 정본이 아니다.",
+    "ROS는 현재 비활성화와 미래 조건부 재평가를 함께 뜻한다.",
+    "선행연구 중복만으로 ROS를 부여하지 않는다.",
+    "현재 변화가 핵심 전제를 실질적으로 바꿀 가능성이 있을 때만 재평가 후보로 올린다.",
+    "창시자·AI·스폰서·기업·외부 연구자의 artifact에 같은 상태판정 규칙을 적용한다."
+  ],
+  "fields": {
+    "artifact_id": "stable local identifier",
+    "canonical_path": "current canonical artifact path",
+    "status": "ROS",
+    "status_date": "YYYY-MM-DD",
+    "reason_codes": "array",
+    "key_assumptions": "array",
+    "reassessment_triggers": "array",
+    "prior_art_refs": "array",
+    "provenance_path": "string or null",
+    "last_review_commit": "git commit sha or null"
+  },
+  "items": []
+}
