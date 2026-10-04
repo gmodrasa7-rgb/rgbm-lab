@@ -108,3 +108,8 @@
 - 현재 경로 완전성은 `REPOSITORY_CLASSIFICATION_v0_3.json`과 실제 recursive tree의 path-set 일치로 판정한다.
 - ordinary content 수정은 전수 재스캔을 요구하지 않는다. 구조변경 때만 관련 index/classification을 증분 동기화한다.
 
+
+
+## 기여측정 선행연구 map
+
+- `CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json` — node/edge별 prior-art coverage, broad novelty rejection, residual HOLD 후보, 재평가 trigger를 기계판독으로 기록.
