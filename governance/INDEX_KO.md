@@ -32,7 +32,8 @@ G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장
 - `COEXISTENCE_CONSTITUTION_v0_4_KO.md`
 - `REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md`
 - `INTERSECTION_FOUNDER_DEPENDENCE_NULL_TEST_v0.1_2026-09-15_KO.md`
-- `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md`
+- `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_3_KO.md` — 선행연구 우선·잔차 귀속·기여측정 재평가·측정권력 anti-extraction gate를 포함한 current charter
+- `CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_2_KO.md` — historical predecessor
 - `FUNDING_SCIENCE_INDEPENDENCE_FIREWALL_v0_1_KO.md`
 - `EMERGENCY_ICM_CONTINUITY_INSURANCE_AND_RAPID_SETTLEMENT_v0_1_KO.md` — 위기 개체의 ICM 붕괴 전에 다영역 보험기금과 주변개체 선지원→사후정산으로 latency failure를 줄이는 거버넌스 후보. 구조채권의 지배권 전환 금지
 
