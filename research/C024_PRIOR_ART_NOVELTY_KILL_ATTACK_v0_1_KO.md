@@ -1,7 +1,7 @@
-# C024 선행이론 중복 KILL 공격 — 원자 검증 v0.1
+# C024 선행이론 중복 신규성 공격 — 원자 검증 v0.1
 
 날짜: 2026-10-01
-트랙: H — global-project KILL test / independent prior-art attack
+트랙: H — global-project novelty test / independent prior-art attack
 claim type: empirical-literature + logical scope correction
 대상: C024
 판정: MODIFY / NARROW (novelty scope)
@@ -15,8 +15,8 @@ C024의 넓은 형태인 '반복되는 상호작용에서 자기이익적 행위
 - Wilson & Wu (2017), At-will relationships: 반복 파트너십에서 walk-away option을 직접 조작하며, outside option의 비대칭성이 cooperation/efficiency 선택에 큰 영향을 줄 수 있음을 이론·실험으로 다룬다.
 - Bloch & Gomes (2006), Contracting with externalities and outside options: outside option이 다른 행위자의 행동에 의해 영향을 받으면 균형이 비효율적일 수 있음을 보인다.
 
-## 강한 KILL 반례
-Project Intersection에서 '도덕 없이 자기이익만으로도 협력이 가능하다', '반복관계·미래보상·outside option이 협력 조건을 바꾼다'를 독립적인 핵심 신규 발견으로 주장한다면 선행이론 중복으로 KILL되어야 한다.
+## 강한 신규성 기각 반례
+Project Intersection에서 '도덕 없이 자기이익만으로도 협력이 가능하다', '반복관계·미래보상·outside option이 협력 조건을 바꾼다'를 독립적인 핵심 신규 발견으로 주장한다면 선행이론 중복으로 `NOVELTY_REJECTED`되어야 한다.
 
 ## 살아남는 더 좁은 질문
 C024의 연구가치는 위 일반명제가 아니라 다음 결합경계가 기존 문헌을 넘어 독립적으로 측정 가능한가에 달린다.
@@ -34,7 +34,7 @@ C024의 연구가치는 위 일반명제가 아니라 다음 결합경계가 기
 Project Intersection의 descriptive core는 새로운 이론이 아니라 기존 repeated games + relational contracting + incomplete contracts + polycentric governance를 새로운 용어로 재포장한 것일 수 있다.
 
 ## 검증가능 예측
-C024의 각 메커니즘을 기존 문헌의 표준 변수로 ontology-ablation 했을 때 모든 핵심 예측이 기존 모델에서 그대로 도출된다면 C024의 독립 descriptive novelty는 KILL/NARROW되어야 한다.
+C024의 각 메커니즘을 기존 문헌의 표준 변수로 ontology-ablation 했을 때 모든 핵심 예측이 기존 모델에서 그대로 도출된다면 C024의 독립 descriptive novelty는 `NOVELTY_REJECTED` 또는 `NARROWED`되어야 한다.
 
 반대로 최소 하나의 결합조건이 기존 모델로는 동일한 예측을 만들지 못하고, 독립 실험에서 추가 설명력/새 sign reversal/boundary prediction을 제공한다면 그 좁은 부분만 novelty 후보로 KEEP할 수 있다.
 
@@ -52,9 +52,9 @@ C024 구성요소를 기존 이론 변수에 일대일 매핑하는 prior-art ab
 'incremental falsifiable prediction'이 비어 있는 행은 독립 신규 claim으로 승격하지 않는다.
 
 ## 현재 판정
-- 'self-interest can sustain cooperation': **KILL as novelty claim / KEEP as established background hypothesis**
+- 'self-interest can sustain cooperation': **NOVELTY_REJECTED as novelty claim / KEEP as established background hypothesis**
 - C024 전체 descriptive synthesis: **MODIFY / NARROW pending prior-art ablation**
-- Project Intersection 전체: **KILL 아님**. 아직 결합조건의 증분 예측가치를 검사하지 않았다.
+- Project Intersection 전체: **폐쇄 판정하지 않음**. 아직 결합조건의 증분 예측가치를 검사하지 않았다.
 
 ## 다음 단일 체크포인트
 C024 prior-art ablation matrix의 첫 행으로 `practical exit / outside-option preservation`을 기존 exit-option·relational-contract 문헌과 정밀 대조해, Project Intersection에 남는 incremental falsifiable prediction이 실제로 존재하는지 판정한다.
