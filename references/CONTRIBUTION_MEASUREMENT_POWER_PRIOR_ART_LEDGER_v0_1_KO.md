@@ -229,3 +229,101 @@
 - 그 감사체계 자체가 감시·행정부담·추출권력을 만드는지 다시 감사
 
 상태: **COMPOSITE RESIDUAL CANDIDATE / HOLD / NOVELTY UNRESOLVED**
+
+
+## 통합 프레임 직접 공격 — 2026-10-04 추가
+
+### P34 — Algorithmic management systematic integration
+- Kadolkar et al. (2025), "Algorithmic management in the gig economy: A systematic review and research integration", Journal of Organizational Behavior.
+- DOI: 10.1002/job.2831
+- 귀속: algorithmic management를 monitoring, information/power/calculative asymmetries, direct/indirect control, dynamically adjusting prices가 결합된 체계로 정의.
+- 제거: 측정→정보·계산권력→통제→가격/보상의 연결을 Project Intersection의 독립 통합발견으로 주장하지 않음.
+
+### P35 — Data Rights for Workers
+- Pauline Kim & Rachel Leavitt (forthcoming 2026), "Data Rights for Workers", Boston University Law Review.
+- 현재 공개본: Washington University / SSRN.
+- 귀속: 노동자 데이터 수집·알고리즘 관리가 deskilling, 불안정 노동시간, 임금·노동조건에 영향을 줄 수 있으며, 개인 privacy가 아니라 collective data interests와 worker participation/voice가 필요하다고 주장.
+- 제거: 측정권 증가에 대응하여 피측정자의 집단적 voice·참여·가치공유 권한을 함께 높여야 한다는 노동영역 일반론.
+
+### P36 — Contestable AI by Design
+- Alfrink et al. (2023; online 2022), "Contestable AI by Design: Towards a Framework", Minds and Machines.
+- DOI: 10.1007/s11023-022-09611-z
+- 귀속: sociotechnical system 전체의 traceability, scrutiny, intervention, appeal, stakeholder co-construction, post-deployment QA를 contestability 설계로 결합.
+- 제거: explainability만이 아니라 실제 challenge/intervention/traceable decision chain이 필요하다는 일반론.
+
+### P37 — Systemically Mediated Leadership
+- 2026, "Systemically Mediated Leadership in AI-Enabled Organizations: A Socio-Technical Systems Theory of Distributed Judgment, Feedback, and Accountability", Systems 14(8):984.
+- 귀속: 인간·AI·조직루틴·거버넌스기관·affected stakeholder를 nested system으로 두고 recursive feedback, power asymmetry, responsibility, legitimacy, contestability, exit capacity, accumulated dependency/trust/expertise를 하나의 동역학으로 통합.
+- 중요: Project Intersection의 통합 residual과 직접 중첩하는 강한 선행.
+- 제거: "AI 매개 측정/판단→권력→피드백→contestability/exit 변화→축적상태→다음 권력"이라는 통합 재귀골격의 신규성 주장을 강하게 축소.
+
+### P38 — Multidimensional Iterative Fairness Framework
+- 2026, "A systematic exploration of fairness requirements, modeling, and operationalization in engineering AI-based software systems", Journal of Systems and Software.
+- DOI: 10.1016/j.jss.2026.113066
+- 귀속: 107개 연구를 바탕으로 fairness를 context-dependent, testable, traceable, revisable lifecycle requirement로 보고 monitoring/revision/ownership/governance를 통합.
+- 제거: 공정성 metric·요구사항을 고정하지 않고 lifecycle 전체에서 versioned/iterative reassessment해야 한다는 넓은 주장.
+
+### P39 — Attribution–Allocation discontinuity
+- Ray R (2026), "The AI Attribution Trap: Why Current Measurement Regimes cannot Settle who Deserves Value", SSRN preprint.
+- SSRN 7321561 / DOI 10.2139/ssrn.7321561.
+- 상태 주의: 2026-08 preprint; peer-review 확인되지 않음.
+- 귀속: contribution measurement(attribution)과 value distribution(allocation)은 동일 문제의 두 단계가 아니며 측정정밀화만으로 정당한 분배규칙을 결정할 수 없다고 주장.
+- 제거: 기여측정과 보상/배분을 분리해야 한다는 AI-agent 경제 맥락의 직접 선행.
+- 증거등급: 개념적 직접성 높음 / 출판검증 낮음.
+
+### P40 — Collective-Centered Creation
+- "Engaging the many-hands problem of generative-AI outputs: a framework for attributing credit", AI and Ethics.
+- DOI: 10.1007/s43681-024-00440-7
+- 귀속: GenAI 산출물을 사용자·training-data creators·developers·AI systems 등 many hands의 collective creation으로 보고 contribution/credit/responsibility를 분리.
+- 제거: 인간·AI·데이터·개발자 기여를 하나의 'creator'에 흡수하지 말자는 GenAI 영역 일반론.
+
+### P41 — Credit/blame actual + counterfactual effort
+- Xiang, Landy, Cushman, Vélez, Gershman (2023), "Actual and counterfactual effort contribute to responsibility attributions in collaborative tasks", Cognition 241:105609.
+- DOI: 10.1016/j.cognition.2023.105609
+- 귀속: 공동과업 책임판단에서 actual effort와 counterfactual difference-making이 함께 작동함을 실험.
+- 제거: 실제 행동량과 반사실적 차이만들기 능력을 함께 봐야 한다는 기본 아이디어.
+
+### P42 — Authorship and justice: credit and responsibility
+- "Authorship and justice: Credit and responsibility" (2020).
+- PubMed PMID: 32657620.
+- 귀속: 서로 다른 기여유형은 단일순위로 commensurate하기 어렵고, credit과 responsibility는 각자의 실제 contribution/error에 맞춰 분리해야 한다는 주장.
+- 제거: 서로 다른 기여유형을 하나의 숫자로 강제하고 credit과 blame을 묶는 것에 대한 비판의 일반론.
+
+### P43 — Modern AI stage accountability
+- Zhang, Du, Ma, Lakkaraju (ICML 2026), "Who Gets Credit or Blame? Attributing Accountability in Modern AI Systems", PMLR 306.
+- 귀속: pretraining/fine-tuning/alignment 등 개발단계별 counterfactual stage effect로 성공·실패 accountability를 추적.
+- 제거: AI 파이프라인의 다단계 credit/blame을 counterfactual로 분해하자는 기술적 일반론.
+
+### P44 — AME multi-type contributor attribution
+- Shi, Pei, Gao, Zhang (2026), "AME: A Multi-Type Contributor Attribution Framework in Generative AI Markets", arXiv:2606.16075.
+- 상태 주의: preprint.
+- 귀속: heterogeneous contributor valuation + rights mapping + trustworthy execution을 하나의 value-allocation workflow로 결합.
+- 제거: GenAI 시장에서 attribution→rights→revenue allocation을 통합하자는 넓은 방법론 신규성.
+- 증거등급: 직접성 높음 / peer-review 미확인.
+
+### P45 — Preserving attribution and accountability in AI-scale systems
+- 2026, Discover Artificial Intelligence, "Preserving attribution and accountability in AI-scale systems".
+- DOI: 10.1007/s44163-026-01415-9
+- 귀속: AI-scale transformation 아래 authorship·temporal priority의 attribution collapse를 provenance infrastructure로 보존하는 문제.
+- 제거: AI 시대 attribution continuity를 기계적 provenance로 보존해야 한다는 일반론.
+
+## 통합 신규성 판정 갱신
+
+P34–P45를 추가하면 기존 `COMPOSITE RESIDUAL CANDIDATE`도 더 강하게 축소된다.
+
+특히:
+- P34가 measurement/monitoring→asymmetry→control→pricing을 이미 통합.
+- P37이 recursive feedback, accumulated states, power, responsibility, contestability, exit capacity를 하나의 sociotechnical system으로 이미 통합.
+- P36/P38이 contestability·traceability·iterative reassessment를 이미 통합.
+- P39/P40/P42/P43/P44가 attribution·allocation·credit·blame·multi-contributor 문제를 직접 다룸.
+- P45가 AI-scale provenance continuity를 다룸.
+
+따라서 현재 남는 후보는 더 이상 "통합 동역학 자체"라고 넓게 부르기 어렵다.
+
+현재 가능한 좁은 잔차는:
+1. 위 선행축을 **동일 provenance graph**에서 artifact-level로 함께 운용하는 구체적 연구도구;
+2. `blind role-label swap`을 기여·보상·credit/blame 평가의 regression test로 표준화하고 실제 편향감소를 측정하는 실험 프로토콜;
+3. 현재 metric이 놓친 unknown contribution을 열린 taxonomy와 future reassessment queue로 연결하는 구현;
+4. 감사·provenance 체계 자체가 administrative burden·surveillance·new control power가 되는지를 동일 gate로 역감사하는 실행절차.
+
+이 4개도 신규성은 **UNRESOLVED / HIGH PRIOR-ART DENSITY**다.
