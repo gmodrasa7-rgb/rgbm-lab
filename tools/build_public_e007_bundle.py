@@ -42,9 +42,9 @@ FORBIDDEN_PATTERNS = {
 EXPECTED_SUMMARY = {
     "grid_version": "kf002-v2-target-symmetric",
     "total_cases": 72,
-    "timing_sensitive_cases": 31,
+    "timing_sensitive_cases": 36,
     "classification_sensitive_cases": 17,
-    "history_sensitive_cases": 31,
+    "history_sensitive_cases": 36,
 }
 
 
@@ -114,8 +114,8 @@ def build() -> None:
         "PYTHONDONTWRITEBYTECODE=1 python -m pytest -q\n"
         "PYTHONDONTWRITEBYTECODE=1 python timing_probe.py --summary-only --check\n"
         "```\n\n"
-        "Expected isolated regression result: **24 passed**.\n"
-        "Expected timing summary: 72 cases; 31 timing/history-sensitive; 17 classification-sensitive.\n"
+        "Expected isolated regression result: **27 passed**.\n"
+        "Expected timing summary: 72 cases; 36 timing/history-sensitive; 17 classification-sensitive.\n"
         "These are synthetic-model sensitivity counts, not empirical probabilities.\n",
         encoding="utf-8",
     )

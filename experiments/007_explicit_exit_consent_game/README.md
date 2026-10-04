@@ -63,12 +63,14 @@ A re-audit found a bug in the first parameter probe: it varied `xb` for both mov
 Corrected deterministic sweep (`kf002-v2-target-symmetric`):
 
 - 72 total cases;
-- 31/72 (43.1%) change policy history and/or classification between baseline and execute-first timing;
+- 36/72 (50.0%) change policy history and/or classification between baseline and execute-first timing;
 - 17/72 (23.6%) change the coarse outcome classification itself;
-- A-leading: 13/36 timing-sensitive, 8/36 classification-sensitive;
+- A-leading: 18/36 timing-sensitive, 8/36 classification-sensitive;
 - B-leading: 18/36 timing-sensitive, 9/36 classification-sensitive.
 
 This means timing is materially outcome-relevant **inside the current synthetic model**. It does not estimate real-world attack probability. Any result that changes across timing models must be reported as timing-sensitive rather than timing-robust.
+
+A 2026-10-04 post-strike history-encoding audit found that execute-first logging used the follower's pre-strike activity state. After recording the realized post-strike response, history/timing-sensitive cases changed from 31/72 to 36/72; classification-sensitive cases remained 17/72. This is preserved as correction lineage, not rewritten away.
 
 ## Participation / classification rule
 
