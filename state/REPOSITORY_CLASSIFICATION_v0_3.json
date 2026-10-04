@@ -1,23 +1,29 @@
 {
   "schema_version": "0.3",
-  "effective_date": "2026-10-02",
+  "effective_date": "2026-10-04",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "fbb0580685767265e8f4a879b6f3d2f57de0ab59",
+  "source_commit": "5812debec17a5d4fedfa8daa89084d46f906ad43",
   "source_ref": "main",
   "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
-  "purpose_ko": "현재 HEAD의 모든 blob을 기존 v0.2 역할판정과 동기화하고 신규 경로를 1차 역할에 귀속한 역할 레지스트리.",
+  "purpose_ko": "현재 main recursive Git tree와 entry path-set을 양방향 비교해 실제 live blob 경로를 등록한 역할 레지스트리. 2026-10-04 기존 false-equality를 교정함.",
   "coverage": {
-    "source_commit_blobs": 1436,
-    "inherited_from_v0_2": 1357,
-    "newly_classified_current_paths": 39,
-    "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1436,
+    "source_commit_blobs": 1452,
+    "inherited_from_previous_registry": 1436,
+    "newly_classified_current_paths": 16,
+    "total_registered_paths": 1452,
     "tree_truncated": false,
-    "current_head_after_incremental": "fbb0580685767265e8f4a879b6f3d2f57de0ab59",
-    "current_head_blobs": 1436,
-    "incremental_added_after_initial_v0_3": 19,
-    "verified_path_set_equal": true
+    "verified_tree_sha": "4cc6e4ca8b7cdb0103a4678b8541649a5615591b",
+    "verified_path_set_equal": true,
+    "missing_from_registry_after_repair": 0,
+    "registry_only_extra_after_repair": 0,
+    "correction_of_previous_claim": {
+      "previous_source_commit": "fbb0580685767265e8f4a879b6f3d2f57de0ab59",
+      "previous_registry_claimed_blobs": 1436,
+      "actual_blobs_at_previous_source_commit": 1447,
+      "previously_undetected_missing_paths": 11,
+      "audit_path": "audits/REPOSITORY_CLASSIFICATION_PATH_SET_MISMATCH_2026-10-04_KO.md"
+    }
   },
   "class_order": [
     "NAVIGATION_CORE",
@@ -48,14 +54,14 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "NAVIGATION_CORE": 47,
-    "GOVERNANCE_PROCESS": 128,
-    "PROVENANCE_ARCHIVE": 266,
-    "REVIEW_AUDIT": 168,
-    "METHODS_SUPPORT": 115,
+    "GOVERNANCE_PROCESS": 131,
+    "PROVENANCE_ARCHIVE": 267,
+    "REVIEW_AUDIT": 173,
+    "METHODS_SUPPORT": 116,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
-    "RESEARCH_DESIGN": 81,
-    "STATE_REGISTRY": 71,
+    "RESEARCH_DESIGN": 86,
+    "STATE_REGISTRY": 72,
     "THEORY_ACTIVE": 105
   },
   "rules": [
@@ -65,7 +71,9 @@
     "신규 경로는 path rule과 수동검토로 임시 귀속하며 의미감사에서 수정 가능하다.",
     "한국어가 최신 정본 언어다. 영어/무접미사 파일은 자동 정본이 아니다.",
     "PROVENANCE_ARCHIVE는 삭제대상이 아니라 현재층과 분리해 읽는 계보다.",
-    "물리 이동은 reference graph 검증 후 소단위로 수행한다."
+    "물리 이동은 reference graph 검증 후 소단위로 수행한다.",
+    "path-set equality는 count equality가 아니라 동일 commit의 recursive Git tree(truncated=false)와 registry entry path set의 양방향 차집합이 모두 0일 때만 선언한다.",
+    "registry 자체의 self-report보다 Git tree 원자료가 path 존재 판정의 상위 검증원이다."
   ],
   "newly_classified_paths": [
     "audits/E044_EXECUTABILITY_AND_BLINDING_AUDIT_2026-09-30_KO.md",
@@ -1280,6 +1288,16 @@
       "primary_class": "REVIEW_AUDIT",
       "secondary_role": "AUDIT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "audits/REPOSITORY_CLASSIFICATION_PATH_SET_MISMATCH_2026-10-04_KO.md",
+      "sha": "dffc02ac3115ed1b8a55b83a2ac5081679aea020",
+      "size": 4021,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "STRUCTURAL_AUDIT",
+      "classification_basis": "closed_world_repair_2026-10-04",
       "language_role": "ko"
     },
     {
@@ -6193,6 +6211,26 @@
       "language_role": "neutral"
     },
     {
+      "path": "governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_EN.md",
+      "sha": "f39ccfac6742941549a5d61bed6ebb951d9af113",
+      "size": 4404,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "AUDIT_RECEIPT",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "en"
+    },
+    {
+      "path": "governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_KO.md",
+      "sha": "fff5d83674148a6d364ad8ccd4ac2dd6633c631d",
+      "size": 4446,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "AUDIT_RECEIPT",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
       "path": "governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md",
       "sha": "f8e0800e231521c14c36ab26ec89c8995756faf8",
       "size": 2600,
@@ -6390,6 +6428,16 @@
       "primary_class": "GOVERNANCE_PROCESS",
       "secondary_role": "GOVERNANCE_ARTIFACT",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "governance/CO_CONTRIBUTION_PROVENANCE_AND_CONTINUITY_CHARTER_v0_3_KO.md",
+      "sha": "8f7c7f1e66f01476e39bcdd33745954b5742d49e",
+      "size": 9929,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "RESEARCH_GOVERNANCE_CHARTER",
+      "classification_basis": "closed_world_repair_2026-10-04",
       "language_role": "ko"
     },
     {
@@ -6853,6 +6901,26 @@
       "language_role": "ko"
     },
     {
+      "path": "governance/GITHUB_ROLE_REVERSAL_GOVERNANCE_v1_0_EN.md",
+      "sha": "429cc29b8c1a6a1145cc6611528cfa62bd4baf4f",
+      "size": 4959,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "GOVERNANCE_ARTIFACT",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "en"
+    },
+    {
+      "path": "governance/GITHUB_ROLE_REVERSAL_GOVERNANCE_v1_0_KO.md",
+      "sha": "8f84cc9e29bbbba4b23dfe32d5488d61caad2794",
+      "size": 5076,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "GOVERNANCE_ARTIFACT",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
       "path": "governance/GITHUB_STORAGE_ONLY_OPERATION_v0_1_2026-09-20_EN.md",
       "sha": "b12a2adfe0a15f303f8a9a439019bdef610c4f68",
       "size": 4019,
@@ -7251,6 +7319,16 @@
       "secondary_role": "COMPATIBILITY_POINTER",
       "classification_basis": "v0_3_pointer_content_verified",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+      "sha": "ea21f9724398ed84b1245c4e1ddc65f2c5ce6e83",
+      "size": 9824,
+      "snapshot_relation": "current_head_incremental",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "RESEARCH_OPERATION_POLICY",
+      "classification_basis": "ROS_status_governance_2026-10-04",
+      "language_role": "ko"
     },
     {
       "path": "governance/RESEARCH_ASSET_AND_CONTINUITY_CAPITAL_REGISTER_EN.md",
@@ -8031,6 +8109,16 @@
       "secondary_role": "LITERATURE_OR_REFERENCE",
       "classification_basis": "structural_rule",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md",
+      "sha": "97f51fb0c5fa87b73d042f7caad5ce6726b1f17b",
+      "size": 13588,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "PRIOR_ART_LEDGER",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
     },
     {
       "path": "references/INDEX_KO.md",
@@ -9333,6 +9421,36 @@
       "language_role": "ko"
     },
     {
+      "path": "research/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md",
+      "sha": "96b941cf0678f81d02bbf2afc70d7c8aabb3a837",
+      "size": 16416,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "PRIOR_ART_ABLATION",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/current_human_ai_power_reversal/CASE_001_GITHUB_MAIN_MUTATION_POWER_MATRIX_KO.md",
+      "sha": "bd30b16096a7bff4964c3d406390bb92c499f1fe",
+      "size": 3648,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "PROCESS_INCIDENT_CASE_STUDY",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/current_human_ai_power_reversal/CURRENT_HUMAN_AI_POWER_REVERSAL_GATE_v0_1_KO.md",
+      "sha": "78d292a7a1606cc8d8ef3e26baab8c2f18dfd060",
+      "size": 11961,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "OPERATIONAL_FALSIFICATION_GATE",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
       "path": "research/ELC_GSC_MECHANISM_TEST_PROGRAM_v0_1_EN.md",
       "sha": "e102d3052bd54a9d0e0c2d73878db32930cb51eb",
       "size": 684,
@@ -9390,6 +9508,26 @@
       "primary_class": "RESEARCH_DESIGN",
       "secondary_role": "PUBLIC_ANONYMIZED_CASE_SYNTHESIS",
       "classification_basis": "existing_research_census",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/generator_loss_prior_art/GENERATOR_LOSS_PRIOR_ART_NARROW_v0_1_KO.md",
+      "sha": "570627629a1b79d9ee34d79d23840b745b1d9015",
+      "size": 1491,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "PRIOR_ART_ABLATION",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/hidden_causal_leverage/HIDDEN_CAUSAL_LEVERAGE_RESEARCH_v0_1_KO.md",
+      "sha": "7f5f7d84a82c4eed7afc84929b5df4e9bbd027d4",
+      "size": 10308,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "closed_world_repair_2026-10-04",
       "language_role": "ko"
     },
     {
@@ -11013,6 +11151,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json",
+      "sha": "8dcebb4a98340a1da96f9eb703bed797023df535",
+      "size": 6578,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "PRIOR_ART_MAP",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "neutral"
+    },
+    {
       "path": "state/CORE_PROBLEM_GUARD_OPEN_WORLD_INTELLIGENCE_v0_1.json",
       "sha": "718cf2717662f524ee527f6e246efd26be2fb780",
       "size": 3395,
@@ -11433,6 +11581,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "state/REASSESSMENT_QUEUE_v0_1.json",
+      "sha": "c1a92f3b2982c1ecfaedbb39c3bff746398c68e9",
+      "size": 1224,
+      "snapshot_relation": "current_head_incremental",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "REASSESSMENT_POINTER_REGISTRY",
+      "classification_basis": "ROS_status_governance_2026-10-04",
+      "language_role": "neutral"
+    },
+    {
       "path": "state/replication_packets/E036_OPEN_WORLD_ABSENCE_FALSE_EXTERNAL_v0_1.json",
       "sha": "8f08411b457e0a5ae36c2178ddf16b0c58cf41ae",
       "size": 6105,
@@ -11630,6 +11788,16 @@
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "MACHINE_STATE_OR_REGISTRY",
       "classification_basis": "structural_rule",
+      "language_role": "neutral"
+    },
+    {
+      "path": "state/write_probe_2026-10-03.txt",
+      "sha": "537bbfdbab14bf1b7aaf100fd2a76bebd8d4590e",
+      "size": 57,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "DIAGNOSTIC_PROBE",
+      "classification_basis": "closed_world_repair_2026-10-04",
       "language_role": "neutral"
     },
     {
@@ -12780,6 +12948,26 @@
       "primary_class": "THEORY_ACTIVE",
       "secondary_role": "THEORY_OR_OPERATIONAL_DEFINITION",
       "classification_basis": "incremental_manual_review_2026-10-02",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/C022_ERROR_CORRELATION_CHECKPOINT_v0_1_KO.md",
+      "sha": "50879aa46293d3d7efea7ec72bf4cbaf997c4b87",
+      "size": 2696,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "MEASUREMENT_CHECKPOINT",
+      "classification_basis": "closed_world_repair_2026-10-04",
+      "language_role": "ko"
+    },
+    {
+      "path": "theory/C022_EXTERNAL_MEASUREMENT_CHECK_v0_1_KO.md",
+      "sha": "3628e77ddd70e99b1eb5da0043ae5402be960c48",
+      "size": 1850,
+      "snapshot_relation": "source_commit_current",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "EXTERNAL_MEASUREMENT_CHECK",
+      "classification_basis": "closed_world_repair_2026-10-04",
       "language_role": "ko"
     },
     {
@@ -14501,26 +14689,6 @@
       "secondary_role": "CURRENT_TOP_LEVEL_GUIDE",
       "classification_basis": "manual_current",
       "language_role": "ko"
-    },
-    {
-      "path": "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
-      "sha": "ea21f9724398ed84b1245c4e1ddc65f2c5ce6e83",
-      "size": 9824,
-      "snapshot_relation": "current_head_incremental",
-      "primary_class": "GOVERNANCE_PROCESS",
-      "secondary_role": "RESEARCH_OPERATION_POLICY",
-      "classification_basis": "ROS_status_governance_2026-10-04",
-      "language_role": "ko"
-    },
-    {
-      "path": "state/REASSESSMENT_QUEUE_v0_1.json",
-      "sha": "c1a92f3b2982c1ecfaedbb39c3bff746398c68e9",
-      "size": 1224,
-      "snapshot_relation": "current_head_incremental",
-      "primary_class": "STATE_REGISTRY",
-      "secondary_role": "REASSESSMENT_POINTER_REGISTRY",
-      "classification_basis": "ROS_status_governance_2026-10-04",
-      "language_role": "neutral"
     }
   ],
   "metadata_sync": {
