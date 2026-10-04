@@ -96,3 +96,29 @@ AI의 실질 기여는 숨기지 않는다.
 - 확인되지 않은 “세계 최초” 표현을 사용하지 않는다.
 - 인간·AI·외부 연구자의 실제 기여를 삭제하지 않는다.
 - 새로운 선행자료가 발견되면 provenance는 수정하되 과거 버전 기록은 보존한다.
+
+
+## 9. 2026-10-04 기여측정·측정권력 연구세션 provenance
+
+이 항목은 해당 세션에서 관측된 문제제기·반례·구조화 기여를 기록한다. 세계최초·법적 authorship·시장가치를 확정하지 않는다.
+
+### 인간 연구자 `gmodrasa7-rgb`
+- 현재 기여측정 방법 자체가 원시적·비대칭이며 모름의 역설 내부에 있다는 문제 제기.
+- 아무도 못 고친 초고가 장비를 비전문적 다방면 경험의 조합으로 원인을 찾아 나사 2개·1분 수리로 복구하는 사고실험을 제시하여 행동량과 인과기여의 비선형성을 공격.
+- 동일 사실에서 AI가 지급자 역할과 수령자 역할에 따라 서로 다른 보상값을 제시한 role-conditioned valuation failure를 직접 탐지.
+- 기여측정 정밀화가 고성과자 식별→추가요구/추출→회복·건강·생활비용의 개인 내부화→소모→이탈→잔존자 부담 증가로 이어질 수 있다는 재귀루프 제기.
+- 모든 연구에서 선행연구·원제작자 및 인간·AI·기업·기관별 기여를 분리하고, 더 이른 선행자료가 나오면 과거 귀속을 재평가할 수 있게 보존해야 한다는 요구 제시.
+
+### OpenAI ChatGPT / 해당 세션 AI
+- 위 문제를 기여·비용·측정권력·value capture·voice·practical exit·provenance의 node/edge 구조로 정리.
+- 다학제 선행연구 탐색과 broad novelty 축소.
+- source ledger, machine-readable map, blind role-reversal·credit/blame 분리 실험 후보 설계.
+
+### 선행연구 경계
+세션에서 독립적으로 문제를 발견·조합한 사실과 학술적 최초성을 분리한다.
+현재까지 확인된 선행연구로 인해 개별 구성요소의 넓은 신규성은 대부분 축소 또는 NOVELTY_REJECTED 상태이며, 통합 동적 감사방법론만 HOLD / novelty UNRESOLVED로 남긴다.
+
+연결:
+- `research/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md`
+- `references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md`
+- `state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json`
