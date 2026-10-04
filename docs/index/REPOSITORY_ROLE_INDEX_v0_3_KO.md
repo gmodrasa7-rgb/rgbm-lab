@@ -1,17 +1,14 @@
-# 저장소 역할별 전체 색인 v0.3 — live tree/registry 전수 재생성본
+# 저장소 역할별 전체 색인 v0.3 — 현재 브랜치 전수 재생성본
 ### 2026-10-04
 
 상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / SEMANTIC REVIEW IN PROGRESS**
 
-- 검증 tree HEAD: `7365d755bebcf3059f00504370290e8d4e8c630f`
-- 검증 tree SHA: `b5d63a9071c913dca442413094336d67d77d80ec`
-- 등록 경로: **1452**
-- 실제 blobs: **1452**
+- 검증 anchor: `15d11a14e3a6d2f246c2c31a1411a0ddafc7c5f2`
+- 등록 경로: **1453**
+- 실제 blobs: **1453**
 - recursive tree truncated: **false**
 - 기계 정본: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
-- tree↔registry path-set 양방향 차집합: **0 / 0**
 - 한국어 current / 영어 reference / 무접미사 compatibility pointer 규칙을 적용한다.
-- primary class는 탐색용 역할이며 truth score가 아니다.
 
 ## 역할별 개수
 
@@ -19,7 +16,7 @@
 - THEORY_ACTIVE: 105
 - RESEARCH_DESIGN: 86
 - EVIDENCE_TESTS: 321
-- GOVERNANCE_PROCESS: 131
+- GOVERNANCE_PROCESS: 132
 - EXECUTION_REPRODUCTION: 121
 - STATE_REGISTRY: 72
 - REVIEW_AUDIT: 173
@@ -684,7 +681,7 @@
 - `experiments/049_intervention_timing_hysteresis/RUN_RECORD.json`
 - `experiments/050_recursive_return_decompounding/RUN_RECORD.json`
 
-## GOVERNANCE_PROCESS — 131
+## GOVERNANCE_PROCESS — 132
 
 ### AUTHORSHIP_CITATION_METADATA — 2
 - `AUTHORS.md`
@@ -715,6 +712,9 @@
 ### CONTRIBUTION_WORKFLOW — 2
 - `CONTRIBUTING_EN.md`
 - `CONTRIBUTING_KO.md`
+
+### CURRENT_CONTINUITY_AND_INDEPENDENT_RECOVERY_PROTOCOL — 1
+- `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md`
 
 ### GOVERNANCE_ARTIFACT — 102
 - `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`
