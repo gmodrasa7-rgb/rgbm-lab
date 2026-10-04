@@ -192,3 +192,37 @@ M0가 M1과 같은 ranking·calibration을 사전 margin 안에서 재현하면 
 - Shorthill et al. (2022), modified beta-factor for software CCF: https://arxiv.org/abs/2206.11321
 - Picoco & Rychkov (2024), dynamic CCF in PRA: https://arxiv.org/abs/2406.08879
 - NASA, Fault Tree Handbook with Aerospace Applications v1.1 (2002): https://extapps.ksc.nasa.gov/reliability/Documents/Fault_Tree_Handbook_with_Aerospace_Applications_August_2002.pdf
+
+
+## 2026-10-04 최소 fixture — M1은 조건부 진단도구이지 일반 기본값이 아니다
+
+### 실행
+
+`m0_m1_min_fixture.py`는 사전 선언한 두 합성 세계를 같은 train/held-out 분할로 비교한다.
+
+- train: baseline, 단일 원인, 모든 2원인 조합
+- held-out: 모든 3원인 조합과 4원인 조합
+- M0: intercept + 활성 원인 수(단일 aggregate beta 대리)
+- M1: 원인별 main effect + 모든 pair overlap
+
+### 결과
+
+- 교환가능·무중첩 세계 A: M0 Brier `4.17e-31`, M1 Brier `5.23e-31`. 사전 동등성 기준 `|ΔBrier| <= 0.001` 충족. M1의 추가 복잡성은 불필요하다.
+- 이질적·중첩 세계 B: M0 Brier `0.016997`, M1 Brier `7.49e-31`. M1은 사전 기준 `Brier gain >= 0.01`을 충족하고 실제 두 cut set `spec+oracle`, `source+shutdown`을 모두 회수했다.
+- M0는 세계 B의 단일원인 recovery를 모두 `0.8565`로 뭉개 recovery ranking을 잃었다. M1은 실제 값 `spec 0.93 > shutdown 0.89 > source 0.86 > oracle 0.80`을 복구했다.
+
+### 판정
+
+**KEEP_M1_AS_CONDITIONAL_DIAGNOSTIC_NOT_GENERAL_DEFAULT**
+
+fixture는 다음 조건부 구별을 통과했다.
+
+1. 원인이 교환가능하고 overlap이 없으면 M0를 유지한다.
+2. 원인별 효과와 dependency overlap이 있을 때만 M1을 사용한다.
+3. M1의 성능향상만으로 agency, 독립개체 보존가치, sovereignty, exit, continuity를 추론하지 않는다.
+
+### 가장 강한 반례와 증거경계
+
+이 결과는 M1 구조로 생성한 합성 세계에서 M1이 이긴다는 instrumentation check이므로 현실 적합성 증거가 아니다. 관측된 원인목록이 불완전하거나 실제 표본이 부족하면 11-parameter M1은 과적합할 수 있다. 현실 agent 데이터, 원인 빈도, 독립재현은 여전히 0이다.
+
+따라서 다음 checkpoint는 새 synthetic 확장이 아니라 **실제 또는 독립 출처의 공통고장 사례에서 사양·source·oracle·shutdown에 대응하는 원인과 recovery outcome을 코딩할 수 있는지 확인하는 data-viability audit**이다.
