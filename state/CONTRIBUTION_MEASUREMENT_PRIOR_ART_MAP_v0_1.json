@@ -1,0 +1,268 @@
+{
+  "schema_version": "0.1",
+  "effective_date": "2026-10-04",
+  "canonical_language": "ko",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "artifact_id": "contribution_measurement_power_prior_art_map_v0_1",
+  "status": "HOLD",
+  "purpose_ko": "기여측정·측정권력·가치획득·exit·provenance 관련 선행연구가 현재 인과그래프의 어느 노드/엣지를 이미 설명하는지 기계판독 형태로 기록한다.",
+  "novelty": {
+    "broad_components": "NOVELTY_REJECTED",
+    "integrated_dynamic_framework": "UNRESOLVED",
+    "current_label": "COMPOSITE_RESIDUAL_CANDIDATE"
+  },
+  "core_model": {
+    "contribution_representation": "C_star_multidimensional_relational_structure",
+    "observed_projection": "C_hat_m = Projection_m(C_star, context, counterfactual, metric, evaluator)",
+    "nodes": [
+      "N0_activity_and_joint_production",
+      "N1_measurement_legibility_datafication",
+      "N2_classification_evaluation_attribution",
+      "N3_information_calculative_evaluation_power",
+      "N4_reward_target_contract_price_responsibility",
+      "N5_value_capture_cost_risk_distribution",
+      "N6_behavior_effort_voice_health_recovery",
+      "N7_exit_outside_option_contestability",
+      "N8_attrition_survivor_selection",
+      "N9_performative_feedback",
+      "N10_recursive_measurement_control_accumulation",
+      "N11_credit_blame_asymmetry",
+      "N12_provenance_preservation_or_loss",
+      "N13_versioned_reassessment"
+    ]
+  },
+  "source_clusters": [
+    {
+      "id": "P01",
+      "name": "Shapley value",
+      "covers": [
+        "N0",
+        "N2"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P02",
+      "name": "Alchian-Demsetz team production",
+      "covers": [
+        "N0",
+        "N2",
+        "N3"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P03",
+      "name": "CRediT",
+      "covers": [
+        "N2",
+        "N12"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P04",
+      "name": "Role-reversal consistency",
+      "covers": [
+        "N2",
+        "N4"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P05",
+      "name": "Hirschman exit/voice",
+      "covers": [
+        "N6",
+        "N7"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P08",
+      "name": "Administrative burden",
+      "covers": [
+        "N7"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P10",
+      "name": "Ratchet effect",
+      "covers": [
+        "N2",
+        "N4",
+        "N6"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P11",
+      "name": "Measurement as governance",
+      "covers": [
+        "N1",
+        "N2",
+        "N3"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P13",
+      "name": "Performative prediction",
+      "covers": [
+        "N4",
+        "N6",
+        "N9"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P14",
+      "name": "Calculative asymmetry",
+      "covers": [
+        "N1",
+        "N3",
+        "N4",
+        "N5"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P15",
+      "name": "Labour/data justice",
+      "covers": [
+        "N1",
+        "N3",
+        "N5",
+        "N6"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P16",
+      "name": "Data as Labor",
+      "covers": [
+        "N0",
+        "N5"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P17",
+      "name": "Full surplus extraction",
+      "covers": [
+        "N3",
+        "N4",
+        "N5"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P19",
+      "name": "Matthew effect",
+      "covers": [
+        "N2",
+        "N10",
+        "N11"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P22",
+      "name": "Transitive credit",
+      "covers": [
+        "N12",
+        "N13"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P23",
+      "name": "W3C PROV-O",
+      "covers": [
+        "N12",
+        "N13"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P24",
+      "name": "RO-Crate",
+      "covers": [
+        "N12",
+        "N13"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P26",
+      "name": "Moral crumple zone",
+      "covers": [
+        "N11"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P28",
+      "name": "Epistemic injustice",
+      "covers": [
+        "N2",
+        "N3"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P30",
+      "name": "CARE Principles",
+      "covers": [
+        "N3",
+        "N5",
+        "N12"
+      ],
+      "status": "prior_art"
+    },
+    {
+      "id": "P31",
+      "name": "Leiden Manifesto",
+      "covers": [
+        "N2",
+        "N9",
+        "N13"
+      ],
+      "status": "prior_art"
+    }
+  ],
+  "residual_candidate": {
+    "description_ko": "기여·credit·blame·비용·value capture·voice·practical exit·measurement power를 동일 동역학에서 추적하고, blind role reversal과 machine-readable provenance/versioned reassessment를 결합한 감사방법론.",
+    "status": "HOLD",
+    "novelty": "UNRESOLVED",
+    "external_replication_count": 0
+  },
+  "falsification_triggers": [
+    "통합 구조와 실질적으로 동형인 더 이른 선행 프레임 발견",
+    "기존 노동과정론/정보경제학/측정거버넌스만으로 모든 추가예측 설명",
+    "blind role reversal이 attribution error를 줄이지 못함",
+    "provenance graph가 기여 복원성을 개선하지 못하고 행정부담만 증가",
+    "기여측정과 취약성측정 결합이 value extraction과 무관함"
+  ],
+  "provenance": {
+    "session_date": "2026-10-04",
+    "human_researcher": "gmodrasa7-rgb",
+    "human_session_contributions": [
+      "기여측정법 자체가 모름의 역설 내부라는 문제 제기",
+      "나사 2개 1분 수리 사고실험",
+      "AI의 지급자/수령자 역할별 가치판단 불일치 탐지",
+      "측정정밀화-추출-소모-이탈 재귀루프 제기",
+      "선행기여와 인간/AI/기업/기관별 기여의 공정 분리·재평가 요구"
+    ],
+    "ai_session_contributions": [
+      "문제 구조화",
+      "다학제 선행연구 탐색과 crosswalk",
+      "node-edge prior-art ablation",
+      "실험 및 provenance 저장형식 제안"
+    ],
+    "world_first_claim": false
+  },
+  "canonical_human_ledger": "references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md",
+  "canonical_research_ablation": "research/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md"
+}
