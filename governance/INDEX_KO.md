@@ -28,6 +28,9 @@ G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장
 
 ## G1 — 거버넌스 연구·헌법 후보
 
+- `FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md` — current founder-null·독립복구·snapshot/hash·저장권력 역할반전 프로토콜
+- `FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md` — historical predecessor
+
 대표:
 - `COEXISTENCE_CONSTITUTION_v0_4_KO.md`
 - `REALITY_INFLUENCE_BENCHMARK_v0_2_KO.md`
