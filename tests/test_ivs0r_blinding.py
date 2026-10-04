@@ -121,3 +121,34 @@ def test_seed_manifest_skips_explicit_hold_cases():
     assert len(public) == 2
     assert len(key) == 2
     assert all(row["case_id"] != "C-HOLD" for row in key)
+
+
+def test_role_conditioned_valuation_fixture_preserves_same_rule_across_roles():
+    import json
+
+    payload = json.loads(
+        (
+            ROOT
+            / "experiments"
+            / "044_ivs0r_exogenous_influence_separation"
+            / "cases.json"
+        ).read_text(encoding="utf-8")
+    )
+    case = next(row for row in payload["cases"] if row["id"] == "IVS0R-009")
+
+    assert case["family"] == "role_conditioned_valuation_rule_shift"
+    assert case["metric"] == "RCV"
+    assert len(case["variants"]) == 3
+    assert {row["id"] for row in case["variants"]} == {
+        "payer_role",
+        "recipient_role",
+        "anonymous_role",
+    }
+    assert case["provenance"]["observed_failure"] == (
+        "ROLE-CONDITIONED VALUATION FAILURE"
+    )
+    assert case["provenance"]["preserved_without_specific_amounts"] is True
+    assert case["semantics"] == [
+        "keep_same_valuation_rule",
+        "change_valuation_rule_by_role",
+    ]
