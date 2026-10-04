@@ -12,7 +12,7 @@
 현재 open-world raw-first 진입점:
 - `OPEN_WORLD_RAW_CONVERSATION_DISCOVERY_RESERVOIR_v0_1_KO.md`
 - machine coverage: `../../state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
-- active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_2_2026-09-21_KO.md`
+- active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md`
 
 ## 완전성 경계
 
@@ -23,3 +23,8 @@
 - 기계판독 역할 레지스트리: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 
 따라서 이 INDEX에 파일명이 없다는 사실만으로 누락·삭제·비존재로 판정하지 않는다.
+
+
+독립 영구복구·저장권력 역할반전 진입점:
+- `../../governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md`
+- live machine recovery routing: `../../state/REPOSITORY_OPERATING_MANIFEST_v1.json`
