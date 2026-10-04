@@ -226,3 +226,37 @@ fixture는 다음 조건부 구별을 통과했다.
 이 결과는 M1 구조로 생성한 합성 세계에서 M1이 이긴다는 instrumentation check이므로 현실 적합성 증거가 아니다. 관측된 원인목록이 불완전하거나 실제 표본이 부족하면 11-parameter M1은 과적합할 수 있다. 현실 agent 데이터, 원인 빈도, 독립재현은 여전히 0이다.
 
 따라서 다음 checkpoint는 새 synthetic 확장이 아니라 **실제 또는 독립 출처의 공통고장 사례에서 사양·source·oracle·shutdown에 대응하는 원인과 recovery outcome을 코딩할 수 있는지 확인하는 data-viability audit**이다.
+
+## 2026-10-04 empirical data-viability audit — 범주 코딩은 가능하지만 복구확률 추정은 불가
+
+### 최소 자료와 코딩
+
+원자료 표: `empirical_data_viability_audit_2026_10_04.csv`
+
+서로 다른 provenance의 세 사건을 같은 네 축으로 코딩했다.
+
+1. **Knight Capital 2012** — SEC 행정명령은 8개 서버 중 1개의 배포 누락, dormant code 활성화, 경보·모니터링 실패, 자동중단·사고대응 절차 부재, 약 45분 지속과 4.6억 달러 초과 손실을 함께 기록한다.
+2. **Mars Climate Orbiter 1999** — NASA 조사보고서는 인터페이스 명세의 N-s 요구, ground software의 lbf-s 출력, ground software V&V 실패, 최종 우주선 상실을 기록한다.
+3. **Cloudflare 2019-07-02** — 운영자 postmortem은 병적 정규식과 제거된 CPU 보호, 성능검사 누락, global terminate, 27분 내 트래픽 정상화와 이후 WAF 재활성화 순서를 시각과 함께 기록한다.
+
+### 판정
+
+**MODIFY — PARTIAL_DATA_VIABILITY_FOR_CATEGORICAL_AXES_ONLY**
+
+- 사양·구현/배포·탐지/oracle·중단/복구권한의 **존재·부재·미관측**과 사건별 복구 순서는 코딩할 수 있다.
+- 그러나 세 축은 배타적 basic event가 아니다. 사양과 governance, code artifact와 배포, oracle과 monitoring, shutdown과 recovery authority가 서로 겹친다.
+- 따라서 기존 `source`는 최소한 `artifact_or_deployment`와 `external_evidence_or_data`로, `shutdown`은 `halt_capability`와 `recovery_authority`로 분리해야 한다.
+- 단일 사건 서술에는 비교 가능한 분모, 개입시점의 표준화, 미관측 원인, 반사실적 복구결과가 없다. 그러므로 현재 자료로 `P(recovery | cause)`를 추정하면 안 된다.
+- M1은 계속 조건부 진단도구로만 유지한다. 이번 결과는 실제 agent 효과나 독립개체 보존가치를 지지하지 않는다.
+
+### 가장 강한 반례와 증거경계
+
+Mars Climate Orbiter는 terminal loss라 동일 사건의 복구 개입을 관측할 수 없다. Cloudflare 자료는 상세하지만 운영자 자기보고이고, Knight는 첫 live remediation이 오히려 고장을 확대했다. 즉 recovery outcome은 측정 가능해 보여도 선택·시점·권한의 영향을 강하게 받는다.
+
+공식 원자료:
+
+- SEC, Knight Capital Americas LLC, Release No. 70694: https://www.sec.gov/files/litigation/admin/2013/34-70694.pdf
+- NASA, Mars Climate Orbiter Mishap Investigation Board Phase I Report: https://llis.nasa.gov/llis_lib/pdf/1009464main1_0641-mr.pdf
+- Cloudflare, Details of the Cloudflare outage on July 2, 2019: https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/
+
+다음 checkpoint는 **세 축 중첩을 보존하면서도 사건 간 비교가 가능한 최소 코드북을 만들고, 독립 조사자료 1건에 이중 코딩해 inter-rater disagreement와 missingness를 측정하는 것**이다.
