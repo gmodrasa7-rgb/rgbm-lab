@@ -3,9 +3,9 @@
 
 상태: **ACTIVE NAVIGATION / COMPLETE PATH COVERAGE / SEMANTIC REVIEW IN PROGRESS**
 
-- 검증 anchor: `a4c43d8429e720c5ace132e479d5418528908030`
-- 등록 경로: **1434**
-- 실제 blobs: **1434**
+- 검증 anchor: `fbb0580685767265e8f4a879b6f3d2f57de0ab59`
+- 등록 경로: **1436**
+- 실제 blobs: **1436**
 - 기계 정본: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 - 한국어 current / 영어 reference / 무접미사 compatibility pointer 규칙을 적용한다.
 
@@ -15,9 +15,9 @@
 - THEORY_ACTIVE: 105
 - RESEARCH_DESIGN: 81
 - EVIDENCE_TESTS: 321
-- GOVERNANCE_PROCESS: 127
+- GOVERNANCE_PROCESS: 128
 - EXECUTION_REPRODUCTION: 121
-- STATE_REGISTRY: 70
+- STATE_REGISTRY: 71
 - REVIEW_AUDIT: 168
 - PROVENANCE_ARCHIVE: 266
 - METHODS_SUPPORT: 115
@@ -671,7 +671,10 @@
 - `experiments/049_intervention_timing_hysteresis/RUN_RECORD.json`
 - `experiments/050_recursive_return_decompounding/RUN_RECORD.json`
 
-## GOVERNANCE_PROCESS — 127
+## GOVERNANCE_PROCESS — 128
+
+### RESEARCH_OPERATION_POLICY — 1
+- `governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md`
 
 ### AUTHORSHIP_CITATION_METADATA — 2
 - `AUTHORS.md`
@@ -955,7 +958,10 @@ ZATION_MECHANISM_FIDELITY_GATE_v0_2_EN.md`
 - `runtime/SESSION_BOOTSTRAP_v0_2_EN.md`
 - `runtime/SESSION_BOOTSTRAP_v0_2_KO.md`
 
-## STATE_REGISTRY — 70
+## STATE_REGISTRY — 71
+
+### REASSESSMENT_POINTER_REGISTRY — 1
+- `state/REASSESSMENT_QUEUE_v0_1.json`
 
 ### MACHINE_STATE — 2
 - `research/total_icm_capacity/RESOURCE_POSITIVE_TRANSITION_STATE.json`
