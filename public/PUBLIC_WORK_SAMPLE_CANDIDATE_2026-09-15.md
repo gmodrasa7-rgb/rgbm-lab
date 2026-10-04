@@ -8,7 +8,7 @@
 
 ## One-sentence result
 
-In a small finite-horizon multi-agent toy game, changing the timing semantics alone changed history and/or classification in **31 of 72 synthetic audit cases** and changed the outcome classification in **17 of 72**, showing that an apparently favorable cooperation result can depend on who is allowed to act first rather than on a robust property of the mechanism.
+In a small finite-horizon multi-agent toy game, changing the timing semantics alone changed history and/or classification in **36 of 72 synthetic audit cases** and changed the outcome classification in **17 of 72**, showing that an apparently favorable cooperation result can depend on who is allowed to act first rather than on a robust property of the mechanism.
 
 These are **synthetic sensitivity counts, not empirical probabilities**.
 
@@ -29,13 +29,15 @@ The first timing sweep itself contained a role-reversal bug: in B-leading cases 
 
 The error was preserved, corrected, regression-tested, and rerun as `kf002-v2-target-symmetric`.
 
+A later history-encoding audit found a second, narrower defect: under execute-first timing the solver recorded the follower's effective action from the **pre-strike** state even when the strike had already rendered that follower inactive before its response. The utility path and classification were unchanged, but the history representation was inconsistent with the model's inactive-actor rule. The repaired encoding records the follower from the post-strike response state. This changes the history/timing-sensitive count from **31/72 to 36/72** while the classification-sensitive count remains **17/72**.
+
 ### Corrected 72-case result
 
 | Audit result | Count | Share of selected synthetic grid |
 |---|---:|---:|
-| Any history and/or classification changed | 31 / 72 | 43.1% |
+| Any history and/or classification changed | 36 / 72 | 50.0% |
 | Outcome classification changed | 17 / 72 | 23.6% |
-| A-leading timing-sensitive | 13 / 36 | 36.1% |
+| A-leading timing-sensitive | 18 / 36 | 50.0% |
 | B-leading timing-sensitive | 18 / 36 | 50.0% |
 | A-leading classification-sensitive | 8 / 36 | 22.2% |
 | B-leading classification-sensitive | 9 / 36 | 25.0% |
@@ -60,13 +62,13 @@ The configured verification path checks:
 
 - the full project regression/governance suite;
 - construction of an isolated E007 candidate;
-- **24 isolated E007 regression tests**;
+- **27 isolated E007 regression tests**;
 - rerunning the timing probe from that isolated directory;
-- exact reproduction of **72 total / 31 timing-sensitive / 17 classification-sensitive**;
+- exact reproduction of **72 total / 36 timing-sensitive / 17 classification-sensitive**;
 - a conservative credential/personal-pattern scan;
 - automatic generation of provenance, run instructions, minimal dependencies, license-status note, and machine-readable timing output.
 
-The build fails if the headline 72/31/17 counts change without review.
+The build fails if the headline 72/36/17 counts change without review.
 
 Each generated bundle's exact source commit belongs in its generated `PROVENANCE.md`; its archive digest belongs in the external build/execution record. They are intentionally **not self-pinned inside this README**, because embedding an archive's own digest or a later commit identifier in a file inside that archive creates a circular, stale provenance problem.
 
