@@ -272,7 +272,7 @@ open release는 인간 기여노동을 무가치하게 만들지 않는다.
 
 ## 가장 강한 실패모드
 
-이 charter를 MODIFY/KILL:
+이 charter를 MODIFY/NOVELTY_REJECTED/UNSUPPORTED/SUPERSEDED 후보로 전환할 조건:
 - provenance 보호가 founder/incumbent sovereignty로 변함
 - contribution claim을 검증할 수 없음
 - continuity reserve가 사실상 비판 억제 자금이 됨
