@@ -22,7 +22,7 @@ claim type: literature-grounded scope correction + mechanism hypothesis
 4. outside option은 외생적일 필요가 없다.
 
 ## 가장 강한 선행이론 중복 반례
-PI가 practical exit을 단순히 '언제든 떠날 수 있음/낮은 이탈비용'으로 정의하고 이것이 공존을 촉진한다고 주장한다면 기존 문헌이 이미 더 정밀한 조건부 결과와 반대방향 결과를 포함하므로 novelty와 일반 방향성 모두 KILL된다.
+PI가 practical exit을 단순히 '언제든 떠날 수 있음/낮은 이탈비용'으로 정의하고 이것이 공존을 촉진한다고 주장한다면 기존 문헌이 이미 더 정밀한 조건부 결과와 반대방향 결과를 포함하므로 novelty 주장은 `NOVELTY_REJECTED`이며, 일반 방향성은 기존 문헌의 조건부·반대방향 결과를 반영해 `NARROWED`되어야 한다.
 
 ## 남는 증분 메커니즘 후보
 PI의 더 좁은 후보는 `exit option`이 아니라 `exit-capability preservation under endogenous power`다.
@@ -46,7 +46,7 @@ PI의 더 좁은 후보는 `exit option`이 아니라 `exit-capability preservat
 이 부등식 자체는 아직 경험적으로 검증되지 않았고, 선행문헌에 동일 형태가 없다는 것도 아직 증명되지 않았다.
 
 ## 경쟁가설
-위 후보도 hold-up, incomplete contracts, switching-cost, foreclosure, contestable-market, option-value 문헌의 재표현일 수 있다. 그렇다면 PI의 독립 novelty는 다시 NARROW/KILL해야 한다.
+위 후보도 hold-up, incomplete contracts, switching-cost, foreclosure, contestable-market, option-value 문헌의 재표현일 수 있다. 그렇다면 PI의 독립 novelty는 다시 `NARROWED` 또는 `NOVELTY_REJECTED`로 갱신해야 한다.
 
 ## 강한 반례
 환경이 안정적이고 rank reversal 가능성이 사실상 없으며, 약자의 독립 정보/혁신/복구 가치가 0에 가깝고 exit sabotage 비용도 낮다면 강자는 exit-capability를 파괴하는 편이 계속 유리할 수 있다. 따라서 practical-exit preservation은 보편적 자기이익 정리가 아니다.
@@ -61,11 +61,11 @@ PI의 더 좁은 후보는 `exit option`이 아니라 `exit-capability preservat
 - rank reversal/regime shift를 포함하는가?
 - 강자 자신의 장기 payoff가 sign reversal하는 경계를 예측하는가?
 
-마지막 두 항목까지 기존 이론이 동일하게 포함하면 이 PI 후보의 novelty를 KILL/NARROW한다.
+마지막 두 항목까지 기존 이론이 동일하게 포함하면 이 PI 후보의 novelty를 `NOVELTY_REJECTED` 또는 `NARROWED`로 갱신한다.
 
 ## 현재 판정
-- exit/outside-option 일반효과: KILL as PI novelty.
-- practical exit = low exit cost: KILL as sufficient coexistence mechanism.
+- exit/outside-option 일반효과: `NOVELTY_REJECTED` as PI novelty.
+- practical exit = low exit cost: `UNSUPPORTED` as sufficient coexistence mechanism.
 - endogenous exit-capability preservation under power + future adaptive/reversal value: HOLD as narrow candidate, not validated.
 
 ## 다음 단일 체크포인트
@@ -94,7 +94,7 @@ switching-cost/foreclosure/hold-up 문헌에서 `강자가 상대 exit를 제한
 4. **약자의 outside option과 권력균형이 강자에게도 이익일 수 있음.** Ning (2025)은 stochastic joint project에서 uneven bargaining power와 outside option이 약자의 너무 이른 이탈을 만들 수 있고, 강한 proposer가 breakdown을 피하려 더 이른/후한 제안을 하며, 더 균형적인 bargaining power가 특정 상태에서 양측 모두에게 이익이 될 수 있음을 보인다. 따라서 “약자의 협상력·이탈가능성을 완전히 눌러버리는 것이 강자에게 항상 최적은 아니다”도 기존 동적 bargaining 안에서 이미 성립한다.
 
 ### novelty 추가 축소
-따라서 다음은 **KILL as independent novelty**다.
+따라서 다음은 **NOVELTY_REJECTED as independent novelty**다.
 - 강자의 exclusion/predation incentive가 간접 자기이익 때문에 sign reversal할 수 있다는 일반명제.
 - 미래 불확실성 때문에 outside option/strategic flexibility를 보존할 가치가 있다는 일반명제.
 - 약자의 outside option·bargaining power가 joint surplus를 통해 강자에게도 이익이 될 수 있다는 일반명제.
@@ -113,8 +113,8 @@ S가 W의 exit-capability를 보존하는가를 묻는다.
 
 이 결합도 신규성 입증 상태가 아니다. 이번 검색은 동등한 모델을 **미발견**한 것이지 부재를 증명한 것이 아니다.
 
-### 더 강한 KILL 조건
-다음 중 하나가 발견되면 잔여 후보를 더 축소하거나 KILL한다.
+### 더 강한 축소·신규성 기각 조건
+다음 중 하나가 발견되면 잔여 후보를 더 축소하거나 `NOVELTY_REJECTED`로 갱신한다.
 1. 기존 dynamic foreclosure/hold-up 모델이 강자의 상대방 exit-destruction 선택과 미래 강자 자신의 payoff sign reversal을 이미 함께 모델링함.
 2. 기존 real-options/strategic-flexibility 모델이 focal agent 자신의 option이 아니라 **counterparty의 독립 option을 유지하는 투자**를 자기보험으로 직접 도출함.
 3. 기존 bargaining 모델이 미래 rank reversal 또는 regime shift를 넣고, 현재 강자가 약자의 exit capability를 보존하는 유일/주요 이유를 자신의 미래 recovery value로 식별함.
@@ -135,11 +135,11 @@ S가 W의 exit-capability를 보존하는가를 묻는다.
 핵심 판별은 단순 협력률이 아니라 **W의 option을 파괴하는 것이 S 자신의 장기 payoff 부호를 언제 뒤집는가**다.
 
 ### 갱신 판정
-- broad practical-exit / outside-option novelty: **KILL**.
-- indirect self-interest sign reversal novelty: **KILL**.
-- strategic flexibility/option preservation novelty: **KILL**.
+- broad practical-exit / outside-option novelty: **NOVELTY_REJECTED**.
+- indirect self-interest sign reversal novelty: **NOVELTY_REJECTED**.
+- strategic flexibility/option preservation novelty: **NOVELTY_REJECTED**.
 - counterparty exit-capability preservation + endogenous power reversal + focal-agent recovery self-insurance 결합: **HOLD / NARROWER**.
-- Project Intersection 전체: 이 결과만으로 KILL 아님. 잔여 결합이 기존 문헌 재표현인지 계속 공격해야 한다.
+- Project Intersection 전체: 이 결과만으로 폐쇄 판정하지 않음. 잔여 결합이 기존 문헌 재표현인지 계속 공격해야 한다.
 
 ### 외부 근거 추가
 - Sibley, D. S. & Weisman, D. L. (1998). *Raising rivals' costs: The entry of an upstream monopolist into downstream markets*. Information Economics and Policy 10(4):451–470. DOI: 10.1016/S0167-6245(98)00012-2.
