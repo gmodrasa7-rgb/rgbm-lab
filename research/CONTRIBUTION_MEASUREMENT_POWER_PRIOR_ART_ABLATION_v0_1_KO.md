@@ -1,7 +1,7 @@
 # 기여측정·측정권력·가치획득 선행연구 Ablation v0.1
 ### 2026-10-04
 
-상태: **PRIOR-ART ABLATION / BROAD NOVELTY_REJECTED / COMPOSITE RESIDUAL HOLD**
+상태: **PRIOR-ART ABLATION / BROAD NOVELTY_REJECTED / INTEGRATED RESIDUAL STRONGLY NARROWED / HOLD**
 언어: **한국어 정본**
 성격: 연구설계·선행기여 귀속·신규성 축소 문서. 이론의 참을 증명하지 않는다.
 
@@ -319,3 +319,76 @@ M_t → decision_t → behavior_(t+1) → data_(t+1) → M_(t+1)
 - 통합 동적 감사방법론: **HOLD / COMPOSITE RESIDUAL CANDIDATE**
 - 독립 신규성: **UNRESOLVED**
 - 현재 해야 할 일: **신규성 주장보다 prior-art ablation 지속**
+
+
+## 9. 통합 프레임 2차 직접 공격 — 2026-10-04
+
+개별 노드가 아니라 전체 결합구조와 가까운 문헌을 추가 검색했다.
+
+### 직접 중첩 1 — Algorithmic management systematic integration
+2025 systematic review는 algorithmic management 자체를:
+monitoring → information/power/calculative asymmetry → direct/indirect control → dynamic pricing
+의 결합으로 정의한다.
+
+따라서 "측정이 정보권력으로 변하고 가격/보상·행동통제로 이어진다"는 연결은 통합 수준에서도 선행한다.
+
+### 직접 중첩 2 — Systemically Mediated Leadership
+2026 SML은:
+- AI mediation
+- distributed judgment
+- organizational routines
+- affected stakeholders
+- recursive feedback
+- accumulated dependency/trust/expertise
+- power asymmetry
+- responsibility
+- contestability
+- exit capacity
+를 nested sociotechnical system과 causal loop로 통합한다.
+
+이는 기존 residual의 상당 부분과 동형이다.
+
+### 직접 중첩 3 — Contestable AI + iterative fairness
+Contestable AI by Design과 2026 Multidimensional Iterative Fairness Framework는:
+- traceability
+- challenge/intervention
+- stakeholder participation
+- lifecycle monitoring
+- revision
+- governance ownership
+을 이미 연결한다.
+
+### 직접 중첩 4 — attribution/allocation/credit/blame
+AI Attribution Trap, Collective-Centered Creation, Authorship and Justice, ICML 2026 stage-accountability, AME preprint는:
+- contribution attribution
+- multi-contributor roles
+- credit/blame
+- allocation/compensation
+- rights mapping
+을 각각 또는 통합적으로 직접 다룬다.
+
+## 10. 잔차 재축소
+
+따라서 다음 넓은 신규성도 현재는 주장하지 않는다.
+
+> contribution measurement + power + value capture + voice/exit + feedback를 한 시스템에서 본다.
+
+이 수준은 선행문헌과 강하게 중첩한다.
+
+현재 남는 것은 **구체적 구현·실험 조합 후보**로 축소한다.
+
+R1. 동일 artifact의 contributor/provenance graph 위에 credit, blame, cost, value capture, measurement power, practical exit의 방향성을 함께 기록하는 operational schema.
+
+R2. `blind role-label swap`을 attribution/valuation regression test로 사전등록하여 evaluator role만 바꿨을 때 판정 이동량을 측정.
+
+R3. `UNKNOWN/UNCLASSIFIED/DELAYED contribution`을 삭제하지 않고 future trigger에서 versioned reassessment하는 queue와 provenance 연결.
+
+R4. 위 감사체계가 surveillance, privacy loss, administrative burden, metric gaming, evaluator capture를 스스로 증가시키는지 같은 role-reversal gate로 다시 감사.
+
+현재 상태:
+- 방법론적 통합 신규성: **NARROWED**
+- R1–R4 조합의 독립 신규성: **UNRESOLVED / HIGH PRIOR-ART DENSITY**
+- 실증적 우월성: **UNTESTED**
+- 외부 재현: **0**
+
+이 잔차 역시 더 이른/더 가까운 선행이 확인되면 추가 축소한다.
