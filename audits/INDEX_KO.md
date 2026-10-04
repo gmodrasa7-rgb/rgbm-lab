@@ -98,3 +98,5 @@
 - current 여부는 이 INDEX, 관련 registry, 파일 상태표기를 함께 확인한다.
 - 새 파일을 추가하면 이 INDEX와 구조 레지스트리를 필요한 범위에서 갱신한다.
 - archive/history/recovery는 현재 본문과 구분한다.
+
+- `REPOSITORY_CLASSIFICATION_PATH_SET_MISMATCH_2026-10-04_KO.md` — v0.3 registry가 동일 source commit의 실제 tree 1447개 중 1436개만 등록하고도 equality=true로 기록했던 구조 불일치 감사·복구 근거.
