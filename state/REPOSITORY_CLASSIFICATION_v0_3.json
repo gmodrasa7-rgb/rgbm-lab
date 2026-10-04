@@ -2,21 +2,21 @@
   "schema_version": "0.3",
   "effective_date": "2026-10-02",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "a4c43d8429e720c5ace132e479d5418528908030",
+  "source_commit": "fbb0580685767265e8f4a879b6f3d2f57de0ab59",
   "source_ref": "main",
   "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
   "purpose_ko": "현재 HEAD의 모든 blob을 기존 v0.2 역할판정과 동기화하고 신규 경로를 1차 역할에 귀속한 역할 레지스트리.",
   "coverage": {
-    "source_commit_blobs": 1434,
+    "source_commit_blobs": 1436,
     "inherited_from_v0_2": 1357,
     "newly_classified_current_paths": 39,
     "planned_self_and_companion_paths": 2,
-    "total_registered_paths": 1434,
+    "total_registered_paths": 1436,
     "tree_truncated": false,
-    "current_head_after_incremental": "a4c43d8429e720c5ace132e479d5418528908030",
-    "current_head_blobs": 1434,
-    "incremental_added_after_initial_v0_3": 17,
+    "current_head_after_incremental": "fbb0580685767265e8f4a879b6f3d2f57de0ab59",
+    "current_head_blobs": 1436,
+    "incremental_added_after_initial_v0_3": 19,
     "verified_path_set_equal": true
   },
   "class_order": [
@@ -48,14 +48,14 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "NAVIGATION_CORE": 47,
-    "GOVERNANCE_PROCESS": 127,
+    "GOVERNANCE_PROCESS": 128,
     "PROVENANCE_ARCHIVE": 266,
     "REVIEW_AUDIT": 168,
     "METHODS_SUPPORT": 115,
     "EVIDENCE_TESTS": 321,
     "PUBLIC_OUTPUT": 13,
     "RESEARCH_DESIGN": 81,
-    "STATE_REGISTRY": 70,
+    "STATE_REGISTRY": 71,
     "THEORY_ACTIVE": 105
   },
   "rules": [
@@ -137,7 +137,9 @@
     "theory/OBSERVABILITY_EROSION_GRADIENT_IDENTIFICATION_TEST_v0_1_KO.md",
     "theory/OEG_EXTERNAL_ATTACK_ACTIVE_VS_PASSIVE_SURVEILLANCE_v0_1_KO.md",
     "theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md",
-    "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md"
+    "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md",
+    "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+    "state/REASSESSMENT_QUEUE_v0_1.json"
   ],
   "entries": [
     {
@@ -14499,6 +14501,26 @@
       "secondary_role": "CURRENT_TOP_LEVEL_GUIDE",
       "classification_basis": "manual_current",
       "language_role": "ko"
+    },
+    {
+      "path": "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+      "sha": "ea21f9724398ed84b1245c4e1ddc65f2c5ce6e83",
+      "size": 9824,
+      "snapshot_relation": "current_head_incremental",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "RESEARCH_OPERATION_POLICY",
+      "classification_basis": "ROS_status_governance_2026-10-04",
+      "language_role": "ko"
+    },
+    {
+      "path": "state/REASSESSMENT_QUEUE_v0_1.json",
+      "sha": "c1a92f3b2982c1ecfaedbb39c3bff746398c68e9",
+      "size": 1224,
+      "snapshot_relation": "current_head_incremental",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "REASSESSMENT_POINTER_REGISTRY",
+      "classification_basis": "ROS_status_governance_2026-10-04",
+      "language_role": "neutral"
     }
   ],
   "metadata_sync": {
