@@ -10,6 +10,7 @@
 
 - `2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md`
 - `INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md`
+- `CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md` — 기여측정·측정권력·가치획득·exit·provenance 선행연구 귀속 ledger
 
 ## 수정 규칙
 
