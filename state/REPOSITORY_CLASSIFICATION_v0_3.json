@@ -11,7 +11,7 @@
     "source_commit_blobs": 1452,
     "inherited_from_previous_registry": 1436,
     "newly_classified_current_paths": 16,
-    "total_registered_paths": 1452,
+    "total_registered_paths": 1453,
     "tree_truncated": false,
     "verified_tree_sha": "4cc6e4ca8b7cdb0103a4678b8541649a5615591b",
     "verified_path_set_equal": true,
@@ -23,7 +23,10 @@
       "actual_blobs_at_previous_source_commit": 1447,
       "previously_undetected_missing_paths": 11,
       "audit_path": "audits/REPOSITORY_CLASSIFICATION_PATH_SET_MISMATCH_2026-10-04_KO.md"
-    }
+    },
+    "current_head_after_incremental": "a70f4eef3106aa374c050f73597179911874854e",
+    "current_head_blobs": 1453,
+    "incremental_added_after_initial_v0_3": 1
   },
   "class_order": [
     "NAVIGATION_CORE",
@@ -54,7 +57,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 121,
     "NAVIGATION_CORE": 47,
-    "GOVERNANCE_PROCESS": 131,
+    "GOVERNANCE_PROCESS": 132,
     "PROVENANCE_ARCHIVE": 267,
     "REVIEW_AUDIT": 173,
     "METHODS_SUPPORT": 116,
@@ -147,7 +150,8 @@
     "theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md",
     "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md",
     "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
-    "state/REASSESSMENT_QUEUE_v0_1.json"
+    "state/REASSESSMENT_QUEUE_v0_1.json",
+    "governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md"
   ],
   "entries": [
     {
@@ -14688,6 +14692,16 @@
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "CURRENT_TOP_LEVEL_GUIDE",
       "classification_basis": "manual_current",
+      "language_role": "ko"
+    },
+    {
+      "path": "governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md",
+      "sha": "53a91b4155662a53a83d7bf4a406b5cacee9448c",
+      "size": 8821,
+      "snapshot_relation": "current_incremental_post_v0_3",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "CURRENT_CONTINUITY_AND_INDEPENDENT_RECOVERY_PROTOCOL",
+      "classification_basis": "independent_recovery_upgrade_2026_10_04",
       "language_role": "ko"
     }
   ],
