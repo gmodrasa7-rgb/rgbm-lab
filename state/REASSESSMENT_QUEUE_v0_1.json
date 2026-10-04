@@ -1,14 +1,18 @@
 {
-  "schema_version": "0.1",
+  "schema_version": "0.2",
   "status": "ACTIVE_POINTER_REGISTRY",
+  "effective_date": "2026-10-04",
   "canonical_policy": "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
   "purpose_ko": "ROS 상태 artifact를 찾고 관련 변화가 생겼을 때 재평가 후보를 식별하기 위한 기계판독 pointer. 상세 근거의 정본은 각 원 artifact에 있다.",
   "invariants": [
     "queue는 연구본문의 정본이 아니다.",
     "ROS는 현재 비활성화와 미래 조건부 재평가를 함께 뜻한다.",
+    "HOLD와 ROS를 자동으로 동일시하지 않는다.",
     "선행연구 중복만으로 ROS를 부여하지 않는다.",
     "현재 변화가 핵심 전제를 실질적으로 바꿀 가능성이 있을 때만 재평가 후보로 올린다.",
-    "창시자·AI·스폰서·기업·외부 연구자의 artifact에 같은 상태판정 규칙을 적용한다."
+    "창시자·AI·스폰서·기업·외부 연구자의 artifact에 같은 상태판정 규칙을 적용한다.",
+    "items가 비어 있다는 사실은 저장소 전체에 ROS 대상이 없다는 증거가 아니다.",
+    "현재 평가자의 분류 누락은 미래 재평가 가능성을 제거하는 근거가 될 수 없다."
   ],
   "fields": {
     "artifact_id": "stable local identifier",
@@ -22,5 +26,65 @@
     "provenance_path": "string or null",
     "last_review_commit": "git commit sha or null"
   },
+  "coverage": {
+    "status": "PARTIAL_RECONCILIATION_2026-10-04",
+    "empty_items_interpretation": "NO_CONFIRMED_ROS_INDEXED__NOT_PROOF_OF_NO_ROS",
+    "inspected_sources": [
+      "README_KO.md",
+      "MASTER_RESEARCH_TOC_v0_2_KO.md",
+      "state/THEORY_VERSION_REGISTRY_v0_1.json",
+      "state/EXPERIMENT_REGISTRY_v0_1.json",
+      "governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md",
+      "project-intersection-public/RESEARCH_STATUS_POLICY.md"
+    ],
+    "not_yet_proven": [
+      "저장소 전체의 모든 상태표기 artifact와 queue의 완전한 일치",
+      "과거 HOLD/비활성 분기 중 ROS 기준을 실제로 충족하지만 누락된 항목의 부재",
+      "미래 재평가 trigger가 모든 relevant artifact에 충분히 기록되어 있다는 것"
+    ],
+    "next_required_reconciliation": [
+      "현재 status-bearing artifact 전수에서 HOLD/비활성/UNRESOLVED 분기 추출",
+      "각 분기에 ROS 두 조건(현재 비활성 근거 충분 + 미래 재평가 가치 잔존)을 독립 적용",
+      "확정 ROS만 items에 추가하고 HOLD는 그대로 유지",
+      "각 ROS item에 구체적 trigger·원자료·prior art·last review provenance 연결"
+    ]
+  },
+  "ros_eligibility_review": [
+    {
+      "artifact_id": "UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP",
+      "canonical_path": "theory/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_3_KO.md",
+      "current_status": "HOLD_CORE_THEORY_CANDIDATE",
+      "review_reason": "현재 HOLD가 판단유보인지, 현재 비활성+조건부 재평가인 ROS인지 구분 필요",
+      "auto_convert_to_ros": false
+    },
+    {
+      "artifact_id": "CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY",
+      "canonical_path": "theory/CANDIDATE_SET_CLOSURE_OPTION_DISCOVERY_v0_2_KO.md",
+      "current_status": "HOLD_KEEP_WITH_QUALIFICATION",
+      "review_reason": "현 기술·측정한계 의존 HOLD인지 확인하고 명시적 재평가 trigger가 있을 때만 ROS 후보",
+      "auto_convert_to_ros": false
+    },
+    {
+      "artifact_id": "EXPLORATORY_OVER_ABSTENTION",
+      "canonical_path": "theory/EXPLORATORY_OVER_ABSTENTION_EPISTEMIC_CONTENT_TYPE_SEPARATION_v0_2_KO.md",
+      "current_status": "HOLD_TERMINOLOGY_AND_CAUSALITY_QUALIFIED",
+      "review_reason": "용어·인과성 판정유보와 실제 비활성 분기를 분리해야 함",
+      "auto_convert_to_ros": false
+    },
+    {
+      "artifact_id": "EXTRACTIVE_LOCAL_CONVERGENCE",
+      "canonical_path": "theory/EXTRACTIVE_LOCAL_CONVERGENCE_GENERATIVE_SURPLUS_CAPTURE_v0_3_KO.md",
+      "current_status": "HOLD_INTERDISCIPLINARY_TESTABLE_REVISED",
+      "review_reason": "추가 외부검증 전까지 HOLD인지, 현재 active effort에서 내려놓고 외부증거 변화 시 재평가할 ROS인지 구분 필요",
+      "auto_convert_to_ros": false
+    },
+    {
+      "artifact_id": "RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION",
+      "canonical_path": "theory/RECURSIVE_EXTRACTIVE_CAPACITY_ACCUMULATION_v0_2_KO.md",
+      "current_status": "HOLD_SYNTHETICALLY_STRESS_TESTED_NOT_CALIBRATED",
+      "review_reason": "현실 calibration 부재가 단순 HOLD인지, calibration 가능성 변화에 연동되는 ROS인지 구분 필요",
+      "auto_convert_to_ros": false
+    }
+  ],
   "items": []
 }
