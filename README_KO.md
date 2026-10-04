@@ -286,7 +286,7 @@ GitHub는 현재:
 
 ## Founder-Null Open Continuity
 
-- 한글 원본1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- 한글 원본1: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md`
 - 영어 참고 번역: `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_1_EN.md`
 - 목적: 창시자 부재에도 인간·AI·미래 지능체가 공개 정본·반증절차·provenance를 통해 연구를 독립적으로 이어갈 수 있게 한다.
 - 창시자 의도는 권위가 아니며, 후속 연구자는 동일한 증거기준으로 기존 결론을 MODIFY/NARROW/NOVELTY_REJECTED/UNSUPPORTED/ROS 등으로 갱신할 수 있다.
