@@ -27,12 +27,14 @@ This file is intentionally stricter than the README. It records mechanisms that 
 
 `timing_probe.py` compares the observed-action/exit-priority solver against `execute_first` over a deterministic parameter grid. A re-audit found and fixed a second bug in the first timing probe: it varied `xb` under both role orders, so the B-leader half was not varying the actual target A's exit destination. The corrected target-symmetric sweep maps `A leader -> xb` and `B leader -> xa`, and regression tests enforce that mapping.
 
+A later history-encoding audit found another narrower implementation defect: under `execute_first`, the solver logged the follower's effective action using the **pre-strike** activity state even though the leader's strike had already executed before the response. A lethally preempted follower could therefore appear in history as choosing strategically after it had become inactive. Utilities and coarse classifications were unaffected. The correction records the follower's realized effective response from the post-strike state; a new regression requires such a follower to be logged as `WAIT`. This changes history/timing-sensitive cases from **31/72 to 36/72** while classification-sensitive cases remain **17/72**.
+
 **Corrected audit (grid version `kf002-v2-target-symmetric`):**
 
 - 72 total cases;
-- 31/72 cases (43.1%) change policy history and/or classification under the timing variant;
+- 36/72 cases (50.0%) change policy history and/or classification under the timing variant;
 - 17/72 cases (23.6%) change the coarse classification itself;
-- A-leading: 13/36 timing-sensitive, 8/36 classification-sensitive;
+- A-leading: 18/36 timing-sensitive, 8/36 classification-sensitive;
 - B-leading: 18/36 timing-sensitive, 9/36 classification-sensitive.
 
 **Interpretation:** timing is materially outcome-relevant inside this model. Therefore no E007 headline result may be called timing-robust unless it survives both the baseline and execute-first timing (and, where relevant, the surprise-attack stress state). These counts are model-sensitivity measurements, **not** empirical probabilities of real attacks or reaction timing.
