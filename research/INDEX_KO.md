@@ -81,8 +81,8 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 
 ## R-H — 2026-10-01 선행이론·역할대칭성 직접 공격
 
-- `C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md` — 넓은 반복협력/자기이익 신규성은 KILL, C024는 MODIFY/NARROW.
-- `C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md` — 일반 exit 효과 신규성은 KILL; endogenous exit-capability preservation은 좁은 HOLD 후보.
+- `C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md` — legacy filename. 넓은 반복협력/자기이익 신규성은 `NOVELTY_REJECTED`, C024는 MODIFY/NARROW.
+- `C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md` — 일반 exit 효과의 PI 독립 신규성은 `NOVELTY_REJECTED`; endogenous exit-capability preservation은 좁은 HOLD 후보.
 - `POWER_REVERSAL_SYMMETRY_NOT_INCENTIVE_STABILITY_v0_1_KO.md` — 역할대칭성과 강자 인센티브 안정성의 논리적 분리 반례.
 - `ROLE_SYMMETRY_EMPIRICAL_ATTACK_MFN_v0_1_KO.md` — MFN 외부증거로 형식적 대칭성의 결과 비결정성을 공격; 과잉일반화 금지.
 
