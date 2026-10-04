@@ -94,7 +94,7 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 
 핵심 판정:
 - 기여역할 분해, marginal contribution, 측정권력, ratchet, exit/voice, 비용외부화, performative feedback, provenance 각각의 넓은 신규성은 대부분 NOVELTY_REJECTED.
-- credit/blame/cost/value capture/voice/practical exit/measurement power를 한 동역학에서 추적하는 통합 감사방법론만 COMPOSITE RESIDUAL CANDIDATE / HOLD / novelty UNRESOLVED.
+- 통합 동역학 자체의 신규성도 직접 선행프레임 때문에 NARROWED. 현재는 provenance graph + blind role-label regression + unknown-contribution 재평가 + audit-of-audit의 구체적 operational residual만 HOLD / novelty UNRESOLVED_HIGH_PRIOR_ART_DENSITY.
 
 ## S14A 전수검수
 
