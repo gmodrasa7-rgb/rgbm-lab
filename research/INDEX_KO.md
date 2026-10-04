@@ -86,6 +86,16 @@ research 문서 자체는 실험결과가 아니며, 실험결과도 자동으�
 - `POWER_REVERSAL_SYMMETRY_NOT_INCENTIVE_STABILITY_v0_1_KO.md` — 역할대칭성과 강자 인센티브 안정성의 논리적 분리 반례.
 - `ROLE_SYMMETRY_EMPIRICAL_ATTACK_MFN_v0_1_KO.md` — MFN 외부증거로 형식적 대칭성의 결과 비결정성을 공격; 과잉일반화 금지.
 
+## R-I — 기여측정·측정권력·가치획득 선행연구 ablation
+
+- `CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md` — broad novelty를 선행연구에 돌려주고, 남는 composite residual만 HOLD로 보존.
+- source ledger: `../references/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md`
+- machine map: `../state/CONTRIBUTION_MEASUREMENT_PRIOR_ART_MAP_v0_1.json`
+
+핵심 판정:
+- 기여역할 분해, marginal contribution, 측정권력, ratchet, exit/voice, 비용외부화, performative feedback, provenance 각각의 넓은 신규성은 대부분 NOVELTY_REJECTED.
+- credit/blame/cost/value capture/voice/practical exit/measurement power를 한 동역학에서 추적하는 통합 감사방법론만 COMPOSITE RESIDUAL CANDIDATE / HOLD / novelty UNRESOLVED.
+
 ## S14A 전수검수
 
 기계판독 census: `../state/RESEARCH_PROGRAM_CENSUS_v0_1.json`  
