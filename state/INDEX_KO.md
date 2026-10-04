@@ -73,6 +73,7 @@
 - `PURPOSE_ALIGNMENT_STATE_v0_1.json`
 - `RAW_DISCOVERY_ENTRY_SCHEMA_v0_1.json`
 - `RAW_DISCOVERY_RESERVOIR_v0_1.json`
+- `REASSESSMENT_QUEUE_v0_1.json` — ROS 재평가 후보를 찾는 pointer registry; 상세근거 정본은 원 artifact
 - `REPOSITORY_CLASSIFICATION_v0_3.json`
 - `REPOSITORY_NAVIGATION_v0_1.json`
 - `RESEARCH_AXIS_COVERAGE_MATRIX_v0_1.json`
