@@ -11,6 +11,14 @@
 - `2026-09-18_MULTI_AGENT_SAFETY_EVIDENCE.md`
 - `INSTITUTIONAL_TRANSFER_ATTACK_SET_2026-09-18.md`
 - `CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_LEDGER_v0_1_KO.md` — 기여측정·측정권력·가치획득·exit·provenance 선행연구 귀속 ledger
+- `PRIOR_ART_SOURCE_ATTRIBUTION_REGISTRY_v0_1_KO.md` — open innovation·dependence·switching·OSS fork/recovery 계열 원안자·원출처·신규성 경계 중앙 레지스트리
+
+## 선행자료 적용 게이트
+
+- 새 claim·실험·용어 전 원안자·원출처를 먼저 확인한다.
+- 기존 construct로 설명되는 부분은 Project 고유 신규성에서 제거한다.
+- 출처가 불완전하면 `SOURCE_UNRESOLVED`로 유지하고 기억으로 보충하지 않는다.
+- KILL/NARROW 판정과 선행귀속은 새 용어 생성으로 우회하지 않는다.
 
 ## 수정 규칙
 
