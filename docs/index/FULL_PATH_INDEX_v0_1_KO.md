@@ -4,8 +4,8 @@
 상태: **CLOSED-WORLD PATH-SET CACHE / DERIVED NAVIGATION INDEX**
 
 - canonical branch: `main`
-- verified base HEAD: `a4c43d8429e720c5ace132e479d5418528908030`
-- blobs: **1434**
+- verified base HEAD: `fbb0580685767265e8f4a879b6f3d2f57de0ab59`
+- blobs: **1436**
 - directories: **96**
 - recursive tree truncated: **false**
 - 검증 시점의 `main` blob path를 정확히 1회 나열한다.
@@ -18,9 +18,9 @@
 - research: 233
 - theory: 227
 - docs: 162
-- governance: 156
+- governance: 157
 - audits: 111
-- state: 69
+- state: 70
 - tests: 49
 - <ROOT>: 43
 - engine: 33
@@ -915,7 +915,9 @@
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
 
-## governance — 155
+## governance — 157
+
+- `governance/REASSESSMENT_OBLIGATED_SHELVING_v0_1_KO.md`
 
 - `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15.md`
 - `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`
@@ -1187,7 +1189,9 @@
 - `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_EN.md`
 - `audits/process_integrity/SESSION_BOOTSTRAP_v0_2_2026-09-20_KO.md`
 
-## state — 69
+## state — 70
+
+- `state/REASSESSMENT_QUEUE_v0_1.json`
 
 - `state/ARTIFACT_INVENTORY_v0_1.json`
 - `state/ARTIFACT_INVENTORY_v0_2.json`
