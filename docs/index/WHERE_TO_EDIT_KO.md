@@ -91,7 +91,7 @@
 
 ### theory/research의 의미상태만 변경
 1. 본문 상태와 evidence boundary 수정
-2. current/HOLD/KILL/superseded 여부가 바뀌면 관련 INDEX 또는 registry만 수정
+2. current/HOLD/ROS/NOVELTY_REJECTED/UNSUPPORTED/NARROWED/superseded 여부가 바뀌면 관련 INDEX 또는 registry만 수정
 3. 영향받는 참조만 확인
 4. 새 경로가 없으면 full path index 재생성은 하지 않는다.
 
