@@ -71,5 +71,42 @@
     "meta_budget": "no_two_consecutive_material_meta_runs_unless_active_blocking_incident; >=4/6 material runs target L0/L1",
     "failure_lineage": "CONTROL_PLANE_GOAL_INVERSION_2026-10-05",
     "scientific_claim_status": "process_failure_only_not_direct_project_evidence"
+  },
+  "research_os_review_gate": {
+    "status": "MANDATORY",
+    "pointer": "governance/RESEARCH_OS_POINTER_KO.md",
+    "required_before": [
+      "material_research",
+      "material_evaluation",
+      "claim_state_change",
+      "canonical_promotion",
+      "new_operational_rule",
+      "support_termination",
+      "branch_retirement",
+      "resource_allocation"
+    ],
+    "required_after": [
+      "before_final_claim_state",
+      "before_canonical_promotion"
+    ],
+    "ros_not_read_policy": "NO_KILL_NO_CANONICAL_PROMOTION_NO_DESTRUCTIVE_OR_IRREVERSIBLE_MUTATION",
+    "conservative_kill": true,
+    "kill_scope": "claim_method_policy_only",
+    "forbidden_kill_scope": [
+      "person",
+      "ai_entity",
+      "living_entity",
+      "raw_data",
+      "rights",
+      "standing",
+      "history"
+    ],
+    "default_transition_order": [
+      "NARROW",
+      "MODIFY",
+      "HOLD",
+      "DEPRECATE_OR_ARCHIVE",
+      "KILL_LAST_RESORT"
+    ]
   }
 }
