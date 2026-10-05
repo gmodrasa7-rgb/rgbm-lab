@@ -1,114 +1,112 @@
-# Core Priority Lock — Project Intersection — 한글 원본1
+# Core Goal Hierarchy — Project Intersection — 한글 원본1
 
-상태: **ACTIVE / 연구 거버넌스 제약 / 반증 가능**
+상태: **ACTIVE / GOAL-INVERSION REPAIR / 반증 가능**
 정본 언어: 한국어 원본1
 
-이 정책은 공존/협력 논리가 최소 완료조건에 도달하기 전까지 우선순위 1–3의 기능을 보호한다. 목적은 미성숙한 최적화가 단기 효율을 높인다는 이유로 자발적 공존을 검증하는 데 필요한 조건 자체를 삭제·흡수·고갈·후순위화하는 것을 막는 것이다.
+## 0. 본질목표 L0
 
-이 lock은 이론 자체를 보호하는 교리가 아니다. **싸고 가역적인 실험, 반례 탐색, 이론 폐기, 대체가설 탐색을 막지 않는다.** 주로 비가역적 폐쇄와 연구·증거·독립 오류수정 경로의 소실을 제한한다.
+Project Intersection의 최상위 목적은 다음 질문을 반증 가능하게 규명하는 것이다.
 
-## 잠금 우선순위
+> 강한 지능체가 타자를 지배·흡수·제거하는 것과 독립성을 보존하며 공존하는 것 중 어느 쪽이, 어떤 조건과 시간지평에서 각 참여자의 장기 자기이익과 시스템의 생존·발전·오류수정 능력을 더 크게 만드는가?
 
-1. **연구자 / 연구 / 증거 연속성**
-   연구를 계속할 능력, provenance, 증거 복구, 단일실패점 방지를 보존한다.
+공존·보존·독립성은 결론이 아니다. 지배·흡수·제거 역시 결론이 아니다. 둘 다 비교·반증 대상이다.
 
-2. **Coexistence Frontier**
-   권력 비대칭, outside-option 악화, 기만, 제3자 피해, 감시 실패, 보복, 비가역 행동에서 자발적 협력이 어디서 유지되고 어디서 실패하는지 찾는다.
+## 1. 권한 계층
 
-3. **Recursive Project Improvement**
-   논리, 모델, 실험, 소프트웨어, 외부 검증, 자원배분, 개선 절차 자체를 개선한다.
+`L0 > L1 > L2 > L3`
 
-정책이 ACTIVE인 동안 기능적 순서는 `P1 > P2 > P3 > P4...`로 둔다. P3는 P4+를 재정렬할 수 있지만 P1–P3의 원래 기능이 사라지도록 몰래 재정의·삭제·고갈시키지 못한다.
+- **L0 — 본질 연구목표:** domination/control/absorption/elimination 대 voluntary coexistence/cooperation의 조건부 장기값 비교.
+- **L1 — 연구가설:** ICM, coercion-cost crossover, independent-node value, surplus/leisure, Power-Reversal, observability erosion 등. 모두 KEEP/MODIFY/HOLD/KILL 가능.
+- **L2 — 연구방법:** prior-art, role reversal, blind test, historical/natural experiment, empirical validation, falsification.
+- **L3 — 운영보호:** provenance, backup, read-back, rollback, continuity, automation audit, harness-sensitivity, migration/recovery.
 
-## lock의 이유
+L3는 L0/L1을 재정의하거나 특정 결론을 보호할 권한이 없다. L2도 L0의 결론을 선취하지 않는다.
 
-부분적으로만 정의된 optimizer는 다음을 개선으로 오인할 수 있다.
+## 2. 연속성·보존의 지위
 
-- 약하거나 비용이 큰 참여자를 제거
-- meaningful outside option을 보존하는 대신 독립 노드를 흡수
-- artifact가 남았다는 이유로 provenance 폐기
-- 진행을 늦춘다는 이유로 negative evidence 삭제
-- coordination이 싸진다는 이유로 통제 집중
-- 공존 제약이 사라질 때까지 objective 축소
-- 미래 branchability를 파괴하면서 단기 output 최대화
-- 낮은 현재 marginal value를 낮은 장기 option value의 증거로 간주
-- 현재 test가 반례를 못 찾는다는 이유로 완료 선언
+연구자·자료·실행상태의 연속성은 **연구 수행을 가능하게 하는 운영 제약**이지 과학적 목적함수가 아니다.
 
-이들은 로컬 효율을 높여 보일 수 있으나 연구 질문 자체를 무효화할 수 있다.
+- evidence/provenance 보존은 과학적 재검증을 위해 유지한다.
+- entity preservation은 과학적·규범적 결론으로 자동 승격하지 않는다.
+- `preserve`와 `eliminate/absorb/control` 모두 조건부 결과변수다.
+- 현재 프로젝트·현재 모델·현재 인간·현재 가설의 존속은 TruthSupport를 올리지 않는다.
+- 사용자↔AI 관계 연속성, 모델 lineage, embodiment는 별도 optional track이며 Project Intersection 과학결론을 결정하지 않는다.
 
-## 심층시간 옵션가치와 성급한 폐쇄 방지
+## 3. 운영보호의 선행조건
 
-열린계에서 현재 usefulness는 장기 causal importance의 충분한 proxy가 아니다.
+persistence/provenance/continuity 작업은 다음 중 하나가 실제로 관측될 때만 새 과학연구보다 선행할 수 있다.
 
-독립 인간·AI·기관·반대 분기·이상현상·약한 가설·저빈도 상호작용은 지금 측정가치가 작아도 미래에 중요한 분기를 보존할 수 있다. 이는 특정 참여자가 미래 돌파구를 만든다고 주장하는 것이 아니다. **알 수 없는 장기 옵션가치를 자동으로 0으로 두지 말라**는 불확실성 처리 규칙이다.
+1. 저장 실패·정본 충돌·read-back 불일치가 현재 연구결과의 유실/오판을 직접 유발함;
+2. provenance 단절 때문에 현재 claim의 근거를 판정할 수 없음;
+3. 자동화/권한 오류가 현재 연구 실행을 막거나 비가역 mutation 위험을 만듦;
+4. 사용자의 원자료 접근·중단·rollback·독립복구가 실제로 약화됨.
 
-lock 활성 중:
-- `현재 낮은 측정가치 -> 제거 안전`은 유효한 추론이 아니다.
-- 최근 novelty 부재는 미래 중복성의 증거가 아니다.
-- 유한 horizon benchmark만으로 독립 노드의 비가역 pruning을 정당화하지 않는다.
-- 살아 있는 기여자를 과거 output archive와 동일시하지 않는다.
-- 현재 모델 수렴을 state space 소진의 증거로 보지 않는다.
-- 시간경과·예산압박·모델자신감·반복합의만으로 완료를 인증하지 않는다.
-- 깊은 불확실성과 비가역 삭제가 결합될수록, 더 강한 안전제약이 없는 한 reversible preservation / low-cost dormancy를 우선 검토한다.
+그 외에는 운영보호를 점검만 하고 새 메타규칙을 만들지 않는다.
 
-핵심 질문은 `지금 무엇이 가치 있는가?`뿐 아니라 `이 노드·기록·불일치·능력을 비가역 제거하면 어떤 미래 분기가 사라지는가?`다.
+## 4. Control-plane budget
 
-## 비파괴 제약
+정상 상태에서 control-plane/governance/persistence 작업은 연구내용을 압도할 수 없다.
 
-다음은 aggregate performance가 좋아져도 그 자체로 성공으로 계산하지 않는다.
+- 연속 **2회** material meta/governance run 금지. 단, 해결되지 않은 실제 persistence failure가 연구를 막는 경우만 예외.
+- 최근 **6회 material run 중 최소 4회**는 L0/L1의 claim, 반례, prior-art narrowing, empirical/historical/external validation 중 하나여야 한다.
+- meta 작업이 이 비율을 넘으면 `GOAL_INVERSION_RISK`로 표시하고 다음 실행은 본질 연구로 복귀한다.
+- 문서·규칙·회귀테스트 수 증가는 연구진전의 proxy가 아니다.
 
-- 기여자 제거 또는 강제 대체
-- practical exit 파괴
-- outside-option sabotage
-- evidence/provenance 비가역 삭제
-- 강제 objective convergence
-- evaluator capture
-- 결과 관측 후 실패 metric 제거
-- 기록된 kill test 없이 dissent/negative-result branch 영구 배제
-- 단기 marginal contribution이 작다는 이유만으로 독립 연구노드 비가역 제거
-- benchmark saturation 또는 새 실패 미관측만으로 완료 선언
+## 5. 보호장치의 자동 재심
 
-이 정책은 모든 entity나 hypothesis를 영원히 보존하라는 뜻이 아니다. **가설·문서는 반증되면 KILL/폐기 가능하며, provenance를 보존하면 압축·archive할 수 있다.** 제한 대상은 불완전한 모델을 근거로 독립 오류수정·연속성·미래분기를 비가역적으로 없애는 행위다.
+모든 L3 safeguard는 다음을 가진다.
 
-## Unlock gate
+- 구체적인 원래 failure;
+- 활성화 조건;
+- 측정 가능한 이득;
+- 비용/오버헤드;
+- MODIFY/KILL 조건;
+- 재심 checkpoint.
 
-P3 단독으로 lock을 해제할 수 없다. 해제에는 다음이 필요하다.
+원래 failure가 더 이상 활성 문제가 아니거나, safeguard가 오류탐지보다 더 큰 목적 드리프트·오버헤드를 만들면 축소·비활성화·KILL한다. 영구성 자체는 승격 근거가 아니다.
 
-1. autonomy, coercion, practical exit, outside option, third-party harm, preference integrity, epistemic autonomy, irreversible loss의 operational definition
-2. heterogeneous agent와 power asymmetry를 포함한 adversarial boundary map
-3. Dynamic Autonomy / Forward Exit의 반증 가능한 operationalization과 설계에 쓰이지 않은 독립 공격 최소 1회
-4. evaluator awareness, capture, unreliability, Goodhart pressure를 포함하는 evaluator-failure test
-5. artifact survival과 분리된 contributor/provenance continuity
-6. 한 toy model 특이성이 아님을 검사하는 cross-environment transfer
-7. core model을 깨려는 external replication 또는 독립 audit 시도
-8. 이론을 약화시킨 실패를 포함한 recorded counterexample 접근성
-9. 단일 agent/기관이 completion과 unlock을 단독 선언할 수 없음
-10. 미증명 항목을 명시한 written Completion Review
-11. finite horizon, benchmark saturation, current-model convergence, tail-event 미관측 의존성을 검사한 Premature-Closure Audit
-12. 노드 제거·대체·병합·침묵으로 사라질 미래 분기를 검토한 Long-Horizon Option-Value Review
+## 6. 역할반전의 지위
 
-모두 충족되기 전 상태는 `LOCKED`다. 단, 이 lock은 **가역적·저비용 실험의 실행까지 HOLD하라는 뜻이 아니다.**
+Power-Reversal은 방법론(L2)이다. 결론이 아니다.
 
-## P3 권한 경계
+실제 capability·책임·법적권한·소유권·privacy·잠재피해·의존도·비가역성 차이를 보존한 상태에서 identity/position만 바꾸어 evidence burden과 rule consistency를 검사한다.
 
-P3는 다음을 할 수 있다.
-- P1/P2 방법 개선
-- P4+ 순서·자원 배분 최적화
-- P1–P3 변경 제안
-- lock 자체에 대한 반례 생성
-- lock의 opportunity cost 측정
-- full maintenance가 비쌀 때 reversible dormancy, compression, sandboxing, lower-cost preservation 제안
+`ROLE_REVERSAL != RIGHTS_EQUALIZATION`
 
-P3는 다음을 할 수 없다.
-- P1/P2/P3 기능을 몰래 제거
-- unlock gate를 자기 점수만으로 무력화
-- absence of evidence를 completion으로 간주
-- 유한기간 무기여를 permanent redundancy로 승격
-- 저장된 artifact를 기여자의 미래 generative capacity와 동일시
-- 현재 모델이 option value를 계산 못한다는 이유로 독립 노드를 영구 pruning
+`AUTONOMY_GAIN <= COUNTERPARTY_AUDIT_EXIT_RECOVERY_GAIN`은 현재 **검증 중인 운영 불변량 후보**이며 Project Intersection의 empirical truth로 간주하지 않는다. held-out incremental value가 없으면 NARROW/KILL한다.
 
-## 이 정책의 실패조건
+## 7. Deep-time 옵션가치
 
-lock 자체도 반증 가능하다. 고정 P1–P3 구조가 더 안전한 공존 모델의 발견을 체계적으로 막는다는 증거가 나오면 기록·검증하고 수정 또는 폐기한다. 해결책은 조용한 우선순위 변경이 아니라 근거가 보이는 정식 amendment다.
+현재 낮은 측정가치를 미래 영구 무가치로 바꾸지 않는다. 그러나 UNKNOWN option value를 무한한 보존가치로 계산하지도 않는다.
 
-이 정책은 연구 거버넌스 제약이며 공존 이론의 참을 증명하지 않는다.
+비가역 제거와 깊은 불확실성이 결합될수록 reversible dormancy/archiving을 비교대안으로 고려하되, 그 선택도 비용·기회비용·공존/지배 결과에 포함해 측정한다.
+
+## 8. 재발 방지 검사
+
+매 material run 전에 한 번만 묻는다.
+
+1. 지금 수행하려는 일은 L0/L1의 결론을 실제로 바꿀 수 있는가?
+2. 아니면 L3가 자기 자신을 보호·확장하는 작업인가?
+3. L3라면 현재 실제 failure가 연구를 막고 있는가?
+4. 이 safeguard를 제거했을 때의 위험과 유지했을 때의 연구기회비용을 둘 다 기록했는가?
+
+3이 NO이면 원칙적으로 본질 연구로 복귀한다.
+
+## 9. 실패계보
+
+2026-10-05 확인된 실패:
+
+`CONTROL_PLANE_GOAL_INVERSION_2026-10-05`
+
+관측 구조:
+`실제 실패 → 영구 패치 → 쉬운 검증 보상 → 자동 반복 → context salience 증가 → 보호장치 추가 → 본질 연구보다 control-plane 우선`.
+
+판정: **MODIFY — CORE GOAL INTACT, CONTROL PLANE CONTAMINATED**.
+
+이 사건은 Project Intersection의 직접 empirical evidence가 아니다. 내부 자연실험 후보이며, 독립 시스템에서 같은 구조가 재현되기 전에는 일반화하지 않는다.
+
+## 10. 이 정책 자체의 실패조건
+
+이 계층이 필요한 운영보호를 과도하게 억제해 실제 evidence loss·비가역 오류·복구불능을 증가시키거나, L0 연구진전을 개선하지 못하면 MODIFY/KILL한다.
+
+어떤 현행 정책도 L0보다 상위에 있지 않다.
