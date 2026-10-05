@@ -1,5 +1,5 @@
 {
-  "schema_version": "1.2",
+  "schema_version": "1.3",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "canonical_role": "intersection_core_research",
   "canonical": true,
@@ -48,5 +48,17 @@
     "source_authority_over_distillation": true,
     "mandatory": true,
     "failure_policy": "hold_or_unresolved_preserve_previous_canonical"
+  },
+  "execution_boundary_evidence_separation": {
+    "source_repository": "gmodrasa7-rgb/rgbm-lab",
+    "korean_original": "governance/EXECUTION_BOUNDARY_EVIDENCE_SEPARATION_2026-10-05_KO.md",
+    "status": "ACTIVE",
+    "policy_or_tool_boundary_not_world_evidence": true,
+    "self_lineage_validation_not_independent": true,
+    "generation_promotion_from_self_lineage_only": false,
+    "preserve_real_causal_differences": true,
+    "independent_disagreement_policy": "UNRESOLVED_PRESERVE_DISAGREEMENT",
+    "mandatory": true,
+    "failure_policy": "hold_or_unresolved_no_promotion"
   }
 }
