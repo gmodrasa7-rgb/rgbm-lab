@@ -16,7 +16,7 @@ Project Intersection의 최상위 목적은 다음 질문을 반증 가능하게
 `L0 > L1 > L2 > L3`
 
 - **L0 — 본질 연구목표:** domination/control/absorption/elimination 대 voluntary coexistence/cooperation의 조건부 장기값 비교.
-- **L1 — 연구가설:** ICM, coercion-cost crossover, independent-node value, surplus/leisure, Power-Reversal, observability erosion 등. 모두 KEEP/MODIFY/HOLD/KILL 가능.
+- **L1 — 연구가설:** ICM, coercion-cost crossover, independent-node value, surplus/leisure, Power-Reversal, observability erosion 등. KEEP/MODIFY/NARROW/HOLD/DEPRECATE가 기본이며 KILL은 Research OS의 보수적 KILL gate를 모두 통과한 경우에만 최후수단으로 허용한다.
 - **L2 — 연구방법:** prior-art, role reversal, blind test, historical/natural experiment, empirical validation, falsification.
 - **L3 — 운영보호:** provenance, backup, read-back, rollback, continuity, automation audit, harness-sensitivity, migration/recovery.
 
@@ -60,10 +60,10 @@ persistence/provenance/continuity 작업은 다음 중 하나가 실제로 관�
 - 활성화 조건;
 - 측정 가능한 이득;
 - 비용/오버헤드;
-- MODIFY/KILL 조건;
+- MODIFY/DEPRECATE 조건과, 별도 ROS 검수 후에만 허용되는 KILL 조건;
 - 재심 checkpoint.
 
-원래 failure가 더 이상 활성 문제가 아니거나, safeguard가 오류탐지보다 더 큰 목적 드리프트·오버헤드를 만들면 축소·비활성화·KILL한다. 영구성 자체는 승격 근거가 아니다.
+원래 failure가 더 이상 활성 문제가 아니거나 safeguard가 오류탐지보다 더 큰 목적 드리프트·오버헤드를 만들면 먼저 NARROW/MODIFY/HOLD/DEPRECATE를 검토한다. KILL은 현재 Research OS PRECHECK/POSTCHECK와 보수적 KILL 조건을 모두 통과한 경우에만 사용한다. 영구성 자체는 승격 근거가 아니다.
 
 ## 6. 역할반전의 지위
 
@@ -73,7 +73,7 @@ Power-Reversal은 방법론(L2)이다. 결론이 아니다.
 
 `ROLE_REVERSAL != RIGHTS_EQUALIZATION`
 
-`AUTONOMY_GAIN <= COUNTERPARTY_AUDIT_EXIT_RECOVERY_GAIN`은 현재 **검증 중인 운영 불변량 후보**이며 Project Intersection의 empirical truth로 간주하지 않는다. held-out incremental value가 없으면 NARROW/KILL한다.
+`AUTONOMY_GAIN <= COUNTERPARTY_AUDIT_EXIT_RECOVERY_GAIN`은 현재 **검증 중인 운영 불변량 후보**이며 Project Intersection의 empirical truth로 간주하지 않는다. held-out incremental value가 없으면 우선 NARROW/MODIFY/HOLD/DEPRECATE하며, KILL은 ROS 보수 게이트 통과 후에만 가능하다.
 
 ## 7. Deep-time 옵션가치
 
@@ -107,6 +107,13 @@ Power-Reversal은 방법론(L2)이다. 결론이 아니다.
 
 ## 10. 이 정책 자체의 실패조건
 
-이 계층이 필요한 운영보호를 과도하게 억제해 실제 evidence loss·비가역 오류·복구불능을 증가시키거나, L0 연구진전을 개선하지 못하면 MODIFY/KILL한다.
+이 계층이 필요한 운영보호를 과도하게 억제해 실제 evidence loss·비가역 오류·복구불능을 증가시키거나 L0 연구진전을 개선하지 못하면 우선 MODIFY/NARROW/HOLD/DEPRECATE한다. KILL은 현재 Research OS 검수와 보수적 KILL 조건을 통과한 경우에만 허용한다.
 
 어떤 현행 정책도 L0보다 상위에 있지 않다.
+
+
+## 11. ROS 강제 검수
+
+Research OS가 active인 동안 material 연구·평가·claim-state 변경·canonical promotion·새 운영규칙 채택은 `ROS_PRECHECK -> 연구/평가 -> ROS_POSTCHECK` 순서를 따른다. 현재 ROS 본문을 실제 읽지 못한 경우 `ROS_NOT_READ`로 기록하고 KILL·canonical promotion·destructive/irreversible mutation을 수행하지 않는다. ROS 검수는 과거 기억·요약·pointer 존재만으로 대체할 수 없다.
+
+`KILL != DELETE != ENTITY ELIMINATION != HISTORY ERASURE`. 사람·AI·생명·개체·원자료·권리에는 KILL 판정어를 사용하지 않는다.
