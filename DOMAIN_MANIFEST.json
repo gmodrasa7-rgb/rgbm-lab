@@ -61,5 +61,15 @@
     "independent_disagreement_policy": "UNRESOLVED_PRESERVE_DISAGREEMENT",
     "mandatory": true,
     "failure_policy": "hold_or_unresolved_no_promotion"
+  },
+  "goal_hierarchy_repair": {
+    "status": "ACTIVE",
+    "korean_original": "governance/CORE_PRIORITY_LOCK_KO.md",
+    "core_order": "L0 > L1 > L2 > L3",
+    "control_plane_may_not_redefine_scientific_objective": true,
+    "preservation_and_elimination_are_testable_outcomes": true,
+    "meta_budget": "no_two_consecutive_material_meta_runs_unless_active_blocking_incident; >=4/6 material runs target L0/L1",
+    "failure_lineage": "CONTROL_PLANE_GOAL_INVERSION_2026-10-05",
+    "scientific_claim_status": "process_failure_only_not_direct_project_evidence"
   }
 }
