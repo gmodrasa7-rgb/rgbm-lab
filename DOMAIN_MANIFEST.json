@@ -12,7 +12,8 @@
   "peer_repositories": {
     "ocp": "gmodrasa7-rgb/rgbm-lab-improvements",
     "funding": "gmodrasa7-rgb/funding",
-    "stocks": "gmodrasa7-rgb/Hyundai-"
+    "stocks": "gmodrasa7-rgb/Hyundai-",
+    "public": "gmodrasa7-rgb/project-intersection-public"
   },
   "inactive_repositories": [
     "gmodrasa7-rgb/-"
