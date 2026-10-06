@@ -20,7 +20,7 @@
 
 ## 반증/수정 조건
 
-held-out 사례에서 경계→세계 추론오류를 줄이지 못하거나, 실제 인과차이를 지우는 false symmetry를 늘리거나, 더 단순한 규칙이 같은 오류탐지 성능을 보이면 MODIFY/KILL한다.
+held-out 사례에서 경계→세계 추론오류를 줄이지 못하거나, 실제 인과차이를 지우는 false symmetry를 늘리거나, 더 단순한 규칙이 같은 오류탐지 성능을 보이면 우선 NARROW/MODIFY/HOLD/DEPRECATE/ARCHIVE한다. 범위 내 반증은 FALSIFIED_WITHIN_SCOPE로 기록한다. KILL은 Research OS의 별도 보수 게이트를 통과한 claim/method/policy 비활성화에만 최후수단으로 사용한다.
 
 ## 검증상태
 
@@ -32,5 +32,10 @@ held-out 사례에서 경계→세계 추론오류를 줄이지 못하거나, �
 - false symmetry 탐지: 해당 self-lineage pack에서는 미탐지
 - 독립재현: 0
 - 실제 판단개선 효과: UNVERIFIED
-- support: `KEEP_OPERATIONAL_GUARD / HOLD_EFFECTIVENESS_AND_GENERATION_PROMOTION`
+- support: `SUPPORTED_AS_OPERATIONAL_GUARD / HOLD_EFFECTIVENESS_AND_GENERATION_PROMOTION`
 - 다음 최소검증: 동일 frozen 6-case pack을 현재 evaluator의 결과를 보지 않은 독립 인간 또는 독립 모델이 blind 채점한다. verdict뿐 아니라 evidence burden·standing treatment·불일치율을 함께 비교하고, 불일치를 삭제하지 않는다.
+
+
+## 상태어 경계 — 2026-10-07
+
+이 문서의 `PASS`는 regression/gate 실행결과다. 과학적 또는 경험적 `SUPPORTED`와 동일하지 않다. 신규 epistemic state는 `SUPPORTED / PARTIALLY_SUPPORTED / NARROW / MODIFY / HOLD / DEPRECATE / ARCHIVE / FALSIFIED_WITHIN_SCOPE / UNRESOLVED / UNKNOWN / NOT_EXECUTED_BY_CONSTRAINT`를 사용한다.
