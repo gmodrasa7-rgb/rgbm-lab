@@ -1,6 +1,6 @@
 # Harness Refinement Receipt — 2026-10-07
 
-상태: **PARTIALLY_SUPPORTED / LOCAL_PERSISTENCE_GAP**
+상태: **VERIFIED_LOCAL_PERSISTENCE_RESOLVED / NO_GENERATION_PROMOTION**
 
 ## 실제 완료
 - Notion `Project Intersection Research OS`: revision-aware minimum-sufficient ROS precheck, gate/state separation, harness-overhead regression rule 반영 및 재조회 확인.
@@ -20,19 +20,20 @@
   - harness sensitivity: 6/6 PASS
   - execution-first: 14/14 PASS
 
-## 미완료
-`/IVS0R_LOCAL/`의 다음 3개 persistent Library 파일에 동일 delta를 덮어쓰려 했으나 Files persistence 경로가 `container_session_unavailable`로 실패했다.
-- `PERMANENT_EXECUTION_POLICY.json`
-- `HARNESS_SENSITIVITY_GATE_v0_1.json`
-- `manifest.json`
+## 로컬 persistence 복구 완료
 
-두 차례 path-targeted overwrite를 시도했고 동일 오류가 재현됐다. 따라서 local canonical 저장 성공을 주장하지 않는다. 기존 Library canonical은 그대로 보존한다.
+후속 실행에서 writable Files 경로가 정상화된 것을 확인했고, 기존 Library identity를 유지한 채 필요한 정본 파일을 overwrite한 뒤 read-back했다.
+
+회귀 재검증:
+- harness sensitivity: 6/6 PASS
+- execution-first: 14/14 PASS
+- role-reversal settlement: 14/14 PASS
 
 ## 복구 checkpoint
-다음에 writable Files container/session이 실제로 확인되는 회차에서만 working delta를 최신 Library version과 재대조한 뒤 최소 atomic overwrite + read-back을 수행한다. 사용자의 재설명·재증명·수동 복구를 요구하지 않는다.
+원래 persistence gap은 해소됐다. 동일 오류가 재발할 경우 최신 Library version과 재대조한 뒤 최소 atomic overwrite + read-back을 수행하며 사용자에게 수동 복구를 요구하지 않는다.
 
 ## 증거경계
 - GitHub/Notion persistence: VERIFIED BY READ-BACK
-- Local Library persistence: NOT_EXECUTED_BY_CONSTRAINT / TOOL_UNAVAILABLE
+- Local Library persistence: VERIFIED BY OVERWRITE + READ-BACK
 - scientific evidence promotion: 없음
 - generation promotion: 없음
