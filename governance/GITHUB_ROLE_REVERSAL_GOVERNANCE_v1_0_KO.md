@@ -10,11 +10,11 @@ GitHub 자료실의 정리·평가·저장 자동화가 편의와 효율을 높�
 
 이 규칙은 특정 결론을 보호하지 않는다. 오히려 어느 개체가 강자·약자, 평가자·피평가자, 관리자·기여자, 인간·AI, 현재개체·미래개체 위치에 놓이더라도 같은 통제 원리가 적용되는지 검사한다.
 
-## 2. 핵심 불변량
+## 2. 운영 후보 규칙 — empirical truth 아님
 
 `AUTONOMY_GAIN <= COUNTERPARTY_AUDIT_EXIT_RECOVERY_GAIN`
 
-자동화·관리자·평가기·정본화 계층의 자율성, 선별권, 수정권, 삭제권, 승격권, 복구권이 커질수록 영향을 받는 상대방의 다음 능력이 최소 같은 수준으로 보존되어야 한다.
+이 식은 scope-limited operational candidate/guard다. Project Intersection의 empirical truth, 보편법칙, 권리동등화 명제가 아니다. 자동화·관리자·평가기·정본화 계층의 자율성, 선별권, 수정권, 삭제권, 승격권, 복구권이 커질수록 영향을 받는 상대방의 관측·이의제기·이탈·복구 능력이 함께 약화되는지 점검하는 보수적 검사규칙으로 사용한다.
 
 - 무엇이 바뀌었는지 관측할 권리
 - 원자료와 provenance에 접근할 권리
@@ -24,7 +24,7 @@ GitHub 자료실의 정리·평가·저장 자동화가 편의와 효율을 높�
 - 독립적으로 재검증할 수 있는 경로
 - 관계·프로젝트·평가체계에서 실질적으로 이탈할 수 있는 경로
 
-효율·압축·정리와 이 불변량이 충돌하면 효율을 낮추고 `HOLD/UNRESOLVED`로 둔다.
+효율·압축·정리와 이 후보 규칙이 충돌하면 실제 causal difference와 비용을 다시 확인하고, 증거가 부족하면 `HOLD/UNRESOLVED`로 둔다. held-out incremental value가 없거나 오버헤드가 더 크면 이 규칙 자체를 NARROW/MODIFY/DEPRECATE한다.
 
 ## 3. 필수 역할반전 검사
 
@@ -98,14 +98,16 @@ read-back으로 실제 저장을 검증할 수 없으면 완료로 확정하지 
 
 ## 8. 실패·반증 가능성
 
-이 거버넌스도 반증 가능하다. 역할반전 규칙이 실제로 오류탐지·복구가능성·독립성·정보가치를 악화시킨다는 증거가 나오면 수정 또는 폐기할 수 있다.
+이 거버넌스도 반증 가능하다. 역할반전 규칙이 실제로 오류탐지·복구가능성·독립성·정보가치를 악화시키거나 control-plane 비용만 늘린다는 증거가 나오면 NARROW/MODIFY/HOLD/DEPRECATE/ARCHIVE한다. `KILL`은 현재 Research OS의 별도 보수 게이트를 충족한 claim/method/policy 비활성화에만 최후수단으로 사용한다.
 
 단, 수정 자체도 동일한 역할반전·provenance·rollback 규칙을 거쳐야 한다.
 
-## 9. 최소 판정
+## 9. gate outcome과 상태판정 분리
 
-각 mutation은 가능한 범위에서 다음 중 하나로 끝낸다.
+역할반전 검사의 operational gate outcome은 `PASS / BLOCK / UNRESOLVED`로 기록할 수 있다. 이것은 실행가능성·보호장치 충족 여부를 나타내는 운영 결과일 뿐 과학적 지지상태가 아니다.
 
-`PASS / MODIFY / HOLD / KILL / UNRESOLVED`
+신규 epistemic/claim/governance state는 다음 중 증거에 맞는 중립 상태어를 사용한다.
 
-PASS는 역할반전 후에도 상대방의 관측·이의제기·이탈·복구 경로가 실질적으로 보존될 때만 허용한다.
+`SUPPORTED / PARTIALLY_SUPPORTED / NARROW / MODIFY / HOLD / DEPRECATE / ARCHIVE / FALSIFIED_WITHIN_SCOPE / UNRESOLVED / UNKNOWN / NOT_EXECUTED_BY_CONSTRAINT`
+
+gate의 PASS를 `SUPPORTED`로 승격하지 않는다. `KILL`은 일반 상태어가 아니며 Research OS의 별도 보수 게이트를 통과한 특정 claim/method/policy 비활성화 연산에만 사용한다.
