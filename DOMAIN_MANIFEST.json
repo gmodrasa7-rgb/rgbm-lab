@@ -48,7 +48,11 @@
     "quiet_mutation_forbidden": true,
     "source_authority_over_distillation": true,
     "mandatory": true,
-    "failure_policy": "hold_or_unresolved_preserve_previous_canonical"
+    "failure_policy": "hold_or_unresolved_preserve_previous_canonical",
+    "core_invariant_status": "COMPATIBILITY_LABEL_ONLY__SCOPE_LIMITED_OPERATIONAL_CANDIDATE_NOT_EMPIRICAL_TRUTH",
+    "state_language_policy": "governance/NEUTRAL_STATE_LANGUAGE_POLICY_2026-10-05_KO.md",
+    "gate_outcome_semantics": "PASS_BLOCK_UNRESOLVED_OPERATIONAL_ONLY",
+    "epistemic_state_separate": true
   },
   "execution_boundary_evidence_separation": {
     "source_repository": "gmodrasa7-rgb/rgbm-lab",
@@ -107,6 +111,15 @@
       "HOLD",
       "DEPRECATE_OR_ARCHIVE",
       "KILL_LAST_RESORT"
-    ]
+    ],
+    "precheck_mode": "REVISION_AWARE_MINIMUM_SUFFICIENT_REVIEW",
+    "full_reread_required_when": [
+      "research_os_revision_changed",
+      "new_domain_or_authority_scope",
+      "irreversible_or_high_risk_decision",
+      "rule_conflict_or_language_framing_or_harness_sensitivity",
+      "last_verified_revision_unknown"
+    ],
+    "gate_pass_is_not_scientific_support": true
   }
 }
