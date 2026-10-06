@@ -7,7 +7,7 @@
 ## 원출처
 - frozen executable protocol: `c36ba8e6d6df1eedcd54ca6c36091bf822fe6ace`
 - negative-result merge: `bb8dfb68f44c6cc6273eeaf8ec34c4335dd4c099`
-- public state/checkpoint anchor: `77c2f61b...` (public repository commit lineage)
+- public state/checkpoint anchor: `77c2f61c3d72e80598f4321de1b863ccc1d7bb39`
 - public files: `AUTONOMOUS_RESEARCH_STATE.json`, E009 experiment/result lineage
 
 ## 관측된 결과
