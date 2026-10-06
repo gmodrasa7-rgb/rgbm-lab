@@ -56,9 +56,9 @@ Research OS가 존재하고 active인 동안 Project Intersection의 material �
 
 ### 실행 순서
 
-1. **ROS_PRECHECK**: material 작업 전 현재 Research OS와 적용 가능한 contamination/operator constraint를 실제로 읽는다.
+1. **ROS_PRECHECK**: material 작업 전 현재 Research OS revision을 확인하고 이번 결정에 적용되는 최소 관련 contamination/operator constraint를 실제 source에서 읽는다. revision이 변하지 않았고 적용범위가 동일한 반복작업에서는 전체 본문 재독해를 강제하지 않는다.
 2. 본질 연구를 수행한다.
-3. **ROS_POSTCHECK**: 결과를 KEEP/MODIFY/NARROW/HOLD/DEPRECATE/KILL 또는 canonical promotion으로 확정하기 전에 현재 ROS 기준으로 다시 검수한다.
+3. **ROS_POSTCHECK**: 결과를 `SUPPORTED / PARTIALLY_SUPPORTED / NARROW / MODIFY / HOLD / DEPRECATE / ARCHIVE / FALSIFIED_WITHIN_SCOPE / UNRESOLVED / UNKNOWN / NOT_EXECUTED_BY_CONSTRAINT` 중 증거에 맞는 상태로 확정하거나 canonical promotion하기 전에 현재 ROS 기준으로 다시 검수한다. `KILL`은 아래 별도 보수 게이트의 claim/method/policy 비활성화 연산으로만 취급한다.
 4. ROS와 충돌하면 자동 덮어쓰지 않고 `ROS_CONFLICT / UNRESOLVED`로 남긴다.
 5. ROS 자체가 틀렸다고 의심되면 ROS를 우회하지 말고 ROS 수정 후보를 별도로 만들고 기존 ROS 기준과 새 후보를 병렬 비교한다.
 
@@ -104,3 +104,20 @@ KILL은 다음이 모두 충족될 때만 허용한다.
 `KILL != DELETE != ELIMINATE ENTITY != ERASE HISTORY`.
 
 Research OS가 이 규칙보다 더 보수적이면 ROS가 우선한다. 더 공격적인 KILL 규칙을 도입하려면 사용자 명시지시와 ROS 개정 검수가 둘 다 필요하다.
+
+
+## 최소충분 ROS 검수 — 2026-10-07
+
+하네스·Research OS는 L0/L1을 돕는 control plane이지 목적함수가 아니다. `ROS_PRECHECK`는 매번 전체 문서를 처음부터 끝까지 읽는 의식이 아니라 **현재 revision 확인 + 적용되는 최소 관련 규칙 확인**이다.
+
+전체 재검수는 다음에만 요구한다.
+
+- Research OS revision이 변경됨
+- 새 도메인·새 권한범위
+- 비가역·고위험 결정
+- 규칙 충돌, LANGUAGE_FRAMING_RISK, HARNESS_SENSITIVITY 탐지
+- 마지막 검수 revision을 확인할 수 없음
+
+revision이 동일하고 적용범위가 이미 식별된 반복작업은 current revision identity + 관련 section + 도메인 canonical source만 확인한다. 오래된 기억·요약은 source 조회를 대체하지 않는다.
+
+operational gate outcome과 epistemic state를 분리한다. gate PASS는 과학적 SUPPORTED가 아니다. 하네스가 UCD·재작업·지연·문서량만 늘리고 오류탐지·독립검증·복구가능성을 개선하지 못하면 해당 하네스를 먼저 NARROW/MODIFY/DEPRECATE한다.
