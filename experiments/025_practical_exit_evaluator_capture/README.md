@@ -101,6 +101,50 @@ It does not show:
 - that practical exit is a universal right;
 - that C002b is broadly established.
 
+## Prior-art subtraction: evaluator independence is not a novel construct
+
+The project must not claim novelty for the general idea that an auditor/evaluator should be independent. Established audit-governance practice already separates evaluator independence from management control and treats conflicts of interest, objective judgment, appointment/oversight, and removal authority as material to independence.
+
+Primary prior-art anchors:
+
+- PCAOB AS 1000, **General Responsibilities of the Auditor in Conducting an Audit**: auditor independence in fact and appearance; objective and impartial judgment. https://pcaobus.org/oversight/standards/auditing-standards/details/as-1000--general-responsibilities-of-the-auditor-in-conducting-an-audit
+- PCAOB discussion of Sarbanes-Oxley auditor-independence reforms: independent audit committees rather than management hire/fire and oversee the auditor; restrictions and rotation address independence risks. https://pcaobus.org/news-events/speeches/speech-detail/concept-release-on-auditor-independence-and-audit-firm-rotation_339
+
+**Project residual question.** The potentially project-specific empirical contribution is narrower: in AI/agent governance and practical-exit settings, does decomposing nominal evaluator independence into observable control dimensions add incremental failure-detection or prediction value under evaluator-capture conditions?
+
+## Evaluator-independence vector for E025-v2
+
+The current benchmark exogenously labels one evaluator `independent`. That is a strong modeling assumption and should be weakened. Treat evaluator independence as a vector rather than a binary label.
+
+Candidate dimensions:
+
+1. **Selection power** — who appoints/chooses the evaluator.
+2. **Removal/replacement power** — who can fire, replace, or deny future access.
+3. **Funding dependence** — who pays or controls the evaluator's economically relevant future work.
+4. **Scope-setting power** — who can narrow the questions, cases, metrics, or systems examined.
+5. **Raw-evidence access** — whether the evaluator can inspect primary evidence rather than only curated summaries.
+6. **Publication/reporting rights** — whether adverse findings can be communicated without the evaluated party's veto.
+7. **Retaliation/access-withdrawal exposure** — whether unfavorable findings predict loss of access, work, standing, or resources.
+8. **Conflict/common-lineage exposure** — shared infrastructure, evidence sources, incentives, ownership, or model lineage that correlates errors.
+9. **Appeal/contestability** — whether affected parties can challenge the evaluation through a genuinely separate path.
+10. **Practical exit/recovery** — whether dependence on the evaluator can be escaped without prohibitive loss.
+
+`AUDIT_EXISTS != AUDIT_INDEPENDENT`.
+
+Do not collapse these dimensions into one scalar unless the aggregation rule and failure thresholds are explicit and falsifiable.
+
+### Minimum discriminating extension
+
+Before a high-dimensional factorial sweep, run the cheapest test that can falsify the binary-independence assumption:
+
+- hold evaluator competence/noise constant;
+- create matched cases with the same nominal `independent` label;
+- vary only selection/removal control, funding dependence, raw-evidence access, and reporting veto;
+- measure whether harmful false accepts and safe false rejects change materially;
+- compare the vector model against the current binary-independence baseline on held-out cases.
+
+If the vector adds no stable incremental information at matched complexity/cost, do not retain the added dimensions merely because they sound normatively attractive.
+
 ## Primary falsification extensions
 
 1. Vary the practical-exit aggregator: minimum, product, geometric mean, bottleneck count.
@@ -109,7 +153,7 @@ It does not show:
 4. Hide only some exit dimensions.
 5. Introduce nominal-exit retaliation after the fact.
 6. Add coalition-level capture.
-7. Add evaluator selection by the mechanism builder.
+7. Replace binary evaluator independence with the independence-vector ablation above; separately vary evaluator selection/removal by the mechanism builder.
 8. Add costly independent audit and compare marginal information per unit cost.
 9. Replace synthetic latent labels with externally scored scenario packs.
 10. Blind the experiment builder to held-out scenario generation.
