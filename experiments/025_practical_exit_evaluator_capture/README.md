@@ -110,6 +110,17 @@ Primary prior-art anchors:
 - PCAOB AS 1000, **General Responsibilities of the Auditor in Conducting an Audit**: auditor independence in fact and appearance; objective and impartial judgment. https://pcaobus.org/oversight/standards/auditing-standards/details/as-1000--general-responsibilities-of-the-auditor-in-conducting-an-audit
 - PCAOB discussion of Sarbanes-Oxley auditor-independence reforms: independent audit committees rather than management hire/fire and oversee the auditor; restrictions and rotation address independence risks. https://pcaobus.org/news-events/speeches/speech-detail/concept-release-on-auditor-independence-and-audit-firm-rotation_339
 
+AI-native evaluation practice also shows why independence should not be represented as a single label:
+
+- UK AISI describes high-quality independent evaluation as requiring deep model access, including access to versions with safeguards toggleable/off and fine-tuning interfaces. Access itself is therefore an independence-relevant control surface, not just evaluator identity. https://www.aisi.gov.uk/blog/early-lessons-from-evaluating-frontier-ai-systems
+- METR's 2026 predeployment evaluation of GPT-5.6 Sol describes deep model/checkpoint access, but separately notes that the public post required review and approval by OpenAI's communications and legal team because of sensitive information shared under NDA. This is a concrete example in which **access independence and publication independence are separable dimensions**. https://metr.org/blog/2026-06-26-gpt-5-6-sol/
+- METR's 2026 Frontier Risk Report separately operationalizes conflict minimization, organizational/financial control, evaluator-chosen scheduling, compute sufficiency, and legal safe harbor rather than treating `independent evaluator` as self-explanatory. https://metr.org/blog/2026-05-19-frontier-risk-report/
+
+Empirical audit literature also warns against assuming a monotonic one-variable relationship. A 2026 study of SEC sanctions against PwC reports lower perceived audit quality around independence violations, concentrated among clients with high abnormal audit fees and weak audit committees, while earlier work on fee dependence found no effect on auditors' propensity to issue qualified opinions. These are not directly transferable estimates for AI evaluation, but they support treating funding dependence, governance/appointment structure, and safeguards as separable hypotheses rather than a single presumed causal score.
+
+- 2026 PwC independence-violation study: https://doi.org/10.1016/j.jaccpubpol.2025.107383
+- 2002 auditor fee-dependence study: https://doi.org/10.1016/S0165-4101(02)00044-7
+
 **Project residual question.** The potentially project-specific empirical contribution is narrower: in AI/agent governance and practical-exit settings, does decomposing nominal evaluator independence into observable control dimensions add incremental failure-detection or prediction value under evaluator-capture conditions?
 
 ## Evaluator-independence vector for E025-v2
