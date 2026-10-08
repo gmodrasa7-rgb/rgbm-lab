@@ -30,7 +30,11 @@ def build_structurally_eligible_packet_refs(
         shared_dependencies = packet.get("independence", {}).get("shared_dependencies", [])
         if (
             summary["positive_edge_structurally_eligible"] is True
-            and not shared_dependencies
+            and all(
+                packet.get("review", {}).get("shared_dependency_assessments", {}).get(dep)
+                in {"PROTOCOL_ONLY", "RESOLVED_NON_CORRELATING"}
+                for dep in shared_dependencies
+            )
         ):
             refs.add(summary["packet_id"])
     return frozenset(refs)
