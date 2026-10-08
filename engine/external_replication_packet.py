@@ -360,6 +360,34 @@ def validate_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
             context={"overlap": aliased_shared_dependencies},
         )
 
+        # Fail closed on disclosed shared dependencies unless independently reviewed.
+        # Protocol-only sharing is permissible, but it must be explicitly classified.
+        assessments = review.get("shared_dependency_assessments", {})
+        _require(
+            isinstance(assessments, dict)
+            and all(
+                _nonempty(k) and v in {"PROTOCOL_ONLY", "RESOLVED_NON_CORRELATING"}
+                for k, v in assessments.items()
+            ),
+            "shared dependency assessments must classify each dependency",
+            code="external_replication_packet.shared_dependency_assessment_invalid",
+        )
+        unresolved_shared = sorted(
+            dep for dep in independence["shared_dependencies"]
+            if dep not in assessments
+        )
+        _require(
+            not unresolved_shared,
+            f"shared dependencies require independent assessment: {unresolved_shared}",
+            code="external_replication_packet.shared_dependency_unassessed",
+            context={"unresolved": unresolved_shared},
+        )
+        _require(
+            set(assessments) <= set(independence["shared_dependencies"]),
+            "shared dependency assessments contain undeclared dependencies",
+            code="external_replication_packet.shared_dependency_assessment_orphan",
+        )
+
         _require(
             promotion.get("eligible_edge_type") == candidate_type,
             "eligible_edge_type must equal candidate_support_type",
