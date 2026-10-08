@@ -77,3 +77,34 @@ def require_validated_replication_packet_binding(
             context={"replication_packet_ref": source_ref},
         )
     return source_ref
+
+
+def require_semantically_bound_replication_packet(
+    source_node: Mapping[str, Any],
+    edge: Mapping[str, Any],
+    validated_packets: Mapping[str, Mapping[str, Any]],
+) -> str:
+    """Bind positive evidence to the validated packet's exact semantic target/type."""
+    ref = require_validated_replication_packet_binding(
+        source_node, edge, frozenset(validated_packets)
+    )
+    packet = validated_packets.get(ref)
+    if packet is None:
+        raise PositiveSupportPacketBindingError(
+            "validated packet metadata missing",
+            code="positive_support_packet_binding.packet_metadata_missing",
+        )
+    target = packet.get("target", {})
+    node_id = source_node.get("semantic_node_id")
+    if node_id != target.get("semantic_node_id"):
+        raise PositiveSupportPacketBindingError(
+            "packet semantic target mismatch",
+            code="positive_support_packet_binding.semantic_target_mismatch",
+        )
+    edge_type = edge.get("type")
+    if edge_type != target.get("candidate_support_type"):
+        raise PositiveSupportPacketBindingError(
+            "packet support type mismatch",
+            code="positive_support_packet_binding.support_type_mismatch",
+        )
+    return ref
