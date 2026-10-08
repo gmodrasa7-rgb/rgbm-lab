@@ -272,3 +272,21 @@ def test_registry_holds_structurally_eligible_packet_with_declared_shared_depend
     ]
     with pytest.raises(ExternalReplicationPacketError, match="require independent assessment"):
         validate_packet(packet)
+
+
+def test_frozen_protocol_shared_dependency_requires_explicit_assessment():
+    packet = _reviewed_replication()
+    packet["independence"]["shared_dependencies"] = ["frozen_protocol"]
+    packet["review"]["shared_dependency_assessments"] = {
+        "frozen_protocol": "PROTOCOL_ONLY"
+    }
+    assert validate_packet(packet)["positive_edge_structurally_eligible"] is True
+
+
+def test_shared_dependency_assessment_must_reference_disclosed_dependency():
+    packet = _reviewed_replication()
+    packet["review"]["shared_dependency_assessments"] = {
+        "unlisted_dependency": "PROTOCOL_ONLY"
+    }
+    with pytest.raises(ExternalReplicationPacketError, match="undeclared dependencies"):
+        validate_packet(packet)
