@@ -127,3 +127,9 @@ FAILED_TO_REPLICATE, NULL, MIXED는 실패한 packet이 아니라 **정보를 �
 - packet validator 실행검증: 아직 없음
 
 S08B validator는 공개된 계보 오염을 fail-closed로 차단할 수 있지만, 미공개 계보 자체를 탐지했다는 주장은 하지 않는다. 실행 검증과 외부 provenance 검증은 별도 단계다.
+
+
+## 2026-10-09 shared-dependency 보수 수정
+공통 의존성은 단순 문자열 alias가 아니라 의미적 오류상관 가능성으로 검토한다. positive structural candidate가 되려면 공개된 각 shared dependency를 `PROTOCOL_ONLY` 또는 독립 검토된 `RESOLVED_NON_CORRELATING`으로 명시적으로 분류해야 한다. 미분류 의존성은 fail-closed로 보류한다. 단, frozen public protocol처럼 재현을 위해 의도적으로 공유하는 artifact까지 자동 오염으로 취급하지 않는다.
+
+현재 코드와 회귀시험은 이 방향으로 수정됐으나 JSON schema v0.1에 새 assessment 필드를 반영하는 쓰기 요청이 도구 안전검사에서 차단됐다. 따라서 **validator/schema interface mismatch가 현재 열린 결함**이며, schema 수정 전에는 새 필드를 포함한 packet을 JSON-schema 적합으로 승격하지 않는다.
