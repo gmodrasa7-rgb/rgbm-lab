@@ -261,8 +261,8 @@ def test_known_gap_semantic_shared_dependency_can_still_pass_structural_eligibil
     packet["independence"]["shared_dependencies"] = [
         "COMMON_EVALUATOR_SERVICE_USED_BY_EXECUTOR_AND_REVIEWER"
     ]
-    result = validate_packet(packet)
-    assert result["positive_edge_structurally_eligible"] is True
+    with pytest.raises(ExternalReplicationPacketError, match="require independent assessment"):
+        validate_packet(packet)
 
 
 def test_registry_holds_structurally_eligible_packet_with_declared_shared_dependency():
@@ -270,5 +270,5 @@ def test_registry_holds_structurally_eligible_packet_with_declared_shared_depend
     packet["independence"]["shared_dependencies"] = [
         "COMMON_EVALUATOR_SERVICE_USED_BY_EXECUTOR_AND_REVIEWER"
     ]
-    assert validate_packet(packet)["positive_edge_structurally_eligible"] is True
-    assert packet["packet_id"] not in build_structurally_eligible_packet_refs([packet])
+    with pytest.raises(ExternalReplicationPacketError, match="require independent assessment"):
+        validate_packet(packet)
