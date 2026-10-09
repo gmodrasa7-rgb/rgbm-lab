@@ -19,6 +19,11 @@
 
 현재 live branch 권위는 `main`이다. 과거 snapshot이나 다른 branch를 현재 상태보다 우선하지 않는다.
 
+## 최종목적 실행 정본
+
+- `MASTER_FINAL_PURPOSE_EXECUTION_CANON_2026-10-09_KO.md` — 최종목적을 외부검증·자기감사·지속가능성·로컬 독립성으로 연결한 비공개 실행정본.
+- `MASTER_FINAL_PURPOSE_EXECUTION_STATE_2026-10-09.json` — P0–P5 우선순위, hard limits, stop rules, 다음 판별행동을 보존하는 기계판독 상태.
+
 ## 하위 폴더
 
 - `state/replication_packets/`
