@@ -1,0 +1,47 @@
+{
+  "version": "1.0",
+  "date": "2026-10-09",
+  "status": "ACTIVE_PRIVATE_EXECUTION_STATE",
+  "final_purpose_refs": [
+    "theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md",
+    "TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md"
+  ],
+  "priority_order": [
+    "P0_EXTERNAL_REPLICATION",
+    "P1_PROJECT_SELF_AUDIT",
+    "P2_BLIND_FIELD_VALIDATION",
+    "P3_FOUNDER_SUSTAINABILITY_CONVERSION",
+    "P4_LOCAL_INDEPENDENT_NODE",
+    "P5_EXTERNAL_REVIEW_PACKET"
+  ],
+  "current_hard_limits": {
+    "independent_external_scientific_replication": "NOT_ESTABLISHED",
+    "general_icm_real_world_validation": "NOT_ESTABLISHED",
+    "first_order_prior_art": "SATURATED_WITH_REOPEN_CONDITIONS",
+    "detector_version": "1.2",
+    "blind_field_validation": "PENDING"
+  },
+  "private_founder_track": {
+    "past_contribution_settlement_target_krw": 500000000,
+    "status": "USER_DECLARED_TARGET_NOT_LEGAL_DEBT_FINDING",
+    "must_remain_separate_from": [
+      "scientific_truth_status",
+      "future_employment",
+      "new_research_output",
+      "retesting"
+    ]
+  },
+  "stop_rules": [
+    "NO_NEW_THEORY_WITHOUT_STRUCTURAL_DELTA",
+    "DOCUMENT_COUNT_IS_NOT_SCIENTIFIC_PROGRESS",
+    "SAME_LINEAGE_MODEL_AGREEMENT_IS_NOT_INDEPENDENT_EVIDENCE",
+    "DO_NOT_RETURN_REPEAT_REPAIR_LABOR_TO_FOUNDER",
+    "PRIOR_ART_IS_EVIDENCE_LINEAGE_NOT_TRUTH"
+  ],
+  "next_discriminating_actions": [
+    "E036_EXTERNAL_REPRODUCTION_EXECUTION",
+    "BLIND_DETECTOR_VALIDATION_ON_PUBLIC_TIME_SERIES",
+    "FOUNDER_REMOVAL_RECOVERY_TEST",
+    "LOCAL_INDEPENDENT_RERUN_NODE"
+  ]
+}
