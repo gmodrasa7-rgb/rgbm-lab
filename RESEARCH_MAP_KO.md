@@ -12,6 +12,8 @@
 
 ## 0. 가장 먼저 읽을 것
 
+- `state/MASTER_FINAL_PURPOSE_EXECUTION_CANON_2026-10-09_KO.md` + `state/MASTER_FINAL_PURPOSE_EXECUTION_STATE_2026-10-09.json` — 현재 최종목적 실행 우선순위·중단규칙·다음 판별행동.
+
 ### 전체 목차 / 과부하 제어
 - `MASTER_RESEARCH_TOC_v0_2_KO.md` — 현재 상위 Master TOC. 전체 저장소를 5개 검수 단위로 분할.
 - `state/MASTER_TOC_COMPLETION_STATE_v0_3.json` — 현재 tree/분할 상태.
