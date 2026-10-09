@@ -183,3 +183,7 @@ T3은 현재 정본을 자동으로 수정하지 않는다. 새 반례·새 증�
 - 기계판독 역할 레지스트리: `state/REPOSITORY_CLASSIFICATION_v0_3.json`
 
 따라서 이 INDEX에 파일명이 없다는 사실만으로 누락·삭제·비존재로 판정하지 않는다.
+
+## 운영용어
+
+- `STRUCTURAL_POSITION_ADVANTAGE_TERMINOLOGY_v0_1_KO.md` — SPA/OA/INC/BHV를 분리해 구조적 위치와 실제 행동을 혼동하지 않게 하는 운영용어 정본.
