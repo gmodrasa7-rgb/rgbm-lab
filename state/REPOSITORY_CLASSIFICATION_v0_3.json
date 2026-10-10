@@ -2,7 +2,7 @@
   "schema_version": "0.3",
   "effective_date": "2026-10-10",
   "repository": "gmodrasa7-rgb/rgbm-lab",
-  "source_commit": "d666263da8e572bd134e820afc479d52402f3252",
+  "source_commit": "8f44df5c794783c37d392f8f41fe43e791fc6480",
   "source_ref": "main",
   "status": "LIVE_PATH_COVERAGE_VERIFIED__SEMANTIC_REVIEW_INCREMENTAL",
   "canonical_language": "ko",
@@ -13,7 +13,7 @@
     "newly_classified_current_paths": 22,
     "total_registered_paths": 1475,
     "tree_truncated": false,
-    "verified_tree_sha": "d666263da8e572bd134e820afc479d52402f3252",
+    "verified_tree_sha": "8f44df5c794783c37d392f8f41fe43e791fc6480",
     "verified_path_set_equal": true,
     "missing_from_registry_after_repair": 0,
     "registry_only_extra_after_repair": 0,
@@ -24,7 +24,7 @@
       "previously_undetected_missing_paths": 11,
       "audit_path": "audits/REPOSITORY_CLASSIFICATION_PATH_SET_MISMATCH_2026-10-04_KO.md"
     },
-    "current_head_after_incremental": "d666263da8e572bd134e820afc479d52402f3252",
+    "current_head_after_incremental": "8f44df5c794783c37d392f8f41fe43e791fc6480",
     "current_head_blobs": 1475,
     "incremental_added_after_initial_v0_3": 39
   },
@@ -1878,8 +1878,8 @@
     },
     {
       "path": "docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md",
-      "sha": "3884c80f1dc1b0eb2e233e14f0aa579a89297c1d",
-      "size": 5009,
+      "sha": "74766d53a3618dc55c414b433f605daa0b6aa02b",
+      "size": 6091,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INCREMENTAL_UNREVIEWED",
@@ -8258,8 +8258,8 @@
     },
     {
       "path": "README_KO.md",
-      "sha": "d469a019b7799736fd2cadbb6a688987daedbfc3",
-      "size": 20886,
+      "sha": "85c0e950536a3ecf24ca2935053dc773a1eebad7",
+      "size": 21021,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "PRIMARY_REPOSITORY_ENTRYPOINT",
@@ -11278,8 +11278,8 @@
     },
     {
       "path": "START_HERE_KO.md",
-      "sha": "5110406c185dc7cca0d780e9ae7b5ebe11b5c5bb",
-      "size": 5694,
+      "sha": "67ae394708c8eb275b7b778d27641d796e4e1395",
+      "size": 5816,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "PRIMARY_UNIVERSAL_ENTRYPOINT",
@@ -14948,21 +14948,31 @@
     }
   ],
   "metadata_sync": {
-    "synced_at_head": "d666263da8e572bd134e820afc479d52402f3252",
+    "synced_at_head": "8f44df5c794783c37d392f8f41fe43e791fc6480",
     "non_self_metadata_corrected": 88,
     "pointer_reclassifications": 13,
-    "self_sha_note": "Self blob SHA/size changes on registry write and is non-authoritative. For all other paths, SHA/size were synchronized with the recorded source tree."
+    "self_sha_note": "Self blob SHA/size changes on registry write and is non-authoritative. For all other paths, SHA/size were synchronized with the recorded source tree.",
+    "last_followup_nonself_sha_changes": [
+      "docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md",
+      "README_KO.md",
+      "START_HERE_KO.md"
+    ]
   },
   "latest_incremental_sync": {
     "date": "2026-10-10",
-    "source_head": "d666263da8e572bd134e820afc479d52402f3252",
-    "source_tree_sha": "d666263da8e572bd134e820afc479d52402f3252",
+    "source_head": "8f44df5c794783c37d392f8f41fe43e791fc6480",
+    "source_tree_sha": "8f44df5c794783c37d392f8f41fe43e791fc6480",
     "added_paths": 22,
     "registered_paths": 1475,
     "tree_blobs": 1475,
     "missing": 0,
     "stale": 0,
     "metadata_sha_or_size_refreshed": 88,
-    "semantic_scope": "path-role registration; new paths provisional and scientific support unchanged"
+    "semantic_scope": "path-role registration; new paths provisional and scientific support unchanged",
+    "followup_modified_entries": [
+      "docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md",
+      "README_KO.md",
+      "START_HERE_KO.md"
+    ]
   }
 }
