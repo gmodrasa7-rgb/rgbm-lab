@@ -1,0 +1,12 @@
+{
+  "schema_version":"1.0",
+  "run_id":"20261010T1013KST",
+  "task_owner":"AI·Physical 권력구조 연구",
+  "status":"RECOVERY_ATTEMPT",
+  "material_delta":true,
+  "manifest_sha":"7931aa55fa330444a6ab6224412afe74c3be3835",
+  "ai":{"public_disclosure_baseline":"31/857; release-time 9/857","observation_path":"PARTIAL_PATH + SUBJECT_CONTROLLED_PATH","intent":"UNKNOWN","independent_replication":false},
+  "physical":{"type":"policy natural-experiment candidate","policy_observation":"INDEPENDENT_OBSERVATION_PATH","outcome_observation":"NO_OBSERVATION_PATH"},
+  "claim_impact":"NARROW generic novelty; retain comparative growth-rate residual",
+  "persistence_note":"Created only after prior required canonical write was missing."
+}
