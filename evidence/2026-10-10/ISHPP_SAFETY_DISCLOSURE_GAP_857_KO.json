@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ISHPP-20261010-CHINA-SAFETY-DISCLOSURE-857",
+  "run_id": "20261010_SEMIANALYSIS_857",
+  "event_date": "2026-10-08",
+  "delta_type": "NEW_QUANTITATIVE_EVIDENCE_NOT_SAME_DAY_EVENT",
+  "sample": {
+    "developers": 9,
+    "releases": 857,
+    "with_public_safety_results": 31,
+    "public_results_at_launch": 9,
+    "no_public_safety_disclosure": 813,
+    "unquantified_evaluation_claims": 10,
+    "press_only_evaluation_mentions": 3
+  },
+  "observation_path": "PARTIAL_PATH",
+  "realized_harm": "UNKNOWN_NOT_ZERO",
+  "causal_harm": "HOLD",
+  "gate_weight": "UNKNOWN",
+  "independent_replication": false,
+  "source_lineage": "SemiAnalysis original study; Reuters coverage is reporting of the same study, not independent recount",
+  "blind_first_independent": "NOT_EXECUTED_EVALUATOR_ALREADY_KNEW_ACTOR",
+  "role_swap": "LOGICAL_LABEL_SWAP_INVARIANT_ONLY",
+  "strongest_counterexample": "Nonpublication does not establish lack of internal testing; model variant counting varies across developers; source selection can affect denominator.",
+  "scientific_state": "PARTIALLY_SUPPORTED_PUBLIC_DISCLOSURE_GAP_HOLD_ACTUAL_SAFETY_HARM",
+  "safety_success_paradox": "NOT_TESTED",
+  "ros_precheck": "NOTION_CURRENT_FETCHED_2026-10-10",
+  "ros_postcheck": "NOTION_CURRENT_REFETCHED_2026-10-10",
+  "sources": {
+    "original": "https://newsletter.semianalysis.com/p/beijing-will-not-pace-the-frontier",
+    "independent_policy": "https://www.cac.gov.cn/2026-09/14/c_1791137092283345.htm",
+    "reporting": "https://www.reuters.com/legal/litigation/china-ai-developers-publish-safety-tests-just-36-model-releases-report-finds-2026-10-09/"
+  },
+  "language": "ko",
+  "title": "중국 AI 모델 출시 대비 공개 안전평가 격차",
+  "blind_case": "9개 공급자가 857개 모델을 출시했다. 특정 모델에 연결되는 공개 안전평가 결과는 31건이며 출시 이전 또는 당일 공개는 9건이다. 813건에는 확인 가능한 공개 안전평가 자료가 없었다. 이는 내부 평가 미실시나 실제 피해의 증거가 아니다.",
+  "actor_reveal": "중국 AI 개발사 9곳의 2021~2026년 9월 15일 출시; SemiAnalysis 2026-10-08 분석",
+  "risk_to_controller": "공개 검증·책임·평가비용 및 평판 위험. 실제 비용 UNKNOWN.",
+  "risk_from_controller": "개발자가 공개정보와 배포를 통제하고 외부의 모델별 평가·이의제기 경로는 불완전. 실질 피해 UNKNOWN.",
+  "interpretation": "공개 안전평가의 관측가능성 격차는 수치로 뒷받침되지만 모델 안전성 격차, 의도, 착취는 확정할 수 없음.",
+  "next_verification": "원자료/모델별 공개자료를 독립 표본 재집계; 중국 이외 비교군의 동일 분모; 공개시점과 사고·복구권의 연계 검증"
+}
