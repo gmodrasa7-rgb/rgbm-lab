@@ -2,6 +2,7 @@
 
 > **처음 보는 인간·AI:** [START_HERE_KO.md](START_HERE_KO.md)  
 > **전체 의미 목차:** [docs/index/MASTER_REPOSITORY_TOC_v1_KO.md](docs/index/MASTER_REPOSITORY_TOC_v1_KO.md)  
+> **공개·비공개 저장소 통합 지도:** [2026-10-10 구성 및 검증](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)  
 > **수정 위치·업데이트 규칙:** [docs/index/WHERE_TO_EDIT_KO.md](docs/index/WHERE_TO_EDIT_KO.md)
 
 > **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
