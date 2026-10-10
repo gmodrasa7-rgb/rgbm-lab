@@ -13,7 +13,7 @@
     "newly_classified_current_paths": 22,
     "total_registered_paths": 1475,
     "tree_truncated": false,
-    "verified_tree_sha": "8f44df5c794783c37d392f8f41fe43e791fc6480",
+    "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": true,
     "missing_from_registry_after_repair": 0,
     "registry_only_extra_after_repair": 0,
@@ -2418,8 +2418,8 @@
     },
     {
       "path": "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md",
-      "sha": "3a31185c9a79c1a2ed103c8e9c40e6cd2d43c33b",
-      "size": 12044,
+      "sha": "fb9254e402179c8cd803c0e358854608adbd2f52",
+      "size": 24322,
       "snapshot_relation": "source_commit_current",
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "METHOD",
@@ -14948,14 +14948,12 @@
     }
   ],
   "metadata_sync": {
-    "synced_at_head": "8f44df5c794783c37d392f8f41fe43e791fc6480",
+    "synced_at_head": "see source head of index snapshot; doc-only modification does not affect path count",
     "non_self_metadata_corrected": 88,
     "pointer_reclassifications": 13,
     "self_sha_note": "Self blob SHA/size changes on registry write and is non-authoritative. For all other paths, SHA/size were synchronized with the recorded source tree.",
     "last_followup_nonself_sha_changes": [
-      "docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md",
-      "README_KO.md",
-      "START_HERE_KO.md"
+      "docs/methods/DISCOVERY_FIRST_MASTER_TOC_COMPLETION_ROADMAP_v0_1_KO.md"
     ]
   },
   "latest_incremental_sync": {
