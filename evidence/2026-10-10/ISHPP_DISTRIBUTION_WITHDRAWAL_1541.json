@@ -1,0 +1,16 @@
+{
+  "id": "ISHPP-20261010-1541",
+  "status": "HOLD",
+  "event": "Public release of a dual-use AI tool reportedly ceased after alleged misuse; independent reporting confirmed upstream repository removal. Prior copies may persist, so removal is not proof of downstream revocation.",
+  "sources": [
+    "https://www.reuters.com/world/china/chinese-developer-makes-artex-ai-agent-closed-source-after-korean-bank-hack-2026-10-09/",
+    "https://www.crowdstrike.com/en-us/blog/unknown-threat-actor-uses-artex-to-target-south-korean-finance/"
+  ],
+  "observation": "PARTIAL_PATH",
+  "risk_to_controller": "Uncontrolled downstream copies",
+  "risk_from_controller": "Loss of upstream updates; victim repair UNKNOWN",
+  "role_swap": "NOT_EXECUTED",
+  "counterexample": "Withdrawal may reduce future misuse; preexisting copies may remain auditable",
+  "claim_impact": "New natural-experiment candidate, not confirmed causal law",
+  "next": "Independent incident outcomes and actual post-withdrawal revocation efficacy"
+}
