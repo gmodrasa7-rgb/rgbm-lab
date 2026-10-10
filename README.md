@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+[저장소 통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md) — 공개/비공개 6개 저장소의 역할·정본·분류·점검 현황
+
 > **처음 보는 인간·AI:** [START_HERE_KO.md](START_HERE_KO.md)  
 > **한국어 정본:** [README_KO.md](README_KO.md)  
 > **English reference:** [README_EN.md](README_EN.md)
