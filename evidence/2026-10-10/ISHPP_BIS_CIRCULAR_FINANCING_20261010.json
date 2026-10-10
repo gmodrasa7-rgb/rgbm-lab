@@ -1,0 +1,36 @@
+{
+  "schema_version": "1.0",
+  "event_id": "ISHPP-20261010-BIS-CIRCULAR-INVESTMENT",
+  "task_owner": "AI·Physical 권력구조 연구",
+  "date": "2026-10-10",
+  "delta_type": "NEW_EMPIRICAL_QUANTIFICATION_OF_EXISTING_MECHANISM_NOT_NEW_EVENT",
+  "prior_art": "OECD market concentration; vendor financing and vertical integration",
+  "source": "https://www.bis.org/publications/bulletin-137-circular-relationships-among-ai-firms",
+  "sample_window": "2021-2025",
+  "intra_ai_share_of_incoming_investment_value_pct": 55.2,
+  "circular_share_of_ai_to_ai_deals_count_pct": 16.1,
+  "circular_share_of_ai_to_ai_deals_value_pct": 46.4,
+  "denominator_caution": "46.4% of AI-to-AI deal value, not all AI investments or revenues",
+  "blind_case": "한 산업에서 유입 투자금액의 55.2%가 동일 산업의 기업으로부터 왔다. 동일 산업 내 투자 중 공급·구매 관계가 겹치는 거래는 건수의 16.1%, 공개 금액의 46.4%였다. 자금·투입물·판매경로 결합과 이탈비용을 분리 평가한다.",
+  "assessment": {
+    "realized_harm": "UNKNOWN_NOT_ZERO",
+    "observation": "PARTIAL_PATH",
+    "actual_switching_cost": "UNKNOWN",
+    "concentration": "FINANCIAL_COMMERCIAL_OVERLAP_OBSERVED",
+    "risk_to_controller": "funding and counterparty exposure",
+    "risk_from_controller": "potential bargaining and exit asymmetry",
+    "gate_weight": "UNKNOWN"
+  },
+  "role_swap": {
+    "logical_label_only": "INVARIANT",
+    "independent_blind_first": "NOT_EXECUTED",
+    "bias_score": "UNKNOWN"
+  },
+  "strongest_counterexample": "Supplier financing can secure scarce inputs and improve information; overlap does not prove tied spending or coercion.",
+  "claim_impact": "NARROW: measure financing-supplier coupling as possible mediator of power concentration; HOLD causal harm, coercion, lock-in, Safety Success Paradox",
+  "independent_replication": "NOT_VERIFIED",
+  "observation_path": "PARTIAL_PATH",
+  "next_verification": "Reproduce BIS graph data; independently sample contracts, outside options, switching costs and default propagation.",
+  "ros_precheck": "NOTION_FETCHED_2026-10-10",
+  "scientific_status": "PARTIALLY_SUPPORTED_STRUCTURAL_CORRELATION"
+}
