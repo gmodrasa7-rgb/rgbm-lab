@@ -1,0 +1,17 @@
+{
+  "schema_version":"1.0",
+  "type":"prior_art_subtraction_and_discriminating_test",
+  "date":"2026-10-10",
+  "status":"PROTOCOL_ONLY_NOT_EMPIRICALLY_VALIDATED",
+  "problem":"absence_of_observed_misbehavior_under_selective_observability",
+  "core_rule":"Do not infer true absence from non-observation unless observation-path independence, evidence access/control, and missingness mechanism are characterized.",
+  "hypothesis":"Holding evaluator and nominal test conditions constant, target-controlled evidence capture/submission increases false-negative risk relative to an independently controlled observation path.",
+  "discriminating_test":{
+    "hold_constant":["task distribution","evaluator","decision rule"],
+    "vary":["evidence capture/control: independent vs target-controlled"],
+    "measure":["detection rate","false-negative rate","missingness pattern","disagreement between paths"],
+    "falsifier":"No material detection or missingness difference across sufficiently powered, leakage-controlled independent and target-controlled observation paths."
+  },
+  "limits":["protocol only","not empirical confirmation","not evidence of intent","non-observation is not falsity"],
+  "persistence_rule":"material delta requires canonical GitHub plus /IVS0R_LOCAL/ and fresh read-back of both"
+}
