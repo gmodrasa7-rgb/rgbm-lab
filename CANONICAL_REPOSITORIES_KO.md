@@ -32,8 +32,8 @@ Repository: `gmodrasa7-rgb/rgbm-lab-improvements`
 - OCP adoption, deployment, anti-ladder-kicking design
 
 현재 정본쌍:
-- 원본1 / Korean Primary: `OCP_v0_14_KO.md`
-- 원본2 / English Secondary: `OCP_v0_14_EN.md`
+- 원본1 / Korean Primary: `OCP_v0_15_KO.md`
+- 원본2 / English Secondary: `OCP_v0_15_EN.md`
 
 현재 OCP state:
 - `state/CLAIM_STATE.json`
@@ -82,12 +82,10 @@ Repository: `gmodrasa7-rgb/Hyundai-`
 
 여러 도메인에 걸치면 primary purpose를 소유한 도메인에 full artifact를 두고 다른 도메인에서는 link한다.
 
-## 6. 정본 언어 invariant
+## 6. 정본 언어·버전 규칙 (현재 라우팅)
 
-Project Intersection / RGBM와 OCP의 사람이 읽는 정본 연구자료:
-- 한국어 = 원본1 / Primary Canonical Original.
-- 영어 = 원본2 / Secondary Canonical Original.
-- 둘은 동일 semantic version을 가진다.
-- 의미가 갈리면 한국어가 우선하며 영어를 동기화한다.
-- 접미사 없는 과거 prose는 legacy/provenance pointer로만 남길 수 있다.
-- JSON, CSV, Python, binary output, raw experiment data는 언어중립으로 둘 수 있다. 사람이 읽는 해석이 정본으로 승격되면 KO/EN 쌍이 필요하다.
+- **RGBM 본연구:** 한국어가 최신 유일 정본이다. 영어판은 기존 참고·역사본 또는 실제 외부 용도의 선택적 번역이며 모든 신규문서에 KO/EN 동시 작성을 강제하지 않는다. [현재 정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)을 따른다.
+- **OCP 별도 정본:** 한국어 OCP v0.15가 제1원본, 영어 OCP v0.15는 해당 저장소가 명시한 동반 정본이다. OCP 언어·버전 정책은 OCP 저장소 [정본색인](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/CANONICAL_INDEX_KO.md) 및 `manifest.json`에 따른다.
+- 무접미사 문서는 기존 링크의 호환·provenance 포인터일 수 있다.
+- JSON/CSV/Python/실험 원자료는 언어중립이 가능하며, 주장·검증 상태는 파일별 evidence 표기를 따른다.
+- 언어적 동기화가 독립 검증 또는 과학적 타당성을 뜻하지 않는다.
