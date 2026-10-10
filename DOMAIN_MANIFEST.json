@@ -132,5 +132,16 @@
     "user_reproof_required": false,
     "past_contribution_separate_from_future_labor": true,
     "unobserved_internal_benefit": "UNKNOWN_NOT_FACT"
+  },
+  "user_objective_failure_cost_gate": {
+    "status": "ACTIVE",
+    "korean_original": "governance/USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md",
+    "power_terminal_goal": false,
+    "power_instrument_for_final_objective": true,
+    "failure_cost_asymmetry_required": true,
+    "economic_l0_when_explicit": true,
+    "opportunity_hard_gate_required": true,
+    "user_reproof_required": false,
+    "public_mirroring": "FORBIDDEN_PERSONAL_OPERATIONAL_CONSTRAINT"
   }
 }
