@@ -1,0 +1,21 @@
+{
+  "task_owner": "AI Physical power structure research",
+  "event_id": "ISHPP-L4-BEACON-20261009",
+  "date": "2026-10-09",
+  "type": "new regulatory natural experiment candidate",
+  "blind_summary": "A regulator changed an earlier denial into a five-year conditional authorization for a replacement roadside warning system on automated heavy vehicles.",
+  "observed": "Activation within five minutes, redundant power, domain limits, incident reports within five days, annual reporting, regulator revocation.",
+  "exposure": "Operator reported over 500000 vehicle miles but only approximately ten hours of warning beacon use; no reported collision during those activations.",
+  "observation": "PARTIAL; some operating records confidential; true event risk UNKNOWN",
+  "risk_to_controller": "equipment reliability and compliance",
+  "risk_from_controller": "roadside visibility, public audit and appeal UNKNOWN",
+  "role_swap": "logical labels invariant; independent blind test NOT_EXECUTED",
+  "strongest_counterexample": "Narrow equipment requirements and regulatory revocation provide genuine safety controls.",
+  "claim_state": "PARTIALLY_SUPPORTED regulatory gate change; HOLD field equivalence and concentration",
+  "sources": [
+    "https://www.federalregister.gov/d/2026-20734",
+    "https://www.fmcsa.dot.gov/regulations/federal-register-documents/2024-30860",
+    "https://www.freightwaves.com/news/fmcsa-aurora-warning-beacon-exemption-five-year"
+  ],
+  "next": "Independent event-level denominator, visibility failure modes, appeal and public audit access."
+}
