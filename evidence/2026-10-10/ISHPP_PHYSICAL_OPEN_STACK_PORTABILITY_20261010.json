@@ -1,0 +1,68 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ISHPP-20261010-PHYSICAL-OPEN-STACK-PORTABILITY",
+  "run_id": "20261010_PHYSICAL_OPEN_STACK",
+  "date_utc": "2026-10-10",
+  "event_date": "2026-10-07",
+  "material_delta": true,
+  "delta_type": "NEW_STRUCTURAL_CASE_COMPARISON_NOT_MEASURED_HARM_OR_NEW_GENERAL_LAW",
+  "blind_case": "Actor A publishes Apache-licensed physical-AI training/simulation/orchestration reference code while the documented operational path integrates provider-managed compute, storage, identity and evaluation services; one edge fleet deployment component remains planned. Actor B publishes a separately developed toolchain with a local-only capture-train-evaluate-run entry tier, while its larger production tiers use another provider's cloud. Compare operational exit, independent audit, controller rights and safety outcomes without assuming open source means portability or lock-in.",
+  "identity_reveal": {
+    "actor_A": "AWS Physical AI Toolchain",
+    "actor_B": "Microsoft Physical AI Toolchain",
+    "common_dependency": "NVIDIA Physical AI software stack"
+  },
+  "observed": {
+    "aws_code_license": "Apache-2.0",
+    "aws_integration": [
+      "SageMaker",
+      "EKS",
+      "S3",
+      "ECR",
+      "Greengrass"
+    ],
+    "aws_edge_deployment_status": "PLANNED per component table; README also describes target deployment architecture, not proof of shipped fleet outcome",
+    "microsoft_code_license": "MIT",
+    "microsoft_local_tier": "T0 single laptop and robot capture-train-validate-run, zero cloud claimed in documentation",
+    "microsoft_cloud_tiers": "Azure services integrated from larger tiers"
+  },
+  "observation_path": "PARTIAL_PATH",
+  "evidence_lineage": "Two independent vendor codebases establish documented architectures, not independent field effectiveness; third-party reporting of AWS release is same-event repetition.",
+  "harm_or_value_transfer": "UNKNOWN_NOT_ZERO; no observed switching costs, worker displacement, harm or extracted value",
+  "risk_to_controller": "operational safety, security and reproducibility risks may decline via validation and standardized workflows; measured field outcome UNKNOWN",
+  "risk_from_controller": "centralized cloud identity/data/orchestration/evaluation and remote control could increase dependency and gate asymmetry; actual concentration and exit loss UNKNOWN",
+  "gate_weight": {
+    "deployment_stop": "UNKNOWN",
+    "evaluation_frequency": "documentation_only_not_field_measured",
+    "independent_audit": "UNKNOWN",
+    "external_enforcement": "UNKNOWN",
+    "appeal_recovery": "UNKNOWN"
+  },
+  "safety_success_paradox": "CANDIDATE_ONLY; adoption/dependency/concentration/switching-cost causal chain unmeasured",
+  "role_swap": {
+    "logical_label_swap": "SAME_BASE_ASSESSMENT_IF_CAUSAL_FACTS_FIXED",
+    "independent_blind_first": "NOT_EXECUTED_EVALUATOR_SAW_IDENTITIES",
+    "measured_bias": "UNKNOWN",
+    "failure_flags": "NONE_OBSERVED_IN_LOGICAL_CHECK_NOT_EMPIRICALLY_TESTED"
+  },
+  "strongest_counterexample": "Open licensing, modular standalone components, and a genuinely local-first alternative could reduce lock-in; managed infrastructure can lower safety/maintenance costs. Documentation alone cannot establish portability or capture.",
+  "claim_state": "PARTIALLY_SUPPORTED_DOCUMENTED_CLOUD_INTEGRATION_AND_LOCAL_OPTION; HOLD_REALIZED_POWER_SHIFT_OR_HARM",
+  "sources": [
+    {
+      "url": "https://aws.amazon.com/blogs/physical-ai/introducing-aws-physical-ai-toolchain/",
+      "type": "vendor_release"
+    },
+    {
+      "url": "https://github.com/aws-samples/sample-the-physical-ai-toolchain-on-aws",
+      "sha": "a5c153a1e89b90d59b4421e7ff215013bb443477",
+      "type": "vendor_source"
+    },
+    {
+      "url": "https://github.com/microsoft/physical-ai-toolchain",
+      "sha": "f1de0acd23d302c9f97775ac5663fc1dc989fc37",
+      "type": "separate_vendor_comparator"
+    }
+  ],
+  "research_os": "CURRENT_NOTION_FETCHED_PRECHECK",
+  "next_verification": "Reproduce no-cloud T0 workflow offline, export/import policy artifacts across AWS/Azure/local, compare total migration cost, stop-right ownership, logs, independent evaluator rights and actual deployments; no paid execution."
+}
