@@ -1,0 +1,54 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261010T1013KST",
+  "task_owner": "AI·Physical 권력구조 연구",
+  "status": "PERSISTED_RECOVERY",
+  "material_delta": true,
+  "canonical_baseline": {
+    "repository": "gmodrasa7-rgb/rgbm-lab",
+    "manifest_sha": "7931aa55fa330444a6ab6224412afe74c3be3835",
+    "research_os": "Project Intersection Research OS",
+    "research_os_last_edited_at": "2026-10-07T01:19:28.061Z",
+    "claim_promotion": false
+  },
+  "ai_delta": {
+    "type": "external quantitative disclosure baseline, not proof of hidden wrongdoing",
+    "source_date": "2026-10-08",
+    "coverage": "9 China-based developers, 857 model releases, 2021 through 2026-09-15",
+    "public_safety_results": "31/857 (3.6%) ever; 9/857 (1.1%) at release; 813 no developer disclosure in searched materials",
+    "observation_path": {
+      "developer_held_evaluations": "SUBJECT_CONTROLLED_PATH",
+      "public_artifacts": "PARTIAL_PATH",
+      "private_tests": "UNKNOWN"
+    },
+    "mnAR_selective_observability_risk": "MATERIAL",
+    "intentional_concealment": "UNKNOWN",
+    "counterexample": "Private testing may have occurred; publication may be legitimately restricted; release counting is heterogeneous.",
+    "independent_replication": false,
+    "source_primary": "https://newsletter.semianalysis.com/p/beijing-will-not-pace-the-frontier",
+    "same_lineage_reporting": "https://www.reuters.com/legal/litigation/china-ai-developers-publish-safety-tests-just-36-model-releases-report-finds-2026-10-09/"
+  },
+  "physical_delta": {
+    "type": "government policy natural-experiment candidate, not measured industrial outcome",
+    "source_date": "2026-10-09",
+    "policy": "China new productive forces guidance: humanoid and embodied AI, industrial AI pilot bases, integrated compute network, data-rights frameworks, risk monitoring",
+    "observability": {
+      "policy_text": "INDEPENDENT_OBSERVATION_PATH",
+      "deployment_cost_exit_recovery_safety_outcomes": "NO_OBSERVATION_PATH"
+    },
+    "counterexample": "Coordinated public infrastructure and data-market policy could lower small-firm entry barriers and expand outside options.",
+    "source_primary": "https://www.12371.cn/2026/10/09/ARTI1791540746355110.shtml",
+    "same_policy_reporting": "https://www.reuters.com/world/asia-pacific/china-issues-guidelines-new-productive-forces-including-ai-2026-10-09/"
+  },
+  "interpretation": {
+    "generic_theory_novelty": "NARROW",
+    "intent": "UNKNOWN",
+    "causal_demonstration": false,
+    "project_residual": "Measure capability/authority growth relative to counterparty observation/audit/exit/recovery growth while treating evidence-generation/control power as a state variable."
+  },
+  "persistence_recovery": {
+    "previous_state": "PERSISTENCE_GAP",
+    "reason": "Required GitHub writes were absent in the prior run.",
+    "recovery_rule": "Completion requires write plus fresh fetch-file read-back for every required GitHub target and Library receipt read-back."
+  }
+}
