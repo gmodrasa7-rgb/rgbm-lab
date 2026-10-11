@@ -38,6 +38,10 @@ def main() -> int:
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--log-dir", default="runtime/runs")
     parser.add_argument("--nonce", default="cli")
+    parser.add_argument(
+        "--memory-limit", type=int, default=5,
+        help="Maximum verified prior-run observations (0 disables retrieval; max 20)",
+    )
     args = parser.parse_args()
 
     generator = CommandNode("generator-1", args.generator)
@@ -53,6 +57,7 @@ def main() -> int:
         critics=critics,
         judge=judge,
         log_dir=Path(args.root) / args.log_dir,
+        memory_limit=args.memory_limit,
     )
     result = runtime.run(args.query, nonce=args.nonce)
     print(json.dumps(result.__dict__, indent=2, ensure_ascii=False))
