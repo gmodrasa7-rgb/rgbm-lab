@@ -7,6 +7,8 @@
 
 ## 하위 색인 지도
 
+**2026-10-11 하네스·모름의 역설 대화 증분:** [선천/후천 제약·자기미관측·비대칭·반증](checkpoints/HARNESS_UNKNOWN_PARADOX_DELTA_2026-10-11_KO.md) — 기존 theory 정본의 파생 체크포인트, 미검증.
+
 - `atomic/INDEX_KO.md` — 원자화 반례·메커니즘 계보
 - `checkpoints/INDEX_KO.md` — 연구 진행 checkpoint/provenance
 - `private/INDEX_KO.md` — 비공개·비정본 장기 가설/측정 연구
