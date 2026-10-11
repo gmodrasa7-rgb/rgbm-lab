@@ -125,6 +125,7 @@ def retrieve_verified_prior_experiences(
         "status": "NO_PERSISTENT_STORE" if log_dir is None else "CHECKED",
         "scanned": 0,
         "rejected": 0,
+        "stale_canonical_rejected": 0,
         "eligible": 0,
         "selected": 0,
         "trust": "UNTRUSTED_EPISODIC_HINT_NOT_CANONICAL_EVIDENCE",
@@ -196,6 +197,7 @@ def retrieve_verified_prior_experiences(
                     for item in previous_manifest if isinstance(item, dict)
                 }
                 if any(previous.get(key) != core_expected.get(key) for key in core_paths):
+                    receipt["stale_canonical_rejected"] += 1
                     raise ValueError("stale canonical source; quarantined")
             if record.get("run_id") == exclude_run_id:
                 continue
@@ -228,6 +230,8 @@ def retrieve_verified_prior_experiences(
     candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
     selected = [hint for _, _, hint in candidates[: min(limit, 5)]]
     receipt["selected"] = len(selected)
+    if not selected and receipt["stale_canonical_rejected"] > 0:
+        receipt["status"] = "STALE_CANONICAL_SOURCES_QUARANTINED"
     return selected, receipt
 
 
