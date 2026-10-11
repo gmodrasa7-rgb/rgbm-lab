@@ -1,0 +1,11 @@
+{
+  "run": "20261011T1142KST",
+  "type": "national_ai_policy_documentary_delta",
+  "source": "https://www.nda.gov.cn/sjj/swdt/xwfb/1009/20261009191908259329235_pc.html",
+  "published": "2026-10-09",
+  "finding": "AI adoption, monitoring, warning, response and data-rights/competition provisions announced; implementation unknown",
+  "scientific_state": "PARTIALLY_SUPPORTED_DOCUMENTARY_HOLD_OUTCOMES",
+  "blind_test": "NOT_INDEPENDENT",
+  "gate_weight": "UNKNOWN",
+  "prior_gaps": "UNRESOLVED"
+}
