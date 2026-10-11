@@ -112,6 +112,7 @@ def retrieve_verified_prior_experiences(
     query: str,
     *,
     exclude_run_id: str = "",
+    exclude_run_ids: Sequence[str] = (),
     limit: int = 3,
     expected_context_manifest: Sequence[Mapping[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
@@ -126,6 +127,7 @@ def retrieve_verified_prior_experiences(
         "scanned": 0,
         "rejected": 0,
         "stale_canonical_rejected": 0,
+        "same_nonce_baseline_excluded": 0,
         "eligible": 0,
         "selected": 0,
         "trust": "UNTRUSTED_EPISODIC_HINT_NOT_CANONICAL_EVIDENCE",
@@ -200,6 +202,10 @@ def retrieve_verified_prior_experiences(
                     receipt["stale_canonical_rejected"] += 1
                     raise ValueError("stale canonical source; quarantined")
             if record.get("run_id") == exclude_run_id:
+                continue
+            if record.get("run_id") in exclude_run_ids:
+                # ON and OFF with the same nonce are comparison arms, not memories.
+                receipt["same_nonce_baseline_excluded"] += 1
                 continue
             if record.get("final_status") not in {"KEEP", "MODIFY", "HOLD"}:
                 continue
@@ -448,6 +454,10 @@ class IntersectionRuntime:
         if experience_mode == "on":
             restored_experience, restore_receipt = retrieve_verified_prior_experiences(
                 self.log_dir, query, exclude_run_id=run_id,
+                # Prevent a just-written same-nonce OFF comparison from leaking
+                # its answer to ON. Separate frozen stores are still required
+                # for a valid paired ablation against other prior runs.
+                exclude_run_ids=(stable_run_id(query, nonce),),
                 expected_context_manifest=context_manifest,
             )
         else:
