@@ -26,6 +26,9 @@ class RegistryTests(unittest.TestCase):
             (root / "b.txt").write_text("new")
             subprocess.run(["git", "-C", str(root), "add", "b.txt"], check=True)
             self.assertEqual(audit(root, registry)["new_or_unregistered"], ["b.txt"])
+            registry.write_text(json.dumps({"entries": [{"path": "a.txt"}, {"path": "b.txt"}, {"path": "gone.txt"}]}))
+            self.assertEqual(audit(root, registry)["registered_but_untracked"], ["gone.txt"])
+            self.assertEqual(audit(root, registry)["new_or_unregistered"], [])
 
 if __name__ == "__main__":
     unittest.main()
