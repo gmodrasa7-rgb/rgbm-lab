@@ -5,6 +5,7 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import hmac
 import json
+import os
 import re
 from pathlib import Path
 from typing import Any, Mapping, Sequence
@@ -20,6 +21,17 @@ from runtime.node_protocol import (
 
 
 PROMOTABLE = {"KEEP", "MODIFY"}
+
+
+def _sync_directory(directory: Path) -> None:
+    """Best-effort directory metadata durability on POSIX filesystems."""
+    if os.name != "posix":
+        return
+    fd = os.open(directory, os.O_RDONLY | getattr(os, "O_DIRECTORY", 0))
+    try:
+        os.fsync(fd)
+    finally:
+        os.close(fd)
 
 
 def _episode_mac(key: bytes, record: Mapping[str, Any]) -> str:
@@ -656,11 +668,12 @@ class IntersectionRuntime:
             ).hexdigest()[:12]
             path = self.log_dir / f"{run_id}__{digest}.json"
             temporary = path.with_suffix(".json.tmp")
-            temporary.write_text(
-                json.dumps(result_payload, indent=2, ensure_ascii=False) + "\n",
-                encoding="utf-8",
-            )
+            with temporary.open("w", encoding="utf-8") as stream:
+                stream.write(json.dumps(result_payload, indent=2, ensure_ascii=False) + "\n")
+                stream.flush()
+                os.fsync(stream.fileno())
             temporary.replace(path)  # atomic on the same filesystem
+            _sync_directory(self.log_dir)
             # A successful write is not counted until the bytes were read back.
             # JSON converts tuple-valued packet fields into lists. Compare
             # canonical serialized values, not the original Python object graph.
@@ -675,8 +688,12 @@ class IntersectionRuntime:
                 tag = _episode_mac(self.memory_authentication_key, restored)
                 tag_path = path.with_suffix(".hmac")
                 tag_temp = tag_path.with_suffix(".hmac.tmp")
-                tag_temp.write_text(tag + "\n", encoding="ascii")
+                with tag_temp.open("w", encoding="ascii") as stream:
+                    stream.write(tag + "\n")
+                    stream.flush()
+                    os.fsync(stream.fileno())
                 tag_temp.replace(tag_path)
+                _sync_directory(self.log_dir)
                 if not hmac.compare_digest(tag_path.read_text(encoding="ascii").strip(), tag):
                     raise OSError("episode authentication tag read-back failed")
                 self._append_event(run_id, "episode_authentication_verified")
