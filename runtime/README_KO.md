@@ -166,3 +166,23 @@ Promotion:
 - 별도 독립 환경/노드가 같은 contract를 재현하면 `REPRODUCED_INDEPENDENTLY`
 
 로 별도 증거를 남긴다.
+
+
+## 무료 로컬 에이전트 실행 경로 (2026-10-11, 검증 전)
+
+Ollama의 로컬 HTTP API를 사용하여 기존 generator/critic/judge, deterministic gate, 이벤트/결과 로그를 재활용한다. 추가 Python 라이브러리나 유료 API 키를 요구하지 않는다.
+
+Windows에서 [Ollama](https://ollama.com/download/windows)를 설치한 뒤, 로컬 저장소 루트에서:
+
+```powershell
+ollama pull qwen3:8b
+python tools/run_intersection.py "모름의 역설의 가장 강한 반례를 검토하라" --local-model qwen3:8b --cycles 2
+```
+
+- 한 모델의 세 역할은 서로 독립된 평가자가 **아니다**. 로컬 모드 judge 출력을 강제로 HOLD로 제한한다.
+- 외부 주소 호출은 제한하고, loopback Ollama(`127.0.0.1:11434`)만 허용한다.
+- 1~5회 자기비판을 선택할 수 있으며, 각 회차 결과와 로그 경로를 출력한다.
+- 기존 외부 `--generator/--critic/--judge` 실행 경로는 유지한다.
+- 자동 웹 수집·임의 프로그램 실행·정본 변경·모델 가중치 학습·항시 백그라운드 실행 기능은 추가되지 않았다.
+- 테스트가 있더라도 실제 사용자 PC에서의 모델 호출, 독립 평가 및 cold-start 복원 성공 여부는 별도 관측 대상으로 남는다.
+- 현재 이 기능은 브랜치가 main에 합쳐지기 전까지 **비정본 구현 후보**다. 기존 checkpoint/registry 권한을 대체하지 않는다.
