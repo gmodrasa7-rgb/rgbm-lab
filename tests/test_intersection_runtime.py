@@ -444,6 +444,9 @@ def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
     ).run("같은 사례와 같은 nonce", nonce="paired", experience_mode="on")
 
     assert off.run_id != on.run_id
+    # The same-nonce OFF run must not become an answer-bearing ON memory.
+    assert on.packet["restored_experience"] == []
+    assert on.packet["experience_restore_receipt"]["same_nonce_baseline_excluded"] >= 1
     assert Path(off.event_log_path) != Path(on.event_log_path)
     assert Path(off.log_path) != Path(on.log_path)
     off_records = [
