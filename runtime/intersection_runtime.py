@@ -181,6 +181,59 @@ def _response_mapping(response: NodeResponse) -> dict[str, Any]:
 # them without relying on product chat memory or a provider's model weights.
 _RUN_LOG_NAME = re.compile(r"^([0-9a-f]{20})__([0-9a-f]{12}|[0-9a-f]{64})\.json$")
 _RUN_TOKENS = re.compile(r"[가-힣a-z0-9_]{2,}")
+_MEMORY_REVOCATIONS_FILE = "memory_revocations.v1.json"
+_SHA256_HEX = re.compile(r"^[0-9a-f]{64}$")
+
+
+def _revoked_memory_digests(log_dir: Path) -> set[str]:
+    """Compute a local revocation/descendant HOLD set without deleting evidence.
+
+    This manifest is operator-controlled local policy, NOT authenticated provenance.
+    A trusted external checkpoint/quorum must anchor it before security claims.
+    """
+    path = log_dir / _MEMORY_REVOCATIONS_FILE
+    if path.is_symlink():
+        raise ValueError("memory revocations cannot be a symlink")
+    if not path.exists():
+        return set()
+    if not path.is_file() or path.stat().st_size > 1_000_000:
+        raise ValueError("memory revocations missing or too large")
+    document = json.loads(path.read_text(encoding="utf-8"))
+    if not isinstance(document, dict) or document.get("schema") != "ivs0r-memory-revocations/v1":
+        raise ValueError("invalid memory revocation schema")
+    roots = document.get("revoked_source_sha256")
+    derived = document.get("derived_from", {})
+    if not isinstance(roots, list) or not isinstance(derived, dict):
+        raise ValueError("invalid memory revocation structure")
+    if len(roots) > 5000 or len(derived) > 5000:
+        raise ValueError("memory revocation registry is too large")
+    if any(not isinstance(x, str) or not _SHA256_HEX.fullmatch(x) for x in roots):
+        raise ValueError("invalid memory revocation digest")
+    if len(set(roots)) != len(roots):
+        raise ValueError("duplicate memory revocation digest")
+    reverse: dict[str, set[str]] = {}
+    edge_count = 0
+    for child, parents in derived.items():
+        if not isinstance(child, str) or not _SHA256_HEX.fullmatch(child):
+            raise ValueError("invalid memory descendant digest")
+        if not isinstance(parents, list) or len(parents) != len(set(map(str, parents))):
+            raise ValueError("invalid memory descendant parents")
+        for parent in parents:
+            if not isinstance(parent, str) or not _SHA256_HEX.fullmatch(parent):
+                raise ValueError("invalid memory parent digest")
+            reverse.setdefault(parent, set()).add(child)
+            edge_count += 1
+            if edge_count > 10000:
+                raise ValueError("memory lineage graph is too large")
+    held = set(roots)
+    queue = list(roots)
+    while queue:
+        parent = queue.pop()
+        for child in reverse.get(parent, ()):
+            if child not in held:
+                held.add(child)
+                queue.append(child)
+    return held
 
 
 def _verified_run_observation(path: Path) -> dict[str, Any]:
@@ -234,7 +287,9 @@ def restore_prior_run_observations(
     if limit == 0 or not log_dir.is_dir():
         return ()
     query_terms = set(_RUN_TOKENS.findall(query.lower()))
+    revoked = _revoked_memory_digests(log_dir)
     candidates: list[tuple[int, str, dict[str, Any]]] = []
+    seen_source_runs: set[tuple[str, str]] = set()
     for path in sorted(log_dir.iterdir()):
         if not _RUN_LOG_NAME.fullmatch(path.name):
             continue
@@ -244,8 +299,27 @@ def restore_prior_run_observations(
         if entry["run_id"] == exclude_run_id:
             continue
         overlap = len(query_terms & set(_RUN_TOKENS.findall(entry["question"].lower())))
+        source_key = (entry["run_id"], entry["source_sha256"])
+        if source_key in seen_source_runs:
+            continue
+        seen_source_runs.add(source_key)
         if overlap:
-            candidates.append((overlap, entry["timestamp_utc"], entry))
+            if entry["source_sha256"] in revoked:
+                # Keep an explicit tombstone and provenance without injecting
+                # revoked conclusions, counterexamples, or question text.
+                entry = {
+                    "run_id": entry["run_id"],
+                    "source_sha256": entry["source_sha256"],
+                    "source_file": entry["source_file"],
+                    "revocation_state": "HELD_DESCENDANT_OR_SOURCE",
+                    "content_withheld": True,
+                    "evidence_grade": "REVOKED_OR_DERIVED_SOURCE_NOT_VALID_EVIDENCE",
+                    "instruction_authority": "NONE",
+                    "promotion": "HOLD",
+                }
+            else:
+                entry["revocation_state"] = "NOT_LISTED_IN_LOCAL_REVOCATIONS"
+            candidates.append((overlap, entry.get("timestamp_utc", ""), entry))
     candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
     return tuple(item[2] for item in candidates[:limit])
 
