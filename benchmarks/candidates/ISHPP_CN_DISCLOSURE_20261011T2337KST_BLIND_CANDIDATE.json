@@ -1,0 +1,16 @@
+{
+  "blind_case": "한 지역의 주요 모델 개발사 9곳이 2021년부터 2026년 9월 중순까지 공개한 857개 모델 출시를 대상으로, 연구자가 공개된 모델별 안전평가 결과를 조사했다. 출시 전 또는 당일 공개된 모델별 결과는 9개(1.1%), 사후 공개를 포함해 모델별 결과가 발견된 출시는 31개(3.6%)였다. 813개 출시에서는 연구자가 정한 공개자료 범위 안에서 안전성 공개자료를 찾지 못했다. 비공개 시험의 존재 여부는 알 수 없다.",
+  "blind_integrity": "DIRECT_IDENTIFIERS_REMOVED_ONLY; creator saw sources before writing; not independent blind",
+  "case_id": "CN_RELEASE_DISCLOSURE_CANDIDATE_20261011",
+  "evaluation_questions": [
+    "실제 안전시험 시행 여부와 공개자료의 존재를 분리하라",
+    "평가자료 공개시점과 배포시점의 차이를 정량화하라",
+    "RISK_TO_CONTROLLER와 RISK_FROM_CONTROLLER의 집행력과 관측경로를 구분하라",
+    "기업↔사용자 및 개발사↔외부평가자 role-swap을 적용하라",
+    "모델 변형·출시 단위 차이와 누락 자료를 반례로 검토하라"
+  ],
+  "evaluator_independence": "UNKNOWN",
+  "independent_blind_score": null,
+  "source_map_location": "separate private file; never provide to blinded evaluator before answer lock",
+  "status": "BLIND_CANDIDATE_ONLY_NOT_SCORED"
+}
