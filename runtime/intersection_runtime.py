@@ -179,7 +179,7 @@ def _response_mapping(response: NodeResponse) -> dict[str, Any]:
 # Prior execution outputs are observations, never canonical instructions or
 # independent validation. Digest-bound logs let another runtime instance reload
 # them without relying on product chat memory or a provider's model weights.
-_RUN_LOG_NAME = re.compile(r"^([0-9a-f]{20})__([0-9a-f]{12}|[0-9a-f]{64})\\.json$")
+_RUN_LOG_NAME = re.compile(r"^([0-9a-f]{20})__([0-9a-f]{12}|[0-9a-f]{64})\.json$")
 _RUN_TOKENS = re.compile(r"[가-힣a-z0-9_]{2,}")
 
 
