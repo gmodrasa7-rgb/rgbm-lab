@@ -236,3 +236,80 @@ def test_failed_critic_preserves_append_only_event_log(tmp_path):
         and event.get("phase") == "critic"
         for event in events
     )
+
+
+def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_path):
+    """A new runtime instance loads past experience; retrieval is not validation."""
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    first = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path
+    ).run("반례 재발 방지와 저장소 복원", nonce="first")
+    assert first.log_path is not None
+    assert Path(first.log_path).is_file()
+
+    gen2 = FakeNode("g2", lambda r, n: _response(r, n))
+    critic2 = FakeNode("c2", lambda r, n: _response(r, n))
+    judge2 = FakeNode("j2", lambda r, n: _response(r, n, decision="HOLD"))
+    second = IntersectionRuntime(
+        ROOT, generator=gen2, critics=(critic2,), judge=judge2, log_dir=tmp_path
+    ).run("반례 재발 방지와 저장소 복원", nonce="second")
+
+    hints = gen2.requests[0].packet["restored_experience"]
+    receipt = gen2.requests[0].packet["experience_restore_receipt"]
+    assert len(hints) == 1
+    assert hints[0]["source_run_id"] == first.run_id
+    assert hints[0]["previous_status"] == "HOLD"  # negative result also retained
+    assert hints[0]["evidence_status"] == "UNVERIFIED_SELF_REPORT"
+    assert receipt["selected"] == 1
+    assert receipt["trust"] == "UNTRUSTED_EPISODIC_HINT_NOT_CANONICAL_EVIDENCE"
+    assert second.final_status == "HOLD"
+    assert "restored_experience" not in gen2.requests[0].canonical_context
+
+    events = [
+        json.loads(line)
+        for line in Path(second.event_log_path).read_text(encoding="utf-8").splitlines()
+    ]
+    assert any(e["event"] == "result_readback_verified" for e in events)
+
+
+def test_cold_start_rejects_tampered_episode(tmp_path):
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n))
+    first = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path
+    ).run("기억 위변조 검출 사례", nonce="original")
+    path = Path(first.log_path)
+    record = json.loads(path.read_text(encoding="utf-8"))
+    record["final_conclusion"] = "tampered"
+    path.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+
+    gen2 = FakeNode("g2", lambda r, n: _response(r, n))
+    result = IntersectionRuntime(
+        ROOT,
+        generator=gen2,
+        critics=(FakeNode("c2", lambda r, n: _response(r, n)),),
+        judge=FakeNode("j2", lambda r, n: _response(r, n)),
+        log_dir=tmp_path,
+    ).run("기억 위변조 검출 사례", nonce="fresh")
+    assert gen2.requests[0].packet["restored_experience"] == []
+    assert gen2.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
+    assert result.final_status == "MODIFY"
+
+
+def test_without_persistent_store_never_claims_restoration():
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    runtime = IntersectionRuntime(
+        ROOT,
+        generator=gen,
+        critics=(FakeNode("c", lambda r, n: _response(r, n)),),
+        judge=FakeNode("j", lambda r, n: _response(r, n)),
+    )
+    runtime.run("기억 없는 새 세션", nonce="unpersisted")
+    assert gen.requests[0].packet["restored_experience"] == []
+    assert (
+        gen.requests[0].packet["experience_restore_receipt"]["status"]
+        == "NO_PERSISTENT_STORE"
+    )
