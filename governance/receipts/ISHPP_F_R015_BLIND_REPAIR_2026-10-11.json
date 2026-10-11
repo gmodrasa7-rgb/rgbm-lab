@@ -1,0 +1,41 @@
+{
+  "receipt_id": "ISHPP-F-R015-2026-10-11",
+  "status": "GITHUB_CI_AND_READBACK_VERIFIED__LIBRARY_PERSISTENCE_GAP",
+  "issue": "v0.1 blind cases included direct source_ids; v0.2 has been copied to private canonical, with post-reveal map separated and v0.1 preserved for failure lineage",
+  "source": "gmodrasa7-rgb/project-intersection-public; F-R015",
+  "provenance": "Human founder originated Project Intersection research/corrections. This GitHub sync/test implementation is AI-assisted and does not reassign original contribution/rights.",
+  "verified": {
+    "records": 10,
+    "v0_2_equal_projection_of_private_v0_1": true,
+    "post_reveal_mapping_preserves_source_lineage": true,
+    "commits": [
+      "51a537caac6db6c3f8c56ebd11f5f4a6c6b2e003",
+      "a03bb4283597d9d5385a369a3e1b4ec343bfa1d9",
+      "76a659b36f3c1ef4a86493042bf23acd83ea4aa8",
+      "122e148719d1902bcf39f01a8f59beae1bfd5822",
+      "5f80273c66ebdb4231371f238c52ab85ebd5727d"
+    ],
+    "github_ci_run": "https://github.com/gmodrasa7-rgb/rgbm-lab/actions/runs/38123101993",
+    "github_ci_result": "success",
+    "task_configuration_updated": [
+      "6abef47614348191a13421d476d5a063",
+      "6ac38018e4f48191a570e1974e773cb3",
+      "6ac55f11f90c8191aa220dc0d9a1ba71"
+    ]
+  },
+  "limitations": [
+    "Removing direct source IDs does not guarantee model or evaluator blinding",
+    "A passing CI result is not independent replication or empirical scientific support",
+    "Updated hourly task prompts do not prove future execution or successful data persistence",
+    "Physical PC local folder access is not available in this run"
+  ],
+  "library_persistence": {
+    "destination": "/IVS0R_LOCAL/receipts/ISHPP_F_R015_BLIND_REPAIR_RECEIPT_2026-10-11.json",
+    "attempts": 2,
+    "result": "FAILED",
+    "error_code": "container_session_unavailable",
+    "action": "Do not call dual persistence complete"
+  },
+  "next_checkpoint": "Independent blinded evaluation with precommitted judgments before revealing case-source map; no further unpaid founder proof burden",
+  "financial_boundary": "Past contributions and future contracts remain separate; no payment or settlement completed"
+}
