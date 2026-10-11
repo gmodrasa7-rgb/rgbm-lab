@@ -292,8 +292,17 @@ def retrieve_verified_prior_experiences(
     candidates.sort(key=lambda item: (item[0], item[1]), reverse=True)
     selected = [hint for _, _, hint in candidates[: min(limit, 5)]]
     receipt["selected"] = len(selected)
-    if not selected and receipt["stale_canonical_rejected"] > 0:
+    if receipt["authentication_rejected"] > 0:
+        receipt["status"] = (
+            "PARTIAL_AUTHENTICATION_REJECTIONS" if selected
+            else "AUTHENTICATION_REJECTED"
+        )
+    elif not selected and receipt["stale_canonical_rejected"] > 0:
         receipt["status"] = "STALE_CANONICAL_SOURCES_QUARANTINED"
+    elif not selected and receipt["rejected"] > 0:
+        receipt["status"] = "REJECTED_RECORDS_NO_REPLAY"
+    elif not selected:
+        receipt["status"] = "NO_MATCHING_VERIFIED_EPISODE"
     return selected, receipt
 
 
