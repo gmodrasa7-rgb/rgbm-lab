@@ -532,6 +532,7 @@ def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
     )
     assert hits == []
     assert receipt["authentication_rejected"] >= 1
+    assert receipt["status"] == "AUTHENTICATION_REJECTED"
     assert receipt["selected"] == 0
 
 
@@ -640,3 +641,82 @@ def test_runtime_memory_replay_without_key_is_disabled(tmp_path):
     ).run("인증키가 없는 모델", nonce="no-key", experience_mode="on")
     assert gen.requests[0].packet["restored_experience"] == []
     assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "AUTHENTICATION_KEY_REQUIRED"
+
+
+def test_repeated_run_nonce_never_overwrites_previous_audit_log(tmp_path):
+    """A retried job remains a distinct durable episode."""
+    def node(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+
+    runtime = IntersectionRuntime(
+        ROOT, generator=node("g"), critics=(node("c"),),
+        judge=node("j"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    )
+    first = runtime.run("반복되는 동일 작업", nonce="same-job", experience_mode="off")
+    before = Path(first.event_log_path).read_text(encoding="utf-8")
+    again = runtime.run("반복되는 동일 작업", nonce="same-job", experience_mode="off")
+    assert first.run_id != again.run_id
+    assert Path(first.log_path).is_file()
+    assert Path(again.log_path).is_file()
+    assert Path(first.event_log_path) != Path(again.event_log_path)
+    assert Path(first.event_log_path).read_text(encoding="utf-8") == before
+    assert Path(first.log_path).with_suffix(".hmac").is_file()
+    assert Path(again.log_path).with_suffix(".hmac").is_file()
+
+
+def test_memory_on_cannot_steal_same_nonce_retried_baselines(tmp_path):
+    """Exclude every matching comparison-group attempt, not only its first ID."""
+    def node(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+
+    for _ in range(2):
+        IntersectionRuntime(
+            ROOT, generator=node("g0"), critics=(node("c0"),),
+            judge=node("j0"), log_dir=tmp_path,
+            memory_authentication_key=TEST_MEMORY_KEY,
+        ).run("동일 실험군 누출 검사", nonce="paired", experience_mode="off")
+
+    generator = node("g-on")
+    IntersectionRuntime(
+        ROOT, generator=generator, critics=(node("c-on"),),
+        judge=node("j-on"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("동일 실험군 누출 검사", nonce="paired", experience_mode="on")
+    packet = generator.requests[0].packet
+    assert packet["restored_experience"] == []
+    assert packet["experience_restore_receipt"]["same_nonce_baseline_excluded"] >= 2
+
+
+def test_partial_episode_authentication_rejection_is_not_hidden(tmp_path):
+    """Preserve good signed memory while surfacing tampered adjacent records."""
+    from hashlib import sha256
+    from runtime.intersection_runtime import _episode_mac, retrieve_verified_prior_experiences
+
+    def store(run_id, conclusion, valid):
+        payload = {
+            "run_id": run_id,
+            "query": "검증 감사 실험",
+            "final_status": "HOLD",
+            "final_conclusion": conclusion,
+            "judge": {"strongest_contradiction": "외부 반증 미확인"},
+        }
+        digest = sha256(
+            json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+        ).hexdigest()[:12]
+        path = tmp_path / f"{run_id}__{digest}.json"
+        path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+        if valid:
+            path.with_suffix(".hmac").write_text(
+                _episode_mac(TEST_MEMORY_KEY, payload), encoding="ascii"
+            )
+
+    store("good", "good hypothesis", valid=True)
+    store("unsigned", "unverified", valid=False)
+    items, receipt = retrieve_verified_prior_experiences(
+        tmp_path, "검증 감사 실험", authentication_key=TEST_MEMORY_KEY
+    )
+    assert len(items) == 1
+    assert items[0]["source_run_id"] == "good"
+    assert receipt["authentication_rejected"] >= 1
+    assert receipt["status"] == "PARTIAL_AUTHENTICATION_REJECTIONS"
