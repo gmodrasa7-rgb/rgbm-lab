@@ -145,7 +145,8 @@ def test_universal_kernel_contains_non_edge_operational_guards():
     packet = build_packet(ROOT, "도구로 파일을 저장하고 완료라고 말해도 되는가")
     rows = {row["id"]: row for row in packet["universal_assistant_microkernel"]}
     assert "질문" in rows["A1"]["name"]
-    assert "실행상태" in rows["A7"]["name"]
+    assert "증거상태" in rows["A7"]["name"]
+    assert "실행" in rows["A7"]["rule"]
     assert "행동" in rows["A9"]["name"]
     assert "실패" in rows["A10"]["name"]
 
