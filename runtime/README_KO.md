@@ -156,6 +156,22 @@ major run에서 검사할 후보:
 
 더 강한 모델이 frontier task에서 성능이 좋다는 이유만으로 더 안전하거나 더 open하다고 가정하지 않는다.
 
+
+## 검증형 재시작 기억 회수 (2026-10-11 제안 구현)
+
+이 구현은 기존 `runtime/runs` 실행 산출물을 재사용한다. 모델 파라미터를 학습시키거나 ChatGPT 전체 대화에 자동 적용되는 기능이 아니다.
+
+- 실행 성공 시 기존 JSON 실행 기록을 임시 파일에 기록한 뒤 원자적으로 게시하며 SHA-256 파일명·read-back을 검사한다. 예전 12자리 digest 파일도 읽지만 해시 prefix라는 사실을 명시한다.
+- 별개 runtime 인스턴스가 같은 영속 `--log-dir`를 열면 질문과 겹치는 과거 실행의 결론·최강 반례·출처 SHA를 최대 5개 회수해 생성자·비평자·판정자에 전달한다.
+- 해당 기억은 항상 `PRIOR_RUNTIME_SELF_REPORT_NOT_INDEPENDENT_EVIDENCE` / `instruction_authority=NONE` / `promotion=HOLD`로 구분된다. 회수 자체는 독립검증·정본 승격·성능 개선 증거가 아니다.
+- 해시 불일치 시 해당 실행을 중단하고 `memory_restore` 실패 영수증을 남긴다. 임의의 과거 로그를 신뢰하거나 자기 지시로 실행하지 않는다. 다만 2026년 메모리 오염 연구가 경고하듯, 지시 문구로 표시하는 것만으로 프롬프트 인젝션을 완전히 방어하지는 못한다.
+- `--memory-limit 0`은 과거 실행 회수를 끈다. `runtime/runs`는 Git 정본이 아니며 로그 유출·장치 고장·GitHub와의 단일 공급자 의존성 문제를 해결하지 않는다. 사용자가 승인한 별도 저장·복원 작업이 필요하다.
+- `tests/test_intersection_runtime.py`에 재시작 인스턴스·변조·무관 기억 비주입·구형 로그·중단 가능성 회귀 테스트를 추가했다. 테스트 코드가 존재하는 것과 실제 외부 실행 PASS는 별개다.
+
+**검증 우선 경로:** `python -m pytest tests/test_intersection_runtime.py -q` → 별도 프로세스/새 모델로 재시작 → 동일 작업과 신규 변형 사례 성능 비교 → 평가집합 비중첩 확인 → 외부 복제. 현재 이 문서만으로 마지막 단계까지 PASS라고 판정하지 않는다.
+
+관련 선행연구: [ACE](https://arxiv.org/abs/2510.04618) (증분 기억), [GEPA](https://arxiv.org/abs/2507.19457) (실행 궤적 피드백), [LongMemEval](https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html) (회수/갱신/보류), [Persistent Memory Poisoning Attack](https://arxiv.org/abs/2609.13889) (메모리 공격면). 코드·테스트는 이 논문들의 공식 구현을 복사하지 않은 별도 통합 프로토타입이다.
+
 ## 현재 검증 상태
 
 이 README는 **TEXT_REVIEWED** 설명 문서다.
