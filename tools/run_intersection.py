@@ -230,7 +230,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Run Project Intersection's provider-neutral reasoning orchestrator."
     )
-    parser.add_argument("query", help="Natural-language research question")
+    parser.add_argument("query", nargs="?", default="",
+                        help="research question; omitted when --objective-benchmark-seed is used")
     parser.add_argument("--generator", type=_command, required=True, help="generator node command")
     parser.add_argument(
         "--critic",
@@ -250,6 +251,8 @@ def main() -> int:
     parser.add_argument("--compare-memory", action="store_true",
                         help="same-model memory OFF/ON/candidate-skill comparison; no auto-promotion")
     args = parser.parse_args()
+    if args.objective_benchmark_seed is None and not args.query.strip():
+        parser.error("query is required unless --objective-benchmark-seed is used")
 
     generator = CommandNode("generator-1", args.generator)
     critics = tuple(
