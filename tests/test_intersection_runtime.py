@@ -250,6 +250,8 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     ).run("반례 재발 방지와 저장소 복원", nonce="first")
     assert first.log_path is not None
     assert Path(first.log_path).is_file()
+    assert Path(first.log_path).with_suffix(".hmac").is_file()
+    assert not list(tmp_path.glob("*.tmp"))
 
     gen2 = FakeNode("g2", lambda r, n: _response(r, n))
     critic2 = FakeNode("c2", lambda r, n: _response(r, n))
@@ -602,3 +604,39 @@ def test_memory_authentication_key_never_exposed_to_generator(tmp_path):
     assert Path(result.log_path).with_suffix(".hmac").is_file()
     assert TEST_MEMORY_KEY.hex() not in json.dumps(gen.requests[0].to_dict())
     assert TEST_MEMORY_KEY.hex() not in Path(result.log_path).read_text(encoding="utf-8")
+
+
+def test_authenticated_memory_key_rotation_blocks_unauthorized_replay(tmp_path):
+    from runtime.intersection_runtime import IntersectionRuntime
+
+    def node(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+
+    first = IntersectionRuntime(
+        ROOT, generator=node("g0"), critics=(node("c0"),),
+        judge=node("j0"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("동일 기록의 다른 키 거부", nonce="seed")
+    assert first.log_path is not None
+    wrong_key = bytes((value + 1) % 256 for value in TEST_MEMORY_KEY)
+    gen = node("g1")
+    IntersectionRuntime(
+        ROOT, generator=gen, critics=(node("c1"),),
+        judge=node("j1"), log_dir=tmp_path,
+        memory_authentication_key=wrong_key,
+    ).run("동일 기록의 다른 키 거부", nonce="second", experience_mode="on")
+    packet = gen.requests[0].packet
+    assert packet["restored_experience"] == []
+    assert packet["experience_restore_receipt"]["authentication_rejected"] >= 1
+
+
+def test_runtime_memory_replay_without_key_is_disabled(tmp_path):
+    def node(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+    gen = node("g")
+    IntersectionRuntime(
+        ROOT, generator=gen, critics=(node("c"),),
+        judge=node("j"), log_dir=tmp_path,
+    ).run("인증키가 없는 모델", nonce="no-key", experience_mode="on")
+    assert gen.requests[0].packet["restored_experience"] == []
+    assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "AUTHENTICATION_KEY_REQUIRED"
