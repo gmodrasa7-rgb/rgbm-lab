@@ -26,10 +26,13 @@ def audit(root, registry):
     data = json.loads(registry.read_text(encoding="utf-8"))
     tracked = tracked_paths(root)
     registered = registry_paths(data)
+    missing = sorted(set(tracked) - set(registered))
+    stale = sorted(set(registered) - set(tracked))
     return {"schema_version": "1", "registry_source_commit": data.get("source_commit"),
             "tracked_count": len(tracked), "registered_count": len(registered),
-            "new_or_unregistered": sorted(set(tracked) - set(registered)),
-            "registered_but_untracked": sorted(set(registered) - set(tracked)),
+            "new_or_unregistered": missing,
+            "registered_but_untracked": stale,
+            "integrity_status": "PASS" if not missing and not stale else "FAIL",
             "tracked_paths": tracked}
 
 def main():
