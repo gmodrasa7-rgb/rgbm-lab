@@ -113,6 +113,7 @@ def retrieve_verified_prior_experiences(
     *,
     exclude_run_id: str = "",
     limit: int = 3,
+    expected_context_manifest: Sequence[Mapping[str, Any]] | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Retrieve bounded, integrity-checked *hints*, never independent evidence.
 
@@ -138,6 +139,26 @@ def retrieve_verified_prior_experiences(
 
     target = tokens(query)
     if not target:
+        return [], receipt
+
+    # A source must match the current core instructions and canonical kernel.
+    # Different task-specific documents may be loaded for different queries.
+    # Missing or stale core provenance is not a valid replay source.
+    core_paths = (
+        "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
+        "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
+        "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
+        "state/BRANCH_RESERVOIR_v0_1.json",
+    )
+    expected = {
+        str(item.get("path")): str(item.get("sha256"))
+        for item in (expected_context_manifest or ())
+        if isinstance(item, Mapping)
+    }
+    if expected_context_manifest is not None and not all(
+        expected.get(key) for key in core_paths
+    ):
+        receipt["status"] = "CURRENT_CANONICAL_PROVENANCE_MISSING"
         return [], receipt
 
     candidates: list[tuple[float, str, dict[str, Any]]] = []
@@ -166,6 +187,16 @@ def retrieve_verified_prior_experiences(
             ).hexdigest()[:12]
             if expected != suffix or record.get("run_id") != basename:
                 raise ValueError("log digest/run_id mismatch")
+            if expected_context_manifest is not None:
+                previous_manifest = record.get("canonical_context_manifest")
+                if not isinstance(previous_manifest, list):
+                    raise ValueError("missing source canonical manifest")
+                previous = {
+                    str(item.get("path")): str(item.get("sha256"))
+                    for item in previous_manifest if isinstance(item, dict)
+                }
+                if any(previous.get(key) != expected.get(key) for key in core_paths):
+                    raise ValueError("stale canonical source; quarantined")
             if record.get("run_id") == exclude_run_id:
                 continue
             if record.get("final_status") not in {"KEEP", "MODIFY", "HOLD"}:
@@ -386,7 +417,11 @@ class IntersectionRuntime:
         if experience_mode not in {"on", "off"}:
             raise ValueError("experience_mode must be on or off")
 
-        run_id = stable_run_id(query, nonce)
+        # Preserve historical default-off run IDs for compatibility, but isolate
+        # opted-in memory runs with a mode-scoped nonce. Otherwise event logs
+        # from ON and OFF experiments silently interleave under one run_id.
+        scoped_nonce = nonce if experience_mode == "off" else f"memory-on::{nonce}"
+        run_id = stable_run_id(query, scoped_nonce)
         event_log_path = self._append_event(run_id, "run_started")
 
         try:
@@ -408,7 +443,8 @@ class IntersectionRuntime:
         packet["canonical_context_manifest"] = list(context_manifest)
         if experience_mode == "on":
             restored_experience, restore_receipt = retrieve_verified_prior_experiences(
-                self.log_dir, query, exclude_run_id=run_id
+                self.log_dir, query, exclude_run_id=run_id,
+                expected_context_manifest=context_manifest,
             )
         else:
             restored_experience = []
