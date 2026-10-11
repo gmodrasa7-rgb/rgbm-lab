@@ -5,12 +5,12 @@ from datetime import datetime, timezone
 from hashlib import sha256
 import json
 import os
-import re
 import tempfile
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from engine.live_reasoning_packet import build_packet
+from runtime.memory_retrieval import _verified_run_observation, restore_prior_run_observations
 from runtime.node_protocol import (
     NodeRequest,
     NodeResponse,
@@ -176,7 +176,6 @@ def _response_mapping(response: NodeResponse) -> dict[str, Any]:
 
 
 
-from runtime.memory_retrieval import _verified_run_observation, restore_prior_run_observations
 
 
 class IntersectionRuntime:
