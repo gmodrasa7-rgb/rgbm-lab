@@ -527,7 +527,12 @@ class IntersectionRuntime:
             )
             temporary.replace(path)  # atomic on the same filesystem
             # A successful write is not counted until the bytes were read back.
-            if json.loads(path.read_text(encoding="utf-8")) != result_payload:
+            # JSON converts tuple-valued packet fields into lists. Compare
+            # canonical serialized values, not the original Python object graph.
+            restored = json.loads(path.read_text(encoding="utf-8"))
+            if json.dumps(restored, sort_keys=True, ensure_ascii=False) != json.dumps(
+                result_payload, sort_keys=True, ensure_ascii=False
+            ):
                 raise OSError("runtime log post-write read-back mismatch")
             self._append_event(run_id, "result_readback_verified", sha256_prefix=digest)
             log_path = str(path)
