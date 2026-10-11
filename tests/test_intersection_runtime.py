@@ -471,3 +471,75 @@ def test_evaluation_force_never_overrides_memory_off_control():
     runtime.run(query, nonce="force-cannot-enable-off-control")
     assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
     assert gen.requests[0].packet["historical_failure_memory"] == []
+
+
+def test_objective_benchmark_cases_are_reproducible_and_hidden_gold_is_scored():
+    from tools.run_intersection import generate_objective_cases, strict_integer_answer
+    a = generate_objective_cases(seed=20261011, count=5)
+    b = generate_objective_cases(seed=20261011, count=5)
+    assert a == b
+    assert len({case["id"] for case in a}) == 5
+    for case in a:
+        assert "mod m" in case["query"]
+        assert "gold" in case
+        assert str(case["gold"]).isdigit()
+    assert strict_integer_answer(" 17\n") == "17"
+    assert strict_integer_answer("00017") is None
+    assert strict_integer_answer("The answer is 17") is None
+    assert strict_integer_answer("17.0") is None
+    assert strict_integer_answer("17 trailing") is None
+    assert strict_integer_answer("1\\n7") is None
+
+
+def test_objective_benchmark_rejects_candidate_regression(tmp_path):
+    """A deterministic probe checks experimental scoring, not real LLM quality."""
+    from dataclasses import replace
+    from hashlib import sha256
+    import re
+    from tools.run_intersection import benchmark_memory_effect
+
+    def generator_response(request, node_id):
+        match = re.search(r"a=(\d+), b=(\d+), c=(\d+), m=(\d+)", request.query)
+        assert match
+        a, b, c, m = map(int, match.groups())
+        answer = str((a * b + c) % m)
+        if "Candidate skill under evaluation" in request.role_instructions:
+            answer = "incorrect despite skill"  # Regression must be observable.
+        return replace(_response(request, node_id, decision="HOLD"), conclusion=answer)
+
+    gen = FakeNode("g", generator_response)
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    report = benchmark_memory_effect(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        log_dir=tmp_path, seed=20261011, count=2,
+    )
+    assert report["scores"] == {
+        "memory_off": {"correct": 2, "of": 2},
+        "memory_on": {"correct": 2, "of": 2},
+        "candidate_skill": {"correct": 0, "of": 2},
+    }
+    assert report["automatic_skill_promotion"] is False
+    assert report["general_skill_improvement_proven"] is False
+    assert report["baseline_contains_shared_canonical_context"] is True
+    saved = Path(report["report_path"]).read_bytes()
+    assert sha256(saved).hexdigest() == report["report_sha256"]
+    assert len(report["paired_cases"]) == 2
+    assert len(gen.requests) == 6
+
+
+def test_objective_benchmark_rejects_invalid_case_count_without_node_calls(tmp_path):
+    import pytest
+    from tools.run_intersection import benchmark_memory_effect, generate_objective_cases
+    for count in (0, 13, -1, "4", True):
+        with pytest.raises(ValueError, match="count"):
+            generate_objective_cases(20, count)
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n))
+    with pytest.raises(ValueError, match="count"):
+        benchmark_memory_effect(
+            ROOT, generator=gen, critics=(critic,), judge=judge,
+            log_dir=tmp_path, seed=11, count=0,
+        )
+    assert not gen.requests
