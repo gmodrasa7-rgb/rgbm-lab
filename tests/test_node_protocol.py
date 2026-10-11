@@ -43,3 +43,69 @@ def test_hard_blockers_must_be_mapping():
 
     with pytest.raises(ValueError, match="hard_blockers must be a mapping"):
         NodeResponse.from_mapping(data)
+
+
+def test_local_ollama_adapter_rejects_remote_endpoints():
+    from tools.run_intersection import LocalOllamaNode
+    with pytest.raises(ValueError, match="loopback"):
+        LocalOllamaNode("judge-1", "qwen3:8b", host="https://remote.example")
+
+
+def test_local_ollama_adapter_never_self_promotes(monkeypatch):
+    import io
+    import json
+    from tools import run_intersection
+    from runtime.node_protocol import NodeRequest
+
+    def mock_urlopen(request, timeout):
+        sent = json.loads(request.data)
+        assert sent["model"] == "qwen3:8b"
+        assert sent["stream"] is False
+        data = _base_mapping()
+        data["decision"] = "KEEP"
+        class FakeHTTP:
+            def __enter__(self):
+                return io.BytesIO(json.dumps({
+                    "message": {"content": json.dumps(data)}
+                }).encode("utf-8"))
+            def __exit__(self, exc_type, exc, tb):
+                return False
+        return FakeHTTP()
+
+    monkeypatch.setattr(run_intersection, "urlopen", mock_urlopen)
+    node = run_intersection.LocalOllamaNode("judge-1", "qwen3:8b")
+    request = NodeRequest(
+        run_id="test", role="judge", query="test", packet={},
+        canonical_context={}, prior_outputs=(), role_instructions="",
+    )
+    output = node.run(request)
+    assert output.decision == "HOLD"
+    assert "LOCAL_SAME_MODEL_NOT_INDEPENDENT" in output.notes
+
+
+def test_local_ollama_adapter_rejects_spoofed_role(monkeypatch):
+    import io
+    import json
+    from tools import run_intersection
+    from runtime.node_protocol import NodeRequest
+
+    def mock_urlopen(request, timeout):
+        data = _base_mapping()
+        data["node_id"] = "spoofed"
+        class FakeHTTP:
+            def __enter__(self):
+                return io.BytesIO(json.dumps({
+                    "message": {"content": json.dumps(data)}
+                }).encode("utf-8"))
+            def __exit__(self, exc_type, exc, tb):
+                return False
+        return FakeHTTP()
+
+    monkeypatch.setattr(run_intersection, "urlopen", mock_urlopen)
+    node = run_intersection.LocalOllamaNode("judge-1", "qwen3:8b")
+    request = NodeRequest(
+        run_id="test", role="judge", query="test", packet={},
+        canonical_context={}, prior_outputs=(), role_instructions="",
+    )
+    with pytest.raises(RuntimeError, match="불일치"):
+        node.run(request)
