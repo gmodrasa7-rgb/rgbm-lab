@@ -3,6 +3,7 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from datetime import datetime, timezone
 from hashlib import sha256
+import hmac
 import json
 import re
 from pathlib import Path
@@ -19,6 +20,13 @@ from runtime.node_protocol import (
 
 
 PROMOTABLE = {"KEEP", "MODIFY"}
+
+
+def _episode_mac(key: bytes, record: Mapping[str, Any]) -> str:
+    """Domain-separated authentication tag; not proof of the record's truth."""
+    canonical = json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    return hmac.new(key, b"IVS0R_EPISODE_V1\x00" + canonical, "sha256").hexdigest()
+
 
 
 @dataclass(frozen=True)
@@ -115,6 +123,7 @@ def retrieve_verified_prior_experiences(
     exclude_run_ids: Sequence[str] = (),
     limit: int = 3,
     expected_context_manifest: Sequence[Mapping[str, Any]] | None = None,
+    authentication_key: bytes | None = None,
 ) -> tuple[list[dict[str, Any]], dict[str, Any]]:
     """Retrieve bounded, integrity-checked *hints*, never independent evidence.
 
@@ -127,6 +136,7 @@ def retrieve_verified_prior_experiences(
         "scanned": 0,
         "rejected": 0,
         "stale_canonical_rejected": 0,
+        "authentication_rejected": 0,
         "same_nonce_baseline_excluded": 0,
         "eligible": 0,
         "selected": 0,
@@ -135,6 +145,13 @@ def retrieve_verified_prior_experiences(
     if log_dir is None or not log_dir.is_dir() or limit <= 0:
         if log_dir is not None and not log_dir.is_dir():
             receipt["status"] = "EMPTY_STORE"
+        return [], receipt
+
+    if authentication_key is None:
+        receipt["status"] = "AUTHENTICATION_KEY_REQUIRED"
+        return [], receipt
+    if not isinstance(authentication_key, bytes) or len(authentication_key) < 32:
+        receipt["status"] = "AUTHENTICATION_KEY_INVALID"
         return [], receipt
 
     def tokens(value: str) -> set[str]:
@@ -190,6 +207,17 @@ def retrieve_verified_prior_experiences(
             ).hexdigest()[:12]
             if expected != suffix or record.get("run_id") != basename:
                 raise ValueError("log digest/run_id mismatch")
+            # The checksum alone is re-computable by the source writer.
+            # A separately held secret authenticates the full record.
+            sidecar = path.with_suffix(".hmac")
+            if sidecar.is_symlink() or not sidecar.is_file() or sidecar.stat().st_size > 100:
+                receipt["authentication_rejected"] += 1
+                raise ValueError("missing or unsafe episode authentication tag")
+            supplied_tag = sidecar.read_text(encoding="ascii").strip()
+            correct_tag = _episode_mac(authentication_key, record)
+            if not hmac.compare_digest(supplied_tag, correct_tag):
+                receipt["authentication_rejected"] += 1
+                raise ValueError("episode tag verification failed")
             if expected_context_manifest is not None:
                 previous_manifest = record.get("canonical_context_manifest")
                 if not isinstance(previous_manifest, list):
@@ -323,6 +351,7 @@ class IntersectionRuntime:
         critics: Sequence[ReasoningNode],
         judge: ReasoningNode,
         log_dir: Path | None = None,
+        memory_authentication_key: bytes | None = None,
     ) -> None:
         if not critics:
             raise ValueError("at least one independent critic is required")
@@ -334,6 +363,12 @@ class IntersectionRuntime:
         self.critics = tuple(critics)
         self.judge = judge
         self.log_dir = log_dir
+        if memory_authentication_key is not None and (
+            not isinstance(memory_authentication_key, bytes)
+            or len(memory_authentication_key) < 32
+        ):
+            raise ValueError("memory_authentication_key must be at least 32 bytes")
+        self.memory_authentication_key = memory_authentication_key
 
     def _append_event(self, run_id: str, event: str, **payload: Any) -> str | None:
         """Append one provenance event even when the full runtime later fails."""
@@ -459,6 +494,7 @@ class IntersectionRuntime:
                 # for a valid paired ablation against other prior runs.
                 exclude_run_ids=(stable_run_id(query, nonce),),
                 expected_context_manifest=context_manifest,
+                authentication_key=self.memory_authentication_key,
             )
         else:
             restored_experience = []
@@ -618,6 +654,16 @@ class IntersectionRuntime:
             ):
                 raise OSError("runtime log post-write read-back mismatch")
             self._append_event(run_id, "result_readback_verified", sha256_prefix=digest)
+            if self.memory_authentication_key is not None:
+                # Never include the key in the node request or saved packet.
+                tag = _episode_mac(self.memory_authentication_key, restored)
+                tag_path = path.with_suffix(".hmac")
+                tag_temp = tag_path.with_suffix(".hmac.tmp")
+                tag_temp.write_text(tag + "\n", encoding="ascii")
+                tag_temp.replace(tag_path)
+                if not hmac.compare_digest(tag_path.read_text(encoding="ascii").strip(), tag):
+                    raise OSError("episode authentication tag read-back failed")
+                self._append_event(run_id, "episode_authentication_verified")
             log_path = str(path)
 
         self._append_event(
