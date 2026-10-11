@@ -356,7 +356,7 @@ def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
 
 def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
     """Memory exposure is measurable; score gain or causal use is not implied."""
-    from runtime.intersection_runtime import retrieve_verified_prior_experiences
+    from shutil import copy2
 
     def node_factory(node_id):
         return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
@@ -371,13 +371,20 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
     seeded = baseline.run("메모리 독립검증 재귀개선", nonce="memory-seed")
     assert Path(seeded.log_path).is_file()
 
+    off_dir = tmp_path / "off"
+    on_dir = tmp_path / "on"
+    off_dir.mkdir()
+    on_dir.mkdir()
+    copy2(seeded.log_path, off_dir / Path(seeded.log_path).name)
+    copy2(seeded.log_path, on_dir / Path(seeded.log_path).name)
+
     gen_off = node_factory("g-off")
     off = IntersectionRuntime(
         ROOT,
         generator=gen_off,
         critics=(node_factory("c-off"),),
         judge=node_factory("j-off"),
-        log_dir=tmp_path,
+        log_dir=off_dir,
     ).run("메모리 독립검증 재귀개선", nonce="memory-off", experience_mode="off")
     assert gen_off.requests[0].packet["restored_experience"] == []
     assert gen_off.requests[0].packet["experience_restore_receipt"]["status"] == "DISABLED_FOR_ABLATION"
@@ -393,7 +400,7 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
         generator=gen_on,
         critics=(node_factory("c-on"),),
         judge=node_factory("j-on"),
-        log_dir=tmp_path,
+        log_dir=on_dir,
     ).run("메모리 독립검증 재귀개선", nonce="memory-on", experience_mode="on")
     assert any(
         hint["source_run_id"] == seeded.run_id
