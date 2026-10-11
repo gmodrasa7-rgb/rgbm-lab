@@ -352,3 +352,71 @@ def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
     results, receipt = retrieve_verified_prior_experiences(tmp_path, "독립 기억 복원")
     assert results == []
     assert receipt["rejected"] >= 1
+
+
+def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
+    """Memory exposure is measurable; score gain or causal use is not implied."""
+    from runtime.intersection_runtime import retrieve_verified_prior_experiences
+
+    def node_factory(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+
+    baseline = IntersectionRuntime(
+        ROOT,
+        generator=node_factory("g0"),
+        critics=(node_factory("c0"),),
+        judge=node_factory("j0"),
+        log_dir=tmp_path,
+    )
+    seeded = baseline.run("메모리 독립검증 재귀개선", nonce="memory-seed")
+    assert Path(seeded.log_path).is_file()
+
+    gen_off = node_factory("g-off")
+    off = IntersectionRuntime(
+        ROOT,
+        generator=gen_off,
+        critics=(node_factory("c-off"),),
+        judge=node_factory("j-off"),
+        log_dir=tmp_path,
+    ).run("메모리 독립검증 재귀개선", nonce="memory-off", experience_mode="off")
+    assert gen_off.requests[0].packet["restored_experience"] == []
+    assert gen_off.requests[0].packet["experience_restore_receipt"]["status"] == "DISABLED_FOR_ABLATION"
+    off_record = json.loads(Path(off.log_path).read_text(encoding="utf-8"))
+    assert off_record["experience_mode"] == "off"
+    assert off_record["experience_exposure"] == "none"
+    assert off_record["retrieved_episode_run_ids"] == []
+    assert off_record["experience_applied_verified"] is False
+
+    gen_on = node_factory("g-on")
+    on = IntersectionRuntime(
+        ROOT,
+        generator=gen_on,
+        critics=(node_factory("c-on"),),
+        judge=node_factory("j-on"),
+        log_dir=tmp_path,
+    ).run("메모리 독립검증 재귀개선", nonce="memory-on", experience_mode="on")
+    assert any(
+        hint["source_run_id"] == seeded.run_id
+        for hint in gen_on.requests[0].packet["restored_experience"]
+    )
+    on_record = json.loads(Path(on.log_path).read_text(encoding="utf-8"))
+    assert on_record["experience_mode"] == "on"
+    assert on_record["experience_exposure"] == "generator_only"
+    assert seeded.run_id in on_record["retrieved_episode_run_ids"]
+    assert on_record["experience_applied_verified"] is False
+    assert off.final_status == on.final_status == "HOLD"
+
+
+def test_memory_ablation_rejects_unknown_mode():
+    node = FakeNode("g", lambda r, n: _response(r, n))
+    runtime = IntersectionRuntime(
+        ROOT, generator=node,
+        critics=(FakeNode("c", lambda r, n: _response(r, n)),),
+        judge=FakeNode("j", lambda r, n: _response(r, n)),
+    )
+    try:
+        runtime.run("메모리 비교", experience_mode="silently_enable")
+    except ValueError as exc:
+        assert "experience_mode must be on or off" in str(exc)
+    else:
+        raise AssertionError("unknown experience mode must be refused")
