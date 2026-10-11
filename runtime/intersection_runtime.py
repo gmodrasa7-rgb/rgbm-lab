@@ -378,9 +378,13 @@ class IntersectionRuntime:
             role_instructions=instructions,
         )
 
-    def run(self, query: str, *, nonce: str = "default") -> RuntimeResult:
+    def run(
+        self, query: str, *, nonce: str = "default", experience_mode: str = "on"
+    ) -> RuntimeResult:
         if not query.strip():
             raise ValueError("query must be non-empty")
+        if experience_mode not in {"on", "off"}:
+            raise ValueError("experience_mode must be on or off")
 
         run_id = stable_run_id(query, nonce)
         event_log_path = self._append_event(run_id, "run_started")
@@ -402,9 +406,18 @@ class IntersectionRuntime:
             raise
 
         packet["canonical_context_manifest"] = list(context_manifest)
-        restored_experience, restore_receipt = retrieve_verified_prior_experiences(
-            self.log_dir, query, exclude_run_id=run_id
-        )
+        if experience_mode == "on":
+            restored_experience, restore_receipt = retrieve_verified_prior_experiences(
+                self.log_dir, query, exclude_run_id=run_id
+            )
+        else:
+            restored_experience = []
+            restore_receipt = {
+                "status": "DISABLED_FOR_ABLATION",
+                "scanned": 0, "rejected": 0, "eligible": 0, "selected": 0,
+                "trust": "UNTRUSTED_EPISODIC_HINT_NOT_CANONICAL_EVIDENCE",
+            }
+        packet["experience_mode"] = experience_mode
         packet["restored_experience"] = restored_experience
         packet["experience_restore_receipt"] = restore_receipt
         # Prior unverified model outputs influence only the proposer, not critics
@@ -513,6 +526,12 @@ class IntersectionRuntime:
             "run_id": run_id,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "query": query,
+            "experience_mode": experience_mode,
+            "experience_exposure": "generator_only" if restored_experience else "none",
+            "retrieved_episode_run_ids": [
+                item["source_run_id"] for item in restored_experience
+            ],
+            "experience_applied_verified": False,
             "packet": packet,
             "context_files": list(context),
             "canonical_context_manifest": list(context_manifest),
