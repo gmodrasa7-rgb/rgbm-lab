@@ -379,7 +379,7 @@ class IntersectionRuntime:
         )
 
     def run(
-        self, query: str, *, nonce: str = "default", experience_mode: str = "on"
+        self, query: str, *, nonce: str = "default", experience_mode: str = "off"
     ) -> RuntimeResult:
         if not query.strip():
             raise ValueError("query must be non-empty")
