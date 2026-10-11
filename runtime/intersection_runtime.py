@@ -143,7 +143,14 @@ def retrieve_verified_prior_experiences(
     candidates: list[tuple[float, str, dict[str, Any]]] = []
     # Bounded scan; skip links, oversized files and corrupted/unsigned-by-hash logs.
     # This is not a signature or an independent provenance verification.
-    for path in sorted(log_dir.glob("*__*.json"), key=lambda p: p.stat().st_mtime_ns, reverse=True)[:200]:
+    recent_files: list[tuple[int, Path]] = []
+    for path in log_dir.glob("*__*.json"):
+        try:
+            if path.is_file() and not path.is_symlink():
+                recent_files.append((path.stat().st_mtime_ns, path))
+        except OSError:
+            receipt["rejected"] += 1
+    for _, path in sorted(recent_files, reverse=True)[:200]:
         receipt["scanned"] += 1
         try:
             if path.is_symlink() or not path.is_file() or path.stat().st_size > 1_000_000:
