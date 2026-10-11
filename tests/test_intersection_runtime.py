@@ -317,3 +317,38 @@ def test_without_persistent_store_never_claims_restoration():
         gen.requests[0].packet["experience_restore_receipt"]["status"]
         == "NO_PERSISTENT_STORE"
     )
+
+
+def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
+    from hashlib import sha256
+    from runtime.intersection_runtime import retrieve_verified_prior_experiences
+
+    payload = {
+        "run_id": "disappearing",
+        "query": "독립 기억 복원",
+        "timestamp_utc": "2026-10-11T00:00:00Z",
+        "final_status": "HOLD",
+        "final_conclusion": "재현 불명확",
+        "judge": {"strongest_contradiction": "기록 사라짐"},
+    }
+    short_hash = sha256(
+        json.dumps(payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    path = tmp_path / f"disappearing__{short_hash}.json"
+    path.write_text(json.dumps(payload, ensure_ascii=False), encoding="utf-8")
+
+    original_stat = Path.stat
+    calls = 0
+
+    def disappearing_stat(self, *args, **kwargs):
+        nonlocal calls
+        if self.name == path.name:
+            calls += 1
+            if calls > 1:
+                raise FileNotFoundError("removed between is_file and stat")
+        return original_stat(self, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "stat", disappearing_stat)
+    results, receipt = retrieve_verified_prior_experiences(tmp_path, "독립 기억 복원")
+    assert results == []
+    assert receipt["rejected"] >= 1
