@@ -73,10 +73,13 @@ def main() -> int:
     parser.add_argument("--experience-mode", choices=("on", "off"), default="off",
                         help="Use prior episode hints or run a no-memory ablation")
     args = parser.parse_args()
-    auth_path = Path(args.episode_key_file).expanduser().resolve()
+    auth_path = Path(args.episode_key_file).expanduser().absolute()
+    if auth_path.is_symlink():
+        parser.error("episode authentication key path cannot be a symlink")
+    real_auth_path = auth_path.resolve()
     root_path = Path(args.root).expanduser().resolve()
     log_path = (root_path / args.log_dir).resolve()
-    if auth_path == root_path or root_path in auth_path.parents or auth_path == log_path or log_path in auth_path.parents:
+    if real_auth_path == root_path or root_path in real_auth_path.parents or real_auth_path == log_path or log_path in real_auth_path.parents:
         parser.error("episode authentication key must be stored outside the repository and log directory")
     auth_key = _local_episode_key(auth_path)
 
