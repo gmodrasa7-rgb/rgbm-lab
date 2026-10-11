@@ -266,6 +266,10 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     assert receipt["trust"] == "UNTRUSTED_EPISODIC_HINT_NOT_CANONICAL_EVIDENCE"
     assert second.final_status == "HOLD"
     assert "restored_experience" not in gen2.requests[0].canonical_context
+    assert "restored_experience" not in critic2.requests[0].packet
+    assert "restored_experience" not in judge2.requests[0].packet
+    assert "experience_restore_receipt" not in critic2.requests[0].packet
+    assert "experience_restore_receipt" not in judge2.requests[0].packet
 
     events = [
         json.loads(line)
