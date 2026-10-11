@@ -11,6 +11,8 @@ if str(ROOT) not in sys.path:
 from runtime.intersection_runtime import IntersectionRuntime  # noqa: E402
 from runtime.node_protocol import NodeResponse, stable_run_id  # noqa: E402
 
+TEST_MEMORY_KEY = bytes(range(32))
+
 
 class FakeNode:
     def __init__(self, node_id: str, response_factory):
@@ -244,7 +246,7 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     critic = FakeNode("c", lambda r, n: _response(r, n))
     judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
     first = IntersectionRuntime(
-        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path
+        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY
     ).run("반례 재발 방지와 저장소 복원", nonce="first")
     assert first.log_path is not None
     assert Path(first.log_path).is_file()
@@ -253,7 +255,7 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     critic2 = FakeNode("c2", lambda r, n: _response(r, n))
     judge2 = FakeNode("j2", lambda r, n: _response(r, n, decision="HOLD"))
     second = IntersectionRuntime(
-        ROOT, generator=gen2, critics=(critic2,), judge=judge2, log_dir=tmp_path
+        ROOT, generator=gen2, critics=(critic2,), judge=judge2, log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY
     ).run("반례 재발 방지와 저장소 복원", nonce="second", experience_mode="on")
 
     hints = gen2.requests[0].packet["restored_experience"]
@@ -283,7 +285,7 @@ def test_cold_start_rejects_tampered_episode(tmp_path):
     critic = FakeNode("c", lambda r, n: _response(r, n))
     judge = FakeNode("j", lambda r, n: _response(r, n))
     first = IntersectionRuntime(
-        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path
+        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY
     ).run("기억 위변조 검출 사례", nonce="original")
     path = Path(first.log_path)
     record = json.loads(path.read_text(encoding="utf-8"))
@@ -296,7 +298,7 @@ def test_cold_start_rejects_tampered_episode(tmp_path):
         generator=gen2,
         critics=(FakeNode("c2", lambda r, n: _response(r, n)),),
         judge=FakeNode("j2", lambda r, n: _response(r, n)),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("기억 위변조 검출 사례", nonce="fresh", experience_mode="on")
     assert gen2.requests[0].packet["restored_experience"] == []
     assert gen2.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
@@ -349,7 +351,7 @@ def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
         return original_stat(self, *args, **kwargs)
 
     monkeypatch.setattr(Path, "stat", disappearing_stat)
-    results, receipt = retrieve_verified_prior_experiences(tmp_path, "독립 기억 복원")
+    results, receipt = retrieve_verified_prior_experiences(tmp_path, "독립 기억 복원", authentication_key=TEST_MEMORY_KEY)
     assert results == []
     assert receipt["rejected"] >= 1
 
@@ -366,7 +368,7 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
         generator=node_factory("g0"),
         critics=(node_factory("c0"),),
         judge=node_factory("j0"),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     )
     seeded = baseline.run("메모리 독립검증 재귀개선", nonce="memory-seed")
     assert Path(seeded.log_path).is_file()
@@ -376,7 +378,9 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
     off_dir.mkdir()
     on_dir.mkdir()
     copy2(seeded.log_path, off_dir / Path(seeded.log_path).name)
+    copy2(Path(seeded.log_path).with_suffix(".hmac"), off_dir / Path(seeded.log_path).with_suffix(".hmac").name)
     copy2(seeded.log_path, on_dir / Path(seeded.log_path).name)
+    copy2(Path(seeded.log_path).with_suffix(".hmac"), on_dir / Path(seeded.log_path).with_suffix(".hmac").name)
 
     gen_off = node_factory("g-off")
     off = IntersectionRuntime(
@@ -384,7 +388,7 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
         generator=gen_off,
         critics=(node_factory("c-off"),),
         judge=node_factory("j-off"),
-        log_dir=off_dir,
+        log_dir=off_dir, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("메모리 독립검증 재귀개선", nonce="memory-off", experience_mode="off")
     assert gen_off.requests[0].packet["restored_experience"] == []
     assert gen_off.requests[0].packet["experience_restore_receipt"]["status"] == "DISABLED_FOR_ABLATION"
@@ -400,7 +404,7 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
         generator=gen_on,
         critics=(node_factory("c-on"),),
         judge=node_factory("j-on"),
-        log_dir=on_dir,
+        log_dir=on_dir, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("메모리 독립검증 재귀개선", nonce="memory-on", experience_mode="on")
     assert any(
         hint["source_run_id"] == seeded.run_id
@@ -436,11 +440,11 @@ def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
 
     off = IntersectionRuntime(
         ROOT, generator=n("g0"), critics=(n("c0"),), judge=n("j0"),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("같은 사례와 같은 nonce", nonce="paired", experience_mode="off")
     on = IntersectionRuntime(
         ROOT, generator=n("g1"), critics=(n("c1"),), judge=n("j1"),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("같은 사례와 같은 nonce", nonce="paired", experience_mode="on")
 
     assert off.run_id != on.run_id
@@ -464,13 +468,14 @@ def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
 def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
     """Even a rehashed file cannot silently transplant outdated canon."""
     from hashlib import sha256
+    from runtime.intersection_runtime import _episode_mac
 
     def n(node_id):
         return FakeNode(node_id, lambda request, nid: _response(request, nid))
 
     seeded = IntersectionRuntime(
         ROOT, generator=n("g0"), critics=(n("c0"),), judge=n("j0"),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("기억 정본 충돌 확인", nonce="seed")
     old_path = Path(seeded.log_path)
     record = json.loads(old_path.read_text(encoding="utf-8"))
@@ -486,12 +491,13 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
     ).hexdigest()[:12]
     rewritten = tmp_path / f"{seeded.run_id}__{digest}.json"
     rewritten.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    rewritten.with_suffix(".hmac").write_text(_episode_mac(TEST_MEMORY_KEY, record) + "\n", encoding="ascii")
     old_path.unlink()
 
     gen = n("g1")
     res = IntersectionRuntime(
         ROOT, generator=gen, critics=(n("c1"),), judge=n("j1"),
-        log_dir=tmp_path,
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
     ).run("기억 정본 충돌 확인", nonce="new", experience_mode="on")
 
     assert gen.requests[0].packet["restored_experience"] == []
@@ -499,3 +505,100 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
     assert gen.requests[0].packet["experience_restore_receipt"]["stale_canonical_rejected"] >= 1
     assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "STALE_CANONICAL_SOURCES_QUARANTINED"
     assert res.final_status == "MODIFY"
+
+
+def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
+    """A filename digest is public and does not authenticate past output."""
+    from hashlib import sha256
+    from runtime.intersection_runtime import retrieve_verified_prior_experiences
+
+    record = {
+        "run_id": "historical",
+        "query": "서명없는 기록",
+        "final_status": "HOLD",
+        "final_conclusion": "previous self-report",
+        "judge": {"strongest_contradiction": "unknown"},
+    }
+    digest = sha256(
+        json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    (tmp_path / f"historical__{digest}.json").write_text(
+        json.dumps(record, ensure_ascii=False), encoding="utf-8"
+    )
+    hits, receipt = retrieve_verified_prior_experiences(
+        tmp_path, "서명없는 기록", authentication_key=TEST_MEMORY_KEY
+    )
+    assert hits == []
+    assert receipt["authentication_rejected"] >= 1
+    assert receipt["selected"] == 0
+
+
+def test_authenticated_memory_rejects_attacker_rehash(tmp_path):
+    """An attacker may recompute the public hash but cannot forge its HMAC."""
+    from hashlib import sha256
+    from runtime.intersection_runtime import _episode_mac, retrieve_verified_prior_experiences
+
+    record = {
+        "run_id": "authenticated",
+        "query": "서명된 회수 검증",
+        "final_status": "HOLD",
+        "final_conclusion": "original",
+        "judge": {"strongest_contradiction": "needs independent proof"},
+    }
+    digest = sha256(
+        json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    original = tmp_path / f"authenticated__{digest}.json"
+    original.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    original.with_suffix(".hmac").write_text(
+        _episode_mac(TEST_MEMORY_KEY, record), encoding="ascii"
+    )
+    valid, valid_receipt = retrieve_verified_prior_experiences(
+        tmp_path, "서명된 회수 검증", authentication_key=TEST_MEMORY_KEY
+    )
+    assert len(valid) == 1
+    assert valid_receipt["selected"] == 1
+
+    record["final_conclusion"] = "forged"
+    digest = sha256(
+        json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    forged = tmp_path / f"authenticated__{digest}.json"
+    forged.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    # The attacker copies the real tag but cannot produce one for changed content.
+    forged.with_suffix(".hmac").write_text(
+        original.with_suffix(".hmac").read_text(encoding="ascii"), encoding="ascii"
+    )
+    original.unlink()
+    original.with_suffix(".hmac").unlink()
+    denied, receipt = retrieve_verified_prior_experiences(
+        tmp_path, "서명된 회수 검증", authentication_key=TEST_MEMORY_KEY
+    )
+    assert denied == []
+    assert receipt["authentication_rejected"] >= 1
+
+
+def test_memory_key_absent_does_not_replay_authenticated_history(tmp_path):
+    from runtime.intersection_runtime import retrieve_verified_prior_experiences
+    items, receipt = retrieve_verified_prior_experiences(
+        tmp_path, "비밀키가 없을때", authentication_key=None
+    )
+    assert items == []
+    assert receipt["status"] == "AUTHENTICATION_KEY_REQUIRED"
+
+
+def test_memory_authentication_key_never_exposed_to_generator(tmp_path):
+    from runtime.intersection_runtime import IntersectionRuntime
+
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen,
+        critics=(FakeNode("c", lambda r, n: _response(r, n, decision="HOLD")),),
+        judge=FakeNode("j", lambda r, n: _response(r, n, decision="HOLD")),
+        log_dir=tmp_path, memory_authentication_key=TEST_MEMORY_KEY,
+    )
+    result = runtime.run("비밀키는 노드에게 전달 금지", nonce="secret", experience_mode="on")
+    assert result.log_path is not None
+    assert Path(result.log_path).with_suffix(".hmac").is_file()
+    assert TEST_MEMORY_KEY.hex() not in json.dumps(gen.requests[0].to_dict())
+    assert TEST_MEMORY_KEY.hex() not in Path(result.log_path).read_text(encoding="utf-8")
