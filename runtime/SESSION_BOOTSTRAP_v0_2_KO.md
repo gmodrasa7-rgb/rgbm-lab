@@ -31,6 +31,13 @@
 - 외부 모델 노드에 이전 결론 일부가 재전달될 수 있으므로 민감 자료가 포함된 로그 디렉터리를 외부 노드와 공유하지 않는다. 권한·저장소 범위·기여 출처는 별도 통제한다.
 - `log_dir=None`, 임시 디렉터리 삭제, 다른 기기/세션의 경로 미연결에서는 기억이 영구 유지되지 않는다. GitHub 코드 저장과 실행 데이터 백업은 별개다.
 
+### 최신 연구 반영: 기억이 성능에 기여했는지 분리 (HOLD)
+- PAST-Bench(2026-08)의 fresh-session ON/OFF 비교를 위해 `IntersectionRuntime.run(..., experience_mode='on'|'off')` 및 `tools/run_intersection.py --experience-mode on|off`를 구현. 최초 상태 로그를 고정한 별도 디렉터리에서 짝지어 비교한다.
+- **기본값은 off**: 검증되지 않은 과거 생성 내용이 현재 모델에 자동 재투입되는 것을 방지한다. 명시적으로 on을 선택해도 이전 결론은 UNVERIFIED_SELF_REPORT로만 다룬다.
+- 실행 기록에 `experience_mode`, `experience_exposure`, `retrieved_episode_run_ids`, `experience_applied_verified=false` 저장. 검색·노출·실제 추론 반영·성과 향상을 절대 같은 상태로 치환하지 않는다.
+- Recuris/MetaSkill-Evolve의 다층 기억·개선기 진화는 연구 후보이지만, 현재 구현을 증거 없이 모델 자체 발전으로 승격하지 않는다.
+- MemCalib/MemSecBench/Memora 기준: 기억 과신·과소사용·악성 기억 주입·오래된 기억의 사실 오인을 별도 실패로 평가한다. 기존 이력과 현재 정본을 구분하고 독립 비판자에게 복원 memory 텍스트를 직접 노출하지 않는다.
+- 신규 시험은 코드 작성 단계이며 전체 저장소 pytest/현실 성능 차이의 실행 PASS는 확인 전까지 HOLD. 상세 문헌·반례·평가 프로토콜은 [Issue #82](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/82).
 검증 경계: `tests/test_intersection_runtime.py`에 새 런타임 인스턴스 재호출·HOLD 보전·로그 변조 거부·저장소 부재 판정 테스트를 추가했다. 해당 브랜치에서 실제 테스트 실행 및 독립 평가가 확인되기 전까지 **IMPLEMENTED_CANDIDATE / HOLD**로 유지한다. 변경은 분리된 브랜치에 놓아 롤백 가능하게 한다.
 ## 필요할 때 확장
 목적·불변조건: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`.
