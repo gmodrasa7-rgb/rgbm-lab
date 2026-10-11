@@ -28,3 +28,18 @@ jobs:
         run: python benchmarks/validate_ishpp_blind.py
       - name: Exercise leakage and cherry-picking negative controls
         run: python -m unittest discover -s benchmarks -p "test_ishpp_blind_boundary.py" -v
+
+  # Temporary validation branch ONLY: prove previous runtime changes pass under a
+  # fresh GitHub runner; do not merge this CI harness into unrelated ISHPP workflow.
+  cold-start-runtime-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install small test dependency
+        run: python -m pip install pytest
+      - name: Execute actual fresh-process memory ON/OFF tests
+        run: PYTHONDONTWRITEBYTECODE=1 python -m pytest -q tests/test_intersection_runtime.py tests/test_live_reasoning_packet.py
