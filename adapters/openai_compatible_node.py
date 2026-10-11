@@ -6,6 +6,7 @@ import os
 import sys
 from urllib import request as urlrequest
 from urllib.error import HTTPError, URLError
+from urllib.parse import urlsplit
 
 
 def _extract_json(text: str) -> dict:
@@ -83,6 +84,26 @@ def _build_messages(payload: dict) -> list[dict]:
     return [{"role": "system", "content": system}, {"role": "user", "content": user}]
 
 
+
+def validate_context_destination(base_url: str, *, allow_remote_export: bool = False) -> None:
+    """Protect private research context from unintended external API egress.
+
+    Hostname spelling is intentionally narrow: private LAN, tunnel and container
+    endpoints require explicit authorization too; do not interpret DNS results
+    or names that merely contain "localhost" as trusted loopback addresses.
+    """
+    target = urlsplit(base_url)
+    if (target.scheme not in ("http", "https") or not target.hostname
+            or target.username is not None or target.password is not None
+            or target.query or target.fragment):
+        raise ValueError("model base URL must be a plain HTTP(S) endpoint")
+    if target.hostname not in {"localhost", "127.0.0.1", "::1"} and not allow_remote_export:
+        raise ValueError(
+            "remote endpoint blocked: private research context would be exported; "
+            "use --allow-remote-context-export only after reviewing the destination"
+        )
+
+
 def _post_chat(base_url: str, api_key: str, model: str, messages: list[dict], timeout: int, temperature: float) -> str:
     url = base_url.rstrip("/") + "/chat/completions"
     body = json.dumps(
@@ -151,11 +172,16 @@ def main() -> int:
     parser.add_argument("--api-key-env", default="NODE_API_KEY")
     parser.add_argument("--timeout", type=int, default=300)
     parser.add_argument("--temperature", type=float, default=0.2)
+    parser.add_argument("--allow-remote-context-export", action="store_true",
+                        help="explicitly allow sending private research context to remote model endpoints")
     args = parser.parse_args()
 
     if not args.model:
         raise SystemExit("--model or NODE_MODEL is required")
 
+    validate_context_destination(
+        args.base_url, allow_remote_export=args.allow_remote_context_export
+    )
     payload = json.load(sys.stdin)
     messages = _build_messages(payload)
     text = _post_chat(

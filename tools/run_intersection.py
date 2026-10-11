@@ -4,9 +4,13 @@ import argparse
 from dataclasses import replace
 from hashlib import sha256
 import json
+import os
+import random
+import re
 from pathlib import Path
 import shlex
 import sys
+import uuid
 
 ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
@@ -97,8 +101,122 @@ def compare_memory_conditions(root, query, *, generator, critics, judge, log_dir
         "prompt_budget_equivalence_verified": False,
         "independent_blind_quality_evaluation": False,
         "general_capability_gain_proven": False,
+        "baseline_contains_shared_canonical_context": True,
     }
 
+
+
+
+def generate_objective_cases(seed: int, count: int = 3) -> list[dict]:
+    """Generate fresh arithmetic tasks with answers never included in model inputs.
+
+    These tasks are negative-transfer diagnostics, NOT a general intelligence or
+    Project Intersection domain-performance benchmark.
+    """
+    if not isinstance(seed, int) or isinstance(seed, bool):
+        raise ValueError("seed must be an integer")
+    if not isinstance(count, int) or isinstance(count, bool) or not 1 <= count <= 12:
+        raise ValueError("count must be an integer from 1 to 12")
+    rng = random.Random(seed)
+    cases = []
+    for i in range(count):
+        a, b, c = (rng.randint(17, 997) for _ in range(3))
+        mod = rng.randint(11, 101)
+        prompt = (
+            f"독립 계산 과제 {i + 1}: a={a}, b={b}, c={c}, m={mod}. "
+            "((a*b)+c) mod m을 계산하라. "
+            "NodeResponse.conclusion에는 정수 하나만 기록하고, "
+            "오류 가능성이나 반례는 별도 필드에 기재하라."
+        )
+        cases.append({
+            "id": sha256(prompt.encode("utf-8")).hexdigest()[:16],
+            "query": prompt,
+            "gold": str((a * b + c) % mod),
+        })
+    return cases
+
+
+def strict_integer_answer(value: object) -> str | None:
+    """No partial-credit digit scraping or self-certified judge scores."""
+    text = str(value).strip()
+    if not re.fullmatch(r"-?(?:0|[1-9][0-9]*)", text, flags=re.ASCII):
+        return None
+    return str(int(text))
+
+
+def benchmark_memory_effect(root, *, generator, critics, judge, log_dir,
+                            seed: int, count: int = 3, nonce: str = "objective"):
+    """Score held-away exact gold using deterministic arithmetic.
+
+    This isolates objective answer correctness but does not establish research
+    transfer, model-weight change, prompt parity, or independent replication.
+    """
+    cases = generate_objective_cases(seed, count)
+    experiment_id = uuid.uuid4().hex
+    arms = ("memory_off", "memory_on", "candidate_skill")
+    rows = []
+    totals = {arm: 0 for arm in arms}
+    for case in cases:
+        comparison = compare_memory_conditions(
+            root, case["query"], generator=generator, critics=critics,
+            judge=judge, log_dir=log_dir,
+            nonce=nonce + ":" + experiment_id + ":" + case["id"]
+        )
+        answers = {}
+        for arm in arms:
+            got = strict_integer_answer(
+                comparison["observations"][arm]["generator_conclusion"]
+            )
+            correct = got == case["gold"]
+            totals[arm] += int(correct)
+            answers[arm] = {
+                "normalized_answer": got,
+                "correct": correct,
+                "final_gate": comparison["observations"][arm]["final_status"],
+                "memory_mode": comparison["observations"][arm]["failure_memory_mode"],
+                "reference_ids": comparison["observations"][arm]["failure_refs"],
+                "event_log_path": comparison["observations"][arm]["event_log_path"],
+            }
+        rows.append({
+            "task_id": case["id"],
+            "query_sha256": sha256(case["query"].encode("utf-8")).hexdigest(),
+            "gold": case["gold"],
+            "results": answers,
+            "execution_order": comparison["execution_order"],
+        })
+    report = {
+        "schema": "intersection-objective-negative-transfer/v1",
+        "scope": "randomized modular arithmetic only, not research insight",
+        "seed": seed,
+        "experiment_id": experiment_id,
+        "tasks": count,
+        "scores": {arm: {"correct": totals[arm], "of": count}
+                   for arm in arms},
+        "paired_cases": rows,
+        "baseline_contains_shared_canonical_context": True,
+        "judge_score_used": False,
+        "gold_sent_to_nodes": False,
+        "same_prompt_budget_verified": False,
+        "model_weight_change_claimed": False,
+        "general_skill_improvement_proven": False,
+        "automatic_skill_promotion": False,
+    }
+    output_dir = Path(log_dir)
+    output_dir.mkdir(parents=True, exist_ok=True)
+    report_path = output_dir / f"objective_{seed}_{count}_{experiment_id}.json"
+    payload = (json.dumps(report, sort_keys=True, ensure_ascii=False, indent=2) + "\n")
+    # Atomic report write prevents half-written 'success' receipts.
+    temp_path = output_dir / f".objective_{experiment_id}.{os.getpid()}.tmp"
+    try:
+        temp_path.write_text(payload, encoding="utf-8")
+        os.replace(temp_path, report_path)
+    finally:
+        temp_path.unlink(missing_ok=True)
+    return {
+        "report_path": str(report_path),
+        "report_sha256": sha256(payload.encode("utf-8")).hexdigest(),
+        **report,
+    }
 
 
 def _command(value: str) -> tuple[str, ...]:
@@ -112,7 +230,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(
         description="Run Project Intersection's provider-neutral reasoning orchestrator."
     )
-    parser.add_argument("query", help="Natural-language research question")
+    parser.add_argument("query", nargs="?", default="",
+                        help="research question; omitted when --objective-benchmark-seed is used")
     parser.add_argument("--generator", type=_command, required=True, help="generator node command")
     parser.add_argument(
         "--critic",
@@ -125,9 +244,15 @@ def main() -> int:
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--log-dir", default="runtime/runs")
     parser.add_argument("--nonce", default="cli")
+    parser.add_argument("--objective-benchmark-seed", type=int, default=None,
+                        help="opt-in objective arithmetic diagnostic with private gold")
+    parser.add_argument("--objective-benchmark-count", type=int, default=3,
+                        help="1-12 tasks; each task invokes three full multi-node evaluations (paid model calls may apply)")
     parser.add_argument("--compare-memory", action="store_true",
                         help="same-model memory OFF/ON/candidate-skill comparison; no auto-promotion")
     args = parser.parse_args()
+    if args.objective_benchmark_seed is None and not args.query.strip():
+        parser.error("query is required unless --objective-benchmark-seed is used")
 
     generator = CommandNode("generator-1", args.generator)
     critics = tuple(
@@ -143,6 +268,15 @@ def main() -> int:
         judge=judge,
         log_dir=Path(args.root) / args.log_dir,
     )
+    if args.objective_benchmark_seed is not None:
+        report = benchmark_memory_effect(
+            Path(args.root), generator=generator, critics=critics, judge=judge,
+            log_dir=Path(args.root) / args.log_dir,
+            seed=args.objective_benchmark_seed,
+            count=args.objective_benchmark_count, nonce=args.nonce,
+        )
+        print(json.dumps(report, indent=2, ensure_ascii=False))
+        return 0
     if args.compare_memory:
         report = compare_memory_conditions(
             Path(args.root), args.query, generator=generator, critics=critics,
