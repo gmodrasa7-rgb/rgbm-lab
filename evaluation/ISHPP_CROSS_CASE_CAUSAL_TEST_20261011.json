@@ -1,0 +1,65 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-10-11",
+  "type": "CROSS_CASE_FALSIFIABLE_TEST_DESIGN_NOT_EMPIRICAL_RESULT",
+  "inputs": [
+    "RW001",
+    "RW003",
+    "RW006"
+  ],
+  "central_question": "Does controller optimization or safety governance increase controller-side decision power faster than counterparties' audit, appeal, exit and recovery?",
+  "cross_case_comparison": [
+    {
+      "id": "RW001",
+      "controller_lever": "Risk-gate selection",
+      "counterparty_lever": "Independent public/competition oversight",
+      "observed": "Gate scope asymmetry in supplied case description",
+      "unobserved": "Whether alternative binding external gate exists"
+    },
+    {
+      "id": "RW003",
+      "controller_lever": "Dynamic wage/pricing algorithm",
+      "counterparty_lever": "Pay transparency and outside employment options",
+      "observed": "Reported worker hourly earnings down, platform share up",
+      "unobserved": "Actual exit elasticity and counterfactual demand trends"
+    },
+    {
+      "id": "RW006",
+      "controller_lever": "Consent choice architecture",
+      "counterparty_lever": "Symmetric option visibility and friction",
+      "observed": "Randomized choice architecture changed consent",
+      "unobserved": "Welfare effect, free-choice quality"
+    }
+  ],
+  "novel_testable_residual": "The shared potential mechanism is asymmetric control over the decision interface; NOT established as a common cause from these three cases.",
+  "pre_registered_tests": [
+    {
+      "id": "T1",
+      "design": "Matched identity-only paired evaluations by >=2 independent evaluators, blind scores locked before reveal",
+      "support": "Systematic identity-conditioned baseline assessment or evidence burden shifts",
+      "falsifier": "No reproducible shift after causal responsibility/control variables held fixed"
+    },
+    {
+      "id": "T2",
+      "design": "For each deployment collect controller-side gate counts and independent counterparty audit/appeal/recovery gates over time",
+      "support": "Controller gate expansion without commensurate independent counterparty protections",
+      "falsifier": "Counterparty enforceable gate growth equals/exceeds controller gate growth"
+    },
+    {
+      "id": "T3",
+      "design": "For actual opt-in or pay-setting changes compare feasible outside options and switching costs using pre/post matched controls",
+      "support": "Observed adoption with worsening exit elasticity or recovery",
+      "falsifier": "Voluntary alternatives remain competitive and effective exit/recovery improves"
+    }
+  ],
+  "measurement_rules": [
+    "UNKNOWN != 0",
+    "ABSENCE_WEIGHT <= OBSERVABILITY_CONFIDENCE",
+    "OBSERVED_CHOICE != FREE_CHOICE",
+    "Same causal evidence same baseline harm",
+    "No double count of worker loss and controller transfer"
+  ],
+  "result": "DESIGN_ONLY_NO_NEW_SCIENTIFIC_DELTA",
+  "priority": "T1 first; lowest-cost falsification of evaluator drift before expensive field causal attribution",
+  "local_receipt_required": true
+}
