@@ -526,6 +526,19 @@ def test_objective_benchmark_rejects_candidate_regression(tmp_path):
     assert sha256(saved).hexdigest() == report["report_sha256"]
     assert len(report["paired_cases"]) == 2
     assert len(gen.requests) == 6
+    # A repeat cannot silently overwrite earlier experiments or event identity.
+    second = benchmark_memory_effect(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        log_dir=tmp_path, seed=20261011, count=2,
+    )
+    assert second["experiment_id"] != report["experiment_id"]
+    assert second["report_path"] != report["report_path"]
+    assert Path(report["report_path"]).read_bytes() == saved
+    assert Path(second["report_path"]).is_file()
+    assert second["paired_cases"][0]["results"]["memory_off"]["event_log_path"] != (
+        report["paired_cases"][0]["results"]["memory_off"]["event_log_path"]
+    )
+    assert len(gen.requests) == 12
 
 
 def test_objective_benchmark_rejects_invalid_case_count_without_node_calls(tmp_path):
