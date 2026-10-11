@@ -164,11 +164,12 @@ def retrieve_verified_prior_experiences(
     # A source must match the current core instructions and canonical kernel.
     # Different task-specific documents may be loaded for different queries.
     # Missing or stale core provenance is not a valid replay source.
+    # Only the safety/decision kernels invalidate replay outright.
+    # Bootstrap docs and branch indexes evolve often; changing them must not
+    # silently delete access to all authenticated historical failure reports.
     core_paths = (
         "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json",
         "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json",
-        "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
-        "state/BRANCH_RESERVOIR_v0_1.json",
     )
     core_expected = {
         str(item.get("path")): str(item.get("sha256"))
@@ -248,7 +249,22 @@ def retrieve_verified_prior_experiences(
             contradiction = judge.get("strongest_contradiction", "")
             if not isinstance(contradiction, str):
                 contradiction = ""
+            # Surface non-kernel provenance drift; it does not prove the
+            # historical conclusion remains accurate or usable.
+            previous_manifest = record.get("canonical_context_manifest", [])
+            prior_fingerprints = {
+                str(item.get("path")): str(item.get("sha256"))
+                for item in previous_manifest if isinstance(item, dict)
+            } if isinstance(previous_manifest, list) else {}
+            context_drift = (
+                expected_context_manifest is not None and any(
+                    prior_fingerprints.get(p) != digest
+                    for p, digest in core_expected.items()
+                    if p not in core_paths
+                )
+            )
             hint = {
+                "source_context_drift": context_drift,
                 "source_run_id": basename,
                 "source_sha256_prefix": suffix,
                 "old_query_sha256": sha256(old_query.encode("utf-8")).hexdigest(),
