@@ -79,6 +79,13 @@ def main() -> int:
     real_auth_path = auth_path.resolve()
     root_path = Path(args.root).expanduser().resolve()
     log_path = (root_path / args.log_dir).resolve()
+    # Only the repository's ignored run directory may hold local episodes.
+    # A custom in-repo path would silently bypass .gitignore and risk leakage.
+    ignored_log_root = (root_path / "runtime" / "runs").resolve()
+    if root_path in log_path.parents and (
+        log_path != ignored_log_root and ignored_log_root not in log_path.parents
+    ):
+        parser.error("in-repository log directory must be under runtime/runs/")
     if real_auth_path == root_path or root_path in real_auth_path.parents or real_auth_path == log_path or log_path in real_auth_path.parents:
         parser.error("episode authentication key must be stored outside the repository and log directory")
     auth_key = _local_episode_key(auth_path)
