@@ -1,4 +1,4 @@
-"""Non-destructive research path index and drift report. Python standard library only."""
+"""Read-only Git tracked-file / canonical registry drift audit."""
 import argparse
 import json
 import subprocess
@@ -7,53 +7,45 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[2]
 REGISTRY = ROOT / "state/REPOSITORY_CLASSIFICATION_v0_3.json"
 
-def tracked_paths():
-    result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], check=True, stdout=subprocess.PIPE)
+def tracked_paths(root):
+    result = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], check=True, stdout=subprocess.PIPE)
     return sorted(p.decode("utf-8") for p in result.stdout.split(b"\0") if p)
 
-def registry_paths(obj):
-    """Find path fields without assuming a particular registry entry layout."""
-    candidates = []
-    def visit(node):
-        if isinstance(node, dict):
-            for key, value in node.items():
-                if key in ("path", "file_path", "relative_path") and isinstance(value, str):
-                    candidates.append(value.removeprefix("./"))
-                else:
-                    visit(value)
-        elif isinstance(node, list):
-            for item in node:
-                visit(item)
-    visit(obj)
-    return sorted(set(candidates))
+def registry_paths(data):
+    entries = data.get("entries")
+    if not isinstance(entries, list):
+        raise ValueError("Registry entries must be a list")
+    paths = [item.get("path") for item in entries if isinstance(item, dict)]
+    if len(paths) != len(entries) or any(not isinstance(p, str) or not p for p in paths):
+        raise ValueError("Registry entries contain missing paths")
+    if len(set(paths)) != len(paths):
+        raise ValueError("Registry has duplicate paths")
+    return sorted(paths)
+
+def audit(root, registry):
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    tracked = tracked_paths(root)
+    registered = registry_paths(data)
+    return {"schema_version": "1", "registry_source_commit": data.get("source_commit"),
+            "tracked_count": len(tracked), "registered_count": len(registered),
+            "new_or_unregistered": sorted(set(tracked) - set(registered)),
+            "registered_but_untracked": sorted(set(registered) - set(tracked)),
+            "tracked_paths": tracked}
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--output", help="Write generated JSON only to this explicit path")
+    parser.add_argument("--output", help="Optional generated JSON output; no canonical file overwrite")
     args = parser.parse_args()
-    data = json.loads(REGISTRY.read_text(encoding="utf-8"))
-    tracked = tracked_paths()
-    registered = registry_paths(data)
-    report = {
-        "schema_version": "1.0",
-        "source_registry": str(REGISTRY.relative_to(ROOT)),
-        "registry_source_commit": data.get("source_commit"),
-        "tracked_files": len(tracked),
-        "registered_paths_found": len(registered),
-        "new_or_unregistered": sorted(set(tracked) - set(registered)) if registered else [],
-        "registered_but_untracked": sorted(set(registered) - set(tracked)) if registered else [],
-        "registry_path_extraction_supported": bool(registered),
-        "paths": tracked,
-    }
+    report = audit(ROOT, REGISTRY)
     if args.output:
         destination = Path(args.output).resolve()
-        if destination == REGISTRY.resolve():
-            raise SystemExit("Refusing to overwrite canonical registry")
+        if destination == REGISTRY.resolve() or destination == Path(__file__).resolve():
+            raise SystemExit("Refusing to overwrite canonical registry or script")
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    print(json.dumps({k:v for k,v in report.items() if k != "paths"}, ensure_ascii=False, indent=2))
-    if not registered:
-        raise SystemExit("Registry path schema not recognized; drift comparison not certified")
+    print(json.dumps({k:v for k,v in report.items() if k != "tracked_paths"}, ensure_ascii=False, indent=2))
+    if report["new_or_unregistered"] or report["registered_but_untracked"]:
+        raise SystemExit(1)
 
 if __name__ == "__main__":
     main()
