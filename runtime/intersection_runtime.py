@@ -150,13 +150,13 @@ def retrieve_verified_prior_experiences(
         "runtime/SESSION_BOOTSTRAP_v0_2_KO.md",
         "state/BRANCH_RESERVOIR_v0_1.json",
     )
-    expected = {
+    core_expected = {
         str(item.get("path")): str(item.get("sha256"))
         for item in (expected_context_manifest or ())
         if isinstance(item, Mapping)
     }
     if expected_context_manifest is not None and not all(
-        expected.get(key) for key in core_paths
+        core_expected.get(key) for key in core_paths
     ):
         receipt["status"] = "CURRENT_CANONICAL_PROVENANCE_MISSING"
         return [], receipt
@@ -195,7 +195,7 @@ def retrieve_verified_prior_experiences(
                     str(item.get("path")): str(item.get("sha256"))
                     for item in previous_manifest if isinstance(item, dict)
                 }
-                if any(previous.get(key) != expected.get(key) for key in core_paths):
+                if any(previous.get(key) != core_expected.get(key) for key in core_paths):
                     raise ValueError("stale canonical source; quarantined")
             if record.get("run_id") == exclude_run_id:
                 continue
