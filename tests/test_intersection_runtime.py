@@ -71,7 +71,14 @@ def test_runtime_runs_generator_independent_critics_and_judge(tmp_path):
     )
     result = runtime.run("모름의 역설과 비가역적 단일화 위험", nonce="t1")
 
-    assert result.final_status == "MODIFY"
+    truncated = [
+        row for row in result.packet["canonical_context_manifest"] if row["truncated"]
+    ]
+    if truncated:
+        assert result.final_status == "HOLD"
+        assert any("context was truncated" in reason for reason in result.gate["reasons"])
+    else:
+        assert result.final_status == "MODIFY"
     assert len(result.critics) == 2
     assert c1.requests[0].prior_outputs == c2.requests[0].prior_outputs
     assert len(judge.requests[0].prior_outputs) == 3
