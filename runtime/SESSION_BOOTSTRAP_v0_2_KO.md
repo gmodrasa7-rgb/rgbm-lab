@@ -59,3 +59,12 @@
 - 임시 파일을 동일 디렉터리 원자 교체하고 저장 파일·서명 파일에 `fsync` 및 read-back을 수행한다(POSIX 디렉터리 sync 포함). 이는 정상 로컬 파일시스템 내 내구성 향상일 뿐 외부 백업, 다른 장치·새 ChatGPT 대화 자동 복원을 보장하지 않는다.
 - 키가 사라지면 이전 인증 로그를 더 이상 자동 복원할 수 없다. 서명 재계산을 통한 무검증 이관은 하지 않는다. 개인 홈·로그의 안전한 보관과 복원은 별도 운영 과제다. 동일 계정에서 임의 코드가 실행되어 키까지 읽는 공격은 이 경계로 방어되지 않는다.
 - 검증 이력: 실제 Pytest/GitHub CI 없음. 핵심 기억 함수와 키 관리 코드를 분리한 임시 로컬 Python smoke test는 수행; repo 전체·독립 모델·장치 이식·사용자 편익은 미검증. [PR #83](https://github.com/gmodrasa7-rgb/rgbm-lab/pull/83) 유지.
+
+
+### 반복 실행·실험 오염·Git 반출 방지 (2026-10-11)
+- 동일 `query`와 `nonce`를 반복 실행해도 `.events.jsonl` 경로를 O_EXCL 예약해 실행별 독립 ID를 만들고, 이전 실행의 결과/감사 로그를 덮어쓰지 않는다. 동시 실행은 OS 파일 생성 원자성에 의존한다.
+- ON/OFF 비교의 두 갈래 및 동일 nonce 재시도는 `comparison_group_id`로 묶고, ON 경로에서는 같은 그룹의 OFF 결과를 과거 기억으로 회수하지 않는다. 타 출처·공통 holdout 유출이 없다는 뜻은 아니다.
+- 인증 실패가 하나라도 있는 경우 `AUTHENTICATION_REJECTED` 또는 `PARTIAL_AUTHENTICATION_REJECTIONS`로 명시한다. 조용히 `CHECKED` 성공으로 처리하지 않는다.
+- 루트 `.gitignore`는 `/runtime/runs/`, `**/*.events.jsonl`, `**/*.hmac`, `**/*.hmac.tmp`를 무시하도록 수정했다. 실수로 기록·서명이 Git에 추가되는 위험을 줄이나, 강제 추가(`git add -f`)나 이미 추적 중인 파일의 제거를 보장하지 않는다.
+- 로컬 별도 Python 재현: 순차 반복 nonce, 동시 32회 nonce 예약, 이전 결과만 잔존하는 경우의 재사용 방지 3항목 PASS. 분리된 Git ignore 규칙 테스트에서 4가지 비밀/실행 파일이 무시되고 2개 코드/문서 파일은 보이는 것을 확인. **GitHub 전체 repo checkout·pytest/CI 실행 증거는 없음.**
+- 정본 `main`에 이 보안 수정이 반영된 것은 아니다. 현재 feature branch의 Draft PR #83에만 존재하며, 실제 사용자 PC에서 로그/인증키가 생성되었음을 의미하지 않는다.
