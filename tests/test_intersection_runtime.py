@@ -493,4 +493,6 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
 
     assert gen.requests[0].packet["restored_experience"] == []
     assert gen.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
+    assert gen.requests[0].packet["experience_restore_receipt"]["stale_canonical_rejected"] >= 1
+    assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "STALE_CANONICAL_SOURCES_QUARANTINED"
     assert res.final_status == "MODIFY"
