@@ -133,6 +133,7 @@ def retrieve_verified_prior_experiences(
     *,
     exclude_run_id: str = "",
     exclude_run_ids: Sequence[str] = (),
+    exclude_comparison_group_id: str = "",
     limit: int = 3,
     expected_context_manifest: Sequence[Mapping[str, Any]] | None = None,
     authentication_key: bytes | None = None,
@@ -244,8 +245,11 @@ def retrieve_verified_prior_experiences(
                     raise ValueError("stale canonical source; quarantined")
             if record.get("run_id") == exclude_run_id:
                 continue
-            if record.get("run_id") in exclude_run_ids:
-                # ON and OFF with the same nonce are comparison arms, not memories.
+            if record.get("run_id") in exclude_run_ids or (
+                exclude_comparison_group_id and
+                record.get("comparison_group_id") == exclude_comparison_group_id
+            ):
+                # A repeated ON/OFF comparison is not historical memory.
                 receipt["same_nonce_baseline_excluded"] += 1
                 continue
             if record.get("final_status") not in {"KEEP", "MODIFY", "HOLD"}:
@@ -407,6 +411,32 @@ class IntersectionRuntime:
             raise ValueError("memory_authentication_key must be at least 32 bytes")
         self.memory_authentication_key = memory_authentication_key
 
+    def _reserve_run_id(self, query: str, scoped_nonce: str) -> str:
+        """Create an exclusive event-log slot, preserving all repeat attempts."""
+        if self.log_dir is None:
+            return stable_run_id(query, scoped_nonce)
+        self.log_dir.mkdir(parents=True, exist_ok=True)
+        for attempt in range(1024):
+            unique_nonce = (
+                scoped_nonce if attempt == 0
+                else f"{scoped_nonce}::attempt:{attempt}"
+            )
+            candidate = stable_run_id(query, unique_nonce)
+            # A previous event log may have been removed while the result was
+            # retained. Never overwrite that completed episode either.
+            if any(self.log_dir.glob(f"{candidate}__*.json")):
+                continue
+            destination = self.log_dir / f"{candidate}.events.jsonl"
+            try:
+                fd = os.open(destination, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)
+            except FileExistsError:
+                continue
+            else:
+                os.close(fd)
+                _sync_directory(self.log_dir)
+                return candidate
+        raise RuntimeError("cannot reserve unique episode run id after 1024 attempts")
+
     def _append_event(self, run_id: str, event: str, **payload: Any) -> str | None:
         """Append one provenance event even when the full runtime later fails."""
         if self.log_dir is None:
@@ -503,7 +533,8 @@ class IntersectionRuntime:
         # opted-in memory runs with a mode-scoped nonce. Otherwise event logs
         # from ON and OFF experiments silently interleave under one run_id.
         scoped_nonce = nonce if experience_mode == "off" else f"memory-on::{nonce}"
-        run_id = stable_run_id(query, scoped_nonce)
+        comparison_group_id = stable_run_id(query, nonce)
+        run_id = self._reserve_run_id(query, scoped_nonce)
         event_log_path = self._append_event(run_id, "run_started")
 
         try:
@@ -529,7 +560,8 @@ class IntersectionRuntime:
                 # Prevent a just-written same-nonce OFF comparison from leaking
                 # its answer to ON. Separate frozen stores are still required
                 # for a valid paired ablation against other prior runs.
-                exclude_run_ids=(stable_run_id(query, nonce),),
+                exclude_run_ids=(comparison_group_id,),
+                exclude_comparison_group_id=comparison_group_id,
                 expected_context_manifest=context_manifest,
                 authentication_key=self.memory_authentication_key,
             )
@@ -647,6 +679,7 @@ class IntersectionRuntime:
         log_path: str | None = None
         result_payload = {
             "run_id": run_id,
+            "comparison_group_id": comparison_group_id,
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "query": query,
             "experience_mode": experience_mode,
