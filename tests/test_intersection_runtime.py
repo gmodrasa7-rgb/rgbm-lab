@@ -427,3 +427,70 @@ def test_memory_ablation_rejects_unknown_mode():
         assert "experience_mode must be on or off" in str(exc)
     else:
         raise AssertionError("unknown experience mode must be refused")
+
+
+def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
+    """An ON/OFF comparison must not merge its event streams or run ids."""
+    def n(node_id):
+        return FakeNode(node_id, lambda request, nid: _response(request, nid))
+
+    off = IntersectionRuntime(
+        ROOT, generator=n("g0"), critics=(n("c0"),), judge=n("j0"),
+        log_dir=tmp_path,
+    ).run("같은 사례와 같은 nonce", nonce="paired", experience_mode="off")
+    on = IntersectionRuntime(
+        ROOT, generator=n("g1"), critics=(n("c1"),), judge=n("j1"),
+        log_dir=tmp_path,
+    ).run("같은 사례와 같은 nonce", nonce="paired", experience_mode="on")
+
+    assert off.run_id != on.run_id
+    assert Path(off.event_log_path) != Path(on.event_log_path)
+    assert Path(off.log_path) != Path(on.log_path)
+    off_records = [
+        json.loads(line)
+        for line in Path(off.event_log_path).read_text(encoding="utf-8").splitlines()
+    ]
+    on_records = [
+        json.loads(line)
+        for line in Path(on.event_log_path).read_text(encoding="utf-8").splitlines()
+    ]
+    assert {e["run_id"] for e in off_records} == {off.run_id}
+    assert {e["run_id"] for e in on_records} == {on.run_id}
+
+
+def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
+    """Even a rehashed file cannot silently transplant outdated canon."""
+    from hashlib import sha256
+
+    def n(node_id):
+        return FakeNode(node_id, lambda request, nid: _response(request, nid))
+
+    seeded = IntersectionRuntime(
+        ROOT, generator=n("g0"), critics=(n("c0"),), judge=n("j0"),
+        log_dir=tmp_path,
+    ).run("기억 정본 충돌 확인", nonce="seed")
+    old_path = Path(seeded.log_path)
+    record = json.loads(old_path.read_text(encoding="utf-8"))
+    core_path = "runtime/OPEN_RECURSIVE_KERNEL_v0_2.json"
+    for item in record["canonical_context_manifest"]:
+        if item["path"] == core_path:
+            item["sha256"] = "0" * 64
+            break
+    else:
+        raise AssertionError("runtime kernel core provenance should exist")
+    digest = sha256(
+        json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    rewritten = tmp_path / f"{seeded.run_id}__{digest}.json"
+    rewritten.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    old_path.unlink()
+
+    gen = n("g1")
+    res = IntersectionRuntime(
+        ROOT, generator=gen, critics=(n("c1"),), judge=n("j1"),
+        log_dir=tmp_path,
+    ).run("기억 정본 충돌 확인", nonce="new", experience_mode="on")
+
+    assert gen.requests[0].packet["restored_experience"] == []
+    assert gen.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
+    assert res.final_status == "MODIFY"
