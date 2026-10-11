@@ -441,3 +441,33 @@ def test_ablation_arm_order_is_deterministic(tmp_path):
     assert all(one["observations"][arm]["failure_memory_mode"] ==
                two["observations"][arm]["failure_memory_mode"]
                for arm in one["execution_order"])
+
+
+def test_evaluation_can_force_memory_for_novel_non_keyword_task():
+    query = "새로운 정리의 증명 전략을 비교한다"
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        enable_persistent_failure_memory=True,
+        force_failure_memory_for_evaluation=True,
+    )
+    runtime.run(query, nonce="force-history-for-novel-query")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "DEEP"
+    assert gen.requests[0].packet["failure_memory_stats"]["compiled_records"] > 0
+
+
+def test_evaluation_force_never_overrides_memory_off_control():
+    query = "새로운 정리의 증명 전략을 비교한다"
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        enable_persistent_failure_memory=False,
+        force_failure_memory_for_evaluation=True,
+    )
+    runtime.run(query, nonce="force-cannot-enable-off-control")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
+    assert gen.requests[0].packet["historical_failure_memory"] == []
