@@ -28,11 +28,18 @@ def audit(root, registry):
     registered = registry_paths(data)
     missing = sorted(set(tracked) - set(registered))
     stale = sorted(set(registered) - set(tracked))
+    # PROV-inspired traceability: each registry entry must identify its artifact path.
+    # Provisional metadata remains explicitly unverified, never promoted to evidence.
+    entry_by_path = {item["path"]: item for item in data["entries"]}
+    provisional = sorted(p for p in registered if entry_by_path[p].get("snapshot_relation") == "post_source_commit_provisional")
+    invalid_classes = sorted(p for p in registered if entry_by_path[p].get("primary_class") not in data.get("class_order", []))
     return {"schema_version": "1", "registry_source_commit": data.get("source_commit"),
             "tracked_count": len(tracked), "registered_count": len(registered),
             "new_or_unregistered": missing,
             "registered_but_untracked": stale,
-            "integrity_status": "PASS" if not missing and not stale else "FAIL",
+            "integrity_status": "PASS" if not missing and not stale and not invalid_classes else "FAIL",
+            "provisional_metadata_paths": provisional,
+            "invalid_class_paths": invalid_classes,
             "tracked_paths": tracked}
 
 def main():
@@ -47,7 +54,7 @@ def main():
         destination.parent.mkdir(parents=True, exist_ok=True)
         destination.write_text(json.dumps(report, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({k:v for k,v in report.items() if k != "tracked_paths"}, ensure_ascii=False, indent=2))
-    if report["new_or_unregistered"] or report["registered_but_untracked"]:
+    if report["integrity_status"] != "PASS":
         raise SystemExit(1)
 
 if __name__ == "__main__":
