@@ -21,6 +21,5 @@ jobs:
           python-version: '3.11'
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
-      - name: Registry drift (non-blocking until reconciled)
-        run: |
-          python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json" || echo "::warning::Registry drift detected; reconciliation needed"
+      - name: Registry drift audit
+        run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
