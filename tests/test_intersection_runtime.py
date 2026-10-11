@@ -254,7 +254,7 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     judge2 = FakeNode("j2", lambda r, n: _response(r, n, decision="HOLD"))
     second = IntersectionRuntime(
         ROOT, generator=gen2, critics=(critic2,), judge=judge2, log_dir=tmp_path
-    ).run("반례 재발 방지와 저장소 복원", nonce="second")
+    ).run("반례 재발 방지와 저장소 복원", nonce="second", experience_mode="on")
 
     hints = gen2.requests[0].packet["restored_experience"]
     receipt = gen2.requests[0].packet["experience_restore_receipt"]
@@ -297,7 +297,7 @@ def test_cold_start_rejects_tampered_episode(tmp_path):
         critics=(FakeNode("c2", lambda r, n: _response(r, n)),),
         judge=FakeNode("j2", lambda r, n: _response(r, n)),
         log_dir=tmp_path,
-    ).run("기억 위변조 검출 사례", nonce="fresh")
+    ).run("기억 위변조 검출 사례", nonce="fresh", experience_mode="on")
     assert gen2.requests[0].packet["restored_experience"] == []
     assert gen2.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
     assert result.final_status == "MODIFY"
