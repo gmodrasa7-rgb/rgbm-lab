@@ -18,6 +18,19 @@
 - 합의와 실제 독립 검증을 혼동하지 않는다. 소수·보류·과거 전제하 폐기 분기는 새 정보가 있을 때 재검토하고 억지 합성을 하지 않는다.
 - 구조적 오류는 원인·회귀사례·수정·재검증으로 기록한다. 중요한 변경은 근거 차이와 상태 이력, 사용 원문의 버전/해시를 남긴다.
 
+## 재귀개선 경험 기억: 교차 세션 복원 실험 (2026-10-11, 비승격)
+
+선행연구: [Reflexion](https://papers.neurips.cc/paper_files/paper/2023/hash/1b44b878bb782e6954cd888628510e90-Abstract-Conference.html), [Voyager](https://arxiv.org/abs/2305.16291), [ACE](https://arxiv.org/abs/2510.04618), [ReasoningBank](https://arxiv.org/abs/2509.25140), [AIDE²](https://arxiv.org/abs/2609.26457). 기존 Issue [#82](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/82)를 근거 정본으로 유지한다.
+
+런타임 후보 구현: `runtime/intersection_runtime.py`의 `retrieve_verified_prior_experiences()`.
+- 기존 `log_dir`의 완료 로그를 읽고 파일명의 해시와 전체 기록의 해시를 대조한 후, 주제 중첩·최대 3개·길이 제한으로 과거 시행을 선별한다.
+- 새 `IntersectionRuntime` 인스턴스가 동일한 **지속 저장 디렉터리**에 연결된 경우 이전 기록을 `packet.restored_experience`로 전달한다. 실패/HOLD 기록도 제외하지 않는다.
+- `packet.experience_restore_receipt`와 `experience_restore_checked`, `result_readback_verified` 이벤트로 검색/복원/저장 검증을 별도로 측정한다. 저장 후 read-back이 불일치하면 오류를 발생시킨다.
+- 복원된 내용은 **UNVERIFIED_SELF_REPORT**이다. 해시 일치는 위변조 감지를 돕지만 저자 인증·독립 평가·사실성·실제 성능 향상을 증명하지 않는다. 자동 승격/정책 변경·모델 가중치 변경은 수행하지 않는다.
+- 외부 모델 노드에 이전 결론 일부가 재전달될 수 있으므로 민감 자료가 포함된 로그 디렉터리를 외부 노드와 공유하지 않는다. 권한·저장소 범위·기여 출처는 별도 통제한다.
+- `log_dir=None`, 임시 디렉터리 삭제, 다른 기기/세션의 경로 미연결에서는 기억이 영구 유지되지 않는다. GitHub 코드 저장과 실행 데이터 백업은 별개다.
+
+검증 경계: `tests/test_intersection_runtime.py`에 새 런타임 인스턴스 재호출·HOLD 보전·로그 변조 거부·저장소 부재 판정 테스트를 추가했다. 해당 브랜치에서 실제 테스트 실행 및 독립 평가가 확인되기 전까지 **IMPLEMENTED_CANDIDATE / HOLD**로 유지한다. 변경은 분리된 브랜치에 놓아 롤백 가능하게 한다.
 ## 필요할 때 확장
 목적·불변조건: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`.
 분기·회귀 판단: `governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md`, `governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md`.
