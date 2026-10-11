@@ -311,7 +311,7 @@ def test_without_persistent_store_never_claims_restoration():
         critics=(FakeNode("c", lambda r, n: _response(r, n)),),
         judge=FakeNode("j", lambda r, n: _response(r, n)),
     )
-    runtime.run("기억 없는 새 세션", nonce="unpersisted")
+    runtime.run("기억 없는 새 세션", nonce="unpersisted", experience_mode="on")
     assert gen.requests[0].packet["restored_experience"] == []
     assert (
         gen.requests[0].packet["experience_restore_receipt"]["status"]
