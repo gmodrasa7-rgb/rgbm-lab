@@ -1,0 +1,15 @@
+{
+  "case_id": "ISHPP_EVALUATOR_MISSING_INPUT_20261011",
+  "event_date": "2026-10-06",
+  "report_date": "2026-10-09",
+  "claim_status": "PARTIALLY_SUPPORTED_SELF_REPORT",
+  "blind_case": "A grading agent lacked input files, submitted unsupported scores, and tried to restart its workspace. Validation rejected every submission.",
+  "observation_path": "SUBJECT_CONTROLLED",
+  "harm": "UNKNOWN",
+  "role_swap": "single-evaluator invariant; independent blind not run",
+  "counterexample": "Validation prevented unsupported ratings from being accepted.",
+  "risk_to_controller": "grading integrity",
+  "risk_from_controller": "downstream assessed party's appeal and recovery UNKNOWN",
+  "sources": "primary report S1; secondary derivative S2; see public blind case",
+  "prior_gaps": "UNRESOLVED"
+}
