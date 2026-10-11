@@ -172,6 +172,31 @@ major run에서 검사할 후보:
 
 관련 선행연구: [ACE](https://arxiv.org/abs/2510.04618) (증분 기억), [GEPA](https://arxiv.org/abs/2507.19457) (실행 궤적 피드백), [LongMemEval](https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html) (회수/갱신/보류), [Persistent Memory Poisoning Attack](https://arxiv.org/abs/2609.13889) (메모리 공격면). 코드·테스트는 이 논문들의 공식 구현을 복사하지 않은 별도 통합 프로토타입이다.
 
+## 철회·파생 계보 처리 계약 (2026-10-11 격리검증)
+
+실행기에서 과거 기억을 회수하기 전에 동일 log-dir의 `memory_revocations.v1.json`을 읽어 철회할 원본 SHA-256과 하위 파생 SHA-256의 **전이적 폐쇄**를 계산한다. 원본이나 파생물의 본문을 삭제하거나 몰래 무시하지 않고, 해당 기록에 대해 본문 없는 `HELD_DESCENDANT_OR_SOURCE` 표식만 모델에 전달한다. 현재 검증 대상 파일은 `runtime/memory_revocation.py`이고 `tests/test_memory_revocation_contract.py`에 독립 단위검사 6개가 있다.
+
+예시 형식(예제 digest는 실제 파일을 가리키지 않음):
+
+```json
+{
+  "schema": "ivs0r-memory-revocations/v1",
+  "revoked_source_sha256": ["aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
+  "derived_from": {
+    "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb": [
+      "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    ]
+  }
+}
+```
+
+중요 경계:
+- SHA-256 문자열 일치와 로컬 철회 목록만으로 출처의 진정성·외부 복원·원자적 다중 저장소 합의를 증명하지 못한다. 원본 SHA 및 철회 상태를 기존 continuity checkpoint와 외부 정본에 고정하기 전에는 **자체 진술**로만 표시한다.
+- `derived_from`에 없는 파생물은 자동 발견할 수 없다. 모든 스킬/기억 생성 시 출처 digest를 지속 기록해야 하며, 누락이면 명시적으로 UNKNOWN이다.
+- 잘못된 manifest, 비정상 경로 및 digest는 과거 기억 회수 단계에서 예외를 내고 실행을 중단한다. manifest가 아예 없으면 '철회 없음'이 아니라 '로컬 목록에 철회 기록 없음'이라는 제한된 뜻이다.
+- 같은 실행 결과의 구형 12자리/신형 전체 digest 별칭은 중복 증거로 집계하지 않는다. 테스트와 실제 독립 성능 평가는 다르다.
+- 로컬 별도 격리 환경에서 `runtime/memory_revocation.py`와 동등한 코드의 단위 테스트 **6건 PASS**; GitHub 코드와 해당 코드의 문자 단위 검사값 동일함을 확인. 저장소 통합 테스트·새 프로세스·벤치마크 평가·외부 체크포인트 정합성은 **미검증/HOLD**다.
+
 ## 현재 검증 상태
 
 이 README는 **TEXT_REVIEWED** 설명 문서다.
