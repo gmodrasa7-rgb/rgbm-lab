@@ -407,6 +407,13 @@ class IntersectionRuntime:
         )
         packet["restored_experience"] = restored_experience
         packet["experience_restore_receipt"] = restore_receipt
+        # Prior unverified model outputs influence only the proposer, not critics
+        # or judge. Their task-specific context still includes the generator's
+        # proposal but not the retrieved old conclusions themselves.
+        evaluation_packet = {
+            k: v for k, v in packet.items()
+            if k not in {"restored_experience", "experience_restore_receipt"}
+        }
         self._append_event(run_id, "experience_restore_checked", **restore_receipt)
         recursive_kernel_hash = sha256(
             json.dumps(packet.get("open_recursive_kernel", {}), sort_keys=True, ensure_ascii=False).encode("utf-8")
@@ -446,7 +453,7 @@ class IntersectionRuntime:
                 run_id=run_id,
                 role="critic",
                 query=query,
-                packet=packet,
+                packet=evaluation_packet,
                 context=context,
                 prior_outputs=(generator_payload,),
                 instructions=(
@@ -471,7 +478,7 @@ class IntersectionRuntime:
             run_id=run_id,
             role="judge",
             query=query,
-            packet=packet,
+            packet=evaluation_packet,
             context=context,
             prior_outputs=prior_for_judge,
             instructions=(
