@@ -1,0 +1,10 @@
+{
+  "type": "PRIOR_ART_VERSION_UPDATE",
+  "date": "2026-10-11",
+  "publication": "https://arxiv.org/abs/2501.13228",
+  "revision_date": "2026-03-04",
+  "finding": "v3 reports 13 studies and 4956 participants; AI use linked to reduced pay in experimental settings. Retained creative agency and contractual pay protection attenuate the effect.",
+  "limitation": "Author-reported preprint; independent replication unknown. Not a new October event. No real-world compensation amounts inferred.",
+  "status": "PARTIAL_HOLD_EXTERNAL_VALIDATION",
+  "blind": "NOT_SCORED_NEW_CASE"
+}
