@@ -1,0 +1,56 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ISHPP_DC_ROBOTAXI_LABOR_GATE_20261011T0957KST",
+  "event_date": "2026-10-06",
+  "verified_at": "2026-10-11T09:57+09:00",
+  "delta": "NEW_TO_ARCHIVE_POLICY_CONTESTATION_NOT_NEW_LAW",
+  "evidence": {
+    "bill": "DC B26-0684 introduced 2026-05-01, hearing 2026-07-13, not enacted",
+    "public_contestation": "2026-10-06 labor union/driver rally",
+    "workforce_fund": "PROPOSED_NOT_IMPLEMENTED",
+    "vehicle_miles_fee": "PROPOSED_NOT_COLLECTED"
+  },
+  "causal": {
+    "realized_harm": "UNKNOWN_NOT_ZERO; none attributed to proposal",
+    "expected_risk": [
+      "labor displacement",
+      "lost bargaining/exit options",
+      "concentration"
+    ],
+    "intent": "UNKNOWN",
+    "observation_path": "PARTIAL_MULTI_LINEAGE",
+    "observed_choice_is_free_choice": false
+  },
+  "risk_to_controller": [
+    "traffic safety",
+    "regulatory liability",
+    "emergency response"
+  ],
+  "risk_from_controller": [
+    "income displacement",
+    "market/permit concentration",
+    "possible cost externalization"
+  ],
+  "gate_weight": {
+    "to": "UNKNOWN",
+    "from": "UNKNOWN",
+    "note": "permit appeals do not establish worker appeals; fund is not operational"
+  },
+  "role_swap": {
+    "self_check": "INVARIANT_LABEL_PERMUTATION",
+    "true_independent_blind": "NOT_EXECUTED",
+    "bias_score": "UNKNOWN",
+    "legitimate_causal_differences": "operator and regulator duties preserved"
+  },
+  "strongest_counterexample": "Proposed phased rollout, permit oversight, per-mile fee, workforce fund, safety and accessibility benefits may reduce or offset risks; no realized displacement shown.",
+  "safety_success_paradox": "HOLD_HYPOTHESIS_ONLY",
+  "scientific_status": "PARTIALLY_SUPPORTED_DOCUMENTARY; HOLD_CAUSAL_HARM",
+  "ros": "PRECHECK_DONE_POSTCHECK_NO_CLAIM_PROMOTION",
+  "sources": [
+    "https://www.charlesallenward6.com/councilmember_allen_to_introduce_legislation_allowing_autonomous_vehicles_to_operate_in_dc",
+    "https://legiscan.com/DC/bill/B26-0684/2025",
+    "https://www.fox5dc.com/news/local-unions-rally-against-proposed-dc-robotaxi-bill",
+    "https://actionnetwork.org/events/rally-against-autonomous-vehicles/"
+  ],
+  "source_independence": "Sponsor, legislative tracker, local media, event organizer are distinct perspectives but not independent impact studies."
+}
