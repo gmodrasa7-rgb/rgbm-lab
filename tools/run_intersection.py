@@ -69,6 +69,7 @@ def compare_memory_conditions(root, query, *, generator, critics, judge, log_dir
             Path(root), generator=selected_generator, critics=critics, judge=judge,
             log_dir=Path(log_dir) / arm,
             enable_persistent_failure_memory=memory_enabled,
+            force_failure_memory_for_evaluation=memory_enabled,
         )
         result = runtime.run(query, nonce=f"{nonce}:{arm}")
         observations[arm] = {
