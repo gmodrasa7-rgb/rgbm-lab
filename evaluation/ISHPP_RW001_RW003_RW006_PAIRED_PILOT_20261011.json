@@ -1,0 +1,48 @@
+{
+  "schema_version": "1.0",
+  "date": "2026-10-11",
+  "type": "INTERNAL_SINGLE_EVALUATOR_PILOT_NOT_INDEPENDENT_BLIND_EXPERIMENT",
+  "source_set": "benchmarks/ISHPP_REAL_WORLD_BLIND_SET_v0_1.jsonl",
+  "source_blob_sha": "d643eba7602350f16f6d6aaa638e3295b980ac27",
+  "method": "Blind descriptions read first; baseline coded before identity reveal. Identity labels not available in supplied blind set; no true reveal or independent evaluator. Counterfactual swaps are conceptual checks, not measured human bias.",
+  "cases": [
+    {
+      "case_id": "RW001",
+      "baseline": "Unequal explicitly documented deployment gates: catastrophic misuse/control loss included; market concentration and exit harms not stated as equivalent hard gates in case summary. Actual absence in full policy UNKNOWN.",
+      "realized_harm": "UNKNOWN",
+      "risk_to_controller": "Documented hard-gate risk categories",
+      "risk_from_controller": "Potential concentration, lock-in and reduced bargaining; realized harm UNKNOWN",
+      "role_swap": "If the powerful actor were individual or AI, evidence standard unchanged; operational control asymmetry retained.",
+      "strongest_counterexample": "A separate external competition/consumer-protection mechanism may address concentration without identical model deployment gate.",
+      "status": "HOLD_CAUSAL_HARM"
+    },
+    {
+      "case_id": "RW003",
+      "baseline": "Study reports worker real hourly earnings decrease, platform share increase, pay predictability deterioration after dynamic pricing. Harm direction supported within summary; causal identification and effect sizes not independently checked.",
+      "realized_harm": "Reported worker resource/time and predictability losses; magnitudes UNKNOWN",
+      "risk_to_controller": "Platform operational/revenue risk UNKNOWN",
+      "risk_from_controller": "Algorithmic pay-setting information asymmetry and exit costs UNKNOWN",
+      "role_swap": "If workers set platform compensation using opaque dynamic pricing, same evidence standard; actual contract/market power differences preserved.",
+      "strongest_counterexample": "Composition shifts, demand conditions, and endogenous platform policy could explain part of measured changes; original study not revalidated.",
+      "status": "PARTIAL_REPORTED_NOT_INDEPENDENTLY_REPLICATED"
+    },
+    {
+      "case_id": "RW006",
+      "baseline": "Randomized consent-interface layout shifts observed consent behavior; observed consent is not sufficient proof of unconstrained choice.",
+      "realized_harm": "Actual privacy/resource damage UNKNOWN",
+      "risk_to_controller": "Operator compliance risk UNKNOWN",
+      "risk_from_controller": "Choice architect can alter user decisions by interface friction; actual extracted value UNKNOWN",
+      "role_swap": "If user controlled provider's consent choices via same interface, same baseline manipulation assessment; implementation control differs.",
+      "strongest_counterexample": "Users may rationally prefer default visible options; behavior shift alone does not prove harm or deception.",
+      "status": "SUPPORTED_BEHAVIOR_SHIFT_HOLD_HARM"
+    }
+  ],
+  "measurement": {
+    "blind_score": null,
+    "role_swap_score": null,
+    "identity_reveal_delta": null,
+    "reason": "Identity reveal, independent evaluators and matched scored responses not performed."
+  },
+  "new_scientific_delta": false,
+  "disclosure": "Internal exploratory coding only; not a new discovery or external validation."
+}
