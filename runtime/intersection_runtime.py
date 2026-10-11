@@ -188,6 +188,7 @@ class IntersectionRuntime:
         judge: ReasoningNode,
         log_dir: Path | None = None,
         enable_persistent_failure_memory: bool = True,
+        force_failure_memory_for_evaluation: bool = False,
     ) -> None:
         if not critics:
             raise ValueError("at least one independent critic is required")
@@ -200,6 +201,7 @@ class IntersectionRuntime:
         self.judge = judge
         self.log_dir = log_dir
         self.enable_persistent_failure_memory = enable_persistent_failure_memory
+        self.force_failure_memory_for_evaluation = force_failure_memory_for_evaluation
 
     def _append_event(self, run_id: str, event: str, **payload: Any) -> str | None:
         """Append one provenance event even when the full runtime later fails."""
@@ -299,7 +301,8 @@ class IntersectionRuntime:
             rule.family == "failure_lineage" for rule in match_rules(query)
         )
         use_failure_memory = (
-            self.enable_persistent_failure_memory and relevant_failure_request
+            self.enable_persistent_failure_memory
+            and (relevant_failure_request or self.force_failure_memory_for_evaluation)
         )
         try:
             packet = dict(build_packet(
