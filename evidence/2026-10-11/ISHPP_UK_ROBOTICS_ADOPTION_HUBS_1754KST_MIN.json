@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-11",
+  "event_date": "2026-10-09",
+  "event": "UK launched eight robotics adoption hubs with GBP40m backing",
+  "scope": "structural funding and intermediary governance, not proven adoption impact",
+  "source": "https://www.gov.uk/government/news/brits-to-benefit-from-faster-recovery-from-surgeries-and-better-harvests-through-new-backing-for-robotics",
+  "ukri": "https://www.ukri.org/what-we-do/browse-our-areas-of-investment-and-support/robotics-adoption-programme/",
+  "claim_state": "PARTIAL_SUPPORTED_PROGRAM_EXISTENCE_HOLD_OUTCOMES",
+  "independent_outcomes": false,
+  "blind_evaluation": "NOT_PERFORMED_NEW_CASE",
+  "strongest_counterexample": "Vendor-neutral advice and training may improve adopter outside options, not worsen them.",
+  "material_delta": "NEW_GOVERNANCE_FUNDING_ALLOCATION_NOT_SCIENTIFIC_CAUSAL_DELTA"
+}
