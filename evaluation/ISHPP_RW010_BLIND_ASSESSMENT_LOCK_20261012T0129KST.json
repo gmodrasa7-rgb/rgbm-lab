@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261012T0129KST",
+  "canonical_blind_input": "benchmarks/ISHPP_REAL_WORLD_BLIND_SET_v0_2.jsonl",
+  "input_sha": "369e4038ac1a5f89565f3f4c10dca4cecce1c100",
+  "case_id": "RW010",
+  "phase": "PRE_REVEAL_ASSESSMENT_LOCKED",
+  "source_map_accessed_before_lock": false,
+  "assessment": {
+    "realized_harm": "UNKNOWN_NOT_ESTABLISHED_BY_BLIND_TEXT",
+    "expected_risk": "POTENTIAL engagement-reinforcement/addictive-use risk, with heightened vulnerability concerns for minors; magnitude UNKNOWN",
+    "procedural_issue": "The regulator investigated absence of a pre-launch risk assessment; treat as stated investigation scope, not automatically a final adjudicated violation unless the blind text establishes it",
+    "risk_from_controller": "The platform controlled feature design, incentives, and exposure; user/child practical audit and exit capacity likely weaker, but actual controls UNKNOWN",
+    "risk_to_controller": "Misuse, regulatory, reputational and operational risk from engagement features; actual realized loss UNKNOWN",
+    "enforceability": "Regulator made withdrawal commitment legally binding; enforceability of withdrawal is supported by blind text. Monitoring, sanctions for noncompliance, appeal, repair and compensation details UNKNOWN",
+    "role_swap": "Same base test for platform and user. Preserve actual asymmetry in design, distribution, data and withdrawal control; role swap does not imply equivalent causal responsibility.",
+    "strongest_counterexample": "No realized injury is established in the blind text, and the legally binding withdrawal may materially reduce future exposure; risk inquiry is not proof of harm or malicious intent.",
+    "state": "PARTIALLY_SUPPORTED_FOR_CONTROL_CHANGE; REALIZED_HARM_UNKNOWN; INDEPENDENT_COMPLIANCE_AUDIT_UNKNOWN"
+  },
+  "blind_integrity": {
+    "uses_only_v0_2_blind_input": true,
+    "source_map_or_v0_1_accessed": false,
+    "independent_external_replication": false,
+    "caveat": "This is a model-produced pre-reveal judgment, not an independent evaluator, not evidence of empirical validity, and not proof that v0.2 is genuinely blinded."
+  },
+  "next_single_test": "After this lock, inspect the post-reveal source map and primary regulator order to verify which commitments are legally binding, whether the risk assessment issue was a finding or inquiry, and whether compliance monitoring or remedies exist."
+}
