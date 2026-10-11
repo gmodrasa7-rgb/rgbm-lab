@@ -38,7 +38,7 @@ def main() -> int:
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--log-dir", default="runtime/runs")
     parser.add_argument("--nonce", default="cli")
-    parser.add_argument("--experience-mode", choices=("on", "off"), default="on",
+    parser.add_argument("--experience-mode", choices=("on", "off"), default="off",
                         help="Use prior episode hints or run a no-memory ablation")
     args = parser.parse_args()
 
