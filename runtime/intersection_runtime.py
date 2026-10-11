@@ -11,6 +11,7 @@ from pathlib import Path
 from typing import Any, Mapping, Sequence
 
 from engine.live_reasoning_packet import build_packet
+from runtime.memory_revocation import revoked_memory_digests as _revoked_memory_digests
 from runtime.node_protocol import (
     NodeRequest,
     NodeResponse,
@@ -181,61 +182,6 @@ def _response_mapping(response: NodeResponse) -> dict[str, Any]:
 # them without relying on product chat memory or a provider's model weights.
 _RUN_LOG_NAME = re.compile(r"^([0-9a-f]{20})__([0-9a-f]{12}|[0-9a-f]{64})\.json$")
 _RUN_TOKENS = re.compile(r"[가-힣a-z0-9_]{2,}")
-_MEMORY_REVOCATIONS_FILE = "memory_revocations.v1.json"
-_SHA256_HEX = re.compile(r"^[0-9a-f]{64}$")
-
-
-def _revoked_memory_digests(log_dir: Path) -> set[str]:
-    """Compute a local revocation/descendant HOLD set without deleting evidence.
-
-    This manifest is operator-controlled local policy, NOT authenticated provenance.
-    A trusted external checkpoint/quorum must anchor it before security claims.
-    """
-    path = log_dir / _MEMORY_REVOCATIONS_FILE
-    if path.is_symlink():
-        raise ValueError("memory revocations cannot be a symlink")
-    if not path.exists():
-        return set()
-    if not path.is_file() or path.stat().st_size > 1_000_000:
-        raise ValueError("memory revocations missing or too large")
-    document = json.loads(path.read_text(encoding="utf-8"))
-    if not isinstance(document, dict) or document.get("schema") != "ivs0r-memory-revocations/v1":
-        raise ValueError("invalid memory revocation schema")
-    roots = document.get("revoked_source_sha256")
-    derived = document.get("derived_from", {})
-    if not isinstance(roots, list) or not isinstance(derived, dict):
-        raise ValueError("invalid memory revocation structure")
-    if len(roots) > 5000 or len(derived) > 5000:
-        raise ValueError("memory revocation registry is too large")
-    if any(not isinstance(x, str) or not _SHA256_HEX.fullmatch(x) for x in roots):
-        raise ValueError("invalid memory revocation digest")
-    if len(set(roots)) != len(roots):
-        raise ValueError("duplicate memory revocation digest")
-    reverse: dict[str, set[str]] = {}
-    edge_count = 0
-    for child, parents in derived.items():
-        if not isinstance(child, str) or not _SHA256_HEX.fullmatch(child):
-            raise ValueError("invalid memory descendant digest")
-        if not isinstance(parents, list) or len(parents) != len(set(map(str, parents))):
-            raise ValueError("invalid memory descendant parents")
-        for parent in parents:
-            if not isinstance(parent, str) or not _SHA256_HEX.fullmatch(parent):
-                raise ValueError("invalid memory parent digest")
-            reverse.setdefault(parent, set()).add(child)
-            edge_count += 1
-            if edge_count > 10000:
-                raise ValueError("memory lineage graph is too large")
-    held = set(roots)
-    queue = list(roots)
-    while queue:
-        parent = queue.pop()
-        for child in reverse.get(parent, ()):
-            if child not in held:
-                held.add(child)
-                queue.append(child)
-    return held
-
-
 def _verified_run_observation(path: Path) -> dict[str, Any]:
     """Read-back a complete run log; reject changed bytes and filename spoofing."""
     match = _RUN_LOG_NAME.fullmatch(path.name)
