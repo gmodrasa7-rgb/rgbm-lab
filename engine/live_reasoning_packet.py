@@ -575,6 +575,12 @@ def build_packet(root: Path, query: str, include_failure_memory: bool = False) -
             {"id": i, "name": n, "rule": r}
             for i, n, r in ASSISTANT_EDGE_KERNEL
         ],
+        # Stable backwards-compatible name expected by older runtime consumers.
+        # This does not add a new authority; both keys expose identical guards.
+        "universal_assistant_microkernel": [
+            {"id": i, "name": n, "rule": r}
+            for i, n, r in ASSISTANT_EDGE_KERNEL
+        ],
         "edge_intersection_microkernel": list(EDGE_INTERSECTION_MICROKERNEL),
         "edge_microkernel_fast_rule": "Ask U1-U5 first; use deep historical retrieval only for failed/unclear checks, irreversible/high-impact action, or canonical promotion.",
         "historical_regression_cases": challenge_rows,
