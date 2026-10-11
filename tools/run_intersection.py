@@ -82,7 +82,7 @@ def main() -> int:
     # Only the repository's ignored run directory may hold local episodes.
     # A custom in-repo path would silently bypass .gitignore and risk leakage.
     ignored_log_root = (root_path / "runtime" / "runs").resolve()
-    if root_path in log_path.parents and (
+    if (log_path == root_path or root_path in log_path.parents) and (
         log_path != ignored_log_root and ignored_log_root not in log_path.parents
     ):
         parser.error("in-repository log directory must be under runtime/runs/")
