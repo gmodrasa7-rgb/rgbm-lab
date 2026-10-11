@@ -315,3 +315,74 @@ def test_legacy_12_character_digest_log_is_checked_and_marked(tmp_path):
     assert len(recovered) == 1
     assert recovered[0]["digest_prefix_length"] == 12
     assert recovered[0]["source_sha256"].startswith(prefix)
+
+
+def test_revoked_source_and_descendant_are_held_without_injecting_text(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    first_run = first.run("장기 공존 검증", nonce="chain-parent")
+    second, _ = _synthetic_runtime(tmp_path)
+    second_run = second.run("장기 공존 검증", nonce="chain-child")
+
+    root_digest = Path(first_run.log_path).stem.split("__")[1]
+    child_digest = Path(second_run.log_path).stem.split("__")[1]
+    manifest = {
+        "schema": "ivs0r-memory-revocations/v1",
+        "revoked_source_sha256": [root_digest],
+        "derived_from": {child_digest: [root_digest]},
+    }
+    (tmp_path / "memory_revocations.v1.json").write_text(
+        json.dumps(manifest), encoding="utf-8"
+    )
+
+    third, generator = _synthetic_runtime(tmp_path)
+    third.run("장기 공존 검증", nonce="chain-check")
+    retrieved = generator.requests[0].packet["prior_run_observations"]
+    assert len(retrieved) == 2
+    assert {x["source_sha256"] for x in retrieved} == {root_digest, child_digest}
+    for item in retrieved:
+        assert item["revocation_state"] == "HELD_DESCENDANT_OR_SOURCE"
+        assert item["content_withheld"] is True
+        assert item["promotion"] == "HOLD"
+        assert item["instruction_authority"] == "NONE"
+        assert "conclusion" not in item
+        assert "counterexample" not in item
+        assert "question" not in item
+
+
+def test_invalid_memory_revocation_registry_blocks_generation(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    first.run("장기 공존 검증", nonce="bad-registry-seed")
+    (tmp_path / "memory_revocations.v1.json").write_text(
+        '{"schema":"ivs0r-memory-revocations/v1","revoked_source_sha256":["not-a-digest"]}',
+        encoding="utf-8",
+    )
+    second, generator = _synthetic_runtime(tmp_path)
+    query, nonce = "장기 공존 검증", "bad-registry-new"
+    with pytest.raises(ValueError, match="invalid memory revocation digest"):
+        second.run(query, nonce=nonce)
+    assert not generator.requests
+    event_file = tmp_path / f"{stable_run_id(query, nonce)}.events.jsonl"
+    assert '"phase": "memory_restore"' in event_file.read_text(encoding="utf-8")
+
+
+def test_legacy_and_full_digest_aliases_are_not_double_counted(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    prior = first.run("교집합 독립 반례", nonce="alias-source")
+    original = Path(prior.log_path)
+    full_digest = original.stem.split("__")[1]
+    legacy = original.with_name(f"{prior.run_id}__{full_digest[:12]}.json")
+    legacy.write_bytes(original.read_bytes())
+    recalled = restore_prior_run_observations(tmp_path, "교집합 독립 반례")
+    assert len(recalled) == 1
+
+
+def test_silent_removal_of_revocation_file_cannot_claim_authenticated_policy(tmp_path):
+    # No manifest means no *local* revocations; it never proves that a source
+    # is trusted or that external checkpoint quorum was achieved.
+    first, _ = _synthetic_runtime(tmp_path)
+    first.run("공존 신뢰 계보", nonce="no-manifest")
+    recalled = restore_prior_run_observations(tmp_path, "공존 신뢰 계보")
+    assert len(recalled) == 1
+    assert recalled[0]["revocation_state"] == "NOT_LISTED_IN_LOCAL_REVOCATIONS"
+    assert recalled[0]["instruction_authority"] == "NONE"
+    assert recalled[0]["promotion"] == "HOLD"
