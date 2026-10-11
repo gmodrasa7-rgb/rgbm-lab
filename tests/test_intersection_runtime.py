@@ -251,8 +251,14 @@ def test_runtime_automatically_retrieves_persisted_failure_evidence(tmp_path):
     assert "RRG-021" in {
         item["failure_id"] for item in request.packet["historical_failure_memory"]
     }
+    # The full source may be omitted by the existing context-size budget.
+    # The runtime must still expose its source pointer and retrieved evidence.
     assert any(
-        "CORRECTION_RETRACTION" in path for path in request.canonical_context
+        "CORRECTION_RETRACTION" in path for path in request.packet["canonical_files_to_retrieve"]
+    )
+    assert any(
+        item["failure_id"] == "RRG-021" and item["source_path"]
+        for item in request.packet["historical_failure_memory"]
     )
     events = [
         json.loads(line) for line in Path(result.event_log_path).read_text(encoding="utf-8").splitlines()
@@ -333,3 +339,11 @@ print(json.dumps({
         assert any(event["event"] == "historical_failure_memory_retrieved" for event in events)
         assert any(event["event"] == "node_completed" and event.get("role") == "generator" for event in events)
 
+
+def test_unrelated_task_preserves_fast_path_without_memory_scan():
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(ROOT, generator=gen, critics=(critic,), judge=judge)
+    runtime.run("새로운 수학적 가능성 검토", nonce="fast-path-control")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
