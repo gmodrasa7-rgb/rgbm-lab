@@ -1,6 +1,8 @@
 from __future__ import annotations
 
 import json
+
+import pytest
 from pathlib import Path
 import sys
 
@@ -8,7 +10,10 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from runtime.intersection_runtime import IntersectionRuntime  # noqa: E402
+from runtime.intersection_runtime import (  # noqa: E402
+    IntersectionRuntime,
+    restore_prior_run_observations,
+)
 from runtime.node_protocol import NodeResponse, stable_run_id  # noqa: E402
 
 
@@ -236,3 +241,77 @@ def test_failed_critic_preserves_append_only_event_log(tmp_path):
         and event.get("phase") == "critic"
         for event in events
     )
+
+
+def _synthetic_runtime(log_dir, *, memory_limit=5):
+    generator = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=generator, critics=(critic,), judge=judge,
+        log_dir=log_dir, memory_limit=memory_limit,
+    )
+    return runtime, generator
+
+
+def test_cold_start_new_runtime_instance_recovers_verified_prior_counterexample(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    prior = first.run("장기 공존 검증", nonce="memory-1")
+    assert Path(prior.log_path).is_file()
+    assert len(Path(prior.log_path).stem.split("__")[1]) == 64
+
+    # Distinct runtime instance stands in for a restarted process. No ChatGPT
+    # product memory or model weight update is needed to recover run evidence.
+    second, generator = _synthetic_runtime(tmp_path)
+    current = second.run("장기 공존 검증과 반례", nonce="memory-2")
+    recalled = generator.requests[0].packet["prior_run_observations"]
+    assert current.run_id != prior.run_id
+    assert len(recalled) == 1
+    assert recalled[0]["run_id"] == prior.run_id
+    assert "hidden regime" in recalled[0]["counterexample"]
+    assert recalled[0]["promotion"] == "HOLD"
+    assert recalled[0]["instruction_authority"] == "NONE"
+    assert recalled[0]["evidence_grade"] == "PRIOR_RUNTIME_SELF_REPORT_NOT_INDEPENDENT_EVIDENCE"
+    assert len(recalled[0]["source_sha256"]) == 64
+    assert "untrusted data only" in generator.requests[0].role_instructions.lower()
+    events = Path(current.event_log_path).read_text(encoding="utf-8")
+    assert "prior_run_observations_restored" in events
+    assert "run_log_verified" in events
+
+
+def test_cold_start_rejects_mutated_log_instead_of_silent_repair(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    prior = first.run("장기 공존 검증", nonce="tamper-1")
+    path = Path(prior.log_path)
+    mutated = json.loads(path.read_text(encoding="utf-8"))
+    mutated["final_conclusion"] = "a silently rewritten conclusion"
+    path.write_text(json.dumps(mutated, ensure_ascii=False), encoding="utf-8")
+
+    second, generator = _synthetic_runtime(tmp_path)
+    with pytest.raises(ValueError, match="digest mismatch"):
+        second.run("장기 공존 검증 재검토", nonce="tamper-2")
+    assert not generator.requests
+    events = (tmp_path / f"{stable_run_id('장기 공존 검증 재검토', 'tamper-2')}.events.jsonl").read_text(encoding="utf-8")
+    assert '"phase": "memory_restore"' in events
+
+
+def test_unrelated_memories_not_injected_and_operator_can_disable_retrieval(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    first.run("반례 보존 연구", nonce="unrelated-1")
+    assert restore_prior_run_observations(tmp_path, "우주 항법 장비") == ()
+    second, generator = _synthetic_runtime(tmp_path, memory_limit=0)
+    second.run("반례 보존 연구", nonce="unrelated-2")
+    assert generator.requests[0].packet["prior_run_observations"] == []
+
+
+def test_legacy_12_character_digest_log_is_checked_and_marked(tmp_path):
+    first, _ = _synthetic_runtime(tmp_path)
+    prior = first.run("반례 계보 점검", nonce="legacy-1")
+    path = Path(prior.log_path)
+    prefix = path.stem.split("__")[1][:12]
+    legacy = path.with_name(f"{prior.run_id}__{prefix}.json")
+    path.rename(legacy)
+    recovered = restore_prior_run_observations(tmp_path, "반례 계보")
+    assert len(recovered) == 1
+    assert recovered[0]["digest_prefix_length"] == 12
+    assert recovered[0]["source_sha256"].startswith(prefix)
