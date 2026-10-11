@@ -354,3 +354,90 @@ def test_unrelated_task_preserves_fast_path_without_memory_scan():
     runtime = IntersectionRuntime(ROOT, generator=gen, critics=(critic,), judge=judge)
     runtime.run("새로운 수학적 가능성 검토", nonce="fast-path-control")
     assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
+
+
+def test_real_node_ablation_harness_routes_all_three_conditions(tmp_path):
+    """Only verifies the experimental plumbing, never model performance gain."""
+    from dataclasses import replace
+    from hashlib import sha256
+    from tools.run_intersection import CANDIDATE_SKILL, compare_memory_conditions
+
+    def generator_response(request, node_id):
+        memory = {row["failure_id"] for row in request.packet["historical_failure_memory"]}
+        has_skill = "Candidate skill under evaluation" in request.role_instructions
+        if has_skill:
+            conclusion = "SKILL_INTERVENTION"
+        elif "RRG-021" in memory:
+            conclusion = "MEMORY_INTERVENTION"
+        else:
+            conclusion = "NO_DEEP_MEMORY"
+        return replace(_response(request, node_id, decision="HOLD"), conclusion=conclusion)
+
+    generator = FakeNode("g", generator_response)
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    task = "실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다"
+    report = compare_memory_conditions(
+        ROOT, task, generator=generator, critics=(critic,), judge=judge,
+        log_dir=tmp_path, nonce="test-triarm",
+    )
+    assert set(report["execution_order"]) == {
+        "memory_off", "memory_on", "candidate_skill"
+    }
+    assert len(report["execution_order"]) == 3
+    assert report["candidate_skill_sha256"] == sha256(
+        CANDIDATE_SKILL.encode("utf-8")
+    ).hexdigest()
+    observed = report["observations"]
+    assert observed["memory_off"]["failure_memory_mode"] == "LAZY_FAST_PATH"
+    assert observed["memory_off"]["failure_refs"] == []
+    assert observed["memory_off"]["generator_conclusion"] == "NO_DEEP_MEMORY"
+    assert "RRG-021" in observed["memory_on"]["failure_refs"]
+    assert observed["memory_on"]["generator_conclusion"] == "MEMORY_INTERVENTION"
+    assert "RRG-021" in observed["candidate_skill"]["failure_refs"]
+    assert observed["candidate_skill"]["generator_conclusion"] == "SKILL_INTERVENTION"
+    assert report["candidate_promoted"] is False
+    assert report["general_capability_gain_proven"] is False
+    assert report["independent_blind_quality_evaluation"] is False
+    assert report["prompt_budget_equivalence_verified"] is False
+    # The wrapper changes the generator only, preserving evaluator blindness to skill text.
+    assert sum("Candidate skill under evaluation" in req.role_instructions
+               for req in generator.requests) == 1
+    assert all("Candidate skill under evaluation" not in req.role_instructions
+               for req in critic.requests + judge.requests)
+    for arm in report["execution_order"]:
+        assert Path(observed[arm]["event_log_path"]).is_file()
+        assert Path(observed[arm]["result_log_path"]).is_file()
+
+
+def test_invalid_candidate_skill_cannot_be_run(tmp_path):
+    import pytest
+    from tools.run_intersection import compare_memory_conditions
+
+    generator = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    with pytest.raises(ValueError, match="1-4000"):
+        compare_memory_conditions(
+            ROOT, "실패를 검토한다", generator=generator, critics=(critic,),
+            judge=judge, log_dir=tmp_path, skill="",
+        )
+    assert not generator.requests
+
+
+def test_ablation_arm_order_is_deterministic(tmp_path):
+    from tools.run_intersection import compare_memory_conditions
+
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    cri = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    jdg = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    kwargs = dict(
+        root=ROOT, query="실패한 결과를 보존한다", generator=gen,
+        critics=(cri,), judge=jdg, log_dir=tmp_path,
+    )
+    one = compare_memory_conditions(**kwargs, nonce="first")
+    two = compare_memory_conditions(**kwargs, nonce="second")
+    assert one["execution_order"] == two["execution_order"]
+    assert all(one["observations"][arm]["failure_memory_mode"] ==
+               two["observations"][arm]["failure_memory_mode"]
+               for arm in one["execution_order"])
