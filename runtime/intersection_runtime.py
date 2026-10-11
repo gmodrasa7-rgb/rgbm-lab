@@ -143,7 +143,7 @@ def retrieve_verified_prior_experiences(
     candidates: list[tuple[float, str, dict[str, Any]]] = []
     # Bounded scan; skip links, oversized files and corrupted/unsigned-by-hash logs.
     # This is not a signature or an independent provenance verification.
-    for path in sorted(log_dir.glob("*__*.json"), reverse=True)[:200]:
+    for path in sorted(log_dir.glob("*__*.json"), key=lambda p: p.stat().st_mtime_ns, reverse=True)[:200]:
         receipt["scanned"] += 1
         try:
             if path.is_symlink() or not path.is_file() or path.stat().st_size > 1_000_000:
@@ -520,10 +520,12 @@ class IntersectionRuntime:
                 json.dumps(result_payload, sort_keys=True, ensure_ascii=False).encode("utf-8")
             ).hexdigest()[:12]
             path = self.log_dir / f"{run_id}__{digest}.json"
-            path.write_text(
+            temporary = path.with_suffix(".json.tmp")
+            temporary.write_text(
                 json.dumps(result_payload, indent=2, ensure_ascii=False) + "\n",
                 encoding="utf-8",
             )
+            temporary.replace(path)  # atomic on the same filesystem
             # A successful write is not counted until the bytes were read back.
             if json.loads(path.read_text(encoding="utf-8")) != result_payload:
                 raise OSError("runtime log post-write read-back mismatch")
