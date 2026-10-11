@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261012T0129KST",
+  "phase": "POST_REVEAL_SOURCE_MAP",
+  "linked_assessment": "evaluation/ISHPP_PHYSICAL_AI_DATA_INFRASTRUCTURE_ASSESSMENT_LOCK_20261012T0129KST.json",
+  "sources": [
+    {
+      "id": "P1",
+      "title": "Inside the ‘robot gyms’ training machines for the real world",
+      "publisher": "Financial Times",
+      "date": "2026-10-11",
+      "url": "https://www.ft.com/content/e5fd2655-f95f-4183-9dd9-b3c1ebe67a6b",
+      "role": "independent reporting; subscription page accessible, summary-level details only",
+      "claim": "Reports expansion of robot gyms, global data collection and lower-cost annotation/data-factory operations."
+    },
+    {
+      "id": "P2",
+      "title": "The Robot Data Factory",
+      "publisher": "arXiv",
+      "date": "2026-09-15",
+      "url": "https://arxiv.org/abs/2609.16705",
+      "role": "research proposal/concept paper, not independent deployment audit",
+      "claim": "Proposes continuous infrastructure to generate, validate, benchmark and reuse robot experience."
+    },
+    {
+      "id": "P3",
+      "title": "Physical AI Data Engine",
+      "publisher": "Scale AI",
+      "date": "current page checked 2026-10-12",
+      "url": "https://scale.com/physical-ai",
+      "role": "company self-report",
+      "claim": "Describes global collection network, distributed collectors and data factories; company-stated 1000+ hours/day."
+    },
+    {
+      "id": "P4",
+      "title": "GEN-1.5: Embodied Foundation Models are One-Shot Learners",
+      "publisher": "Generalist AI",
+      "date": "2026-08-19",
+      "url": "https://generalistai.com/blog/gen-1.5",
+      "role": "company self-report",
+      "claim": "Reports physical interaction pretraining and few-shot adaptation claims; not independent replication."
+    },
+    {
+      "id": "P5",
+      "title": "A South Korean startup captures workers' techniques to develop AI brains for robots",
+      "publisher": "Associated Press",
+      "date": "2026",
+      "url": "https://apnews.com/article/c3e00f5264e109b8b767559e9e09c3dc",
+      "role": "independent reporting; exact publication date not confirmed in this run",
+      "claim": "Reports use of body cameras and motion sensors to record skilled worker techniques for robot training."
+    }
+  ],
+  "lineage_limits": [
+    "P1 and P5 are separate reporting organizations, but reported metrics may originate in company statements.",
+    "P3 and P4 are self-reports and not independent evidence of performance or fair conditions.",
+    "P2 is a proposed framework and does not prove that the framework is deployed or effective."
+  ],
+  "blind_integrity": "The linked assessment is explicitly source-exposed, not a blind evaluation. Existing RW010 pre-reveal lock was created before reading the canonical post-reveal map."
+}
