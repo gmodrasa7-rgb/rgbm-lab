@@ -45,3 +45,5 @@ jobs:
           tests/test_intersection_runtime.py
           tests/test_live_reasoning_packet.py
           tests/test_node_protocol.py
+      - name: Recursive improvement objective-not-proxy promotion gate
+        run: python -m pytest -q tests/test_meta_recursive_optimizer.py
