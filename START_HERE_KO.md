@@ -1,7 +1,7 @@
 # START HERE — Project Intersection 저장소 사용법
 
 상태: **PRIMARY HUMAN / AI ENTRYPOINT**  
-정본 언어: **한국어**
+연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
 
 > **공개·비공개 저장소 전체 지도:** [통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
 
@@ -54,7 +54,7 @@ AI·자동화:
 
 ## 3. 정본 판정
 
-1. 최신 한국어 current 파일 우선.
+1. 해당 artifact의 현재 정본과 근거를 우선한다. **신규 발표 문서는 영어 원본1·한국어 원본2를 동등한 전문으로 확인**하되, 인간 연구 원안의 한국어 출처는 역사적 증거로 보존한다.
 2. local INDEX와 version/experiment registry가 현재 진입점을 정한다.
 3. pointer/archive/history/recovery/superseded/recovered는 계보다.
 4. synthetic 결과, 코드 존재, 실행 성공, 독립복제, 현실검증은 서로 다른 증거등급이다.
