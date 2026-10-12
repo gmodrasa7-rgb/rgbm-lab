@@ -551,3 +551,42 @@ def test_signed_activation_cli_refuses_missing_external_pin(tmp_path):
     denied = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
     assert denied.returncode != 0
     assert state.read_bytes() == before
+
+
+def test_signed_activation_cli_commits_only_with_external_pin_and_real_quorum(tmp_path):
+    import os
+    import subprocess
+    import sys
+    import time
+    from dataclasses import asdict
+    from engine.meta_recursive_optimizer import attested_policy_payload
+    f = _signed_release_fixture(tmp_path)
+    c, e, cases, state, trust, pin, _, sign = f
+    payload = attested_policy_payload(
+        c, e, previous_policy_id="baseline-A", generation=1,
+        nonce="offline-review-unpredictable-000000000001",
+        expires_at_utc=int(time.time()) + 3600,
+        audience="deployment:testing",
+    )
+    bundle = tmp_path / "signed-release-bundle.json"
+    bundle.write_text(json.dumps({
+        "candidate": {"policy": asdict(c.policy), "evaluation": asdict(c.evaluation), "score": c.score},
+        "objective_evidence": asdict(e),
+        "benchmark_cases": [asdict(x) for x in cases.cases],
+        "release": sign(payload),
+    }))
+    env = {**os.environ, "IVS0R_DEPLOY_TRUST_SHA256": pin}
+    args = [
+        sys.executable, "-m", "engine.meta_recursive_optimizer", "activate",
+        "--bundle", str(bundle), "--state", str(state),
+        "--trust", str(trust), "--audience", "deployment:testing",
+    ]
+    process = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
+    assert process.returncode == 0, process.stderr + process.stdout
+    receipt = json.loads(process.stdout)
+    assert receipt["status"] == "SIGNED_ACTIVATION_COMMITTED"
+    assert json.loads(state.read_text())["current_policy_id"] == c.policy.policy_id
+    once = state.read_bytes()
+    retry = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
+    assert retry.returncode != 0
+    assert state.read_bytes() == once
