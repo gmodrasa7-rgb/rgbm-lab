@@ -49,5 +49,29 @@ class RegistryTests(unittest.TestCase):
             self.assertEqual(audit(root, registry)["registered_but_untracked"], ["gone.txt"])
             self.assertEqual(audit(root, registry)["new_or_unregistered"], [])
 
+    def test_derived_index_parity_gate(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            subprocess.run(["git", "init", "-q", str(root)], check=True)
+            (root / "a.txt").write_text("x", encoding="utf-8")
+            subprocess.run(["git", "-C", str(root), "add", "a.txt"], check=True)
+            registry = root / "registry.json"
+            registry.write_text(json.dumps({"entries": [{"path": "a.txt",
+                "primary_class": "EVIDENCE_TESTS"}], "class_order": ["EVIDENCE_TESTS"]}))
+            d = root / "docs/index"
+            d.mkdir(parents=True)
+            full = d / "FULL_PATH_INDEX_v0_1_KO.md"
+            role = d / "REPOSITORY_ROLE_INDEX_v0_3_KO.md"
+            full.write_text("# full\n- `a.txt`\n", encoding="utf-8")
+            role.write_text("# role\n- `a.txt`\n", encoding="utf-8")
+            self.assertEqual(audit(root, registry, check_indexes=True)["integrity_status"], "PASS")
+            role.write_text("# empty role\n", encoding="utf-8")
+            self.assertEqual(audit(root, registry, check_indexes=True)["integrity_status"], "FAIL")
+            role.write_text("# role\n- `a.txt`\n- `a.txt`\n", encoding="utf-8")
+            self.assertEqual(audit(root, registry, check_indexes=True)["index_checks"]["role"]["duplicates"], ["a.txt"])
+            role.write_text("# role\n- `a.txt`\n", encoding="utf-8")
+            full.unlink()
+            self.assertEqual(audit(root, registry, check_indexes=True)["index_checks"]["full_path"]["error"], "MISSING_INDEX")
+
 if __name__ == "__main__":
     unittest.main()

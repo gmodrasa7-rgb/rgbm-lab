@@ -1,35 +1,42 @@
-# Project Intersection 전체 경로 색인 v0.1 — 2026-10-10 재생성
+# Project Intersection 전체 경로 색인 v0.1 — 2026-10-12 재동기화
 
-상태: **DERIVED PATH-SET SNAPSHOT / NOT CLAIM TRUTH**.
-- 검사시점 `main` commit: `383f7c65be003e840145516a3973c395c5e01826`
-- tree SHA: `383f7c65be003e840145516a3973c395c5e01826`
-- blob 경로: **1475개**, 디렉터리: **102개**, `truncated=false`
-- 기존 1,453경로 레지스트리 대비 신규 **22개**, 삭제 **0개**.
-- 이 문서는 경로 존재 스냅샷이다. 과학적 검증·독립 복제·동일 경로의 미래 존재를 보장하지 않는다.
-- 기계 역할 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
-- 의미 탐색: [MASTER_REPOSITORY_TOC_v1_KO.md](MASTER_REPOSITORY_TOC_v1_KO.md) · [CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md](CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
+**DERIVED PATH-SET SNAPSHOT / NOT CLAIM TRUTH**
+- 기준 main commit: `51800632f6cfad691a549f321a7e112dd62e4bd8`
+- 기준 Git tree: `1477230d69922d72d449202790b1a39b1ea47f70`, `truncated=false`
+- 등록부/실제 blob: **1542개**, 경로차이 **0개**.
+- 경로 존재만 검증. 주장·유전자·의도·인과·독립 복제의 증거가 아님.
+- 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
+- 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
+- [의미 목차](MASTER_REPOSITORY_TOC_v1_KO.md) · [교차저장소 진입점](CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
 
 ## 상위 영역별 파일 수
 
 - experiments: 267
-- research: 239
+- research: 240
 - theory: 231
-- governance: 169
-- docs: 163
+- governance: 172
+- docs: 165
 - audits: 112
 - state: 75
 - tests: 49
-- <ROOT>: 43
+- <ROOT>: 44
+- evidence: 35
 - engine: 33
 - runtime: 28
 - reviews: 20
 - public: 14
 - edge_cases: 10
-- tools: 7
+- tools: 10
+- benchmarks: 8
+- .github: 7
 - references: 6
-- .github: 5
+- evaluation: 5
+- prior_art: 3
+- protocols: 3
 - adapters: 2
-- evidence: 2
+- learning: 1
+- reports: 1
+- research_ops: 1
 
 ## experiments — 267
 
@@ -301,7 +308,7 @@
 - `experiments/vis_acs/score.py`
 - `experiments/vis_acs/unblind_results.py`
 
-## research — 239
+## research — 240
 
 - `research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md`
 - `research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md`
@@ -443,6 +450,7 @@
 - `research/checkpoints/2026-09-24_P1S01_U20_RESOURCE_RIGHT_ENFORCEABILITY_COUNTEREXAMPLE_KO.md`
 - `research/checkpoints/2026-09-24_P1S01_U21_COMMON_CAUSE_PATH_INDEPENDENCE_COUNTEREXAMPLE_EN.md`
 - `research/checkpoints/2026-09-24_P1S01_U21_COMMON_CAUSE_PATH_INDEPENDENCE_COUNTEREXAMPLE_KO.md`
+- `research/checkpoints/HARNESS_UNKNOWN_PARADOX_DELTA_2026-10-11_KO.md`
 - `research/checkpoints/INDEX_EN.md`
 - `research/checkpoints/INDEX_KO.md`
 - `research/current_human_ai_power_reversal/CASE_001_GITHUB_MAIN_MUTATION_POWER_MATRIX_KO.md`
@@ -777,7 +785,7 @@
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md`
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md`
 
-## governance — 169
+## governance — 172
 
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_EN.md`
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_KO.md`
@@ -902,13 +910,16 @@
 - `governance/RRG_BASELINE_v0_1_2026-09-18.json`
 - `governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json`
 - `governance/SETTLEMENT_INPUT_AUTHORITY_BOUNDARY_2026-10-07_KO.md`
+- `governance/USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md`
 - `governance/ZERO_INCREMENTAL_COST_GATE_v0_1_2026-09-28_EN.md`
 - `governance/ZERO_INCREMENTAL_COST_GATE_v0_1_2026-09-28_KO.md`
+- `governance/audits/IVS0R_CONVERSATION_FAILURE_TRIAGE_20261011_KO.md`
 - `governance/incidents/FULL_REPOSITORY_SCAN_TOOL_TIMEOUT_2026-09-30_KO.md`
 - `governance/incidents/GITHUB_WRITE_INTERRUPTION_RECOVERY_2026-09-25_EN.md`
 - `governance/incidents/GITHUB_WRITE_INTERRUPTION_RECOVERY_2026-09-25_KO.md`
 - `governance/incidents/SCHEDULED_RUN_PERSISTENCE_GAP_2026-09-25_EN.md`
 - `governance/incidents/SCHEDULED_RUN_PERSISTENCE_GAP_2026-09-25_KO.md`
+- `governance/receipts/ISHPP_F_R015_BLIND_REPAIR_2026-10-11.json`
 - `governance/rrg_reviews/CLAIMS_md__2026-09-18.json`
 - `governance/rrg_reviews/CLAIMS_md__C022__2026-09-18.json`
 - `governance/rrg_reviews/CLAIMS_md__C023__2026-09-18.json`
@@ -949,7 +960,7 @@
 - `governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json`
 - `governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json`
 
-## docs — 163
+## docs — 165
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -1026,6 +1037,7 @@
 - `docs/index/MASTER_REPOSITORY_TOC_v1_KO.md`
 - `docs/index/REPOSITORY_RECLASSIFICATION_v0_2_KO.md`
 - `docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md`
+- `docs/index/RESEARCH_ARCHITECTURE_V1_KO.md`
 - `docs/index/WHERE_TO_EDIT_KO.md`
 - `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_EN.md`
 - `docs/index/master_toc_v0_2/PART_1_FOUNDATIONS_v0_2_KO.md`
@@ -1042,6 +1054,7 @@
 - `docs/literature/EOA_ECS_FCS_ECTS_TERMINOLOGY_CROSSWALK_v0_1_EN.md`
 - `docs/literature/EOA_ECS_FCS_ECTS_TERMINOLOGY_CROSSWALK_v0_1_KO.md`
 - `docs/literature/HISTORICAL_TRANSFER_2026-09-15_CORRELATED_RISK_AND_RESPONSE_DIVERSITY.md`
+- `docs/literature/HUMAN_CUCKOO_ANALOG_INNATE_LEARNED_EXPLOITATION_PRIOR_ART_2026-10-11_KO.md`
 - `docs/literature/INDEX_EN.md`
 - `docs/literature/INDEX_KO.md`
 - `docs/literature/LITERATURE_CROSSWALK_E026_2026-09-18.md`
@@ -1360,7 +1373,7 @@
 - `tests/test_vis_acs_registry.py`
 - `tests/test_vis_acs_score.py`
 
-## <ROOT> — 43
+## <ROOT> — 44
 
 - `.gitignore`
 - `AGENTS.md`
@@ -1401,10 +1414,49 @@
 - `RESEARCH_MAP_KO.md`
 - `RESEARCH_QUESTIONS_v0_1_EN.md`
 - `RESEARCH_QUESTIONS_v0_1_KO.md`
+- `START_HERE_HUMAN_AI_KO.md`
 - `START_HERE_KO.md`
 - `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_EN.md`
 - `TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md`
 - `render.yaml`
+
+## evidence — 35
+
+- `evidence/2026-10-10/AI_PHYSICAL_DELTA_20261010T1013KST.json`
+- `evidence/2026-10-10/AI_PHYSICAL_DELTA_20261010T1013KST_MIN.json`
+- `evidence/2026-10-10/AI_PHYSICAL_DELTA_20261010T1656KST_RECOVERY.json`
+- `evidence/2026-10-10/EU_GPAI_AUDIT_20261010T1416KST.json`
+- `evidence/2026-10-10/ISHPP_BIS_CIRCULAR_FINANCING_20261010.json`
+- `evidence/2026-10-10/ISHPP_DISTRIBUTION_WITHDRAWAL_1541.json`
+- `evidence/2026-10-10/ISHPP_DRIVER_ASSISTANCE_GATE_MIN_20261010T1658KST.json`
+- `evidence/2026-10-10/ISHPP_HALOS_SAFETY_GATE_MIN_20261010.json`
+- `evidence/2026-10-10/ISHPP_MATH_REVIEW_MIN_20261010.json`
+- `evidence/2026-10-10/ISHPP_PHYSICAL_OPEN_STACK_PORTABILITY_20261010.json`
+- `evidence/2026-10-10/ISHPP_PHYSICAL_PROCUREMENT_MIN_20261010T1831KST.json`
+- `evidence/2026-10-10/ISHPP_ROBOT_DATA_LABOR_MIN_20261010_V1.json`
+- `evidence/2026-10-10/ISHPP_SAFETY_DISCLOSURE_GAP_857_EN.json`
+- `evidence/2026-10-10/ISHPP_SAFETY_DISCLOSURE_GAP_857_KO.json`
+- `evidence/2026-10-10/ISHPP_WORKPLACE_AI_SCORING_MIN_20261010.json`
+- `evidence/2026-10-11/ISHPP_AI_COMPANION_BENEFIT_BOUNDARY_20261011.json`
+- `evidence/2026-10-11/ISHPP_AI_COMPANION_EXIT_RETENTION_PATHWAY_20261011T2104KST.json`
+- `evidence/2026-10-11/ISHPP_AI_COMPANION_EXPOSURE_INTENSITY_BOUNDARY_20261011T2001KST.json`
+- `evidence/2026-10-11/ISHPP_AI_COMPENSATION_PRIOR_ART_V3_MIN.json`
+- `evidence/2026-10-11/ISHPP_CN_AI_POLICY_20261011T1142KST_MIN.json`
+- `evidence/2026-10-11/ISHPP_DC_ROBOTAXI_LABOR_GATE_20261011T0957KST.json`
+- `evidence/2026-10-11/ISHPP_ENTERPRISE_AGENT_GATE_20261011T0906KST_MIN.json`
+- `evidence/2026-10-11/ISHPP_EU_ADAS_GATE_20261011T1614KST_MIN.json`
+- `evidence/2026-10-11/ISHPP_EU_CONTROLLER_GATE_20261011.json`
+- `evidence/2026-10-11/ISHPP_EVALUATOR_MISSING_INPUT_20261011_MIN.json`
+- `evidence/2026-10-11/ISHPP_L4_BEACON_EXEMPTION_MIN_20261011T0643KST.json`
+- `evidence/2026-10-11/ISHPP_PHYSICAL_AI_OPEN_TOOLCHAIN_GATE_20261011T1232KST_MIN.json`
+- `evidence/2026-10-11/ISHPP_PHYSICAL_SAFETY_POLICY_20261011_MIN.json`
+- `evidence/2026-10-11/ISHPP_UK_ROBOTICS_ADOPTION_HUBS_1754KST_MIN.json`
+- `evidence/2026-10-11/ISHPP_UTAH_EVALUATOR_GATE_20261011T2247KST_BLIND.json`
+- `evidence/2026-10-12/ISHPP_GENESIS_COMPUTE_CREDIT_20261012_BLIND_CANDIDATE.json`
+- `evidence/2026-10-12/ISHPP_PHYSICAL_AI_DATA_INFRASTRUCTURE_SOURCE_MAP_20261012T0129KST.json`
+- `evidence/2026-10-12/ISHPP_REMOTE_ROBOT_PROCUREMENT_20261012T0328KST_CASE_EN.md`
+- `evidence/2026-10-12/ISHPP_REMOTE_ROBOT_PROCUREMENT_20261012T0328KST_CASE_KO.md`
+- `evidence/2026-10-12/ISHPP_REMOTE_ROBOT_PROCUREMENT_CANDIDATE_20261012T0328KST_KO.md`
 
 ## engine — 33
 
@@ -1526,15 +1578,39 @@
 - `edge_cases/INDEX_KO.md`
 - `edge_cases/LINEAGE_OBSERVATION_2026-09-15_CI_SHARD_COVERAGE.json`
 
-## tools — 7
+## tools — 10
 
 - `tools/INDEX_KO.md`
 - `tools/build_public_e007_bundle.py`
 - `tools/check_bilingual_archive.py`
 - `tools/check_domain_boundary.py`
 - `tools/create_rrg_review.py`
+- `tools/research_architecture/build_index.py`
+- `tools/research_architecture/inspect_registry.py`
+- `tools/research_architecture/test_build_index.py`
 - `tools/run_intersection.py`
 - `tools/validate_repository_structure.py`
+
+## benchmarks — 8
+
+- `benchmarks/ISHPP_REAL_WORLD_BLIND_SET_v0_1.jsonl`
+- `benchmarks/ISHPP_REAL_WORLD_BLIND_SET_v0_2.jsonl`
+- `benchmarks/ISHPP_REAL_WORLD_CASE_SOURCES_v0_2.json`
+- `benchmarks/ISHPP_REAL_WORLD_SOURCE_MAP_v0_1.json`
+- `benchmarks/ROLE_SWAP_REGRESSION_SET_v0_1.jsonl`
+- `benchmarks/candidates/ISHPP_CN_DISCLOSURE_20261011T2337KST_BLIND_CANDIDATE.json`
+- `benchmarks/test_ishpp_blind_boundary.py`
+- `benchmarks/validate_ishpp_blind.py`
+
+## .github — 7
+
+- `.github/pull_request_template.md`
+- `.github/pull_request_template_EN.md`
+- `.github/pull_request_template_KO.md`
+- `.github/workflows/domain-boundary-ci.yml`
+- `.github/workflows/ishpp-blind-boundary.yml`
+- `.github/workflows/research-ci.yml`
+- `.github/workflows/research-registry-check.yml`
 
 ## references — 6
 
@@ -1545,20 +1621,39 @@
 - `references/PRIOR_ART_C001_C005_INDEPENDENCE_OPTION_VALUE_2026-10-06_KO.md`
 - `references/PRIOR_ART_SOURCE_ATTRIBUTION_REGISTRY_v0_1_KO.md`
 
-## .github — 5
+## evaluation — 5
 
-- `.github/pull_request_template.md`
-- `.github/pull_request_template_EN.md`
-- `.github/pull_request_template_KO.md`
-- `.github/workflows/domain-boundary-ci.yml`
-- `.github/workflows/research-ci.yml`
+- `evaluation/ISHPP_CROSS_CASE_CAUSAL_TEST_20261011.json`
+- `evaluation/ISHPP_EVALUATOR_SCORECARD_v0_1_KO.md`
+- `evaluation/ISHPP_PHYSICAL_AI_DATA_INFRASTRUCTURE_ASSESSMENT_LOCK_20261012T0129KST.json`
+- `evaluation/ISHPP_RW001_RW003_RW006_PAIRED_PILOT_20261011.json`
+- `evaluation/ISHPP_RW010_BLIND_ASSESSMENT_LOCK_20261012T0129KST.json`
+
+## prior_art — 3
+
+- `prior_art/2026-10-10/HARM_EXPLOITATION_ATTACK_MAGNITUDE_PRIOR_ART_KO.md`
+- `prior_art/2026-10-10/OBSCURED_HARM_VOLUNTARINESS_PRIOR_ART_KO.md`
+- `prior_art/2026-10-10/UNINTENTIONAL_HARM_ATTACK_PRIOR_ART_KO.md`
+
+## protocols — 3
+
+- `protocols/INTERSECTION_SYMMETRIC_HARM_POWER_PROTOCOL_v0_1_KO.md`
+- `protocols/INTERSECTION_SYMMETRIC_HARM_POWER_PROTOCOL_v0_2_KO.md`
+- `protocols/INTERSECTION_SYMMETRIC_HARM_POWER_SCHEMA_v0_1.json`
 
 ## adapters — 2
 
 - `adapters/INDEX_KO.md`
 - `adapters/openai_compatible_node.py`
 
-## evidence — 2
+## learning — 1
 
-- `evidence/2026-10-10/AI_PHYSICAL_DELTA_20261010T1013KST.json`
-- `evidence/2026-10-10/AI_PHYSICAL_DELTA_20261010T1013KST_MIN.json`
+- `learning/ISHPP_HUMAN_AI_CURRICULUM_v0_1_KO.md`
+
+## reports — 1
+
+- `reports/2026-10-10/AI_FINAL_CONVERGENCE_RISK_TOP10_KO.md`
+
+## research_ops — 1
+
+- `research_ops/2026-10-11/PRIVATE_PUBLIC_EVIDENCE_USE_PLAN_KO.md`

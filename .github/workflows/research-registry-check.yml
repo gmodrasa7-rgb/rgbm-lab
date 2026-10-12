@@ -17,3 +17,11 @@ jobs:
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Registry drift audit
         run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
+      - name: Repository structure validation
+        run: python tools/validate_repository_structure.py --json
+      - name: Install validator-test dependency
+        run: python -m pip install --disable-pip-version-check -q pytest
+      - name: Validate historical-theory and OCP regressions
+        run: >-
+          python -m pytest -q tests/test_repository_structure.py
+          -k "current_repository_navigation_structure_is_internally_consistent or theory_legacy_path_list_is_checked_without_false_missing or validator_detects_stale_ocp_pointer or validator_detects_missing_current_theory_entrypoint"
