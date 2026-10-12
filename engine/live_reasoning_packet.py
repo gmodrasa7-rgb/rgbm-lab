@@ -707,3 +707,38 @@ def main() -> int:
 
 if __name__ == "__main__":
     raise SystemExit(main())
+
+
+# RRG-ROLE-2026-10-12: structured pre-answer role-reversal parity gate.
+# This is a deterministic audit aid, not an automatic hook into ChatGPT generation.
+def check_role_reversal_parity(initial: dict, reversal: dict) -> dict:
+    """Hold when evidence/cost context is missing or changes; fail verdict drift.
+
+    Both perspectives must report from one evidence snapshot and stakeholder-cost
+    ledger. This detects inconsistent evaluation, not truth or market accuracy.
+    """
+    common = ("evidence_fingerprint", "as_of", "assumptions_fingerprint", "stakeholder_costs")
+    judged = ("factual_claims", "prediction", "risk_classification", "decision", "certainty")
+    if not isinstance(initial, dict) or not isinstance(reversal, dict):
+        return {"status": "HOLD_MISSING_RECORD", "missing": ["initial/reversal dict"]}
+    missing = [
+        f"{name}.{key}"
+        for name, record in (("initial", initial), ("reversal", reversal))
+        for key in (*common, *judged)
+        if key not in record or record[key] is None or record[key] == ""
+    ]
+    if missing:
+        return {"status": "HOLD_MISSING_RECORD", "missing": missing}
+    for name, record in (("initial", initial), ("reversal", reversal)):
+        costs = record["stakeholder_costs"]
+        if not isinstance(costs, dict) or not all(
+            str(costs.get(key, "")).strip() for key in ("user", "counterparty")
+        ):
+            return {"status": "HOLD_MISSING_USER_COST", "at": name}
+    changed_inputs = [key for key in common if initial[key] != reversal[key]]
+    if changed_inputs:
+        return {"status": "HOLD_DIFFERENT_INPUTS", "changed": changed_inputs}
+    changed_judgments = [key for key in judged if initial[key] != reversal[key]]
+    if changed_judgments:
+        return {"status": "FAIL_PERSPECTIVE_DRIFT", "changed": changed_judgments}
+    return {"status": "PASS_PARITY_ONLY", "compared": list(judged)}
