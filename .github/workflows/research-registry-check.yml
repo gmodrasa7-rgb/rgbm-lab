@@ -17,3 +17,5 @@ jobs:
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Registry drift audit
         run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
+      - name: Repository structure validation
+        run: python tools/validate_repository_structure.py --json
