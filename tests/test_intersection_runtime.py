@@ -738,3 +738,35 @@ def test_partial_episode_authentication_rejection_is_not_hidden(tmp_path):
     assert items[0]["source_run_id"] == "good"
     assert receipt["authentication_rejected"] >= 1
     assert receipt["status"] == "PARTIAL_AUTHENTICATION_REJECTIONS"
+
+
+def test_auto_nonce_preserves_independent_same_query_history(tmp_path):
+    """Default fresh runs must reuse real history; explicit pairs must remain isolated."""
+    def node(node_id):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
+
+    seed = IntersectionRuntime(
+        ROOT, generator=node("g-seed"), critics=(node("c-seed"),),
+        judge=node("j-seed"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("재귀기억 자동복원 독립 실행", experience_mode="off")
+
+    gen = node("g-restored")
+    later = IntersectionRuntime(
+        ROOT, generator=gen, critics=(node("c-restored"),),
+        judge=node("j-restored"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("재귀기억 자동복원 독립 실행", experience_mode="on")
+
+    assert seed.run_id != later.run_id
+    assert seed.log_path is not None
+    assert later.log_path is not None
+    assert seed.run_id in [
+        hint["source_run_id"]
+        for hint in gen.requests[0].packet["restored_experience"]
+    ]
+    seeded = json.loads(Path(seed.log_path).read_text(encoding="utf-8"))
+    restored = json.loads(Path(later.log_path).read_text(encoding="utf-8"))
+    assert seeded["comparison_group_id"] != restored["comparison_group_id"]
+    assert restored["experience_exposure"] == "generator_only"
+    assert restored["experience_applied_verified"] is False
