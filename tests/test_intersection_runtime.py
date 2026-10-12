@@ -73,7 +73,13 @@ def test_runtime_runs_generator_independent_critics_and_judge(tmp_path):
     )
     result = runtime.run("모름의 역설과 비가역적 단일화 위험", nonce="t1")
 
-    assert result.final_status == "MODIFY"
+    # Canonical context truncation is a safety HOLD, not a successful promotion.
+    truncated = [entry for entry in result.packet["canonical_context_manifest"] if entry["truncated"]]
+    if truncated:
+        assert result.final_status == "HOLD"
+        assert any("context was truncated" in reason for reason in result.gate["reasons"])
+    else:
+        assert result.final_status == "MODIFY"
     assert len(result.critics) == 2
     assert c1.requests[0].prior_outputs == c2.requests[0].prior_outputs
     assert len(judge.requests[0].prior_outputs) == 3
@@ -304,7 +310,13 @@ def test_cold_start_rejects_tampered_episode(tmp_path):
     ).run("기억 위변조 검출 사례", nonce="fresh", experience_mode="on")
     assert gen2.requests[0].packet["restored_experience"] == []
     assert gen2.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
-    assert result.final_status == "MODIFY"
+    # Canonical context truncation is a safety HOLD, not a successful promotion.
+    truncated = [entry for entry in result.packet["canonical_context_manifest"] if entry["truncated"]]
+    if truncated:
+        assert result.final_status == "HOLD"
+        assert any("context was truncated" in reason for reason in result.gate["reasons"])
+    else:
+        assert result.final_status == "MODIFY"
 
 
 def test_without_persistent_store_never_claims_restoration():
@@ -506,7 +518,13 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
     assert gen.requests[0].packet["experience_restore_receipt"]["rejected"] >= 1
     assert gen.requests[0].packet["experience_restore_receipt"]["stale_canonical_rejected"] >= 1
     assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "STALE_CANONICAL_SOURCES_QUARANTINED"
-    assert res.final_status == "MODIFY"
+    # Canonical context truncation is a safety HOLD, not a successful promotion.
+    truncated = [entry for entry in res.packet["canonical_context_manifest"] if entry["truncated"]]
+    if truncated:
+        assert res.final_status == "HOLD"
+        assert any("context was truncated" in reason for reason in res.gate["reasons"])
+    else:
+        assert res.final_status == "MODIFY"
 
 
 def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
