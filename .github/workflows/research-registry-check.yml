@@ -24,7 +24,7 @@ jobs:
       - name: Repository structure validation
         run: python tools/validate_repository_structure.py --json
       - name: Install validator-test dependency
-        run: python -m pip install --disable-pip-version-check -q pytest
+        run: python -m pip install --disable-pip-version-check -q pytest cryptography
       - name: Validate historical-theory and OCP regressions
         run: >-
           python -m pytest -q tests/test_repository_structure.py

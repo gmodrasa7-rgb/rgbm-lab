@@ -552,3 +552,198 @@ class MetaRecursiveOptimizer:
 
 def default_policy(operator_names: Iterable[str]) -> SearchPolicy:
     return SearchPolicy(operator_weights={name: 1.0 for name in operator_names})
+
+
+# The only activation path provided by this module. The optimizer's candidate
+# selection is NOT a release. An independently provisioned, pinned trust root is
+# required to activate a policy. Repository-owner/root compromise remains
+# outside this module's threat boundary.
+def _policy_digest(policy: SearchPolicy) -> str:
+    from dataclasses import asdict
+    payload = json.dumps(asdict(policy), sort_keys=True, separators=(",", ":"), ensure_ascii=False)
+    return sha256(payload.encode("utf-8")).hexdigest()
+
+
+def attested_policy_payload(
+    candidate: MetaCandidate,
+    evidence: ObjectivePromotionEvidence,
+    *,
+    previous_policy_id: str,
+    generation: int,
+    nonce: str,
+    expires_at_utc: int,
+    audience: str,
+) -> dict:
+    """Canonical payload a genuinely external reviewer must sign."""
+    from dataclasses import asdict
+    if not isinstance(generation, int) or isinstance(generation, bool) or generation < 1:
+        raise ValueError("generation must be a positive integer")
+    if not isinstance(expires_at_utc, int) or isinstance(expires_at_utc, bool):
+        raise ValueError("expiry must be an integer UTC timestamp")
+    if not isinstance(nonce, str) or len(nonce) < 24 or len(nonce) > 128:
+        raise ValueError("nonce must be at least 24 bytes of identity")
+    if not isinstance(audience, str) or not audience.strip():
+        raise ValueError("audience must identify the protected deployment")
+    evidence_hash = sha256(
+        json.dumps(asdict(evidence), sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+    ).hexdigest()
+    return {
+        "schema": "ivs0r-activation-v1",
+        "audience": audience,
+        "generation": generation,
+        "previous_policy_id": previous_policy_id,
+        "candidate_policy_id": candidate.policy.policy_id,
+        "candidate_policy_sha256": _policy_digest(candidate.policy),
+        "objective_evidence_sha256": evidence_hash,
+        "rollback_commit_sha": evidence.rollback_commit_sha,
+        "nonce": nonce,
+        "expires_at_utc": expires_at_utc,
+    }
+
+
+def activate_attested_policy(
+    candidate: MetaCandidate,
+    evidence: ObjectivePromotionEvidence,
+    benchmark_registry: BenchmarkRegistry,
+    *,
+    release: Mapping[str, object],
+    state_path: "Path",
+    trust_path: "Path",
+    pinned_trust_sha256: str,
+    audience: str,
+    now_utc: int | None = None,
+) -> dict:
+    """Fail-closed, atomic policy state mutation requiring distinct signed approval.
+
+    Does not protect a computer/GitHub admin that can replace this code, trust
+    pin, state or deployment endpoint. Bind the pinned trust hash outside that
+    administrator's control; protect the execution path separately.
+    """
+    import base64
+    from dataclasses import asdict
+    import os
+    from pathlib import Path
+    import tempfile
+    import time
+    from cryptography.exceptions import InvalidSignature
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+    decision = assess_objective_promotion(candidate, evidence, benchmark_registry)
+    if decision.status != "EXTERNAL_REVIEW_REQUIRED" or decision.automatic_promotion_allowed:
+        raise PermissionError("objective-review-not-eligible: " + ",".join(decision.reason_codes))
+    if not isinstance(pinned_trust_sha256, str) or len(pinned_trust_sha256) != 64:
+        raise PermissionError("external-trust-root-pin-required")
+    raw_trust = Path(trust_path).read_bytes()
+    if sha256(raw_trust).hexdigest() != pinned_trust_sha256:
+        raise PermissionError("trust-root-pin-mismatch")
+    try:
+        trust = json.loads(raw_trust)
+        if trust["schema"] != "ivs0r-trust-v1" or trust["audience"] != audience:
+            raise ValueError("trust schema/audience")
+        threshold = trust["threshold"]
+        signers = trust["signers"]
+        if type(threshold) is not int or threshold < 2 or threshold > len(signers):
+            raise ValueError("threshold")
+        ids = [x["id"] for x in signers]
+        domains = [x["domain"] for x in signers]
+        if len(ids) != len(set(ids)) or len(set(domains)) < threshold:
+            raise ValueError("duplicate signer id or insufficient domains")
+        trusted = {x["id"]: x for x in signers}
+        if any(not x["id"] or not x["domain"] or "private_key" in x for x in signers):
+            raise ValueError("invalid signer")
+    except (KeyError, ValueError, TypeError, AttributeError) as exc:
+        raise PermissionError("invalid-external-trust-root") from exc
+    if not isinstance(release, Mapping) or set(release) != {"payload", "approvals"}:
+        raise PermissionError("release-envelope-invalid")
+    payload = release["payload"]
+    signatures = release["approvals"]
+    if not isinstance(payload, dict) or not isinstance(signatures, list):
+        raise PermissionError("release-format-invalid")
+    if not isinstance(now_utc, int) or isinstance(now_utc, bool):
+        now_utc = int(time.time())
+    if type(payload.get("expires_at_utc")) is not int or not now_utc < payload["expires_at_utc"] <= now_utc + 86400:
+        raise PermissionError("expired-or-unbounded-authorization")
+
+    target = Path(state_path)
+    if not target.is_file():
+        raise PermissionError("no-protected-policy-state")
+    lock = target.with_name(target.name + ".lock")
+    try:
+        fd = os.open(lock, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError as exc:
+        raise PermissionError("policy-state-locked") from exc
+    temp_name = None
+    try:
+        os.close(fd)
+        try:
+            state = json.loads(target.read_text(encoding="utf-8"))
+            if (state["schema"] != "ivs0r-policy-state-v1"
+                or type(state["generation"]) is not int
+                or state["generation"] < 0
+                or not isinstance(state["current_policy_id"], str)
+                or not isinstance(state["applied_nonces"], list)):
+                raise ValueError("invalid state")
+        except (KeyError, TypeError, ValueError) as exc:
+            raise PermissionError("policy-state-invalid") from exc
+        expected = attested_policy_payload(
+            candidate, evidence, previous_policy_id=state["current_policy_id"],
+            generation=state["generation"] + 1,
+            nonce=str(payload.get("nonce", "")), expires_at_utc=payload["expires_at_utc"],
+            audience=audience,
+        )
+        if payload != expected or state["current_policy_id"] != evidence.baseline_policy_id:
+            raise PermissionError("authorization-scope-or-baseline-mismatch")
+        if payload["nonce"] in state["applied_nonces"]:
+            raise PermissionError("authorization-replay")
+        if len(state["applied_nonces"]) > 100_000:
+            raise PermissionError("replay-ledger-capacity-exceeded")
+        message = json.dumps(payload, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode("utf-8")
+        valid_ids = set()
+        valid_domains = set()
+        try:
+            for item in signatures:
+                signer_id = item["signer_id"]
+                if signer_id in valid_ids:
+                    raise PermissionError("duplicate-signer")
+                if signer_id not in trusted:
+                    raise PermissionError("unknown-signer")
+                pub = base64.b64decode(trusted[signer_id]["public_key_b64"], validate=True)
+                sig = base64.b64decode(item["signature_b64"], validate=True)
+                Ed25519PublicKey.from_public_bytes(pub).verify(sig, message)
+                valid_ids.add(signer_id)
+                valid_domains.add(trusted[signer_id]["domain"])
+        except (KeyError, TypeError, ValueError, InvalidSignature) as exc:
+            raise PermissionError("invalid-signed-authorization") from exc
+        if len(valid_ids) < threshold or len(valid_domains) < threshold:
+            raise PermissionError("independent-signer-quorum-not-met")
+        prior = sha256(target.read_bytes()).hexdigest()
+        committed = {
+            **state, "generation": state["generation"] + 1,
+            "current_policy_id": candidate.policy.policy_id,
+            "current_policy": asdict(candidate.policy),
+            "applied_nonces": state["applied_nonces"] + [payload["nonce"]],
+            "previous_state_sha256": prior,
+            "latest_approval_sha256": sha256(message).hexdigest(),
+            "approved_signer_ids": sorted(valid_ids),
+        }
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=target.parent,
+                                          prefix=".ivs0r-policy-", delete=False) as out:
+            temp_name = out.name
+            json.dump(committed, out, sort_keys=True, ensure_ascii=False, indent=2)
+            out.write("\n")
+            out.flush()
+            os.fsync(out.fileno())
+        os.replace(temp_name, target)
+        temp_name = None
+        # The replaced policy pointer is the only state mutation this API makes.
+        return {"status": "SIGNED_ACTIVATION_COMMITTED",
+                "policy_id": committed["current_policy_id"],
+                "generation": committed["generation"],
+                "previous_state_sha256": prior,
+                "signer_ids": sorted(valid_ids),
+                "state_sha256": sha256(target.read_bytes()).hexdigest()}
+    finally:
+        if temp_name is not None:
+            Path(temp_name).unlink(missing_ok=True)
+        lock.unlink(missing_ok=True)
+

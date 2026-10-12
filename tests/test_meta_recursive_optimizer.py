@@ -1,4 +1,5 @@
 from pathlib import Path
+import json
 import sys
 
 import pytest
@@ -369,3 +370,157 @@ def test_continuity_entrypoints_preserve_objective_promotion_gate():
         assert "assess_objective_promotion" in text
         assert "USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md" in text
     assert "FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md" in bootstrap
+
+
+def _signed_release_fixture(tmp_path):
+    import base64
+    import hashlib
+    from dataclasses import replace
+    from cryptography.hazmat.primitives import serialization
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from engine.meta_recursive_optimizer import attested_policy_payload
+
+    candidate, evidence, cases = objective_fixture()
+    evidence = replace(evidence, baseline_policy_id="baseline-A")
+    state = tmp_path / "active-policy.json"
+    state.write_text(json.dumps({
+        "schema": "ivs0r-policy-state-v1", "generation": 0,
+        "current_policy_id": "baseline-A", "applied_nonces": [],
+    }), encoding="utf-8")
+    keys = [Ed25519PrivateKey.generate() for _ in range(3)]
+    trust = {"schema": "ivs0r-trust-v1", "audience": "deployment:testing",
+             "threshold": 2, "signers": [
+                 {"id": f"reviewer-{i}", "domain": f"separate-domain-{i}",
+                  "public_key_b64": base64.b64encode(key.public_key().public_bytes(
+                     encoding=serialization.Encoding.Raw,
+                     format=serialization.PublicFormat.Raw,
+                  )).decode()}
+                 for i, key in enumerate(keys)
+             ]}
+    trust_path = tmp_path / "outside-reviewers.json"
+    trust_path.write_text(json.dumps(trust), encoding="utf-8")
+    pinned = hashlib.sha256(trust_path.read_bytes()).hexdigest()
+    payload = attested_policy_payload(
+        candidate, evidence, previous_policy_id="baseline-A", generation=1,
+        nonce="unpredictable-token-0123456789abcdef", expires_at_utc=1500,
+        audience="deployment:testing")
+    def sign(payload_, reviewers=(0, 1)):
+        canonical = json.dumps(payload_, sort_keys=True, separators=(",", ":"), ensure_ascii=False).encode()
+        return {"payload": payload_, "approvals": [
+            {"signer_id": f"reviewer-{i}", "signature_b64": base64.b64encode(
+                keys[i].sign(canonical)).decode()} for i in reviewers
+        ]}
+    return (candidate, evidence, cases, state, trust_path, pinned, payload, sign)
+
+
+def _apply_release(fixture, release=None, **overrides):
+    from engine.meta_recursive_optimizer import activate_attested_policy
+    c, e, registry_, state, trust, pin, payload, sign = fixture
+    kwargs = dict(candidate=c, evidence=e, benchmark_registry=registry_,
+                  release=sign(payload) if release is None else release,
+                  state_path=state, trust_path=trust, pinned_trust_sha256=pin,
+                  audience="deployment:testing", now_utc=1000)
+    kwargs.update(overrides)
+    return activate_attested_policy(**kwargs)
+
+
+def test_attested_activation_changes_policy_only_on_two_independent_valid_signatures(tmp_path):
+    import json
+    f = _signed_release_fixture(tmp_path)
+    result = _apply_release(f)
+    assert result["status"] == "SIGNED_ACTIVATION_COMMITTED"
+    assert result["generation"] == 1
+    new = json.loads(f[3].read_text(encoding="utf-8"))
+    assert new["current_policy_id"] == f[0].policy.policy_id
+    assert new["approved_signer_ids"] == ["reviewer-0", "reviewer-1"]
+    assert new["generation"] == 1
+
+
+@pytest.mark.parametrize("tampering", [
+    "single_signer", "duplicate_signer", "wrong_domain", "forged_signature",
+    "wrong_candidate", "wrong_audience", "wrong_generation", "expired",
+    "trust_root_replaced", "changed_pin",
+])
+def test_attested_activation_fail_closed_without_state_mutation(tmp_path, tampering):
+    import base64
+    import json
+    import hashlib
+    f = _signed_release_fixture(tmp_path)
+    c, e, reg, state, trust, pin, payload, sign = f
+    before = state.read_bytes()
+    kw = {}
+    if tampering == "single_signer":
+        request = sign(payload, reviewers=(0,))
+    elif tampering == "duplicate_signer":
+        request = sign(payload, reviewers=(0, 0))
+    elif tampering == "wrong_domain":
+        config = json.loads(trust.read_text())
+        config["signers"][1]["domain"] = config["signers"][0]["domain"]
+        trust.write_text(json.dumps(config))
+        kw["pinned_trust_sha256"] = hashlib.sha256(trust.read_bytes()).hexdigest()
+        request = sign(payload)
+    elif tampering == "forged_signature":
+        request = sign(payload)
+        request["approvals"][1]["signature_b64"] = base64.b64encode(b"\x00" * 64).decode()
+    elif tampering in ("wrong_candidate", "wrong_audience", "wrong_generation", "expired"):
+        modified = dict(payload)
+        if tampering == "wrong_candidate":
+            modified["candidate_policy_id"] = "attacker-candidate"
+        elif tampering == "wrong_audience":
+            modified["audience"] = "attacker-environment"
+        elif tampering == "wrong_generation":
+            modified["generation"] = 999
+        else:
+            modified["expires_at_utc"] = 999
+        request = sign(modified)
+    elif tampering == "trust_root_replaced":
+        trust.write_text('{"schema":"attacker","threshold":1}')
+        request = sign(payload)
+    else:
+        request = sign(payload)
+        kw["pinned_trust_sha256"] = "f" * 64
+    with pytest.raises(PermissionError):
+        _apply_release(f, release=request, **kw)
+    assert state.read_bytes() == before
+
+
+def test_release_nonce_cannot_be_replayed_or_overwritten(tmp_path):
+    f = _signed_release_fixture(tmp_path)
+    _apply_release(f)
+    before = f[3].read_bytes()
+    with pytest.raises(PermissionError):
+        _apply_release(f)
+    assert f[3].read_bytes() == before
+
+
+def test_objective_failure_blocks_valid_two_signer_receipt(tmp_path):
+    from dataclasses import replace
+    f = _signed_release_fixture(tmp_path)
+    before = f[3].read_bytes()
+    with pytest.raises(PermissionError, match="objective-review-not-eligible"):
+        _apply_release(f, evidence=replace(f[1], user_cost_delta=0.4))
+    assert f[3].read_bytes() == before
+
+
+def test_missing_state_and_active_lock_are_fail_closed(tmp_path):
+    f = _signed_release_fixture(tmp_path)
+    before = f[3].read_bytes()
+    lock = f[3].with_name(f[3].name + ".lock")
+    lock.write_text("held")
+    with pytest.raises(PermissionError, match="policy-state-locked"):
+        _apply_release(f)
+    assert f[3].read_bytes() == before
+    lock.unlink()
+    f[3].unlink()
+    with pytest.raises(PermissionError, match="no-protected-policy-state"):
+        _apply_release(f)
+
+
+def test_operator_controls_trust_root_is_not_independent_evidence(tmp_path):
+    f = _signed_release_fixture(tmp_path)
+    before = f[3].read_bytes()
+    # Trust-store hash is mandatory, supplied by the separate deployer.
+    with pytest.raises(PermissionError, match="external-trust-root-pin-required"):
+        _apply_release(f, pinned_trust_sha256="")
+    assert f[3].read_bytes() == before
+
