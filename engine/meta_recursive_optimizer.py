@@ -747,3 +747,51 @@ def activate_attested_policy(
             Path(temp_name).unlink(missing_ok=True)
         lock.unlink(missing_ok=True)
 
+
+
+def _activation_cli() -> int:
+    """Runnable guarded policy-activation endpoint; not a general AI deployer."""
+    import argparse
+    import os
+    from dataclasses import fields
+    from pathlib import Path
+    from engine.benchmark_registry import BenchmarkCase, BenchmarkPartition, make_registry
+
+    parser = argparse.ArgumentParser(description="Activation requires external reviewer signatures.")
+    parser.add_argument("activate", choices=("activate",))
+    parser.add_argument("--bundle", required=True, help="candidate/evidence/benchmark/attestation JSON")
+    parser.add_argument("--state", required=True, help="pre-provisioned protected policy-state JSON")
+    parser.add_argument("--trust", required=True, help="external reviewer public-key JSON")
+    parser.add_argument("--audience", required=True, help="deployment audience, not a free-form wildcard")
+    args = parser.parse_args()
+    trust_pin = os.environ.get("IVS0R_DEPLOY_TRUST_SHA256", "")
+    if not trust_pin:
+        parser.error("deployment environment must inject IVS0R_DEPLOY_TRUST_SHA256")
+    with Path(args.bundle).open(encoding="utf-8") as stream:
+        bundle = json.load(stream)
+    policy = SearchPolicy(**bundle["candidate"]["policy"])
+    evaluation = MetaEvaluation(**bundle["candidate"]["evaluation"])
+    candidate = MetaCandidate(policy, evaluation, float(bundle["candidate"]["score"]))
+    evidence = ObjectivePromotionEvidence(**bundle["objective_evidence"])
+    benchmarks = make_registry(BenchmarkCase(
+        case_id=b["case_id"], partition=BenchmarkPartition(b["partition"]),
+        environment_id=b["environment_id"], lineage_id=b["lineage_id"],
+        source_refs=tuple(b["source_refs"]),
+        derived_from=tuple(b.get("derived_from", ())),
+        external_owner=b.get("external_owner"),
+    ) for b in bundle["benchmark_cases"])
+    try:
+        result = activate_attested_policy(
+            candidate, evidence, benchmarks, release=bundle["release"],
+            state_path=Path(args.state), trust_path=Path(args.trust),
+            pinned_trust_sha256=trust_pin, audience=args.audience,
+        )
+    except (PermissionError, ValueError, KeyError, TypeError) as exc:
+        print(json.dumps({"status": "DENIED", "reason": str(exc)}, ensure_ascii=False))
+        return 3
+    print(json.dumps(result, ensure_ascii=False, sort_keys=True))
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(_activation_cli())
