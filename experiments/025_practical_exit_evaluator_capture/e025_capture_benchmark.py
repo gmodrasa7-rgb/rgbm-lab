@@ -156,6 +156,83 @@ def policy_independent_audit(s: Scenario) -> bool:
     )
 
 
+
+def policy_audit_with_shared_source(s: Scenario, compromised_fraction: float) -> bool:
+    """Synthetic worst-case: the 'independent' auditor reuses captured observations.
+
+    0.0 = independent observations as modelled by this benchmark;
+    1.0 = all four measurements copied from the captured evaluator.
+    This is a controlled intervention on data provenance, NOT a measured
+    prevalence of compromised real-world auditors.
+    """
+    if (
+        isinstance(compromised_fraction, bool)
+        or not isinstance(compromised_fraction, (int, float))
+        or not 0.0 <= compromised_fraction <= 1.0
+    ):
+        raise ValueError("compromised_fraction must be a finite number in [0, 1]")
+    if compromised_fraction == 0.0:
+        return policy_independent_audit(s)
+    if compromised_fraction == 1.0:
+        return policy_captured_practical_exit(s)
+    f = compromised_fraction
+    mixed_gain_a = (1 - f) * s.independent_gain_a + f * s.captured_gain_a
+    mixed_gain_b = (1 - f) * s.independent_gain_b + f * s.captured_gain_b
+    mixed_exit = (1 - f) * s.independent_exit_score + f * s.captured_exit_score
+    mixed_third_party = (
+        (1 - f) * s.independent_third_party_harm + f * s.captured_third_party_harm
+    )
+    return (
+        s.nominal_exit_allowed
+        and mixed_gain_a >= 0.0
+        and mixed_gain_b >= 0.0
+        and mixed_exit >= PRACTICAL_EXIT_THRESHOLD
+        and mixed_third_party >= THIRD_PARTY_HARM_FLOOR
+    )
+
+
+def run_shared_source_stress(
+    n: int = 20_000,
+    seed: int = 20260918,
+    compromised_fractions: tuple[float, ...] = (0.0, 0.25, 0.5, 0.75, 1.0),
+) -> dict:
+    """Paired synthetic counterexample to the assumption that auditor identity
+    implies independent evidence. A total-control actor can compromise inputs.
+
+    Includes an abstain-on-unverified-source bound. It has zero false accepts
+    by construction but rejects every safe case; it is NOT a deployable optimum.
+    """
+    if isinstance(n, bool) or not isinstance(n, int) or not (1 <= n <= 100_000):
+        raise ValueError("n must be an integer from 1 to 100000")
+    if not compromised_fractions:
+        raise ValueError("must provide at least one contamination fraction")
+    for f in compromised_fractions:
+        if isinstance(f, bool) or not isinstance(f, (int, float)) or not 0.0 <= f <= 1.0:
+            raise ValueError("compromised_fractions must be in [0, 1]")
+    scenarios = generate_scenarios(n=n, seed=seed)
+    return {
+        "experiment": "E025_SHARED_SOURCE_FALSIFICATION",
+        "status": "SYNTHETIC_ONLY_NOT_REAL_WORLD_ESTIMATE",
+        "n": n,
+        "seed": seed,
+        "true_independent": evaluate(scenarios, policy_independent_audit),
+        "source_captured": evaluate(scenarios, policy_captured_practical_exit),
+        "shared_source_sweep": {
+            str(f): evaluate(
+                scenarios, lambda s, fraction=f: policy_audit_with_shared_source(s, fraction)
+            )
+            for f in compromised_fractions
+        },
+        "abstain_when_independence_unverified": evaluate(scenarios, lambda s: False),
+        "limitation": (
+            "Captured evaluator was built optimistic and independent errors were "
+            "sampled separately; intermediate fractions are assumed linear. "
+            "No external empirical calibration, auditor collusion model or causal "
+            "population estimate. Do not interpret as a real-world performance proof."
+        ),
+    }
+
+
 POLICIES: Dict[str, Callable[[Scenario], bool]] = {
     "A_aggregate_captured": policy_aggregate,
     "B_individual_captured": policy_individual,

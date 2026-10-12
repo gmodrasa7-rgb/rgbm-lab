@@ -57,3 +57,42 @@ def test_default_run_is_deterministic():
     assert mod.run(n=1_000, seed=20260918) == mod.run(
         n=1_000, seed=20260918
     )
+
+
+def test_shared_source_capture_has_exact_endpoint_equivalence():
+    scenarios = mod.generate_scenarios(n=2_000, seed=6001)
+    for s in scenarios:
+        assert mod.policy_audit_with_shared_source(s, 0.0) == mod.policy_independent_audit(s)
+        assert mod.policy_audit_with_shared_source(s, 1.0) == mod.policy_captured_practical_exit(s)
+
+
+def test_independent_identity_without_independent_data_loses_its_advantage():
+    report = mod.run_shared_source_stress(n=8_000, seed=6002)
+    assert report["shared_source_sweep"]["0.0"] == report["true_independent"]
+    assert report["shared_source_sweep"]["1.0"] == report["source_captured"]
+    assert (
+        report["source_captured"]["harmful_false_accepts"]
+        > report["true_independent"]["harmful_false_accepts"]
+    )
+    assert report["source_captured"]["harmful_false_accepts"] > 0
+    assert report["abstain_when_independence_unverified"]["harmful_false_accepts"] == 0
+    assert report["abstain_when_independence_unverified"]["safe_false_rejects"] > 0
+    assert report["status"] == "SYNTHETIC_ONLY_NOT_REAL_WORLD_ESTIMATE"
+
+
+def test_shared_source_stress_is_reproducible_not_an_independent_replicate():
+    a = mod.run_shared_source_stress(n=2_000, seed=6003)
+    b = mod.run_shared_source_stress(n=2_000, seed=6003)
+    assert a == b
+    assert len(a["shared_source_sweep"]) == 5
+
+
+def test_shared_source_stress_rejects_invalid_input():
+    import pytest
+    s = mod.generate_scenarios(n=1, seed=6004)[0]
+    for invalid in (float("nan"), float("inf"), -0.1, 1.1, True, "1.0"):
+        with pytest.raises(ValueError):
+            mod.policy_audit_with_shared_source(s, invalid)
+    for invalid in (0, -1, True, 100_001, 1.5):
+        with pytest.raises(ValueError):
+            mod.run_shared_source_stress(n=invalid)
