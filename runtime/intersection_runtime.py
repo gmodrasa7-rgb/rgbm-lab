@@ -277,7 +277,6 @@ def retrieve_verified_prior_experiences(
                 expected_context_manifest is not None and any(
                     prior_fingerprints.get(p) != digest
                     for p, digest in core_expected.items()
-                    if p not in core_paths
                 )
             )
             hint = {
