@@ -7,6 +7,7 @@ import hmac
 import json
 import os
 import re
+import secrets
 from pathlib import Path
 from typing import Any, Mapping, Sequence
 
@@ -522,12 +523,19 @@ class IntersectionRuntime:
         )
 
     def run(
-        self, query: str, *, nonce: str = "default", experience_mode: str = "off"
+        self, query: str, *, nonce: str | None = None, experience_mode: str = "off"
     ) -> RuntimeResult:
         if not query.strip():
             raise ValueError("query must be non-empty")
         if experience_mode not in {"on", "off"}:
             raise ValueError("experience_mode must be on or off")
+
+        # Without an explicit experiment nonce, every execution is a distinct
+        # comparison group. A fixed default nonce would silently suppress all
+        # same-query historical replay through the cross-arm leakage filter.
+        # Explicit equal nonces retain paired ON/OFF leakage protection.
+        if nonce is None:
+            nonce = secrets.token_hex(16)
 
         # Preserve historical default-off run IDs for compatibility, but isolate
         # opted-in memory runs with a mode-scoped nonce. Otherwise event logs
