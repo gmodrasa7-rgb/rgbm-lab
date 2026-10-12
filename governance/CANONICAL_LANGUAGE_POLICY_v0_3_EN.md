@@ -1,10 +1,10 @@
 # Canonical Publication Language and Source-Fidelity Policy v0.3 — English Original 1
 
-Date: 2026-10-13. Status: PROPOSED USER-DIRECTED SUPERSESSION / ACTIVE AFTER MERGE.
+Date: 2026-10-13. Status: ACTIVE ON MAIN / user-directed publication policy; previous v0.2 preserved as historical.
 Paired full edition: [Korean Original 2](CANONICAL_LANGUAGE_POLICY_v0_3_KO.md).
 
 ## 1. Current instruction and chronological precedence
-The founder's latest explicit rule is: **all newly published human-readable research originals use English Original 1, followed by a complete Korean Original 2**. This supersedes the September 30 Korean-only publication policy **upon adoption**, and the older September 20 Korean Original 1/English Original 2 paired format. Do not rewrite old artifacts as though the newer policy had applied historically. Preserve both previous policies and their commit lineage.
+The founder's latest explicit rule is: **all newly published human-readable research originals use English Original 1, followed by a complete Korean Original 2**. This supersedes the September 30 Korean-only publication policy **from its adoption on main**, and the older September 20 Korean Original 1/English Original 2 paired format. Do not rewrite old artifacts as though the newer policy had applied historically. Preserve both previous policies and their commit lineage.
 
 The term **Original 1/Original 2 specifies edition order and independently readable full editions**, not who originated the idea or the natural language in which the founder first spoke. Human contribution provenance is never transferred to an English translator or an AI assistant because English appears first.
 
