@@ -562,13 +562,20 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                             "INVALID_THEORY_METADATA", f"{family}.{lang} must be a nonempty string",
                         ))
                     continue
-                if not isinstance(rel, str) or not (root / rel).is_file():
-                    issues.append(
-                        StructureIssue(
-                            "MISSING_CURRENT_THEORY",
-                            f"{family}.{lang} points to missing current theory: {rel}",
-                        )
-                    )
+                # Current pointers are scalar paths; legacy/archive may be arrays.
+                # Validate every referenced path instead of misreading the list as a path.
+                rels = rel if isinstance(rel, list) else [rel]
+                if not rels:
+                    issues.append(StructureIssue(
+                        "INVALID_THEORY_REFERENCE",
+                        f"{family}.{lang} has an empty path list",
+                    ))
+                for item in rels:
+                    if not isinstance(item, str) or not (root / item).is_file():
+                        issues.append(StructureIssue(
+                            "MISSING_CURRENT_THEORY" if isinstance(rel, str) else "BROKEN_THEORY_REFERENCE",
+                            f"{family}.{lang} points to missing path: {item!r}",
+                        ))
         for rel in registry.get("archived_bodies", []):
             if not isinstance(rel, str) or not (root / rel).is_file():
                 issues.append(
@@ -636,11 +643,15 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
                     "canonical repository map still points to OCP v0.13",
                 )
             )
-        if "OCP_v0_14_KO.md" not in text:
+        # Keep the minimum accepted generation while allowing newer canonical versions.
+        # OCP is maintained in a separate repository and currently points to v0.15.
+        korean = {int(v) for v in re.findall(r"OCP_v0_(\\d+)_KO\\.md", text)}
+        english = {int(v) for v in re.findall(r"OCP_v0_(\\d+)_EN\\.md", text)}
+        if not (korean and english and max(korean) == max(english) and max(korean) >= 14):
             issues.append(
                 StructureIssue(
-                    "MISSING_OCP_V014_POINTER",
-                    "canonical repository map does not identify OCP v0.14",
+                    "INVALID_OCP_CANONICAL_POINTER",
+                    "canonical repository map must point to paired KO/EN OCP v0.14+",
                 )
             )
 
