@@ -4,13 +4,13 @@
 
 'use strict';
 
-function integerMoney(n){if(!Number.isSafeInteger(n)||n<0||n>10000000000)throw Error("Invalid nonnegative cents or demo overflow");return n;}
+function integerMoney(n){if(!Number.isSafeInteger(n)||n<0||n>1000000000)throw Error("Invalid nonnegative cents or demo overflow");return n;}
 
 function exactShares(total,weights){
   integerMoney(total);
   if(!Array.isArray(weights)||!weights.length)throw Error("Weights missing");
   const seen=new Set();let denom=0;
-  for(const w of weights){if(!w.id||seen.has(w.id)||!Number.isSafeInteger(w.weight)||w.weight<0||w.weight>1000000)throw Error("Invalid or duplicate weight");seen.add(w.id);denom+=w.weight;}
+  for(const w of weights){if(!w.id||seen.has(w.id)||!Number.isSafeInteger(w.weight)||w.weight<0||w.weight>1000000)throw Error("Invalid or duplicate weight");seen.add(w.id);denom+=w.weight;if(!Number.isSafeInteger(denom)||!Number.isSafeInteger(total*w.weight))throw Error("Demo arithmetic limit");}
   if(denom<=0)throw Error("Zero sum of weights");
   const raw=weights.map(w=>({id:w.id,amount:Math.floor(total*w.weight/denom),rem:(total*w.weight)%denom}));
   const floorSum=raw.reduce((s,x)=>s+x.amount,0);const remainder=total-floorSum;
