@@ -3,6 +3,8 @@
 
 상태: **ACTIVE NAVIGATION INDEX**
 
+> **공개 연구 운영 로드맵 v0.1 (2026-10-13):** [영어 원본1·한국어 원본2 — 6단계 문헌포화·검수·기여기록·신연구 순환](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_1_EN_KO.md). 본 파일은 공개 정본에 대한 교차저장소 탐색 포인터이며 두 번째 로드맵 정본이 아니다. 선행연구 포화는 범위 한정 임시판정, 다중 AI 동의는 독립검증이 아니고 개인 후원금 사용처는 1인 인건비·LLM 사용료로 한정한다.
+
 > **2026-10-13 현행 공개언어 주의:** 이 파일명의 과거 "한글 원본1" 표기는 생성 당시 이력이며, 신규 연구 발표 전문은 [v0.3 정책](../governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)에 따라 **영어 원본1·한국어 원본2** 순서를 적용한다. 내부 과학적 판단·원안의 출처는 한국어 대화 원본으로 확인한다. 비공개 [통합연구 Issue #100](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/100) 및 [ICM 제도 설계 Issue #102](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/102)는 HOLD/검증 전이며 공개 자료로 자동 전파하지 않는다.
 
 `research/`는 theory를 실제 연구 프로그램·스트레스 테스트·확장 연구로 연결하는 계층이다.
