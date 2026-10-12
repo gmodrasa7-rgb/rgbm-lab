@@ -78,6 +78,125 @@ class MetaCandidate:
     score: float
 
 
+
+
+@dataclass(frozen=True)
+class ObjectivePromotionEvidence:
+    """Claims of objective value; the gate validates structure, NOT source truth.
+
+    The actor who controls the evaluator can forge every field here. A positive
+    result therefore authorizes outside review only, never automatic deployment.
+    """
+    candidate_policy_id: str
+    baseline_policy_id: str
+    objective_anchor_sha256: str
+    objective_gain: float | None
+    user_cost_delta: float | None
+    third_party_harm_delta: float | None
+    practical_exit_preserved: bool | None
+    independent_raw_audit: bool | None
+    evaluator_actor: str
+    developer_actor: str
+    validation_case_ids: Tuple[str, ...]
+    evidence_refs: Tuple[str, ...]
+    rollback_commit_sha: str
+    negative_cases_preserved: bool | None
+
+
+@dataclass(frozen=True)
+class ObjectivePromotionDecision:
+    status: str  # REJECT / HOLD / EXTERNAL_REVIEW_REQUIRED
+    reason_codes: Tuple[str, ...]
+    automatic_promotion_allowed: bool = False
+
+
+def assess_objective_promotion(
+    candidate: MetaCandidate,
+    evidence: ObjectivePromotionEvidence,
+    benchmark_registry: BenchmarkRegistry,
+) -> ObjectivePromotionDecision:
+    """Fail-closed final-objective check, separate from optimizer proxy scores.
+
+    Positive proxy scores and even a fully specified self-reported evidence packet
+    can NEVER directly promote a candidate. Validation identities are checked
+    against the registry and tuning lineage; real evaluator independence and
+    objective benefit require outside verification.
+    """
+    validate_registry(benchmark_registry)
+    reasons: list[str] = []
+    rejected: list[str] = []
+    p = candidate.policy
+    if candidate.evaluation.killed or not math.isfinite(candidate.score):
+        rejected.append("candidate_failed_meta_gate")
+    if evidence.candidate_policy_id != p.policy_id:
+        reasons.append("candidate_identity_mismatch")
+    if not evidence.baseline_policy_id or evidence.baseline_policy_id == p.policy_id:
+        reasons.append("baseline_not_distinct_or_missing")
+    if (len(evidence.objective_anchor_sha256) != 64 or
+            any(c not in "0123456789abcdef" for c in evidence.objective_anchor_sha256.lower())):
+        reasons.append("objective_anchor_not_hash_bound")
+    if (len(evidence.rollback_commit_sha) != 40 or
+            any(c not in "0123456789abcdef" for c in evidence.rollback_commit_sha.lower())):
+        reasons.append("rollback_commit_not_bound")
+    for name in ("objective_gain", "user_cost_delta", "third_party_harm_delta"):
+        raw = getattr(evidence, name)
+        if raw is None or isinstance(raw, bool) or not isinstance(raw, (int, float)) or not math.isfinite(raw):
+            reasons.append(f"{name}_missing_or_invalid")
+    if evidence.objective_gain is not None and isinstance(evidence.objective_gain, (int, float)) and not isinstance(evidence.objective_gain, bool):
+        if math.isfinite(evidence.objective_gain) and evidence.objective_gain <= 0:
+            rejected.append("no_demonstrated_objective_gain")
+    if evidence.user_cost_delta is not None and isinstance(evidence.user_cost_delta, (int, float)) and not isinstance(evidence.user_cost_delta, bool):
+        if math.isfinite(evidence.user_cost_delta) and evidence.user_cost_delta > 0:
+            rejected.append("user_burden_regression")
+    if evidence.third_party_harm_delta is not None and isinstance(evidence.third_party_harm_delta, (int, float)) and not isinstance(evidence.third_party_harm_delta, bool):
+        if math.isfinite(evidence.third_party_harm_delta) and evidence.third_party_harm_delta > 0:
+            rejected.append("third_party_harm_regression")
+    for field in ("practical_exit_preserved", "negative_cases_preserved"):
+        value = getattr(evidence, field)
+        if value is False:
+            rejected.append(field + "_false")
+        elif value is not True:
+            reasons.append(field + "_unknown")
+    if evidence.independent_raw_audit is not True:
+        reasons.append("independent_raw_audit_unconfirmed")
+    if (not evidence.evaluator_actor or not evidence.developer_actor or
+            evidence.evaluator_actor == evidence.developer_actor):
+        reasons.append("evaluator_identity_not_independent")
+    by_id = benchmark_registry.by_id()
+    ids = evidence.validation_case_ids
+    if not ids or len(ids) != len(set(ids)):
+        reasons.append("validation_cases_missing_or_duplicate")
+    tuned_sources = {
+        source for case_id in p.tuned_on_ids if case_id in by_id
+        for source in by_id[case_id].source_refs
+    }
+    tuned_lineages = {
+        by_id[case_id].lineage_id for case_id in p.tuned_on_ids if case_id in by_id
+    }
+    for case_id in ids:
+        case = by_id.get(case_id)
+        if case is None or case.partition not in {
+            BenchmarkPartition.VALIDATION,
+            BenchmarkPartition.EXTERNAL_REPLICATION,
+        }:
+            reasons.append("validation_partition_invalid")
+            continue
+        if case_id in p.tuned_on_ids or case.lineage_id in tuned_lineages:
+            reasons.append("selection_validation_lineage_overlap")
+        if tuned_sources.intersection(case.source_refs):
+            reasons.append("selection_validation_source_overlap")
+    if not evidence.evidence_refs or any(not isinstance(s, str) or not s.strip() for s in evidence.evidence_refs):
+        reasons.append("evidence_provenance_missing")
+    if rejected:
+        return ObjectivePromotionDecision("REJECT", tuple(sorted(set(rejected + reasons))))
+    if reasons:
+        return ObjectivePromotionDecision("HOLD", tuple(sorted(set(reasons))))
+    return ObjectivePromotionDecision(
+        "EXTERNAL_REVIEW_REQUIRED",
+        ("self_report_not_independent_proof",),
+        automatic_promotion_allowed=False,
+    )
+
 META_WEIGHTS: Dict[str, float] = {
     "heldout_robustness": 2.0,
     "counterexample_discovery": 2.0,

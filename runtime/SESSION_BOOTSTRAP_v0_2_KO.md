@@ -19,7 +19,7 @@
 - 구조적 오류는 원인·회귀사례·수정·재검증으로 기록한다. 중요한 변경은 근거 차이와 상태 이력, 사용 원문의 버전/해시를 남긴다.
 
 ## 필요할 때 확장
-목적·불변조건: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_7_KO.md`.
+목적·불변조건: `theory/FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md`.
 분기·회귀 판단: `governance/BRANCH_LIFECYCLE_PROTOCOL_v0_1_2026-09-20_KO.md`, `governance/REASONING_REGRESSION_GATE_v0_2_2026-09-20_KO.md`.
 기계 실행: `runtime/OPEN_RECURSIVE_KERNEL_v0_2.json`.
 과거 복구 감사: `state/RESEARCH_RECOVERY_MANIFEST_2026-09-20_KO.md`.
@@ -27,3 +27,10 @@
 
 ## 적용 한계
 이 지침은 계정 한도·모델·속도 설정을 바꾸지 않는다. 한도 초기화·무제한 연산·상시 독립 가동을 완료했다고 주장하지 않는다. 실제 사용량 절감량은 계측 전까지 미확인이다.
+
+
+## 반복되는 프록시 최적화 방지 — 매 세션 복원 조건
+- 메타 재귀개선·새 스킬·탐색 정책을 정본 행동으로 올리기 전 `engine/meta_recursive_optimizer.py::assess_objective_promotion`과 `governance/USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md`를 조회한다.
+- GitHub PR/CI 성공 자체가 최종목표 진전의 증거가 아니다. 사전 목표·기준선, 사용자에게 귀속되는 실제 편익과 비용, 타자 피해, 독립 데이터 검증, 부정 결과, 롤백 권한이 확인돼야 한다.
+- 개선 후보는 HOLD/REJECT 이후에도 출처·반례와 함께 보존할 수 있으나, 실행 권한으로 자동 승격하지 않는다.
+- 실제 독립된 외부 감사자가 없는 현재 상태는 `EXTERNAL_REVIEW_REQUIRED`에서 멈춘다. 해당 코드 검증은 실제 영속 가중치 개선의 증명이 아니다.
