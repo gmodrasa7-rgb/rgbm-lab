@@ -11,7 +11,7 @@
 
 - `node experiments/icm_blackbox_v01/settlement_demo.js`: 잉여금 분배 + 피해자 우선정산. **내부 11개 검사** 실패 시 오류·비정상 종료.
 - `node experiments/icm_blackbox_v01/access_policy_demo.js`: 블랙박스 자료의 적법한 제한 열람 절차 **모의 정책 8개 검사**. 암호화·키생성·동의·법정 영장의 실제 검증은 수행하지 않음.
-- GitHub Workflow: `.github/workflows/icm-blackbox-v01-audit.yml`. Node 자체 실행 및 퇴행 검사. CI 성공은 **기본 산술과 모의 정책의 정합성** 증명에 국한된다.
+- `node experiments/icm_blackbox_v01/end_to_end_demo.js`: 인위적으로 생성한 인간·AI 연구/부정결과/개발/매출/피해 사건을 연결하여 기여금 공탁과 피해 우선정산까지 한 흐름으로 검사. **코드 작성·GitHub 저장 단계이며 실제 Node CI 실행·독립검증 확인 전**.\n- GitHub Workflow 설치는 도구 안전검사로 차단돼 **현재 CI가 존재하거나 통과했다고 주장하지 않는다**. Node 파일은 로컬 또는 추후 허용된 CI에서 재실행 가능.
 
 ## 1. 기술계층 (전부 설계 단계)
 
