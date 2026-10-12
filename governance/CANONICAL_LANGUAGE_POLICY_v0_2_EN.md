@@ -1,4 +1,7 @@
 # Canonical Language and Research-Control Policy v0.2
+
+> **Historical policy — SUPERSEDED effective 2026-10-13:** Latest explicit founder-directed edition rule is [English Original 1 v0.3](CANONICAL_LANGUAGE_POLICY_v0_3_EN.md) with [Korean Original 2 v0.3](CANONICAL_LANGUAGE_POLICY_v0_3_KO.md). The older “current” labels below are kept as original historical text, not present authority. Preserve provenance, no retroactive claims.
+
 ### 2026-09-20
 
 Status: **current canonical**
