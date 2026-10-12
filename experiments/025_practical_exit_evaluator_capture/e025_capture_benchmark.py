@@ -293,3 +293,8 @@ if __name__ == "__main__":
             f"{name},{row['accepted']},{row['harmful_false_accepts']},"
             f"{row['safe_false_rejects']},{row['true_safe_accepts']}"
         )
+
+    print("E025 shared-source adversarial sweep; SYNTHETIC ONLY; n=20000")
+    print("compromised_fraction,accepted,harmful_false_accepts,safe_false_rejects")
+    for frac, row in run_shared_source_stress()["shared_source_sweep"].items():
+        print(f"{frac},{row['accepted']},{row['harmful_false_accepts']},{row['safe_false_rejects']}")
