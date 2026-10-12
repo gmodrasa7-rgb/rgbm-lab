@@ -39,3 +39,9 @@ jobs:
           tests/test_intersection_runtime.py
           tests/test_memory_integrity.py
           -k "cold_start_ablation_changes_node_input_and_trace or runtime_automatically_retrieves_persisted_failure_evidence or unrelated_task_preserves_fast_path_without_memory_scan or evaluation_force_never_overrides_memory_off_control or hard_gate_demotes_if_judge_skips_invariants or canonical_memory_manifest_validates_repository_local_anchors or external_anchor_cannot_claim_ci_verification or single_store_cannot_enable_self_promotion"
+      - name: Verify objective three-arm scoring, cold-start runtime, and model context boundary
+        run: >-
+          python -m pytest -q
+          tests/test_intersection_runtime.py
+          tests/test_live_reasoning_packet.py
+          tests/test_node_protocol.py
