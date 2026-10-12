@@ -645,8 +645,8 @@ def validate_repository_structure(root: Path) -> tuple[StructureIssue, ...]:
             )
         # Keep the minimum accepted generation while allowing newer canonical versions.
         # OCP is maintained in a separate repository and currently points to v0.15.
-        korean = {int(v) for v in re.findall(r"OCP_v0_(\\d+)_KO\\.md", text)}
-        english = {int(v) for v in re.findall(r"OCP_v0_(\\d+)_EN\\.md", text)}
+        korean = {int(v) for v in re.findall(r"OCP_v0_(\d+)_KO\.md", text)}
+        english = {int(v) for v in re.findall(r"OCP_v0_(\d+)_EN\.md", text)}
         if not (korean and english and max(korean) == max(english) and max(korean) >= 14):
             issues.append(
                 StructureIssue(
