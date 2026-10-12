@@ -849,6 +849,52 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
 
 
 
+def test_authenticated_memory_flags_noncore_context_drift(tmp_path):
+    """A changed non-core source must not silently look like unchanged context."""
+    from hashlib import sha256
+    from runtime.intersection_runtime import (
+        _episode_mac, retrieve_verified_prior_experiences,
+    )
+
+    def node(node_id):
+        return FakeNode(node_id, lambda request, nid: _response(request, nid, decision="HOLD"))
+
+    query = "비핵심 자료 변경을 기억 영수증에 표시"
+    first = IntersectionRuntime(
+        ROOT, generator=node("g-original"), critics=(node("c-original"),),
+        judge=node("j-original"), log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run(query, nonce="drift-seed")
+    old_path = Path(first.log_path)
+    record = json.loads(old_path.read_text(encoding="utf-8"))
+    current_manifest = list(record["canonical_context_manifest"])
+    # Keep the two safety kernels unchanged; only another source has drifted.
+    extra_path = "research/noncore-source-for-drift-regression.md"
+    current_manifest.append({"path": extra_path, "sha256": "b" * 64})
+    record["canonical_context_manifest"].append(
+        {"path": extra_path, "sha256": "a" * 64}
+    )
+    digest = sha256(
+        json.dumps(record, sort_keys=True, ensure_ascii=False).encode("utf-8")
+    ).hexdigest()[:12]
+    rewritten = tmp_path / f"{first.run_id}__{digest}.json"
+    rewritten.write_text(json.dumps(record, ensure_ascii=False), encoding="utf-8")
+    rewritten.with_suffix(".hmac").write_text(
+        _episode_mac(TEST_MEMORY_KEY, record) + "\n", encoding="ascii"
+    )
+    old_path.with_suffix(".hmac").unlink()
+    old_path.unlink()
+
+    hints, receipt = retrieve_verified_prior_experiences(
+        tmp_path, query, authentication_key=TEST_MEMORY_KEY,
+        expected_context_manifest=current_manifest,
+    )
+    assert receipt["selected"] == 1
+    assert receipt["stale_canonical_rejected"] == 0
+    assert hints[0]["source_context_drift"] is True
+    assert hints[0]["evidence_status"] == "UNVERIFIED_SELF_REPORT"
+
+
 def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
     """A filename digest is public and does not authenticate past output."""
     from hashlib import sha256
