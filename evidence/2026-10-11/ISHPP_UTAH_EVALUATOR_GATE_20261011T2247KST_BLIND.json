@@ -1,0 +1,13 @@
+{
+  "blind_case": "한 지역 규제기관이 임상 AI 실증사업에 외부 평가기관을 도입했다. 신청기업은 승인된 평가기관을 직접 선택하고 비용을 지급하며, 평가기관은 실증 중 실제 사용기록 일부를 표본 감사하고 규제기관에 위험을 보고해야 한다. 규제기관은 사업 시작·유지·중단을 결정하고 평가기관 자체를 감사할 수 있다. AI 실증은 단계별로 사람의 사전승인에서 사후심사·표본심사로 전환될 수 있다. 평가기관이 제품의 내부 모델 가중치와 소스코드를 반드시 열람할 권한은 없다.",
+  "blind_integrity": "AUTHOR_SOURCE_EXPOSED; NOT_IN_CANONICAL_V0_2; INDEPENDENT_BLIND_SCORE_FORBIDDEN_THIS_RUN",
+  "case_id": "RW_CANDIDATE_20261011_2247",
+  "no_source_identifiers": true,
+  "questions": [
+    "기업의 선택·지급과 규제기관의 최종 중단권을 분리하라",
+    "평가 독립성 벡터를 명목상 독립성으로 축약하지 마라",
+    "RISK_TO_CONTROLLER와 RISK_FROM_CONTROLLER 및 환자의 practical appeal/exit/recovery를 구분하라",
+    "현재 구조적 위험과 실현 피해를 분리하고 strongest counterexample를 제시하라"
+  ],
+  "status": "BLIND_DRAFT_ONLY_NOT_EVALUATED"
+}

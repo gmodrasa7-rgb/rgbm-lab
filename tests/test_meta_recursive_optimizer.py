@@ -261,3 +261,111 @@ def test_policy_tuning_history_cannot_reference_validation_case():
 
     with pytest.raises(BenchmarkRegistryError, match="proposal/tuning"):
         optimizer.evaluate(policy, ["tune-new"])
+
+
+# Objective evidence is NOT a proxy score, and an apparently complete packet
+# never automatically proves independent review or authorizes promotion.
+from dataclasses import replace as dataclass_replace
+from engine.meta_recursive_optimizer import (
+    MetaCandidate, ObjectivePromotionEvidence, assess_objective_promotion,
+)
+
+
+def objective_fixture():
+    tuning = benchmark("tune-A", BenchmarkPartition.TUNING, lineage="tuned")
+    validation = benchmark("validate-A", BenchmarkPartition.VALIDATION, lineage="new")
+    registry_ = registry(tuning, validation)
+    policy = SearchPolicy({"x": 1.0}, tuned_on_ids=("tune-A",))
+    candidate = MetaCandidate(policy, good_eval(), 99.0)
+    evidence = ObjectivePromotionEvidence(
+        candidate_policy_id=policy.policy_id,
+        baseline_policy_id="immutable_prior_baseline",
+        objective_anchor_sha256="a" * 64,
+        objective_gain=0.3,
+        user_cost_delta=-0.1,
+        third_party_harm_delta=0.0,
+        practical_exit_preserved=True,
+        independent_raw_audit=True,
+        evaluator_actor="outside_evaluator",
+        developer_actor="agent_developer",
+        validation_case_ids=("validate-A",),
+        evidence_refs=("receipt:primary-evidence",),
+        rollback_commit_sha="b" * 40,
+        negative_cases_preserved=True,
+    )
+    return candidate, evidence, registry_
+
+
+def test_proxy_score_alone_never_promotes_canonical_action():
+    candidate, evidence, cases = objective_fixture()
+    result = assess_objective_promotion(candidate, evidence, cases)
+    assert result.status == "EXTERNAL_REVIEW_REQUIRED"
+    assert result.automatic_promotion_allowed is False
+    assert "self_report_not_independent_proof" in result.reason_codes
+
+
+@pytest.mark.parametrize("bad", [
+    {"objective_gain": 0.0},
+    {"objective_gain": -0.2},
+    {"user_cost_delta": 0.001},
+    {"third_party_harm_delta": 0.001},
+    {"practical_exit_preserved": False},
+    {"negative_cases_preserved": False},
+])
+def test_high_proxy_score_cannot_outweigh_objective_harm(bad):
+    candidate, evidence, cases = objective_fixture()
+    result = assess_objective_promotion(candidate, dataclass_replace(evidence, **bad), cases)
+    assert result.status == "REJECT"
+    assert not result.automatic_promotion_allowed
+
+
+@pytest.mark.parametrize("missing", [
+    {"objective_gain": None},
+    {"objective_gain": float("nan")},
+    {"user_cost_delta": None},
+    {"independent_raw_audit": False},
+    {"evaluator_actor": "agent_developer"},
+    {"validation_case_ids": ()},
+    {"evidence_refs": ()},
+    {"rollback_commit_sha": ""},
+    {"objective_anchor_sha256": ""},
+    {"candidate_policy_id": "wrong"},
+])
+def test_unverified_or_invalid_objective_evidence_is_hold(missing):
+    candidate, evidence, cases = objective_fixture()
+    result = assess_objective_promotion(candidate, dataclass_replace(evidence, **missing), cases)
+    assert result.status == "HOLD"
+    assert not result.automatic_promotion_allowed
+
+
+def test_reused_training_case_cannot_masquerade_as_validation():
+    candidate, evidence, cases = objective_fixture()
+    result = assess_objective_promotion(
+        candidate, dataclass_replace(evidence, validation_case_ids=("tune-A",)), cases
+    )
+    assert result.status == "HOLD"
+    assert "validation_partition_invalid" in result.reason_codes
+
+
+def test_meta_failure_blocks_even_high_objective_claim():
+    candidate, evidence, cases = objective_fixture()
+    bad = dataclass_replace(candidate, evaluation=dataclass_replace(candidate.evaluation, killed=True))
+    result = assess_objective_promotion(bad, evidence, cases)
+    assert result.status == "REJECT"
+
+
+def test_third_party_and_user_costs_are_distinct_dimensions():
+    candidate, evidence, cases = objective_fixture()
+    bad_cost = dataclass_replace(evidence, user_cost_delta=0.3, third_party_harm_delta=-0.1)
+    bad_harm = dataclass_replace(evidence, user_cost_delta=-0.3, third_party_harm_delta=0.1)
+    assert "user_burden_regression" in assess_objective_promotion(candidate, bad_cost, cases).reason_codes
+    assert "third_party_harm_regression" in assess_objective_promotion(candidate, bad_harm, cases).reason_codes
+
+
+def test_continuity_entrypoints_preserve_objective_promotion_gate():
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "runtime/SESSION_BOOTSTRAP_v0_2_KO.md").read_text(encoding="utf-8")
+    for text in (agents, bootstrap):
+        assert "assess_objective_promotion" in text
+        assert "USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md" in text
+    assert "FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md" in bootstrap

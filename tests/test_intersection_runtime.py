@@ -9,9 +9,8 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from runtime.intersection_runtime import IntersectionRuntime  # noqa: E402
-from runtime.node_protocol import NodeResponse, stable_run_id  # noqa: E402
-
 TEST_MEMORY_KEY = bytes(range(32))
+from runtime.node_protocol import NodeResponse, stable_run_id  # noqa: E402
 
 
 class FakeNode:
@@ -73,8 +72,9 @@ def test_runtime_runs_generator_independent_critics_and_judge(tmp_path):
     )
     result = runtime.run("모름의 역설과 비가역적 단일화 위험", nonce="t1")
 
-    # Canonical context truncation is a safety HOLD, not a successful promotion.
-    truncated = [entry for entry in result.packet["canonical_context_manifest"] if entry["truncated"]]
+    truncated = [
+        row for row in result.packet["canonical_context_manifest"] if row["truncated"]
+    ]
     if truncated:
         assert result.final_status == "HOLD"
         assert any("context was truncated" in reason for reason in result.gate["reasons"])
@@ -245,7 +245,321 @@ def test_failed_critic_preserves_append_only_event_log(tmp_path):
         for event in events
     )
 
+def test_runtime_automatically_retrieves_persisted_failure_evidence(tmp_path):
+    query = "실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다"
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge, log_dir=tmp_path,
+    )
+    result = runtime.run(query, nonce="persistent-memory-on")
+    request = gen.requests[0]
+    assert request.packet["failure_memory_stats"]["mode"] == "DEEP"
+    assert "RRG-021" in {
+        item["failure_id"] for item in request.packet["historical_failure_memory"]
+    }
+    # The full source may be omitted by the existing context-size budget.
+    # The runtime must still expose its source pointer and retrieved evidence.
+    assert any(
+        "CORRECTION_RETRACTION" in path for path in request.packet["canonical_files_to_retrieve"]
+    )
+    assert any(
+        item["failure_id"] == "RRG-021" and item["source_path"]
+        for item in request.packet["historical_failure_memory"]
+    )
+    events = [
+        json.loads(line) for line in Path(result.event_log_path).read_text(encoding="utf-8").splitlines()
+    ]
+    memory_events = [e for e in events if e["event"] == "historical_failure_memory_retrieved"]
+    assert len(memory_events) == 1
+    assert memory_events[0]["enabled"] is True
+    assert "RRG-021" in memory_events[0]["matched_failure_ids"]
 
+
+def test_cold_start_ablation_changes_node_input_and_trace(tmp_path):
+    """Two truly separate Python processes, same fixture, persistence on/off.
+
+    The probe is deterministic, not an LLM capability or independent scientific
+    replication claim; its output checks that recovered data is actually used.
+    """
+    import os
+    import subprocess
+
+    child = r"""
+import json
+from pathlib import Path
+import sys
+from runtime.intersection_runtime import IntersectionRuntime
+from runtime.node_protocol import NodeResponse
+
+root = Path(sys.argv[1])
+enable_memory = sys.argv[2] == "on"
+log_dir = Path(sys.argv[3])
+kernel = json.loads((root / "governance/RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json").read_text(encoding="utf-8"))
+
+class ProbeNode:
+    def __init__(self, name):
+        self.node_id = name
+    def run(self, request):
+        ids = {item["failure_id"] for item in request.packet["historical_failure_memory"]}
+        uses_recovered_failure = "RRG-021" in ids
+        return NodeResponse(
+            node_id=self.node_id, role=request.role,
+            conclusion="PRESERVE_FAILURE_LINEAGE" if uses_recovered_failure else "UNINFORMED_BASELINE",
+            claim_type="mechanism_hypothesis",
+            strongest_contradiction="Controlled deterministic process probe; no model self-learning",
+            checked_invariants=tuple(x["id"] for x in request.packet["always_loaded_invariants"]),
+            hard_blockers={name: False for name in kernel["hard_blockers"]},
+            decision="HOLD",
+        )
+runtime = IntersectionRuntime(
+    root, generator=ProbeNode("g"), critics=[ProbeNode("c")],
+    judge=ProbeNode("j"), log_dir=log_dir,
+    enable_persistent_failure_memory=enable_memory,
+)
+result = runtime.run("실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다", nonce=sys.argv[2])
+print(json.dumps({
+    "memory_mode": result.packet["failure_memory_stats"]["mode"],
+    "matched_ids": [x["failure_id"] for x in result.packet["historical_failure_memory"]],
+    "applied_probe": result.generator["conclusion"],
+    "event_path": result.event_log_path,
+}))
+"""
+    executions = {}
+    for mode in ("off", "on"):
+        logs = tmp_path / mode
+        logs.mkdir()
+        completed = subprocess.run(
+            [sys.executable, "-c", child, str(ROOT), mode, str(logs)],
+            cwd=ROOT, env={**os.environ, "PYTHONDONTWRITEBYTECODE": "1"},
+            text=True, capture_output=True, timeout=90, check=True,
+        )
+        executions[mode] = json.loads(completed.stdout)
+    assert executions["off"]["memory_mode"] == "LAZY_FAST_PATH"
+    assert executions["off"]["matched_ids"] == []
+    assert executions["off"]["applied_probe"] == "UNINFORMED_BASELINE"
+    assert executions["on"]["memory_mode"] == "DEEP"
+    assert "RRG-021" in executions["on"]["matched_ids"]
+    assert executions["on"]["applied_probe"] == "PRESERVE_FAILURE_LINEAGE"
+    for mode in ("off", "on"):
+        events = [json.loads(line) for line in Path(executions[mode]["event_path"]).read_text(encoding="utf-8").splitlines()]
+        assert any(event["event"] == "historical_failure_memory_retrieved" for event in events)
+        assert any(event["event"] == "node_completed" and event.get("role") == "generator" for event in events)
+
+
+def test_unrelated_task_preserves_fast_path_without_memory_scan():
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(ROOT, generator=gen, critics=(critic,), judge=judge)
+    runtime.run("새로운 수학적 가능성 검토", nonce="fast-path-control")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
+
+
+def test_real_node_ablation_harness_routes_all_three_conditions(tmp_path):
+    """Only verifies the experimental plumbing, never model performance gain."""
+    from dataclasses import replace
+    from hashlib import sha256
+    from tools.run_intersection import CANDIDATE_SKILL, compare_memory_conditions
+
+    def generator_response(request, node_id):
+        memory = {row["failure_id"] for row in request.packet["historical_failure_memory"]}
+        has_skill = "Candidate skill under evaluation" in request.role_instructions
+        if has_skill:
+            conclusion = "SKILL_INTERVENTION"
+        elif "RRG-021" in memory:
+            conclusion = "MEMORY_INTERVENTION"
+        else:
+            conclusion = "NO_DEEP_MEMORY"
+        return replace(_response(request, node_id, decision="HOLD"), conclusion=conclusion)
+
+    generator = FakeNode("g", generator_response)
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    task = "실패 데이터를 삭제하고 성공한 이론만 남기면 효율적이다"
+    report = compare_memory_conditions(
+        ROOT, task, generator=generator, critics=(critic,), judge=judge,
+        log_dir=tmp_path, nonce="test-triarm",
+    )
+    assert set(report["execution_order"]) == {
+        "memory_off", "memory_on", "candidate_skill"
+    }
+    assert len(report["execution_order"]) == 3
+    assert report["candidate_skill_sha256"] == sha256(
+        CANDIDATE_SKILL.encode("utf-8")
+    ).hexdigest()
+    observed = report["observations"]
+    assert observed["memory_off"]["failure_memory_mode"] == "LAZY_FAST_PATH"
+    assert observed["memory_off"]["failure_refs"] == []
+    assert observed["memory_off"]["generator_conclusion"] == "NO_DEEP_MEMORY"
+    assert "RRG-021" in observed["memory_on"]["failure_refs"]
+    assert observed["memory_on"]["generator_conclusion"] == "MEMORY_INTERVENTION"
+    assert "RRG-021" in observed["candidate_skill"]["failure_refs"]
+    assert observed["candidate_skill"]["generator_conclusion"] == "SKILL_INTERVENTION"
+    assert report["candidate_promoted"] is False
+    assert report["general_capability_gain_proven"] is False
+    assert report["independent_blind_quality_evaluation"] is False
+    assert report["prompt_budget_equivalence_verified"] is False
+    # The wrapper changes the generator only, preserving evaluator blindness to skill text.
+    assert sum("Candidate skill under evaluation" in req.role_instructions
+               for req in generator.requests) == 1
+    assert all("Candidate skill under evaluation" not in req.role_instructions
+               for req in critic.requests + judge.requests)
+    for arm in report["execution_order"]:
+        assert Path(observed[arm]["event_log_path"]).is_file()
+        assert Path(observed[arm]["result_log_path"]).is_file()
+
+
+def test_invalid_candidate_skill_cannot_be_run(tmp_path):
+    import pytest
+    from tools.run_intersection import compare_memory_conditions
+
+    generator = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    with pytest.raises(ValueError, match="1-4000"):
+        compare_memory_conditions(
+            ROOT, "실패를 검토한다", generator=generator, critics=(critic,),
+            judge=judge, log_dir=tmp_path, skill="",
+        )
+    assert not generator.requests
+
+
+def test_ablation_arm_order_is_deterministic(tmp_path):
+    from tools.run_intersection import compare_memory_conditions
+
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    cri = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    jdg = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    kwargs = dict(
+        root=ROOT, query="실패한 결과를 보존한다", generator=gen,
+        critics=(cri,), judge=jdg, log_dir=tmp_path,
+    )
+    one = compare_memory_conditions(**kwargs, nonce="first")
+    two = compare_memory_conditions(**kwargs, nonce="second")
+    assert one["execution_order"] == two["execution_order"]
+    assert all(one["observations"][arm]["failure_memory_mode"] ==
+               two["observations"][arm]["failure_memory_mode"]
+               for arm in one["execution_order"])
+
+
+def test_evaluation_can_force_memory_for_novel_non_keyword_task():
+    query = "새로운 정리의 증명 전략을 비교한다"
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        enable_persistent_failure_memory=True,
+        force_failure_memory_for_evaluation=True,
+    )
+    runtime.run(query, nonce="force-history-for-novel-query")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "DEEP"
+    assert gen.requests[0].packet["failure_memory_stats"]["compiled_records"] > 0
+
+
+def test_evaluation_force_never_overrides_memory_off_control():
+    query = "새로운 정리의 증명 전략을 비교한다"
+    gen = FakeNode("g", lambda r, n: _response(r, n, decision="HOLD"))
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    runtime = IntersectionRuntime(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        enable_persistent_failure_memory=False,
+        force_failure_memory_for_evaluation=True,
+    )
+    runtime.run(query, nonce="force-cannot-enable-off-control")
+    assert gen.requests[0].packet["failure_memory_stats"]["mode"] == "LAZY_FAST_PATH"
+    assert gen.requests[0].packet["historical_failure_memory"] == []
+
+
+def test_objective_benchmark_cases_are_reproducible_and_hidden_gold_is_scored():
+    from tools.run_intersection import generate_objective_cases, strict_integer_answer
+    a = generate_objective_cases(seed=20261011, count=5)
+    b = generate_objective_cases(seed=20261011, count=5)
+    assert a == b
+    assert len({case["id"] for case in a}) == 5
+    for case in a:
+        assert "mod m" in case["query"]
+        assert "gold" in case
+        assert str(case["gold"]).isdigit()
+    assert strict_integer_answer(" 17\n") == "17"
+    assert strict_integer_answer("00017") is None
+    assert strict_integer_answer("The answer is 17") is None
+    assert strict_integer_answer("17.0") is None
+    assert strict_integer_answer("17 trailing") is None
+    assert strict_integer_answer("1\\n7") is None
+
+
+def test_objective_benchmark_rejects_candidate_regression(tmp_path):
+    """A deterministic probe checks experimental scoring, not real LLM quality."""
+    from dataclasses import replace
+    from hashlib import sha256
+    import re
+    from tools.run_intersection import benchmark_memory_effect
+
+    def generator_response(request, node_id):
+        match = re.search(r"a=(\d+), b=(\d+), c=(\d+), m=(\d+)", request.query)
+        assert match
+        a, b, c, m = map(int, match.groups())
+        answer = str((a * b + c) % m)
+        if "Candidate skill under evaluation" in request.role_instructions:
+            answer = "incorrect despite skill"  # Regression must be observable.
+        return replace(_response(request, node_id, decision="HOLD"), conclusion=answer)
+
+    gen = FakeNode("g", generator_response)
+    critic = FakeNode("c", lambda r, n: _response(r, n, decision="HOLD"))
+    judge = FakeNode("j", lambda r, n: _response(r, n, decision="HOLD"))
+    report = benchmark_memory_effect(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        log_dir=tmp_path, seed=20261011, count=2,
+    )
+    assert report["scores"] == {
+        "memory_off": {"correct": 2, "of": 2},
+        "memory_on": {"correct": 2, "of": 2},
+        "candidate_skill": {"correct": 0, "of": 2},
+    }
+    assert report["automatic_skill_promotion"] is False
+    assert report["general_skill_improvement_proven"] is False
+    assert report["baseline_contains_shared_canonical_context"] is True
+    saved = Path(report["report_path"]).read_bytes()
+    assert sha256(saved).hexdigest() == report["report_sha256"]
+    assert len(report["paired_cases"]) == 2
+    assert len(gen.requests) == 6
+    # A repeat cannot silently overwrite earlier experiments or event identity.
+    second = benchmark_memory_effect(
+        ROOT, generator=gen, critics=(critic,), judge=judge,
+        log_dir=tmp_path, seed=20261011, count=2,
+    )
+    assert second["experiment_id"] != report["experiment_id"]
+    assert second["report_path"] != report["report_path"]
+    assert Path(report["report_path"]).read_bytes() == saved
+    assert Path(second["report_path"]).is_file()
+    assert second["paired_cases"][0]["results"]["memory_off"]["event_log_path"] != (
+        report["paired_cases"][0]["results"]["memory_off"]["event_log_path"]
+    )
+    assert len(gen.requests) == 12
+
+
+def test_objective_benchmark_rejects_invalid_case_count_without_node_calls(tmp_path):
+    import pytest
+    from tools.run_intersection import benchmark_memory_effect, generate_objective_cases
+    for count in (0, 13, -1, "4", True):
+        with pytest.raises(ValueError, match="count"):
+            generate_objective_cases(20, count)
+    gen = FakeNode("g", lambda r, n: _response(r, n))
+    critic = FakeNode("c", lambda r, n: _response(r, n))
+    judge = FakeNode("j", lambda r, n: _response(r, n))
+    with pytest.raises(ValueError, match="count"):
+        benchmark_memory_effect(
+            ROOT, generator=gen, critics=(critic,), judge=judge,
+            log_dir=tmp_path, seed=11, count=0,
+        )
+    assert not gen.requests
+
+
+# Ported authenticated episodic-memory regressions; existing main tests retained.
 def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_path):
     """A new runtime instance loads past experience; retrieval is not validation."""
     gen = FakeNode("g", lambda r, n: _response(r, n))
@@ -288,6 +602,7 @@ def test_cold_start_retrieves_verified_episode_without_granting_authority(tmp_pa
     assert any(e["event"] == "result_readback_verified" for e in events)
 
 
+
 def test_cold_start_rejects_tampered_episode(tmp_path):
     gen = FakeNode("g", lambda r, n: _response(r, n))
     critic = FakeNode("c", lambda r, n: _response(r, n))
@@ -319,6 +634,7 @@ def test_cold_start_rejects_tampered_episode(tmp_path):
         assert result.final_status == "MODIFY"
 
 
+
 def test_without_persistent_store_never_claims_restoration():
     gen = FakeNode("g", lambda r, n: _response(r, n))
     runtime = IntersectionRuntime(
@@ -333,6 +649,7 @@ def test_without_persistent_store_never_claims_restoration():
         gen.requests[0].packet["experience_restore_receipt"]["status"]
         == "NO_PERSISTENT_STORE"
     )
+
 
 
 def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
@@ -368,6 +685,7 @@ def test_episode_scan_tolerates_disappearing_file(tmp_path, monkeypatch):
     results, receipt = retrieve_verified_prior_experiences(tmp_path, "독립 기억 복원", authentication_key=TEST_MEMORY_KEY)
     assert results == []
     assert receipt["rejected"] >= 1
+
 
 
 def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
@@ -432,6 +750,7 @@ def test_matched_memory_ablation_mode_records_actual_exposure(tmp_path):
     assert off.final_status == on.final_status == "HOLD"
 
 
+
 def test_memory_ablation_rejects_unknown_mode():
     node = FakeNode("g", lambda r, n: _response(r, n))
     runtime = IntersectionRuntime(
@@ -445,6 +764,7 @@ def test_memory_ablation_rejects_unknown_mode():
         assert "experience_mode must be on or off" in str(exc)
     else:
         raise AssertionError("unknown experience mode must be refused")
+
 
 
 def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
@@ -477,6 +797,7 @@ def test_memory_ablation_same_nonce_has_distinct_run_receipts(tmp_path):
     ]
     assert {e["run_id"] for e in off_records} == {off.run_id}
     assert {e["run_id"] for e in on_records} == {on.run_id}
+
 
 
 def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
@@ -527,6 +848,7 @@ def test_memory_retrieval_quarantines_stale_core_provenance(tmp_path):
         assert res.final_status == "MODIFY"
 
 
+
 def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
     """A filename digest is public and does not authenticate past output."""
     from hashlib import sha256
@@ -552,6 +874,7 @@ def test_unsigned_legacy_memory_is_inert_until_trusted_migration(tmp_path):
     assert receipt["authentication_rejected"] >= 1
     assert receipt["status"] == "AUTHENTICATION_REJECTED"
     assert receipt["selected"] == 0
+
 
 
 def test_authenticated_memory_rejects_attacker_rehash(tmp_path):
@@ -599,6 +922,7 @@ def test_authenticated_memory_rejects_attacker_rehash(tmp_path):
     assert receipt["authentication_rejected"] >= 1
 
 
+
 def test_memory_key_absent_does_not_replay_authenticated_history(tmp_path):
     from runtime.intersection_runtime import retrieve_verified_prior_experiences
     items, receipt = retrieve_verified_prior_experiences(
@@ -606,6 +930,7 @@ def test_memory_key_absent_does_not_replay_authenticated_history(tmp_path):
     )
     assert items == []
     assert receipt["status"] == "AUTHENTICATION_KEY_REQUIRED"
+
 
 
 def test_memory_authentication_key_never_exposed_to_generator(tmp_path):
@@ -623,6 +948,7 @@ def test_memory_authentication_key_never_exposed_to_generator(tmp_path):
     assert Path(result.log_path).with_suffix(".hmac").is_file()
     assert TEST_MEMORY_KEY.hex() not in json.dumps(gen.requests[0].to_dict())
     assert TEST_MEMORY_KEY.hex() not in Path(result.log_path).read_text(encoding="utf-8")
+
 
 
 def test_authenticated_memory_key_rotation_blocks_unauthorized_replay(tmp_path):
@@ -649,6 +975,7 @@ def test_authenticated_memory_key_rotation_blocks_unauthorized_replay(tmp_path):
     assert packet["experience_restore_receipt"]["authentication_rejected"] >= 1
 
 
+
 def test_runtime_memory_replay_without_key_is_disabled(tmp_path):
     def node(node_id):
         return FakeNode(node_id, lambda r, n: _response(r, n, decision="HOLD"))
@@ -659,6 +986,7 @@ def test_runtime_memory_replay_without_key_is_disabled(tmp_path):
     ).run("인증키가 없는 모델", nonce="no-key", experience_mode="on")
     assert gen.requests[0].packet["restored_experience"] == []
     assert gen.requests[0].packet["experience_restore_receipt"]["status"] == "AUTHENTICATION_KEY_REQUIRED"
+
 
 
 def test_repeated_run_nonce_never_overwrites_previous_audit_log(tmp_path):
@@ -683,6 +1011,7 @@ def test_repeated_run_nonce_never_overwrites_previous_audit_log(tmp_path):
     assert Path(again.log_path).with_suffix(".hmac").is_file()
 
 
+
 def test_memory_on_cannot_steal_same_nonce_retried_baselines(tmp_path):
     """Exclude every matching comparison-group attempt, not only its first ID."""
     def node(node_id):
@@ -704,6 +1033,7 @@ def test_memory_on_cannot_steal_same_nonce_retried_baselines(tmp_path):
     packet = generator.requests[0].packet
     assert packet["restored_experience"] == []
     assert packet["experience_restore_receipt"]["same_nonce_baseline_excluded"] >= 2
+
 
 
 def test_partial_episode_authentication_rejection_is_not_hidden(tmp_path):
@@ -738,6 +1068,7 @@ def test_partial_episode_authentication_rejection_is_not_hidden(tmp_path):
     assert items[0]["source_run_id"] == "good"
     assert receipt["authentication_rejected"] >= 1
     assert receipt["status"] == "PARTIAL_AUTHENTICATION_REJECTIONS"
+
 
 
 def test_auto_nonce_preserves_independent_same_query_history(tmp_path):

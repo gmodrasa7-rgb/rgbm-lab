@@ -75,8 +75,11 @@ def test_validator_detects_stale_ocp_pointer(tmp_path):
 
     path = repo / "CANONICAL_REPOSITORIES_KO.md"
     text = path.read_text(encoding="utf-8").replace(
-        "OCP_v0_14_KO.md",
+        "OCP_v0_15_KO.md",
         "OCP_v0_13_KO.md",
+    ).replace(
+        "OCP_v0_15_EN.md",
+        "OCP_v0_13_EN.md",
     )
     path.write_text(text, encoding="utf-8")
 
@@ -105,6 +108,20 @@ def test_validator_detects_missing_current_theory_entrypoint(tmp_path):
     path.write_text(json.dumps(data, indent=2), encoding="utf-8")
 
     assert "MISSING_CURRENT_THEORY" in codes(validate_repository_structure(repo))
+
+
+def test_theory_legacy_path_list_is_checked_without_false_missing(tmp_path):
+    repo = tmp_path / "repo"
+    shutil.copytree(ROOT, repo)
+    registry = repo / "state/THEORY_VERSION_REGISTRY_v0_1.json"
+    data = json.loads(registry.read_text(encoding="utf-8"))
+    assert isinstance(data["current_entrypoints"]["final_purpose"]["legacy_ko"], list)
+    assert "MISSING_CURRENT_THEORY" not in codes(validate_repository_structure(repo))
+    data["current_entrypoints"]["final_purpose"]["legacy_ko"].append(
+        "theory/DOES_NOT_EXIST_KO.md"
+    )
+    registry.write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    assert "BROKEN_THEORY_REFERENCE" in codes(validate_repository_structure(repo))
 
 
 def test_validator_detects_missing_archived_theory_body(tmp_path):

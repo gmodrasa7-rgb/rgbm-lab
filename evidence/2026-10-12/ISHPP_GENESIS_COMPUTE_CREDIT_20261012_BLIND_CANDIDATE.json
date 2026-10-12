@@ -1,0 +1,19 @@
+{
+  "schema_version": "1.0",
+  "case_id": "ISHPP_GENESIS_COMPUTE_CREDIT_20261012",
+  "event_date": "2026-10-08",
+  "assessment_date": "2026-10-12",
+  "candidate_type": "NEW_STRUCTURAL_RESOURCE_COMMITMENT_NOT_REALIZED_OUTCOME",
+  "blind_phase_status": "NOT_EXECUTED_SOURCE_EXPOSED_AUTHOR; NO_INDEPENDENT_BLIND_SCORE",
+  "actor_neutral_case": "A public research program announced approximately USD 2.4 billion in compute/model/tool credits pledged by 11 private suppliers to support more than 15 public agencies; the largest two suppliers pledged 62.5% of the nominal total. Actual credit drawdown, vendor selection, data and model portability, independent evaluation, exit, appeal and recovery conditions are not established by the announcement.",
+  "base_assessment": "SUPPORTED announcement/pledge only; actual allocation, utilization, cost savings, concentration effects, realized harm UNKNOWN.",
+  "value_harm": "Potential public research access increase and supplier relationship influence; no realized transfer or user harm quantified.",
+  "risk_to_controller": "Supply, misuse, cybersecurity and public research continuity; enforceable thresholds, audit cadence and shutdown UNKNOWN.",
+  "risk_from_controller": "Conditional credit dependence, vendor selection, switching costs, public-private evaluator influence possible but not observed; practical exit, independent audit, appeal, recovery UNKNOWN.",
+  "role_swap": "Supplier/public researcher or public operator/private supplier identity alone does not change baseline; actual funding, security, contractual and statutory duties preserved.",
+  "strongest_counterexample": "DOE earlier stated consortium products are architecture-agnostic; multiple suppliers and regional computing hubs can increase outside options rather than entrench vendors. Nominal pledge does not establish actual usage.",
+  "safety_success_paradox": "HOLD; compare credits adoption and eventual portability/market share with non-credit alternatives.",
+  "next_single_test": "Obtain actual award/credit terms and first utilization report; measure portability, independent allocation and exit rights by recipient.",
+  "scientific_status": "HOLD_ON_CONCENTRATION_CAUSAL_CLAIM",
+  "provenance": "Original sources are held separately in post-reveal mapping; candidate created after source exposure; not independent blind."
+}

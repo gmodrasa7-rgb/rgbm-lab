@@ -1,0 +1,28 @@
+{
+  "schema_version": "1.0",
+  "run_id": "20261012T0129KST",
+  "status": "MATERIAL_MEASUREMENT_CANDIDATE_SOURCE_EXPOSED",
+  "blind_status": "NOT_BLIND; discovery sources were read before assessment; no blind score claimed.",
+  "change": "Physical-AI development increasingly depends on dedicated robot training facilities, distributed real-world interaction capture, production-robot data collection, and annotation operations. Treat access to interaction data and control of its pipeline as an infrastructure variable, not only dataset size.",
+  "evidence_lineage": {
+    "independent_reporting": [
+      "Financial Times, 2026-10-11",
+      "Associated Press, 2026"
+    ],
+    "primary_or_self_report": [
+      "Scale AI Physical AI Data Engine",
+      "Generalist AI GEN-1.5 report"
+    ],
+    "research": [
+      "The Robot Data Factory, arXiv:2609.16705"
+    ],
+    "limit": "Underlying company metrics may share company-source lineage; performance and market capture are not independently established."
+  },
+  "value_cost_transfer": "Possible benefit: improved transfer and deployment. Unknown: data rights, compensation, portability, audit access, privacy, labor conditions, switching costs and realized displacement.",
+  "risk_to_controller": "Physical safety, data quality, privacy/security and liability.",
+  "risk_from_controller": "Possible control asymmetry between data-pipeline owners and workers/data subjects; realized harm unknown.",
+  "role_swap": "Apply same evidence and rights tests across company, lab, worker and AI roles while preserving real control differences.",
+  "strongest_counterexample": "Multiple providers, open datasets, shared benchmarks and portable standards may lower entry barriers; monopoly or abusive conditions are not established.",
+  "claim_state": "PARTIALLY_SUPPORTED_AS_INFRASTRUCTURE_TREND; CAPTURE_CAUSALITY_HOLD; REALIZED_HARM_UNKNOWN",
+  "next_single_test": "Review executed collection/deployment contracts for consent, ownership/licensing, portability, audit, compensation and downstream reuse."
+}

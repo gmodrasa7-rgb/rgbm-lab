@@ -28,7 +28,6 @@ secrets.*
 .idea/
 .vscode/
 
-# IVS-0R episode runtime logs and authentication tags (never commit)
 /runtime/runs/
 **/*.events.jsonl
 **/*.hmac

@@ -48,3 +48,13 @@ AI 에이전트는 작업 전에 다음 순서로 읽는다.
 `python tools/validate_repository_structure.py --json`
 
 일반 content-only 수정은 current artifact read-back으로 끝내고 전체 tree를 재검사하지 않는다.
+
+## 재귀개선의 정본 승격 제한
+
+- 최종목표와 평가 프록시(CI 통과, 문서/코드 수, 점수, 보고서)를 혼동하지 않는다.
+- 개선 후보 탐색과 실제 정본 승격은 별개다. 후보가 사용자 비용, 제3자 피해, 이탈권을 악화하면 점수가 높아도 채택 근거가 되지 않는다.
+- `engine/meta_recursive_optimizer.py::assess_objective_promotion`의 검증요구, `governance/USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md`의 사용자 목표/비용 규칙을 재사용한다.
+- 평가 대상자와 감사자의 이름만 다르게 하는 것은 독립 감사가 아니다. 동일 원자료/동일 계보가 공유되면 미검증으로 보류한다.
+- `EXTERNAL_REVIEW_REQUIRED`는 자동 배포 허가가 아니다. 증거의 사실성과 감사자의 독립성이 실제 외부에서 확인돼야 한다.
+- 연구 주체(사용자)의 원기여·실패·반례를 보존하고 AI에 귀속시키지 않는다. 시스템 개선과 과거 기여 정산을 혼동하지 않는다.
+- 현 채팅/모델의 가중치를 영구 수정했다고 주장하지 않는다. 지속성은 Git 정본의 새 세션 read-back·실제 활용·독립 검증으로만 확인한다.
