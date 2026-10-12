@@ -67,7 +67,8 @@ def main() -> int:
     parser.add_argument("--judge", type=_command, required=True, help="judge node command")
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--log-dir", default="runtime/runs")
-    parser.add_argument("--nonce", default="cli")
+    parser.add_argument("--nonce", default=None,
+                        help="Optional fixed nonce for explicitly paired ON/OFF experiments; omitted means unique execution group")
     parser.add_argument("--episode-key-file", default=str(Path.home() / ".ivs0r" / "episode-auth-key-v1"),
                         help="Private local authentication key outside repository; created on first use")
     parser.add_argument("--experience-mode", choices=("on", "off"), default="off",
