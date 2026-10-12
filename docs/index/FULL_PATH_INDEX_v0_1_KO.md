@@ -1,9 +1,9 @@
-# Project Intersection 전체 경로 색인 v0.1 — 2026-10-12 재동기화
+# Project Intersection 전체 경로 색인 v0.1 — 2026-10-13 증분 정합성 수정
 
 **DERIVED PATH-SET SNAPSHOT / NOT CLAIM TRUTH**
 - 기준 main commit: `51800632f6cfad691a549f321a7e112dd62e4bd8`
 - 기준 Git tree: `1477230d69922d72d449202790b1a39b1ea47f70`, `truncated=false`
-- 등록부/실제 blob: **1542개**, 경로차이 **0개**.
+- **2026-10-13 증분 경로 갱신:** 기존 1542 + 발견 누락 3 = **1545개**. 아래 2026-10-12 source commit/tree SHA는 역사적 스냅샷이며 새 커밋을 검증했다는 뜻이 아니다. 현재 PR의 경로집합은 GitHub CI로 별도 검사.
 - 경로 존재만 검증. 주장·유전자·의도·인과·독립 복제의 증거가 아님.
 - 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
@@ -785,7 +785,7 @@
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md`
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md`
 
-## governance — 172
+## governance — 174
 
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_EN.md`
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_KO.md`
@@ -807,6 +807,8 @@
 - `governance/CANONICAL_LANGUAGE_POLICY_v0_1_KO.md`
 - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_EN.md`
 - `governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md`
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md`
+- `governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md`
 - `governance/CLAIMS_LANGUAGE_GATE_2026-09-20_EN.md`
 - `governance/CLAIMS_LANGUAGE_GATE_2026-09-20_KO.md`
 - `governance/COEXISTENCE_CONSTITUTION_v0_3_RECOVERED.md`
@@ -960,7 +962,7 @@
 - `governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json`
 - `governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json`
 
-## docs — 165
+## docs — 166
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -1021,6 +1023,7 @@
 - `docs/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
 - `docs/WEEKLY_RECURSIVE_FALSIFICATION_2026-09-15.md`
 - `docs/explainers/AI_POWER_BENEFIT_BOUNDARY_SELECTION_EXPLAINER_KO.md`
+- `docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md`
 - `docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md`
 - `docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md`
 - `docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md`

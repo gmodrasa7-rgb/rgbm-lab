@@ -5,7 +5,14 @@
   "purpose": "Universal human/AI repository read-edit-update routing manifest",
   "canonical_language": {
     "current": "ko",
-    "english": "on_demand_reference_only"
+    "english": "on_demand_reference_only",
+    "legacy_field_scope": "2026-09-30 internal Korean working language; not the current external publication rule",
+    "research_working_language": "ko",
+    "publication_original_order": ["en", "ko"],
+    "publication_policy_status": "ACTIVE_ON_MAIN_2026-10-13",
+    "publication_policy": "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md",
+    "original_contribution_language": "ko",
+    "translation_must_not_change_provenance": true
   },
   "primary_entrypoints": {
     "human": "START_HERE_KO.md",

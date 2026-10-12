@@ -6,7 +6,9 @@
 > **한국어 정본:** [README_KO.md](README_KO.md)  
 > **English reference:** [README_EN.md](README_EN.md)
 
-> **지속 언어 지침 · 2026-09-30:** 한국어를 유일한 최신 정본으로 사용한다. 영어는 외부 제출·협업·재현 등 필요할 때만 번역하며, 기존 영어본은 과거 참고본이다. 이전 KO/EN 동시 갱신 의무는 해제한다. [정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)
+> **현행 공개 언어 정책 · 2026-10-13:** 신규 인간 판독 연구 전문은 [영어 원본1](governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md) → [한국어 원본2](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)의 동등한 내용으로 공개한다. 연구자의 원래 한국어 문제제기·출처·기여 순위는 변하지 않으며 내부 연구 대화는 한국어를 사용한다.
+>
+> **과거 정책(시행 2026-09-30, 현재 대체):** 당시 한국어만을 최신 정본으로 삼고 영어는 필요 시 번역했다. [역사적 v0.2 언어정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)을 삭제하거나 현재 지시라고 재인용하지 않는다.
 
 ## 연구의 질문
 
