@@ -68,3 +68,10 @@
 - 루트 `.gitignore`는 `/runtime/runs/`, `**/*.events.jsonl`, `**/*.hmac`, `**/*.hmac.tmp`를 무시하도록 수정했다. 실수로 기록·서명이 Git에 추가되는 위험을 줄이나, 강제 추가(`git add -f`)나 이미 추적 중인 파일의 제거를 보장하지 않는다.
 - 로컬 별도 Python 재현: 순차 반복 nonce, 동시 32회 nonce 예약, 이전 결과만 잔존하는 경우의 재사용 방지 3항목 PASS. 분리된 Git ignore 규칙 테스트에서 4가지 비밀/실행 파일이 무시되고 2개 코드/문서 파일은 보이는 것을 확인. **GitHub 전체 repo checkout·pytest/CI 실행 증거는 없음.**
 - 정본 `main`에 이 보안 수정이 반영된 것은 아니다. 현재 feature branch의 Draft PR #83에만 존재하며, 실제 사용자 PC에서 로그/인증키가 생성되었음을 의미하지 않는다.
+
+
+### 2026-10-12 기본 실행 nonce 격리 회귀수정 (PR #83, HOLD)
+- 발견: 종전 CLI 기본 `nonce="cli"` 및 런타임 기본 `nonce="default"`는 질문이 동일할 때 매 실행의 `comparison_group_id`를 동일하게 만들었다. 따라서 기억 재생 시 같은 그룹 전체를 제외하는 올바른 A/B 유출방지 로직이 정상적인 독립 반복 실행의 과거 경험까지 차단했다.
+- 수정: 명시적 nonce가 없는 실행은 `secrets.token_hex(16)`으로 새 비교군을 배정한다. 사용자가 `--nonce paired-id`를 명시한 ON/OFF 실험은 기존처럼 같은 그룹으로 묶여 유출을 차단한다.
+- 회귀검사: 고정 nonce 없이 기록→새 런타임 인스턴스의 동일 질문 복원, 비교군 분리, 이전 이력의 생성 노드 노출, 적용 검증 플래그의 보수적 유지를 `tests/test_intersection_runtime.py`에 추가했다.
+- 증거 상태: GitHub 브랜치 코드 쓰기 및 재조회 완료. 전체 pytest·실제 모델의 개선·다른 장치/새 ChatGPT 세션 자동 복원은 미검증. Draft/HOLD 유지, main 미승격.
