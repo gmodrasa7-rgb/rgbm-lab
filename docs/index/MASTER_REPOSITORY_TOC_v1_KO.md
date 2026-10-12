@@ -45,6 +45,16 @@
 
 목표는 파일 존재목록이 아니라 `artifact → semantic unit → research axis → 반례/실험/증거상태` 발견가능성을 닫는 것이다.
 
+
+## T0.25. 2026-10-12 현재 대화에서 출발한 새 연구·교정 경로 (증분)
+
+- [채팅 결정·원기여·역할반전·ICM/OCP/사회운영체제 전체 연결](../history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md) — **17개 핵심 결정의 provenance history**; 아래 2026-10-02 수치와 별개의 2026-10-12 증분이다.
+- [RGBM 통합 L0 교차감사 Issue #100](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/100) · [정본 승격 전 HOLD Draft PR #101](https://github.com/gmodrasa7-rgb/rgbm-lab/pull/101).
+- [정보공개·새 기여보상 제도·중앙 ICM 블랙박스 Issue #102](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/102) · [비공개 코드검사 Draft PR #103](https://github.com/gmodrasa7-rgb/rgbm-lab/pull/103).
+- [OCP v0.15·유기적 패러다임 전환의 별도 가설 Issue #2](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/issues/2) · [공개 비지배 규범 v0.2](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RECIPROCAL_NONDOMINATION_MINIMAL_INTRUSION_COMMON_LAW_2026-10-12_KO.md) · [공개 E010 탐색적 합성 실험](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/experiments/e010/README_KO.md).
+
+**범위 주의:** 위 연결은 문서/실험 상태의 맥락 복원을 위한 탐색 포인터다. 전체 Git tree / 분류표의 현재 100% 경로동기화는 별도 검증 전 **미확정**. 이슈·브랜치·시안은 자동으로 main 과학 정본이 되지 않는다.
+
 ## T1. 최우선 목적·ICM
 - [TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md](../../TOP_PRIORITY_RGBM_ICM_UPWARD_GRAPH_v0_1_KO.md)
 - [theory/INDEX_KO.md](../../theory/INDEX_KO.md)
