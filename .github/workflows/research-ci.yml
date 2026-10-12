@@ -7,16 +7,12 @@ name: research-ci
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - research/recursive-memory-coldstart-20261011
 
 permissions:
   contents: read
 
 jobs:
   pytest:
-    if: github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     env:
@@ -98,19 +94,3 @@ jobs:
         run: python experiments/022_dynamic_reciprocal_continuity_insurance/insurance_model.py > /tmp/e022-results.json
       - name: Run E023 correlated-shock portability smoke evaluation
         run: python experiments/023_correlated_shock_portability_tradeoff/systemic_shock_model.py > /tmp/e023-results.json
-
-  ivs0r_memory_branch_smoke:
-    if: github.event_name == 'push'
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-      - name: Install pytest only
-        run: python -m pip install --disable-pip-version-check -q pytest
-      - name: Run draft episode replay and memory security regression
-        run: python -m pytest -q tests/test_intersection_runtime.py tests/test_memory_integrity.py
