@@ -1,9 +1,9 @@
 # 저장소 역할별 전체 색인 v0.3 — 2026-10-12 재동기화
 
 **COMPLETE PATH COVERAGE AT SNAPSHOT / SEMANTIC REVIEW PENDING**
-- 기준 main commit: `51800632f6cfad691a549f321a7e112dd62e4bd8`
-- 기준 Git tree: `1477230d69922d72d449202790b1a39b1ea47f70`, `truncated=false`
-- 등록부/실제 blob: **1542개**, 경로차이 **0개**.
+- 기준 main commit: `a62280d7b5ed75ea47a88850e75f4a3e6791082a`
+- 기준 Git tree: `a62280d7b5ed75ea47a88850e75f4a3e6791082a`, `truncated=false`
+- 등록부/실제 blob: **1543개**, 경로차이 **0개**.
 - 경로 존재만 검증. 주장·유전자·의도·인과·독립 복제의 증거가 아님.
 - 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
@@ -18,7 +18,7 @@
 - EXECUTION_REPRODUCTION: 126
 - STATE_REGISTRY: 75
 - REVIEW_AUDIT: 174
-- PROVENANCE_ARCHIVE: 267
+- PROVENANCE_ARCHIVE: 268
 - METHODS_SUPPORT: 122
 - PUBLIC_OUTPUT: 13
 
@@ -1445,7 +1445,7 @@
 
 - `reports/2026-10-10/AI_FINAL_CONVERGENCE_RISK_TOP10_KO.md`
 
-## PROVENANCE_ARCHIVE — 267
+## PROVENANCE_ARCHIVE — 268
 
 ### ARCHIVE_INDEX — 1
 
@@ -1614,8 +1614,9 @@
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
 - `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
 
-### RECOVERY_OR_HISTORY — 31
+### RECOVERY_OR_HISTORY — 32
 
+- `docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md`
 - `docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md`
 - `docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md`
 - `docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md`
