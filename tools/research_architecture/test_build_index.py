@@ -62,14 +62,14 @@ class RegistryTests(unittest.TestCase):
             d.mkdir(parents=True)
             full = d / "FULL_PATH_INDEX_v0_1_KO.md"
             role = d / "REPOSITORY_ROLE_INDEX_v0_3_KO.md"
-            full.write_text("# full\\n- `a.txt`\\n", encoding="utf-8")
-            role.write_text("# role\\n- `a.txt`\\n", encoding="utf-8")
+            full.write_text("# full\n- `a.txt`\n", encoding="utf-8")
+            role.write_text("# role\n- `a.txt`\n", encoding="utf-8")
             self.assertEqual(audit(root, registry, check_indexes=True)["integrity_status"], "PASS")
-            role.write_text("# empty role\\n", encoding="utf-8")
+            role.write_text("# empty role\n", encoding="utf-8")
             self.assertEqual(audit(root, registry, check_indexes=True)["integrity_status"], "FAIL")
-            role.write_text("# role\\n- `a.txt`\\n- `a.txt`\\n", encoding="utf-8")
+            role.write_text("# role\n- `a.txt`\n- `a.txt`\n", encoding="utf-8")
             self.assertEqual(audit(root, registry, check_indexes=True)["index_checks"]["role"]["duplicates"], ["a.txt"])
-            role.write_text("# role\\n- `a.txt`\\n", encoding="utf-8")
+            role.write_text("# role\n- `a.txt`\n", encoding="utf-8")
             full.unlink()
             self.assertEqual(audit(root, registry, check_indexes=True)["index_checks"]["full_path"]["error"], "MISSING_INDEX")
 
