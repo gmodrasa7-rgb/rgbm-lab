@@ -524,3 +524,30 @@ def test_operator_controls_trust_root_is_not_independent_evidence(tmp_path):
         _apply_release(f, pinned_trust_sha256="")
     assert f[3].read_bytes() == before
 
+
+
+def test_signed_activation_cli_refuses_missing_external_pin(tmp_path):
+    import os
+    import subprocess
+    import sys
+    import json
+    from dataclasses import asdict
+    f = _signed_release_fixture(tmp_path)
+    c, e, cases, state, trust, pin, payload, sign = f
+    bundle = tmp_path / "release-bundle.json"
+    bundle.write_text(json.dumps({
+        "candidate": {"policy": asdict(c.policy), "evaluation": asdict(c.evaluation), "score": c.score},
+        "objective_evidence": asdict(e),
+        "benchmark_cases": [asdict(x) for x in cases.cases],
+        "release": sign(payload),
+    }))
+    before = state.read_bytes()
+    args = [
+        sys.executable, "-m", "engine.meta_recursive_optimizer", "activate",
+        "--bundle", str(bundle), "--state", str(state),
+        "--trust", str(trust), "--audience", "deployment:testing",
+    ]
+    env = {k: v for k, v in os.environ.items() if k != "IVS0R_DEPLOY_TRUST_SHA256"}
+    denied = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
+    assert denied.returncode != 0
+    assert state.read_bytes() == before
