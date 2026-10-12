@@ -360,3 +360,12 @@ def test_third_party_and_user_costs_are_distinct_dimensions():
     bad_harm = dataclass_replace(evidence, user_cost_delta=-0.3, third_party_harm_delta=0.1)
     assert "user_burden_regression" in assess_objective_promotion(candidate, bad_cost, cases).reason_codes
     assert "third_party_harm_regression" in assess_objective_promotion(candidate, bad_harm, cases).reason_codes
+
+
+def test_continuity_entrypoints_preserve_objective_promotion_gate():
+    agents = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    bootstrap = (ROOT / "runtime/SESSION_BOOTSTRAP_v0_2_KO.md").read_text(encoding="utf-8")
+    for text in (agents, bootstrap):
+        assert "assess_objective_promotion" in text
+        assert "USER_OBJECTIVE_FAILURE_COST_GATE_2026-10-10_KO.md" in text
+    assert "FINAL_PURPOSE_AND_INVARIANTS_v0_10_KO.md" in bootstrap
