@@ -4,6 +4,8 @@
 연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
 
 > **공개·비공개 저장소 전체 지도:** [통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
+> **연구자료 운영 시스템: PI-ANCHOR v0.1** — [공식 명칭·영어 원본1/한국어 원본2·운영 계약](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). Project Intersection의 연구 이론이나 IVS-0R과 별도인 **정본·탐색·계보·변경감시·검증 계층**. 기존 도구에서 --system-info로 기능별 구현 범위를, --index-status로 현재 checkout 색인 상태를 확인하며 모든 의미의 무누락·교차저장소 자동검색은 아직 미완료.
+
 
 이 문서는 처음 보는 인간·AI가 저장소 전체를 다시 전수검색하지 않고도 **무엇을 먼저 읽고, 어디를 수정하며, 수정 뒤 무엇을 갱신해야 하는지** 알기 위한 공통 입구다.
 
