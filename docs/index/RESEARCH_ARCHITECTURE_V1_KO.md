@@ -237,3 +237,25 @@ python tools/research_architecture/build_index.py
 6. 워크플로가 합성 fixture를 통과하더라도 **실제 연구의 의미 충실도와 사용자 순편익을 입증했다고 말하지 않는다**.
 
 **후속 실제 검증:** 기존 테스트 자동실행 + 해당 PR에서만 GitHub Actions runner의 비공개 본문을 일회성으로 읽는 색인 smoke. 러너 결과를 공개 저장소/아티팩트로 전송하지 않고, 성공 여부만 출력. 지속 검색 서비스, 외부 독립검증, 새로운 세션 자동 적용, 실제 사용자 업무시간 절감은 **미검증**.
+
+---
+
+## 2026-10-13 증분 탐색 2차 구현: 식별자 관계 후보 + 자동 실행
+
+**상태:** 기존 `tools/research_architecture/build_index.py`의 **실행 코드 변경**. 구현 상태/CI 결과는 해당 PR 및 실행영수증으로 확인해야 하며, 이 문서 자체가 실행증거는 아니다.
+
+- **ID 공동언급 역추적:** `RQ-001`, `CL-001`, `E007`, `F-R001` 등 보수적으로 정의된 안정 연구 ID가 등장하는 파일·줄을 변경된 Git blob에서 증분 색인한다. `--related-id CL-001`로 확인하며 `--delta`의 `shared_id_candidate_paths`에도 연결 후보를 제공한다. **ID 공동언급 = 의존성 후보**이며 지지·반박·인과·기여·검증 근거로 승격하지 않는다. 문자열이 겹친 다른 ID는 분리한다.
+- **구버전 캐시 안전 전환:** 기존 인덱스에 ID 언급 기록이 없으면 `--index-status`가 `STALE`을 반환하고 `--sync` 첫 실행에서 1회 재색인한다. 이후 변화하지 않은 파일은 본문을 다시 읽지 않는다. 코드의 ID 파서가 표현하지 못하는 약어·의역·암묵적 의존관계는 여전히 `UNKNOWN`.
+- **GitHub Actions 자동 검사:** 비공개 `.github/workflows/research-registry-check.yml`의 main push 이벤트마다 기존 구조/테스트를 유지하고, 비공개 정본의 텍스트 색인·현재성·기본 검색·ID 후보 smoke를 추가한다. push 이벤트가 누락·지연돼도 매일 지정된 UTC 시각에 재조사하도록 스케줄을 추가한다. GitHub가 예정시각 실행을 보장하지 않으며 워크플로 비활성화·쿼터·오류 가능성이 있다. **CI 실행은 일회성 임시 검색 캐시로, 이전 CI 실행의 색인을 보존한 영속 서비스가 아니다.** 비공개 본문·검색결과는 Actions runner 임시 파일에만 저장하고 콘솔에는 통과여부만 출력한다.
+- **회귀와 적용범위:** 합성 Fixture로 동일 ID·서로 다른 ID·ID 제거·구 캐시 마이그레이션·검색결과 절단·링크 없이 ID로만 연결된 문서 수정 사례를 시험한다. 실제 문헌 관련성의 완전성이나 검색 의미 정확도는 검증되지 않는다. 0개 검색결과는 ‘그 자료가 없음’의 증명이 아니다.
+- **실제 연구 효과 측정:** 다음 평가에서 원문·반례의 `Recall@k`, 참조 추적 정확성, 색인 갱신 소요시간, GitHub Actions 실행비용과 인간 교정노동 시간을 기존 단순 검색과 비교한다. 검증 없이 ‘실시간 무누락’이나 ‘자율 연구 향상’을 선언하지 않는다.
+
+**사용 예시 (읽기 전용 검색):**
+```bash
+python tools/research_architecture/build_index.py --sync
+python tools/research_architecture/build_index.py --index-status
+python tools/research_architecture/build_index.py --related-id CL-001
+python tools/research_architecture/build_index.py --delta
+```
+
+**보안·권한:** CI에서 원문을 외부 공개저장소에 옮기거나 자동으로 수정하지 않는다. 비공개 자료를 읽을 권한이 없는 별도 사용자·에이전트가 검색 서비스를 사용할 수 있다는 뜻도 아니다. 스케줄은 연구보조 검사이지 사용자의 생계·건강·보상과 무관한 무제한 사용비용을 정당화하지 않는다.
