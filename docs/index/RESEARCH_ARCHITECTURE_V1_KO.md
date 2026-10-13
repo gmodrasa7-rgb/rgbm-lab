@@ -625,3 +625,9 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **실패·보류 조건:** 권한·커밋이 다른 페이지 캐시 재사용, 원문에 섞인 악성 지시의 명령 승격, 부정·HOLD·반례·기여자 잘라내기, 오래된 근거 최신 오인, 비공개→공개 혼합, PIA 자체 검색결과로만 자기 성능을 평가하기. 중대한 오류 시 새로운 패킷 방식을 보류하고 Git 원문 확인으로 복구한다.
 
 **결론:** 선행연구를 학습했다는 것 자체나 후보 아키텍처를 작성했다는 사실은 PIA v0.2 승격 또는 AGI/실제 인지력 향상의 실증이 아니다. 실제 실험결과가 없으므로 **PIA v0.1 유지**. 원기술 저자와 PI 인간 원기여를 별도 기록한다.
+
+### Executed P0 correction / 실제 P0 실패 방호 수정 (2026-10-13)
+
+**Original 1 — English:** A narrow defect in the existing context packet was found during this prior-art review: the initial priority order depended on short retrieved excerpts, so a HOLD/negative marker deep inside the same stored source passage could be classified only *after* ranking and remain hidden behind many ordinary pages. The existing implementation now checks full **indexed passage** warning markers before hot-page scheduling; it reserves a small number of normal relevance pages but keeps remaining warned pages ahead of the long ordinary tail. For a marker beyond the first excerpt, the bounded hot excerpt contains a short **late warning window** plus the beginning of the source instead of merely asserting a risk flag. Two new Git synthetic regressions inject hidden HOLD and 미검증 at late positions under tight character budgets. This is a **bounded indexed-passage improvement**, not proof of finding warning markers in unindexed files, complete scientific contradictions or all source text. CI result, main merge and exact read-back are independent execution gates.
+
+**원본2 — 한국어:** 선행연구를 기존 PIA 코드에 대조하다 **중요한 반례가 문단 뒤쪽에 있는데 앞부분만 검색된 경우 위험 우선순위에서 밀릴 수 있는 결함**을 발견했다. 이에 기존 컨텍스트 패킷 생성 전에 색인된 **전체 문단**의 HOLD·부정결과 표식을 조사하고, 뒤쪽 표식도 제한된 문자 안에 실제 원문 발췌로 함께 싣도록 수정했다. 일반 근거도 일부 보존해 위험표식만으로 맥락 전체를 독점하지 않도록 했다. 뒤쪽 HOLD와 미검증을 인위적으로 심은 회귀검사 2개를 추가했다. 이는 캐시에 들어온 문단 범위의 방호이며, 색인되지 않은 파일이나 무관한 표현의 모든 반례를 탐지한다는 뜻은 아니다. CI 통과·병합·main 재조회 이전에는 구현 완료로 확정하지 않는다.
