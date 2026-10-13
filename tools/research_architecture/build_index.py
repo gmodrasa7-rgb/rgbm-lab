@@ -191,7 +191,7 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
              "changed": 0, "deleted": 0, "unchanged": 0,
              "indexed_text": 0, "skipped_unsupported": 0,
              "skipped_large_or_binary": 0, "cache_file": str(location),
-             "fts5": fts}
+             "fts5": fts, "risk_term_loss_review": []}
     try:
         prior = {r["path"]: (r["oid"], r["state"])
                  for r in conn.execute("SELECT path,oid,state FROM documents")}
@@ -205,6 +205,14 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
         stats["unchanged"] = len(tracked) - len(changed)
         with conn:
             for p in sorted(missing):
+                if prior[p][1] == "INDEXED_TEXT":
+                    old = "\n".join(row["body"] for row in conn.execute(
+                        "SELECT body FROM passages WHERE path=?", (p,))).casefold()
+                    present = [term for term in RISK_TERMS if term in old]
+                    if present:
+                        stats["risk_term_loss_review"].append({
+                            "path": p, "cause": "COMMITTED_FILE_DELETED",
+                            "previously_present": present})
                 _remove_document(conn, p, fts)
                 stats["deleted"] += 1
             for p in sorted(changed):
@@ -223,6 +231,21 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
                                 pass
                     if text is None:
                         state = "SKIPPED_SIZE_OR_ENCODING"
+                if p in prior and prior[p][1] == "INDEXED_TEXT":
+                    old = "\n".join(row["body"] for row in conn.execute(
+                        "SELECT body FROM passages WHERE path=?", (p,))).casefold()
+                    present = [term for term in RISK_TERMS if term in old]
+                    if present:
+                        if text is None:
+                            stats["risk_term_loss_review"].append({
+                                "path": p, "cause": "BECAME_UNSEARCHABLE",
+                                "previously_present": present})
+                        else:
+                            gone = [term for term in present if term not in text.casefold()]
+                            if gone:
+                                stats["risk_term_loss_review"].append({
+                                    "path": p, "cause": "STATUS_TERM_NO_LONGER_PRESENT",
+                                    "previously_present_now_missing": gone})
                 _remove_document(conn, p, fts)
                 if text is not None:
                     state = "INDEXED_TEXT"
@@ -254,6 +277,11 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
             _put_meta(conn, "source_head", head)
             _put_meta(conn, "indexed_at_utc", datetime.now(timezone.utc).isoformat())
             _put_meta(conn, "tree_regular_paths", len(tracked))
+            # Preserve last nonempty warning candidates; never auto-silence on sync.
+            if stats["risk_term_loss_review"]:
+                _put_meta(conn, "unreviewed_risk_candidates",
+                          json.dumps(stats["risk_term_loss_review"], ensure_ascii=False))
+                _put_meta(conn, "risk_candidate_head", head)
         states = {r["state"]: r["count"] for r in conn.execute(
             "SELECT state,COUNT(*) AS count FROM documents GROUP BY state")}
         stats["indexed_text"] = states.get("INDEXED_TEXT", 0)
@@ -278,7 +306,10 @@ def retrieval_status(root, db_path=None):
         status = "CURRENT_HEAD" if indexed == head and paths == len(tracked) else "STALE"
         return {"status": status, "source_head": head, "indexed_head": indexed,
                 "indexed_paths": paths, "source_regular_paths": len(tracked),
-                "excluded_nonregular_paths": skipped, "cache_file": str(location)}
+                "excluded_nonregular_paths": skipped, "cache_file": str(location),
+                "unreviewed_risk_candidates": json.loads(
+                    _meta(conn, "unreviewed_risk_candidates", "[]")),
+                "risk_candidate_detected_head": _meta(conn, "risk_candidate_head")}
     finally:
         conn.close()
 
