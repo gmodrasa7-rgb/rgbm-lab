@@ -7,6 +7,8 @@
 
 이 문서는 저장소를 파일명 순서가 아니라 **연구 의미와 작업 흐름**으로 읽기 위한 최상위 목차다.
 
+**PI 최신 연구 실행 보충:** [v0.2.3 — 영어 원본1 전문·한국어 원본2 동등한 전문](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md). 기존 6단계와 역사적 실패·변화·미관측 선행 연구를 보존하며, 원안·반증·기여·검증비용·복구 게이트를 명시한다. 연구 설계·자동 문서검사는 인간사회 또는 AI 공존 효과의 실증이 아니며 연구기억 소프트웨어 버전은 v0.1이다.
+
 ## T0.1. 용어 바로 찾기 — 공개 연구용어집과 내부 실행용어 구별
 
 **공개 통합 용어집 — 동등한 전문 정본 한 쌍:** [원본1 영어 전문 §12](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-working-glossary) · [원본2 한글 전문 §12](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). 각 전문에 **171개 용어 정의 + 과거 별칭 8건 + A–Z 26개 연구공백**을 동일한 순서로 수록한다. 영어를 먼저 게시하는 것은 국제 열람 순서이지, 한글로 진행된 원안·기여 기록을 격하하거나 한글을 축약 번역본으로 취급한다는 뜻이 아니다. 자세한 뜻은 해당 연구 원문과 [공개 ICM·IndCM 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md), [권력·목표·정보비대칭 공식 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/TERMINOLOGY_POWER_ASYMMETRY_GOAL_INCONGRUENCE_KO.md)를 우선한다.
