@@ -12,6 +12,8 @@
 
 > **전 단계 상위 방호 — 현재 AI·연구자원 한계:** [공개 연구 로드맵 v0.1의 0단계](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_1_EN_KO.md) 적용. LLM 추론·성능 편차, **연구 자본 부족·제한된 토큰 예산에 따른 축약·누락·불완전한 결과**, 할루시네이션, 컨텍스트 제한·세션 간 맥락 손실, 파일 파편화·중복·스파게티화, 검증되지 않은 오류의 재귀 누적을 전제한다. 새 세션에서는 주장보다 **정본·원출처·반례·미관측·미완료 체크포인트**를 먼저 복원한다. 저토큰 응답을 충분한 선행조사·전수검사·완성 결과로 승격하지 않으며, 경로·근거 확인→소범위 수정→재조회·필요한 회귀검사→실패 시 롤백한다. 다른 AI와의 의견 일치는 독립복제가 아니다.
 
+**연구 약어 구분(2026-10-13):** **ICM = 최소 사심 교집합**과 **IndCM = 독립 존속 여력(Independent Continuance Margin)**은 별개다. 과거 후자에 사용한 ICM은 역사적 중복 약어로 보존한다. [공식 공개 이중언어 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md) · [PIA 시스템 내 용어 규칙](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). PIA v0.1 유지.
+
 ## 1. 60초 구조
 
 연구 흐름:
