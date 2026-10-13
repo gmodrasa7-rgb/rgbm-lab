@@ -1,6 +1,6 @@
 # 연구자료 구조 통합 설계 v1
 
-상태: 설계안. 기존 정본은 유지하며 파일 이동·삭제 없음.
+상태: 초기 v1 설계 기록. 현재 PI-ANCHOR v0.1 운영 계약은 본문 마지막에 추가하며 실제 구현/미구현은 기능별 판정한다. 기존 파일 경로·원본 보존.
 
 ## 원칙
 - 기존 DOMAIN_MANIFEST 및 저장소별 정본 경계를 유지한다.
@@ -342,3 +342,69 @@ python tools/research_architecture/build_index.py --read "연구/원문.md" --st
 
 
 **2026-10-13 실패 주입 보완:** 후보 풀의 `limit` 초과분이 실제로 존재하는데, 이전 출력이 단순 상위 N개만 보여주고 `possibly_more_than_displayed=false`로 표시할 수 있는 결함을 발견했다. `candidate_pool_truncated`와 `concept_match_truncated` 상태를 추가했다. 또한 원문 12줄 중 초반 750자만 출력할 때 뒤쪽 `counterexample/HOLD` 경고가 사라질 수 있어, 검색된 **전체 캐시 구간의 경고 표식**을 별도 `caution_markers`에 기록하도록 고쳤다. 이 결과 역시 ‘전체 원문에서 모든 위험 발견’이 아니라 *조회된 구간 내 탐지*로 제한한다. 인간 별도 검증에 비용을 전가하지 않기 위해 경고가 있을 때만 원문 직접 열람을 좁혀 실행한다.
+
+
+---
+
+## PI-ANCHOR v0.1 — Official system contract / 시스템 정식 명칭·운영 계약
+Date: 2026-10-13. Status: NAMED + PARTIALLY IMPLEMENTED; NOT FULLY VALIDATED. This is a project-specific description, not a claim of trademark rights, name uniqueness or scientific novelty.
+
+### Original 1 — English
+
+**PI-ANCHOR: Project Intersection — Artifact Navigation, Change History, Observability & Retrieval.**
+**Definition:** The management/verification layer for research artifacts, provenance, discovery, corrections, regression and continuity; NOT the research theory (Project Intersection), hypothesis (ICM), execution/audit discipline (IVS-0R) or an autonomous intelligence.
+
+**Authority:** The approved owner's current main Git source and its canonical artifact remain authoritative. Search indexes, LLM answers, previous branch snapshots and AI-generated relationships are derived. Human-originated Korean contributions and independent prior-art authorship remain attributed; substantive new public research follows English Original 1 / Korean Original 2 with aligned caveats.
+
+| Module | Responsibility | Current evidenced scope |
+|---|---|---|
+| A0 ROUTE | Resolve owning repo, permission, current vs history | Existing maps/manifests; automatic cross-repo router NOT IMPLEMENTED |
+| A1 ANCHOR | Pinned Git HEAD/blob, path-registry and cache freshness | IMPLEMENTED/TESTED per checkout, no semantic truth guarantee |
+| A2 INDEX | Incrementally index changed supported committed UTF-8 text | IMPLEMENTED/TESTED; excludes uncommitted, binaries, >2MB etc |
+| A3 DISCOVER | Exact strings + BM25/RRF lexical + controlled Korean-English topics | IMPLEMENTED/TESTED; bounded candidate search, not universal meanings |
+| A4 RELATE | Markdown backlinks, stable-ID co-mentions and change candidates | IMPLEMENTED/TESTED; co-mention not proof of support or contradiction |
+| A5 TRACE | Original sources, negative cases, contributors and alternate evidence | Git/registries exist; typed claim-level retraction NOT IMPLEMENTED |
+| A6 GATE | Stale index blocking, selected marker-loss warnings, CI/privacy guards | IMPLEMENTED/TESTED in stated scope; logical conflict judge NOT IMPLEMENTED |
+| A7 RECOVER/PROMOTE | Minimal authorized PR, tests, merged main read-back, later restore | Tool-assisted/manual path exists; automatic edit and cross-session indexed service NOT IMPLEMENTED |
+
+**Source domains:** Private rgbm-lab (PI research), private rgbm-lab-improvements (OCP), private funding (finance), private Hyundai- (investing), public project-intersection-public (approved publication), inactive '-' repository (excluded). Each has its own authorization and current HEAD; no claim of unified real-time multi-repository querying or autonomous cross-domain editing.
+
+**Eight-step workflow:** (1) SELECT approved owner/source commit → (2) DIFF committed paths and blob SHA; declare coverage and stale state → (3) FIND bounded exact/lexical/concept/ID/link candidates → (4) READ source blob and line span, separate citation from relevance/truth → (5) ASSESS impact including negative cases, translation, time, contributor and alternative evidence, with UNKNOWN for unseen links → (6) PROPOSE minimum reversible authorized edit → (7) VERIFY separate tests, merge and read-back, noting that one author evaluating itself is NOT independent → (8) RECOVER next run from main canon, failure and unresolved checkpoint. CI cache is ephemeral, not persistent research memory.
+
+**Hard invariants:** H1 pinned source identity and stale/unknown state; H2 no deletion of original evidence/negative results/credit just for supersession; H3 keyword/ID/AI agreement is not proof; H4 show search truncation/unknown source coverage; H5 no private-to-public leakage; H6 separate writer, assessor and promoter authority when possible; H7 protect user time, health and financial costs independently of PR/document counts and of retrospective redress; H8 critical HOLD with risk-proportional, reversible checks.
+
+**Five acceptance gates:** G1 source HEAD/path parity; G2 exact source-span and cache integrity; G3 gold-query Recall@k including rare counterexamples and false relations; G4 change/rollback/translation-negation/lineage regressions; G5 access isolation, measured benefit and verified main read-back. Passing a synthetic test cannot prove general semantic completeness.
+
+**Interface:** Keep existing tools/research_architecture/build_index.py and its original no-arg registry audit. New --system-info prints a static, machine-readable name, version and actual capability limits (NOT live system health). --index-status gives actual checkout freshness. Existing --sync, --search, --discover, --bridge, --related-id, --impact, --delta and --read remain. The name contract is v0.1, not a maturity/AGI certification. Do not create a parallel canonical archive for branding.
+
+**Predecessors:** Git, W3C PROV https://www.w3.org/TR/prov-overview/ ; W3C data best practices https://www.w3.org/TR/dwbp/ ; SKOS https://www.w3.org/TR/skos-primer/ ; FAIR, RO-Crate, SQLite FTS5, RRF, prior studies above. Attribution belongs to the originating authors. This project's integration/name request belongs to its human research originator.
+
+### 원본2 — 한국어
+
+**PI-ANCHOR: Project Intersection — Artifact Navigation, Change History, Observability & Retrieval.**
+**한국어 정의:** **연구자료 정본·탐색·변경이력·관측·회수 관리체계.** 연구 목적(Project Intersection), ICM 가설, AI 실행·감사 원칙(IVS-0R), 자율 AGI 및 독립 심사자와 구분한다. 이 이름은 프로젝트 내부 명칭이며 독점 상표·전세계 유일성·과학적 신규성 주장이 아니다.
+
+**정본 권한:** 허가된 소유 저장소의 main Git 커밋과 해당 원문이 기준이다. 검색 색인·AI 답변·옛 브랜치·자동 추출 관계는 파생물이다. 인간 연구자의 한국어 원기여·실패·교정 이력과 선행학자 공로를 보존한다. 신규 공개 연구 전문은 영어 원본1·한국어 원본2가 같은 근거·상태·제한을 가져야 한다.
+
+| 모듈 | 책임 | 현재 증거로 확인된 범위 |
+|---|---|---|
+| A0 ROUTE | 소유 저장소·권한·현재/역사 구분 | 목차/manifest 있음, 자동 교차저장소 라우터 미구현 |
+| A1 ANCHOR | Git HEAD/blob, 경로·레지스트리, 색인 현재성 | 단일 checkout 구현·검증, 의미 진실 보증 아님 |
+| A2 INDEX | 바뀐 승인·커밋 UTF-8 텍스트만 재색인 | 구현·검증, 미커밋·바이너리·2MB 초과 등 제외 |
+| A3 DISCOVER | 정확·BM25/RRF 어휘·통제된 한영 개념 후보 | 구현·검증, 의미 전체의 무누락 아님 |
+| A4 RELATE | 명시적 링크·연구 ID·변경영향 후보 | 구현·검증, 공동언급≠지지/반박/인과 |
+| A5 TRACE | 원출처·부정결과·기여자·대체 독립 근거 계보 | Git/등록부 보유, 주장별 자동 정당화 갱신 미구현 |
+| A6 GATE | 오래된 색인 보류·중요 경고 소실 검토·CI/비공개 | 지정 범위 구현·검증, 논리모순 자동판정 미구현 |
+| A7 RECOVER/PROMOTE | 최소 변경·PR·분리 검토·main 재조회·다음 실행 | 도구 보조 실행 존재, 자동승격·세션간 영속색인 미구현 |
+
+**자료실 경계:** 비공개 rgbm-lab은 PI 본연구, 비공개 rgbm-lab-improvements는 OCP, 비공개 funding은 자금, 비공개 Hyundai-는 투자, 공개 project-intersection-public은 승인된 공개 연구, 이름이 '-'인 비활성 저장소는 제외한다. 저장소별 접근권한·HEAD가 다르다. **6개 저장소를 모두 자동 검색·수정하는 시스템이 구현된 것은 아니다.**
+
+**8단계 운용:** ① 권한·정본 커밋 선택 → ② 경로·Git 해시와 색인 차이/미지원/오래됨 검사 → ③ 정확·어휘·개념·ID·링크의 제한된 후보 탐색 → ④ 실제 Git 원문 줄 열람, 출처 존재/관련/진실 구분 → ⑤ 수정 영향·반례·원기여·한영·독립 지지 근거 추적, 미관측은 UNKNOWN → ⑥ 가역적 최소 PR 제안 → ⑦ 별도 검사·병합·main 재조회·롤백 지점 기록(같은 AI의 자기평가는 독립검증 아님) → ⑧ 다음 실행에서 정본·실패·미해결 체크포인트 복원. CI 검색 캐시는 일회성이지 영속 메모리가 아니다.
+
+**보존 규칙:** H1 HEAD/원문 OID 불일치 STALE/UNKNOWN; H2 원본·반례·실패·기여 이력 보존; H3 공동 ID·검색점수·AI 다수의견≠입증; H4 미지원 자료·잘린 결과·관측불가·이벤트 지연 표기; H5 비공개→공개 자동 전송 금지; H6 작성·평가·승격 권한 분리 및 이탈·복구; H7 사용자 시간·건강·비용을 산출물 수와 분리하며 과거 기여 정산과 미래 업무는 독립; H8 중대한 HOLD 보존, 저위험 가역적 작업에 무기한 검증 부담 금지.
+
+**합격 게이트 5개:** G1 고정 HEAD 경로 대조; G2 원문 줄·해시·색인 무결성; G3 평가 질문 Recall@k·드문 반례·허위 관계; G4 변경·롤백·한영 부정문·계보 회귀; G5 비공개 격리·사용자 순편익·main 재조회. 합성 테스트 합격을 실제 자료의 전체 의미 누락 0으로 과장 금지.
+
+**운영 명령:** 기존 tools/research_architecture/build_index.py 유지. --system-info는 명칭·버전·기능별 완료경계의 정적 기계판독 정보이며 실시간 진단이 아니다. --index-status가 checkout 색인 상태를 별도로 확인한다. 기존 --sync, --search, --discover, --bridge, --related-id, --impact, --delta, --read와 기본 레지스트리 감사를 유지한다. **v0.1은 명칭·운영 계약 버전**, 전체 시스템 또는 지능의 완성도가 아니다.
+
+**선행연구·공로:** Git, W3C PROV https://www.w3.org/TR/prov-overview/ ; 데이터 웹 관행 https://www.w3.org/TR/dwbp/ ; SKOS https://www.w3.org/TR/skos-primer/ ; FAIR, RO-Crate, FTS5, RRF 및 앞선 문헌의 공로는 각각 원저자에게 귀속한다. 이 시스템을 통합 명명·구체화하자는 인간 원기여와 AI 코드·문서·실패교정 기여는 따로 기록한다.
