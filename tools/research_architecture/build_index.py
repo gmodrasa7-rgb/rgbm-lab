@@ -319,7 +319,7 @@ def retrieval_status(root, db_path=None):
     if not location.exists():
         return {"status": "NO_INDEX", "source_head": head,
                 "cache_file": str(location), "source_regular_paths": len(tracked)}
-    conn, _ = _connect_index(location)
+    conn, fts = _connect_index(location)
     try:
         indexed = _meta(conn, "source_head")
         cached = {r["path"]: r["oid"] for r in conn.execute(
@@ -329,8 +329,8 @@ def retrieval_status(root, db_path=None):
         # Metadata parity is cheap and detects stale/wrong source identities.
         oid_parity = cached == tracked
         passage_rows = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
-        fts_rows = conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0]
-        fts_parity = passage_rows == fts_rows
+        fts_rows = conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0] if fts else None
+        fts_parity = (passage_rows == fts_rows) if fts else True
         status = ("CURRENT_HEAD" if indexed == head and oid_parity and fts_parity
                   and _meta(conn, "ref_index_format") == REF_INDEX_VERSION else "STALE")
         return {"status": status, "source_head": head, "indexed_head": indexed,
