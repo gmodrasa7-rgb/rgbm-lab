@@ -4,6 +4,7 @@
 연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
 
 > **공개·비공개 저장소 전체 지도:** [통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
+> **PIA(피아) v0.1 업그레이드 목표:** [PI 연구 로드맵의 PIA v0.1→v0.2~v1.0 목표·검증 게이트](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_2_EN_KO.md) · [비공개 구현 우선순위와 재현·롤백 경계](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). 향후 버전은 미달성 계획이며, 현재 운영 버전은 v0.1.
 > **연구자료 운영 시스템: PI-ANCHOR v0.1** — [공식 명칭·영어 원본1/한국어 원본2·운영 계약](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). Project Intersection의 연구 이론이나 IVS-0R과 별도인 **정본·탐색·계보·변경감시·검증 계층**. 기존 도구에서 --system-info로 기능별 구현 범위를, --index-status로 현재 checkout 색인 상태를 확인하며 모든 의미의 무누락·교차저장소 자동검색은 아직 미완료.
 
 
