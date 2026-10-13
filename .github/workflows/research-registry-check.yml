@@ -23,7 +23,7 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Private retrieval source-anchored smoke (no text exported)
-        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-') || startsWith(github.head_ref, 'feature/pi-anchor-system-') || startsWith(github.head_ref, 'docs/pia-roadmap-') || startsWith(github.head_ref, 'research/pia-prior-art-') || startsWith(github.head_ref, 'feature/pia-layered-context-') || startsWith(github.head_ref, 'research/pia-context-window-') || startsWith(github.head_ref, 'fix/pia-git-verified-memory-'))) }}
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-') || startsWith(github.head_ref, 'feature/pi-anchor-system-') || startsWith(github.head_ref, 'docs/pia-roadmap-') || startsWith(github.head_ref, 'research/pia-prior-art-') || startsWith(github.head_ref, 'feature/pia-layered-context-') || startsWith(github.head_ref, 'research/pia-context-window-') || startsWith(github.head_ref, 'fix/pia-git-verified-memory-') || startsWith(github.head_ref, 'fix/pia-recall-hidden-warning-'))) }}
         run: |
           python tools/research_architecture/build_index.py --system-info > "$RUNNER_TEMP/pi-anchor-contract.json"
           python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
@@ -69,6 +69,8 @@ jobs:
           assert f["matched_concepts"] == ["PI-EXIT-CHOICE"]
           assert pack["source_head"] == b["source_head"]
           assert pack["source_validation"] == "PINNED_HEAD_BLOB_LINE_BYTES"
+          assert pack["independent_warning_pool_scope"] == "SUPPORTED_INDEXED_PASSAGES_ONLY"
+          assert pack["warning_marker_proves_query_refutation"] is False
           assert pack["source_validated_candidates"] >= len(pack["hot_spans"])
           assert pack["unobserved_source_coverage"] == "UNKNOWN"
           assert pack["status"] == "BOUNDED_SOURCE_ANCHORED_CONTEXT_NOT_COGNITIVE_UPGRADE"

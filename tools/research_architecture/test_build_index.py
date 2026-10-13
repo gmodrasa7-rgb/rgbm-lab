@@ -886,6 +886,49 @@ class PIALayeredContextMemoryTests(IncrementalRetrievalTests):
             retrieval_context_pack(self.root, "공통 연구", budget_chars=900,
                                    db_path=self.db)
 
+
+    def test_rare_hold_outside_normal_top_k_enters_context_first(self):
+        for i in range(65):
+            self.write(f"a/ordinary_{i:02d}.md", "협력 모델")
+        self.write("z/hidden_hold.md",
+                   "협력 모델 " + ("정상 조건 " * 110)
+                   + " HOLD: 중요한 반례가 발견되었다")
+        self.commit()
+        self.sync()
+        baseline = retrieval_discover(self.root, "협력", limit=40, db_path=self.db)
+        self.assertNotIn("z/hidden_hold.md",
+                         [r["path"] for r in baseline["matches"]])
+        packet = retrieval_context_pack(self.root, "협력",
+                                        budget_chars=2000, db_path=self.db)
+        self.assertIn("z/hidden_hold.md", packet["hot_spans"][0]["source"])
+        self.assertTrue(packet["hot_spans"][0]["warning_candidate"])
+        self.assertIn("INDEPENDENT_WARNING_POOL", packet["hot_spans"][0]["source_lanes"])
+        self.assertIn("HOLD", packet["context_text"])
+        self.assertEqual(packet["source_validation"], "PINNED_HEAD_BLOB_LINE_BYTES")
+        self.assertFalse(packet["warning_marker_proves_query_refutation"])
+
+    def test_warning_reserve_exhaustion_is_disclosed(self):
+        for i in range(18):
+            self.write(f"warnings/w_{i:02d}.md", "비대칭 구조 HOLD 미검증 사례")
+        self.commit()
+        self.sync()
+        packet = retrieval_context_pack(self.root, "비대칭",
+                                        budget_chars=1100, db_path=self.db)
+        self.assertTrue(packet["independent_warning_pool_truncated"])
+        self.assertEqual(packet["independent_warning_candidates_in_bounded_pool"], 8)
+        self.assertTrue(packet["retrieval_pool_may_be_truncated"])
+        self.assertEqual(packet["independent_warning_pool_scope"],
+                         "SUPPORTED_INDEXED_PASSAGES_ONLY")
+
+    def test_warning_reserve_does_not_promote_unrelated_marker(self):
+        self.write("relevant.md", "이탈권과 보상 조건")
+        self.write("unrelated.md", "과일 수확 HOLD 별도 사건")
+        self.commit()
+        self.sync()
+        packet = retrieval_context_pack(self.root, "이탈권", db_path=self.db)
+        self.assertNotIn("unrelated.md", packet["context_text"])
+        self.assertEqual(packet["independent_warning_candidates_in_bounded_pool"], 0)
+
     def test_empty_query_and_bad_budget_fail_without_mutation(self):
         self.write("a.md", "별개 사실")
         self.commit()

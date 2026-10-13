@@ -652,6 +652,46 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
 
 
 
+
+def _context_warning_reserve(conn, fts, query, limit=8):
+    """Seek query-matching caution passages OUTSIDE normal top-k candidates.
+
+    Uses existing FTS token postings where available, or a bounded fallback
+    query against the indexed passage table, never Git full-corpus re-reading.
+    A warning marker in a matching passage is a review candidate, NOT proof.
+    """
+    words = list(dict.fromkeys(re.findall(r"[^\W_]{2,}", query.casefold(), re.UNICODE)))[:8]
+    terms = tuple(dict.fromkeys(BRIDGE_CAUTION_TERMS +
+                                ("실패", "negative_result", "부정결과", "정정")))
+    caution_clause = " OR ".join("instr(lower(p.body), ?) > 0" for _ in terms)
+    if fts and words:
+        tokens = ' OR '.join('"' + w.replace('"', '""') + '"*' for w in words)
+        statement = (
+            "SELECT p.path,p.line_start,p.line_end FROM passages_fts "
+            "JOIN passages p ON p.path=passages_fts.path "
+            "AND p.line_start=passages_fts.line_start "
+            f"WHERE passages_fts MATCH ? AND ({caution_clause}) "
+            "ORDER BY bm25(passages_fts),p.path,p.line_start LIMIT ?")
+        args = (tokens, *terms, limit + 1)
+        method = "FTS5_TOPIC_AND_CAUTION_INDEXED_PASSAGES"
+    else:
+        statement = (
+            "SELECT p.path,p.line_start,p.line_end FROM passages p "
+            f"WHERE instr(lower(p.body), ?) > 0 AND ({caution_clause}) "
+            "ORDER BY p.path,p.line_start LIMIT ?")
+        args = (query.strip().casefold(), *terms, limit + 1)
+        method = "EXACT_QUERY_SCAN_INDEXED_PASSAGES"
+    rows = conn.execute(statement, args).fetchall()
+    return {
+        "candidates": [{"path": r["path"], "line_start": r["line_start"],
+                        "line_end": r["line_end"]} for r in rows[:limit]],
+        "truncated": len(rows) > limit,
+        "method": method,
+        "source_scope": "SUPPORTED_INDEXED_PASSAGES_ONLY",
+        "query_related_warning_is_actual_refutation": False,
+    }
+
+
 def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
     """Build bounded source-anchored context tiers from PIA's existing cache.
 
@@ -677,8 +717,9 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
     pinned_head, pinned_blobs, _ = _git_snapshot(root)
     if pinned_head != head:
         raise ValueError("Git HEAD changed between freshness and context read")
-    conn, _ = _connect_index(_db_location(root, db_path))
+    conn, fts = _connect_index(_db_location(root, db_path))
     try:
+        independent_warnings = _context_warning_reserve(conn, fts, query)
         by_key = {}
         def ingest(items, lane, priority=False):
             for item in items:
@@ -693,6 +734,9 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
                 if priority:
                     slot["warning_candidate"] = True
 
+        # This indexed risk lane independently scans query-relevant warnings:
+        # top-k candidate truncation must not silently hide rare HOLD sources.
+        ingest(independent_warnings["candidates"], "INDEPENDENT_WARNING_POOL", True)
         ingest(discovered["matches"], "LEXICAL")
         ingest(bridged["bridged_candidates"], "CONTROLLED_CONCEPT")
         ingest(discovered["counterevidence_review_candidates"], "WARNING_REVIEW", True)
@@ -845,7 +889,13 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
             "warning_candidates_unloaded": max(0, warnings_found-warnings_loaded),
             "retrieval_pool_may_be_truncated": (
                 discovered["possibly_more_than_displayed"] or
-                bridged["possibly_more_than_displayed"]),
+                bridged["possibly_more_than_displayed"] or
+                independent_warnings["truncated"]),
+            "independent_warning_pool_method": independent_warnings["method"],
+            "independent_warning_candidates_in_bounded_pool": len(independent_warnings["candidates"]),
+            "independent_warning_pool_truncated": independent_warnings["truncated"],
+            "independent_warning_pool_scope": independent_warnings["source_scope"],
+            "warning_marker_proves_query_refutation": False,
             "bounded_excerpt_truncation_possible": any(x["excerpt_truncated"] for x in hot),
             "integrity": "ALL_RETURNED_CANDIDATE_PASSAGES_MATCH_COMMITTED_GIT_BLOBS",
             "source_validation": "PINNED_HEAD_BLOB_LINE_BYTES",
