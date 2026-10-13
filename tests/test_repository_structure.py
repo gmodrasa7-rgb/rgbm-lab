@@ -41,6 +41,19 @@ def test_current_repository_navigation_structure_is_internally_consistent():
     assert "한국어 최신 current가 정본이다." not in agent_rule
 
 
+def test_current_edit_guide_preserves_public_bilingual_canon_and_historical_snapshot():
+    """A stale human navigation snapshot and an internal KO rule must not silently supersede current publication rules."""
+    guide = (ROOT / "docs/index/WHERE_TO_EDIT_KO.md").read_text(encoding="utf-8")
+    toc = (ROOT / "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md").read_text(encoding="utf-8")
+    assert "영어 원본1 + 한국어 원본2의 동등한 전문" in guide
+    assert "HOLD_LANGUAGE_GATE" in guide
+    assert "영어는 실제 외부 필요가 있을 때만" not in guide
+    assert "한국어 current artifact만 수정한다." not in guide
+    assert "역사적 구조검사 스냅샷 — 2026-10-02" in toc
+    assert "2026-10-13 현재 파일 수 또는 현재 경로 무결성의 증거가 아니다." in toc
+    assert "## 현재 검증 체크포인트 — 2026-10-02" not in toc
+
+
 def test_validator_detects_root_readme_drift(tmp_path):
     shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
     repo = tmp_path / "repo"

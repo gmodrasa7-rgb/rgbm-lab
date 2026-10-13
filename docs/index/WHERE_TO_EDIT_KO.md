@@ -2,8 +2,10 @@
 
 상태: **ACTIVE MAINTAINER / AGENT ROUTING GUIDE**
 
-**자료관리 시스템 명칭: PI-ANCHOR v0.1.** 기능·계약 정본은 [RESEARCH_ARCHITECTURE_V1_KO.md](RESEARCH_ARCHITECTURE_V1_KO.md), 기존 실행코드는 ../../tools/research_architecture/build_index.py, 기존 회귀검사는 같은 폴더 test_build_index.py, 기존 CI는 .github/workflows/research-registry-check.yml. 이름만 정한다고 새 파일·중복 정본·새 저장소를 만들지 않는다.
+**자료관리 시스템 명칭: 교집합 연구기억 v0.1 (내부 식별자 PI-ANCHOR 유지).** 기능·계약 정본은 [RESEARCH_ARCHITECTURE_V1_KO.md](RESEARCH_ARCHITECTURE_V1_KO.md), 기존 실행코드는 ../../tools/research_architecture/build_index.py, 기존 회귀검사는 같은 폴더 test_build_index.py, 기존 CI는 .github/workflows/research-registry-check.yml. 이름만 정한다고 새 파일·중복 정본·새 저장소를 만들지 않는다.
 
+
+**언어 적용범위:** 비공개 연구의 작업언어는 한국어이고, **신규 공개 연구 정본은 영어 원본1 + 한국어 원본2의 동등한 전문**이 필수다. 두 원본의 의미·근거·실패·기여자·권리 상태가 불일치하면 완료가 아니라 `HOLD_LANGUAGE_GATE`다. 현행 상세 규칙은 [정본 언어 정책 v0.3](../../governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)을 따른다. 과거 파일을 일괄 번역하거나 덮어쓰지 않는다.
 
 ## 작업별 라우팅
 
@@ -28,7 +30,7 @@
 
 ### 내용만 수정
 - 같은 경로·역할·lifecycle
-- 정본 파일 수정
+- 정본 파일 수정 (새 공개 전문은 EN1/KO2 동등성 검사 포함)
 - read-back
 - 전체 tree 재검사 금지
 
@@ -46,11 +48,12 @@
 
 ## 새 파일 이름
 
-- 한국어 현재 정본: `<NAME>_vX_Y_KO.md`
+- 비공개 내부 한국어 작업 정본: `<NAME>_vX_Y_KO.md`
+- **새로 공개할 연구 전문:** `<NAME>_vX_Y_EN.md`(영어 원본1) + `<NAME>_vX_Y_KO.md`(동등한 한국어 원본2). 같은 버전·근거·상태·기여 계보를 유지한다.
 - 기계상태: `<NAME>_vX_Y.json`
-- 날짜 핵심 감사/사고: `<NAME>_YYYY-MM-DD_KO.md`
-- 영어는 실제 외부 필요가 있을 때만 `_EN`
-- 새 무접미사 본문은 만들지 않는다.
+- 날짜별 비공개 감사/사고: `<NAME>_YYYY-MM-DD_KO.md` (공개 연구 정본으로 승격 시는 전문 쌍 필요)
+- 기계 스키마·실행코드·원시 측정치는 언어 정본의 예외이며 연구 해석을 공개하면 동등한 전문 필요.
+- 새 무접미사 중복 연구 본문은 만들지 않는다.
 
 ## 완료조건
 
@@ -71,7 +74,7 @@
 
 ### 기존 내용만 수정
 1. local INDEX/registry로 current artifact를 확인한다.
-2. 한국어 current artifact만 수정한다.
+2. 비공개 내부 current는 한국어 작업 정본을 수정한다. 공개 연구 정본을 수정할 때는 영어 원본1과 한국어 원본2의 대응 절·주장·근거·기여 상태를 함께 검수·수정한다.
 3. read-back으로 의도한 내용이 반영됐는지 확인한다.
 4. 경로·역할·상태가 안 바뀌었다면 전체 색인과 classification은 건드리지 않는다.
 
