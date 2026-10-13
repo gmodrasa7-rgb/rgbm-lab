@@ -804,6 +804,38 @@ class PIALayeredContextMemoryTests(IncrementalRetrievalTests):
         self.assertGreater(packet["candidate_spans_omitted_from_text"], 0)
         self.assertTrue(packet["bounded_excerpt_truncation_possible"] or not packet["hot_spans"])
 
+
+    def test_long_passage_late_hold_is_promoted_before_unwarned_candidates(self):
+        for i in range(8):
+            self.write(f"a/evidence_{i}.md", "협력 가설은 유리하다는 예비 설명")
+        self.write("z/hidden_counterexample.md",
+                   "협력 가설에 관한 조사 " + ("중립적인 조건 기록 " * 125)
+                   + " HOLD: 핵심 반례가 뒤쪽에서 발견됨")
+        self.commit("source")
+        self.sync()
+        packet = retrieval_context_pack(self.root, "협력", budget_chars=2200,
+                                        db_path=self.db)
+        self.assertTrue(packet["hot_spans"])
+        self.assertIn("z/hidden_counterexample.md",
+                      packet["hot_spans"][0]["source"])
+        self.assertTrue(packet["hot_spans"][0]["warning_excerpt_anchored"])
+        self.assertIn("HOLD", packet["context_text"])
+        self.assertGreaterEqual(packet["warning_candidates_loaded"], 1)
+
+    def test_context_late_warning_remains_source_candidate_not_verified_fact(self):
+        self.write("source.md", "연구 신호 " + ("경계 없음 " * 100)
+                   + " 미검증: 반례 후보를 점검해야 한다")
+        self.commit("source")
+        self.sync()
+        packet = retrieval_context_pack(self.root, "연구 신호",
+                                        budget_chars=1600, db_path=self.db)
+        self.assertIn("미검증", packet["context_text"])
+        self.assertTrue(packet["hot_spans"][0]["warning_candidate"])
+        self.assertTrue(packet["hot_spans"][0]["warning_excerpt_anchored"])
+        self.assertIn("CANDIDATE_NOT_VALIDATED", packet["context_text"])
+        self.assertEqual(packet["independent_relevance_validation"],
+                         "NOT_PERFORMED")
+
     def test_empty_query_and_bad_budget_fail_without_mutation(self):
         self.write("a.md", "별개 사실")
         self.commit()
