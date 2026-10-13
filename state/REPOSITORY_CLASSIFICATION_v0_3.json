@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1545,
+    "total_registered_paths": 1546,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -58,7 +58,7 @@
     "EXECUTION_REPRODUCTION": 126,
     "NAVIGATION_CORE": 48,
     "PROVENANCE_ARCHIVE": 268,
-    "GOVERNANCE_PROCESS": 143,
+    "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 95,
     "REVIEW_AUDIT": 174,
     "EVIDENCE_TESTS": 374,
@@ -173,7 +173,8 @@
     "state/MASTER_FINAL_PURPOSE_EXECUTION_STATE_2026-10-09.json",
     "state/PERSISTENCE_RECONCILIATION_2026-10-10.md",
     "theory/POWER_ASYMMETRY_GOAL_INCONGRUENCE_TERMINOLOGY_v0_1_KO.md",
-    "theory/STRUCTURAL_POSITION_ADVANTAGE_TERMINOLOGY_v0_1_KO.md"
+    "theory/STRUCTURAL_POSITION_ADVANTAGE_TERMINOLOGY_v0_1_KO.md",
+    "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md"
   ],
   "entries": [
     {
@@ -7385,6 +7386,16 @@
       "secondary_role": "GOVERNANCE_ARTIFACT",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md",
+      "sha": "4a8c275c2a75c36834d914fb8049047dfc7ad7d9",
+      "size": 6769,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "GOVERNANCE_PROCESS",
+      "secondary_role": "GOVERNANCE_ARTIFACT",
+      "classification_basis": "scope_readback_not_legal_review",
+      "language_role": "en_ko"
     },
     {
       "path": "governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-18.md",
@@ -15660,14 +15671,23 @@
     "date": "2026-10-13",
     "source_head": "4e1788534970682262b84d5068335003e3db54d8",
     "added_paths": 67,
-    "registered_paths": 1545,
+    "registered_paths": 1546,
     "semantic_scope": "Provisional 3-path registration from live PR checkout audit; path equality subject to GitHub CI, snapshot SHA/semantic validation not implied",
     "missing": "PR_CI_GATE_PENDING",
     "stale": "PR_CI_GATE_PENDING",
     "additional_registered_paths_2026_10_13": [
       "docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md",
       "governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md",
-      "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md"
-    ]
+      "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md",
+      "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md"
+    ],
+    "continuity_extension": {
+      "path": "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md",
+      "source_ref": "governance/technical-lineage-contributor-continuity-20261013",
+      "source_blob_sha": "4a8c275c2a75c36834d914fb8049047dfc7ad7d9",
+      "evidence": "branch file read-back",
+      "file_level_rights_audit": "NOT_COMPLETE",
+      "status": "PENDING_CI_PATH_SET_REVIEW"
+    }
   }
 }

@@ -4,6 +4,7 @@
 - 기준 main commit: `51800632f6cfad691a549f321a7e112dd62e4bd8`
 - 기준 Git tree: `1477230d69922d72d449202790b1a39b1ea47f70`, `truncated=false`
 - **2026-10-13 증분 경로 갱신:** 기존 1542 + 발견 누락 3 = **1545개**. 아래 2026-10-12 source commit/tree SHA는 역사적 스냅샷이며 새 커밋을 검증했다는 뜻이 아니다. 현재 PR의 경로집합은 GitHub CI로 별도 검사.
+- **2026-10-13 비공개 기여계보 신규 경로 +1:** 본 PR에서 총 1546개 경로 집합 일치 여부를 CI로 확인한다. 역사적 스냅샷 SHA를 최신값으로 오해하지 않는다.
 - 경로 존재만 검증. 주장·유전자·의도·인과·독립 복제의 증거가 아님.
 - 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
@@ -14,7 +15,7 @@
 - experiments: 267
 - research: 240
 - theory: 231
-- governance: 172
+- governance: 175
 - docs: 165
 - audits: 112
 - state: 75
@@ -785,7 +786,7 @@
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_EN.md`
 - `theory/archive/superseded/UNKNOWN_FRONTIER_EXPANSION_REASONING_UCP_v0_2_KO.md`
 
-## governance — 174
+## governance — 175
 
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_EN.md`
 - `governance/AUDIT_RECEIPT_GITHUB_ROLE_REVERSAL_2026-10-03_KO.md`
@@ -820,6 +821,7 @@
 - `governance/COMPLETION_GATE_STATUS_2026-09-13_v4.json`
 - `governance/CONTINUITY_CHECKPOINT_2026-09-15_0001.json`
 - `governance/CONTINUITY_CHECKPOINT_2026-09-15_0002.json`
+- `governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md`
 - `governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-18.md`
 - `governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-20_EN.md`
 - `governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_2026-09-20_KO.md`
