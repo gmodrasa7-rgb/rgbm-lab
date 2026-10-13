@@ -683,3 +683,29 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **한계:** 위험 단어 존재는 그 주제에 대한 진짜 반증·악의·거짓의 증거가 아니다. 미지원 파일·전혀 다른 표현·자동으로 검색할 수 없는 미관측 자료는 여전히 놓칠 수 있다. 매 질문에 원본 Git 전수를 읽지는 않지만 색인을 추가로 질의하는 비용이 생긴다. 독립적인 블라인드 평가 전에는 더 똑똑한 AI 또는 일반 검색 재현율이 높아졌다고 주장하지 않는다.
 
 **시험:** 일반 65건 뒤에 숨은 HOLD, 위험 후보 18건에서 최대 8개 제한 표시, 무관한 HOLD는 다른 질문에 포함하지 않는 시험. 실제 효익/지연/검수비가 확인될 때만 향후 PIA 버전을 승격한다. 현재 **PIA v0.1** 유지.
+
+---
+
+## 2026-10-13 Safe display-name migration / 대외 명칭의 충돌 예방 전환
+
+**Current product-neutral descriptor: Project Intersection Research Memory / 교집합 연구기억.** Existing PI-ANCHOR and PIA machine identifiers and prior documentation remain historical and API-compatibility aliases; CLI paths, Git filenames, prior case IDs, and reference anchors must not be bulk-renamed. PIA software interface contract remains **v0.1**.
+
+### Original 1 — English
+
+**Problem verified:** The legacy system nickname `PIA` overlaps the established Private Internet Access software identifier (including a US trademark record), OCP is associated with Open Compute Project, ROS is associated with Robot Operating System, ERP normally denotes enterprise resource planning, and STI is widely used for sexually transmitted infections. These overlaps cause **plausible public confusion**, not automatic trademark liability or proof of infringement. Short research acronyms also reduce discoverability and can unintentionally sound like novel, verified scientific mechanisms.
+
+**Decision:** In new public explanations use **full descriptive research titles**: Project Intersection; Minimal Self-Interest Intersection / 최소 사심 교집합; Independent Continuance Margin / 독립 존속 여력; research execution and verification protocol; Project Intersection Research Memory; organic embodiment research; reassessment-pending research; short-horizon incentives; evaluation-reprocessing authority. For PA/GI/IA/INC/BHV, ELC/GSC/RECA, UFER/UCP/IOSC, use the full established concept phrase or Korean explanatory name first. No unverified novel English backronyms. Terms drawn from external science such as HBM, CXL, W3C PROV, RRF, PagedAttention, Robot Operating System retain their **original author's/source labels only when accurately cited**, not as a PI product.
+
+**Software compatibility:** `--system-info` exposes `call_name=Project Intersection Research Memory`, `call_name_ko=연구기억`, `public_display_name_ko=교집합 연구기억`, explicit `legacy_call_name=PIA`, and current version 0.1. Machine `slug=PI-ANCHOR` and existing code/CLI paths are stable to protect previous scripts, tests, contributor and failure lineage. Existing `terminology.ICM` and `terminology.IndCM` keys remain stable storage identifiers but advertise separate descriptive public labels. The public status `REASSESS_PENDING` represents the earlier research-only `ROS` label; previous serialized statuses remain historical until a separately tested data migration. A reader must not infer that the name was registered, cleared worldwide, authorized by any named company or checked in every goods/services class.
+
+**Prior sources and status:** [PIA company terms](https://www.privateinternetaccess.com/terms-of-service); [US PIA trademark record](https://trademarks.justia.com/866/86/pia-86686565.html); [Open Compute Project trademark guidance](https://www.opencompute.org/documents/ocp-trademark-usage-guidelines); [Open Robotics ROS policies](https://www.ros.org/blog/media); [SAP ERP](https://www.sap.com/products/erp.html); [CDC STI](https://www.cdc.gov/sti/); [USPTO confusion and related services](https://www.uspto.gov/trademarks/search/likelihood-confusion); [Korea KIPRIS](https://www.kipris.or.kr/). **This is preventative editorial/technical risk reduction, NOT legal advice, a registered mark check by class, or a guarantee against suit.** Full legal clearance for any future commercial name requires the relevant jurisdictions, classes, similar spellings/logos and live ownership records.
+
+### 원본2 — 한국어
+
+**명칭 충돌 문제:** 기존 PIA는 VPN 소프트웨어 브랜드와, OCP는 Open Compute Project와, ROS는 Robot Operating System과 동일한 약어를 사용한다. ERP는 기업의 전사적 자원관리, STI는 의학의 성매개감염과 널리 겹친다. 이 사실만으로 연구 사용이 곧바로 위법이 되는 것은 아니다. 다만 새로운 공개 소프트웨어·연구 이름으로 고유 상표처럼 사용하면 불필요한 출처 혼동을 부를 수 있다.
+
+**신규 공개표기:** **교집합 연구기억**(구 PIA/PI-ANCHOR), **유기기질·체화 연구**(구 OCP), **재검토 보류**(구 ROS), **단기 유인**(구 STI), **평가 재처리권**(구 ERP). 최소 사심 교집합·독립 존속 여력·연구 실행·검증원칙·권력비대칭·목표불일치·정보비대칭·관측행동·미지경계 탐색·생성잉여 포획 등 연구 용어도 풀어 쓴다. 과거 약어는 검색용 표기이거나 데이터 식별자이며 원문 역사와 실험 ID를 소급 덮어쓰지 않는다.
+
+**프로그램 호환성:** GitHub 명세·테스트·이전 스크립트의 `slug=PI-ANCHOR`, `terminology.ICM/IndCM`, CLI 파일경로는 안정적으로 보존한다. `--system-info`가 외부 노출 명칭, 옛 별칭, 권리조사 미완료 상태를 기계적으로 반환하도록 바꾸고 회귀검사에 포함한다. ROS 데이터는 별도 안전한 마이그레이션 없이 변경하지 않는다. 현재 기능버전은 v0.1이다.
+
+**법적 한계:** 명칭 변경은 소송 가능성을 낮추기 위한 신중한 편집이며 **상표의 등록가능성·비침해·무소송을 보증하지 않는다.** 향후 상업적 상품명으로 채택할 때는 각 국가 KIPRIS/USPTO 등의 유효 권리, 지정상품·서비스업, 유사 명칭·표장·사용증거를 별도 조사해야 한다. 타사와 제휴·승인·후원받았다는 표시는 금지한다.
