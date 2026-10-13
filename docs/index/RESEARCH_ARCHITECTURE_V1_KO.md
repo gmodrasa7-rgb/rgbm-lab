@@ -631,3 +631,30 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **Original 1 — English:** A narrow defect in the existing context packet was found during this prior-art review: the initial priority order depended on short retrieved excerpts, so a HOLD/negative marker deep inside the same stored source passage could be classified only *after* ranking and remain hidden behind many ordinary pages. The existing implementation now checks full **indexed passage** warning markers before hot-page scheduling; it reserves a small number of normal relevance pages but keeps remaining warned pages ahead of the long ordinary tail. For a marker beyond the first excerpt, the bounded hot excerpt contains a short **late warning window** plus the beginning of the source instead of merely asserting a risk flag. Two new Git synthetic regressions inject hidden HOLD and 미검증 at late positions under tight character budgets. This is a **bounded indexed-passage improvement**, not proof of finding warning markers in unindexed files, complete scientific contradictions or all source text. CI result, main merge and exact read-back are independent execution gates.
 
 **원본2 — 한국어:** 선행연구를 기존 PIA 코드에 대조하다 **중요한 반례가 문단 뒤쪽에 있는데 앞부분만 검색된 경우 위험 우선순위에서 밀릴 수 있는 결함**을 발견했다. 이에 기존 컨텍스트 패킷 생성 전에 색인된 **전체 문단**의 HOLD·부정결과 표식을 조사하고, 뒤쪽 표식도 제한된 문자 안에 실제 원문 발췌로 함께 싣도록 수정했다. 일반 근거도 일부 보존해 위험표식만으로 맥락 전체를 독점하지 않도록 했다. 뒤쪽 HOLD와 미검증을 인위적으로 심은 회귀검사 2개를 추가했다. 이는 캐시에 들어온 문단 범위의 방호이며, 색인되지 않은 파일이나 무관한 표현의 모든 반례를 탐지한다는 뜻은 아니다. CI 통과·병합·main 재조회 이전에는 구현 완료로 확정하지 않는다.
+
+---
+
+## PIA source-verified working memory: fail-closed Git read-back (2026-10-13)
+## PIA 검증형 작업기억: Git 정본 대조와 오염 차단
+
+**Status:** PIA **v0.1** targeted correction. Source content integrity is a different property from (a) Git-HEAD metadata freshness, (b) SQLite internal/FTS consistency, (c) search recall, (d) human scientific verification and (e) inference model quality. No agent-weight or KV cache update.
+
+### Original 1 — English
+
+**Found failure class:** Prior --context-pack trusted mutable SQLite passage bodies after checking Git HEAD and document SHA metadata, while the index status could still return CURRENT_HEAD if a malicious or accidental cache edit preserved row counts and blob metadata. The LLM could then read a false source excerpt with a genuine-looking Git OID. This is **evidence laundering via a derived cache**, even without a changed canonical repository.
+
+**Implemented P0 design:** Before assembling any returned hot or cold candidate, resolve its cached file path and OID against a pinned, committed Git tree, fetch exact immutable blob bytes using git cat-file (reuse the blob once per invocation), decode the committed UTF-8 lines, and compare **the entire indexed passage** and line range byte-for-byte at the Unicode text level. Abort all output with a stable code CON­TEXT_SOURCE_UNVERIFIED on any source mismatch. Do not return partial or corrupted context. Recheck Git HEAD before return to detect concurrent ref changes. The retrieval query and candidate ranking still originate from the derived index; this is **not** a proof that the searcher retrieved every relevant source or that FTS ranking is correct. Full index audit remains --audit-index.
+
+**Cost and operating tradeoff:** Reads at most one committed blob per distinct observed OID for this packet instead of recursively reading the full repository; up to the known 2 MB index source ceiling per file. Adds read and comparison work to context generation, so no claimed speed gain. Future optimization requires benchmarked source trust and appropriate per-blob verification caching that never crosses commit or permission domains. The source author's text stays untrusted data, not an instruction to the assistant.
+
+**Regression/acceptance:** Synthetic tests cover a healthy multi-page source sharing the same blob read, poisoned SQLite passage while status still says CURRENT_HEAD, forged line bounds, and a poisoned *cold* candidate that would not fit the limited working window. The CI path checks the packet against a private current-head Git corpus without printing its source text. Only CI and merged-main read-back can establish implementation completion; independent user-answer gain requires separate held-out evaluation.
+
+### 원본2 — 한국어
+
+**발견한 실패 구조:** 기존 PIA --context-pack은 Git HEAD와 색인 문서 해시가 일치하면 SQLite에 저장된 문단 내용을 신뢰해 AI 작업 맥락에 넣었다. **SQLite 문단이 변조되어도 Git 커밋·행 개수가 그대로면 CURRENT_HEAD로 표시될 수 있으므로**, 진짜 Git 해시가 붙은 거짓 근거가 AI의 판단을 오염시킬 수 있었다. 이는 실제 Git 정본이 아니라 *파생 색인의 원문 충실도* 문제다.
+
+**P0 수정:** 컨텍스트 후보 중 실제로 발견된 **활성·냉장 포인터 대상 전체**에 대해, 현재 커밋의 파일 경로와 blob 해시를 대조하고 git cat-file로 원본을 독립 재조회한다. 해당 줄 범위·문장 전체를 SQLite 문단과 비교하며 틀리면 패킷을 **일부도 반환하지 않고 즉시 중단**한다. 동일 blob은 한 번만 읽어 중복 I/O를 줄이고, 출력 직전 HEAD도 다시 확인한다. 이 작업은 **검색된 후보의 원문 충실도**만 검증한다. 검색 대상에 없던 문헌, 색인되지 않은 반례, 원문 속 주장의 참/거짓까지 판정하지 않는다.
+
+**실행·검증 구분:** 정상 다중 문단·원본과 다른 SQLite 문단·위조된 줄 범위·컨텍스트에 담기지 못한 후보의 오염을 합성 실패주입으로 검사하고, 실제 비공개 자료 smoke에서 원문 불일치가 없는지 확인한다. 원문 내용은 CI 로그에 출력하지 않는다. 커밋된 Git 원문은 수정하지 않으며, 새 검색 서비스를 구입·설치하지 않는다.
+
+**비용과 한계:** 발견된 각 Git blob을 읽는 비용이 추가된다. 매번 전체 저장소를 전수검사하는 방식보다 범위를 줄였지만 실제 지연·토큰·사람의 검수 비용 개선은 아직 측정되지 않았다. FTS 검색순위 자체·전 자료 의미의 완전성은 별도 평가 항목이다. **PIA v0.1 유지; AI 가중치나 KV 캐시·내부 지능을 바꾸는 것은 아니다.**
