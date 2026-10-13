@@ -452,6 +452,27 @@ def retrieval_delta(root, db_path=None, max_paths=200):
         for target in sorted(changed):
             hits[target] = [r["origin"] for r in conn.execute(
                 "SELECT DISTINCT origin FROM links WHERE target=? ORDER BY origin", (target,))]
+        # Cross-file matching of stable IDs is only a possible dependency.
+        # Both removed old IDs and newly introduced IDs are considered.
+        id_candidate_paths = {}
+        for p in sorted(changed):
+            ids = {r["ref_id"] for r in conn.execute(
+                "SELECT DISTINCT ref_id FROM id_mentions WHERE path=?", (p,))}
+            if p in tracked and Path(p).suffix.lower() in SEARCH_EXTENSIONS:
+                if int(_git(root, "cat-file", "-s", tracked[p]).decode().strip()) <= MAX_TEXT_BYTES:
+                    payload = _git(root, "cat-file", "blob", tracked[p])
+                    if b"\\0" not in payload:
+                        try:
+                            ids.update(m.group(0) for m in
+                                       REF_ID_RE.finditer(payload.decode("utf-8")))
+                        except UnicodeDecodeError:
+                            pass
+            peers = set()
+            for rid in sorted(ids)[:80]:
+                peers.update(r["path"] for r in conn.execute(
+                    """SELECT DISTINCT path FROM id_mentions
+                       WHERE ref_id=? AND path<>? LIMIT 150""", (rid, p)))
+            id_candidate_paths[p] = sorted(peers)[:150]
         flags = []
         for p in modified:
             if prev[p][1] != "INDEXED_TEXT":
@@ -481,7 +502,8 @@ def retrieval_delta(root, db_path=None, max_paths=200):
         changes = [{"path": p, "type": ("ADDED" if p in newpaths else
                                         "DELETED" if p in removed else "MODIFIED"),
                     "old_oid": prev.get(p, (None,))[0], "new_oid": tracked.get(p),
-                    "explicit_inbound_candidates": hits[p]}
+                    "explicit_inbound_candidates": hits[p],
+                    "shared_id_candidate_paths": id_candidate_paths[p]}
                    for p in sorted(changed)]
         return {"status": "CURRENT_HEAD" if indexed == head and not changed else "STALE",
                 "indexed_head": indexed, "source_head": head,
