@@ -24,6 +24,22 @@ def test_current_repository_navigation_structure_is_internally_consistent():
     issues = validate_repository_structure(ROOT)
     assert issues == ()
 
+    # Regression: internal Korean working canon != English/Korean public publication order.
+    # Keep the founder's Korean source priority even when English is printed first.
+    agent_rule = (ROOT / "AGENTS.md").read_text(encoding="utf-8")
+    manifest = json.loads(
+        (ROOT / "state/REPOSITORY_OPERATING_MANIFEST_v1.json").read_text(encoding="utf-8")
+    )
+    language = manifest["canonical_language"]
+    assert language["research_working_language"] == "ko"
+    assert language["publication_original_order"] == ["en", "ko"]
+    assert language["original_contribution_language"] == "ko"
+    assert language["translation_must_not_change_provenance"] is True
+    assert language["publication_policy"] == "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md"
+    assert "영어 원본1 + 한국어 원본2의 동등한 전문" in agent_rule
+    assert "HOLD_LANGUAGE_GATE" in agent_rule
+    assert "한국어 최신 current가 정본이다." not in agent_rule
+
 
 def test_validator_detects_root_readme_drift(tmp_path):
     shutil.copytree(ROOT, tmp_path / "repo", dirs_exist_ok=True)
