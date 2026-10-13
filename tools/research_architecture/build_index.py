@@ -691,11 +691,25 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
         ingest(bridged["bridged_candidates"], "CONTROLLED_CONCEPT")
         ingest(discovered["counterevidence_review_candidates"], "WARNING_REVIEW", True)
         ingest(bridged["bridge_caution_review_candidates"], "WARNING_REVIEW", True)
-        # A warning lane is reserved BEFORE ordinary high-score results.
-        # Source excerpts are not interpreted as commands.
+        # Classify FULL stored passages BEFORE memory scheduling. Both
+        # retrieval lanes expose truncated snippets and can otherwise miss a
+        # critical HOLD/negative-result marker near the end of a source page.
+        for slot in by_key.values():
+            fullrow = conn.execute(
+                "SELECT body FROM passages WHERE path=? AND line_start=?",
+                (slot["path"], slot["line_start"])).fetchone()
+            if fullrow is None:
+                raise ValueError("indexed passage missing from current HEAD cache")
+            markers = [m for m in BRIDGE_CAUTION_TERMS
+                       if m in fullrow["body"].casefold()]
+            slot["caution_markers"] = markers
+            slot["warning_candidate"] = slot["warning_candidate"] or bool(markers)
+        # Reserve the first warning candidates; then preserve a few ordinary
+        # relevant items; then examine remaining warnings rather than starving
+        # them behind the whole ordinary list.
         risky = [v for v in by_key.values() if v["warning_candidate"]]
         ordinary = [v for v in by_key.values() if not v["warning_candidate"]]
-        ranked = risky[:3] + ordinary + risky[3:]
+        ranked = risky[:3] + ordinary[:3] + risky[3:] + ordinary[3:]
         # Only the context_text below is intended to be passed into an LLM.
         # JSON metadata must not be counted as context-token usage.
         frame = ("PIA CONTEXT MEMORY v0.1 / SOURCE-CANDIDATES ONLY\n"
@@ -730,6 +744,18 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
             lane = "L2-COUNTEREVIDENCE-REVIEW" if slot["warning_candidate"] else "L1-RELEVANCE-CANDIDATE"
             # Fixed-size chunks keep a single file from monopolizing the budget.
             snippet = full[:hot_cap].replace("\x00", "")
+            warning_excerpt_anchored = False
+            if markers and len(full) > hot_cap:
+                # Keep both the head and a bounded section showing the late
+                # warning. A source marker with no source evidence is unsafe.
+                first = min(full.casefold().find(m) for m in markers)
+                if first >= hot_cap:
+                    head_chars = max(40, hot_cap // 2 - 18)
+                    tail_chars = max(35, hot_cap - head_chars - 24)
+                    start = max(0, first - 12)
+                    snippet = (full[:head_chars] + "\n[...]\n" +
+                               full[start:start + tail_chars]).replace("\x00", "")
+                    warning_excerpt_anchored = True
             block = (f"\n[{lane}] {source}\n"
                      f"status=CANDIDATE_NOT_VALIDATED; via={','.join(slot['lanes'])}; "
                      f"caution={','.join(markers) if markers else 'none'}; "
@@ -741,6 +767,7 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
                 text += block
                 hot.append({"source": source, "warning_candidate": slot["warning_candidate"],
                             "caution_markers": markers, "excerpt_truncated": len(full)>len(snippet),
+                            "warning_excerpt_anchored": warning_excerpt_anchored,
                             "source_lanes": list(slot["lanes"])})
             else:
                 pointer = f"[L3-COLD-POINTER] {source}; warning_candidate={slot['warning_candidate']}\n"
