@@ -9,7 +9,7 @@
 
 ## T0.1. 용어 바로 찾기 — 공개 연구용어집과 내부 실행용어 구별
 
-**PI 통합 용어 설명 정본:** [공개 연구 내용 목차 §12 — 영어 원본1·한국어 원본2](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). 동일 파일에 핵심 용어·가설·기술·실험·상태·A–Z 연구공백 **171개 용어 정의 + 8개 과거 별칭 대응을 각 언어별로** 정리한다. 자세한 뜻은 해당 연구 원문과 [공개 ICM·IndCM 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md), [권력·목표·정보비대칭 공식 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/TERMINOLOGY_POWER_ASYMMETRY_GOAL_INCONGRUENCE_KO.md)를 우선한다.
+**공개 통합 용어집 — 동등한 전문 정본 한 쌍:** [원본1 영어 전문 §12](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-working-glossary) · [원본2 한글 전문 §12](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). 각 전문에 **171개 용어 정의 + 과거 별칭 8건 + A–Z 26개 연구공백**을 동일한 순서로 수록한다. 영어를 먼저 게시하는 것은 국제 열람 순서이지, 한글로 진행된 원안·기여 기록을 격하하거나 한글을 축약 번역본으로 취급한다는 뜻이 아니다. 자세한 뜻은 해당 연구 원문과 [공개 ICM·IndCM 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md), [권력·목표·정보비대칭 공식 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/TERMINOLOGY_POWER_ASYMMETRY_GOAL_INCONGRUENCE_KO.md)를 우선한다.
 
 | 핵심 용어 | 이 저장소에서 검색할 때의 간단한 뜻 |
 |---|---|
