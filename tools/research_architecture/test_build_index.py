@@ -245,6 +245,36 @@ class IncrementalDeltaTests(IncrementalRetrievalTests):
         with self.assertRaises(FileNotFoundError):
             retrieval_read(self.root, "../not-in-git.md")
 
+
+    def test_sync_retains_deleted_warning_after_watermark(self):
+        self.write("negative.md", "HOLD: 중요한 반례가 발견됐다.")
+        self.commit("negative result")
+        self.sync()
+        self.write("negative.md", "확인되지 않은 긍정 결론")
+        self.commit("silent removal")
+        updated = self.sync()
+        flags = updated["risk_term_loss_review"]
+        self.assertTrue(flags)
+        self.assertIn("hold", flags[0]["previously_present_now_missing"])
+        self.assertIn("반례", flags[0]["previously_present_now_missing"])
+        s = retrieval_status(self.root, self.db)
+        self.assertEqual(s["status"], "CURRENT_HEAD")
+        self.assertEqual(s["unreviewed_risk_candidates"], flags)
+        # An unchanged sync may not quietly clear the previously detected warning.
+        self.sync()
+        self.assertEqual(retrieval_status(self.root, self.db)["unreviewed_risk_candidates"], flags)
+
+    def test_sync_tracks_deleted_negative_evidence(self):
+        self.write("failure.md", "실패 사례 기록")
+        self.commit("source")
+        self.sync()
+        subprocess.run(["git", "-C", str(self.root), "rm", "failure.md"],
+                       check=True, stdout=subprocess.PIPE)
+        self.commit("file deleted")
+        flags = self.sync()["risk_term_loss_review"]
+        self.assertEqual(flags[0]["cause"], "COMMITTED_FILE_DELETED")
+        self.assertIn("실패", flags[0]["previously_present"])
+
     def test_deleted_document_preserves_old_inbound_impact_alert(self):
         self.write("a.md", "HOLD old warning")
         self.write("b.md", "[a](a.md)")
