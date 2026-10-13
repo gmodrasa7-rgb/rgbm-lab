@@ -466,6 +466,11 @@ class EvidenceRecallCandidateTests(IncrementalRetrievalTests):
         stale = retrieval_status(self.root, self.db)
         self.assertEqual(stale["status"], "STALE")
         self.assertFalse(stale["fts_row_parity"])
+        repaired = self.sync()
+        self.assertTrue(repaired["integrity_rebuild_required"])
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+        self.assertTrue(retrieval_discover(
+            self.root, "반례 근거", db_path=self.db)["matches"])
 
     def test_special_characters_are_query_data_not_sql_or_fts_syntax(self):
         self.write("notes.md", "연구 결과를 기록한다")
