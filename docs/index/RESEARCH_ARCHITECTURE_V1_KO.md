@@ -504,3 +504,39 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 - 옛날 두 뜻 모두를 **ICM**으로 표기했던 원문은 삭제하거나 일괄치환하지 않는다. 신규 연구에서는 **ICM / IndCM**을 구분하고, 역사적 ICM 중 문맥이 불명확한 사용은 **AMBIGUOUS_UNTIL_SOURCE_REVIEW**로 남긴다.
 - 이름 분리는 두 개념의 과학적 독립성·인과관계·동치·실증 완료의 증거가 아니다. **PIA 버전은 v0.1 그대로**다.
 - 공개 정본: https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md
+
+---
+
+## 2026-10-13 PIA software layered context memory: HBM/OS-inspired bounded evidence paging
+
+**State:** Implementation candidate in existing PIA v0.1. This is NOT a hardware HBM interface, model-weight training, ChatGPT product memory, global agent state, or independent scientific validation. The original bilingual PIA operating contract above remains authoritative.
+
+### Original 1 — English
+
+**Research transfer rather than invention:**
+
+| Existing source and author | Useful principle | Important negative boundary |
+|---|---|---|
+| [SK hynix HBM4 stacked wide I/O](https://research.skhynix.com/research-areas/future-memory-technologies/evolutionary-memory) | Near-compute bandwidth and locality motivate arranging frequently needed evidence close to a limited context. | No literal GPU DRAM bandwidth, TSV or HBM chip throughput is created by this software. |
+| [Packer et al., MemGPT 2023](https://research.memgpt.ai/) | Hierarchical memory, virtual context paging, long-lived external data. | PIA builds deterministic packets on demand; not self-improving neural memory. |
+| [Kwon et al., PagedAttention, SOSP 2023](https://doi.org/10.1145/3600006.3613165) | Page-aware bounded working sets and sharing source handles. | Source spans are not Transformer KV-cache pages. |
+| [Liu et al., Lost in the Middle, TACL 2024](https://aclanthology.org/2024.tacl-1.9/) | Long context can hide important sources depending on position. | Better packing is not proven better answering; position ablations needed. |
+| [Sarthi et al., RAPTOR, ICLR 2024](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html) | Multiple granularities of retrieval. | No AI summary can replace raw Git evidence. |
+| [Anthropic Contextual Retrieval, 2024](https://www.anthropic.com/engineering/contextual-retrieval) | Contextualize isolated chunks rather than blindly expanding a prompt. | Vendor recall gains cannot be transferred without PI evaluation. |
+| [Xu et al., A-MEM, 2025](https://arxiv.org/abs/2502.12110) and [Qian et al., MemoRAG, 2024](https://arxiv.org/abs/2409.05591) | Interconnected and global memories support complex discovery. | Generated memory is not independent evidence; scope and authority required. |
+
+**Operational levels and command:** Existing tools/research_architecture/build_index.py gains optional --context-pack QUERY --budget-chars 4000 after --sync. The output JSON holds a character-bounded context_text; the count is not tokens. L0 = query + current committed Git HEAD + uncertainty and untrusted-input limits. L1 = active lexical/controlled-concept source snippets with exact file, line span and blob ID. L2 = reserved counterevidence/HOLD/failure review candidates even when the normal top-ranked list would suppress them. L3 = cold pointers to remaining precise Git spans; source files remain in the authorized repository. Both loss of candidates and omitted warning snippets are explicitly counted. The existing --read independently retrieves source spans.
+
+**Safety/cost:** Refuse stale or missing cache; derive results from the already scoped local SQLite index. Never auto-edit or export private source text, treat snippets as instructions, assert a contradiction from a warning word, or silently convert a truncated context into a complete corpus claim. Git main persists; the per-run .git SQLite cache can be reconstructed from Git HEAD but is not an always-on or cross-session persistent service. PIA's separate --audit-index remains required for deeper cache validation.
+
+**Release evidence:** Constructed Git fixtures test source-head anchoring, strict character budgets, priority of negative evidence, Korean query to English source mapping, uncommitted text exclusion, expired source rejection, and explicit truncation. Private repository CI smoke must only log pass/fail; packet source text is retained in temporary runner files. For PIA v0.2, preregister realistic held-out questions, compare exact/FTS, discover/bridge and context-pack with the same token budget and permissions; measure rare-counterexample recall, positional ablations, P95 latency, recomputation cost, false citations and human correction labor. No improvement in intrinsic model cognition has been established.
+
+### 원본2 — 한국어
+
+**구현의 정확한 의미:** HBM4의 적층·넓은 입출력과 데이터 지역성은 물리적 메모리 설계이고, PIA는 그 원리를 **필요한 원문을 작업 컨텍스트 가까이에 배치**하는 소프트웨어 유비로 활용한다. HBM 제품 자체, GPU KV 캐시, AI 가중치, ChatGPT 내부 기억을 변경하는 것은 아니다. 원기술의 원저자와 공식 선행자료는 영어 원본1의 링크에 귀속한다.
+
+**4계층:** L0는 현재 Git 커밋·질문·권한·미관측 경계, L1은 제한된 문자 예산의 원문 근거 후보, L2는 정상 검색에서 밀릴 수 있는 반례·HOLD·철회 후보의 별도 검토, L3는 담지 못한 문서를 Git 원문 줄·해시 주소로 회수하는 냉장 포인터다. 요약을 원본으로 승격하지 않으며, 검색결과가 참/거짓·인과·독립증거인지 자동 결정하지 않는다.
+
+**실행:** 기존 build_index.py를 --sync로 현재 Git 정본에 맞춰 색인한 다음 --context-pack '이탈권' --budget-chars 4000으로 질문용 패킷을 요청한다. 반환값 중 context_text는 지정한 **문자 수** 이내이고 토큰 수 보증은 아니다. 위험 후보 관측 수·패킷에 실린 수·미수록 수, 잘린 본문과 냉장 포인터, 탐색범위 불완전성을 별도 표기한다. 필요하면 --read로 정확한 원문을 확인한다.
+
+**저장·검증 경계:** GitHub의 원문 커밋은 영속되지만 GitHub Actions 임시 러너의 SQLite 색인은 실행 사이에 보존되지 않는다. 각 승인된 실행환경에서 재구성 가능한 소프트웨어 캐시일 뿐, 세션 간 모델 인지상태가 영구 개선됐다는 증거가 아니다. 합성 시험·비공개 실자료 단일 실행·독립 검색/추론 성능 평가는 서로 다르다. 실제 연구의 블라인드 평가와 사용자 시간·비용 절감이 입증되기 전 PIA는 **v0.1 유지**다.
