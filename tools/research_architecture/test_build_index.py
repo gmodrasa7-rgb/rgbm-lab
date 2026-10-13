@@ -381,6 +381,16 @@ class EvidenceRecallCandidateTests(IncrementalRetrievalTests):
         self.assertTrue(new["implicit_unrelated_vocabulary_may_be_missed"])
         self.assertTrue(new["no_match_does_not_prove_absence"])
 
+    def test_korean_particle_prefix_does_not_erase_critical_counterexample(self):
+        self.write("negative.md", "중대한 반례가 발견되면 평가를 보류한다.")
+        self.commit()
+        self.sync()
+        self.assertEqual(retrieval_find(self.root, "반례 평가", db_path=self.db)["returned"], 0)
+        result = retrieval_discover(self.root, "반례 평가", db_path=self.db)
+        self.assertIn("negative.md", [r["path"] for r in result["matches"]])
+        self.assertEqual(result["korean_suffix_handling"],
+                         "FTS_PREFIX_HEURISTIC_NOT_MORPHOLOGICAL_ANALYSIS")
+
     def test_counterevidence_lane_is_separate_and_not_promotion(self):
         self.write("a.md", "실험 검증 결과는 근거 보강 후보")
         self.write("b.md", "반례: 실험 근거와 검증 결과 충돌 HOLD")
