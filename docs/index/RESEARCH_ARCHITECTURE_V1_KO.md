@@ -438,3 +438,48 @@ Date: 2026-10-13. Status: NAMED + PARTIALLY IMPLEMENTED; NOT FULLY VALIDATED. Th
 **승격 통제:** 평가할 원문·HEAD·범위, 사전 기준과 미사용 사례, 반례·한영 부정·프라이버시 회귀, 정상 롤백과 main 재조회, 사용자 순편익, 독립 평가권의 존재·부재를 분리한다. 중대 오류가 있으면 승격 HOLD. 자금·투자 등 다른 비공개 분야를 자동 검색해 누락을 메우지 않는다.
 
 **Version unchanged / 버전 유지:** This plan does NOT implement those targets. PIA stays v0.1. / 계획 반영만으로 PIA 버전을 변경하지 않는다.
+
+---
+
+## 2026-10-13 PIA follow-on prior art / PIA 후속 선행연구
+
+**Status: SOURCE-LED RESEARCH + SCOPED CACHE AUDIT CODE; no PIA version promotion or independent corpus-recall result.**
+**상태: 선행기술 원출처 대조 및 제한된 캐시 무결성 코드 추가. PIA v0.1 유지.**
+
+### Original 1 — English
+
+The central risk is not only slow retrieval: (a) biased relevance judgments can make a low-recall system look good, (b) an FTS index can contain different text while row counts match, (c) source retraction does not cancel all independently supported conclusions, (d) federated search can disclose private sources. Distinguish **source existence, cache fidelity, relevant-document recall, evidence truth and authorization**.
+
+| ID | Original source | Reusable finding | PI application / 한국어 |
+|---|---|---|---|
+| S01 | [NIST Buttcher et al. 2007 incomplete pooled judgments](https://www.nist.gov/publications/reliable-information-retrieval-evaluation-incomplete-and-biased-judgements) | Judge-set pooling favors systems contributing its own top hits; independently sample missed/counterexample documents | 검색기 자기 결과로 만든 정답집의 편향; 독립표본 필요 |
+| S02 | [NIST TREC 2016 Total Recall probabilistic assessment](https://pages.nist.gov/trec-browser/trec25/recall/proceedings/) | Quantify recall with probability sampling and labor; estimates retain uncertainty | 확률 표본에 의한 높은 회수율·노동 측정, 누락 0 증명 아님 |
+| S03 | [SQLite FTS5 integrity-check](https://www.sqlite.org/fts5.html#the_integrity_check_command) | Verify FTS internals; compare original cached passages and FTS text, beyond equal row counts | 행 개수가 같아도 FTS 본문 변조 가능; 캐시 내용 교차검증 |
+| S04 | [Gupta et al. 1993 incremental materialized views (PRIOR P13)](https://doi.org/10.1145/170036.170066) | Count alternate derivations; update downstream results incrementally | 대체 독립근거 보존, 근거 1개 철회≠결론 모두 거짓 |
+| S05 | [Doyle 1979 truth maintenance (PRIOR P16)](https://doi.org/10.1016/0004-3702(79)90008-0) | Record assumptions and justifications, not just shared terms | 이유·전제 추적; 그래프는 과학적 참을 증명하지 않음 |
+| S06 | [W3C PROV-O](https://www.w3.org/TR/prov-o/) | Separate provenance, revision, invalidation, time and attribution | 원출처·수정·철회·기여·시점 분리 |
+| S07 | [Pang et al. 2019 Zanzibar USENIX](https://www.usenix.org/conference/atc19/presentation/pang) | Cross-repository permission check before retrieval or indexing | 원문·색인 모두 권한 검사. 거대 시스템 전체 도입은 과잉 |
+| S08 | [OWASP 2025 vector and embedding weaknesses](https://genai.owasp.org/llmrisk/llm082025-vector-and-embedding-weaknesses/) | Cross-context leakage, index poisoning and inversion risks | 벡터화는 익명화 아님; 권한영역별 분리 |
+| S09 | [GitHub handling failed webhook deliveries](https://docs.github.com/en/webhooks/using-webhooks/handling-failed-webhook-deliveries) | Failed deliveries are not automatically resent; reconcile Git HEAD | 웹훅 미전달·지연 복구에 HEAD 대사 필요 |
+| S10 | [RO-Crate 1.2 research packaging](https://www.researchobject.org/ro-crate/specification/1.2/introduction.html) | Portable metadata for creators, files, citations and workflows | 재현 가능한 내보내기에 유용. 새 정본 복제는 금지 |
+| S11 | [Li et al. 2022 pseudo relevance feedback signal](https://arxiv.org/abs/2205.05888) | False first-stage hits cause expansion drift | 잘못된 상위결과의 자동 확장은 오탐·편향을 확대 |
+
+S04 and S05 deliberately **reuse already documented prior art**, rather than counting repeated citations as new discoveries. No source proves the combined PI system works. Separate original contributors, PI human-originated integration goals and AI implementation.
+
+**Technical demonstration / added code:** existing tools/research_architecture/build_index.py now has --audit-index. Its opt-in SQLite quick_check, native FTS5 integrity-check and comparison between independently stored cached passages and FTS text detect an equal-row-count, unchanged-Git-HEAD altered-text **synthetic** failure. A normal query does not perform this full cache scan. The audit reports failure codes and counts only: private source text is not printed and no Git source is rewritten. The check **does not compare every original Git blob or evaluate semantic truth**, and its full-cache pass has cost proportional to indexed passages. CI is the execution receipt; code presence is not execution evidence.
+
+**Decision change:** PIA P0 should add optional deep-cache audits at CI and recovery boundaries before adding expensive new search engines. PIA P1 must construct relevance judgments from independent retrieval, probability samples, temporally held-out cases and rare negative results rather than from PIA's own result pool. P2 should preserve alternate justifications with typed provenance; P3 reconcile missed Git events; P4 isolate permissions *before* federation; P5 require reduced user verification time/cost. All stages are targets, not deployments.
+
+**Failure tests:** FTS content changes with equal number of rows; unchanged HEAD but stale cache; absent index; positive healthy case. Holding back judgment or saying UNKNOWN is preferable to a false-green result. Any future actual recall score must state source HEAD, relevance judgment process, denominator and uncertainty, false relationship rate and review labor. If an independent judge is unavailable report INDEPENDENT_JUDGMENT_UNAVAILABLE.
+
+### 원본2 — 한국어
+
+핵심은 **빠른 검색, 원문 충실도, 검색 누락, 근거 진실성, 접근권한은 서로 다른 문제**라는 점이다. 검색기가 찾은 문서로만 정답집을 만들면 놓친 중요한 반례가 평가에서 제외된다. FTS 행 수가 같아도 저장된 검색 본문이 달라질 수 있다. 근거가 철회됐더라도 독립된 다른 지지 근거가 있을 수 있다. 비공개 자료를 벡터화해도 개인정보 보호·공개 승인과 동일하지 않다.
+
+**실행된 좁은 개선:** 기존 Python 도구에 --audit-index 명령 추가. SQLite 기본 무결성 검사, 공식 FTS5 검사, 저장된 문단과 검색 색인의 실제 내용 비교를 **요청 시** 수행한다. 결과는 PASS/FAIL·검사수·오류 코드만 출력한다. 동일한 Git HEAD와 검색 행 개수라도 FTS 내용이 바뀌는 합성 실패주입에서 오류 검출하도록 테스트했다. **원본 Git 파일 전수 재독이나 자연어 의미의 사실 검증은 아니며**, 명시적 유지보수 검사 시에만 비용을 치른다.
+
+**PIA 우선순위에 대한 결정:** P0 캐시의 허위 정상 상태를 더 강하게 차단 → P1 외부/독립 표본에 의한 검색 재현율·드문 반례·검토비용 평가 → P2 이유·가정·대체 독립근거 보존의 증분갱신 → P3 이벤트 유실·복구 영수증 → P4 저장소·문서별 권한분리 → P5 실생활 사용자 비용·시간의 실측 개선. 이름·문서·테스트 개수 증가만으로 PIA 버전을 승격하지 않는다.
+
+**자료·기여 구분:** S04 증분 뷰 유지, S05 TMS는 이전 P13·P16에서 조사한 **재사용 선행연구**다. 나머지도 외부 원저자에게 공로를 귀속한다. 인간 PI 연구자의 문제 설정·명명·통합 요구, AI 코드·오류 교정 및 독립 학술 기여를 서로 혼동하지 않는다. 공개/비공개 저장소의 원문 이동은 수행하지 않는다. 실제 독립평가가 불가능하면 INDEPENDENT_JUDGMENT_UNAVAILABLE로 명시한다.
+
+**No promotion / 버전 유지:** PIA remains **v0.1**. / PIA는 여전히 **v0.1**이다.
