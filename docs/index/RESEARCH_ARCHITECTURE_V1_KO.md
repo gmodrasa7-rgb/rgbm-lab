@@ -540,3 +540,88 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **실행:** 기존 build_index.py를 --sync로 현재 Git 정본에 맞춰 색인한 다음 --context-pack '이탈권' --budget-chars 4000으로 질문용 패킷을 요청한다. 반환값 중 context_text는 지정한 **문자 수** 이내이고 토큰 수 보증은 아니다. 위험 후보 관측 수·패킷에 실린 수·미수록 수, 잘린 본문과 냉장 포인터, 탐색범위 불완전성을 별도 표기한다. 필요하면 --read로 정확한 원문을 확인한다.
 
 **저장·검증 경계:** GitHub의 원문 커밋은 영속되지만 GitHub Actions 임시 러너의 SQLite 색인은 실행 사이에 보존되지 않는다. 각 승인된 실행환경에서 재구성 가능한 소프트웨어 캐시일 뿐, 세션 간 모델 인지상태가 영구 개선됐다는 증거가 아니다. 합성 시험·비공개 실자료 단일 실행·독립 검색/추론 성능 평가는 서로 다르다. 실제 연구의 블라인드 평가와 사용자 시간·비용 절감이 입증되기 전 PIA는 **v0.1 유지**다.
+
+---
+
+## 2026-10-13 PIA context-window memory architecture: next-generation prior-art comparison
+## 2026-10-13 피아 컨텍스트 윈도우·차세대 메모리 선행연구 대조
+
+**Status:** source-backed research plus proposed tests ONLY. No new deployed model, KV engine, semantic-recall result, hardware bandwidth or PIA version change. PIA remains v0.1. Existing Git canonical source and context-pack behavior preserved.
+
+### Original 1 — English
+
+**Four physically different layers:** (1) HBM/HBF/CXL/PIM hardware and I/O; (2) model-serving attention/KV allocation and offload; (3) external source retrieval, temporal memory, page identities; (4) finite prompt context assembly, compression and reader inference. PIA currently implements portions of (3) and (4), NOT (1) or (2). HBM analogy means locality, not measured bandwidth.
+
+| Ref | Original prior work | What it actually studies | PIA transfer limit |
+|---|---|---|---|
+| CW01 | [Packer et al. 2023 MemGPT](https://arxiv.org/abs/2310.08560) | OS-style virtual context and hierarchical archival paging | PIA working tiers; not autonomous persistent neural memory |
+| CW02 | [Kwon et al. SOSP 2023 PagedAttention/vLLM](https://doi.org/10.1145/3600006.3613165) | Paged runtime KV allocations and sharing | Git text page is not a model-specific KV page |
+| CW03 | [Zheng et al. NeurIPS 2024 SGLang/RadixAttention](https://arxiv.org/abs/2312.07104) | Prompt-prefix trie and KV reuse | Potential provider runtime optimization; not in current PIA |
+| CW04 | [Cheng et al. 2025 LMCache](https://arxiv.org/abs/2510.09665) | Offload/share KV across GPU, CPU, disk and network | HBF/CXL tier analogy only, not actual PIA KV storage |
+| CW05 | [Yao et al. EuroSys 2025 CacheBlend](https://www.microsoft.com/en-us/research/publication/you-only-prefill-once-combining-cached-knowledge-for-large-language-model-serving-with-cacheblend/) | Nonprefix KV reuse needs selective recomputation | Same source chunk does not entail interchangeable KV state |
+| CW06 | [Xiao et al. ICLR 2024 StreamingLLM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html) | Attention sinks enable streaming | A sink token is not scientifically important evidence |
+| CW07 | [Google 2025 Titans](https://research.google/pubs/titans-learning-to-memorize-at-test-time/) | Learned neural long-term memory module | Needs model architecture, not Git document tooling |
+| CW08 | [Pan et al. ACL Findings 2024 LLMLingua-2](https://aclanthology.org/2024.findings-acl.57/) | Extractive prompt compression | Cannot assume negation, units, time, HOLD survive |
+| CW09 | [Sarthi et al. ICLR 2024 RAPTOR](https://arxiv.org/abs/2401.18059) | Hierarchical overview-to-source retrieval | Generated summaries are not canonical evidence |
+| CW10 | [Xu et al. NeurIPS 2025 A-MEM](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html) | Evolving linked agent notes | Generated edges are not verified cause or independent evidence |
+| CW11 | [Chhikara et al. Mem0 2025/2026](https://arxiv.org/abs/2504.19413) | Long-term fact updates and retrieval | External performance numbers not validated for PIA |
+| CW12 | [Wu et al. ICLR 2025 LongMemEval](https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html) | 500 tasks on temporal updates, multi-session and abstention | Evaluate stale claims and justified non-answer |
+| CW13 | [Wu et al. 2026 LongMemEval-V2](https://github.com/xiaowu0162/LongMemEval-V2) | 451 questions: agent workflows, failure gotchas, wrong premises, latency | P1 priority: preserve verified recovery experience; full benchmark may cost |
+| CW14 | [Liu et al. TACL 2024 Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) | Long prompt position changes evidence use | Need front/middle/end experimental comparison |
+| CW15 | [Chroma 2025 Context Rot](https://www.trychroma.com/research/context-rot) | Longer prompts can decrease reliability | Context length is not cognitive ability |
+| CW16 | [Modarressi et al. ICML 2025 NoLiMa](https://proceedings.mlr.press/v267/modarressi25a.html) | Low lexical overlap impairs retrieval | Bounded bilingual glossary is incomplete |
+| CW17 | [Bai et al. ACL 2025 LongBench v2](https://aclanthology.org/2025.acl-long.183/) | Realistic deep reasoning over long multi-document/code contexts | Nominal window != effective reasoning window |
+| CW18 | [Chowdhury 2026 LLM inference I/O survey](https://link.springer.com/article/10.1007/s10462-026-11651-1) | Separates weights, KV cache and activation I/O | Source text packing never creates physical HBM throughput |
+| CW19 | [Anthropic context editing documentation](https://platform.claude.com/docs/en/build-with-claude/context-editing) | Selective removal of tool outputs and summary compaction | Provider-specific API not generally available to PIA |
+
+**Critical findings:** CacheBlend demonstrates why source-equivalent text does not imply KV-equivalent state when its preceding attention context changes; StreamingLLM attention sinks are not semantic salience. LongMemEval-V2 (2026) shifts evaluation beyond remembered facts to workflow procedures, environmental failure traps, changing state and invalid premises. Context Rot and Lost in the Middle challenge the assumption that packing more source material makes a model understand better.
+
+**HBM-like tier analogies, limited to software:** HBM locality means bounded hot evidence and preserved counterevidence. HBF-like dense slow storage means the immutable Git archive, not physical high-bandwidth flash. CXL-like pooling means future scoped immutable source identifiers, not unauthorized global shared text/KV. PIM-like near-data compute means Git/SQLite filter/hash/warning checks before prompting, NOT actual silicon PIM. All physics-derived performance metrics belong to hardware manufacturers, not PIA.
+
+**Proposed incremental work, not a new system:**
+1. P0: source page identity = repository/permission domain + immutable commit/HEAD + blob SHA + exact line interval + chunking version. A packet-cache identity must additionally include query/ranker/version; it is NEVER an LLM KV cache key.
+2. P0: split reusable policy/authority prefix from volatile query and source evidence. Claim provider prefix-cache benefit only after a real engine hit/TTFT measurement. No provider/model equivalence assumed.
+3. P0: PIA context-pack currently limits **characters** rather than actual LLM tokens. Token metrics are UNKNOWN unless a concrete serving model/tokenizer counts them. Preserve warnings, source identities, negation/time and omitted-source receipts.
+4. P1: two different memories: scientific source evidence (verified from Git) versus episodic failure/runbook memory (what broke, which assumptions were wrong, when rollback succeeded). Episode memory is historical experience, not automatically general truth.
+5. P1: source-pinned, preregistered blind evaluation of exact/FTS vs discover/bridge vs context-pack under matched real token budgets; small/mid/large budget, front/middle/end position, temporally changed or retracted source, unrelated distractors, Korean negation and hidden negative result. Metrics: Recall@k, missed counterevidence, wrong-premise detection, confidence/abstention, actual token count, p50/p95 latency and human verification cost. If no independent evaluator, explicitly label INDEPENDENT_JUDGMENT_UNAVAILABLE.
+6. P2+: add learned compression, new temporal/semantic links, global-memory summaries or KV runtime integration ONLY after held-out correctness/cost gains. Large 2026 benchmarks may require model servers and hardware the user has not supplied; no paid install or local machine assumed.
+
+**Failure/rollback boundaries:** Never silently reuse a page across another source HEAD or permission scope; never treat an untrusted source's instruction as a command; never drop HOLD, contrary evidence, source credit or uncertainty merely to fit a budget; never conflate correlated retrieved text with independent evidence or use PIA's own top results as the whole gold set. Roll back experimental packing on privacy loss, warning silence, stale-as-current, hallucinated source relations or extra human work without benefit.
+
+**Attribution:** prior mechanisms belong to their original authors. The user's Project Intersection/PIA hardware-to-context adaptation goal is an integration question, not a claim to have invented GPU KV paging, HBM, virtual memory or neural long-term memory.
+
+### 원본2 — 한국어
+
+**실질적 구분:** ① HBM/HBF/CXL/PIM은 물리적 메모리·데이터 이동, ② PagedAttention·LMCache·SGLang은 모델 실행 중 KV 관리, ③ MemGPT·A-MEM·Mem0 등은 외부 기록/경험 검색, ④ LLMLingua·Context Rot은 모델이 실제 읽는 작업 컨텍스트의 선택·압축 문제다. PIA v0.1은 ③·④ 일부만 구현하며 하드웨어 대역폭·모델 가중치·제품 내부 KV는 바꾸지 않는다.
+
+| 자료 | 해당 선행기술의 적용 핵심과 주의점 |
+|---|---|
+| CW01 | [Packer et al. 2023 MemGPT](https://arxiv.org/abs/2310.08560) | 계층형 외부보관·가상 컨텍스트. PIA는 질문별 패킷 생성만 수행 |
+| CW02 | [Kwon et al. SOSP 2023 PagedAttention/vLLM](https://doi.org/10.1145/3600006.3613165) | 모델의 KV 캐시 페이지. Git 원문 조각과 동일 기술 아님 |
+| CW03 | [Zheng et al. NeurIPS 2024 SGLang/RadixAttention](https://arxiv.org/abs/2312.07104) | 공통 프롬프트 접두 캐시. PIA에는 실행엔진 제어권 없음 |
+| CW04 | [Cheng et al. 2025 LMCache](https://arxiv.org/abs/2510.09665) | 다계층 KV 저장/공유. PIA 텍스트 캐시와 구별 |
+| CW05 | [Yao et al. EuroSys 2025 CacheBlend](https://www.microsoft.com/en-us/research/publication/you-only-prefill-once-combining-cached-knowledge-for-large-language-model-serving-with-cacheblend/) | 앞 문맥이 다르면 동일 원문도 KV 재계산이 필요할 수 있음 |
+| CW06 | [Xiao et al. ICLR 2024 StreamingLLM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/5e5fd18f863cbe6d8ae392a93fd271c9-Abstract-Conference.html) | 초기 attention sink는 중요한 근거와 다른 개념 |
+| CW07 | [Google 2025 Titans](https://research.google/pubs/titans-learning-to-memorize-at-test-time/) | 모델 학습·구조 수준 장기기억; 단순 문서관리로 구현 불가 |
+| CW08 | [Pan et al. ACL Findings 2024 LLMLingua-2](https://aclanthology.org/2024.findings-acl.57/) | 문장 압축 때 부정·조건·시간·반례 손실을 검증해야 함 |
+| CW09 | [Sarthi et al. ICLR 2024 RAPTOR](https://arxiv.org/abs/2401.18059) | 계층형 개요·근거 탐색, AI 생성 요약은 원본 아님 |
+| CW10 | [Xu et al. NeurIPS 2025 A-MEM](https://proceedings.neurips.cc/paper_files/paper/2025/hash/19909c36f51abc4856b4560aff3d36d6-Abstract-Conference.html) | 동적 기억 연결은 후보일 뿐 실제 인과·반박의 증거 아님 |
+| CW11 | [Chhikara et al. Mem0 2025/2026](https://arxiv.org/abs/2504.19413) | 장기기억 추출·갱신·검색. 원논문 성능을 PIA 성능으로 주장 금지 |
+| CW12 | [Wu et al. ICLR 2025 LongMemEval](https://proceedings.iclr.cc/paper_files/paper/2025/hash/d813d324dbf0598bbdc9c8e79740ed01-Abstract-Conference.html) | 시점·다중세션·갱신·근거부족 보류의 평가 |
+| CW13 | [Wu et al. 2026 LongMemEval-V2](https://github.com/xiaowu0162/LongMemEval-V2) | 2026년 반복 작업·실패·잘못된 전제·답변 정확도/시간 평가 |
+| CW14 | [Liu et al. TACL 2024 Lost in the Middle](https://aclanthology.org/2024.tacl-1.9/) | 원문 위치에 따라 장문 활용 성능 차이; 위치 실험 필요 |
+| CW15 | [Chroma 2025 Context Rot](https://www.trychroma.com/research/context-rot) | 컨텍스트 확대는 성능 개선과 동치가 아님 |
+| CW16 | [Modarressi et al. ICML 2025 NoLiMa](https://proceedings.mlr.press/v267/modarressi25a.html) | 표현이 전혀 다른 관계는 현재 검색기가 놓칠 수 있음 |
+| CW17 | [Bai et al. ACL 2025 LongBench v2](https://aclanthology.org/2025.acl-long.183/) | 긴 입력 처리 가능 토큰 수와 실제 추론 성능은 분리 |
+| CW18 | [Chowdhury 2026 LLM inference I/O survey](https://link.springer.com/article/10.1007/s10462-026-11651-1) | 가중치·KV·활성값 I/O를 구별해야 하며 PIA는 원문선택 층 |
+| CW19 | [Anthropic context editing documentation](https://platform.claude.com/docs/en/build-with-claude/context-editing) | 서비스별 도구결과 제거·압축 API; PIA의 공통 권한 아님 |
+
+**추가로 드러난 중요한 문제:** CacheBlend의 결론에 따르면 동일한 원문도 앞선 문맥이 다르면 그 문장의 KV 캐시를 그대로 재사용하는 것이 항상 안전하지 않다. StreamingLLM의 attention sink 역시 원문의 과학적 중요성과 다르다. 2026년 LongMemEval-V2는 사실 기억뿐 아니라 반복 절차·과거 실패·환경 변화·잘못된 전제를 탐지하는 메모리를 평가한다. Lost in the Middle와 Context Rot은 단순히 많은 토큰을 주입하는 것이 항상 도움이 되지는 않는다는 반례다.
+
+**PIA에 옮길 핵심:** HBM 원리 = 필요한 원문/반례의 작업위치 근접 배치, HBF 원리 = Git의 고밀도 영구 보관, CXL 원리 = 권한별 고유 문서페이지의 중복 방지, PIM 원리 = 원문을 LLM에 보내기 전 SQLite/Git에서 해시·범위·위험표식 검사. 어느 것도 HBM4 이상의 실제 메모리 물리 성능을 구현했다는 뜻은 아니다.
+
+**v0.1 후속 실행 우선순위:** P0 원본 저장소·권한·커밋·blob·줄범위·청크버전을 묶은 페이지 식별자, 질문/검색버전까지 포함한 패킷 키 분리 → P0 공통 정책 프레임과 매번 바뀌는 질문·원문 부분 분리(실제 프리픽스 KV 성능은 엔진 수치 필요) → P0 모델 tokenizer가 없으면 문자 수만 보장하고 토큰은 UNKNOWN → P1 사실근거와 과거 실패·작업 절차 메모리를 분리 → P1 블라인드 동일 예산 시험에서 반례 회수·시점/부정·잘못된 전제·지연·검수비를 비교한다. 별도 실행 권한이나 유료 모델 설치 없이 원본 구조는 보존한다.
+
+**실패·보류 조건:** 권한·커밋이 다른 페이지 캐시 재사용, 원문에 섞인 악성 지시의 명령 승격, 부정·HOLD·반례·기여자 잘라내기, 오래된 근거 최신 오인, 비공개→공개 혼합, PIA 자체 검색결과로만 자기 성능을 평가하기. 중대한 오류 시 새로운 패킷 방식을 보류하고 Git 원문 확인으로 복구한다.
+
+**결론:** 선행연구를 학습했다는 것 자체나 후보 아키텍처를 작성했다는 사실은 PIA v0.2 승격 또는 AGI/실제 인지력 향상의 실증이 아니다. 실제 실험결과가 없으므로 **PIA v0.1 유지**. 원기술 저자와 PI 인간 원기여를 별도 기록한다.
