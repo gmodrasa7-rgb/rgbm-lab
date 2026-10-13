@@ -832,6 +832,8 @@ def anchor_system_info():
     """Static audit-friendly software identity; not a live availability claim."""
     return {
         "slug": SYSTEM_SLUG,
+        "call_name": "PIA",
+        "call_name_ko": "피아",
         "name": SYSTEM_NAME,
         "name_ko": SYSTEM_NAME_KO,
         "contract_version": SYSTEM_CONTRACT_VERSION,
