@@ -669,8 +669,12 @@ class AnchorSystemContractTests(unittest.TestCase):
         root = Path(__file__).resolve().parents[2]
         doc = (root / anchor_system_info()["spec_path"]).read_text(encoding="utf-8")
         assert "2026-10-13 ICM acronym collision correction" in doc
-        en = doc.split("### Original 1 — English")[-1].split("### 원본2 — 한국어")[0]
-        ko = doc.split("### 원본2 — 한국어")[-1]
+        # Scope the acronym audit to its own immutable historical section.
+        # A subsequent unrelated bilingual research appendix must not break it.
+        block = doc.split("## 2026-10-13 ICM acronym collision correction", 1)[1]
+        block = block.split("\n## ", 1)[0]
+        en = block.split("### Original 1 — English", 1)[1].split("### 원본2 — 한국어", 1)[0]
+        ko = block.split("### 원본2 — 한국어", 1)[1]
         for item in ("ICM", "IndCM", "Minimal Self-Interest Intersection",
                      "Independent Continuance Margin"):
             self.assertIn(item, en)
