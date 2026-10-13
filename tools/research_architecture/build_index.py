@@ -214,10 +214,16 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
         changed = [p for p, oid in tracked.items()
                    if p not in prior or prior[p][0] != oid]
         reference_backfill = _meta(conn, "ref_index_format") != REF_INDEX_VERSION
-        if reference_backfill:
-            # Exactly once on upgrade: existing v1 cache has no claim-ID coverage.
+        passage_count = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+        fts_count = (conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0]
+                     if fts else passage_count)
+        index_rebuild_needed = reference_backfill or (passage_count != fts_count)
+        if index_rebuild_needed:
+            # Detect missing FTS rows even when Git HEAD did not move. Repair by
+            # reindexing committed source text, never by assuming a complete cache.
             changed = list(tracked)
         stats["reference_backfill_required"] = reference_backfill
+        stats["integrity_rebuild_required"] = passage_count != fts_count
         stats["unchanged"] = len(tracked) - len(changed)
         with conn:
             for p in sorted(missing):
