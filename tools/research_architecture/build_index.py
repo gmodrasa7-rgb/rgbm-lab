@@ -401,7 +401,9 @@ def retrieval_discover(root, query, limit=15, db_path=None, pool_limit=200):
         lexical = []
         if fts and words:
             # Quote terms individually; query syntax is never user-controlled.
-            ftsq = " OR ".join('"' + word.replace('"', '""') + '"' for word in words)
+            # FTS5 prefix matching recovers common Korean particle/ending forms:
+            # query 반례 -> tokens like 반례가. It remains a heuristic, not morphology.
+            ftsq = " OR ".join('"' + word.replace('"', '""') + '"*' for word in words)
             lexical = conn.execute(
                 """SELECT p.path,p.line_start,p.line_end,p.body
                    FROM passages_fts
@@ -446,6 +448,7 @@ def retrieval_discover(root, query, limit=15, db_path=None, pool_limit=200):
             "counterevidence_review_candidates": warning,
             "pool_truncated": truncated, "possibly_more_than_displayed": truncated or len(ranked) > limit,
             "implicit_unrelated_vocabulary_may_be_missed": True,
+            "korean_suffix_handling": "FTS_PREFIX_HEURISTIC_NOT_MORPHOLOGICAL_ANALYSIS",
             "no_match_does_not_prove_absence": True,
             "external_independent_validation": "NOT_PERFORMED",
         }
