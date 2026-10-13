@@ -78,6 +78,11 @@ def audit(root, registry, check_indexes=False):
 SEARCH_EXTENSIONS = {".md", ".txt", ".json", ".jsonl", ".py", ".yml", ".yaml", ".csv"}
 MAX_TEXT_BYTES = 2_000_000
 LINK_RE = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
+# Conservative stable-ID references; a mention is NOT a causal or supporting edge.
+REF_ID_RE = re.compile(
+    r"(?<![A-Za-z0-9_])(?:F-R[0-9]{3}|(?:CL|RQ|GR|PA|EV|NC|EX)-[0-9]{3}(?:-[0-9]{2})?|E[0-9]{3})(?![A-Za-z0-9_])"
+)
+REF_INDEX_VERSION = "pi-explicit-id/v1"
 
 
 def _git(root, *args):
@@ -130,6 +135,11 @@ def _connect_index(db_path):
         PRIMARY KEY(origin, target, line)
     )""")
     conn.execute("CREATE INDEX IF NOT EXISTS links_target ON links(target)")
+    conn.execute("""CREATE TABLE IF NOT EXISTS id_mentions (
+        path TEXT NOT NULL, ref_id TEXT NOT NULL, line INTEGER NOT NULL,
+        PRIMARY KEY(path, ref_id, line)
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS mentions_id ON id_mentions(ref_id)")
     try:
         conn.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts
                         USING fts5(path UNINDEXED, line_start UNINDEXED, body,
@@ -172,6 +182,7 @@ def _remove_document(conn, path, fts):
         conn.execute("DELETE FROM passages_fts WHERE path=?", (path,))
     conn.execute("DELETE FROM passages WHERE path=?", (path,))
     conn.execute("DELETE FROM links WHERE origin=?", (path,))
+    conn.execute("DELETE FROM id_mentions WHERE path=?", (path,))
     conn.execute("DELETE FROM documents WHERE path=?", (path,))
 
 
@@ -202,6 +213,11 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
         missing = set(prior) - set(tracked)
         changed = [p for p, oid in tracked.items()
                    if p not in prior or prior[p][0] != oid]
+        reference_backfill = _meta(conn, "ref_index_format") != REF_INDEX_VERSION
+        if reference_backfill:
+            # Exactly once on upgrade: existing v1 cache has no claim-ID coverage.
+            changed = list(tracked)
+        stats["reference_backfill_required"] = reference_backfill
         stats["unchanged"] = len(tracked) - len(changed)
         with conn:
             for p in sorted(missing):
@@ -265,6 +281,9 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
                             conn.execute("""INSERT INTO passages_fts(path,line_start,body)
                                             VALUES(?,?,?)""", (p, first, fragment))
                     for lineno, line in enumerate(lines, 1):
+                        for m in REF_ID_RE.finditer(line):
+                            conn.execute("""INSERT OR IGNORE INTO id_mentions(path,ref_id,line)
+                                            VALUES(?,?,?)""", (p, m.group(0), lineno))
                         for match in LINK_RE.finditer(line):
                             target = _internal_link(p, match.group(1))
                             if target:
@@ -274,6 +293,7 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
         # Metadata watermark is set only after the above transaction commits successfully.
         with conn:
             _put_meta(conn, "schema", "pi-retrieval/v1")
+            _put_meta(conn, "ref_index_format", REF_INDEX_VERSION)
             _put_meta(conn, "source_head", head)
             _put_meta(conn, "indexed_at_utc", datetime.now(timezone.utc).isoformat())
             _put_meta(conn, "tree_regular_paths", len(tracked))
@@ -303,7 +323,8 @@ def retrieval_status(root, db_path=None):
     try:
         indexed = _meta(conn, "source_head")
         paths = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
-        status = "CURRENT_HEAD" if indexed == head and paths == len(tracked) else "STALE"
+        status = ("CURRENT_HEAD" if indexed == head and paths == len(tracked)
+                  and _meta(conn, "ref_index_format") == REF_INDEX_VERSION else "STALE")
         return {"status": status, "source_head": head, "indexed_head": indexed,
                 "indexed_paths": paths, "source_regular_paths": len(tracked),
                 "excluded_nonregular_paths": skipped, "cache_file": str(location),
@@ -373,6 +394,35 @@ def retrieval_impact(root, target, db_path=None, max_nodes=500):
 
 
 
+
+def retrieval_related_id(root, ref_id, db_path=None, limit=100):
+    """Exact, conservative cross-document ID mention lookup.
+
+    Mentions are weak candidates only: quoted ID, footnote and code reference
+    do not establish support, contradiction, authorship or semantic dependence.
+    """
+    if not REF_ID_RE.fullmatch(ref_id):
+        raise ValueError("unsupported reference ID format")
+    if not 1 <= limit <= 1000:
+        raise ValueError("limit must be 1..1000")
+    fresh = retrieval_status(root, db_path)
+    if fresh["status"] != "CURRENT_HEAD":
+        raise ValueError("index is not current; run --sync before related-id lookup")
+    conn, _ = _connect_index(_db_location(Path(root), db_path))
+    try:
+        all_count = conn.execute("SELECT COUNT(*) FROM id_mentions WHERE ref_id=?",
+                                 (ref_id,)).fetchone()[0]
+        rows = conn.execute("""SELECT path,line FROM id_mentions WHERE ref_id=?
+                               ORDER BY path,line LIMIT ?""", (ref_id, limit)).fetchall()
+        return {"status": "SHARED_IDENTIFIER_CANDIDATES_NOT_CAUSAL_PROOF",
+                "ref_id": ref_id, "source_head": fresh["source_head"],
+                "matching_spans": [dict(x) for x in rows],
+                "matching_count": all_count, "truncated": all_count > limit,
+                "unlinked_semantic_dependencies_not_covered": True}
+    finally:
+        conn.close()
+
+
 RISK_TERMS = ("hold", "negative_result", "반례", "미검증", "기여", "실패")
 
 
@@ -402,6 +452,27 @@ def retrieval_delta(root, db_path=None, max_paths=200):
         for target in sorted(changed):
             hits[target] = [r["origin"] for r in conn.execute(
                 "SELECT DISTINCT origin FROM links WHERE target=? ORDER BY origin", (target,))]
+        # Cross-file matching of stable IDs is only a possible dependency.
+        # Both removed old IDs and newly introduced IDs are considered.
+        id_candidate_paths = {}
+        for p in sorted(changed):
+            ids = {r["ref_id"] for r in conn.execute(
+                "SELECT DISTINCT ref_id FROM id_mentions WHERE path=?", (p,))}
+            if p in tracked and Path(p).suffix.lower() in SEARCH_EXTENSIONS:
+                if int(_git(root, "cat-file", "-s", tracked[p]).decode().strip()) <= MAX_TEXT_BYTES:
+                    payload = _git(root, "cat-file", "blob", tracked[p])
+                    if b"\x00" not in payload:
+                        try:
+                            ids.update(m.group(0) for m in
+                                       REF_ID_RE.finditer(payload.decode("utf-8")))
+                        except UnicodeDecodeError:
+                            pass
+            peers = set()
+            for rid in sorted(ids)[:80]:
+                peers.update(r["path"] for r in conn.execute(
+                    """SELECT DISTINCT path FROM id_mentions
+                       WHERE ref_id=? AND path<>? LIMIT 150""", (rid, p)))
+            id_candidate_paths[p] = sorted(peers)[:150]
         flags = []
         for p in modified:
             if prev[p][1] != "INDEXED_TEXT":
@@ -431,7 +502,8 @@ def retrieval_delta(root, db_path=None, max_paths=200):
         changes = [{"path": p, "type": ("ADDED" if p in newpaths else
                                         "DELETED" if p in removed else "MODIFIED"),
                     "old_oid": prev.get(p, (None,))[0], "new_oid": tracked.get(p),
-                    "explicit_inbound_candidates": hits[p]}
+                    "explicit_inbound_candidates": hits[p],
+                    "shared_id_candidate_paths": id_candidate_paths[p]}
                    for p in sorted(changed)]
         return {"status": "CURRENT_HEAD" if indexed == head and not changed else "STALE",
                 "indexed_head": indexed, "source_head": head,
@@ -475,12 +547,14 @@ def main():
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
     parser.add_argument("--impact", help="Trace inbound explicit Markdown links to a repository path")
     parser.add_argument("--delta", action="store_true", help="Changes since indexed HEAD plus likely affected links")
+    parser.add_argument("--related-id", help="Find exact stable-ID mentions (not causal evidence)")
     parser.add_argument("--read", help="Read an exact file and line range from committed Git HEAD")
     parser.add_argument("--start-line", type=int, default=1)
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
-    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None, args.delta, args.read is not None))
+    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None,
+                        args.delta, args.read is not None, args.related_id is not None))
     if modes > 1:
         parser.error("use only one mode")
     if modes and args.output:
@@ -502,6 +576,9 @@ def main():
         return
     if args.delta:
         print(json.dumps(retrieval_delta(ROOT), ensure_ascii=False, indent=2))
+        return
+    if args.related_id is not None:
+        print(json.dumps(retrieval_related_id(ROOT, args.related_id), ensure_ascii=False, indent=2))
         return
     if args.read is not None:
         print(json.dumps(retrieval_read(ROOT, args.read, args.start_line, args.end_line), ensure_ascii=False, indent=2))
