@@ -626,6 +626,33 @@ class AnchorSystemContractTests(unittest.TestCase):
         self.assertEqual(data["live_health_from_this_response"],
                          "NOT_CHECKED_USE_INDEX_STATUS_AND_CI")
 
+    def test_pia_upgrade_roadmap_is_planned_not_promoted(self):
+        info = anchor_system_info()
+        self.assertEqual(info["contract_version"], "0.1")
+        self.assertEqual(info["call_name"], "PIA")
+        self.assertEqual(info["call_name_ko"], "피아")
+        self.assertTrue(info["roadmap_targets_not_implemented"])
+        plan = info["upgrade_roadmap"]
+        self.assertEqual([p["phase"] for p in plan],
+                         ["P0", "P1", "P2", "P3", "P4", "P5"])
+        self.assertEqual([p["target"] for p in plan],
+                         ["v0.1.x", "v0.2", "v0.3", "v0.4", "v0.5", "v1.0"])
+        self.assertTrue(all(p["status"] == "PLANNED" for p in plan))
+        self.assertTrue(all(p["gate"] and p["rollback"] for p in plan))
+        self.assertIn("RESEARCH_ROADMAP_v0_2_EN_KO.md",
+                      info["upgrade_roadmap_source"])
+
+    def test_existing_system_contract_links_phase_versions(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = (root / anchor_system_info()["spec_path"]).read_text(encoding="utf-8")
+        self.assertIn("PIA v0.1 — Upgrade execution track", doc)
+        self.assertIn("Original 1 — English", doc)
+        self.assertIn("원본2 — 한국어", doc)
+        for p in anchor_system_info()["upgrade_roadmap"]:
+            self.assertIn(p["phase"], doc)
+            self.assertIn(p["target"], doc)
+        self.assertIn("계획 반영만으로 PIA 버전을 변경하지 않는다", doc)
+
     def test_human_and_ai_navigation_point_to_same_existing_spec(self):
         root = Path(__file__).resolve().parents[2]
         spec = root / anchor_system_info()["spec_path"]

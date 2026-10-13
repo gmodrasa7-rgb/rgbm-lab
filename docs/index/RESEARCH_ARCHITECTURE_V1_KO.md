@@ -408,3 +408,33 @@ Date: 2026-10-13. Status: NAMED + PARTIALLY IMPLEMENTED; NOT FULLY VALIDATED. Th
 **운영 명령:** 기존 tools/research_architecture/build_index.py 유지. --system-info는 명칭·버전·기능별 완료경계의 정적 기계판독 정보이며 실시간 진단이 아니다. --index-status가 checkout 색인 상태를 별도로 확인한다. 기존 --sync, --search, --discover, --bridge, --related-id, --impact, --delta, --read와 기본 레지스트리 감사를 유지한다. **v0.1은 명칭·운영 계약 버전**, 전체 시스템 또는 지능의 완성도가 아니다.
 
 **선행연구·공로:** Git, W3C PROV https://www.w3.org/TR/prov-overview/ ; 데이터 웹 관행 https://www.w3.org/TR/dwbp/ ; SKOS https://www.w3.org/TR/skos-primer/ ; FAIR, RO-Crate, FTS5, RRF 및 앞선 문헌의 공로는 각각 원저자에게 귀속한다. 이 시스템을 통합 명명·구체화하자는 인간 원기여와 AI 코드·문서·실패교정 기여는 따로 기록한다.
+
+---
+
+## PIA v0.1 — Upgrade execution track / 업그레이드 실행 축 (2026-10-13)
+
+**Status:** PIA remains **v0.1**. Later version numbers are **targets only**. The single public, bilingual high-level roadmap is [PI six-stage roadmap — PIA upgrade track](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_2_EN_KO.md). This appendix is a scoped **engineering runbook**, not an independent competing roadmap.
+
+### Original 1 — English
+
+**Source routing:** For program goals and P0–P5 rationale use the public roadmap's operational appendix. For existing A0–A7 functions use this document's PI-ANCHOR contract and the executable system-info command in tools/research_architecture/build_index.py. For actual index freshness use index-status and source HEAD. For regression execution use tools/research_architecture/test_build_index.py and .github/workflows/research-registry-check.yml. Plans, files, passing test cases and independent validation are not interchangeable.
+
+**Order and version gates:** P0 (target v0.1.x) repair stale/cache and negative-evidence receipts; P1 (v0.2) evaluate blind Korean/English retrieval, counterevidence recall, false relations and user cost vs simplest baseline; P2 (v0.3) typed claims, sources, negations, time and contributors with incremental justification invalidation and alternate supports; P3 (v0.4) per-repository persistent safe checkpoints, cold-start recovery and missed-event replay; P4 (v0.5) permissioned read-only federation with visibility isolation; P5 (v1.0) measured real-world time/cost reduction, independent critical evaluation when available, rollback and preserved rights. All targets are **NOT YET ACHIEVED**.
+
+**Next executable, low-cost package:** Pin an authorized Git HEAD. Pre-register a blinded set of queries and expert-reviewed relevant source spans *before* tuning; include obscure negative cases, temporal supersession, Korean/English paraphrases, out-of-vocabulary links and unrelated controls. Compare existing exact/FTS baseline with discover/bridge retrieval under the same permissions and setup; measure Recall@k, rare-counterexample miss, false-relation rate, p95 latency and human review burden. If no independent reviewer is available, mark NO_INDEPENDENT_REVIEW; synthetic tests are not independent audit. Reject a heavier embedding/GraphRAG service unless an out-of-sample gain justifies cost and privacy risk.
+
+**Promotion controls:** Require frozen evidence scope and baseline; preregistered outcomes and held-out checks; source/negative/translation/privacy regressions; last-good rollback and merged-main read-back; human net benefit; separate reviewer standing or declared absence. Hold promotion on a critical failure. Private funding/investing or unrelated repositories are never auto-ingested.
+
+### 원본2 — 한국어
+
+**버전:** PIA는 여전히 **v0.1**이다. v0.2~v1.0은 **미달성 목표**다. PI 연구 6단계와 연결되는 상위 공개 로드맵은 [PI 연구 v0.2의 PIA 업그레이드 운영 보충](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_2_EN_KO.md)에 영어 원본1·한국어 원본2로 기록했다. 이곳은 공개 내용 복제가 아니라 **구현 위치와 승격 게이트를 위한 실행 안내**다.
+
+**진입:** 목표·단계는 공개 로드맵, A0~A7 역할은 본 문서의 PI-ANCHOR 계약, 기계판독 P0~P5는 기존 build_index.py의 system-info 명령, 실제 색인 상태는 index-status와 Git HEAD, 시험 결과는 기존 test_build_index.py와 GitHub Actions에서 확인한다. 문서 작성과 구현·실행·독립검증을 혼동하지 않는다.
+
+**버전별 순서:** P0 목표 v0.1.x — 구식 색인·캐시 복원·반례 경고 영수증 안정화. P1 목표 v0.2 — 한영 블라인드 검색·중요 반례·허위 관계·사용자 비용을 기본 정확 검색과 비교. P2 목표 v0.3 — 주장·근거·부정결과·시간·기여 계보를 유형별 연결하고 대체 독립근거를 보존하며 수정 영향 갱신. P3 목표 v0.4 — 저장소별 안전한 영속 체크포인트, 새 세션 복구·이벤트 유실 재생. P4 목표 v0.5 — 접근권한을 분리한 읽기 전용 출처 포인터 연합. P5 목표 v1.0 — 실제 사용자 시간·비용 절감, 가능한 독립감사, 위험 발생 시 롤백과 이탈권 검증. **모두 계획 단계이며 현재 버전을 올리지 않는다.**
+
+**다음 실행 최소 단위:** 승인된 main 커밋 고정 → 질의·근거 위치·희귀 반례·철회/구식 자료·한영 표현·단어 불일치·무관 대조군의 평가 규격을 결과 확인 전에 사전등록 → 기존 검색과 PIA 후보검색을 동일한 샘플·권한·환경에서 비교 → Recall@k·핵심 반례 미탐·허위 관계·p95 검색시간·사람 교정노동 별도 계측. 독립 검토자가 없으면 NO_INDEPENDENT_REVIEW로 표시한다. 유료 서비스나 거대 GraphRAG는 검증된 순효익 없이 도입하지 않는다.
+
+**승격 통제:** 평가할 원문·HEAD·범위, 사전 기준과 미사용 사례, 반례·한영 부정·프라이버시 회귀, 정상 롤백과 main 재조회, 사용자 순편익, 독립 평가권의 존재·부재를 분리한다. 중대 오류가 있으면 승격 HOLD. 자금·투자 등 다른 비공개 분야를 자동 검색해 누락을 메우지 않는다.
+
+**Version unchanged / 버전 유지:** This plan does NOT implement those targets. PIA stays v0.1. / 계획 반영만으로 PIA 버전을 변경하지 않는다.
