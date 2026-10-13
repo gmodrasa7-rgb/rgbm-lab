@@ -354,6 +354,72 @@ def retrieval_status(root, db_path=None):
         conn.close()
 
 
+
+def retrieval_audit_index(root, db_path=None):
+    """Opt-in full *derived-cache* audit; no Git body scan or source mutations.
+
+    Verify internal SQLite/FTS integrity and compare FTS text to its separate
+    stored passages. Cost grows with indexed passages: NOT a per-query gate.
+    Not evidence that passages fully reflect all Git source contents.
+    """
+    from itertools import zip_longest
+    freshness = retrieval_status(root, db_path)
+    if freshness["status"] == "NO_INDEX":
+        return {"status": "NO_INDEX", "source_head": freshness["source_head"],
+                "cache_integrity": "NOT_CHECKED"}
+    conn, fts = _connect_index(_db_location(Path(root), db_path))
+    defects = []
+    checked = 0
+    try:
+        try:
+            quick = conn.execute("PRAGMA quick_check").fetchone()[0]
+            if quick != "ok":
+                defects.append("SQLITE_QUICK_CHECK_FAILED")
+        except sqlite3.Error:
+            defects.append("SQLITE_QUICK_CHECK_EXCEPTION")
+        if fts:
+            try:
+                # An FTS5 maintenance command; modifies no Git source.
+                with conn:
+                    conn.execute("""INSERT INTO passages_fts(passages_fts)
+                                    VALUES('integrity-check')""")
+            except sqlite3.Error:
+                defects.append("FTS5_INTERNAL_INTEGRITY_FAILED")
+            try:
+                baseline = conn.execute("""SELECT path,line_start,body FROM passages
+                                           ORDER BY path,line_start,body""")
+                index = conn.execute("""SELECT path,line_start,body FROM passages_fts
+                                        ORDER BY path,line_start,body""")
+                for left, right in zip_longest(baseline, index):
+                    checked += 1
+                    if left is None or right is None or tuple(left) != tuple(right):
+                        defects.append("FTS5_PASSAGE_CONTENT_MISMATCH")
+                        break
+            except sqlite3.Error:
+                defects.append("FTS5_PASSAGE_COMPARISON_FAILED")
+        return {
+            "status": "AUDIT_PASS" if not defects and freshness["status"] == "CURRENT_HEAD"
+                      else "AUDIT_FAIL",
+            "source_head": freshness["source_head"],
+            "indexed_head": freshness.get("indexed_head"),
+            "cache_head_status": freshness["status"],
+            "sqlite_quick_check": "PASS" if "SQLITE_QUICK_CHECK_FAILED" not in defects
+                                   and "SQLITE_QUICK_CHECK_EXCEPTION" not in defects else "FAIL",
+            "fts5_present": fts,
+            "fts5_check_status": ("NOT_AVAILABLE" if not fts else
+                                  "FAIL" if any(x.startswith("FTS5") for x in defects)
+                                  else "PASS"),
+            "passage_pairs_checked": checked,
+            "failure_codes": sorted(set(defects)),
+            "source_blob_full_content_coverage": "NOT_PROVEN",
+            "meaning_and_relevance_coverage": "NOT_PROVEN",
+            "audit_mode": "OPT_IN_LOCAL_CACHE_SWEEP_NOT_EVERY_QUERY",
+            "private_source_text_emitted": False,
+        }
+    finally:
+        conn.close()
+
+
 def retrieval_find(root, query, limit=15, db_path=None):
     if not query.strip():
         raise ValueError("empty query")
@@ -859,6 +925,7 @@ def main():
     parser.add_argument("--system-info", action="store_true", help="Print PI-ANCHOR system identity and capability boundaries")
     parser.add_argument("--sync", action="store_true", help="Index Git HEAD incrementally into private .git cache")
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
+    parser.add_argument("--audit-index", action="store_true", help="Deep SQLite/FTS cache check (not source-semantic audit)")
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
     parser.add_argument("--discover", help="Find bounded lexical candidates, not semantic proof")
     parser.add_argument("--bridge", help="Find bounded vetted cross-vocabulary candidates")
@@ -870,7 +937,7 @@ def main():
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
-    modes = sum(bool(v) for v in (args.system_info, args.sync, args.index_status, args.search is not None, args.impact is not None,
+    modes = sum(bool(v) for v in (args.system_info, args.sync, args.index_status, args.audit_index, args.search is not None, args.impact is not None,
                         args.delta, args.read is not None, args.related_id is not None, args.discover is not None,
                         args.bridge is not None))
     if modes > 1:
@@ -882,6 +949,12 @@ def main():
         return
     if args.sync:
         print(json.dumps(sync_retrieval(ROOT), ensure_ascii=False, indent=2))
+        return
+    if args.audit_index:
+        result = retrieval_audit_index(ROOT)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if result["status"] != "AUDIT_PASS":
+            raise SystemExit(1)
         return
     if args.index_status:
         result = retrieval_status(ROOT)
