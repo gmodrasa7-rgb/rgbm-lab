@@ -671,7 +671,13 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
     discovered = retrieval_discover(root, query, limit=40, db_path=db_path)
     bridged = retrieval_bridge(root, query, limit=30, db_path=db_path)
     head = freshness["source_head"]
-    conn, _ = _connect_index(_db_location(Path(root), db_path))
+    # Pin Git source identity once and audit candidate bytes against the
+    # immutable committed blob, not against the (mutable) SQLite cache alone.
+    root = Path(root)
+    pinned_head, pinned_blobs, _ = _git_snapshot(root)
+    if pinned_head != head:
+        raise ValueError("Git HEAD changed between freshness and context read")
+    conn, _ = _connect_index(_db_location(root, db_path))
     try:
         by_key = {}
         def ingest(items, lane, priority=False):
@@ -710,6 +716,42 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
         risky = [v for v in by_key.values() if v["warning_candidate"]]
         ordinary = [v for v in by_key.values() if not v["warning_candidate"]]
         ranked = risky[:3] + ordinary[:3] + risky[3:] + ordinary[3:]
+        # Verify ALL retrieved source-candidate passages, including those that
+        # may be relegated to cold pointers. A poisoned SQLite passage must not
+        # affect warning priority, quoting, or model reasoning. Cached blob
+        # bytes are reused within this one request; never cache cross-HEAD.
+        source_line_cache = {}
+        verified_passages = 0
+        for slot in ranked:
+            path = slot["path"]
+            doc = conn.execute("SELECT oid,state FROM documents WHERE path=?",
+                               (path,)).fetchone()
+            if doc is None or doc["state"] != "INDEXED_TEXT":
+                raise ValueError("CONTEXT_SOURCE_UNVERIFIED: missing indexed Git document")
+            oid = doc["oid"]
+            if pinned_blobs.get(path) != oid:
+                raise ValueError("CONTEXT_SOURCE_UNVERIFIED: Git source identity mismatch")
+            if oid not in source_line_cache:
+                # This verifies committed content independently of the worktree.
+                size = int(_git(root, "cat-file", "-s", oid).decode().strip())
+                if size > MAX_TEXT_BYTES:
+                    raise ValueError("CONTEXT_SOURCE_UNVERIFIED: oversized source blob")
+                data = _git(root, "cat-file", "blob", oid)
+                source_line_cache[oid] = data.decode("utf-8", "strict").splitlines()
+            row = conn.execute(
+                """SELECT body,line_end FROM passages
+                   WHERE path=? AND line_start=?""",
+                (path, slot["line_start"])).fetchone()
+            if row is None:
+                raise ValueError("CONTEXT_SOURCE_UNVERIFIED: source passage absent")
+            line_start, line_end = slot["line_start"], row["line_end"]
+            if not (1 <= line_start <= line_end <= len(source_line_cache[oid])):
+                raise ValueError("CONTEXT_SOURCE_UNVERIFIED: source line bounds mismatch")
+            expected = "\n".join(source_line_cache[oid][line_start-1:line_end])
+            if row["body"] != expected:
+                # Do not disclose private source text or offer corrupted excerpt.
+                raise ValueError("CONTEXT_SOURCE_UNVERIFIED: cache/source text mismatch")
+            verified_passages += 1
         # Only the context_text below is intended to be passed into an LLM.
         # JSON metadata must not be counted as context-token usage.
         frame = ("PIA CONTEXT MEMORY v0.1 / SOURCE-CANDIDATES ONLY\n"
@@ -780,6 +822,9 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
         warnings_loaded = sum(bool(x["warning_candidate"]) for x in hot)
         if len(text) > budget_chars:
             raise AssertionError("context text budget exceeded")
+        # Fail closed if another actor changes HEAD during the assembly.
+        if _git(root, "rev-parse", "HEAD").decode("ascii").strip() != pinned_head:
+            raise ValueError("CONTEXT_SOURCE_UNVERIFIED: Git HEAD changed during read")
         return {
             "status": "BOUNDED_SOURCE_ANCHORED_CONTEXT_NOT_COGNITIVE_UPGRADE",
             "source_head": head, "source_permissions": "CALLING_REPOSITORY_ONLY",
@@ -802,7 +847,13 @@ def retrieval_context_pack(root, query, budget_chars=4000, db_path=None):
                 discovered["possibly_more_than_displayed"] or
                 bridged["possibly_more_than_displayed"]),
             "bounded_excerpt_truncation_possible": any(x["excerpt_truncated"] for x in hot),
-            "integrity": "HEAD_OID_ROW_COUNT_ONLY_DEEP_AUDIT_SEPARATE",
+            "integrity": "ALL_RETURNED_CANDIDATE_PASSAGES_MATCH_COMMITTED_GIT_BLOBS",
+            "source_validation": "PINNED_HEAD_BLOB_LINE_BYTES",
+            "source_validated_candidates": verified_passages,
+            "source_blobs_read": len(source_line_cache),
+            "source_validation_scope": "OBSERVED_RANKED_CANDIDATES_ONLY",
+            "index_full_audit": "NOT_PERFORMED_USE_AUDIT_INDEX",
+            "unobserved_source_coverage": "UNKNOWN",
             "all_implicit_relevant_sources_found": "UNKNOWN",
             "independent_relevance_validation": "NOT_PERFORMED",
             "model_weights_or_KV_cache_modified": False,
