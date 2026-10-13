@@ -23,8 +23,9 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Private retrieval source-anchored smoke (no text exported)
-        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-'))) }}
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-') || startsWith(github.head_ref, 'feature/pi-anchor-system-'))) }}
         run: |
+          python tools/research_architecture/build_index.py --system-info > "$RUNNER_TEMP/pi-anchor-contract.json"
           python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
           python tools/research_architecture/build_index.py --index-status > "$RUNNER_TEMP/pi-private-index-status.json"
           python tools/research_architecture/build_index.py --search '반례' > "$RUNNER_TEMP/pi-private-search.json"
@@ -35,12 +36,16 @@ jobs:
           import json, os
           from pathlib import Path
           root = Path(os.environ["RUNNER_TEMP"])
+          contract = json.loads((root / "pi-anchor-contract.json").read_text())
           a = json.loads((root / "pi-private-index.json").read_text())
           b = json.loads((root / "pi-private-index-status.json").read_text())
           c = json.loads((root / "pi-private-search.json").read_text())
           d = json.loads((root / "pi-private-related.json").read_text())
           e = json.loads((root / "pi-private-candidates.json").read_text())
           f = json.loads((root / "pi-private-bridged.json").read_text())
+          assert contract["slug"] == "PI-ANCHOR"
+          assert contract["contract_version"] == "0.1"
+          assert contract["capabilities"]["cross_repository_index"]["status"] == "NOT_IMPLEMENTED"
           assert a["status"] == "INDEXED_CURRENT_HEAD"
           assert a["indexed_text"] > 0
           assert b["status"] == "CURRENT_HEAD"
