@@ -19,6 +19,25 @@ jobs:
           python-version: '3.11'
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
+      - name: Private retrieval full-repo smoke on this PR only (no text exported)
+        if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') }}
+        run: |
+          python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
+          python tools/research_architecture/build_index.py --index-status > "$RUNNER_TEMP/pi-private-index-status.json"
+          python tools/research_architecture/build_index.py --search '반례' > "$RUNNER_TEMP/pi-private-search.json"
+          python - <<'PY'
+          import json, os
+          from pathlib import Path
+          root = Path(os.environ["RUNNER_TEMP"])
+          a = json.loads((root / "pi-private-index.json").read_text())
+          b = json.loads((root / "pi-private-index-status.json").read_text())
+          c = json.loads((root / "pi-private-search.json").read_text())
+          assert a["status"] == "INDEXED_CURRENT_HEAD"
+          assert a["indexed_text"] > 0
+          assert b["status"] == "CURRENT_HEAD"
+          assert c["source_head"] == b["source_head"]
+          print("PI private retrieval smoke PASS (source text and cache not published)")
+          PY
       - name: Registry drift audit
         run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
       - name: Repository structure validation

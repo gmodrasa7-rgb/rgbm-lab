@@ -4,7 +4,8 @@ import subprocess
 import tempfile
 import unittest
 from pathlib import Path
-from build_index import audit, registry_paths
+from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
+                         retrieval_find, retrieval_impact, retrieval_delta, retrieval_read)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -72,6 +73,191 @@ class RegistryTests(unittest.TestCase):
             role.write_text("# role\n- `a.txt`\n", encoding="utf-8")
             full.unlink()
             self.assertEqual(audit(root, registry, check_indexes=True)["index_checks"]["full_path"]["error"], "MISSING_INDEX")
+
+
+
+class IncrementalRetrievalTests(unittest.TestCase):
+    """All fixtures are synthetic committed Git repos; no human/private data logged."""
+
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.root = Path(self.temp.name)
+        subprocess.run(["git", "init", "-q", str(self.root)], check=True)
+        subprocess.run(["git", "-C", str(self.root), "config", "user.name", "PI fixture"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "config", "user.email", "fixture@invalid.example"], check=True)
+        self.db = self.root / ".git" / "test_pi_index.sqlite3"
+
+    def commit(self, message="fixture"):
+        subprocess.run(["git", "-C", str(self.root), "add", "-A"], check=True)
+        subprocess.run(["git", "-C", str(self.root), "commit", "-q", "-m", message], check=True)
+
+    def write(self, filename, body):
+        p = self.root / filename
+        p.parent.mkdir(parents=True, exist_ok=True)
+        p.write_text(body, encoding="utf-8")
+
+    def sync(self):
+        return sync_retrieval(self.root, db_path=self.db)
+
+    def test_new_index_search_korean_and_exact_line(self):
+        self.write("research/A_KO.md", "가설\n강한 반례는 삭제하면 안 된다.\n")
+        self.commit()
+        s = self.sync()
+        self.assertEqual(s["status"], "INDEXED_CURRENT_HEAD")
+        self.assertEqual(s["changed"], 1)
+        result = retrieval_find(self.root, "강한 반례", db_path=self.db)
+        self.assertEqual(result["matches"][0]["path"], "research/A_KO.md")
+        self.assertEqual(result["matches"][0]["line_start"], 1)
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+
+    def test_second_run_reuses_unchanged_and_detects_same_path_edit(self):
+        self.write("research/A.md", "과거 성공=검증 완료 아님")
+        self.commit("first")
+        first = self.sync()
+        second = self.sync()
+        self.assertEqual(second["changed"], 0)
+        self.assertEqual(second["unchanged"], 1)
+        self.assertEqual(first["source_head"], second["source_head"])
+        self.write("research/A.md", "새 반례로 가설 보류")
+        self.commit("modified")
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "STALE")
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_find(self.root, "성공", db_path=self.db)
+        updated = self.sync()
+        self.assertEqual(updated["changed"], 1)
+        self.assertEqual(retrieval_find(self.root, "새 반례", db_path=self.db)["returned"], 1)
+        self.assertEqual(retrieval_find(self.root, "과거 성공", db_path=self.db)["returned"], 0)
+
+    def test_uncommitted_worktree_is_not_indexed(self):
+        self.write("a.md", "현재 정본 내용")
+        self.commit()
+        self.sync()
+        self.write("a.md", "미커밋 기밀 문장")
+        self.assertEqual(retrieval_find(self.root, "기밀", db_path=self.db)["returned"], 0)
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+
+    def test_delete_and_rename_do_not_leave_stale_passage(self):
+        self.write("old.md", "오래된 결론")
+        self.commit()
+        self.sync()
+        subprocess.run(["git", "-C", str(self.root), "mv", "old.md", "new.md"], check=True)
+        self.commit("rename")
+        report = self.sync()
+        self.assertEqual(report["deleted"], 1)
+        self.assertEqual(report["changed"], 1)
+        paths = [r["path"] for r in retrieval_find(
+            self.root, "오래된 결론", db_path=self.db)["matches"]]
+        self.assertEqual(paths, ["new.md"])
+
+    def test_explicit_dependency_impact_and_external_links(self):
+        self.write("sources/claim.md", "원시 근거")
+        self.write("studies/B.md", "근거 [source](../sources/claim.md) 참고")
+        self.write("summary/C.md", "이 보고서는 [B](../studies/B.md) 참조")
+        self.write("other.md", "외부 [reference](https://example.com/sources/claim.md)")
+        self.commit()
+        self.sync()
+        r = retrieval_impact(self.root, "sources/claim.md", db_path=self.db)
+        self.assertEqual(r["potentially_affected_paths"], ["studies/B.md", "summary/C.md"])
+        self.assertFalse(r["truncated"])
+        self.assertTrue(r["implicit_semantic_dependencies_not_covered"])
+
+    def test_skipped_binary_and_limit_reported(self):
+        self.write("big.md", "중대한 기밀" * 100)
+        (self.root / "image.png").write_bytes(b"\x89PNG\r\n")
+        self.commit()
+        s = sync_retrieval(self.root, db_path=self.db, max_text_bytes=12)
+        self.assertEqual(s["skipped_large_or_binary"], 1)
+        self.assertEqual(s["skipped_unsupported"], 1)
+        self.assertEqual(s["total_regular_blobs"], 2)
+        self.assertEqual(retrieval_find(self.root, "중대한", db_path=self.db)["returned"], 0)
+
+    def test_cache_is_outside_git_tracked_research_tree(self):
+        self.write("a.md", "일반 자료")
+        self.commit()
+        self.sync()
+        tracked = subprocess.run(["git", "-C", str(self.root), "ls-files"],
+                                 check=True, stdout=subprocess.PIPE, text=True).stdout
+        self.assertEqual(tracked.strip(), "a.md")
+        self.assertTrue(self.db.is_file())
+        self.assertTrue(str(self.db).startswith(str(self.root / ".git")))
+
+    def test_unknown_search_not_claimed_complete(self):
+        self.write("a.md", "관측된 문장")
+        self.commit()
+        self.sync()
+        result = retrieval_find(self.root, "없는 중요한 반례", db_path=self.db)
+        self.assertEqual(result["returned"], 0)
+        self.assertTrue(result["no_match_does_not_prove_absence"])
+
+    def test_no_index_status(self):
+        self.write("a.md", "text")
+        self.commit()
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "NO_INDEX")
+
+    def test_non_text_change_updates_watermark_without_rereading_text(self):
+        self.write("a.md", "초기 가설")
+        self.commit()
+        self.sync()
+        (self.root / "b.bin").write_bytes(b"\x00data")
+        self.commit()
+        stats = self.sync()
+        self.assertEqual(stats["changed"], 1)
+        self.assertEqual(stats["unchanged"], 1)
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+
+
+
+class IncrementalDeltaTests(IncrementalRetrievalTests):
+    """Reuses synthetic Git fixtures to ensure change detection is not a status guess."""
+
+    def test_delta_cites_exact_oids_and_inbound_references(self):
+        self.write("evidence/A.md", "결과 A, 반례 포함")
+        self.write("docs/B.md", "참조: [evidence](../evidence/A.md)")
+        self.commit()
+        self.sync()
+        self.write("evidence/A.md", "새로운 결과 A")
+        self.commit()
+        diff = retrieval_delta(self.root, self.db)
+        self.assertEqual(diff["status"], "STALE")
+        self.assertEqual(diff["modified"], 1)
+        self.assertEqual(diff["changes"][0]["path"], "evidence/A.md")
+        self.assertEqual(diff["changes"][0]["explicit_inbound_candidates"], ["docs/B.md"])
+        self.assertIn("반례", diff["risk_term_loss_review"][0]["previously_present_now_missing"])
+        self.assertIsNotNone(diff["changes"][0]["old_oid"])
+        self.assertIsNotNone(diff["changes"][0]["new_oid"])
+        self.sync()
+        fresh = retrieval_delta(self.root, self.db)
+        self.assertEqual(fresh["status"], "CURRENT_HEAD")
+        self.assertEqual(fresh["modified"], 0)
+
+    def test_source_read_is_head_anchored_even_when_worktree_changed(self):
+        self.write("research/source.md", "가설\n반례\n미검증\n")
+        self.commit()
+        self.write("research/source.md", "미커밋 다른 내용\n")
+        result = retrieval_read(self.root, "research/source.md", start=2, end=3)
+        self.assertEqual(result["body"], "반례\n미검증")
+        self.assertEqual(result["line_start"], 2)
+        self.assertEqual(result["line_end"], 3)
+        self.assertTrue(result["uncommitted_changes_excluded"])
+        with self.assertRaises(ValueError):
+            retrieval_read(self.root, "research/source.md", start=1, end=150)
+        with self.assertRaises(FileNotFoundError):
+            retrieval_read(self.root, "../not-in-git.md")
+
+    def test_deleted_document_preserves_old_inbound_impact_alert(self):
+        self.write("a.md", "HOLD old warning")
+        self.write("b.md", "[a](a.md)")
+        self.commit()
+        self.sync()
+        subprocess.run(["git", "-C", str(self.root), "rm", "a.md"],
+                       stdout=subprocess.PIPE, check=True)
+        self.commit()
+        d = retrieval_delta(self.root, self.db)
+        self.assertEqual(d["deleted"], 1)
+        self.assertEqual(d["changes"][0]["explicit_inbound_candidates"], ["b.md"])
+        self.sync()
+        self.assertEqual(retrieval_find(self.root, "HOLD", db_path=self.db)["returned"], 0)
 
 if __name__ == "__main__":
     unittest.main()

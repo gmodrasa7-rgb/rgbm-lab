@@ -3,6 +3,11 @@ import argparse
 import json
 import re
 import subprocess
+import os
+import posixpath
+import sqlite3
+from datetime import datetime, timezone
+from urllib.parse import unquote, urlsplit
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
@@ -67,10 +72,409 @@ def audit(root, registry, check_indexes=False):
             "invalid_class_paths": invalid_classes,
             "tracked_paths": tracked, "index_checks": index_checks}
 
+
+# Scoped, non-authoritative Git-HEAD retrieval cache.
+# Store under .git/ (not the research tree). No remote embedding API.
+SEARCH_EXTENSIONS = {".md", ".txt", ".json", ".jsonl", ".py", ".yml", ".yaml", ".csv"}
+MAX_TEXT_BYTES = 2_000_000
+LINK_RE = re.compile(r"\[[^\]\n]*\]\(([^)\s]+)(?:\s+[^)]*)?\)")
+
+
+def _git(root, *args):
+    return subprocess.run(["git", "-C", str(root), *args], check=True,
+                          stdout=subprocess.PIPE, stderr=subprocess.PIPE).stdout
+
+
+def _git_snapshot(root):
+    """Enumerate committed blobs only, never an uncommitted worktree."""
+    head = _git(root, "rev-parse", "HEAD").decode("ascii").strip()
+    listing = _git(root, "ls-tree", "-rz", "--full-tree", "HEAD")
+    tracked = {}
+    nonregular = 0
+    for record in listing.split(b"\0"):
+        if not record:
+            continue
+        metadata, rawpath = record.split(b"\t", 1)
+        mode, kind, oid = metadata.decode("ascii").split(" ")
+        if kind != "blob" or mode not in {"100644", "100755"}:
+            nonregular += 1
+            continue
+        path = rawpath.decode("utf-8", "surrogateescape")
+        tracked[path] = oid
+    return head, tracked, nonregular
+
+
+def _db_location(root, path=None):
+    if path is not None:
+        return Path(path)
+    actual_gitdir = _git(root, "rev-parse", "--absolute-git-dir").decode().strip()
+    return Path(actual_gitdir) / "pi-research-retrieval.sqlite3"
+
+
+def _connect_index(db_path):
+    conn = sqlite3.connect(str(db_path), timeout=30)
+    conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA foreign_keys = ON")
+    conn.execute("CREATE TABLE IF NOT EXISTS meta (key TEXT PRIMARY KEY, value TEXT NOT NULL)")
+    conn.execute("""CREATE TABLE IF NOT EXISTS documents (
+        path TEXT PRIMARY KEY, oid TEXT NOT NULL, state TEXT NOT NULL
+    )""")
+    conn.execute("""CREATE TABLE IF NOT EXISTS passages (
+        id INTEGER PRIMARY KEY, path TEXT NOT NULL,
+        line_start INTEGER NOT NULL, line_end INTEGER NOT NULL,
+        body TEXT NOT NULL, FOREIGN KEY(path) REFERENCES documents(path) ON DELETE CASCADE
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS passages_by_path ON passages(path)")
+    conn.execute("""CREATE TABLE IF NOT EXISTS links (
+        origin TEXT NOT NULL, target TEXT NOT NULL, line INTEGER NOT NULL,
+        PRIMARY KEY(origin, target, line)
+    )""")
+    conn.execute("CREATE INDEX IF NOT EXISTS links_target ON links(target)")
+    try:
+        conn.execute("""CREATE VIRTUAL TABLE IF NOT EXISTS passages_fts
+                        USING fts5(path UNINDEXED, line_start UNINDEXED, body,
+                                  tokenize='unicode61')""")
+        fts = True
+    except sqlite3.OperationalError:
+        fts = False
+    return conn, fts
+
+
+def _meta(conn, key, default=None):
+    row = conn.execute("SELECT value FROM meta WHERE key=?", (key,)).fetchone()
+    return row["value"] if row else default
+
+
+def _put_meta(conn, key, value):
+    conn.execute("INSERT OR REPLACE INTO meta(key,value) VALUES (?,?)", (key, str(value)))
+
+
+def _internal_link(origin, raw):
+    """Resolve only a simple, local Markdown link. No authority inference."""
+    uri = urlsplit(raw)
+    if uri.scheme or uri.netloc or raw.startswith("//"):
+        return None
+    base = unquote(uri.path)
+    if not base:
+        return None
+    if base.startswith("/"):
+        base = base.lstrip("/")
+    else:
+        base = posixpath.join(posixpath.dirname(origin), base)
+    normalized = posixpath.normpath(base)
+    if normalized.startswith("../") or normalized in {".", ".."}:
+        return None
+    return normalized
+
+
+def _remove_document(conn, path, fts):
+    if fts:
+        conn.execute("DELETE FROM passages_fts WHERE path=?", (path,))
+    conn.execute("DELETE FROM passages WHERE path=?", (path,))
+    conn.execute("DELETE FROM links WHERE origin=?", (path,))
+    conn.execute("DELETE FROM documents WHERE path=?", (path,))
+
+
+def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
+    """Incremental content refresh: full cheap Git metadata, only changed blobs.
+
+    Transactional: on unreadable changed content, no new HEAD watermark.
+    A cache is a search aid, not proof of semantic completeness.
+    """
+    root = Path(root)
+    head, tracked, special_count = _git_snapshot(root)
+    location = _db_location(root, db_path)
+    location.parent.mkdir(parents=True, exist_ok=True)
+    conn, fts = _connect_index(location)
+    stats = {"source_head": head, "scope": "committed_regular_git_blobs",
+             "total_regular_blobs": len(tracked), "nonregular_skipped": special_count,
+             "changed": 0, "deleted": 0, "unchanged": 0,
+             "indexed_text": 0, "skipped_unsupported": 0,
+             "skipped_large_or_binary": 0, "cache_file": str(location),
+             "fts5": fts}
+    try:
+        prior = {r["path"]: (r["oid"], r["state"])
+                 for r in conn.execute("SELECT path,oid,state FROM documents")}
+        if _meta(conn, "schema") != "pi-retrieval/v1":
+            # On a schema change, reject stale cache rather than falsely declaring freshness.
+            if prior:
+                raise ValueError("incompatible search cache version; use a new cache path")
+        missing = set(prior) - set(tracked)
+        changed = [p for p, oid in tracked.items()
+                   if p not in prior or prior[p][0] != oid]
+        stats["unchanged"] = len(tracked) - len(changed)
+        with conn:
+            for p in sorted(missing):
+                _remove_document(conn, p, fts)
+                stats["deleted"] += 1
+            for p in sorted(changed):
+                oid = tracked[p]
+                state = "SKIPPED_EXTENSION"
+                text = None
+                if Path(p).suffix.lower() in SEARCH_EXTENSIONS:
+                    size = int(_git(root, "cat-file", "-s", oid).decode().strip())
+                    if size <= max_text_bytes:
+                        data = _git(root, "cat-file", "blob", oid)
+                        if b"\0" not in data and not data.startswith(
+                                b"version https://git-lfs.github.com/spec/v1"):
+                            try:
+                                text = data.decode("utf-8", "strict")
+                            except UnicodeDecodeError:
+                                pass
+                    if text is None:
+                        state = "SKIPPED_SIZE_OR_ENCODING"
+                _remove_document(conn, p, fts)
+                if text is not None:
+                    state = "INDEXED_TEXT"
+                conn.execute("INSERT INTO documents(path,oid,state) VALUES(?,?,?)",
+                             (p, oid, state))
+                if text is not None:
+                    lines = text.splitlines()
+                    # Overlap by two lines; no claim of arbitrary cross-line phrase recall.
+                    for offset in range(0, len(lines), 10):
+                        fragment = "\n".join(lines[offset:offset+12])
+                        if not fragment:
+                            continue
+                        first, last = offset + 1, min(offset+12, len(lines))
+                        conn.execute("""INSERT INTO passages(path,line_start,line_end,body)
+                                        VALUES(?,?,?,?)""", (p, first, last, fragment))
+                        if fts:
+                            conn.execute("""INSERT INTO passages_fts(path,line_start,body)
+                                            VALUES(?,?,?)""", (p, first, fragment))
+                    for lineno, line in enumerate(lines, 1):
+                        for match in LINK_RE.finditer(line):
+                            target = _internal_link(p, match.group(1))
+                            if target:
+                                conn.execute("""INSERT OR IGNORE INTO links(origin,target,line)
+                                                VALUES(?,?,?)""", (p, target, lineno))
+                stats["changed"] += 1
+        # Metadata watermark is set only after the above transaction commits successfully.
+        with conn:
+            _put_meta(conn, "schema", "pi-retrieval/v1")
+            _put_meta(conn, "source_head", head)
+            _put_meta(conn, "indexed_at_utc", datetime.now(timezone.utc).isoformat())
+            _put_meta(conn, "tree_regular_paths", len(tracked))
+        states = {r["state"]: r["count"] for r in conn.execute(
+            "SELECT state,COUNT(*) AS count FROM documents GROUP BY state")}
+        stats["indexed_text"] = states.get("INDEXED_TEXT", 0)
+        stats["skipped_unsupported"] = states.get("SKIPPED_EXTENSION", 0)
+        stats["skipped_large_or_binary"] = states.get("SKIPPED_SIZE_OR_ENCODING", 0)
+        stats["status"] = "INDEXED_CURRENT_HEAD"
+        return stats
+    finally:
+        conn.close()
+
+
+def retrieval_status(root, db_path=None):
+    head, tracked, skipped = _git_snapshot(Path(root))
+    location = _db_location(Path(root), db_path)
+    if not location.exists():
+        return {"status": "NO_INDEX", "source_head": head,
+                "cache_file": str(location), "source_regular_paths": len(tracked)}
+    conn, _ = _connect_index(location)
+    try:
+        indexed = _meta(conn, "source_head")
+        paths = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
+        status = "CURRENT_HEAD" if indexed == head and paths == len(tracked) else "STALE"
+        return {"status": status, "source_head": head, "indexed_head": indexed,
+                "indexed_paths": paths, "source_regular_paths": len(tracked),
+                "excluded_nonregular_paths": skipped, "cache_file": str(location)}
+    finally:
+        conn.close()
+
+
+def retrieval_find(root, query, limit=15, db_path=None):
+    if not query.strip():
+        raise ValueError("empty query")
+    if not 1 <= limit <= 100:
+        raise ValueError("limit must be 1..100")
+    freshness = retrieval_status(root, db_path)
+    if freshness["status"] != "CURRENT_HEAD":
+        raise ValueError("index is not current; run --sync before searching")
+    conn, fts = _connect_index(_db_location(root, db_path))
+    try:
+        # Exact phrase/substring retrieval is predictable for Korean, IDs and punctuation.
+        # This queries cached passages, not all Git source file bodies again.
+        q = query.casefold()
+        rows = conn.execute("""SELECT path,line_start,line_end,body FROM passages
+                               WHERE instr(lower(body), ?) > 0
+                               ORDER BY path,line_start LIMIT ?""",
+                            (q, limit+1)).fetchall()
+        # FTS can supplement, but an FTS hit must never hide exact results.
+        candidates = [{"path": r["path"], "line_start": r["line_start"],
+                       "line_end": r["line_end"],
+                       "excerpt": r["body"][:750], "match_type": "substring"}
+                      for r in rows[:limit]]
+        return {"status": "CACHED_SEARCH_NOT_EXHAUSTIVE_SEMANTICS",
+                "source_head": freshness["source_head"], "query": query,
+                "returned": len(candidates), "at_least_more": len(rows) > limit,
+                "matches": candidates, "fts5_available": fts,
+                "no_match_does_not_prove_absence": True}
+    finally:
+        conn.close()
+
+
+def retrieval_impact(root, target, db_path=None, max_nodes=500):
+    freshness = retrieval_status(root, db_path)
+    if freshness["status"] != "CURRENT_HEAD":
+        raise ValueError("index is not current; run --sync before impact lookup")
+    conn, _ = _connect_index(_db_location(root, db_path))
+    try:
+        visited = {target}
+        pending = [target]
+        edges = []
+        while pending and len(visited) <= max_nodes:
+            selected = pending.pop(0)
+            for row in conn.execute("""SELECT origin,line FROM links
+                                       WHERE target=? ORDER BY origin,line""", (selected,)):
+                origin = row["origin"]
+                edges.append({"from": origin, "references": selected, "line": row["line"]})
+                if origin not in visited and len(visited) < max_nodes:
+                    visited.add(origin)
+                    pending.append(origin)
+        return {"status": "LINK_DEPENDENCY_CANDIDATES_NOT_CAUSAL_PROOF",
+                "source_head": freshness["source_head"], "target": target,
+                "potentially_affected_paths": sorted(visited - {target}),
+                "truncated": bool(pending), "edges": edges,
+                "implicit_semantic_dependencies_not_covered": True}
+    finally:
+        conn.close()
+
+
+
+RISK_TERMS = ("hold", "negative_result", "반례", "미검증", "기여", "실패")
+
+
+def retrieval_delta(root, db_path=None, max_paths=200):
+    """Compare current committed Git blobs to cache, without re-reading unchanged files.
+
+    Returns candidates for review, not proof of semantic invalidity.
+    """
+    root = Path(root)
+    head, tracked, special = _git_snapshot(root)
+    location = _db_location(root, db_path)
+    if not location.exists():
+        return {"status": "NO_INDEX", "source_head": head,
+                "uncompared_changes": len(tracked), "cache_file": str(location)}
+    conn, _ = _connect_index(location)
+    try:
+        indexed = _meta(conn, "source_head")
+        prev = {r["path"]: (r["oid"], r["state"]) for r in
+                conn.execute("SELECT path,oid,state FROM documents")}
+        newpaths = sorted(set(tracked) - set(prev))
+        removed = sorted(set(prev) - set(tracked))
+        modified = sorted(p for p in set(tracked) & set(prev)
+                          if tracked[p] != prev[p][0])
+        changed = set(newpaths + removed + modified)
+        # First-order incoming explicit links; no invented semantic dependencies.
+        hits = {}
+        for target in sorted(changed):
+            hits[target] = [r["origin"] for r in conn.execute(
+                "SELECT DISTINCT origin FROM links WHERE target=? ORDER BY origin", (target,))]
+        flags = []
+        for p in modified:
+            if prev[p][1] != "INDEXED_TEXT":
+                continue
+            old = "\n".join(r["body"] for r in conn.execute(
+                "SELECT body FROM passages WHERE path=? ORDER BY line_start", (p,))).casefold()
+            before = [term for term in RISK_TERMS if term in old]
+            if not before:
+                continue
+            if Path(p).suffix.lower() not in SEARCH_EXTENSIONS:
+                continue
+            data = _git(root, "cat-file", "blob", tracked[p])
+            if len(data) > MAX_TEXT_BYTES:
+                flags.append({"path": p, "status": "NEW_TEXT_TOO_LARGE_TO_COMPARE",
+                              "formerly_present_risk_terms": before})
+                continue
+            try:
+                current = data.decode("utf-8").casefold()
+            except UnicodeDecodeError:
+                flags.append({"path": p, "status": "NEW_TEXT_NOT_UTF8",
+                              "formerly_present_risk_terms": before})
+                continue
+            missing = [term for term in before if term not in current]
+            if missing:
+                flags.append({"path": p, "status": "REVIEW_RISK_TERM_LOSS",
+                              "previously_present_now_missing": missing})
+        changes = [{"path": p, "type": ("ADDED" if p in newpaths else
+                                        "DELETED" if p in removed else "MODIFIED"),
+                    "old_oid": prev.get(p, (None,))[0], "new_oid": tracked.get(p),
+                    "explicit_inbound_candidates": hits[p]}
+                   for p in sorted(changed)]
+        return {"status": "CURRENT_HEAD" if indexed == head and not changed else "STALE",
+                "indexed_head": indexed, "source_head": head,
+                "nonregular_skipped": special,
+                "added": len(newpaths), "modified": len(modified), "deleted": len(removed),
+                "changes": changes[:max_paths], "truncated": len(changes) > max_paths,
+                "risk_term_loss_review": flags[:max_paths],
+                "semantic_impact_completeness": "UNKNOWN",
+                "not_authoritative_evidence": True}
+    finally:
+        conn.close()
+
+
+def retrieval_read(root, path, start=1, end=None, max_chars=20000):
+    """Read a bounded, identified source span straight from a committed Git blob."""
+    if start < 1 or (end is not None and (end < start or end-start > 99)):
+        raise ValueError("line range must be increasing and at most 100 lines")
+    root = Path(root)
+    head, tracked, _ = _git_snapshot(root)
+    if path not in tracked:
+        raise FileNotFoundError("path is not a committed regular Git blob")
+    oid = tracked[path]
+    if int(_git(root, "cat-file", "-s", oid).decode().strip()) > MAX_TEXT_BYTES:
+        raise ValueError("large file; use a scoped alternate reader")
+    body = _git(root, "cat-file", "blob", oid).decode("utf-8")
+    lines = body.splitlines()
+    actual_end = min(len(lines), end if end is not None else start + 29)
+    span = "\n".join(lines[start - 1:actual_end])
+    return {"status": "SOURCE_SPAN_NOT_SEMANTIC_PROOF", "source_head": head,
+            "path": path, "blob_oid": oid, "line_start": start,
+            "line_end": actual_end, "body": span[:max_chars],
+            "truncated_by_char_limit": len(span) > max_chars,
+            "uncommitted_changes_excluded": True}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", help="Optional generated JSON output; no canonical file overwrite")
+    parser.add_argument("--sync", action="store_true", help="Index Git HEAD incrementally into private .git cache")
+    parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
+    parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
+    parser.add_argument("--impact", help="Trace inbound explicit Markdown links to a repository path")
+    parser.add_argument("--delta", action="store_true", help="Changes since indexed HEAD plus likely affected links")
+    parser.add_argument("--read", help="Read an exact file and line range from committed Git HEAD")
+    parser.add_argument("--start-line", type=int, default=1)
+    parser.add_argument("--end-line", type=int)
+    parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
+    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None, args.delta, args.read is not None))
+    if modes > 1:
+        parser.error("use only one mode")
+    if modes and args.output:
+        parser.error("--output belongs to registry audit mode only")
+    if args.sync:
+        print(json.dumps(sync_retrieval(ROOT), ensure_ascii=False, indent=2))
+        return
+    if args.index_status:
+        result = retrieval_status(ROOT)
+        print(json.dumps(result, ensure_ascii=False, indent=2))
+        if result["status"] != "CURRENT_HEAD":
+            raise SystemExit(1)
+        return
+    if args.search is not None:
+        print(json.dumps(retrieval_find(ROOT, args.search, args.limit), ensure_ascii=False, indent=2))
+        return
+    if args.impact is not None:
+        print(json.dumps(retrieval_impact(ROOT, args.impact), ensure_ascii=False, indent=2))
+        return
+    if args.delta:
+        print(json.dumps(retrieval_delta(ROOT), ensure_ascii=False, indent=2))
+        return
+    if args.read is not None:
+        print(json.dumps(retrieval_read(ROOT, args.read, args.start_line, args.end_line), ensure_ascii=False, indent=2))
+        return
     report = audit(ROOT, REGISTRY, check_indexes=True)
     if args.output:
         destination = Path(args.output).resolve()
