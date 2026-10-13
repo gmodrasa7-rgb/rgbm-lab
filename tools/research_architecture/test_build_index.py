@@ -629,8 +629,11 @@ class AnchorSystemContractTests(unittest.TestCase):
     def test_pia_upgrade_roadmap_is_planned_not_promoted(self):
         info = anchor_system_info()
         self.assertEqual(info["contract_version"], "0.1")
-        self.assertEqual(info["call_name"], "PIA")
-        self.assertEqual(info["call_name_ko"], "피아")
+        self.assertEqual(info["call_name"], "Project Intersection Research Memory")
+        self.assertEqual(info["call_name_ko"], "연구기억")
+        self.assertEqual(info["legacy_call_name"], "PIA")
+        self.assertEqual(info["legacy_call_name_ko"], "피아")
+        self.assertEqual(info["public_naming_clearance"], "NOT_A_TRADEMARK_CLEARANCE")
         self.assertTrue(info["roadmap_targets_not_implemented"])
         plan = info["upgrade_roadmap"]
         self.assertEqual([p["phase"] for p in plan],
@@ -664,6 +667,17 @@ class AnchorSystemContractTests(unittest.TestCase):
         self.assertIn("AMBIGUOUS_UNTIL_SOURCE_REVIEW",
                       info["legacy_terminology_policy"])
         self.assertEqual(info["contract_version"], "0.1")
+
+    def test_descriptive_external_terms_preserve_stable_git_machine_ids(self):
+        info = anchor_system_info()
+        self.assertEqual(info["slug"], "PI-ANCHOR")
+        self.assertTrue(info["legacy_machine_identity_unchanged"])
+        self.assertEqual(info["public_display_name_ko"], "교집합 연구기억")
+        self.assertEqual(info["terminology"]["ICM"]["public_label"], "최소 사심 교집합")
+        self.assertEqual(info["terminology"]["IndCM"]["public_label"], "독립 존속 여력")
+        self.assertNotEqual(info["terminology"]["ICM"]["public_label"],
+                            info["terminology"]["IndCM"]["public_label"])
+        self.assertIn("NO_UNVERIFIED_BRAND_AFFILIATION", info["public_naming_policy"])
 
     def test_terminology_document_keeps_en_ko_parity_and_legacy_boundary(self):
         root = Path(__file__).resolve().parents[2]
