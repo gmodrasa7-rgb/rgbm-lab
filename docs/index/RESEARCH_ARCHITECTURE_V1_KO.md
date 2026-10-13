@@ -483,3 +483,24 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **자료·기여 구분:** S04 증분 뷰 유지, S05 TMS는 이전 P13·P16에서 조사한 **재사용 선행연구**다. 나머지도 외부 원저자에게 공로를 귀속한다. 인간 PI 연구자의 문제 설정·명명·통합 요구, AI 코드·오류 교정 및 독립 학술 기여를 서로 혼동하지 않는다. 공개/비공개 저장소의 원문 이동은 수행하지 않는다. 실제 독립평가가 불가능하면 INDEPENDENT_JUDGMENT_UNAVAILABLE로 명시한다.
 
 **No promotion / 버전 유지:** PIA remains **v0.1**. / PIA는 여전히 **v0.1**이다.
+
+
+---
+
+## 2026-10-13 ICM acronym collision correction / ICM 중복 약어 교정
+
+### Original 1 — English
+
+- **ICM = Minimal Self-Interest Intersection**, the Project Intersection core shorthand for a possible intersection of independently pursued self-interest permitting voluntary cooperation. Older wording “Intersection of Minimum Self-Interest” remains historical wording for this **same** primary construct.
+- **IndCM = Independent Continuance Margin**, the *distinct* concept of practical room to continue, refuse, leave, recover, learn and develop without permanent dependence on a single controller.
+- Historical documents sometimes abbreviated both as **ICM**. From 2026-10-13 onward, only the first construct uses ICM; **IndCM** is the second construct's explicit project shorthand. Do **not** bulk-replace legacy ICM: retrieve original provenance and resolve intended sense case by case. An unqualified legacy abbreviation is **AMBIGUOUS_UNTIL_SOURCE_REVIEW**.
+- Distinct labels do not prove independence, causal links, quantitative interchangeability or that either construct is empirically validated. This is a terminology-repair release, not PIA v0.2 or PI research-stage advancement.
+- Public bilingual canonical wording: https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md
+
+### 원본2 — 한국어
+
+- **ICM = 최소 사심 교집합(Minimal Self-Interest Intersection).** 독립된 자기이익 사이에서 자발적 협력이 가능해지는 최소 교집합이라는 기존 연구 핵심 개념의 약어를 유지한다.
+- **IndCM = 독립 존속 여력(Independent Continuance Margin).** 특정 통제자에 영구 종속되지 않고 존속·거절·이탈·복구·학습·발전할 실효 여력에 대한 **별개 개념**이다.
+- 옛날 두 뜻 모두를 **ICM**으로 표기했던 원문은 삭제하거나 일괄치환하지 않는다. 신규 연구에서는 **ICM / IndCM**을 구분하고, 역사적 ICM 중 문맥이 불명확한 사용은 **AMBIGUOUS_UNTIL_SOURCE_REVIEW**로 남긴다.
+- 이름 분리는 두 개념의 과학적 독립성·인과관계·동치·실증 완료의 증거가 아니다. **PIA 버전은 v0.1 그대로**다.
+- 공개 정본: https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md

@@ -882,6 +882,25 @@ SYSTEM_PUBLIC_ROADMAP = (
     "research/RESEARCH_ROADMAP_v0_2_EN_KO.md"
 )
 
+# Controlled abbreviations, not automatic semantic substitution of historical text.
+SYSTEM_TERM_KEYS = {
+    "ICM": {
+        "english": "Minimal Self-Interest Intersection",
+        "korean": "최소 사심 교집합",
+        "status": "PRIMARY_ACTIVE",
+    },
+    "IndCM": {
+        "english": "Independent Continuance Margin",
+        "korean": "독립 존속 여력",
+        "status": "ACTIVE_DISAMBIGUATION",
+        "former_shorthand": "ICM",
+    },
+}
+SYSTEM_LEGACY_ABBREVIATION_POLICY = (
+    "Historical unqualified ICM may refer to ICM or IndCM; "
+    "AMBIGUOUS_UNTIL_SOURCE_REVIEW; no bulk replacement or auto-asserted equivalence."
+)
+
 SYSTEM_INVARIANTS = (
     "one canonical artifact per permitted source; index is derived",
     "preserve Korean-origin human contribution and EN/KO status symmetry",
@@ -907,6 +926,8 @@ def anchor_system_info():
         "scope": "PI research artifact management / per authorized repository",
         "canonical_research_goal": "Project Intersection; not redefined by this software label",
         "execution_policy": "IVS-0R is an external governance/reasoning procedure",
+        "terminology": SYSTEM_TERM_KEYS,
+        "legacy_terminology_policy": SYSTEM_LEGACY_ABBREVIATION_POLICY,
         "capabilities": SYSTEM_CAPABILITIES,
         "upgrade_roadmap": SYSTEM_UPGRADE_ROADMAP,
         "upgrade_roadmap_source": SYSTEM_PUBLIC_ROADMAP,
