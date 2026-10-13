@@ -653,6 +653,31 @@ class AnchorSystemContractTests(unittest.TestCase):
             self.assertIn(p["target"], doc)
         self.assertIn("계획 반영만으로 PIA 버전을 변경하지 않는다", doc)
 
+    def test_icm_indcm_shorthands_have_unique_current_meanings(self):
+        info = anchor_system_info()
+        terms = info["terminology"]
+        self.assertEqual(set(terms), {"ICM", "IndCM"})
+        self.assertNotEqual(terms["ICM"]["english"], terms["IndCM"]["english"])
+        self.assertEqual(terms["ICM"]["korean"], "최소 사심 교집합")
+        self.assertEqual(terms["IndCM"]["korean"], "독립 존속 여력")
+        self.assertEqual(terms["IndCM"]["former_shorthand"], "ICM")
+        self.assertIn("AMBIGUOUS_UNTIL_SOURCE_REVIEW",
+                      info["legacy_terminology_policy"])
+        self.assertEqual(info["contract_version"], "0.1")
+
+    def test_terminology_document_keeps_en_ko_parity_and_legacy_boundary(self):
+        root = Path(__file__).resolve().parents[2]
+        doc = (root / anchor_system_info()["spec_path"]).read_text(encoding="utf-8")
+        assert "2026-10-13 ICM acronym collision correction" in doc
+        en = doc.split("### Original 1 — English")[-1].split("### 원본2 — 한국어")[0]
+        ko = doc.split("### 원본2 — 한국어")[-1]
+        for item in ("ICM", "IndCM", "Minimal Self-Interest Intersection",
+                     "Independent Continuance Margin"):
+            self.assertIn(item, en)
+            self.assertIn(item, ko)
+        self.assertIn("AMBIGUOUS_UNTIL_SOURCE_REVIEW", en)
+        self.assertIn("AMBIGUOUS_UNTIL_SOURCE_REVIEW", ko)
+
     def test_human_and_ai_navigation_point_to_same_existing_spec(self):
         root = Path(__file__).resolve().parents[2]
         spec = root / anchor_system_info()["spec_path"]
