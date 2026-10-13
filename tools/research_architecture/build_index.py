@@ -1149,12 +1149,14 @@ SYSTEM_TERM_KEYS = {
     "ICM": {
         "english": "Minimal Self-Interest Intersection",
         "korean": "최소 사심 교집합",
-        "status": "PRIMARY_ACTIVE",
+        "status": "ACTIVE_RESEARCH_LEGACY_MACHINE_KEY",
+        "public_label": "최소 사심 교집합",
     },
     "IndCM": {
         "english": "Independent Continuance Margin",
         "korean": "독립 존속 여력",
-        "status": "ACTIVE_DISAMBIGUATION",
+        "status": "ACTIVE_RESEARCH_LEGACY_MACHINE_KEY",
+        "public_label": "독립 존속 여력",
         "former_shorthand": "ICM",
     },
 }
@@ -1179,8 +1181,15 @@ def anchor_system_info():
     """Static audit-friendly software identity; not a live availability claim."""
     return {
         "slug": SYSTEM_SLUG,
-        "call_name": "PIA",
-        "call_name_ko": "피아",
+        "call_name": "Project Intersection Research Memory",
+        "call_name_ko": "연구기억",
+        "public_display_name": "Project Intersection Research Memory",
+        "public_display_name_ko": "교집합 연구기억",
+        "legacy_call_name": "PIA",
+        "legacy_call_name_ko": "피아",
+        "public_naming_clearance": "NOT_A_TRADEMARK_CLEARANCE",
+        "public_naming_policy": "DESCRIPTIVE_FULL_NAMES_NO_UNVERIFIED_BRAND_AFFILIATION",
+        "legacy_machine_identity_unchanged": True,
         "name": SYSTEM_NAME,
         "name_ko": SYSTEM_NAME_KO,
         "contract_version": SYSTEM_CONTRACT_VERSION,
@@ -1205,7 +1214,7 @@ def anchor_system_info():
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", help="Optional generated JSON output; no canonical file overwrite")
-    parser.add_argument("--system-info", action="store_true", help="Print PI-ANCHOR system identity and capability boundaries")
+    parser.add_argument("--system-info", action="store_true", help="Print Project Intersection research-memory identity, legacy machine IDs and capability boundaries")
     parser.add_argument("--sync", action="store_true", help="Index Git HEAD incrementally into private .git cache")
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
     parser.add_argument("--audit-index", action="store_true", help="Deep SQLite/FTS cache check (not source-semantic audit)")
