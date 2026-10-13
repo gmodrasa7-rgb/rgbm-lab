@@ -4,6 +4,9 @@ on:
   pull_request:
   push:
     branches: [main]
+  schedule:
+    # Periodic reconciliation for missed push events; GitHub schedule may be delayed.
+    - cron: '23 3 * * *'
 concurrency:
   group: registry-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
@@ -19,12 +22,13 @@ jobs:
           python-version: '3.11'
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
-      - name: Private retrieval full-repo smoke on this PR only (no text exported)
-        if: ${{ github.event_name == 'pull_request' && startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') }}
+      - name: Private retrieval source-anchored smoke (no text exported)
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-'))) }}
         run: |
           python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
           python tools/research_architecture/build_index.py --index-status > "$RUNNER_TEMP/pi-private-index-status.json"
           python tools/research_architecture/build_index.py --search '반례' > "$RUNNER_TEMP/pi-private-search.json"
+          python tools/research_architecture/build_index.py --related-id 'RQ-001' > "$RUNNER_TEMP/pi-private-related.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -32,11 +36,14 @@ jobs:
           a = json.loads((root / "pi-private-index.json").read_text())
           b = json.loads((root / "pi-private-index-status.json").read_text())
           c = json.loads((root / "pi-private-search.json").read_text())
+          d = json.loads((root / "pi-private-related.json").read_text())
           assert a["status"] == "INDEXED_CURRENT_HEAD"
           assert a["indexed_text"] > 0
           assert b["status"] == "CURRENT_HEAD"
           assert c["source_head"] == b["source_head"]
-          print("PI private retrieval smoke PASS (source text and cache not published)")
+          assert d["source_head"] == b["source_head"]
+          assert d["status"] == "SHARED_IDENTIFIER_CANDIDATES_NOT_CAUSAL_PROOF"
+          print("PI private retrieval + shared-ID smoke PASS (source text and cache not published)")
           PY
       - name: Registry drift audit
         run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
