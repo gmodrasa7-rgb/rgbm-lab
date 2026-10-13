@@ -14,6 +14,8 @@
 
 **연구 약어 구분(2026-10-13):** **ICM = 최소 사심 교집합**과 **IndCM = 독립 존속 여력(Independent Continuance Margin)**은 별개다. 과거 후자에 사용한 ICM은 역사적 중복 약어로 보존한다. [공식 공개 이중언어 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md) · [PIA 시스템 내 용어 규칙](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). PIA v0.1 유지.
 
+**용어 설명 바로가기:** [내부 최상위 의미목차 T0.1 — 핵심 약어 설명](docs/index/MASTER_REPOSITORY_TOC_v1_KO.md#t01-용어-바로-찾기--공개-연구용어집과-내부-실행용어-구별) · [공개 연구 목차 §12 — 영문 원본1/한국어 원본2 149개 항목](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). PIA·ICM·IndCM의 현재 명칭과 미검증·역사 표기를 구별한다.
+
 ## 1. 60초 구조
 
 연구 흐름:
