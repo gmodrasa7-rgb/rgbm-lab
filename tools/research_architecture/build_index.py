@@ -322,10 +322,19 @@ def retrieval_status(root, db_path=None):
     conn, _ = _connect_index(location)
     try:
         indexed = _meta(conn, "source_head")
-        paths = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
-        status = ("CURRENT_HEAD" if indexed == head and paths == len(tracked)
+        cached = {r["path"]: r["oid"] for r in conn.execute(
+            "SELECT path,oid FROM documents")}
+        paths = len(cached)
+        # A matching HEAD watermark alone cannot certify an untampered cache.
+        # Metadata parity is cheap and detects stale/wrong source identities.
+        oid_parity = cached == tracked
+        passage_rows = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+        fts_rows = conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0]
+        fts_parity = passage_rows == fts_rows
+        status = ("CURRENT_HEAD" if indexed == head and oid_parity and fts_parity
                   and _meta(conn, "ref_index_format") == REF_INDEX_VERSION else "STALE")
         return {"status": status, "source_head": head, "indexed_head": indexed,
+                "oid_parity": oid_parity, "fts_row_parity": fts_parity,
                 "indexed_paths": paths, "source_regular_paths": len(tracked),
                 "excluded_nonregular_paths": skipped, "cache_file": str(location),
                 "unreviewed_risk_candidates": json.loads(
