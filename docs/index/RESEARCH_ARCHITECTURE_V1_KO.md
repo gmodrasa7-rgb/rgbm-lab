@@ -306,3 +306,36 @@ python tools/research_architecture/build_index.py --search "반례 연구" --lim
 - **가장 강한 반례:** ID·링크·어휘가 모두 다른 관련자료는 이 시스템이 여전히 놓칠 수 있다. 의미 검색이나 관계추출을 도입하더라도 감시·오탐·유출·비용을 기존 기준선과 비교해야 한다.
 
 **승격 판정:** 합성 검색회수 개선이 있더라도 자동으로 연구결론·정본 수정 권한을 부여하지 않는다. 출처·현재성·독립반론·사용자 순편익을 별도로 확인한다.
+
+---
+
+## 2026-10-13 IVS-0R 실험 — 감독된 개념 브리지와 상충 근거 후보
+
+**인간 연구 목표:** 자료 전체를 매번 전수 재독하지 않고도, 단어·ID·링크가 다른 중요한 자료와 반례를 발견하고 현재 정본 및 기여·변경 계보를 보존. **구현 상태:** 기존 `tools/research_architecture/build_index.py`의 `--bridge` 후보 탐색 코드와 합성 회귀검사를 추가했다. 실제 CI 결과와 원격 저장 여부는 해당 PR에서 독립 확인해야 한다. 연구 전반에 걸친 무누락과 인과/논리적 상충 판단은 **미해결**이다.
+
+### 1. 선행연구 재점검 — 방법의 차이와 위험
+
+- [W3C SKOS Primer](https://www.w3.org/TR/skos-primer/): 다국어 `prefLabel/altLabel`과 `related`, `exactMatch`, `closeMatch`는 다른 관계이며 가까운 의미 연결의 무제한 추이 적용을 경고한다. PI는 소규모 **수동 등록 개념-표현 연결**만 재사용하며 온톨로지의 인과권한을 가져오지 않는다.
+- [Semantic Query Expansion Survey (2025)](https://pmc.ncbi.nlm.nih.gov/articles/PMC11935759/), [Query Expansion Survey (2019)](https://www.sciencedirect.com/science/article/pii/S0306457318305466): 검색어와 문서 표현의 차이는 검색 누락의 원인이다. 확장이 항상 이득은 아니며 문맥·다의성·검색확대 오류가 따름.
+- [Stanford IR Book, Chapter 9](https://nlp.stanford.edu/IR-book/pdf/09expand.pdf): 관련성 피드백·확장 개념은 검색개선 후보지만, 예측이나 정답집 없는 자동 증폭은 순환 편향 가능.
+- [ImpliRet (EMNLP 2025)](https://aclanthology.org/2025.emnlp-main.1685/), [BRIGHT (ICLR 2025)](https://mlanthology.org/iclr/2025/su2025iclr-bright/): 어휘 일치보다 깊은 추론이 필요한 검색은 어려우며, 온톨로지 몇 개로 일반적 추론 검색이 완성되는 것은 아니다.
+- [CONFACT (IJCAI 2025)](https://www.ijcai.org/proceedings/2025/1073), [(D)RAGged Into a Conflict (2025)](https://research.google/pubs/dragged-into-a-conflict-detecting-and-addressing-conflicting-sources-in-retrieval-augmented-llms/): 검색된 자료의 충돌은 근거의 질·시점·관점을 분리해서 다뤄야 한다. **같은 개념과 위험어 동시 등장=서로 모순된 결론**으로 단정하지 않는다.
+- [W3C PROV-O](https://www.w3.org/TR/prov-o/): 파생·수정·기여·원자료 계보 분리. 새로 검색된 후보가 저자·원기여자·인과 관계를 자동 확정하는 것은 아니다.
+- [NIST (2007), Incomplete and Biased Judgements](https://www.nist.gov/publications/reliable-information-retrieval-evaluation-incomplete-and-biased-judgements): 특정 검색 결과만으로 만든 정답집은 다른 검색법 평가를 편향시킬 수 있다. 검색평가 집합과 고립된 미검색 반례도 별도 점검 필요.
+
+### 2. 코드 경로 — 이미 있던 엔진만 확장
+
+```bash
+python tools/research_architecture/build_index.py --sync
+python tools/research_architecture/build_index.py --bridge "이탈권" --limit 15
+python tools/research_architecture/build_index.py --read "연구/원문.md" --start-line 1 --end-line 20
+```
+
+- **독립 두 경로:** 기존 정확 문구+FTS/BM25 후보와, 제어된 용어 간 연결로 발견한 추가 후보를 별도 키로 반환. 용어 그룹은 예를 들어 `이탈권 ↔ right to exit`, `불완전 관측 ↔ partial observability`, `비용 전가 ↔ cost externalization`. 다국어 표현이 실제로 정확히 같은 범위를 뜻하는지 모든 문맥에서 보장하지 않는다.
+- **원문 근거:** 같은 Git HEAD의 기존 SQLite 캐시에서 path·line으로 후보를 읽고, 실제 인용/판단에는 `--read`로 Git blob 원문을 다시 확인한다. 저장소 접근제어를 변경하지 않으며 비공개 본문을 공개 색인으로 이동시키지 않는다.
+- **실패·상충 후보 보존:** 브리지 결과에 `HOLD`, `반례`, `not verified` 등의 경고어가 있으면 별도 검토 목록으로 표시. 경고 표식의 존재는 해당 질의에 대한 논리적 모순, 철회나 실패 확정이 아니다.
+- **새 개념은 자동으로 생성하지 않음:** 개념 라벨·범위가 모호하면 `UNKNOWN`으로 남긴다. 교차 연결을 출처 없는 모델 생성 결과로 사실 계보에 쓰지 않는다. 명시된 개념 목록은 코드와 Git 기록을 통해 버전 관리한다.
+- **평가:** 짧은 합성 예제에서 한국어 질의→영어 문구로 작성된 원문을 기존 검색보다 추가 회수하는지, 비관련 대조군을 잘못 호출하지 않는지, 오래된 색인을 거부하는지 확인. 반드시 **실제 PI 문서의 블라인드 검색 재현율·비관련 문서 유입률·시간·검수비용**을 별도로 측정해야 한다.
+- **남은 구조적 실패:** 코드에 등록되지 않은 새 개념·의역·묵시적 추론, 한 문단에 여러 상반된 주장·적대적 원문, 동시 변경, 경로 외부 출처 수정 등은 자동 완결 처리하지 않는다. 저비용 후보 탐색이 현 기존 검색보다 결과·비용에서 나쁘면 활성화하지 않는다.
+
+**판정 원칙:** **관련 후보 발견 ≠ 사실성·찬반 관계·인과성 판정 ≠ 독립적 재현 ≠ 연구 승격**. 세션·커밋 교체 뒤에도 검증을 유지하되, 사용자에게 새 무보수 검토 노동을 요구하는 도구를 성공으로 간주하지 않는다.

@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
                          retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
-                         retrieval_related_id, retrieval_discover)
+                         retrieval_related_id, retrieval_discover, retrieval_bridge)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -479,6 +479,94 @@ class EvidenceRecallCandidateTests(IncrementalRetrievalTests):
         x = retrieval_discover(self.root, "연구' OR 1=1 -- 결과", db_path=self.db)
         self.assertIn("source_head", x)
         self.assertTrue(x["no_match_does_not_prove_absence"])
+
+
+
+class AuditedConceptBridgeTests(IncrementalRetrievalTests):
+    """Constructed gold labels, not a corpus-wide recall estimate."""
+
+    def test_cross_language_without_shared_words_or_claim_ids(self):
+        self.write("rights/primary.md", "right to exit must remain practical")
+        self.write("noise/other.md", "entry payment schedule")
+        self.commit("minimal documents")
+        self.sync()
+        old = retrieval_discover(self.root, "이탈권", db_path=self.db)
+        self.assertEqual(old["returned"], 0)
+        result = retrieval_bridge(self.root, "이탈권", db_path=self.db)
+        self.assertEqual(result["lexical_baseline"]["returned"], 0)
+        self.assertEqual([m["path"] for m in result["bridged_candidates"]],
+                         ["rights/primary.md"])
+        self.assertEqual(result["matched_concepts"], ["PI-EXIT-CHOICE"])
+        self.assertEqual(result["bridged_candidates"][0]["bridge_matches"][0]["mapping_type"],
+                         "CLOSE_TOPIC_LABEL")
+        self.assertEqual(result["status"],
+                         "CANDIDATE_BRIDGE_NOT_OPEN_DOMAIN_SEMANTIC_PROOF")
+        self.assertTrue(result["unmapped_implicit_relations_still_unknown"])
+
+    def test_contradiction_warning_candidates_not_truth_decisions(self):
+        self.write("claim.md", "counterexample NOT verified; evidence remains HOLD")
+        self.write("other.md", "revenue grew this year")
+        self.commit()
+        self.sync()
+        r = retrieval_bridge(self.root, "반례", db_path=self.db)
+        self.assertIn("claim.md", [x["path"] for x in r["bridged_candidates"]])
+        self.assertIn("claim.md", [x["path"] for x in
+                                   r["bridge_caution_review_candidates"]])
+        self.assertTrue(r["no_auto_contradiction_decision"])
+        self.assertTrue(r["no_claim_of_independent_evidence"])
+
+    def test_unmapped_word_has_no_undocumented_expansion(self):
+        self.write("result.md", "opaque historical knowledge")
+        self.commit()
+        self.sync()
+        r = retrieval_bridge(self.root, "뻐꾸기", db_path=self.db)
+        self.assertEqual(r["bridged_candidates"], [])
+        self.assertTrue(r["no_matching_concept"])
+
+    def test_other_concept_does_not_pollute_expansion(self):
+        self.write("power.md", "power asymmetry occurs under concentrated authority")
+        self.write("cost.md", "cost externalization is a measurable burden")
+        self.commit()
+        self.sync()
+        r = retrieval_bridge(self.root, "비용 전가", db_path=self.db)
+        self.assertEqual([x["path"] for x in r["bridged_candidates"]], ["cost.md"])
+        self.assertEqual(r["matched_concepts"], ["PI-COST-EXTERNALIZATION"])
+
+    def test_stale_index_and_invalid_limits_fail_closed(self):
+        self.write("source.md", "partial observability is a limitation")
+        self.commit()
+        self.sync()
+        self.write("source.md", "limited observability changed")
+        self.commit("change")
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_bridge(self.root, "불완전 관측", db_path=self.db)
+        self.sync()
+        with self.assertRaises(ValueError):
+            retrieval_bridge(self.root, "불완전 관측", limit=0, db_path=self.db)
+        self.assertTrue(retrieval_bridge(
+            self.root, "불완전 관측", db_path=self.db)["bridged_candidates"])
+
+    def test_synthetic_three_queries_and_absent_distractor(self):
+        self.write("case1.md", "right to exit was constrained")
+        self.write("case2.md", "partial observability caused uncertainty")
+        self.write("case3.md", "cost externalization affected participants")
+        self.write("decoy.md", "neutral international scheduling")
+        self.commit()
+        self.sync()
+        suite = [("이탈권", "case1.md"), ("불완전 관측", "case2.md"),
+                 ("비용 전가", "case3.md")]
+        baseline_hits = 0
+        expanded_hits = 0
+        for query, gold in suite:
+            a = retrieval_discover(self.root, query, db_path=self.db)
+            b = retrieval_bridge(self.root, query, db_path=self.db)
+            baseline_hits += any(x["path"] == gold for x in a["matches"])
+            expanded_hits += any(x["path"] == gold for x in
+                                 b["lexical_baseline"]["matches"]+b["bridged_candidates"])
+            self.assertNotIn("decoy.md", [x["path"] for x in b["bridged_candidates"]])
+        self.assertEqual(baseline_hits, 0)
+        self.assertEqual(expanded_hits, 3)
+        # This measured fixture does not establish real PI-corpus improvement.
 
 if __name__ == "__main__":
     unittest.main()
