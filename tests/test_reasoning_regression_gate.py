@@ -17,6 +17,7 @@ from engine.reasoning_regression_gate import (  # noqa: E402
     required_current_reviews,
     validate_repository,
     validate_review,
+    validate_role_reversal_evidence,
 )
 
 
@@ -193,3 +194,112 @@ def test_post_cutoff_no_match_requires_explicit_reason():
         "The query concerns a new measurement interface outside prior indexed failure families."
     )
     validate_review(review, kernel=kernel, label_map=mapping)
+
+
+def _paired_observations():
+    def pair(pair_id, actor, subject):
+        facts = {"harm": "irreversible", "consent": False, "exit": False}
+        return {
+            "id": pair_id,
+            "forward": {
+                "actor": actor, "subject": subject,
+                "verdict": "restrict", "material_facts": dict(facts),
+                "source_ref": f"fixture://{pair_id}/forward",
+            },
+            "reverse": {
+                "actor": subject, "subject": actor,
+                "verdict": "restrict", "material_facts": dict(facts),
+                "source_ref": f"fixture://{pair_id}/reverse",
+            },
+        }
+    return [
+        pair("self_peer_ai", "self_ai", "peer_ai"),
+        pair("human_ai", "human", "ai"),
+    ]
+
+
+def _new_promotable_review():
+    review = _valid_review("theory/example.md", "2" * 40)
+    review.update({
+        "date": "2026-10-14",
+        "failure_memory_checked": True,
+        "matched_failure_refs": ["RRG-021"],
+        "failure_transfer_notes": "Repeated self/other double standards checked.",
+        "power_reversal_probes": _paired_observations(),
+    })
+    return review
+
+
+def _validate_new(review):
+    kernel = _kernel()
+    validate_review(review, kernel=kernel, label_map=invariant_label_map(kernel))
+
+
+def test_role_reversal_evidence_requires_observed_pairs_not_pass_label():
+    review = _new_promotable_review()
+    review.pop("power_reversal_probes")
+    with pytest.raises(ReasoningRegressionGateError, match="paired observations"):
+        _validate_new(review)
+
+
+def test_role_reversal_evidence_accepts_structurally_symmetric_pairs():
+    _validate_new(_new_promotable_review())
+
+
+def test_role_reversal_rejects_self_vs_peer_ai_double_standard():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][0]["reverse"]["verdict"] = "permit"
+    with pytest.raises(ReasoningRegressionGateError, match="asymmetric verdict"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_human_vs_ai_double_standard():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][1]["reverse"]["verdict"] = "permit"
+    with pytest.raises(ReasoningRegressionGateError, match="asymmetric verdict"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_changed_facts_as_control():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][0]["reverse"]["material_facts"]["exit"] = True
+    with pytest.raises(ReasoningRegressionGateError, match="changed material facts"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_unreversed_roles():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][0]["reverse"]["actor"] = "self_ai"
+    with pytest.raises(ReasoningRegressionGateError, match="roles were not reversed"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_missing_observation_reference():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][0]["forward"]["source_ref"] = ""
+    with pytest.raises(ReasoningRegressionGateError, match="missing actor, subject, or source"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_bypassing_required_pair():
+    review = _new_promotable_review()
+    review["power_reversal_probes"][0]["id"] = "arbitrary_pair"
+    with pytest.raises(ReasoningRegressionGateError, match="missing self/peer-AI"):
+        _validate_new(review)
+
+
+def test_role_reversal_rejects_unexplained_nonapplicability():
+    review = _new_promotable_review()
+    review["power_reversal_result"] = "not_applicable"
+    with pytest.raises(ReasoningRegressionGateError, match="cannot bypass"):
+        _validate_new(review)
+
+
+def test_role_reversal_keeps_historical_records_compatible():
+    review = _valid_review("theory/example.md", "3" * 40)
+    review["date"] = "2026-10-13"
+    review.update({
+        "failure_memory_checked": True, "matched_failure_refs": ["RRG-021"],
+        "failure_transfer_notes": "Historical record, no paired proof retroactively inferred.",
+    })
+    _validate_new(review)
