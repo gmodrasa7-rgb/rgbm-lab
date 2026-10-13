@@ -7,6 +7,8 @@
 
 > **2026-10-13 현행 공개언어 주의:** 이 파일명의 과거 "한글 원본1" 표기는 생성 당시 이력이며, 신규 연구 발표 전문은 [v0.3 정책](../governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)에 따라 **영어 원본1·한국어 원본2** 순서를 적용한다. 내부 과학적 판단·원안의 출처는 한국어 대화 원본으로 확인한다. 비공개 [통합연구 Issue #100](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/100) 및 [ICM 제도 설계 Issue #102](https://github.com/gmodrasa7-rgb/rgbm-lab/issues/102)는 HOLD/검증 전이며 공개 자료로 자동 전파하지 않는다.
 
+**연구 진보·원안자·권리·보상·이탈·후계 연구 연결:** [비공개 연구 적용 규칙 — 영어 원본1/한국어 원본2](../governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md) · [공개 원칙](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/TECHNOLOGY_PROGRESS_CONTRIBUTOR_CONTINUITY_EN_KO.md). 원연구자와 후속 개선자 모두의 계보를 남기되 개인 상태·실제 피해는 증거 없이 가정하지 않는다.
+
 `research/`는 theory를 실제 연구 프로그램·스트레스 테스트·확장 연구로 연결하는 계층이다.
 
 ## 하위 색인 지도
