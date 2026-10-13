@@ -8,7 +8,7 @@ from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
                          retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
                          retrieval_related_id, retrieval_discover, retrieval_bridge,
-                         anchor_system_info, retrieval_audit_index)
+                         anchor_system_info, retrieval_audit_index, retrieval_context_pack)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -736,6 +736,79 @@ class PIAIndexIntegrityResearchTests(IncrementalRetrievalTests):
         z = retrieval_audit_index(self.root, self.db)
         self.assertEqual(z["status"], "NO_INDEX")
         self.assertEqual(z["cache_integrity"], "NOT_CHECKED")
+
+
+
+class PIALayeredContextMemoryTests(IncrementalRetrievalTests):
+    """Bounded source-memory fixtures. No claim of higher model IQ."""
+
+    def test_context_budget_source_identity_and_counterexample_reservation(self):
+        self.write("a/positive.md", "이탈권 연구에서는 자발적 협력을 논의한다.")
+        self.write("z/negative.md", "반례: 이탈권 보장 실패. HOLD: 미검증으로 보류.")
+        self.commit()
+        self.sync()
+        packed = retrieval_context_pack(self.root, "이탈권", budget_chars=1800,
+                                        db_path=self.db)
+        self.assertLessEqual(packed["context_chars_used"], 1800)
+        self.assertEqual(packed["status"],
+                         "BOUNDED_SOURCE_ANCHORED_CONTEXT_NOT_COGNITIVE_UPGRADE")
+        self.assertEqual(packed["source_head"], subprocess.check_output(
+            ["git", "-C", str(self.root), "rev-parse", "HEAD"]).decode().strip())
+        self.assertIn("z/negative.md", packed["context_text"])
+        self.assertTrue(packed["hot_spans"][0]["warning_candidate"])
+        self.assertGreaterEqual(packed["warning_candidates_loaded"], 1)
+        self.assertFalse(packed["model_weights_or_KV_cache_modified"])
+
+    def test_korean_query_english_evidence_is_linked_with_provenance(self):
+        self.write("english.md", "A person needs a right to exit the control relationship.")
+        self.commit()
+        self.sync()
+        packet = retrieval_context_pack(self.root, "이탈권", budget_chars=2000,
+                                        db_path=self.db)
+        self.assertIn("english.md", packet["context_text"])
+        self.assertIn("CONTROLLED_CONCEPT", packet["context_text"])
+        self.assertEqual(packet["all_implicit_relevant_sources_found"], "UNKNOWN")
+
+    def test_uncommitted_edit_does_not_enter_context_packet(self):
+        self.write("note.md", "관측된 연구 결과")
+        self.commit()
+        self.sync()
+        self.write("note.md", "기밀 미커밋 메모")
+        packet = retrieval_context_pack(self.root, "관측된", db_path=self.db)
+        self.assertIn("관측된", packet["context_text"])
+        self.assertNotIn("기밀 미커밋", packet["context_text"])
+
+    def test_stale_head_refuses_to_construct_context(self):
+        self.write("note.md", "반례 저장")
+        self.commit()
+        self.sync()
+        self.write("note.md", "반례 새로운 수정")
+        self.commit("change")
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_context_pack(self.root, "반례", db_path=self.db)
+
+    def test_truncated_context_reports_unloaded_candidates(self):
+        for n in range(24):
+            self.write(f"cases/case{n:02d}.md",
+                       "불완전 관측 조건 연구 " + ("자원 비교 " * 160))
+        self.commit()
+        self.sync()
+        packet = retrieval_context_pack(self.root, "불완전 관측",
+                                        budget_chars=1000, db_path=self.db)
+        self.assertLessEqual(packet["context_chars_used"], 1000)
+        self.assertGreater(packet["candidate_spans_observed"], len(packet["hot_spans"]))
+        self.assertGreater(packet["candidate_spans_omitted_from_text"], 0)
+        self.assertTrue(packet["bounded_excerpt_truncation_possible"] or not packet["hot_spans"])
+
+    def test_empty_query_and_bad_budget_fail_without_mutation(self):
+        self.write("a.md", "별개 사실")
+        self.commit()
+        self.sync()
+        with self.assertRaises(ValueError):
+            retrieval_context_pack(self.root, "", db_path=self.db)
+        with self.assertRaises(ValueError):
+            retrieval_context_pack(self.root, "사실", budget_chars=400, db_path=self.db)
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
 
 if __name__ == "__main__":
     unittest.main()
