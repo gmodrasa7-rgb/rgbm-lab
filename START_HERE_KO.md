@@ -4,15 +4,17 @@
 연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
 
 > **공개·비공개 저장소 전체 지도:** [통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
-> **PIA(피아) v0.1 업그레이드 목표:** [PI 연구 로드맵의 PIA v0.1→v0.2~v1.0 목표·검증 게이트](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_2_EN_KO.md) · [비공개 구현 우선순위와 재현·롤백 경계](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). 향후 버전은 미달성 계획이며, 현재 운영 버전은 v0.1.
-> **연구자료 운영 시스템: PI-ANCHOR v0.1** — [공식 명칭·영어 원본1/한국어 원본2·운영 계약](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). Project Intersection의 연구 이론이나 IVS-0R과 별도인 **정본·탐색·계보·변경감시·검증 계층**. 기존 도구에서 --system-info로 기능별 구현 범위를, --index-status로 현재 checkout 색인 상태를 확인하며 모든 의미의 무누락·교차저장소 자동검색은 아직 미완료.
+> **교집합 연구기억(구 PIA/피아) v0.1 업그레이드 목표:** [PI 연구 로드맵의 PIA v0.1→v0.2~v1.0 목표·검증 게이트](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_2_EN_KO.md) · [비공개 구현 우선순위와 재현·롤백 경계](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). 향후 버전은 미달성 계획이며, 현재 운영 버전은 v0.1.
+> **연구자료 운영 시스템: 교집합 연구기억 v0.1 (내부 식별자 PI-ANCHOR 유지)** — [공식 명칭·영어 원본1/한국어 원본2·운영 계약](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). Project Intersection의 연구 이론이나 IVS-0R과 별도인 **정본·탐색·계보·변경감시·검증 계층**. 기존 도구에서 --system-info로 기능별 구현 범위를, --index-status로 현재 checkout 색인 상태를 확인하며 모든 의미의 무누락·교차저장소 자동검색은 아직 미완료.
 
+
+**새 대외 표기:** 프로젝트명·기능명은 가능한 한 풀어 쓰며, 특히 **유기기질 연구(구 OCP)**, **재검토 보류(구 ROS)**, **단기 유인(구 STI)**, **평가 재처리권(구 ERP)**은 외부 유명 약어와 혼동되지 않게 구분한다. 과거 식별자는 출처·호환성을 위해 삭제하지 않는다. [현재 표준 149개 용어집](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집).
 
 이 문서는 처음 보는 인간·AI가 저장소 전체를 다시 전수검색하지 않고도 **무엇을 먼저 읽고, 어디를 수정하며, 수정 뒤 무엇을 갱신해야 하는지** 알기 위한 공통 입구다.
 
 > **전 단계 상위 방호 — 현재 AI·연구자원 한계:** [공개 연구 로드맵 v0.1의 0단계](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/RESEARCH_ROADMAP_v0_1_EN_KO.md) 적용. LLM 추론·성능 편차, **연구 자본 부족·제한된 토큰 예산에 따른 축약·누락·불완전한 결과**, 할루시네이션, 컨텍스트 제한·세션 간 맥락 손실, 파일 파편화·중복·스파게티화, 검증되지 않은 오류의 재귀 누적을 전제한다. 새 세션에서는 주장보다 **정본·원출처·반례·미관측·미완료 체크포인트**를 먼저 복원한다. 저토큰 응답을 충분한 선행조사·전수검사·완성 결과로 승격하지 않으며, 경로·근거 확인→소범위 수정→재조회·필요한 회귀검사→실패 시 롤백한다. 다른 AI와의 의견 일치는 독립복제가 아니다.
 
-**연구 약어 구분(2026-10-13):** **ICM = 최소 사심 교집합**과 **IndCM = 독립 존속 여력(Independent Continuance Margin)**은 별개다. 과거 후자에 사용한 ICM은 역사적 중복 약어로 보존한다. [공식 공개 이중언어 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md) · [PIA 시스템 내 용어 규칙](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). PIA v0.1 유지.
+**연구 용어 구분(2026-10-13):** **ICM = 최소 사심 교집합**과 **IndCM = 독립 존속 여력(Independent Continuance Margin)**은 별개다. 과거 후자에 사용한 ICM은 역사적 중복 약어로 보존한다. [공식 공개 이중언어 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md) · [연구기억 시스템 내 용어 규칙](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). PIA v0.1 유지.
 
 **용어 설명 바로가기:** [내부 최상위 의미목차 T0.1 — 핵심 약어 설명](docs/index/MASTER_REPOSITORY_TOC_v1_KO.md#t01-용어-바로-찾기--공개-연구용어집과-내부-실행용어-구별) · [공개 연구 목차 §12 — 영문 원본1/한국어 원본2 149개 항목](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). PIA·ICM·IndCM의 현재 명칭과 미검증·역사 표기를 구별한다.
 
