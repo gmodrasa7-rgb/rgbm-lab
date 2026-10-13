@@ -341,6 +341,101 @@ def retrieval_impact(root, target, db_path=None, max_nodes=500):
         conn.close()
 
 
+
+RISK_TERMS = ("hold", "negative_result", "반례", "미검증", "기여", "실패")
+
+
+def retrieval_delta(root, db_path=None, max_paths=200):
+    """Compare current committed Git blobs to cache, without re-reading unchanged files.
+
+    Returns candidates for review, not proof of semantic invalidity.
+    """
+    root = Path(root)
+    head, tracked, special = _git_snapshot(root)
+    location = _db_location(root, db_path)
+    if not location.exists():
+        return {"status": "NO_INDEX", "source_head": head,
+                "uncompared_changes": len(tracked), "cache_file": str(location)}
+    conn, _ = _connect_index(location)
+    try:
+        indexed = _meta(conn, "source_head")
+        prev = {r["path"]: (r["oid"], r["state"]) for r in
+                conn.execute("SELECT path,oid,state FROM documents")}
+        newpaths = sorted(set(tracked) - set(prev))
+        removed = sorted(set(prev) - set(tracked))
+        modified = sorted(p for p in set(tracked) & set(prev)
+                          if tracked[p] != prev[p][0])
+        changed = set(newpaths + removed + modified)
+        # First-order incoming explicit links; no invented semantic dependencies.
+        hits = {}
+        for target in sorted(changed):
+            hits[target] = [r["origin"] for r in conn.execute(
+                "SELECT DISTINCT origin FROM links WHERE target=? ORDER BY origin", (target,))]
+        flags = []
+        for p in modified:
+            if prev[p][1] != "INDEXED_TEXT":
+                continue
+            old = "\n".join(r["body"] for r in conn.execute(
+                "SELECT body FROM passages WHERE path=? ORDER BY line_start", (p,))).casefold()
+            before = [term for term in RISK_TERMS if term in old]
+            if not before:
+                continue
+            if Path(p).suffix.lower() not in SEARCH_EXTENSIONS:
+                continue
+            data = _git(root, "cat-file", "blob", tracked[p])
+            if len(data) > MAX_TEXT_BYTES:
+                flags.append({"path": p, "status": "NEW_TEXT_TOO_LARGE_TO_COMPARE",
+                              "formerly_present_risk_terms": before})
+                continue
+            try:
+                current = data.decode("utf-8").casefold()
+            except UnicodeDecodeError:
+                flags.append({"path": p, "status": "NEW_TEXT_NOT_UTF8",
+                              "formerly_present_risk_terms": before})
+                continue
+            missing = [term for term in before if term not in current]
+            if missing:
+                flags.append({"path": p, "status": "REVIEW_RISK_TERM_LOSS",
+                              "previously_present_now_missing": missing})
+        changes = [{"path": p, "type": ("ADDED" if p in newpaths else
+                                        "DELETED" if p in removed else "MODIFIED"),
+                    "old_oid": prev.get(p, (None,))[0], "new_oid": tracked.get(p),
+                    "explicit_inbound_candidates": hits[p]}
+                   for p in sorted(changed)]
+        return {"status": "CURRENT_HEAD" if indexed == head and not changed else "STALE",
+                "indexed_head": indexed, "source_head": head,
+                "nonregular_skipped": special,
+                "added": len(newpaths), "modified": len(modified), "deleted": len(removed),
+                "changes": changes[:max_paths], "truncated": len(changes) > max_paths,
+                "risk_term_loss_review": flags[:max_paths],
+                "semantic_impact_completeness": "UNKNOWN",
+                "not_authoritative_evidence": True}
+    finally:
+        conn.close()
+
+
+def retrieval_read(root, path, start=1, end=None, max_chars=20000):
+    """Read a bounded, identified source span straight from a committed Git blob."""
+    if start < 1 or (end is not None and (end < start or end-start > 99)):
+        raise ValueError("line range must be increasing and at most 100 lines")
+    root = Path(root)
+    head, tracked, _ = _git_snapshot(root)
+    if path not in tracked:
+        raise FileNotFoundError("path is not a committed regular Git blob")
+    oid = tracked[path]
+    if int(_git(root, "cat-file", "-s", oid).decode().strip()) > MAX_TEXT_BYTES:
+        raise ValueError("large file; use a scoped alternate reader")
+    body = _git(root, "cat-file", "blob", oid).decode("utf-8")
+    lines = body.splitlines()
+    actual_end = min(len(lines), end if end is not None else start + 29)
+    span = "\n".join(lines[start - 1:actual_end])
+    return {"status": "SOURCE_SPAN_NOT_SEMANTIC_PROOF", "source_head": head,
+            "path": path, "blob_oid": oid, "line_start": start,
+            "line_end": actual_end, "body": span[:max_chars],
+            "truncated_by_char_limit": len(span) > max_chars,
+            "uncommitted_changes_excluded": True}
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", help="Optional generated JSON output; no canonical file overwrite")
@@ -348,9 +443,13 @@ def main():
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
     parser.add_argument("--impact", help="Trace inbound explicit Markdown links to a repository path")
+    parser.add_argument("--delta", action="store_true", help="Changes since indexed HEAD plus likely affected links")
+    parser.add_argument("--read", help="Read an exact file and line range from committed Git HEAD")
+    parser.add_argument("--start-line", type=int, default=1)
+    parser.add_argument("--end-line", type=int)
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
-    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None))
+    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None, args.delta, args.read is not None))
     if modes > 1:
         parser.error("use only one mode")
     if modes and args.output:
@@ -369,6 +468,12 @@ def main():
         return
     if args.impact is not None:
         print(json.dumps(retrieval_impact(ROOT, args.impact), ensure_ascii=False, indent=2))
+        return
+    if args.delta:
+        print(json.dumps(retrieval_delta(ROOT), ensure_ascii=False, indent=2))
+        return
+    if args.read is not None:
+        print(json.dumps(retrieval_read(ROOT, args.read, args.start_line, args.end_line), ensure_ascii=False, indent=2))
         return
     report = audit(ROOT, REGISTRY, check_indexes=True)
     if args.output:
