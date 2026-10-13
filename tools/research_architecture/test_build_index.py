@@ -629,6 +629,8 @@ class AnchorSystemContractTests(unittest.TestCase):
     def test_pia_upgrade_roadmap_is_planned_not_promoted(self):
         info = anchor_system_info()
         self.assertEqual(info["contract_version"], "0.1")
+        self.assertEqual(info["call_name"], "PIA")
+        self.assertEqual(info["call_name_ko"], "피아")
         self.assertTrue(info["roadmap_targets_not_implemented"])
         plan = info["upgrade_roadmap"]
         self.assertEqual([p["phase"] for p in plan],
