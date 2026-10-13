@@ -197,3 +197,43 @@ old HEAD + verified index source HEAD
 - **금지:** 검색 결과 0건을 자료 없음으로 선언; 동일 인용의 AI 다수 동의를 독립 검증으로 계산; 자동 요약을 원문 정본처럼 승격; 새 기술 때문에 비공개 자료를 공개 색인에 보내기; 구현·성능미측정을 완료로 보고하기.
 
 **최소 결론:** 새 플랫폼 전체 도입보다 **Git delta + claim/justification dependency + incremental materialized view + high-recall audit + temporal provenance**를 기존 체계에 가볍게 연결하는 것이 첫 번째 검증 후보. 이 결합의 효과는 아직 PI에서 측정하지 않았으므로 단정적인 '최선'이 아니라 **저비용 우선 실험안**이다.
+
+---
+
+## 2026-10-13 실제 구현 후보: Git HEAD 증분 원문 검색·의존 링크 탐지
+
+**코드 위치:** `tools/research_architecture/build_index.py` (기존 도구 확장; 별도 대형 검색 엔진 중복 생성 없음), `tools/research_architecture/test_build_index.py` (합성 회귀), `.github/workflows/research-registry-check.yml` (PR 자동검사).
+
+**권한·현재성 경계:** 이는 Git checkout/Actions 실행환경의 코드다. ChatGPT 모델 가중치나 사용자의 실제 PC에 설치된 AI가 아니다. GitHub 본문 수정권한·비공개 열람권한 없이 외부에서 자동 실행되는 서비스도 아니다. `HEAD`의 **Git 추적 일반 blob**만 읽으며 작업 트리의 미커밋 파일은 의도적으로 제외한다. SQLite 캐시는 해당 checkout의 `.git/` 아래에 있으며, 커밋·공개 자료실에 넣지 않는다. GitHub Actions 임시 실행에서는 실행이 끝나면 캐시가 남는 영속 서버라는 주장을 하지 않는다.
+
+**CLI (비공개 Git checkout 및 GitHub Actions 환경):**
+
+```bash
+python tools/research_architecture/build_index.py --sync
+python tools/research_architecture/build_index.py --index-status
+python tools/research_architecture/build_index.py --search "반례"
+python tools/research_architecture/build_index.py --read "docs/index/RESEARCH_ARCHITECTURE_V1_KO.md" --start-line 1 --end-line 25
+python tools/research_architecture/build_index.py --impact "research/INDEX_KO.md"
+python tools/research_architecture/build_index.py --delta
+# 기존 경로/레지스트리 검사 기본 동작 유지
+python tools/research_architecture/build_index.py
+```
+
+**기능 판정:**
+- `--sync`: 고정 HEAD의 전체 **경로·Git blob SHA 메타데이터**만 대사하고 **변경된 UTF-8 지원 확장자**만 본문 재색인. 지원: `.md, .txt, .json, .jsonl, .py, .yml, .yaml, .csv`; 기본 크기 한도는 파일당 2MB. 비지원·바이너리·초과 파일 수를 보고하므로 *전체 내용 검색 보장 없음*. 원문에 대한 텍스트 검색 캐시는 `.git/`에만 둠.
+- `--index-status`: `CURRENT_HEAD/STALE/NO_INDEX`; Git HEAD 동일성과 등록 경로 수 일치에 대한 **메타데이터 신선도 표시**. 잘못 추출한 주장 관계나 의미적 무누락의 증명이 아님.
+- `--search`: 저장된 구간의 **문자열 포함** 검색, 줄 범위/원문 excerpt/커밋 식별자 보고. 한국어 정확 문자열 가능; 현재 동의어·자연어 의미 검색 및 모든 파일의 의미 검색은 미구현. 0건은 `자료 부재`가 아닌 `검색 범위 내 무결과`.
+- `--read`: 요청한 경로와 최대 100줄을 실제 커밋 blob에서 다시 읽음. 캐시의 이전 요약을 원본으로 오인하지 않음.
+- `--impact`: Markdown의 **명시적 상대경로 링크**만 역방향으로 추적해 영향 후보를 표시. 암묵적 인과관계·반례·출처 계보 전체는 커버하지 못함.
+- `--delta`: 현재 HEAD와 색인된 과거 HEAD의 새 파일·수정·삭제를 구분하며, 예전 링크로 확인되는 영향 후보와 일부 위험 단어(`HOLD`, `반례`, `미검증`, `기여`, `실패`)의 **사라짐 후보**를 탐지한다. 이 문구 이동/삭제 탐지는 의미증명·실패 확정이 아니라 검토 대상 표시.
+- 동일 저장소 안에서도 이관·이름 변경, 브랜치 간 독립 본문 수정, 접근제한·외부 출처 변경은 별도의 경계로 다룬다. **자동 배포/자동 연구결론 수정 기능은 없음**; 사용자가 검증노동을 추가로 해야 한다는 조건으로 출판하지 않는다.
+
+**안전 불변조건:**
+1. 사라진 근거를 바탕으로 한 기존 결론을 자동으로 참/거짓 판정하지 않는다.
+2. 색인 원문과 Git commit이 다르면 검색·영향 조회를 보류한다.
+3. 외부 URL/비공개 원본/미커밋 파일을 자동으로 공개·실행하지 않는다.
+4. 미탐·오탐·누락은 독립 회귀시험 및 실제 사용자 비용으로 측정한다.
+5. 원문 보존·과거 기여·부정결과·정산의 독립성은 기존 정책에 종속된다.
+6. 워크플로가 합성 fixture를 통과하더라도 **실제 연구의 의미 충실도와 사용자 순편익을 입증했다고 말하지 않는다**.
+
+**후속 실제 검증:** 기존 테스트 자동실행 + 해당 PR에서만 GitHub Actions runner의 비공개 본문을 일회성으로 읽는 색인 smoke. 러너 결과를 공개 저장소/아티팩트로 전송하지 않고, 성공 여부만 출력. 지속 검색 서비스, 외부 독립검증, 새로운 세션 자동 적용, 실제 사용자 업무시간 절감은 **미검증**.
