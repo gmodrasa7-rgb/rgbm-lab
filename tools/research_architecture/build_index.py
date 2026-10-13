@@ -510,13 +510,14 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
     # Existing fused retrieval is an independent visible baseline, not replaced.
     lexical = retrieval_discover(root, query, limit=limit, db_path=db_path)
     q = query.casefold()
-    matched = [c for c in CONTROLLED_CONCEPTS
-               if any(label.casefold() in q for label in c["labels"])]
-    matched = matched[:3]
+    all_matched = [c for c in CONTROLLED_CONCEPTS
+                   if any(label.casefold() in q for label in c["labels"])]
+    matched = all_matched[:3]
     conn, _ = _connect_index(_db_location(Path(root), db_path))
     try:
         already = {(m["path"], m["line_start"]) for m in lexical["matches"]}
         added = {}
+        pool_truncated = False
         # Terms are query parameters. One concept only yields its own alternative
         # labels; there is no automatic transitive conceptual drift.
         for concept in matched:
@@ -531,6 +532,8 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
                        WHERE instr(lower(body), ?) > 0
                        ORDER BY path,line_start LIMIT ?""",
                     (term, limit + 1)).fetchall()
+                if len(rows) > limit:
+                    pool_truncated = True
                 for row in rows[:limit]:
                     key = (row["path"], row["line_start"])
                     if key in already:
@@ -539,8 +542,14 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
                         added[key] = {
                             "path": row["path"], "line_start": row["line_start"],
                             "line_end": row["line_end"], "excerpt": row["body"][:750],
-                            "bridge_matches": [], "status": "REVIEW_CANDIDATE_ONLY"
+                            "excerpt_truncated": len(row["body"]) > 750,
+                            "caution_markers": [], "bridge_matches": [],
+                            "status": "REVIEW_CANDIDATE_ONLY"
                         }
+                    full_text = row["body"].casefold()
+                    for marker in BRIDGE_CAUTION_TERMS:
+                        if marker in full_text and marker not in added[key]["caution_markers"]:
+                            added[key]["caution_markers"].append(marker)
                     added[key]["bridge_matches"].append({
                         "concept_id": concept["id"], "matched_label": label,
                         "mapping_type": concept["relation"]
@@ -548,8 +557,7 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
         # Source order is deterministic; there is no spurious numerical
         # similarity, trust or causal confidence score.
         ranked = sorted(added.values(), key=lambda x: (x["path"], x["line_start"]))
-        caution = [r for r in ranked if any(
-            warning in r["excerpt"].casefold() for warning in BRIDGE_CAUTION_TERMS)]
+        caution = [r for r in ranked if r["caution_markers"]]
         return {
             "status": "CANDIDATE_BRIDGE_NOT_OPEN_DOMAIN_SEMANTIC_PROOF",
             "source_head": lexical["source_head"], "query": query,
@@ -559,7 +567,10 @@ def retrieval_bridge(root, query, limit=15, db_path=None):
             "bridged_candidates": ranked[:limit],
             "bridge_caution_review_candidates": caution[:limit],
             "bridged_total_within_bounded_pool": len(ranked),
-            "possibly_more_than_displayed": len(ranked) > limit,
+            "candidate_pool_truncated": pool_truncated,
+            "concept_match_truncated": len(all_matched) > len(matched),
+            "possibly_more_than_displayed": (len(ranked) > limit or pool_truncated
+                                              or len(all_matched) > len(matched)),
             "no_matching_concept": not bool(matched),
             "unmapped_implicit_relations_still_unknown": True,
             "no_claim_of_independent_evidence": True,

@@ -515,6 +515,29 @@ class AuditedConceptBridgeTests(IncrementalRetrievalTests):
         self.assertTrue(r["no_auto_contradiction_decision"])
         self.assertTrue(r["no_claim_of_independent_evidence"])
 
+    def test_pool_limit_exposes_unseen_candidates(self):
+        for number in range(5):
+            self.write(f"candidate_{number}.md", "right to exit is debated")
+        self.commit()
+        self.sync()
+        result = retrieval_bridge(self.root, "이탈권", limit=2, db_path=self.db)
+        self.assertTrue(result["candidate_pool_truncated"])
+        self.assertTrue(result["possibly_more_than_displayed"])
+        self.assertEqual(len(result["bridged_candidates"]), 2)
+
+    def test_hidden_warning_after_750_character_excerpt_is_flagged(self):
+        self.write("case.md", "right to exit " + ("neutral " * 120) +
+                   " counterexample HOLD: needs correction")
+        self.commit()
+        self.sync()
+        result = retrieval_bridge(self.root, "이탈권", db_path=self.db)
+        hit = result["bridged_candidates"][0]
+        self.assertTrue(hit["excerpt_truncated"])
+        self.assertNotIn("counterexample", hit["excerpt"])
+        self.assertIn("counterexample", hit["caution_markers"])
+        self.assertIn("case.md", [
+            item["path"] for item in result["bridge_caution_review_candidates"]])
+
     def test_unmapped_word_has_no_undocumented_expansion(self):
         self.write("result.md", "opaque historical knowledge")
         self.commit()
