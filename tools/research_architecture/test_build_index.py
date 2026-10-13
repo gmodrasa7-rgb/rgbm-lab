@@ -2,10 +2,12 @@
 import json
 import subprocess
 import tempfile
+import sqlite3
 import unittest
 from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
-                         retrieval_find, retrieval_impact, retrieval_delta, retrieval_read)
+                         retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
+                         retrieval_related_id)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -288,6 +290,63 @@ class IncrementalDeltaTests(IncrementalRetrievalTests):
         self.assertEqual(d["changes"][0]["explicit_inbound_candidates"], ["b.md"])
         self.sync()
         self.assertEqual(retrieval_find(self.root, "HOLD", db_path=self.db)["returned"], 0)
+
+
+
+class ReferenceCandidateTests(IncrementalRetrievalTests):
+    """Synthetic tests: ID mention is a possible connection, never inferred proof."""
+
+    def test_exact_shared_claim_id_and_no_prefix_collisions(self):
+        self.write("theory/claim.md", "CL-001 최초 가설")
+        self.write("review/negative.md", "CL-001 강한 반례 (HOLD)")
+        self.write("review/other.md", "CL-0012 는 다른 문자열")
+        self.commit()
+        self.sync()
+        result = retrieval_related_id(self.root, "CL-001", self.db)
+        self.assertEqual(result["matching_count"], 2)
+        self.assertEqual([x["path"] for x in result["matching_spans"]],
+                         ["review/negative.md", "theory/claim.md"])
+        self.assertTrue(result["unlinked_semantic_dependencies_not_covered"])
+        with self.assertRaises(ValueError):
+            retrieval_related_id(self.root, "../../credentials", self.db)
+
+    def test_claim_id_removed_or_renamed_reindexed_without_ghost(self):
+        self.write("a.md", "RQ-007, F-R001 가설")
+        self.write("b.md", "RQ-007 연결된 보조 자료")
+        self.commit()
+        self.sync()
+        self.assertEqual(retrieval_related_id(self.root, "RQ-007", self.db)["matching_count"], 2)
+        self.write("b.md", "RQ-008 별도 가설")
+        self.commit()
+        with self.assertRaises(ValueError):
+            retrieval_related_id(self.root, "RQ-007", self.db)
+        updated = self.sync()
+        self.assertEqual(updated["changed"], 1)
+        self.assertEqual(retrieval_related_id(self.root, "RQ-007", self.db)["matching_count"], 1)
+        self.assertEqual(retrieval_related_id(self.root, "RQ-008", self.db)["matching_count"], 1)
+
+    def test_upgraded_cache_forces_one_time_reference_backfill(self):
+        self.write("source.md", "CL-123 기존 자료")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("DELETE FROM id_mentions")
+            db.execute("DELETE FROM meta WHERE key='ref_index_format'")
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "STALE")
+        updated = self.sync()
+        self.assertTrue(updated["reference_backfill_required"])
+        self.assertEqual(updated["changed"], 1)
+        self.assertEqual(retrieval_related_id(self.root, "CL-123", self.db)["matching_count"], 1)
+        self.assertFalse(self.sync()["reference_backfill_required"])
+
+    def test_limit_and_ids_preserve_multispan_ambiguity(self):
+        self.write("a.md", "E007 가설\nE007 반론\nE007 결론")
+        self.commit()
+        self.sync()
+        a = retrieval_related_id(self.root, "E007", self.db, limit=2)
+        self.assertEqual(a["matching_count"], 3)
+        self.assertEqual(len(a["matching_spans"]), 2)
+        self.assertTrue(a["truncated"])
 
 if __name__ == "__main__":
     unittest.main()
