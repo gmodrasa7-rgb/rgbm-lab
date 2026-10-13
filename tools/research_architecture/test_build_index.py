@@ -7,7 +7,8 @@ import unittest
 from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
                          retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
-                         retrieval_related_id, retrieval_discover, retrieval_bridge)
+                         retrieval_related_id, retrieval_discover, retrieval_bridge,
+                         anchor_system_info)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -590,6 +591,52 @@ class AuditedConceptBridgeTests(IncrementalRetrievalTests):
         self.assertEqual(baseline_hits, 0)
         self.assertEqual(expanded_hits, 3)
         # This measured fixture does not establish real PI-corpus improvement.
+
+
+
+class AnchorSystemContractTests(unittest.TestCase):
+    """Verifies the named contract without mistaking metadata for live health."""
+
+    def test_identity_is_stable_and_distinct_from_research_mission(self):
+        data = anchor_system_info()
+        self.assertEqual(data["slug"], "PI-ANCHOR")
+        self.assertEqual(data["contract_version"], "0.1")
+        self.assertIn("Artifact Navigation", data["name"])
+        self.assertEqual(data["canonical_research_goal"],
+                         "Project Intersection; not redefined by this software label")
+        self.assertTrue(data["no_zero_omissions_guarantee"])
+        self.assertEqual(data["full_end_to_end_solution"], "NOT_COMPLETE")
+
+    def test_capabilities_do_not_pretend_to_be_autonomous_truth_authority(self):
+        statuses = {v["status"] for v in anchor_system_info()["capabilities"].values()}
+        self.assertTrue(statuses.issubset({
+            "EXISTING_INFRA", "IMPLEMENTED_TESTED",
+            "NOT_IMPLEMENTED", "NOT_CLAIMED"}))
+        c = anchor_system_info()["capabilities"]
+        self.assertEqual(c["automatic_contradiction_adjudication"]["status"],
+                         "NOT_IMPLEMENTED")
+        self.assertEqual(c["cross_repository_index"]["status"], "NOT_IMPLEMENTED")
+        self.assertEqual(c["automatic_source_mutation"]["status"], "NOT_IMPLEMENTED")
+        self.assertEqual(c["persistent_cross_session_search"]["status"], "NOT_IMPLEMENTED")
+        self.assertIn("independent", " ".join(anchor_system_info()["invariants"]))
+
+    def test_contract_is_readable_without_existing_search_cache(self):
+        data = anchor_system_info()
+        self.assertTrue(data["spec_path"].endswith("RESEARCH_ARCHITECTURE_V1_KO.md"))
+        self.assertEqual(data["live_health_from_this_response"],
+                         "NOT_CHECKED_USE_INDEX_STATUS_AND_CI")
+
+    def test_human_and_ai_navigation_point_to_same_existing_spec(self):
+        root = Path(__file__).resolve().parents[2]
+        spec = root / anchor_system_info()["spec_path"]
+        start = root / "START_HERE_KO.md"
+        semantic = root / "docs/index/MASTER_REPOSITORY_TOC_v1_KO.md"
+        guide = root / "docs/index/WHERE_TO_EDIT_KO.md"
+        for path in (spec, start, semantic, guide):
+            self.assertTrue(path.is_file(), str(path))
+            self.assertIn("PI-ANCHOR", path.read_text(encoding="utf-8"))
+        self.assertIn("Original 1 — English", spec.read_text(encoding="utf-8"))
+        self.assertIn("원본2 — 한국어", spec.read_text(encoding="utf-8"))
 
 if __name__ == "__main__":
     unittest.main()

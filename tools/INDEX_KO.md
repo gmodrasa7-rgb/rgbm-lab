@@ -4,6 +4,9 @@
 
 역할: 저장소·연구 유틸리티.
 
+**PI-ANCHOR v0.1 (연구자료 관리):** 기존 tools/research_architecture/build_index.py 가 정본·변경·검색·반례 후보 조회 엔진을 담당한다. 사용법과 범위는 [연구구조 통합 운영계약](../docs/index/RESEARCH_ARCHITECTURE_V1_KO.md), 기계 확인은 python tools/research_architecture/build_index.py --system-info. 전체 자료의 실시간 무누락을 주장하지 않는다.
+
+
 이 문서는 해당 폴더의 **현재 탐색 진입점**이다. 파일 존재만으로 정본·실행성·증거등급을 뜻하지 않는다.
 
 ## CODE_OR_TOOL

@@ -1,4 +1,8 @@
-"""Read-only Git tracked-file / canonical registry drift audit."""
+"""PI-ANCHOR: Project Intersection Artifact Navigation, Change History, Observability & Retrieval.
+
+Legacy module path and registry-audit default are deliberately preserved.
+This is a scoped retrieval engine, not an autonomous research truth authority.
+"""
 import argparse
 import json
 import re
@@ -754,9 +758,67 @@ def retrieval_read(root, path, start=1, end=None, max_chars=20000):
             "uncommitted_changes_excluded": True}
 
 
+
+# The system identity is a contract for discoverability, NOT a health receipt.
+# Use --index-status and CI records for runtime evidence.
+SYSTEM_SLUG = "PI-ANCHOR"
+SYSTEM_NAME = "Project Intersection — Artifact Navigation, Change History, Observability & Retrieval"
+SYSTEM_NAME_KO = "Project Intersection 연구자료 탐색·변경이력·관측·회수 시스템"
+SYSTEM_CONTRACT_VERSION = "0.1"
+SYSTEM_SPEC_PATH = "docs/index/RESEARCH_ARCHITECTURE_V1_KO.md"
+SYSTEM_CAPABILITIES = {
+    "canonical_git_records": {"status": "EXISTING_INFRA", "scope": "per-repository committed Git HEAD"},
+    "registry_path_parity": {"status": "IMPLEMENTED_TESTED", "scope": "current checkout structural audit"},
+    "incremental_text_index": {"status": "IMPLEMENTED_TESTED", "scope": "supported UTF-8 text <=2MB/committed blobs"},
+    "lexical_retrieval": {"status": "IMPLEMENTED_TESTED", "scope": "exact substring, FTS5 BM25/RRF candidates"},
+    "candidate_concept_bridge": {"status": "IMPLEMENTED_TESTED", "scope": "7 controlled topic groups; not open-domain semantics"},
+    "related_id_lookup": {"status": "IMPLEMENTED_TESTED", "scope": "enumerated identifier patterns only"},
+    "explicit_link_impact": {"status": "IMPLEMENTED_TESTED", "scope": "Markdown relative links, bounded traversal"},
+    "change_warning_detection": {"status": "IMPLEMENTED_TESTED", "scope": "selected marker-loss candidates; not semantic audit"},
+    "human_authoritative_edit": {"status": "EXISTING_INFRA", "scope": "GitHub PR + independent read-back; not automatic"},
+    "private_ci_smoke": {"status": "IMPLEMENTED_TESTED", "scope": "ephemeral runner, GitHub schedule not an SLA"},
+    "cross_repository_index": {"status": "NOT_IMPLEMENTED", "scope": "independent access-policy and source-head required"},
+    "unbounded_semantic_recall": {"status": "NOT_CLAIMED", "scope": "all questions, synonyms, unobserved missing source"},
+    "automatic_contradiction_adjudication": {"status": "NOT_IMPLEMENTED", "scope": "contradiction candidate != truth"},
+    "persistent_cross_session_search": {"status": "NOT_IMPLEMENTED", "scope": "CI cache is ephemeral; local .git cache only"},
+    "automatic_source_mutation": {"status": "NOT_IMPLEMENTED", "scope": "never promote derived retrieval to write authority"}
+}
+SYSTEM_INVARIANTS = (
+    "one canonical artifact per permitted source; index is derived",
+    "preserve Korean-origin human contribution and EN/KO status symmetry",
+    "source-head and freshness always accompany retrieval",
+    "private sources never enter public caches or exports automatically",
+    "record counterevidence, failure, uncertainty and source limitations",
+    "candidate link/score/LLM concurrence is not proof or independent audit",
+    "source change and compensation/author credit are different concerns",
+    "no automatic overwrite without authorized, reversible change and read-back",
+)
+
+
+def anchor_system_info():
+    """Static audit-friendly software identity; not a live availability claim."""
+    return {
+        "slug": SYSTEM_SLUG,
+        "name": SYSTEM_NAME,
+        "name_ko": SYSTEM_NAME_KO,
+        "contract_version": SYSTEM_CONTRACT_VERSION,
+        "spec_path": SYSTEM_SPEC_PATH,
+        "scope": "PI research artifact management / per authorized repository",
+        "canonical_research_goal": "Project Intersection; not redefined by this software label",
+        "execution_policy": "IVS-0R is an external governance/reasoning procedure",
+        "capabilities": SYSTEM_CAPABILITIES,
+        "invariants": list(SYSTEM_INVARIANTS),
+        "legacy_cli_module": "tools/research_architecture/build_index.py",
+        "live_health_from_this_response": "NOT_CHECKED_USE_INDEX_STATUS_AND_CI",
+        "no_zero_omissions_guarantee": True,
+        "full_end_to_end_solution": "NOT_COMPLETE",
+    }
+
+
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--output", help="Optional generated JSON output; no canonical file overwrite")
+    parser.add_argument("--system-info", action="store_true", help="Print PI-ANCHOR system identity and capability boundaries")
     parser.add_argument("--sync", action="store_true", help="Index Git HEAD incrementally into private .git cache")
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
@@ -770,13 +832,16 @@ def main():
     parser.add_argument("--end-line", type=int)
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
-    modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None,
+    modes = sum(bool(v) for v in (args.system_info, args.sync, args.index_status, args.search is not None, args.impact is not None,
                         args.delta, args.read is not None, args.related_id is not None, args.discover is not None,
                         args.bridge is not None))
     if modes > 1:
         parser.error("use only one mode")
     if modes and args.output:
         parser.error("--output belongs to registry audit mode only")
+    if args.system_info:
+        print(json.dumps(anchor_system_info(), ensure_ascii=False, indent=2))
+        return
     if args.sync:
         print(json.dumps(sync_retrieval(ROOT), ensure_ascii=False, indent=2))
         return

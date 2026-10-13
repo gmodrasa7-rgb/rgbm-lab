@@ -2,6 +2,9 @@
 
 상태: **ACTIVE MASTER SEMANTIC TOC**
 
+**연구자료 운영 시스템 정식 명칭:** **PI-ANCHOR v0.1** — [Artifact Navigation, Change History, Observability & Retrieval: 영어 원본1·한국어 원본2](RESEARCH_ARCHITECTURE_V1_KO.md). 기존 의미목차·분류 레지스트리·검색 엔진을 대체하지 않고 연결하는 운영 계층. 자동 전수 의미검증/다중저장소 검색은 미구현.
+
+
 이 문서는 저장소를 파일명 순서가 아니라 **연구 의미와 작업 흐름**으로 읽기 위한 최상위 목차다.
 
 ## 권위 계층
