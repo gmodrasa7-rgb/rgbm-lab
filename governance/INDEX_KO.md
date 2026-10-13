@@ -5,6 +5,8 @@
 
 `governance/`는 한 종류의 문서함이 아니다. 현재 연구를 실제로 제어하는 규칙, 연구대상인 거버넌스 가설, machine ledger, 과거 검토기록을 분리해 읽는다.
 
+**현행 신규 정본·기여 계보 보충:** [English Original 1 / 한국어 원본2 — 원출처·저작권·기여자 지속가능성과 비공개 경계](CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md). 이 포인터는 과거 정본의 문구를 소급 변경하지 않는다.
+
 ## G0 — 현재 연구운영 제어
 
 우선 확인:
