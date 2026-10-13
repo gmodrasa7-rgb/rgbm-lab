@@ -461,7 +461,7 @@ def retrieval_delta(root, db_path=None, max_paths=200):
             if p in tracked and Path(p).suffix.lower() in SEARCH_EXTENSIONS:
                 if int(_git(root, "cat-file", "-s", tracked[p]).decode().strip()) <= MAX_TEXT_BYTES:
                     payload = _git(root, "cat-file", "blob", tracked[p])
-                    if b"\\0" not in payload:
+                    if b"\x00" not in payload:
                         try:
                             ids.update(m.group(0) for m in
                                        REF_ID_RE.finditer(payload.decode("utf-8")))
