@@ -783,6 +783,39 @@ SYSTEM_CAPABILITIES = {
     "persistent_cross_session_search": {"status": "NOT_IMPLEMENTED", "scope": "CI cache is ephemeral; local .git cache only"},
     "automatic_source_mutation": {"status": "NOT_IMPLEMENTED", "scope": "never promote derived retrieval to write authority"}
 }
+# Target releases, not current deployment state or automated promotion permission.
+# This is a compact machine-facing pointer to the detailed bilingual public roadmap.
+SYSTEM_UPGRADE_ROADMAP = [
+    {"phase": "P0", "target": "v0.1.x", "status": "PLANNED",
+     "goal": "stabilize cache integrity, negative-evidence warnings and scope receipts",
+     "gate": "real repository CI/read-back; injected stale/deleted/altered-source regression; private isolation",
+     "rollback": "restore last verified main commit and disable suspect cache"},
+    {"phase": "P1", "target": "v0.2", "status": "PLANNED",
+     "goal": "preregister blind Korean/English retrieval and rare counterexample evaluation",
+     "gate": "held-out Recall@k, missed critical cases, false associations, query latency and human cost versus exact baseline",
+     "rollback": "no promotion if apparent gains rely on only trained fixtures or raise review burden"},
+    {"phase": "P2", "target": "v0.3", "status": "PLANNED",
+     "goal": "typed claim-source-counterevidence-experiment-contributor dependencies and incremental invalidation",
+     "gate": "source retraction finds affected claims while independent alternative justifications survive",
+     "rollback": "block false promotion from ID, lexical or model similarity to verified support"},
+    {"phase": "P3", "target": "v0.4", "status": "PLANNED",
+     "goal": "per-repository durable checkpoint, event replay and cold-start safe recovery",
+     "gate": "interrupted updates and missed events recover HEAD and prior warnings across fresh runs",
+     "rollback": "disable automated recovery on stale-as-current, hidden warning or runaway cost"},
+    {"phase": "P4", "target": "v0.5", "status": "PLANNED",
+     "goal": "authorized read-only cross-repository pointers with independent access control",
+     "gate": "seeded private/public leak=0 and unauthorized write=0, correct source-owner/time",
+     "rollback": "disable federation; retain isolated local retrieval"},
+    {"phase": "P5", "target": "v1.0", "status": "PLANNED",
+     "goal": "independently auditable net human benefit and longitudinal omission/failure monitoring",
+     "gate": "pre-registered baseline improvement in practical time/cost with protected evidence and recovery",
+     "rollback": "do not promote; simplify if benefit fails or contributor burden grows"},
+]
+SYSTEM_PUBLIC_ROADMAP = (
+    "https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/"
+    "research/RESEARCH_ROADMAP_v0_2_EN_KO.md"
+)
+
 SYSTEM_INVARIANTS = (
     "one canonical artifact per permitted source; index is derived",
     "preserve Korean-origin human contribution and EN/KO status symmetry",
@@ -807,6 +840,9 @@ def anchor_system_info():
         "canonical_research_goal": "Project Intersection; not redefined by this software label",
         "execution_policy": "IVS-0R is an external governance/reasoning procedure",
         "capabilities": SYSTEM_CAPABILITIES,
+        "upgrade_roadmap": SYSTEM_UPGRADE_ROADMAP,
+        "upgrade_roadmap_source": SYSTEM_PUBLIC_ROADMAP,
+        "roadmap_targets_not_implemented": True,
         "invariants": list(SYSTEM_INVARIANTS),
         "legacy_cli_module": "tools/research_architecture/build_index.py",
         "live_health_from_this_response": "NOT_CHECKED_USE_INDEX_STATUS_AND_CI",
