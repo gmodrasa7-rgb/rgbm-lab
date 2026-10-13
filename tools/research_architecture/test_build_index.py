@@ -5,7 +5,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
-                         retrieval_find, retrieval_impact)
+                         retrieval_find, retrieval_impact, retrieval_delta, retrieval_read)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -205,6 +205,59 @@ class IncrementalRetrievalTests(unittest.TestCase):
         self.assertEqual(stats["changed"], 1)
         self.assertEqual(stats["unchanged"], 1)
         self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+
+
+
+class IncrementalDeltaTests(IncrementalRetrievalTests):
+    """Reuses synthetic Git fixtures to ensure change detection is not a status guess."""
+
+    def test_delta_cites_exact_oids_and_inbound_references(self):
+        self.write("evidence/A.md", "결과 A, 반례 포함")
+        self.write("docs/B.md", "참조: [evidence](../evidence/A.md)")
+        self.commit()
+        self.sync()
+        self.write("evidence/A.md", "새로운 결과 A")
+        self.commit()
+        diff = retrieval_delta(self.root, self.db)
+        self.assertEqual(diff["status"], "STALE")
+        self.assertEqual(diff["modified"], 1)
+        self.assertEqual(diff["changes"][0]["path"], "evidence/A.md")
+        self.assertEqual(diff["changes"][0]["explicit_inbound_candidates"], ["docs/B.md"])
+        self.assertIn("반례", diff["risk_term_loss_review"][0]["previously_present_now_missing"])
+        self.assertIsNotNone(diff["changes"][0]["old_oid"])
+        self.assertIsNotNone(diff["changes"][0]["new_oid"])
+        self.sync()
+        fresh = retrieval_delta(self.root, self.db)
+        self.assertEqual(fresh["status"], "CURRENT_HEAD")
+        self.assertEqual(fresh["modified"], 0)
+
+    def test_source_read_is_head_anchored_even_when_worktree_changed(self):
+        self.write("research/source.md", "가설\n반례\n미검증\n")
+        self.commit()
+        self.write("research/source.md", "미커밋 다른 내용\n")
+        result = retrieval_read(self.root, "research/source.md", start=2, end=3)
+        self.assertEqual(result["body"], "반례\n미검증")
+        self.assertEqual(result["line_start"], 2)
+        self.assertEqual(result["line_end"], 3)
+        self.assertTrue(result["uncommitted_changes_excluded"])
+        with self.assertRaises(ValueError):
+            retrieval_read(self.root, "research/source.md", start=1, end=150)
+        with self.assertRaises(FileNotFoundError):
+            retrieval_read(self.root, "../not-in-git.md")
+
+    def test_deleted_document_preserves_old_inbound_impact_alert(self):
+        self.write("a.md", "HOLD old warning")
+        self.write("b.md", "[a](a.md)")
+        self.commit()
+        self.sync()
+        subprocess.run(["git", "-C", str(self.root), "rm", "a.md"],
+                       stdout=subprocess.PIPE, check=True)
+        self.commit()
+        d = retrieval_delta(self.root, self.db)
+        self.assertEqual(d["deleted"], 1)
+        self.assertEqual(d["changes"][0]["explicit_inbound_candidates"], ["b.md"])
+        self.sync()
+        self.assertEqual(retrieval_find(self.root, "HOLD", db_path=self.db)["returned"], 0)
 
 if __name__ == "__main__":
     unittest.main()
