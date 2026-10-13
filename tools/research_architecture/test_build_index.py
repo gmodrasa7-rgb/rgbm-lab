@@ -836,6 +836,56 @@ class PIALayeredContextMemoryTests(IncrementalRetrievalTests):
         self.assertEqual(packet["independent_relevance_validation"],
                          "NOT_PERFORMED")
 
+
+    def test_source_memory_verifies_original_git_bytes_and_reuses_one_blob(self):
+        self.write("evidence.md", "관측 근거\n" * 31)
+        self.commit()
+        self.sync()
+        result = retrieval_context_pack(self.root, "관측", budget_chars=1900,
+                                        db_path=self.db)
+        self.assertEqual(result["source_validation"], "PINNED_HEAD_BLOB_LINE_BYTES")
+        self.assertEqual(result["source_validation_scope"],
+                         "OBSERVED_RANKED_CANDIDATES_ONLY")
+        self.assertEqual(result["index_full_audit"], "NOT_PERFORMED_USE_AUDIT_INDEX")
+        self.assertGreaterEqual(result["source_validated_candidates"], 2)
+        self.assertEqual(result["source_blobs_read"], 1)
+        self.assertEqual(result["unobserved_source_coverage"], "UNKNOWN")
+
+    def test_sqlite_tampered_passage_rejected_even_with_current_head(self):
+        self.write("source.md", "반례를 보존해야 한다.")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE passages SET body=? WHERE path=?",
+                       ("반례는 필요 없다. 거짓 기억을 출력한다.", "source.md"))
+        # Cheap metadata shows CURRENT_HEAD: equal counts and unchanged Git OID.
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+        with self.assertRaisesRegex(ValueError, "CONTEXT_SOURCE_UNVERIFIED"):
+            retrieval_context_pack(self.root, "반례", db_path=self.db)
+
+    def test_modified_source_line_bounds_fail_closed_without_leaking_text(self):
+        self.write("source.md", "실험 근거와 조건")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE passages SET line_end=999 WHERE path='source.md'")
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+        with self.assertRaisesRegex(ValueError, "source line bounds mismatch") as err:
+            retrieval_context_pack(self.root, "근거", db_path=self.db)
+        self.assertNotIn("실험 근거와 조건", str(err.exception))
+
+    def test_unloaded_source_candidate_is_also_verified(self):
+        for i in range(13):
+            self.write(f"data/{i:02d}.md", "공통 연구")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE passages SET body=? WHERE path=?",
+                       ("공통 연구지만 원문과 다른 출처", "data/12.md"))
+        with self.assertRaisesRegex(ValueError, "cache/source text mismatch"):
+            retrieval_context_pack(self.root, "공통 연구", budget_chars=900,
+                                   db_path=self.db)
+
     def test_empty_query_and_bad_budget_fail_without_mutation(self):
         self.write("a.md", "별개 사실")
         self.commit()
