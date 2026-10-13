@@ -7,6 +7,28 @@
 
 이 문서는 저장소를 파일명 순서가 아니라 **연구 의미와 작업 흐름**으로 읽기 위한 최상위 목차다.
 
+## T0.1. 용어 바로 찾기 — 공개 연구용어집과 내부 실행용어 구별
+
+**PI 통합 용어 설명 정본:** [공개 연구 내용 목차 §12 — 영어 원본1·한국어 원본2](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집). 동일 파일에 핵심 용어·가설·기술·실험·상태·A–Z 연구공백 **149개 항목을 각 언어별로 한 줄씩** 정리한다. 자세한 뜻은 해당 연구 원문과 [공개 ICM·IndCM 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/PUBLIC_PREAMBLE_VOLUNTARY_COEXISTENCE_2026-10-13_EN_KO.md), [권력·목표·정보비대칭 공식 정의](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/TERMINOLOGY_POWER_ASYMMETRY_GOAL_INCONGRUENCE_KO.md)를 우선한다.
+
+| 핵심 용어 | 이 저장소에서 검색할 때의 간단한 뜻 |
+|---|---|
+| **PI** | Project Intersection — 자발적 공존 조건 연구 목적 |
+| **ICM** | 최소 사심 교집합 — 자기이익 간 협력 가능한 교집합 |
+| **IndCM** | 독립 존속 여력 — 존속·거절·이탈·복구에 필요한 실질 여력 |
+| **IVS-0R** | 연구 실행·역할반전·반증·검증·복구 원칙 |
+| **PIA / PI-ANCHOR v0.1** | 정본·탐색·변경·반례·출처·검증·복구 관리 시스템; [구현·미구현 구분](RESEARCH_ARCHITECTURE_V1_KO.md) |
+| **PA / GI / IA / INC / BHV** | 권력 비대칭 / 목표 불일치 / 정보 비대칭 / 기존 지위 / 관측행동; 의도·행동 자동 추정 금지 |
+| **ELC / GSC / RECA** | 착취적 국소수렴 / 생성잉여 포획 / 재귀적 착취능력 누적 연구가설 |
+| **UFER / UCP** | 미지경계 탐색 / 미지폐쇄 문제; 공식 영어 확장 미확인 |
+| **OCP / RGBM** | 유기육체 응용축 / 역사적 명칭 계열; 검증 상태·영문 확장은 각 정본 확인 |
+| **HOLD / ROS / UNRESOLVED** | 판정 보류 / 조건 변화 시 재평가할 비활성 상태 / 현재 해결 불가 |
+| **F01–F20 / G1–G8 / R01–R12** | 역사적 위험 사례 / 로드맵 방호규칙 / 제안된 회귀검사 규격 |
+| **PIA A0–A7 / P0–P5** | 관리시스템 8계층 / 다음 버전의 검증·업그레이드 목표; v0.1 유지 |
+
+**출처·검증 경계:** 이 표는 사람·AI가 목차에서 출발하기 위한 색인이지 두 번째 정의 정본이나 검증 완료 선언이 아니다. 모든 과거 약어를 무단 일괄치환하지 않는다. **ICM과 IndCM은 엄격히 구분**, 미확인 약어의 영문 풀이는 만들지 않는다. 다른 저장소의 비공개 자료를 공개 표로 자동 전송하지 않는다.
+
+
 ## 권위 계층
 
 이 문서는 **현재 저장소 의미탐색의 최상위 라우터**다.
