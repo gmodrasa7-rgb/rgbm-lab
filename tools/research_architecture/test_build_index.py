@@ -339,6 +339,20 @@ class ReferenceCandidateTests(IncrementalRetrievalTests):
         self.assertEqual(retrieval_related_id(self.root, "CL-123", self.db)["matching_count"], 1)
         self.assertFalse(self.sync()["reference_backfill_required"])
 
+    def test_delta_identifies_shared_id_without_explicit_markdown_link(self):
+        self.write("theory/A.md", "CL-007 기존 가설")
+        self.write("review/B.md", "CL-007 관련 독립적인 반례")
+        self.write("review/C.md", "CL-008 다른 주장")
+        self.commit("source")
+        self.sync()
+        self.write("theory/A.md", "CL-007 현재 조건에서 보류")
+        self.commit("modified")
+        d = retrieval_delta(self.root, self.db)
+        item = next(x for x in d["changes"] if x["path"] == "theory/A.md")
+        self.assertEqual(item["shared_id_candidate_paths"], ["review/B.md"])
+        self.assertEqual(item["explicit_inbound_candidates"], [])
+        self.assertEqual(d["semantic_impact_completeness"], "UNKNOWN")
+
     def test_limit_and_ids_preserve_multispan_ambiguity(self):
         self.write("a.md", "E007 가설\nE007 반론\nE007 결론")
         self.commit()
