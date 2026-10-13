@@ -445,6 +445,28 @@ class EvidenceRecallCandidateTests(IncrementalRetrievalTests):
         self.assertEqual(result["returned"], 0)
         self.assertTrue(result["implicit_unrelated_vocabulary_may_be_missed"])
 
+    def test_same_head_but_tampered_cache_oid_blocks_retrieval(self):
+        self.write("source.md", "반례 관련 근거")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE documents SET oid='0000000' WHERE path='source.md'")
+        stale = retrieval_status(self.root, self.db)
+        self.assertEqual(stale["status"], "STALE")
+        self.assertFalse(stale["oid_parity"])
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_discover(self.root, "반례 근거", db_path=self.db)
+
+    def test_same_head_but_deleted_fts_entry_blocks_retrieval(self):
+        self.write("source.md", "주요 반례 근거")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("DELETE FROM passages_fts")
+        stale = retrieval_status(self.root, self.db)
+        self.assertEqual(stale["status"], "STALE")
+        self.assertFalse(stale["fts_row_parity"])
+
     def test_special_characters_are_query_data_not_sql_or_fts_syntax(self):
         self.write("notes.md", "연구 결과를 기록한다")
         self.commit()
