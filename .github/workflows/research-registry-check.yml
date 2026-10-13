@@ -23,7 +23,7 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Private retrieval source-anchored smoke (no text exported)
-        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-') || startsWith(github.head_ref, 'feature/pi-anchor-system-'))) }}
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-') || startsWith(github.head_ref, 'feature/pi-audited-concept-') || startsWith(github.head_ref, 'feature/pi-anchor-system-') || startsWith(github.head_ref, 'docs/pia-roadmap-'))) }}
         run: |
           python tools/research_architecture/build_index.py --system-info > "$RUNNER_TEMP/pi-anchor-contract.json"
           python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
@@ -45,6 +45,9 @@ jobs:
           f = json.loads((root / "pi-private-bridged.json").read_text())
           assert contract["slug"] == "PI-ANCHOR"
           assert contract["contract_version"] == "0.1"
+          assert contract["roadmap_targets_not_implemented"]
+          assert [step["phase"] for step in contract["upgrade_roadmap"]] == ["P0","P1","P2","P3","P4","P5"]
+          assert all(step["status"] == "PLANNED" for step in contract["upgrade_roadmap"])
           assert contract["capabilities"]["cross_repository_index"]["status"] == "NOT_IMPLEMENTED"
           assert a["status"] == "INDEXED_CURRENT_HEAD"
           assert a["indexed_text"] > 0
