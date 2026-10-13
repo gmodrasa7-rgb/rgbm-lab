@@ -2,6 +2,9 @@
 
 상태: **ACTIVE MAINTAINER / AGENT ROUTING GUIDE**
 
+**자료관리 시스템 명칭: PI-ANCHOR v0.1.** 기능·계약 정본은 [RESEARCH_ARCHITECTURE_V1_KO.md](RESEARCH_ARCHITECTURE_V1_KO.md), 기존 실행코드는 ../../tools/research_architecture/build_index.py, 기존 회귀검사는 같은 폴더 test_build_index.py, 기존 CI는 .github/workflows/research-registry-check.yml. 이름만 정한다고 새 파일·중복 정본·새 저장소를 만들지 않는다.
+
+
 ## 작업별 라우팅
 
 | 작업 | 주 수정 위치 | 같이 볼 것 |
