@@ -214,10 +214,16 @@ def sync_retrieval(root, db_path=None, max_text_bytes=MAX_TEXT_BYTES):
         changed = [p for p, oid in tracked.items()
                    if p not in prior or prior[p][0] != oid]
         reference_backfill = _meta(conn, "ref_index_format") != REF_INDEX_VERSION
-        if reference_backfill:
-            # Exactly once on upgrade: existing v1 cache has no claim-ID coverage.
+        passage_count = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+        fts_count = (conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0]
+                     if fts else passage_count)
+        index_rebuild_needed = reference_backfill or (passage_count != fts_count)
+        if index_rebuild_needed:
+            # Detect missing FTS rows even when Git HEAD did not move. Repair by
+            # reindexing committed source text, never by assuming a complete cache.
             changed = list(tracked)
         stats["reference_backfill_required"] = reference_backfill
+        stats["integrity_rebuild_required"] = passage_count != fts_count
         stats["unchanged"] = len(tracked) - len(changed)
         with conn:
             for p in sorted(missing):
@@ -319,13 +325,22 @@ def retrieval_status(root, db_path=None):
     if not location.exists():
         return {"status": "NO_INDEX", "source_head": head,
                 "cache_file": str(location), "source_regular_paths": len(tracked)}
-    conn, _ = _connect_index(location)
+    conn, fts = _connect_index(location)
     try:
         indexed = _meta(conn, "source_head")
-        paths = conn.execute("SELECT COUNT(*) FROM documents").fetchone()[0]
-        status = ("CURRENT_HEAD" if indexed == head and paths == len(tracked)
+        cached = {r["path"]: r["oid"] for r in conn.execute(
+            "SELECT path,oid FROM documents")}
+        paths = len(cached)
+        # A matching HEAD watermark alone cannot certify an untampered cache.
+        # Metadata parity is cheap and detects stale/wrong source identities.
+        oid_parity = cached == tracked
+        passage_rows = conn.execute("SELECT COUNT(*) FROM passages").fetchone()[0]
+        fts_rows = conn.execute("SELECT COUNT(*) FROM passages_fts").fetchone()[0] if fts else None
+        fts_parity = (passage_rows == fts_rows) if fts else True
+        status = ("CURRENT_HEAD" if indexed == head and oid_parity and fts_parity
                   and _meta(conn, "ref_index_format") == REF_INDEX_VERSION else "STALE")
         return {"status": status, "source_head": head, "indexed_head": indexed,
+                "oid_parity": oid_parity, "fts_row_parity": fts_parity,
                 "indexed_paths": paths, "source_regular_paths": len(tracked),
                 "excluded_nonregular_paths": skipped, "cache_file": str(location),
                 "unreviewed_risk_candidates": json.loads(
@@ -362,6 +377,96 @@ def retrieval_find(root, query, limit=15, db_path=None):
                 "returned": len(candidates), "at_least_more": len(rows) > limit,
                 "matches": candidates, "fts5_available": fts,
                 "no_match_does_not_prove_absence": True}
+    finally:
+        conn.close()
+
+
+
+def retrieval_discover(root, query, limit=15, db_path=None, pool_limit=200):
+    """Two-lane retrieval: exact substring + FTS lexical BM25, fused by RRF.
+
+    It is a *candidate finder*, not semantic reasoning or proof of absence.
+    Explicitly reserves a separate counterevidence/failure lane when detected.
+    Original source spans remain accessible with --read.
+    """
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("empty query")
+    if not 1 <= limit <= 100:
+        raise ValueError("limit must be 1..100")
+    if not 1 <= pool_limit <= 400:
+        raise ValueError("pool_limit must be 1..400")
+    freshness = retrieval_status(root, db_path)
+    if freshness["status"] != "CURRENT_HEAD":
+        raise ValueError("index is not current; run --sync before discovery")
+    conn, fts = _connect_index(_db_location(Path(root), db_path))
+    try:
+        q = query.strip().casefold()
+        # Exact-match baseline, kept as independent lane so rank fusion cannot
+        # erase high-precision matches. Ignore ordinary SQL wildcard semantics.
+        exact = conn.execute(
+            """SELECT path,line_start,line_end,body FROM passages
+               WHERE instr(lower(body),?)>0 ORDER BY path,line_start LIMIT ?""",
+            (q, pool_limit + 1)).fetchall()
+        words = []
+        for word in re.findall(r"[^\W_]{2,}", q, re.UNICODE):
+            if word not in words:
+                words.append(word)
+            if len(words) == 8:
+                break
+        lexical = []
+        if fts and words:
+            # Quote terms individually; query syntax is never user-controlled.
+            # FTS5 prefix matching recovers common Korean particle/ending forms:
+            # query 반례 -> tokens like 반례가. It remains a heuristic, not morphology.
+            ftsq = " OR ".join('"' + word.replace('"', '""') + '"*' for word in words)
+            lexical = conn.execute(
+                """SELECT p.path,p.line_start,p.line_end,p.body
+                   FROM passages_fts
+                   JOIN passages p ON p.path=passages_fts.path
+                                  AND p.line_start=passages_fts.line_start
+                   WHERE passages_fts MATCH ?
+                   ORDER BY bm25(passages_fts),p.path,p.line_start LIMIT ?""",
+                (ftsq, pool_limit + 1)).fetchall()
+        # RRF (Cormack/Clarke/Buettcher 2009); immutable source paths & spans.
+        candidates = {}
+        for lane, rows, weight in (("exact_substring", exact, 2.0),
+                                   ("fts_token_overlap", lexical, 1.0)):
+            for rank, item in enumerate(rows[:pool_limit], 1):
+                key = (item["path"], item["line_start"])
+                if key not in candidates:
+                    candidates[key] = {
+                        "path": item["path"], "line_start": item["line_start"],
+                        "line_end": item["line_end"],
+                        "excerpt": item["body"][:750],
+                        "score": 0.0, "retrieval_lanes": []
+                    }
+                candidates[key]["score"] += weight / (60 + rank)
+                candidates[key]["retrieval_lanes"].append(lane)
+        ranked = sorted(candidates.values(),
+                        key=lambda item: (-item["score"], item["path"], item["line_start"]))
+        # Evidence for a claim and counterevidence are distinct *candidate* lanes.
+        # Never pretend the presence of 'HOLD' means the current query is disproved.
+        warning_terms = ("반례", "반박", "실패", "hold", "미검증", "negative_result",
+                         "부정결과", "철회", "정정")
+        warning = [dict(r) for r in ranked if any(
+            term in r["excerpt"].casefold() for term in warning_terms)]
+        warning = warning[:min(5, limit)]
+        top = [dict(r) for r in ranked[:limit]]
+        for record in top + warning:
+            record["score"] = round(record["score"], 8)
+        truncated = len(exact) > pool_limit or len(lexical) > pool_limit
+        return {
+            "status": "LEXICAL_CANDIDATES_NOT_SEMANTIC_COMPLETENESS",
+            "source_head": freshness["source_head"], "query": query,
+            "methods": ["exact_substring"] + (["fts_token_overlap_bm25_rrf"] if fts else []),
+            "matched_tokens": words, "returned": len(top), "matches": top,
+            "counterevidence_review_candidates": warning,
+            "pool_truncated": truncated, "possibly_more_than_displayed": truncated or len(ranked) > limit,
+            "implicit_unrelated_vocabulary_may_be_missed": True,
+            "korean_suffix_handling": "FTS_PREFIX_HEURISTIC_NOT_MORPHOLOGICAL_ANALYSIS",
+            "no_match_does_not_prove_absence": True,
+            "external_independent_validation": "NOT_PERFORMED",
+        }
     finally:
         conn.close()
 
@@ -545,6 +650,7 @@ def main():
     parser.add_argument("--sync", action="store_true", help="Index Git HEAD incrementally into private .git cache")
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
+    parser.add_argument("--discover", help="Find bounded lexical candidates, not semantic proof")
     parser.add_argument("--impact", help="Trace inbound explicit Markdown links to a repository path")
     parser.add_argument("--delta", action="store_true", help="Changes since indexed HEAD plus likely affected links")
     parser.add_argument("--related-id", help="Find exact stable-ID mentions (not causal evidence)")
@@ -554,7 +660,7 @@ def main():
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
     modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None,
-                        args.delta, args.read is not None, args.related_id is not None))
+                        args.delta, args.read is not None, args.related_id is not None, args.discover is not None))
     if modes > 1:
         parser.error("use only one mode")
     if modes and args.output:
@@ -570,6 +676,9 @@ def main():
         return
     if args.search is not None:
         print(json.dumps(retrieval_find(ROOT, args.search, args.limit), ensure_ascii=False, indent=2))
+        return
+    if args.discover is not None:
+        print(json.dumps(retrieval_discover(ROOT, args.discover, args.limit), ensure_ascii=False, indent=2))
         return
     if args.impact is not None:
         print(json.dumps(retrieval_impact(ROOT, args.impact), ensure_ascii=False, indent=2))

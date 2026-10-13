@@ -7,7 +7,7 @@ import unittest
 from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
                          retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
-                         retrieval_related_id)
+                         retrieval_related_id, retrieval_discover)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -361,6 +361,124 @@ class ReferenceCandidateTests(IncrementalRetrievalTests):
         self.assertEqual(a["matching_count"], 3)
         self.assertEqual(len(a["matching_spans"]), 2)
         self.assertTrue(a["truncated"])
+
+
+
+class EvidenceRecallCandidateTests(IncrementalRetrievalTests):
+    """Tiny synthetic failure-injection suite, not proof of general semantic recall."""
+
+    def test_lexical_overlap_recovers_without_exact_query_phrase(self):
+        self.write("theory/coexistence.md", "협력 조건과 자발성의 측정이 필요하다.")
+        self.write("research/study.md", "사회 연구를 통해 비교 평가한다.")
+        self.write("reviews/negative.md", "반례 발견 후 HOLD, 추가 연구는 미검증.")
+        self.commit("corpus")
+        self.sync()
+        exact = retrieval_find(self.root, "협력 연구", db_path=self.db)
+        self.assertEqual(exact["returned"], 0)
+        new = retrieval_discover(self.root, "협력 연구", db_path=self.db)
+        self.assertIn("theory/coexistence.md", [r["path"] for r in new["matches"]])
+        self.assertEqual(new["status"], "LEXICAL_CANDIDATES_NOT_SEMANTIC_COMPLETENESS")
+        self.assertTrue(new["implicit_unrelated_vocabulary_may_be_missed"])
+        self.assertTrue(new["no_match_does_not_prove_absence"])
+
+    def test_korean_particle_prefix_does_not_erase_critical_counterexample(self):
+        self.write("negative.md", "중대한 반례가 발견되면 평가를 보류한다.")
+        self.commit()
+        self.sync()
+        self.assertEqual(retrieval_find(self.root, "반례 평가", db_path=self.db)["returned"], 0)
+        result = retrieval_discover(self.root, "반례 평가", db_path=self.db)
+        self.assertIn("negative.md", [r["path"] for r in result["matches"]])
+        self.assertEqual(result["korean_suffix_handling"],
+                         "FTS_PREFIX_HEURISTIC_NOT_MORPHOLOGICAL_ANALYSIS")
+
+    def test_counterevidence_lane_is_separate_and_not_promotion(self):
+        self.write("a.md", "실험 검증 결과는 근거 보강 후보")
+        self.write("b.md", "반례: 실험 근거와 검증 결과 충돌 HOLD")
+        self.commit()
+        self.sync()
+        x = retrieval_discover(self.root, "실험 검증", limit=1, db_path=self.db)
+        self.assertEqual(x["returned"], 1)
+        self.assertTrue(x["counterevidence_review_candidates"])
+        self.assertIn("반례", x["counterevidence_review_candidates"][0]["excerpt"])
+        self.assertNotIn("VERIFIED_CAUSAL", x["status"])
+        self.assertEqual(x["external_independent_validation"], "NOT_PERFORMED")
+
+    def test_stale_index_refuses_discovery_and_no_match_is_not_absence(self):
+        self.write("a.md", "근거 확보")
+        self.commit()
+        self.sync()
+        self.write("a.md", "새 반론 추가")
+        self.commit("new change")
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_discover(self.root, "반론", db_path=self.db)
+        self.sync()
+        r = retrieval_discover(self.root, "완전히 다른 질문", db_path=self.db)
+        self.assertEqual(r["returned"], 0)
+        self.assertTrue(r["no_match_does_not_prove_absence"])
+
+    def test_synthetic_gold_recall_and_precision_are_not_conflated(self):
+        self.write("evidence/gold_a.md", "권력 비대칭은 연구가 필요한 가설이다.")
+        self.write("evidence/gold_b.md", "중대한 반례가 발견되면 평가를 보류한다.")
+        self.write("evidence/distractor.md", "재무 거래 기록 일반 사항")
+        self.commit()
+        self.sync()
+        suite = [
+            ("권력 연구", "evidence/gold_a.md"),
+            ("반례 평가", "evidence/gold_b.md"),
+            ("재무 거래", "evidence/distractor.md"),
+        ]
+        exact_hits, candidate_hits = 0, 0
+        for query, gold in suite:
+            old = retrieval_find(self.root, query, limit=10, db_path=self.db)
+            new = retrieval_discover(self.root, query, limit=10, db_path=self.db)
+            exact_hits += any(r["path"] == gold for r in old["matches"])
+            candidate_hits += any(r["path"] == gold for r in new["matches"])
+        self.assertEqual(exact_hits, 1)
+        self.assertEqual(candidate_hits, 3)
+        # Only this constructed 3-query fixture; no claim of broad effectiveness.
+
+    def test_no_lexical_overlap_is_still_unknown(self):
+        self.write("source.md", "기존 방식은 조건 변화에 따라 폐기될 수 있다")
+        self.commit()
+        self.sync()
+        result = retrieval_discover(self.root, "지반 붕괴 지름길", db_path=self.db)
+        self.assertEqual(result["returned"], 0)
+        self.assertTrue(result["implicit_unrelated_vocabulary_may_be_missed"])
+
+    def test_same_head_but_tampered_cache_oid_blocks_retrieval(self):
+        self.write("source.md", "반례 관련 근거")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("UPDATE documents SET oid='0000000' WHERE path='source.md'")
+        stale = retrieval_status(self.root, self.db)
+        self.assertEqual(stale["status"], "STALE")
+        self.assertFalse(stale["oid_parity"])
+        with self.assertRaisesRegex(ValueError, "not current"):
+            retrieval_discover(self.root, "반례 근거", db_path=self.db)
+
+    def test_same_head_but_deleted_fts_entry_blocks_retrieval(self):
+        self.write("source.md", "주요 반례 근거")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            db.execute("DELETE FROM passages_fts")
+        stale = retrieval_status(self.root, self.db)
+        self.assertEqual(stale["status"], "STALE")
+        self.assertFalse(stale["fts_row_parity"])
+        repaired = self.sync()
+        self.assertTrue(repaired["integrity_rebuild_required"])
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+        self.assertTrue(retrieval_discover(
+            self.root, "반례 근거", db_path=self.db)["matches"])
+
+    def test_special_characters_are_query_data_not_sql_or_fts_syntax(self):
+        self.write("notes.md", "연구 결과를 기록한다")
+        self.commit()
+        self.sync()
+        x = retrieval_discover(self.root, "연구' OR 1=1 -- 결과", db_path=self.db)
+        self.assertIn("source_head", x)
+        self.assertTrue(x["no_match_does_not_prove_absence"])
 
 if __name__ == "__main__":
     unittest.main()

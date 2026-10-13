@@ -23,12 +23,13 @@ jobs:
       - name: Regression tests
         run: python -m unittest discover -s tools/research_architecture -p 'test_*.py' -v
       - name: Private retrieval source-anchored smoke (no text exported)
-        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-'))) }}
+        if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' || (github.event_name == 'pull_request' && (startsWith(github.head_ref, 'feature/pi-incremental-retrieval-') || startsWith(github.head_ref, 'feature/pi-retrieval-') || startsWith(github.head_ref, 'feature/pi-evidence-recall-'))) }}
         run: |
           python tools/research_architecture/build_index.py --sync > "$RUNNER_TEMP/pi-private-index.json"
           python tools/research_architecture/build_index.py --index-status > "$RUNNER_TEMP/pi-private-index-status.json"
           python tools/research_architecture/build_index.py --search '반례' > "$RUNNER_TEMP/pi-private-search.json"
           python tools/research_architecture/build_index.py --related-id 'RQ-001' > "$RUNNER_TEMP/pi-private-related.json"
+          python tools/research_architecture/build_index.py --discover '반례 연구' > "$RUNNER_TEMP/pi-private-candidates.json"
           python - <<'PY'
           import json, os
           from pathlib import Path
@@ -37,12 +38,15 @@ jobs:
           b = json.loads((root / "pi-private-index-status.json").read_text())
           c = json.loads((root / "pi-private-search.json").read_text())
           d = json.loads((root / "pi-private-related.json").read_text())
+          e = json.loads((root / "pi-private-candidates.json").read_text())
           assert a["status"] == "INDEXED_CURRENT_HEAD"
           assert a["indexed_text"] > 0
           assert b["status"] == "CURRENT_HEAD"
           assert c["source_head"] == b["source_head"]
           assert d["source_head"] == b["source_head"]
           assert d["status"] == "SHARED_IDENTIFIER_CANDIDATES_NOT_CAUSAL_PROOF"
+          assert e["status"] == "LEXICAL_CANDIDATES_NOT_SEMANTIC_COMPLETENESS"
+          assert e["source_head"] == b["source_head"]
           print("PI private retrieval + shared-ID smoke PASS (source text and cache not published)")
           PY
       - name: Registry drift audit
