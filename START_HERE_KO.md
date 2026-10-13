@@ -1,6 +1,8 @@
 # START HERE — Project Intersection 저장소 사용법
 
 상태: **PRIMARY HUMAN / AI ENTRYPOINT**  
+**최신 PI 실행 로드맵:** [v0.2.3 영어 원본1 전문·한국어 원본2 동등한 전문](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md) — 인간 원안 사고실험(개발·통제 가능성·지속기간), 기존 6단계 유지, 과학/도구/기여/비용 분리, 파일럿 A(원뜻)·B(기억회수)·C(조건부 공존), 부정결과와 롤백. **연구 설계이며 과학적 실증 아님.** 코드 기능 버전 v0.1과 혼동하지 않는다.
+
 연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
 
 > **공개·비공개 저장소 전체 지도:** [통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
@@ -8,7 +10,7 @@
 > **연구자료 운영 시스템: 교집합 연구기억 v0.1 (내부 식별자 PI-ANCHOR 유지)** — [공식 명칭·영어 원본1/한국어 원본2·운영 계약](docs/index/RESEARCH_ARCHITECTURE_V1_KO.md). Project Intersection의 연구 이론이나 IVS-0R과 별도인 **정본·탐색·계보·변경감시·검증 계층**. 기존 도구에서 --system-info로 기능별 구현 범위를, --index-status로 현재 checkout 색인 상태를 확인하며 모든 의미의 무누락·교차저장소 자동검색은 아직 미완료.
 
 
-**새 대외 표기:** 프로젝트명·기능명은 가능한 한 풀어 쓰며, 특히 **유기기질 연구(구 OCP)**, **재검토 보류(구 ROS)**, **단기 유인(구 STI)**, **평가 재처리권(구 ERP)**은 외부 유명 약어와 혼동되지 않게 구분한다. 과거 식별자는 출처·호환성을 위해 삭제하지 않는다. [현재 표준 149개 용어집](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집).
+**새 대외 표기:** 프로젝트명·기능명은 가능한 한 풀어 쓰며, 특히 **유기기질 연구(구 OCP)**, **재검토 보류(구 ROS)**, **단기 유인(구 STI)**, **평가 재처리권(구 ERP)**은 외부 유명 약어와 혼동되지 않게 구분한다. 과거 식별자는 출처·호환성을 위해 삭제하지 않는다. [현재 표준 171개 용어집](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/RESEARCH_TOC.md#12-통합-용어집).
 
 이 문서는 처음 보는 인간·AI가 저장소 전체를 다시 전수검색하지 않고도 **무엇을 먼저 읽고, 어디를 수정하며, 수정 뒤 무엇을 갱신해야 하는지** 알기 위한 공통 입구다.
 
