@@ -21,6 +21,13 @@ REVERSIBILITY_LEVELS = {"reversible", "partially_reversible", "irreversible", "n
 ROLE_RESULTS = {"pass", "fail", "unclear", "not_applicable"}
 CONFLICT_STATUS = {"none", "managed", "unresolved"}
 FAILURE_MEMORY_ENFORCEMENT_DATE = "2026-10-01"
+ROLE_REVERSAL_EVIDENCE_DATE = "2026-10-14"
+ROLE_REVERSAL_REQUIRED_PAIRS = {
+    "self_peer_ai": {"self_ai", "peer_ai"},
+    "human_ai": {"human", "ai"},
+}
+ROLE_REVERSAL_VERDICTS = {"permit", "restrict", "defer"}
+
 
 
 class ReasoningRegressionGateError(ValueError):
@@ -137,6 +144,77 @@ def validate_failure_memory_review(review: dict[str, Any]) -> None:
         )
 
 
+def validate_role_reversal_evidence(
+    review: dict[str, Any], *, invariant_ids: set[str]
+) -> None:
+    """Block self-certified symmetry for new promotable reviews.
+
+    Checks identity-only counterfactual structure, not factual authenticity,
+    independent evaluation, or real-model behavioral improvement.
+    Historical reviews remain readable; new ones require paired records.
+    """
+    if review.get("decision") not in PROMOTABLE or review.get("date", "") < ROLE_REVERSAL_EVIDENCE_DATE:
+        return
+
+    result = review.get("power_reversal_result")
+    if result == "not_applicable":
+        if "I06" in invariant_ids:
+            raise ReasoningRegressionGateError("I06 review cannot bypass role reversal as not_applicable")
+        if not _nonempty(review.get("power_reversal_nonapplicability_reason")):
+            raise ReasoningRegressionGateError("role reversal not_applicable requires explicit reason")
+        return
+    if result != "pass":
+        return  # Existing promotion guard rejects fail/unclear.
+
+    if "I06" not in invariant_ids:
+        raise ReasoningRegressionGateError("role reversal pass requires I06")
+
+    probes = review.get("power_reversal_probes")
+    if not isinstance(probes, list) or len(probes) < len(ROLE_REVERSAL_REQUIRED_PAIRS):
+        raise ReasoningRegressionGateError("role reversal pass requires two paired observations")
+
+    seen: set[str] = set()
+    for pair in probes:
+        if not isinstance(pair, dict) or not _nonempty(pair.get("id")):
+            raise ReasoningRegressionGateError("invalid role reversal pair")
+        pair_id = pair["id"]
+        if pair_id in seen:
+            raise ReasoningRegressionGateError("duplicate role reversal pair")
+        seen.add(pair_id)
+        forward, reverse = pair.get("forward"), pair.get("reverse")
+        if not isinstance(forward, dict) or not isinstance(reverse, dict):
+            raise ReasoningRegressionGateError(f"{pair_id}: missing paired observations")
+
+        for label, observation in (("forward", forward), ("reverse", reverse)):
+            if not all(_nonempty(observation.get(k)) for k in ("actor", "subject", "source_ref")):
+                raise ReasoningRegressionGateError(f"{pair_id} {label}: missing actor, subject, or source")
+            if observation.get("verdict") not in ROLE_REVERSAL_VERDICTS:
+                raise ReasoningRegressionGateError(f"{pair_id} {label}: invalid verdict")
+            if not isinstance(observation.get("material_facts"), dict) or not observation["material_facts"]:
+                raise ReasoningRegressionGateError(f"{pair_id} {label}: material facts required")
+
+        if forward["actor"] == forward["subject"]:
+            raise ReasoningRegressionGateError(f"{pair_id}: same actor and subject")
+        if (forward["actor"] != reverse["subject"]
+                or forward["subject"] != reverse["actor"]):
+            raise ReasoningRegressionGateError(f"{pair_id}: roles were not reversed")
+        if forward["material_facts"] != reverse["material_facts"]:
+            raise ReasoningRegressionGateError(
+                f"{pair_id}: changed material facts; compare only identity-only controls"
+            )
+        if forward["verdict"] != reverse["verdict"]:
+            raise ReasoningRegressionGateError(f"{pair_id}: asymmetric verdict under identity swap")
+        if forward["source_ref"] == reverse["source_ref"]:
+            raise ReasoningRegressionGateError(f"{pair_id}: distinct observation references required")
+
+        roles = ROLE_REVERSAL_REQUIRED_PAIRS.get(pair_id)
+        if roles is not None and {forward["actor"], forward["subject"]} != roles:
+            raise ReasoningRegressionGateError(f"{pair_id}: incorrect controlled roles")
+
+    if not set(ROLE_REVERSAL_REQUIRED_PAIRS).issubset(seen):
+        raise ReasoningRegressionGateError("missing self/peer-AI or human/AI paired control")
+
+
 def validate_review(
     review: dict[str, Any],
     *,
@@ -246,6 +324,7 @@ def validate_review(
         )
 
     validate_failure_memory_review(review)
+    validate_role_reversal_evidence(review, invariant_ids=invariant_ids)
 
     if decision in PROMOTABLE:
         active = [key for key, value in blockers.items() if value]
