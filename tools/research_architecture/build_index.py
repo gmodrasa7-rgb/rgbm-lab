@@ -471,6 +471,105 @@ def retrieval_discover(root, query, limit=15, db_path=None, pool_limit=200):
         conn.close()
 
 
+
+# PI research-controlled concept lookup. These are *candidate topic labels*,
+# NOT machine-generated equivalences and NOT evidence of entailment.
+# SKOS label/related distinction: https://www.w3.org/TR/skos-primer/
+# Review term drift, translation ambiguity and false positives before widening.
+CONCEPT_BRIDGE_VERSION = "pi-audited-terms/v1"
+CONTROLLED_CONCEPTS = (
+    {"id": "PI-EXIT-CHOICE", "labels": ("이탈권", "탈퇴할 권리", "right to exit", "exit rights"),
+     "relation": "CLOSE_TOPIC_LABEL"},
+    {"id": "PI-COUNTEREVIDENCE", "labels": ("반례", "반증 사례", "counterexample", "counterevidence"),
+     "relation": "RELATED_EVIDENCE_TOPIC"},
+    {"id": "PI-COST-EXTERNALIZATION", "labels": ("비용 전가", "비용 외부화", "cost externalization", "cost shifting"),
+     "relation": "RELATED_INCENTIVE_TOPIC"},
+    {"id": "PI-POWER-ASYMMETRY", "labels": ("권력 비대칭", "권한 불균형", "power asymmetry", "power imbalance"),
+     "relation": "RELATED_GOVERNANCE_TOPIC"},
+    {"id": "PI-PARTIAL-OBSERVABILITY", "labels": ("부분 관측", "불완전 관측", "partial observability", "limited observability"),
+     "relation": "CLOSE_TECHNICAL_TOPIC"},
+    {"id": "PI-SAFETY-MARGIN", "labels": ("안전여유", "안전 여유", "safety margin", "safety buffer"),
+     "relation": "RELATED_SAFETY_TOPIC"},
+    {"id": "PI-INCREMENTAL-INDEX", "labels": ("증분 색인", "변경분 색인", "incremental indexing", "incremental index"),
+     "relation": "CLOSE_TECHNICAL_TOPIC"},
+)
+BRIDGE_CAUTION_TERMS = ("반례", "반박", "철회", "미검증", "보류", "hold",
+                        "counterexample", "counterevidence", "not verified", "withdrawn")
+
+
+def retrieval_bridge(root, query, limit=15, db_path=None):
+    """Surface explicit, versioned, cross-vocabulary candidates beside baseline.
+
+    Not open-domain semantic retrieval or automated contradiction adjudication.
+    Results are from a committed source-head cache; mentions don't prove relevance.
+    """
+    if not isinstance(query, str) or not query.strip():
+        raise ValueError("empty query")
+    if not 1 <= limit <= 100:
+        raise ValueError("limit must be 1..100")
+    # Existing fused retrieval is an independent visible baseline, not replaced.
+    lexical = retrieval_discover(root, query, limit=limit, db_path=db_path)
+    q = query.casefold()
+    matched = [c for c in CONTROLLED_CONCEPTS
+               if any(label.casefold() in q for label in c["labels"])]
+    matched = matched[:3]
+    conn, _ = _connect_index(_db_location(Path(root), db_path))
+    try:
+        already = {(m["path"], m["line_start"]) for m in lexical["matches"]}
+        added = {}
+        # Terms are query parameters. One concept only yields its own alternative
+        # labels; there is no automatic transitive conceptual drift.
+        for concept in matched:
+            triggers = {label.casefold() for label in concept["labels"]
+                        if label.casefold() in q}
+            for label in concept["labels"]:
+                term = label.casefold()
+                if term in triggers:
+                    continue
+                rows = conn.execute(
+                    """SELECT path,line_start,line_end,body FROM passages
+                       WHERE instr(lower(body), ?) > 0
+                       ORDER BY path,line_start LIMIT ?""",
+                    (term, limit + 1)).fetchall()
+                for row in rows[:limit]:
+                    key = (row["path"], row["line_start"])
+                    if key in already:
+                        continue
+                    if key not in added:
+                        added[key] = {
+                            "path": row["path"], "line_start": row["line_start"],
+                            "line_end": row["line_end"], "excerpt": row["body"][:750],
+                            "bridge_matches": [], "status": "REVIEW_CANDIDATE_ONLY"
+                        }
+                    added[key]["bridge_matches"].append({
+                        "concept_id": concept["id"], "matched_label": label,
+                        "mapping_type": concept["relation"]
+                    })
+        # Source order is deterministic; there is no spurious numerical
+        # similarity, trust or causal confidence score.
+        ranked = sorted(added.values(), key=lambda x: (x["path"], x["line_start"]))
+        caution = [r for r in ranked if any(
+            warning in r["excerpt"].casefold() for warning in BRIDGE_CAUTION_TERMS)]
+        return {
+            "status": "CANDIDATE_BRIDGE_NOT_OPEN_DOMAIN_SEMANTIC_PROOF",
+            "source_head": lexical["source_head"], "query": query,
+            "controlled_vocabulary_version": CONCEPT_BRIDGE_VERSION,
+            "matched_concepts": [c["id"] for c in matched],
+            "lexical_baseline": lexical,
+            "bridged_candidates": ranked[:limit],
+            "bridge_caution_review_candidates": caution[:limit],
+            "bridged_total_within_bounded_pool": len(ranked),
+            "possibly_more_than_displayed": len(ranked) > limit,
+            "no_matching_concept": not bool(matched),
+            "unmapped_implicit_relations_still_unknown": True,
+            "no_claim_of_independent_evidence": True,
+            "no_auto_contradiction_decision": True,
+            "private_source_spans_not_published": True
+        }
+    finally:
+        conn.close()
+
+
 def retrieval_impact(root, target, db_path=None, max_nodes=500):
     freshness = retrieval_status(root, db_path)
     if freshness["status"] != "CURRENT_HEAD":
@@ -651,6 +750,7 @@ def main():
     parser.add_argument("--index-status", action="store_true", help="Read index freshness without rebuilding")
     parser.add_argument("--search", help="Search only the indexed committed text for an exact substring")
     parser.add_argument("--discover", help="Find bounded lexical candidates, not semantic proof")
+    parser.add_argument("--bridge", help="Find bounded vetted cross-vocabulary candidates")
     parser.add_argument("--impact", help="Trace inbound explicit Markdown links to a repository path")
     parser.add_argument("--delta", action="store_true", help="Changes since indexed HEAD plus likely affected links")
     parser.add_argument("--related-id", help="Find exact stable-ID mentions (not causal evidence)")
@@ -660,7 +760,8 @@ def main():
     parser.add_argument("--limit", type=int, default=15)
     args = parser.parse_args()
     modes = sum(bool(v) for v in (args.sync, args.index_status, args.search is not None, args.impact is not None,
-                        args.delta, args.read is not None, args.related_id is not None, args.discover is not None))
+                        args.delta, args.read is not None, args.related_id is not None, args.discover is not None,
+                        args.bridge is not None))
     if modes > 1:
         parser.error("use only one mode")
     if modes and args.output:
@@ -679,6 +780,9 @@ def main():
         return
     if args.discover is not None:
         print(json.dumps(retrieval_discover(ROOT, args.discover, args.limit), ensure_ascii=False, indent=2))
+        return
+    if args.bridge is not None:
+        print(json.dumps(retrieval_bridge(ROOT, args.bridge, args.limit), ensure_ascii=False, indent=2))
         return
     if args.impact is not None:
         print(json.dumps(retrieval_impact(ROOT, args.impact), ensure_ascii=False, indent=2))
