@@ -8,7 +8,7 @@ from pathlib import Path
 from build_index import (audit, registry_paths, sync_retrieval, retrieval_status,
                          retrieval_find, retrieval_impact, retrieval_delta, retrieval_read,
                          retrieval_related_id, retrieval_discover, retrieval_bridge,
-                         anchor_system_info)
+                         anchor_system_info, retrieval_audit_index)
 
 class RegistryTests(unittest.TestCase):
     def test_registry_paths(self):
@@ -664,6 +664,53 @@ class AnchorSystemContractTests(unittest.TestCase):
             self.assertIn("PI-ANCHOR", path.read_text(encoding="utf-8"))
         self.assertIn("Original 1 — English", spec.read_text(encoding="utf-8"))
         self.assertIn("원본2 — 한국어", spec.read_text(encoding="utf-8"))
+
+
+
+class PIAIndexIntegrityResearchTests(IncrementalRetrievalTests):
+    """Synthetic failure cases; source strings are not logged as real evidence."""
+
+    def test_healthy_cache_passes_explicit_ft5_audit(self):
+        self.write("research/a.md", "중대한 반례 및 관련 출처")
+        self.commit("healthy")
+        self.sync()
+        z = retrieval_audit_index(self.root, self.db)
+        self.assertEqual(z["status"], "AUDIT_PASS")
+        self.assertEqual(z["cache_head_status"], "CURRENT_HEAD")
+        self.assertEqual(z["fts5_check_status"], "PASS")
+        self.assertGreater(z["passage_pairs_checked"], 0)
+        self.assertEqual(z["source_blob_full_content_coverage"], "NOT_PROVEN")
+        self.assertFalse(z["private_source_text_emitted"])
+
+    def test_equal_row_count_with_altered_search_text_is_detected(self):
+        self.write("research/a.md", "중대한 반례 사례")
+        self.commit()
+        self.sync()
+        with sqlite3.connect(self.db) as db:
+            # Keep FTS rowcount and HEAD unchanged but alter search content.
+            db.execute("UPDATE passages_fts SET body='다른 문자열' WHERE path='research/a.md'")
+        # Current cheap watermark check deliberately doesn't scan all FTS text.
+        self.assertEqual(retrieval_status(self.root, self.db)["status"], "CURRENT_HEAD")
+        audit = retrieval_audit_index(self.root, self.db)
+        self.assertEqual(audit["status"], "AUDIT_FAIL")
+        self.assertIn("FTS5_PASSAGE_CONTENT_MISMATCH", audit["failure_codes"])
+
+    def test_stale_cache_is_not_approved_by_deep_cache_check(self):
+        self.write("a.md", "기존 내용")
+        self.commit()
+        self.sync()
+        self.write("a.md", "새로운 내용")
+        self.commit()
+        z = retrieval_audit_index(self.root, self.db)
+        self.assertEqual(z["status"], "AUDIT_FAIL")
+        self.assertEqual(z["cache_head_status"], "STALE")
+
+    def test_no_index_is_unknown_not_pass(self):
+        self.write("a.md", "아직 색인되지 않음")
+        self.commit()
+        z = retrieval_audit_index(self.root, self.db)
+        self.assertEqual(z["status"], "NO_INDEX")
+        self.assertEqual(z["cache_integrity"], "NOT_CHECKED")
 
 if __name__ == "__main__":
     unittest.main()
