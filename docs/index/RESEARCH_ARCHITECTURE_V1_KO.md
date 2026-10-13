@@ -110,3 +110,90 @@ Git main 정본 / commit SHA
 **P3:** 기존 검색 대비 이득이 입증될 때만 임베딩/GraphRAG 기능을 작은 하위 영역에 추가. 메타데이터·인과관계·원기여 보존이 실제로 개선되지 않으면 기각하고 단순 기준선 유지.
 
 **검증 경계:** 현재는 선행기술 정리와 기존 코드·Issue 경로 확인만 수행했다. 자동 변경감시, 전체 의미 누락 0, 초 단위 갱신, 임베딩/그래프 검색 품질, P0~P3 엔드투엔드 구축은 **미실행**이다. 평가자가 필요하다는 이유로 기존 인간 기여자에게 재설명·복구노동을 청구하지 않는다.
+
+
+---
+
+## 2026-10-13 추가 선행연구 2차: 검색을 넘어 증분 추론·반례 보존·고재현율
+
+**상태: 조사·원출처 대조(초록/공식 페이지) 완료 / PI 실제 적용·통합성능·독립 재현 미실행.** 이전 12개 기술군(T01~T12)과 개념 중복을 최대한 제거하고, 이번에는 16개 별도 원출처를 조사했다. 기존 GitHub 정본을 수정·복제하지 않으며 현재 문서에 보충한다. **2026년 10월 13일 현재 전체 선행연구 포화를 선언하지 않는다.**
+
+### 1. 기존 문서에서 놓친 기술적 차이 — 다섯 축
+
+- **증분 색인 vs 증분 추론:** 변경 파일만 색인하는 것과, 그 파일을 근거로 한 모든 주장·실험·요약의 유효성을 갱신하는 것은 다르다.
+- **의존성 그래프 vs 사실성:** 그래프는 A→B 영향을 찾지만 A가 진실인지, B가 A를 독립적으로 뒷받침하는지 자동 보장하지 않는다.
+- **최신성 vs 타당성:** 가장 최근 자료가 옛 자료를 대체할 때 이전 논쟁·실패가 제거되어서는 안 된다. 당시 참이었던 주장·철회·수정·적용시점 구분.
+- **검색 속도 vs 검색 재현율:** top-k 반환 속도가 빨라도 관련 반례가 누락될 수 있다. 어휘 불일치·자료 뒤편·과거 문헌까지 평가.
+- **자동화 편익 vs 숨은 노동:** 더 복잡한 플랫폼이 검색품질을 개선하지 않거나 연구자에게 누락 복구를 요구하면 실패다.
+
+### 2. 새로 대조한 16개 선행연구·표준·원자료
+
+| ID | 원저자 / 원자료 | 직접 확인되는 기여(압축) | PI 적용 시 반증·주의 |
+|---|---|---|---|
+| P13 | [Gupta, Mumick & Subrahmanian (1993), Incremental View Maintenance](https://doi.org/10.1145/170036.170066) | 원본에 삽입·수정·삭제가 발생할 때 파생된 결과를 증분 갱신 | 정형 DB 질의의 정합성 이론이므로 AI 의미추출 정확성까지 보장하지 않음 |
+| P14 | [McSherry et al. (2013), Differential Dataflow](https://www.microsoft.com/en-us/research/publication/differential-dataflow/) | 변화하는 입력에 대해 반복 그래프 계산까지 재활용 | PI 규모에서 분산 프레임워크 도입 이득 미검증 |
+| P15 | [Mokhov, Mitchell & Peyton Jones (2018), Build Systems a la Carte](https://www.microsoft.com/en-us/research/publication/build-systems-la-carte/) | 의존성 그래프와 유효성 검사를 통해 영향받는 산출물만 다시 빌드 | 정확한 의존성 목록의 유지 자체가 어렵고 누락될 수 있음 |
+| P16 | [Doyle (1979), A Truth Maintenance System](https://dspace.mit.edu/entities/publication/5377b306-4ecc-4687-b1f5-78cbb4a0543a) | 가정·이유·결론을 연결해 지지 근거 변경 시 관련 믿음 재검토 | 논리적 정합성은 출처·인과관계의 경험적 참을 증명하지 못함 |
+| P17 | [de Kleer (1986), An Assumption-based TMS](https://doi.org/10.1016/0004-3702(86)90080-9) | 서로 다른 가정 세트를 보존하면서 모순을 취급하고 대안을 탐색 | 무수한 조합의 계산량/불명확한 자연어 형식화 부담 |
+| P18 | [NIST TREC Total Recall (2015)](https://pages.nist.gov/trec-browser/trec24/recall/overview/) | 관련 자료 거의 모두 찾는 목표와 검토 비용을 함께 평가하는 공개 실험 패러다임 | 테스트의 정답 라벨과 PI 실제 연구 질문의 적합성은 별도 |
+| P19 | [Cormack & Grossman (2016), Continuous Active Learning](https://grossman.uwaterloo.ca/grossman-publications/scalability-cal-2016/) | 관련 확률이 높은 미검토 자료를 선별 검수하고 매번 후보 순위를 갱신 | 인간 정답 라벨과 초기 검색 편향, 적대적 희귀 반례는 취약 |
+| P20 | [Stevenson & Bin-Hezam (2024), TAR Stopping Rules](https://eprints.whiterose.ac.uk/id/eprint/205161/) | 검토를 언제 멈출지 추정하여 노력 대비 재현율을 관리 | 통계적 중단은 모든 남은 반례가 0임을 증명하지 않음 |
+| P21 | [Sarthi et al. (2024), RAPTOR](https://proceedings.iclr.cc/paper_files/paper/2024/hash/8a2acd174940dbca361a6398a4f9df91-Abstract-Conference.html) | 요약 계층 트리로 문서와 연구 전체 관점의 검색 지원 | 상위 요약에 부정조건·드문 반례가 누락될 위험 |
+| P22 | [Jiménez Gutiérrez et al. (2025), HippoRAG 2](https://proceedings.mlr.press/v267/gutierrez25a.html) | 연관된 문서와 사실을 그래프 연관검색하며 단일 벡터 검색 보완 | 논문 자체도 선행 그래프 방식의 기초 사실기억 저하 위험을 지적 |
+| P23 | [Guo et al. (2025), LightRAG](https://aclanthology.org/2025.findings-emnlp.568/) | 저차·고차 관계망 검색과 문서 증분 업데이트 설계 | 자동 추출된 그래프의 오류·오래된 관계·비용은 별도 측정 |
+| P24 | [Modarressi et al. (2025), NoLiMa](https://proceedings.mlr.press/v267/modarressi25a.html) | 질문·정답의 어휘 겹침을 최소화해 숨은 연관성 검색 평가 | 평가용 벤치마크 결과를 PI 특정 한국어 문헌 성능으로 외삽 금지 |
+| P25 | [Ouyang et al. (2025), HoH](https://aclanthology.org/2025.acl-long.301/) | 최신자료가 있어도 오래된 정보가 함께 검색되면 답이 오염되는 문제 측정 | 시점만 최신인 자료가 언제나 더 정확하다는 뜻은 아님 |
+| P26 | [Silvello et al. (2025), Provenance-driven Nanopublications](https://link.springer.com/article/10.1007/s00799-025-00431-x) | 하나의 주장에 대해 여러 지지·반대 증거의 계보를 별도 기록 | 표준 nanopub 하나만으로 다중 상충 출처를 충분히 표현하지 못하는 한계 |
+| P27 | [Nanopublication Guidelines, community schema](https://nanopub.net/guidelines/working_draft/) | 원자적 주장·주장 출처·발행기록을 세 부분으로 분리 | 서식이 있다고 자동으로 주장의 참·독립성이 보증되지는 않음 |
+| P28 | [Yan et al. (2024), Corrective RAG [preprint]](https://arxiv.org/abs/2401.15884) | 검색 결과 자체의 품질 검사 후 추가 검색·부분 정제를 적용 | 검출기의 오판·외부 검색의 개인정보 및 권한 문제 주의 |
+
+**문헌 경계:** P13~P17은 기존 컴퓨터과학 원리와 논리추론 이론, P18~P20은 높은 검색 재현율의 평가와 중단, P21~P25·P28은 특정 데이터/모델의 NLP 실험, P26~P27은 출처·주장 기록이다. 서로 다른 수준의 증거이며, 논문 저자의 성능 수치는 **PI 저장소에서 측정된 성능이 아니다**. 일부 원문은 접근 제한이 있어 공개 저자 초록/출판사·대학·학회 설명으로 범위를 한정했다.
+
+### 3. 가장 중요한 기존 연구의 재사용 — TMS + 증분 뷰
+
+다음은 PI 용도의 **새로운 통합 설계 제안**이며 이미 구현되었다는 주장이 아니다.
+
+```text
+old HEAD + verified index source HEAD
+    → Git commit delta(add/modify/delete/rename) + content-hash diff
+    → changed file + changed claim spans + tombstones
+    → reverse dependency graph: source→claim→experiment→summary→translation
+    → retract OR hold affected justifications, preserve alternative independent support
+    → update only the derived views / FTS / graph affected by delta
+    → reconcile stale source index, read back cited spans, preserve negative evidence
+    → bounded search + explicit UNKNOWN + auditable rollback receipt
+```
+
+중요한 구분: 출처 하나가 수정되었다고 해당 결론은 자동으로 거짓이 되는 것이 아니다. 그 출처에 의존한 **그 정당화 경로만 재평가**하며 다른 독립 증거가 있으면 기존 결론을 조건부 유지할 수 있다. 반대로 근거 연결 자체가 불완전하면 가시화되지 않은 영향이 남을 수 있다. 의존성 누락 탐지를 검증대상으로 삼는다.
+
+### 4. PI 우선 적용 후보 세 가지
+
+**A. Dependency invalidation (P0, 경량·비독점):** 기존 구조 레지스트리·Git 해시·공개 `knowledge/graph.json`을 재사용하고 `claim_id, source_blob_sha, source_span, supports, challenges, dependent_ids, evidence_class, valid_from, valid_to, indexed_head`를 필수 파생 필드 후보로 삼는다. 수정된 근거의 연결 관계만 `STALE_CLAIM` 또는 `REVIEW_REQUIRED` 처리. GraphRAG 전체 설치보다 작은 구현부터 시험.
+
+**B. High-recall search (P1, 실패재현):** 기존 FTS5 검색·사용자 수동 탐색을 baseline으로 두고 NIST TREC식 **반례·부정결과 회수율**을 측정한다. 한국어 오탈자·뜻은 같은데 단어가 다른 질문·현행/과거 구분·구석 문단을 포함해 측정한다. CAL은 보조 방식이며 무검수 100% 보증 기술이 아니다. 검색이 불충분하면 보류와 확대 탐색.
+
+**C. Temporal/attribution gate (P2):** 생성일자, 주장 유효 시점, 수정 시점, 증거 상태, 출처/원기여자, 이전 버전과 정정 관계를 분리한다. 최신 문서도 반례로 낡았을 수 있고, 과거 문서는 과거 시점의 사실 또는 기여 증거로 남을 수 있다. 자동 번역·요약의 부정문·수치·기여귀속 변화는 승격 차단.
+
+### 5. 회귀 및 실패 테스트 후보 — 모두 미실행
+
+| ID | 투입 | 최소 합격조건 |
+|---|---|---|
+| R2-01 | 원문 A 변경, A→B→C 의존 | B/C의 구식 판단을 탐지하고 최소 영향경로만 재검토 |
+| R2-02 | A 근거가 철회됐지만 B는 독립 D로도 지지 | B를 자동 삭제하거나 자동 검증 완료로 오인하지 않음 |
+| R2-03 | 반례를 의미적으로 표현하되 질문과 단어 불일치 | 원문 검토 확장 또는 관련 반례 누락을 미검증으로 표시 |
+| R2-04 | 새 자료와 오래된 오정보가 동시에 최상위 검색 | 적용시점/정정·철회 우선순위를 검토하고 오정보가 최신 증거를 오염시키지 않게 함 |
+| R2-05 | 그래프의 근거 관계 하나가 잘못 연결됨 | 출처 스팬 없으면 `UNVERIFIED_EDGE`; 권위있는 사실로 승격 불가 |
+| R2-06 | 요약 계층에서 드문 부정결과만 사라짐 | 원문·반례 포인터를 다시 찾거나 `INCOMPLETE_SUMMARY` |
+| R2-07 | 웹훅 누락/rename/delete 뒤 색인이 최신 표시 | diff 및 주기적인 tree/hash 대사에서 STALE 감지 |
+| R2-08 | 장문 질문에서 키워드는 같지만 의미가 다른 근거만 검색 | 정답집 기준 false-positive/false-negative 분리 |
+| R2-09 | TMS 불완전한 연결로 B 오류 파급 놓침 | 골드 의존관계 비교에서 누락 탐지, 개선 선언 금지 |
+| R2-10 | 더 정교한 그래프가 기존 경량 색인보다 느리고 비쌈 | 사용자 순편익 부재로 중단·롤백; 기존 방식 유지 |
+
+### 6. 다음 기술검증의 비용-효과 원칙
+
+- **기존 자산 우선:** `tools/research_architecture/build_index.py`, `state/REPOSITORY_CLASSIFICATION_v0_3.json`, `START_HERE_KO.md`, 공개 `knowledge/graph.json`, 기존 Issue #82 기억 복원 경로.
+- **단일 추가 기능 우선:** 새 대형 플랫폼을 설치하기 전 한 파일의 원문 변경→연결된 claim/반례/한영 파일만 갱신하는 최소 실험을 계획.
+- **엄격한 판정:** `structural completeness`(고정 HEAD 경로 집합 일치), `index freshness`(파생 인덱스의 커밋 동기화), `retrieval recall`(대표질문+희귀 반례), `semantic fidelity`(부정/조건/기여 보존), `human net benefit`(사용자 복구노동·시간·비용)을 별도 보고.
+- **금지:** 검색 결과 0건을 자료 없음으로 선언; 동일 인용의 AI 다수 동의를 독립 검증으로 계산; 자동 요약을 원문 정본처럼 승격; 새 기술 때문에 비공개 자료를 공개 색인에 보내기; 구현·성능미측정을 완료로 보고하기.
+
+**최소 결론:** 새 플랫폼 전체 도입보다 **Git delta + claim/justification dependency + incremental materialized view + high-recall audit + temporal provenance**를 기존 체계에 가볍게 연결하는 것이 첫 번째 검증 후보. 이 결합의 효과는 아직 PI에서 측정하지 않았으므로 단정적인 '최선'이 아니라 **저비용 우선 실험안**이다.
