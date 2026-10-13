@@ -658,3 +658,28 @@ S04 and S05 deliberately **reuse already documented prior art**, rather than cou
 **실행·검증 구분:** 정상 다중 문단·원본과 다른 SQLite 문단·위조된 줄 범위·컨텍스트에 담기지 못한 후보의 오염을 합성 실패주입으로 검사하고, 실제 비공개 자료 smoke에서 원문 불일치가 없는지 확인한다. 원문 내용은 CI 로그에 출력하지 않는다. 커밋된 Git 원문은 수정하지 않으며, 새 검색 서비스를 구입·설치하지 않는다.
 
 **비용과 한계:** 발견된 각 Git blob을 읽는 비용이 추가된다. 매번 전체 저장소를 전수검사하는 방식보다 범위를 줄였지만 실제 지연·토큰·사람의 검수 비용 개선은 아직 측정되지 않았다. FTS 검색순위 자체·전 자료 의미의 완전성은 별도 평가 항목이다. **PIA v0.1 유지; AI 가중치나 KV 캐시·내부 지능을 바꾸는 것은 아니다.**
+
+---
+
+## PIA context memory: independent rare-warning retrieval lane (2026-10-13)
+## PIA 희귀 반례 회수: 일반 상위검색 독립 위험 후보 레인
+
+### Original 1 — English
+
+**Failure found after Git-source verification:** source-exact packets still miss relevant contrary evidence when ordinary discover/bridge pools are truncated before a rare HOLD or retraction passage. Perfectly verified excerpts cannot fix a selection stage that never saw the essential source. Inspired by high-recall information-retrieval methodology, this correction adds a query-conditioned warning lane separate from ordinary high-score search.
+
+**Scoped implementation:** Existing --context-pack now queries indexed passages independently for (a) query-associated FTS tokens or an exact fallback without FTS5, and (b) conservative HOLD/반례/철회/미검증/실패 markers. Bounded candidates can be found even outside the ordinary top-40 lexical set. The risk lane limits to 8 and uses one additional result to detect truncation. Existing source-byte verification applies to all observed candidates. A few ordinary passages are still reserved to prevent warning-heavy items monopolizing the context.
+
+**Critical limitations:** A risk marker near query words in a 12-line passage is NOT necessarily a logical counterexample. It can miss different vocabulary, unsupported source files and unknown conceptual connections. The search scans a derived FTS/passage index, NOT every Git blob on every request. The packet reports independent_warning_pool_truncated, count, method and scope. Additional indexed queries consume time; improvement requires realistic blind comparison. The full corpus and absent results cannot be declared safe.
+
+**Synthetic gates:** More than 40 ordinary results with a longer HOLD file outside normal ranking; 18 separate warned records exceeding the limit of 8; unrelated HOLD excluded from an unrelated query. All observed source passages remain Git-verified and CANDIDATE_NOT_VALIDATED. Actual CI and merged-main read-back establish implementation, not independent reasoning benefit.
+
+### 원본2 — 한국어
+
+**추가 실패 발견:** 검색된 문단을 Git 원본과 정확히 대조하더라도, 중요한 반례가 검색 결과 수량 상한 뒤쪽에 있으면 작업 컨텍스트로 회수되지 않는다. 따라서 정본 검증과 후보 발견은 서로 다른 문제로 검증해야 한다.
+
+**구현:** 기존 PIA 컨텍스트 메모리는 일반 검색 외에 질문 관련 단어·FTS 검색과 HOLD·반례·철회·미검증·실패 표식을 결합해 **별도의 위험 검토 후보 최대 8개**를 찾는다. 정상 상위 40건 밖의 관련 위험 자료도 후보로 올라올 수 있고, 일부 일반 근거 공간도 보호한다. 패킷에서 제한 초과를 보고하며, 후보 전체의 Git blob·줄 범위·내용 충실도를 검사한다.
+
+**한계:** 위험 단어 존재는 그 주제에 대한 진짜 반증·악의·거짓의 증거가 아니다. 미지원 파일·전혀 다른 표현·자동으로 검색할 수 없는 미관측 자료는 여전히 놓칠 수 있다. 매 질문에 원본 Git 전수를 읽지는 않지만 색인을 추가로 질의하는 비용이 생긴다. 독립적인 블라인드 평가 전에는 더 똑똑한 AI 또는 일반 검색 재현율이 높아졌다고 주장하지 않는다.
+
+**시험:** 일반 65건 뒤에 숨은 HOLD, 위험 후보 18건에서 최대 8개 제한 표시, 무관한 HOLD는 다른 질문에 포함하지 않는 시험. 실제 효익/지연/검수비가 확인될 때만 향후 PIA 버전을 승격한다. 현재 **PIA v0.1** 유지.
