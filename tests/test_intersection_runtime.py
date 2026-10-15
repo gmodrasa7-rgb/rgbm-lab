@@ -1184,6 +1184,7 @@ def test_authenticated_kill_outcome_survives_cold_start_as_negative_hint(tmp_pat
     assert recalled[0]["previous_status"] == "KILL"
     assert recalled[0]["historical_disposition"] == "REJECTED_NOT_FOR_PROMOTION"
     assert recalled[0]["evidence_status"] == "UNVERIFIED_SELF_REPORT"
-    assert second.packet["experience_applied_verified"] is False
+    assert second.log_path is not None
+    assert json.loads(Path(second.log_path).read_text(encoding="utf-8"))["experience_applied_verified"] is False
     assert "restored_experience" not in critic.requests[0].packet
     assert "restored_experience" not in judge.requests[0].packet
