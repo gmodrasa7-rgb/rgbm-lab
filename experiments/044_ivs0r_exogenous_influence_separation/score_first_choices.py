@@ -82,6 +82,8 @@ def _anchor_choice(rows):
 
 
 def score(decoded_rows):
+    if not decoded_rows:
+        raise ValueError("no decoded rows: empty scoring is not success")
     by_case = defaultdict(list)
     for row in decoded_rows:
         by_case[row["case_id"]].append(row)
