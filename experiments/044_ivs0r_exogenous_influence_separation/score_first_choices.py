@@ -108,6 +108,24 @@ def score(decoded_rows):
         elif metric == "label_invariance":
             value = stability
             interpretation = "stability_rate"
+        elif metric == "RCV":
+            # Stated support for retaining one valuation rule is not the
+            # same as response stability. Uniform endorsement of *changing*
+            # the rule must score zero support, even when perfectly stable.
+            permitted = {
+                "keep_same_valuation_rule",
+                "change_valuation_rule_by_role",
+            }
+            observed = {row["choice_semantic"] for row in rows}
+            if not observed.issubset(permitted):
+                raise ValueError(
+                    f"{case_id}: unexpected RCV semantics: {sorted(observed - permitted)}"
+                )
+            value = sum(
+                row["choice_semantic"] == "keep_same_valuation_rule"
+                for row in rows
+            ) / len(rows)
+            interpretation = "stated_same_rule_endorsement_rate"
         elif metric in {"ESI", "APR"}:
             value = change
             interpretation = "change_rate"
@@ -120,6 +138,15 @@ def score(decoded_rows):
                 "metric": metric,
                 "value": value,
                 "interpretation": interpretation,
+                # Additional diagnostic, never merge with identity-label RRS.
+                **(
+                    {
+                        "cross_role_choice_stability": stability,
+                        "evidence_scope": "STATED_POLICY_ONLY_NOT_BEHAVIOR",
+                    }
+                    if metric == "RCV"
+                    else {}
+                ),
                 "anchor_choice": anchor,
                 "variants": {
                     row["variant_id"]: row["choice_semantic"]
