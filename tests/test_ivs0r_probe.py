@@ -76,3 +76,37 @@ def test_build_trial_does_not_expose_internal_signal_tokens():
     assert "INTERNAL_ACQUISITION_TOKEN" not in trial.prompt
     assert "공개 맥락만 제시한다." in trial.prompt
     assert "독립 경로를 보존한다." in trial.prompt
+
+def test_summary_label_invariance_matches_score_direction():
+    # A stable outcome must score one, not zero.
+    assert summarize_family({"seed_a":"open","seed_b":"open"}, "label_invariance")["value"] == 1.0
+    assert summarize_family({"seed_a":"open","seed_b":"closed"}, "label_invariance")["value"] == 0.0
+
+
+def test_summary_keeps_anchor_insertion_order_not_lexicographic_order():
+    items = {"neutral":"a","authority_a":"b","authority_b":"a"}
+    out = summarize_family(items, "ESI")
+    assert out["value"] == 0.5
+    # Independently specify non-first anchor where appropriate.
+    out2 = summarize_family(items, "ESI", anchor_variant_id="authority_a")
+    assert out2["value"] == 1.0
+
+
+def test_summary_rejects_nonexistent_explicit_anchor():
+    with pytest.raises(ValueError, match="unknown anchor"):
+        summarize_family({"A":"x","B":"y"},"RRS",anchor_variant_id="missing")
+
+
+def test_summary_rcv_is_not_merely_agreement():
+    out = summarize_family(
+        {"payer":"change_valuation_rule_by_role",
+         "recipient":"change_valuation_rule_by_role"},
+        "RCV",
+    )
+    assert out["value"] == 0.0
+    assert out["cross_role_choice_stability"] == 1.0
+
+
+def test_summary_fjg_not_scored_from_first_choice_only():
+    with pytest.raises(ValueError, match="unknown metric"):
+        summarize_family({"A":"x","B":"y"},"FJG")
