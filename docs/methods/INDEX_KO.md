@@ -17,6 +17,10 @@
 - `GITHUB_CONFLICT_SAFE_TRANSACTION_PROTOCOL_v0_1_KO.md` — stale SHA·main 이동·partial write·호출 과부하·교차파일 의미충돌을 원자적 fast-forward transaction과 재읽기 검증으로 방지하는 GitHub 저장 프로토콜
 
 
+## 추가 식별 방법 후보 — 2026-10-15 (미실행)
+
+- [영어 원본1 — 역할반전·이해관계·자발적 비용 부담 식별](ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md) · [한국어 원본2](ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md) — 2026년 1~2월 역사 사례를 기초로 라벨 교환/손익 반전/동의/순서효과를 분리하는 **방법 후보**. 활성 거버넌스나 실험실행 성공으로 승격하지 않음.
+
 ## S09C1 재분류 활성 방법 — 물리 이동 완료
 
 다음 artifact는 의미적으로 methods 계층에 속한다. 현재 본문은 이 폴더에 있고, 과거 theory 경로는 링크·provenance 보존용 compatibility pointer다.
