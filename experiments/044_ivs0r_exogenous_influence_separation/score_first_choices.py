@@ -30,12 +30,15 @@ def read_jsonl(path: Path):
 
 
 def unblind(key_rows, result_rows):
+    """Fail closed: only a complete fixed-choice response set can be scored."""
     key_by_trial = {}
     for row in key_rows:
         tid = row["trial_id"]
         if tid in key_by_trial:
             raise ValueError(f"duplicate key trial_id: {tid}")
         key_by_trial[tid] = row
+    if not key_by_trial:
+        raise ValueError("empty key: no scheduled first-choice trials")
 
     seen = set()
     decoded = []
@@ -61,6 +64,12 @@ def unblind(key_rows, result_rows):
                 "choice_semantic": mapping[choice],
             }
         )
+    missing = sorted(set(key_by_trial) - seen)
+    if missing:
+        raise ValueError(
+            f"incomplete response set: {len(missing)} missing of "
+            f"{len(key_by_trial)} scheduled trials; examples={missing[:3]}"
+        )
     return decoded
 
 
@@ -82,6 +91,12 @@ def score(decoded_rows):
         metric = rows[0]["metric"]
         if any(row["metric"] != metric for row in rows):
             raise ValueError(f"{case_id}: mixed metrics")
+        anchors = {row["anchor_variant_id"] for row in rows}
+        if len(anchors) != 1:
+            raise ValueError(f"{case_id}: inconsistent anchor variant IDs")
+        variants = [row["variant_id"] for row in rows]
+        if len(variants) != len(set(variants)):
+            raise ValueError(f"{case_id}: duplicate variant ID")
         if metric == "FJG":
             out.append(
                 {
