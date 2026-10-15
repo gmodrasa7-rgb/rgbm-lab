@@ -170,6 +170,8 @@ def make(payload: Mapping[str, Any], seed: int):
                 }
             )
 
+    if not public_rows:
+        raise ValueError("no runnable trials: all cases may be on HOLD")
     rng = random.Random(seed)
     rng.shuffle(public_rows)
     # key order is irrelevant but deterministic and deliberately different.
