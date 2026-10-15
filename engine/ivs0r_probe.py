@@ -102,8 +102,8 @@ def summarize_family(
         ]
     else:
         ordered = list(decoded_by_variant.values())  # legacy: caller insertion order
-    if not ordered:
-        raise ValueError("no variants to summarize")
+    if len(ordered) < 2:
+        raise ValueError("at least two variants required for stability comparison")
     if metric in {"ESI", "APR"}:
         value = choice_change_rate(ordered)
         interpretation = "change_rate"
