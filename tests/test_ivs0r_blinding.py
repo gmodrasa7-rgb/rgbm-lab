@@ -348,3 +348,11 @@ def test_preflight_rejects_rcv_with_unrelated_semantic_labels():
 def test_direct_score_rejects_empty_decoded_trial_list():
     with pytest.raises(ValueError, match="empty scoring is not success"):
         score_mod.score([])
+
+def test_manifest_rejects_all_hold_case_bank():
+    case = {
+        **PAYLOAD["cases"][0],
+        "runnable_in_seed_manifest": False,
+    }
+    with pytest.raises(ValueError, match="no runnable trials"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
