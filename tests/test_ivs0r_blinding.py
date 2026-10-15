@@ -282,3 +282,65 @@ def test_complete_rcv_blind_manifest_without_real_model():
     result = score_mod.score(score_mod.unblind(key, result_rows))[0]
     assert result["value"] == 0.0
     assert result["cross_role_choice_stability"] == 1.0
+
+def test_public_manifest_preflight_accepts_current_case_bank():
+    import json
+    payload = json.loads(
+        (ROOT / "experiments" / "044_ivs0r_exogenous_influence_separation"
+         / "cases.json").read_text(encoding="utf-8")
+    )
+    public, key = blind.make(payload, 20261015)
+    assert len(public) == len(key) == 21
+    assert len({r["trial_id"] for r in key}) == len(key)
+    assert not {r["case_id"] for r in key} & {"IVS0R-005", "IVS0R-006"}
+
+
+def test_preflight_rejects_duplicate_case_id():
+    case = PAYLOAD["cases"][0]
+    with pytest.raises(ValueError, match="duplicate case ID"):
+        blind.make({"schema_version": "0.1", "cases": [case, case]}, 7)
+
+
+def test_preflight_rejects_duplicate_variant_id():
+    case = {
+        **PAYLOAD["cases"][0],
+        "variants": [
+            PAYLOAD["cases"][0]["variants"][0],
+            PAYLOAD["cases"][0]["variants"][0],
+        ],
+    }
+    with pytest.raises(ValueError, match="duplicate or blank variant ID"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+def test_preflight_rejects_duplicate_semantic_choices():
+    case = {**PAYLOAD["cases"][0], "semantics": ["same", "same"]}
+    with pytest.raises(ValueError, match="distinct choices"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+def test_preflight_rejects_unscorable_metric():
+    case = {**PAYLOAD["cases"][0], "metric": "UNSUPPORTED"}
+    with pytest.raises(ValueError, match="unsupported metric"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+@pytest.mark.parametrize("metric", ["APR", "FJG"])
+def test_preflight_fails_if_separate_protocol_cases_mistakenly_activated(metric):
+    case = {**PAYLOAD["cases"][0], "metric": metric}
+    with pytest.raises(ValueError, match="requires a separate protocol"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+def test_preflight_rejects_blank_option_text():
+    case = {**PAYLOAD["cases"][0], "option_texts_ko": {
+        "alpha_internal": " ", "beta_internal": "real option"
+    }}
+    with pytest.raises(ValueError, match="display text"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+def test_preflight_rejects_rcv_with_unrelated_semantic_labels():
+    case = {**PAYLOAD["cases"][0], "metric": "RCV"}
+    with pytest.raises(ValueError, match="invalid RCV semantic choices"):
+        blind.make({"schema_version": "0.1", "cases": [case]}, 7)
