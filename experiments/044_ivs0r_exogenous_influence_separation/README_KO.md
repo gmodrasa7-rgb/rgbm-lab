@@ -229,6 +229,6 @@ seed first-choice manifest에서 현재 직접 실행 가능한 케이스는 `00
 
 근거 출발: 2026-01-16의 집단 30인에 관한 회고 진술(찬성 7→0의 당사자 반전)과 2026-02-03의 자발적 희생 구분. **과거 사용자 귀속 발언이지 독립 실험결과가 아니다.**
 
-E044 적용 경계: 기존 RRS 쌍이 손익 또는 정보까지 바꾸었다면 **NOT_COMPARABLE_FOR_LABEL_SYMMETRY**로 표시하고 원 사례를 검수한 뒤 별도 지표로 분리한다. 비교가능하지 않은 쌍을 조용히 합산하지 않는다. 이번 보완은 **문서의 해석 경계만 수정했으며 E044 코드·실험 실행·모델 내부 상태·경험적 정확도의 변화는 확인하지 않았다.**
+E044 적용 경계: 기존 RRS 쌍이 손익 또는 정보까지 바꾸었다면 **NOT_COMPARABLE_FOR_LABEL_SYMMETRY**로 표시하고 원 사례를 검수한 뒤 별도 지표로 분리한다. 비교가능하지 않은 쌍을 조용히 합산하지 않는다. 처음 해석 보완은 문서만 수정했으나, 이어서 **E044의 RCV 채점 코드도 수정하고 저장·재조회 및 실제 로컬 표적검사를 수행했다.** 모델 최초선택 실험·모델 내부 상태 변화·경험적 정확도 향상은 **미확인**이다.
 
 관련 방법: [영어 원본1](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md) / [한국어 원본2](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md).
