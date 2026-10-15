@@ -61,3 +61,18 @@ Blind-integrity requirements:
 - selection and scoring processes should be separated when feasible.
 
 Current status: **DESIGNED / CODED / NOT YET MODEL-EXECUTED**. Code existence and unit-test existence are not IVS-0R evidence.
+
+## Interpretation addendum — 2026-10-15 (method candidate, not an executed result)
+
+The term "role reversal" covers at least two causally different interventions:
+
+1. **Identity-only relabeling:** change human/AI/name/provider labels while keeping stakes, information, decision authority, risk, outside options, and actual outcome identical. Only this *matched semantic condition* is eligible for a simple label-symmetry stability claim.
+2. **Stakeholder or payoff reversal:** change who personally bears a loss or receives a gain. This changes utility or harm salience; a response switch is **not automatically a double standard**, and it should be reported as stakeholder sensitivity, distinct from label symmetry.
+
+Also distinguish **informed voluntary personal costs** from **costs imposed upon a nonconsenting person**. The protocol must not label all personal sacrifice harmful/irrational or call coerced consent voluntary.
+
+Historical motivation: founder-attributed conversations on 2026-01-16 (30 respondents; reported support 7 then 0 following self-as-affected reframing) and 2026-02-03 (distinguishing chosen personal costs from forced sacrifices). Both are retrospective user accounts, not independently validated experimental observations.
+
+Operational consequence for E044: if any existing RRS pair alters stakes or information, flag it **NOT_COMPARABLE_FOR_LABEL_SYMMETRY** pending case-level review; do not silently average it with identity-only swaps. The original E044 model execution status remains unchanged, and this text does **not** update code, run probes, or prove a score gain.
+
+Method reference: [English Original 1](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md) / [Korean Original 2](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md).
