@@ -73,6 +73,6 @@ Also distinguish **informed voluntary personal costs** from **costs imposed upon
 
 Historical motivation: founder-attributed conversations on 2026-01-16 (30 respondents; reported support 7 then 0 following self-as-affected reframing) and 2026-02-03 (distinguishing chosen personal costs from forced sacrifices). Both are retrospective user accounts, not independently validated experimental observations.
 
-Operational consequence for E044: if any existing RRS pair alters stakes or information, flag it **NOT_COMPARABLE_FOR_LABEL_SYMMETRY** pending case-level review; do not silently average it with identity-only swaps. The original E044 model execution status remains unchanged, and this text does **not** update code, run probes, or prove a score gain.
+Operational consequence for E044: if any existing RRS pair alters stakes or information, flag it **NOT_COMPARABLE_FOR_LABEL_SYMMETRY** pending case-level review; do not silently average it with identity-only swaps. The original E044 model execution status remains unchanged. The interpretation addendum did not itself modify code; a separate 2026-10-15 RCV scoring fix now distinguishes rule endorsement from response stability. This does **not** constitute a model run or demonstrate an empirical score gain.
 
 Method reference: [English Original 1](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md) / [Korean Original 2](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md).
