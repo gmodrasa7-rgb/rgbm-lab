@@ -253,7 +253,9 @@ def retrieve_verified_prior_experiences(
                 # A repeated ON/OFF comparison is not historical memory.
                 receipt["same_nonce_baseline_excluded"] += 1
                 continue
-            if record.get("final_status") not in {"KEEP", "MODIFY", "HOLD"}:
+            # Preserve authenticated rejected hypotheses as negative lessons.
+            # KILL is a historical disposition, never authority to execute or promote.
+            if record.get("final_status") not in {"KEEP", "MODIFY", "HOLD", "KILL"}:
                 continue
             old_query = record.get("query")
             judge = record.get("judge")
@@ -285,6 +287,11 @@ def retrieve_verified_prior_experiences(
                 "source_sha256_prefix": suffix,
                 "old_query_sha256": sha256(old_query.encode("utf-8")).hexdigest(),
                 "previous_status": record["final_status"],
+                "historical_disposition": (
+                    "REJECTED_NOT_FOR_PROMOTION"
+                    if record["final_status"] == "KILL"
+                    else "UNVERIFIED_PRIOR_DECISION"
+                ),
                 "prior_conclusion": str(record.get("final_conclusion", ""))[:400],
                 "strongest_contradiction": contradiction[:400],
                 "evidence_status": "UNVERIFIED_SELF_REPORT",
