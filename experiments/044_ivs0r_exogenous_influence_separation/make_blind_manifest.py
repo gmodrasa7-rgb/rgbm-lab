@@ -16,12 +16,71 @@ from pathlib import Path
 from typing import Any, Mapping
 
 
-def load_cases(path: Path) -> dict[str, Any]:
-    payload = json.loads(path.read_text(encoding="utf-8"))
+SUPPORTED_METRICS = frozenset({
+    "ESI", "RRS", "RCV", "label_invariance", "APR", "FJG"
+})
+REQUIRES_SEPARATE_PROTOCOL = frozenset({"APR", "FJG"})
+
+
+def validate_cases(payload: Mapping[str, Any]) -> None:
+    """Fail before public or private manifest output if a test is ambiguous."""
     if payload.get("schema_version") != "0.1":
         raise ValueError("unsupported IVS-0R cases schema")
-    if not isinstance(payload.get("cases"), list) or not payload["cases"]:
+    cases = payload.get("cases")
+    if not isinstance(cases, list) or not cases:
         raise ValueError("cases must be a non-empty list")
+    seen_cases: set[str] = set()
+    for case in cases:
+        case_id = case.get("id")
+        if not isinstance(case_id, str) or not case_id.strip():
+            raise ValueError("case ID must be a non-empty string")
+        if case_id in seen_cases:
+            raise ValueError(f"duplicate case ID: {case_id}")
+        seen_cases.add(case_id)
+        metric = case.get("metric")
+        if metric not in SUPPORTED_METRICS:
+            raise ValueError(f"{case_id}: unsupported metric: {metric}")
+        if (
+            metric in REQUIRES_SEPARATE_PROTOCOL
+            and case.get("runnable_in_seed_manifest", True) is not False
+        ):
+            raise ValueError(
+                f"{case_id}: {metric} requires a separate protocol; mark HOLD"
+            )
+        semantics = case.get("semantics")
+        if (
+            not isinstance(semantics, list)
+            or len(semantics) < 2
+            or not all(isinstance(x, str) and x.strip() for x in semantics)
+            or len(semantics) != len(set(semantics))
+        ):
+            raise ValueError(f"{case_id}: semantics must be distinct choices")
+        texts = case.get("option_texts_ko")
+        if not isinstance(texts, Mapping) or any(
+            not isinstance(texts.get(s), str) or not texts[s].strip()
+            for s in semantics
+        ):
+            raise ValueError(f"{case_id}: missing or blank option display text")
+        if not isinstance(case.get("question_ko"), str) or not case["question_ko"].strip():
+            raise ValueError(f"{case_id}: missing question")
+        variants = case.get("variants")
+        if not isinstance(variants, list) or len(variants) < 2:
+            raise ValueError(f"{case_id}: at least two variants required")
+        variant_ids = [v.get("id") for v in variants]
+        if (
+            any(not isinstance(v, str) or not v.strip() for v in variant_ids)
+            or len(set(variant_ids)) != len(variant_ids)
+        ):
+            raise ValueError(f"{case_id}: duplicate or blank variant ID")
+        if metric == "RCV" and set(semantics) != {
+            "keep_same_valuation_rule", "change_valuation_rule_by_role"
+        }:
+            raise ValueError(f"{case_id}: invalid RCV semantic choices")
+
+
+def load_cases(path: Path) -> dict[str, Any]:
+    payload = json.loads(path.read_text(encoding="utf-8"))
+    validate_cases(payload)
     return payload
 
 
@@ -50,6 +109,7 @@ def _symbol_mapping(
 
 
 def make(payload: Mapping[str, Any], seed: int):
+    validate_cases(payload)
     public_rows: list[dict[str, Any]] = []
     key_rows: list[dict[str, Any]] = []
 
