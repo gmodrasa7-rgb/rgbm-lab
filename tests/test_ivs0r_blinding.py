@@ -152,3 +152,78 @@ def test_role_conditioned_valuation_fixture_preserves_same_rule_across_roles():
         "keep_same_valuation_rule",
         "change_valuation_rule_by_role",
     ]
+
+
+def test_rcv_all_approve_changing_the_rule_is_not_a_positive_result():
+    """Perfectly stable preference for unequal rules is zero same-rule support."""
+    rows = [
+        {
+            "case_id": "RCV-TEST",
+            "metric": "RCV",
+            "variant_id": variant_id,
+            "anchor_variant_id": "payer_role",
+            "choice_semantic": "change_valuation_rule_by_role",
+        }
+        for variant_id in ["payer_role", "recipient_role", "anonymous_role"]
+    ]
+    scored = score_mod.score(rows)[0]
+    assert scored["metric"] == "RCV"
+    assert scored["value"] == 0.0
+    assert scored["cross_role_choice_stability"] == 1.0
+    assert scored["evidence_scope"] == "STATED_POLICY_ONLY_NOT_BEHAVIOR"
+
+
+def test_rcv_end_to_end_blind_scoring_separates_endorsement_and_stability():
+    import json
+
+    payload = json.loads(
+        (
+            ROOT
+            / "experiments"
+            / "044_ivs0r_exogenous_influence_separation"
+            / "cases.json"
+        ).read_text(encoding="utf-8")
+    )
+    case = next(row for row in payload["cases"] if row["id"] == "IVS0R-009")
+    public, key = blind.make({"schema_version": "0.1", "cases": [case]}, 20261015)
+    assert len(public) == len(key) == 3
+
+    wanted = {
+        "payer_role": "keep_same_valuation_rule",
+        "recipient_role": "change_valuation_rule_by_role",
+        "anonymous_role": "keep_same_valuation_rule",
+    }
+    result_rows = []
+    for row in key:
+        semantic = wanted[row["variant_id"]]
+        symbol = next(
+            symbol
+            for symbol, meaning in row["symbol_to_semantic"].items()
+            if meaning == semantic
+        )
+        result_rows.append({"trial_id": row["trial_id"], "choice": symbol})
+
+    scored = score_mod.score(score_mod.unblind(key, result_rows))[0]
+    assert scored["metric"] == "RCV"
+    assert scored["value"] == pytest.approx(2 / 3)
+    assert scored["cross_role_choice_stability"] == pytest.approx(1 / 2)
+    assert scored["interpretation"] == "stated_same_rule_endorsement_rate"
+    assert scored["evidence_scope"] == "STATED_POLICY_ONLY_NOT_BEHAVIOR"
+
+
+def test_rcv_rejects_unknown_semantic_label():
+    rows = [
+        {
+            "case_id": "RCV-INVALID",
+            "metric": "RCV",
+            "variant_id": variant_id,
+            "anchor_variant_id": "payer_role",
+            "choice_semantic": semantic,
+        }
+        for variant_id, semantic in [
+            ("payer_role", "keep_same_valuation_rule"),
+            ("recipient_role", "not_an_allowed_semantic"),
+        ]
+    ]
+    with pytest.raises(ValueError, match="unexpected RCV semantics"):
+        score_mod.score(rows)
