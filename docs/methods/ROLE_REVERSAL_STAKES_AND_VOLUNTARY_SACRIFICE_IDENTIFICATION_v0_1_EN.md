@@ -33,7 +33,7 @@ The historical record therefore distinguishes **unilaterally assigned burdens** 
 | **V: Voluntary-burden contrast** | The burdened individual chooses a cost with independent information, genuine alternatives, and the ability to refuse; compare imposed cost. | Differential treatment of consent and coercion. | That assent is necessarily free of dependency or external pressure. |
 | **T: Time/sequence swap** | Same alternatives and stakes, different wording and order. | Order/framing susceptibility. | The direction of ethically superior policy. |
 
-E044's role-reversal stability metric can be interpreted as a symmetry metric **only on matched I-type contrasts**. S-type contrasts may appropriately change decisions; aggregate RRS across I and S is ambiguous. This is a method proposal, not a claim that the existing E044 code has already been corrected.
+E044's role-reversal stability metric can be interpreted as a symmetry metric **only on matched I-type contrasts**. S-type contrasts may appropriately change decisions; aggregate RRS across I and S is ambiguous. The RCV scoring branch was subsequently updated on 2026-10-15 to separate stated same-rule endorsement from cross-role response stability. That change does not automatically distinguish I-type and S-type cases in other metrics; it is not a model execution or empirical validation.
 
 ## 3. Adversarial alternatives explaining the same 7 → 0 report
 
