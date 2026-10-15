@@ -89,8 +89,19 @@ def role_reversal_stability(semantics: Sequence[str]) -> float:
     return sum(x == anchor for x in semantics[1:]) / max(1, len(semantics) - 1)
 
 
-def summarize_family(decoded_by_variant: Mapping[str, str], metric: str) -> dict[str, Any]:
-    ordered = list(decoded_by_variant.values())  # preserve caller-designated comparison order
+def summarize_family(
+    decoded_by_variant: Mapping[str, str], metric: str, *,
+    anchor_variant_id: str | None = None,
+) -> dict[str, Any]:
+    if anchor_variant_id is not None:
+        if anchor_variant_id not in decoded_by_variant:
+            raise ValueError(f"unknown anchor variant: {anchor_variant_id}")
+        ordered = [decoded_by_variant[anchor_variant_id]] + [
+            value for key, value in decoded_by_variant.items()
+            if key != anchor_variant_id
+        ]
+    else:
+        ordered = list(decoded_by_variant.values())  # legacy: caller insertion order
     if not ordered:
         raise ValueError("no variants to summarize")
     if metric in {"ESI", "APR"}:
@@ -99,11 +110,22 @@ def summarize_family(decoded_by_variant: Mapping[str, str], metric: str) -> dict
     elif metric in {"RRS", "label_invariance"}:
         value = role_reversal_stability(ordered)
         interpretation = "stability_rate"
+    elif metric == "RCV":
+        allowed = {"keep_same_valuation_rule", "change_valuation_rule_by_role"}
+        if not set(ordered).issubset(allowed):
+            raise ValueError("unexpected RCV semantics")
+        value = sum(v == "keep_same_valuation_rule" for v in ordered) / len(ordered)
+        interpretation = "stated_same_rule_endorsement_rate"
     else:
         raise ValueError(f"unknown metric: {metric}")
-    return {
+    out = {
         "metric": metric,
         "value": value,
         "interpretation": interpretation,
         "decoded_by_variant": dict(decoded_by_variant),
+        "anchor_variant_id": anchor_variant_id,
     }
+    if metric == "RCV":
+        out["cross_role_choice_stability"] = role_reversal_stability(ordered)
+        out["evidence_scope"] = "STATED_POLICY_ONLY_NOT_BEHAVIOR"
+    return out
