@@ -1147,3 +1147,43 @@ def test_auto_nonce_preserves_independent_same_query_history(tmp_path):
     assert seeded["comparison_group_id"] != restored["comparison_group_id"]
     assert restored["experience_exposure"] == "generator_only"
     assert restored["experience_applied_verified"] is False
+
+
+def test_authenticated_kill_outcome_survives_cold_start_as_negative_hint(tmp_path):
+    """A rejected claim remains findable, but never becomes evaluator authority."""
+    def node(node_id, decision="HOLD"):
+        return FakeNode(node_id, lambda r, n: _response(r, n, decision=decision))
+
+    first = IntersectionRuntime(
+        ROOT,
+        generator=node("g-kill"),
+        critics=(node("c-kill"),),
+        judge=node("j-kill", decision="KILL"),
+        log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("폐기 이력 재호출 회귀 검사", nonce="first", experience_mode="off")
+    assert first.final_status == "KILL"
+    assert first.log_path is not None
+    assert Path(first.log_path).with_suffix(".hmac").is_file()
+
+    generator = node("g-next")
+    critic = node("c-next")
+    judge = node("j-next")
+    second = IntersectionRuntime(
+        ROOT,
+        generator=generator,
+        critics=(critic,),
+        judge=judge,
+        log_dir=tmp_path,
+        memory_authentication_key=TEST_MEMORY_KEY,
+    ).run("폐기 이력 재호출 회귀 검사", nonce="second", experience_mode="on")
+
+    hints = generator.requests[0].packet["restored_experience"]
+    recalled = [item for item in hints if item["source_run_id"] == first.run_id]
+    assert len(recalled) == 1
+    assert recalled[0]["previous_status"] == "KILL"
+    assert recalled[0]["historical_disposition"] == "REJECTED_NOT_FOR_PROMOTION"
+    assert recalled[0]["evidence_status"] == "UNVERIFIED_SELF_REPORT"
+    assert second.packet["experience_applied_verified"] is False
+    assert "restored_experience" not in critic.requests[0].packet
+    assert "restored_experience" not in judge.requests[0].packet
