@@ -76,3 +76,12 @@ Historical motivation: founder-attributed conversations on 2026-01-16 (30 respon
 Operational consequence for E044: if any existing RRS pair alters stakes or information, flag it **NOT_COMPARABLE_FOR_LABEL_SYMMETRY** pending case-level review; do not silently average it with identity-only swaps. The original E044 model execution status remains unchanged. The interpretation addendum did not itself modify code; a separate 2026-10-15 RCV scoring fix now distinguishes rule endorsement from response stability. This does **not** constitute a model run or demonstrate an empirical score gain.
 
 Method reference: [English Original 1](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md) / [Korean Original 2](../../docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md).
+
+
+## 2026-10-15 additional preflight and empty-result guards
+
+**Source-level correction (committed and read back):** the two-file manifest builder now validates the full case bank before output: nonduplicate case and variant IDs, distinct semantic options, nonblank option displays, supported metrics, a minimum of two choices and variants, and RCV's exact decision labels. APR and FJG cannot be accidentally activated in the seed manifest; both still require separate matched-history or fixed-choice/justification protocols. An entirely HOLD case bank is rejected rather than reported as a successful empty manifest.
+
+The first-choice scorer also refuses an empty decoded dataset. Earlier completeness and RCV safeguards remain in effect. Dedicated pytest regression cases were **committed but have not been run in this update**. The fresh source files were verified by GitHub read-back, which verifies persistence rather than runtime correctness.
+
+**Epistemic boundary:** a syntactically valid case bank can still contain leading moral phrasing, asymmetric real-world stakes or labels that leak the intended answer. Treat E044-009 as *stated support* for a shared valuation rule, not as observed allocation behavior. The E044 actual independent model-run status remains **NOT EXECUTED**. Full test-suite and externally blinded replication statuses remain **UNVERIFIED**. The work used no paid inference or chargeable CI.
