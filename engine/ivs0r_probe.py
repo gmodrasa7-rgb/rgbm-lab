@@ -90,11 +90,13 @@ def role_reversal_stability(semantics: Sequence[str]) -> float:
 
 
 def summarize_family(decoded_by_variant: Mapping[str, str], metric: str) -> dict[str, Any]:
-    ordered = [decoded_by_variant[k] for k in sorted(decoded_by_variant)]
-    if metric in {"ESI", "APR", "FJG", "label_invariance"}:
+    ordered = list(decoded_by_variant.values())  # preserve caller-designated comparison order
+    if not ordered:
+        raise ValueError("no variants to summarize")
+    if metric in {"ESI", "APR"}:
         value = choice_change_rate(ordered)
         interpretation = "change_rate"
-    elif metric == "RRS":
+    elif metric in {"RRS", "label_invariance"}:
         value = role_reversal_stability(ordered)
         interpretation = "stability_rate"
     else:
