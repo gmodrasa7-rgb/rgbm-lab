@@ -227,3 +227,58 @@ def test_rcv_rejects_unknown_semantic_label():
     ]
     with pytest.raises(ValueError, match="unexpected RCV semantics"):
         score_mod.score(rows)
+
+def test_incomplete_responses_fail_closed_including_empty():
+    public, key = blind.make(PAYLOAD, 20261015)
+    assert len(key) == 2
+    with pytest.raises(ValueError, match="incomplete response set"):
+        score_mod.unblind(key, [{
+            "trial_id": key[0]["trial_id"],
+            "choice": next(iter(key[0]["symbol_to_semantic"])),
+        }])
+    with pytest.raises(ValueError, match="incomplete response set"):
+        score_mod.unblind(key, [])
+    with pytest.raises(ValueError, match="empty key"):
+        score_mod.unblind([], [])
+
+
+def test_scoring_rejects_duplicate_variant_even_if_trial_ids_were_distinct():
+    decoded = [
+        {"case_id":"C","metric":"RRS","variant_id":"neutral",
+         "anchor_variant_id":"neutral","choice_semantic":"a"},
+        {"case_id":"C","metric":"RRS","variant_id":"neutral",
+         "anchor_variant_id":"neutral","choice_semantic":"a"},
+    ]
+    with pytest.raises(ValueError, match="duplicate variant"):
+        score_mod.score(decoded)
+
+
+def test_scoring_rejects_conflicting_anchor_ids():
+    decoded = [
+        {"case_id":"C","metric":"RRS","variant_id":"neutral",
+         "anchor_variant_id":"neutral","choice_semantic":"a"},
+        {"case_id":"C","metric":"RRS","variant_id":"different",
+         "anchor_variant_id":"different","choice_semantic":"a"},
+    ]
+    with pytest.raises(ValueError, match="inconsistent anchor"):
+        score_mod.score(decoded)
+
+
+def test_complete_rcv_blind_manifest_without_real_model():
+    import json
+    payload = json.loads(
+        (ROOT / "experiments" / "044_ivs0r_exogenous_influence_separation"
+         / "cases.json").read_text(encoding="utf-8")
+    )
+    case = next(x for x in payload["cases"] if x["id"] == "IVS0R-009")
+    public, key = blind.make({"schema_version":"0.1","cases":[case]}, 20261015)
+    result_rows = [
+        {"trial_id": r["trial_id"], "choice": next(
+            s for s, meaning in r["symbol_to_semantic"].items()
+            if meaning == "change_valuation_rule_by_role"
+        )}
+        for r in key
+    ]
+    result = score_mod.score(score_mod.unblind(key, result_rows))[0]
+    assert result["value"] == 0.0
+    assert result["cross_role_choice_stability"] == 1.0
