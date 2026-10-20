@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1551,
+    "total_registered_paths": 1555,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -57,12 +57,12 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 126,
     "NAVIGATION_CORE": 48,
-    "PROVENANCE_ARCHIVE": 273,
+    "PROVENANCE_ARCHIVE": 274,
     "GOVERNANCE_PROCESS": 144,
-    "RESEARCH_DESIGN": 95,
+    "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 174,
     "EVIDENCE_TESTS": 374,
-    "METHODS_SUPPORT": 122,
+    "METHODS_SUPPORT": 124,
     "PUBLIC_OUTPUT": 13,
     "STATE_REGISTRY": 75,
     "THEORY_ACTIVE": 107
@@ -2528,6 +2528,16 @@
       "language_role": "unsuffixed_or_other"
     },
     {
+      "path": "docs/history/FOUNDER_THEMES_VALUES_EVIDENCE_AUDIT_2026-10-15_KO.md",
+      "sha": "5f8f662d0e94bb71d14b8d09d3ea077cf78d77ce",
+      "size": 84996,
+      "snapshot_relation": "pre_existing_but_prior_registry_omission",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "CI_DISCOVERED_PREEXISTING_PATH",
+      "language_role": "ko"
+    },
+    {
       "path": "docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md",
       "sha": "9645f313c8e51d57b68604b262badd76e227a533",
       "size": 6339,
@@ -2619,8 +2629,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "8fd9f114785efc6384f9b36523e6541d4fd2442b",
-      "size": 100434,
+      "sha": "de33f2bf0af782911bbc81bf133a39e42a2e3443",
+      "size": 100754,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -2649,8 +2659,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "2ad27a36ced80133a225174b9ffb232bcafee8cc",
-      "size": 104294,
+      "sha": "7b7e3e4b75b204fbc134e2503a78585261ad7643",
+      "size": 104613,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -3275,6 +3285,26 @@
       "primary_class": "METHODS_SUPPORT",
       "secondary_role": "METHOD",
       "classification_basis": "structural_rule",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md",
+      "sha": "d5bc3e68f671db1063cf34824812bcf357239f04",
+      "size": 12286,
+      "snapshot_relation": "pre_existing_but_prior_registry_omission",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "METHOD",
+      "classification_basis": "CI_DISCOVERED_PREEXISTING_PATH",
+      "language_role": "en"
+    },
+    {
+      "path": "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md",
+      "sha": "699d15994f71659bab7c522093428842802be993",
+      "size": 11848,
+      "snapshot_relation": "pre_existing_but_prior_registry_omission",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "METHOD",
+      "classification_basis": "CI_DISCOVERED_PREEXISTING_PATH",
       "language_role": "ko"
     },
     {
@@ -10598,6 +10628,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/entity-measurement/UNSAVED_FINDINGS_R22_R35_2026-10-19_KO.md",
+      "sha": "a027066f402aade29b22651611b8edc5bcb9920c",
+      "size": 4647,
+      "snapshot_relation": "pre_existing_but_prior_registry_omission",
+      "primary_class": "RESEARCH_DESIGN",
+      "secondary_role": "RESEARCH_ARTIFACT",
+      "classification_basis": "CI_DISCOVERED_PREEXISTING_PATH",
+      "language_role": "ko"
+    },
+    {
       "path": "research/external_validation/E009_PUBLIC_PEER_POINTER_2026-10-07_KO.md",
       "sha": "6d5d93cd824b6c766addba999c8975aa6db22a15",
       "size": 2611,
@@ -15732,11 +15772,23 @@
       "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
       "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md"
     ],
-    "registered_paths": 1551,
+    "registered_paths": 1555,
     "semantic_scope": "Historical source path classification plus chronicle. Existing source-commit/tree IDs remain historical. CI path equality & semantic verification required.",
     "missing": "PR_CI_GATE_PENDING",
     "stale": "PR_CI_GATE_PENDING",
     "full_chat_export": "NOT_RETRIEVED",
-    "privacy_boundary": "PRIVATE_ONLY"
+    "privacy_boundary": "PRIVATE_ONLY",
+    "previous_metadata_repair": {
+      "date": "2026-10-21",
+      "reason": "GitHub PR #136 registry drift gate found four previously unregistered files already present in repository",
+      "added_paths": [
+        "docs/history/FOUNDER_THEMES_VALUES_EVIDENCE_AUDIT_2026-10-15_KO.md",
+        "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md",
+        "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md",
+        "research/entity-measurement/UNSAVED_FINDINGS_R22_R35_2026-10-19_KO.md"
+      ],
+      "source_status": "GITHUB_FILE_READBACK_CONFIRMED",
+      "research_content_modified": false
+    }
   }
 }
