@@ -79,6 +79,11 @@ jobs:
           assert pack["all_implicit_relevant_sources_found"] == "UNKNOWN"
           print("PI private retrieval + shared-ID smoke PASS (source text and cache not published)")
           PY
+      - name: Private PI-CHRONICLE source and correction audit (offline)
+        run: |
+          python -m unittest discover -s tests -p 'test_chronicle_audit.py' -v
+          python tools/chronicle_audit.py > "$RUNNER_TEMP/pi-chronicle-status.json"
+          python -c 'import json,os; p=os.path.join(os.environ["RUNNER_TEMP"],"pi-chronicle-status.json"); x=json.load(open(p)); assert x["status"]=="PASS_OFFLINE_STRUCTURE_ONLY"; assert x["legacy_events_preserved"]==7; assert x["current_event_count"]==9; assert x["chat_platform_origin_authenticated"] is False; assert x["complete_export_attested"] is False'
       - name: Registry drift audit
         run: python tools/research_architecture/build_index.py --output "$RUNNER_TEMP/research-registry-drift.json"
       - name: Repository structure validation
