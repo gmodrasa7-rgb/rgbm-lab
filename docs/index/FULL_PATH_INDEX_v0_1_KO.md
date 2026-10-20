@@ -16,7 +16,7 @@
 - research: 240
 - theory: 231
 - governance: 175
-- docs: 165
+- docs: 171
 - audits: 112
 - state: 75
 - tests: 49
@@ -964,7 +964,7 @@
 - `governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json`
 - `governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json`
 
-## docs — 166
+## docs — 171
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -1132,7 +1132,11 @@
 - `docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md`
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
-
+- `docs/recovery/chronicle/EVENTS_v0_1.json`
+- `docs/recovery/chronicle/INDEX_KO.md`
+- `docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md`
+- `docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md`
+- `docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md`
 ## audits — 112
 
 - `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md`
