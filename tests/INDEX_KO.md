@@ -6,6 +6,10 @@
 
 이 문서는 해당 폴더의 **현재 탐색 진입점**이다. 파일 존재만으로 정본·실행성·증거등급을 뜻하지 않는다.
 
+## PI-CHRONICLE v0.2.0 추가 도구
+
+- `test_chronicle_audit.py` — 실록 원문변조·메시지ID 위조·가짜 전체복구·자격증명 누출 반례 검사.
+
 ## REGRESSION_TEST
 
 - `test_benchmark_registry.py`
