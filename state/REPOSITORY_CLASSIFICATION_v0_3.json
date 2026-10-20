@@ -4,14 +4,14 @@
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "source_commit": "8f44df5c794783c37d392f8f41fe43e791fc6480",
   "source_ref": "main",
-  "status": "PROVISIONAL_INCREMENTAL_PATHS__FULL_TREE_VERIFICATION_PENDING",
+  "status": "PROVISIONAL_INCREMENTAL_PATHS__CI_PATH_EQUALITY_PENDING",
   "canonical_language": "ko",
   "purpose_ko": "현재 main recursive Git tree와 entry path-set을 양방향 비교해 실제 live blob 경로를 등록한 역할 레지스트리. 2026-10-04 기존 false-equality를 교정함.",
   "coverage": {
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1546,
+    "total_registered_paths": 1551,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -57,7 +57,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 126,
     "NAVIGATION_CORE": 48,
-    "PROVENANCE_ARCHIVE": 268,
+    "PROVENANCE_ARCHIVE": 273,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 95,
     "REVIEW_AUDIT": 174,
@@ -2619,8 +2619,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "13e076b3d56c3907efe61c4f36c7cb2ce7955952",
-      "size": 94811,
+      "sha": "8fd9f114785efc6384f9b36523e6541d4fd2442b",
+      "size": 100434,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -2649,8 +2649,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "0a48016ee2afe2f8a5ae652218ca949faaceb54c",
-      "size": 98621,
+      "sha": "2ad27a36ced80133a225174b9ffb232bcafee8cc",
+      "size": 104294,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -3409,8 +3409,8 @@
     },
     {
       "path": "docs/recovery/INDEX_KO.md",
-      "sha": "c20cf39f33915f607ea202bebc15bed53cbf6536",
-      "size": 1396,
+      "sha": "24a0884b698d7284332fed9f5856c12e60494b9a",
+      "size": 2089,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3556,6 +3556,56 @@
       "secondary_role": "RECOVERY_OR_HISTORY",
       "classification_basis": "structural_rule",
       "language_role": "unsuffixed_or_other"
+    },
+    {
+      "path": "docs/recovery/chronicle/EVENTS_v0_1.json",
+      "sha": "d9fb6248342a8b6e425f8bd5cb318c2446d13b75",
+      "size": 4843,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_source_archive",
+      "language_role": "neutral"
+    },
+    {
+      "path": "docs/recovery/chronicle/INDEX_KO.md",
+      "sha": "42f26a52e5ab45f30803863243758be2cc6a4a39",
+      "size": 2526,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md",
+      "sha": "7e2df7d9f7c2489ac27edefaf0b29d619bdb9fa9",
+      "size": 4112,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md",
+      "sha": "424a288a441d5231c1e364360b47e388e3d70682",
+      "size": 4980,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md",
+      "sha": "3cf4330bbe9c4674cefaf544cf525120cc48a26d",
+      "size": 3008,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
     },
     {
       "path": "edge_cases/EDGE_CASE_DATABASE_2026-09-13_EXPANSION_A.json",
@@ -15668,26 +15718,25 @@
     ]
   },
   "latest_incremental_sync": {
-    "date": "2026-10-13",
-    "source_head": "4e1788534970682262b84d5068335003e3db54d8",
-    "added_paths": 67,
-    "registered_paths": 1546,
-    "semantic_scope": "Provisional 3-path registration from live PR checkout audit; path equality subject to GitHub CI, snapshot SHA/semantic validation not implied",
+    "date": "2026-10-21",
+    "scope": "PRIVATE_CHRONICLE_ADD_ONLY",
+    "added_paths": [
+      "docs/recovery/chronicle/EVENTS_v0_1.json",
+      "docs/recovery/chronicle/INDEX_KO.md",
+      "docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md",
+      "docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md",
+      "docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md"
+    ],
+    "changed_index_paths": [
+      "docs/recovery/INDEX_KO.md",
+      "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+      "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md"
+    ],
+    "registered_paths": 1551,
+    "semantic_scope": "Historical source path classification plus chronicle. Existing source-commit/tree IDs remain historical. CI path equality & semantic verification required.",
     "missing": "PR_CI_GATE_PENDING",
     "stale": "PR_CI_GATE_PENDING",
-    "additional_registered_paths_2026_10_13": [
-      "docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md",
-      "governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md",
-      "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md",
-      "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md"
-    ],
-    "continuity_extension": {
-      "path": "governance/CONTRIBUTOR_CONTINUITY_PRIVATE_BRIDGE_v0_1_EN_KO.md",
-      "source_ref": "governance/technical-lineage-contributor-continuity-20261013",
-      "source_blob_sha": "4a8c275c2a75c36834d914fb8049047dfc7ad7d9",
-      "evidence": "branch file read-back",
-      "file_level_rights_audit": "NOT_COMPLETE",
-      "status": "PENDING_CI_PATH_SET_REVIEW"
-    }
+    "full_chat_export": "NOT_RETRIEVED",
+    "privacy_boundary": "PRIVATE_ONLY"
   }
 }
