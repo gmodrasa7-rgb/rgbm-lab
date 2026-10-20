@@ -9,6 +9,10 @@
 
 이 문서는 해당 폴더의 **현재 탐색 진입점**이다. 파일 존재만으로 정본·실행성·증거등급을 뜻하지 않는다.
 
+## PI-CHRONICLE v0.2.0 추가 도구
+
+- `chronicle_audit.py` — 비공개 실록 v0.2.0: 기존 사건 SHA·증거등급·교정이력·개인정보 단서 오프라인 감사. ChatGPT 원문/독립 백업 검증 아님.
+
 ## CODE_OR_TOOL
 
 - `build_public_e007_bundle.py`
