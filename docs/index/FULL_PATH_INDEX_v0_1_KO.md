@@ -16,7 +16,7 @@
 - research: 241
 - theory: 231
 - governance: 175
-- docs: 183
+- docs: 170
 - audits: 112
 - state: 75
 - tests: 49
@@ -29,7 +29,7 @@
 - edge_cases: 10
 - tools: 10
 - benchmarks: 8
-- .github: 8
+- .github: 7
 - references: 6
 - evaluation: 5
 - prior_art: 3
@@ -964,7 +964,7 @@
 - `governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json`
 - `governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json`
 
-## docs — 183
+## docs — 170
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -1135,20 +1135,7 @@
 - `docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md`
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
-- `docs/recovery/chronicle/EVENTS_v0_1.json`
-- `docs/recovery/chronicle/EVENTS_v0_2.json`
-- `docs/recovery/chronicle/EVENTS_v0_2_1.json`
 - `docs/recovery/chronicle/INDEX_KO.md`
-- `docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md`
-- `docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md`
-- `docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md`
-- `docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md`
-- `docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md`
-- `docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md`
-- `docs/recovery/chronicle/pi_chronicle_validate_v0_2.py`
-- `docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py`
-- `docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py`
-- `docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py`
 ## audits — 112
 
 - `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md`
@@ -1623,13 +1610,12 @@
 - `benchmarks/test_ishpp_blind_boundary.py`
 - `benchmarks/validate_ishpp_blind.py`
 
-## .github — 8
+## .github — 7
 
 - `.github/pull_request_template.md`
 - `.github/pull_request_template_EN.md`
 - `.github/pull_request_template_KO.md`
 - `.github/workflows/domain-boundary-ci.yml`
-- `.github/workflows/pi-chronicle-integrity.yml`
 - `.github/workflows/ishpp-blind-boundary.yml`
 - `.github/workflows/research-ci.yml`
 - `.github/workflows/research-registry-check.yml`
