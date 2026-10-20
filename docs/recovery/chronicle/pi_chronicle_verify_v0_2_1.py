@@ -16,8 +16,8 @@ MIDDLE=ARCHIVE/"EVENTS_v0_2.json"
 NEW=ARCHIVE/"EVENTS_v0_2_1.json"
 TRANSCRIPT=ARCHIVE/"TRANSCRIPT_DELTA_2026-10-21_KO.md"
 LEGACY_SHA="d9fb6248342a8b6e425f8bd5cb318c2446d13b75"
-MIDDLE_SHA="093f40a3a78cec1edb33c47859aa3448f68cde06"
-MERGED_SHA="7b39f677a34ce0ac318acce20cbe4bfaf5daddac"
+MIDDLE_SHA="ac8475bb498555853ffbbc7810e2b42bc6e419ab"
+MERGED_SHA="2539ccd5769fe973554203e1b11f4df96d30cc95"
 VALID_PR="https://github.com/gmodrasa7-rgb/rgbm-lab/commit/"+MERGED_SHA
 DENY=[
     re.compile(r"ghp_[A-Za-z0-9]{20,}"),
@@ -78,7 +78,7 @@ def audit(root, obj=None, oldbytes=None, middlebytes=None):
     need(amend["change_id"]=="A002" and amend["change_id"] not in {x["change_id"] for x in middle["amendments"]}
         and amend["target_registry"]=="EVENTS_v0_2.json" and amend["target_field"]=="release_status","AMENDMENT_ID")
     need(amend["previous"]==middle["release_status"]
-         and amend["current"]=="PUBLISHED_TO_PRIVATE_MAIN_WITH_READBACK_CONFIRMED_AT_THIS_REVIEW"
+         and amend["current"]=="SOURCE_VERIFIED_ACTIVE_STRUCTURAL_ONLY_AT_CURRENT_REVIEW"
          and amend["source_pointer"]==VALID_PR and amend["evidence_scope"]=="GITHUB_MAIN_FILE_READBACK_NOT_CHAT_PLATFORM_PROOF"
          and len(amend["reason_ko"])>=20,"CORRECTION_PROVENANCE")
     serialized=json.dumps(obj,ensure_ascii=False)
