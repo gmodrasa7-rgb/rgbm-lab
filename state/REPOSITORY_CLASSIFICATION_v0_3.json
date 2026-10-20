@@ -3624,8 +3624,8 @@
     },
     {
       "path": "docs/recovery/chronicle/EVENTS_v0_2_1.json",
-      "sha": "974e4798ad1430f786da4844fe5cf0ad916e15d9",
-      "size": 2594,
+      "sha": "7fc472880571c1ee74a93b2e8dc97a2021eb9415",
+      "size": 2643,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3644,8 +3644,8 @@
     },
     {
       "path": "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
-      "sha": "544f80189c42981821cc783cfa089dd35ae9128c",
-      "size": 2701,
+      "sha": "6280ce5ede9b6d8b0931ab8d520e20685139a2a9",
+      "size": 2965,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3694,8 +3694,8 @@
     },
     {
       "path": "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md",
-      "sha": "1eb9f89310ec5c0cd5bf231dabcffd07ee32f2eb",
-      "size": 998,
+      "sha": "0a54f8ebc2340b6793d156f45511a6d94faa28de",
+      "size": 1049,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3714,8 +3714,8 @@
     },
     {
       "path": "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
-      "sha": "1c9593e4b4329e4f2d135960074fc69546e11a51",
-      "size": 5619,
+      "sha": "6470c35dbda6cc8e76a29b333bcaa05a29db08d5",
+      "size": 5611,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -15951,7 +15951,13 @@
       "audit_claim": "OFFLINE_STRUCTURE_ONLY",
       "chat_platform_origin": "UNKNOWN",
       "external_backup_restored": false,
-      "registered_paths": 1565
+      "registered_paths": 1565,
+      "corrected_source_artifacts": [
+        "docs/recovery/chronicle/EVENTS_v0_2_1.json",
+        "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
+        "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
+        "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md"
+      ]
     }
   }
 }
