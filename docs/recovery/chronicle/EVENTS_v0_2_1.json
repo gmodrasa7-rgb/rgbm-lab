@@ -1,0 +1,67 @@
+{
+  "schema": "PI-CHRONICLE/0.2.1",
+  "as_of": "2026-10-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "privacy_boundary": "PRIVATE_ONLY",
+  "snapshots": [
+    {
+      "path": "docs/recovery/chronicle/EVENTS_v0_1.json",
+      "git_blob_sha1": "d9fb6248342a8b6e425f8bd5cb318c2446d13b75",
+      "event_count": 7
+    },
+    {
+      "path": "docs/recovery/chronicle/EVENTS_v0_2.json",
+      "git_blob_sha1": "ac8475bb498555853ffbbc7810e2b42bc6e419ab",
+      "event_count": 1
+    }
+  ],
+  "delta_events": [
+    {
+      "id": "S005",
+      "date": "2026-10-21",
+      "actor": "USER",
+      "proof_class": "V1_CURRENT_VERBATIM",
+      "source_pointer": "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md#s005",
+      "verbatim": "다음차 초고심도 agi답게 내가 놀랄정도로",
+      "summary_ko": "비공개 대화실록 재귀개선의 다음 차 고심도 실행 요구",
+      "time_precision": "DAY_ONLY",
+      "platform_message_id": null,
+      "chat_origin_attestation": "VISIBLE_CONTEXT_ONLY_NOT_A_SIGNED_CHAT_EXPORT",
+      "privacy": "private_summary",
+      "duplicate_text_note": "S002와 동일한 문장 문자열. 고유 메시지 ID 미확보이므로 별개 요청/동일 메시지 여부를 인증하지 않음.",
+      "research_axes": [
+        "PI-CHRONICLE",
+        "IVS-0R",
+        "provenance"
+      ]
+    }
+  ],
+  "delta_amendments": [
+    {
+      "change_id": "A002",
+      "target_registry": "EVENTS_v0_2.json",
+      "target_field": "release_status",
+      "previous": "CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK",
+      "current": "PUBLISHED_TO_PRIVATE_MAIN_WITH_READBACK_CONFIRMED_AT_THIS_REVIEW",
+      "reason_ko": "기존 v0.2 기록을 현재 완료상태로 무음 수정하지 않고 이후 검증된 상태 전이를 독립 기록.",
+      "source_pointer": "https://github.com/gmodrasa7-rgb/rgbm-lab/commit/7b39f677a34ce0ac318acce20cbe4bfaf5daddac",
+      "evidence_scope": "GITHUB_MAIN_FILE_READBACK_NOT_CHAT_PLATFORM_PROOF"
+    }
+  ],
+  "claims": {
+    "all_chatgpt_raw_export_imported": false,
+    "platform_origin_authenticated": false,
+    "independent_restore_performed": false,
+    "github_private_end_to_end_encrypted": false,
+    "automatic_chat_ingestion_enabled": false,
+    "scientific_truth_implied": false
+  },
+  "unretrieved": [
+    "ALL_CHATGPT_CONVERSATIONS_RAW_TRANSCRIPTS",
+    "FULL_ASSISTANT_RESPONSES_IN_EARLIER_SESSIONS",
+    "COMPLETE_MESSAGE_TIMESTAMPS",
+    "EDITED_OR_DELETED_USER_CHAT_CONTENT",
+    "ORIGINAL_PLATFORM_MESSAGE_IDS"
+  ],
+  "release_note": "INCREMENTAL_PROVENANCE_EXTENSION_NOT_REPLACEMENT_FOR_V0_2"
+}
