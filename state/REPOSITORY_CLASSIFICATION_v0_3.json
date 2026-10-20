@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1560,
+    "total_registered_paths": 1565,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -57,7 +57,7 @@
   "counts": {
     "EXECUTION_REPRODUCTION": 127,
     "NAVIGATION_CORE": 48,
-    "PROVENANCE_ARCHIVE": 278,
+    "PROVENANCE_ARCHIVE": 283,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 174,
@@ -234,8 +234,8 @@
     },
     {
       "path": ".github/workflows/pi-chronicle-integrity.yml",
-      "sha": "52ac29156896ce0b5332284a672f57d2d2b98914",
-      "size": 1044,
+      "sha": "cb9295fe947b1cb16eb5bda95f2b0788a8385e2a",
+      "size": 1205,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "REPOSITORY_AUTOMATION",
@@ -2644,8 +2644,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "0f908c8050174b50a2192c39deec3fabc86904e9",
-      "size": 101027,
+      "sha": "a05aefdfc91ec192be087bae1b40976e633ace87",
+      "size": 101315,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -2674,8 +2674,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "7a6fb39fcd774675ce77b3da98b87ae9f85558c3",
-      "size": 104886,
+      "sha": "116e05fd261d61fd11ffdcd194475b9dfdc69471",
+      "size": 105174,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -3454,8 +3454,8 @@
     },
     {
       "path": "docs/recovery/INDEX_KO.md",
-      "sha": "89c23cfa610fe2ccbcb5f4b80c418723aea26aa7",
-      "size": 2443,
+      "sha": "ca5196b0e35834f8b19e868fd51a36553dc98192",
+      "size": 2636,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3623,13 +3623,33 @@
       "language_role": "neutral"
     },
     {
+      "path": "docs/recovery/chronicle/EVENTS_v0_2_1.json",
+      "sha": "974e4798ad1430f786da4844fe5cf0ad916e15d9",
+      "size": 2594,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "PI_CHRONICLE_APPEND_ONLY_PROVENANCE",
+      "language_role": "neutral"
+    },
+    {
       "path": "docs/recovery/chronicle/INDEX_KO.md",
-      "sha": "992019d4985bf3817e8fca1f7d0f53156544ae8f",
-      "size": 3420,
+      "sha": "635c343172cd2bd3e07ffdcfa85964ebb7df4d6e",
+      "size": 4131,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
       "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
+      "sha": "544f80189c42981821cc783cfa089dd35ae9128c",
+      "size": 2701,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "PI_CHRONICLE_APPEND_ONLY_PROVENANCE",
       "language_role": "ko"
     },
     {
@@ -3673,6 +3693,16 @@
       "language_role": "ko"
     },
     {
+      "path": "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md",
+      "sha": "1eb9f89310ec5c0cd5bf231dabcffd07ee32f2eb",
+      "size": 998,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "PI_CHRONICLE_APPEND_ONLY_PROVENANCE",
+      "language_role": "ko"
+    },
+    {
       "path": "docs/recovery/chronicle/pi_chronicle_validate_v0_2.py",
       "sha": "5d50230fa74ba441b36dcb1c69822c8e7531daef",
       "size": 5338,
@@ -3683,6 +3713,16 @@
       "language_role": "neutral"
     },
     {
+      "path": "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
+      "sha": "1c9593e4b4329e4f2d135960074fc69546e11a51",
+      "size": 5619,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "PI_CHRONICLE_APPEND_ONLY_PROVENANCE",
+      "language_role": "neutral"
+    },
+    {
       "path": "docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py",
       "sha": "fead5527e426a3ce351c4f706189e99feb7de83e",
       "size": 4136,
@@ -3690,6 +3730,16 @@
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
       "classification_basis": "explicit_private_source_archive_v0_2",
+      "language_role": "neutral"
+    },
+    {
+      "path": "docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py",
+      "sha": "55cf7fde0771c29428e3338456dd3081f93ae74c",
+      "size": 3209,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "PI_CHRONICLE_APPEND_ONLY_PROVENANCE",
       "language_role": "neutral"
     },
     {
@@ -15828,7 +15878,7 @@
       "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
       "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
     ],
-    "registered_paths": 1555,
+    "registered_paths": 1565,
     "semantic_scope": "Historical source path classification plus chronicle. Existing source-commit/tree IDs remain historical. CI path equality & semantic verification required.",
     "missing": "PR_CI_GATE_PENDING",
     "stale": "PR_CI_GATE_PENDING",
@@ -15876,6 +15926,32 @@
       "verified_prior_merge": "7b39f677a34ce0ac318acce20cbe4bfaf5daddac",
       "coverage": "PARTIAL_RAW_AND_RECONSTRUCTED",
       "independent_restore": "NOT_PERFORMED"
+    },
+    "chronicle_v021_locked_source_extension": {
+      "as_of": "2026-10-21",
+      "added_paths": [
+        "docs/recovery/chronicle/EVENTS_v0_2_1.json",
+        "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
+        "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md",
+        "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
+        "docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py"
+      ],
+      "updated_paths": [
+        ".github/workflows/pi-chronicle-integrity.yml",
+        "docs/recovery/chronicle/INDEX_KO.md",
+        "docs/recovery/INDEX_KO.md",
+        "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
+        "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md"
+      ],
+      "verified_prior_blobs": [
+        "d9fb6248342a8b6e425f8bd5cb318c2446d13b75",
+        "093f40a3a78cec1edb33c47859aa3448f68cde06"
+      ],
+      "collision_resolution": "CLOSED_PR_138_NO_OVERWRITE_OF_CONCURRENT_V0_2",
+      "audit_claim": "OFFLINE_STRUCTURE_ONLY",
+      "chat_platform_origin": "UNKNOWN",
+      "external_backup_restored": false,
+      "registered_paths": 1565
     }
   }
 }
