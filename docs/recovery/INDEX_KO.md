@@ -14,13 +14,16 @@
 - machine coverage: `../../state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
 - active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md`
 
-## 별도 비공개 대화실록 (2026-10-21 신규)
+## 별도 비공개 대화실록 (PI-CHRONICLE v0.1.0 보존, v0.2.0 개선 후보)
 
 - [실록·사료 색인](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
 - [보존·교정 규약](chronicle/PROVENANCE_POLICY_v0_1_KO.md)
 - [현재 대화 직접발화 발췌](chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md) — 전체 원문 아님
 - [과거 대화 연표 복원](chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md)
 - [사건 기계원장](chronicle/EVENTS_v0_1.json) — 요약과 원문 전수 혼동 금지
+- [재귀개선 v0.2.0](chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md) — 원전·사후정정·검증·비공개 경계
+- [v0.2.0 증분원장](chronicle/EVENTS_v0_2.json) — 기존 사건 불변
+- [v0.2.0 회귀검사](chronicle/test_pi_chronicle_validate_v0_2.py) — 구조 보장, 역사 전체 회수 보장 아님
 
 비공개 저장소의 사료 출처층. 현재 연구 이론 정본/내부 실험/실제 ChatGPT export/전체 대화 로그를 대체하지 않음. 무단 공개 금지.
 
