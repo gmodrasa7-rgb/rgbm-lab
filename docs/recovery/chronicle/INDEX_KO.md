@@ -3,6 +3,14 @@
 
 > 이 저장소는 비공개 `gmodrasa7-rgb/rgbm-lab`임을 GitHub API metadata에서 확인. 이 폴더의 내용을 공개 저장소에 복제·요약 공개하지 않는다. 저장소 협업자·GitHub 서비스 접근까지 차단하는 암호화 공간은 아님.
 
+## v0.2.1 증분 — 경쟁 병합 보존형 출처 검사
+
+- [이전 원장 고정 해시·사후 교정 감사](PROVENANCE_AUDIT_v0_2_1_KO.md) — 원문 진위와 저장 무결성의 상한 구분.
+- [신규 문장 직접 발췌 S005](TRANSCRIPT_DELTA_2026-10-21_KO.md) — 글자 같은 S002와 동일 메시지인지 미인증.
+- [추가 사건·교정 데이터](EVENTS_v0_2_1.json) — 기존 v0.1/v0.2 원장 수정 없음.
+- [잠금 사료 감사기](pi_chronicle_verify_v0_2_1.py) · [반증시험](test_pi_chronicle_verify_v0_2_1.py).
+- **경쟁 작업 충돌 예방:** v0.2.0 EVENTS 원전은 이미 private main에 있었고, 겹치는 작업 PR #138은 비병합 종료. 기존 S004/A001 보존.
+
 ## PI-CHRONICLE v0.2.0 재귀개선 진입점
 
 - [RCL 재귀개선 규약](RECURSIVE_PROTOCOL_v0_2_KO.md) — 출처·증거·반증·정정·증분 버전 관리.
