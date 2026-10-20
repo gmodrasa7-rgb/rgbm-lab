@@ -1,5 +1,5 @@
 # Project Intersection — 비공개 대화실록·사료 출처 색인
-**실록 v0.1.0(병합·보존) / v0.2.0(검증 후보) · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
+**실록 v0.1.0(병합·보존) / v0.2.1(정적검증 활성) · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
 
 > 이 저장소는 비공개 `gmodrasa7-rgb/rgbm-lab`임을 GitHub API metadata에서 확인. 이 폴더의 내용을 공개 저장소에 복제·요약 공개하지 않는다. 저장소 협업자·GitHub 서비스 접근까지 차단하는 암호화 공간은 아님.
 
@@ -11,7 +11,7 @@
 - [결함주입 회귀시험](test_pi_chronicle_validate_v0_2.py) — 오류 조건 8종 + 정상 1종 검증.
 - [.github CI](../../../.github/workflows/pi-chronicle-integrity.yml) — 비공개 저장소 전용. 실행 사실은 별도 확인.
 
-**현재 v0.2.0 상태:** CI/병합 후 재열람까지 CANDIDATE. 전체 대화 자동회수, 독립 복구 미구현.
+**현재 상태:** v0.2.1 ACTIVE_STRUCTURAL_ONLY. 비공개 PR #137 병합·GitHub CI·main 재열람 확인. 첫 재귀 정정 RCL-001 기록. 전체 대화 자동회수·독립 복구는 미구현.
 
 ## 사용 순서
 1. [보존·증거 경계 규약](PROVENANCE_POLICY_v0_1_KO.md) — 원문·맥락요약·GitHub 원전 분리.

@@ -39,6 +39,17 @@ def validate(root, private_confirmed=False):
         problems.append("E06_ORIGINAL_BLOB_MISMATCH")
     if new.get("automatic_ingestion") is not False or new.get("full_chat_export_available") is not False or new.get("independent_restore_test") != "NOT_PERFORMED":
         problems.append("E07_UNPROVEN_CAPABILITY")
+    release = new.get("release_status")
+    if release == "ACTIVE_STRUCTURAL_ONLY":
+        receipt = new.get("promotion_receipt")
+        if (not isinstance(receipt, dict) or
+            not re.fullmatch(r"[0-9a-f]{40}", str(receipt.get("merge_commit_sha", ""))) or
+            not str(receipt.get("source_pr", "")).startswith("https://github.com/") or
+            receipt.get("checks") != "PASS_RECORDED" or
+            receipt.get("main_readback") != "VERIFIED"):
+            problems.append("E18_RELEASE_RECEIPT_MISSING")
+    elif release != "CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK":
+        problems.append("E18_RELEASE_RECEIPT_MISSING")
     seen = set()
     for event in old.get("events", []) + new.get("new_events", []):
         event_id = event.get("id")

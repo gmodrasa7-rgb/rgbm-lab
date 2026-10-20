@@ -1,7 +1,7 @@
 {
   "schema": "PI-CHRONICLE/0.2.0",
   "as_of": "2026-10-21",
-  "release_status": "CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK",
+  "release_status": "ACTIVE_STRUCTURAL_ONLY",
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "visibility_confirmed": "private",
   "privacy_boundary": "PRIVATE_ONLY",
@@ -52,5 +52,26 @@
   "full_chat_export_available": false,
   "independent_restore_test": "NOT_PERFORMED",
   "public_export": false,
-  "audit_scope": "STRUCTURAL_ONLY_NOT_EXHAUSTIVE_OR_INDEPENDENT_VALIDATION"
+  "audit_scope": "STRUCTURAL_ONLY_NOT_EXHAUSTIVE_OR_INDEPENDENT_VALIDATION",
+  "release_version": "0.2.1",
+  "promotion_receipt": {
+    "source_pr": "https://github.com/gmodrasa7-rgb/rgbm-lab/pull/137",
+    "merge_commit_sha": "7b39f677a34ce0ac318acce20cbe4bfaf5daddac",
+    "private_integrity_run_id": 39491075697,
+    "private_registry_run_id": 39491075551,
+    "checks": "PASS_RECORDED",
+    "main_readback": "VERIFIED",
+    "verification_date": "2026-10-21",
+    "limitations": "STRUCTURAL_ONLY_NOT_WHOLE_CHAT_RESTORE"
+  },
+  "recursive_improvement_cycles": [
+    {
+      "id": "RCL-001",
+      "observed_defect": "v0.2.0 remained labeled CANDIDATE after CI/main merge/read-back",
+      "cause": "release metadata was not promoted by the commit/verification step",
+      "correction": "release status separated from schema version; append auditable receipt and fail-closed validation",
+      "version": "0.2.1",
+      "legacy_events_modified": false
+    }
+  ]
 }

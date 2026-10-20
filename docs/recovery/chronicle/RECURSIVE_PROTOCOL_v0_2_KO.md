@@ -3,7 +3,7 @@
 정식명칭: Project Intersection Conversation & Research Chronicle (PI-CHRONICLE)
 한국어: 프로젝트 인터섹션 대화·연구 실록
 범위: gmodrasa7-rgb/rgbm-lab (PRIVATE) / docs/recovery/chronicle/
-상태: CANDIDATE, 실제 검증·병합·재열람 후 승격
+운영상태: v0.2.1 ACTIVE_STRUCTURAL_ONLY (PR #137 병합·CI·main read-back 확인; 데이터 스키마는 v0.2.0 유지). 독립 복원 및 전체 대화 회수는 미완료.
 기준: v0.1.0 원본 불변, 사료층과 연구 정본 분리
 
 ## S004
@@ -65,3 +65,10 @@ Git SHA / PR / 실록 버전은 서로 다른 객체로 관리.
 공개 저장소에 실록 본문 자동 복제·파생 요약 게시 금지.
 GitHub private라도 서비스 제공자 및 권한자 접근 가능.
 사용자 제공 export 원문은 별도 저장·권한·중복·가림 정책 뒤에만 취급.
+
+## RCL-001 — 규약의 첫 자기교정 (2026-10-21)
+
+- 관측: v0.2.0 검사·병합·재열람 완료 후에도 원장 상태가 CANDIDATE로 유지.
+- 원인: 배포영수증과 스키마 버전/상태를 분리하지 않은 운영 갭.
+- v0.2.1 수정: 배포영수증(병합 SHA·CI 실행 ID·main 재열람) 추가 및 누락 시 차단하는 회귀검사 도입.
+- 한계: 영수증은 GitHub 작업 완료의 근거일 뿐 전체 대화 수집·독립검증·장기 복구 성공의 근거가 아님.

@@ -26,7 +26,7 @@ class ChronicleTests(unittest.TestCase):
         self.old.write_text(json.dumps(prior),encoding="utf-8")
         self.doc.write_text("## S004\n> 원문 보존\n",encoding="utf-8")
         self.obj = {
-            "schema":"PI-CHRONICLE/0.2.0","repository":"owner/repo",
+            "schema":"PI-CHRONICLE/0.2.0","repository":"owner/repo","release_status":"CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK",
             "privacy_boundary":"PRIVATE_ONLY","visibility_confirmed":"private","public_export":False,
             "automatic_ingestion":False,"full_chat_export_available":False,
             "independent_restore_test":"NOT_PERFORMED",
@@ -76,6 +76,11 @@ class ChronicleTests(unittest.TestCase):
         self.obj["amendments"][0]["previous"]="MODIFIED"
         self.save()
         self.assertIn("E15_PRIOR_STATE_NOT_PRESERVED",self.errors())
+
+    def test_release_receipt_required(self):
+        self.obj["release_status"]="ACTIVE_STRUCTURAL_ONLY"
+        self.save()
+        self.assertIn("E18_RELEASE_RECEIPT_MISSING",self.errors())
 
     def test_missing_source(self):
         self.doc.unlink()
