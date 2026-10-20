@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1555,
+    "total_registered_paths": 1560,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -55,9 +55,9 @@
     "PUBLIC_OUTPUT": "공개/재현 배포용 산출물. 정본 이론과 별개."
   },
   "counts": {
-    "EXECUTION_REPRODUCTION": 126,
+    "EXECUTION_REPRODUCTION": 128,
     "NAVIGATION_CORE": 48,
-    "PROVENANCE_ARCHIVE": 274,
+    "PROVENANCE_ARCHIVE": 277,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 174,
@@ -239,8 +239,8 @@
     },
     {
       "path": ".github/workflows/research-registry-check.yml",
-      "sha": null,
-      "size": null,
+      "sha": "a2457845e664e912e7d8c71b5ec30f8e0ef4adcb",
+      "size": 8659,
       "snapshot_relation": "post_source_commit_provisional",
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "UNREVIEWED",
@@ -2629,8 +2629,8 @@
     },
     {
       "path": "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "sha": "de33f2bf0af782911bbc81bf133a39e42a2e3443",
-      "size": 100754,
+      "sha": "f1ecb64d809a39fb02a589776b2eeb9297a149ab",
+      "size": 100978,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -2659,8 +2659,8 @@
     },
     {
       "path": "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "sha": "7b7e3e4b75b204fbc134e2503a78585261ad7643",
-      "size": 104613,
+      "sha": "a8ce0def47b18ae1458e0edcdf758f1cf245874f",
+      "size": 104837,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "INDEX",
@@ -3439,8 +3439,8 @@
     },
     {
       "path": "docs/recovery/INDEX_KO.md",
-      "sha": "24a0884b698d7284332fed9f5856c12e60494b9a",
-      "size": 2089,
+      "sha": "354ace8f797c2361d7f22e2de1f15b8ef8f0ef6f",
+      "size": 2320,
       "snapshot_relation": "source_commit_current",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
@@ -3598,13 +3598,33 @@
       "language_role": "neutral"
     },
     {
+      "path": "docs/recovery/chronicle/EVENTS_v0_2.json",
+      "sha": "9c43b577ddefbb665c275fdc83c9fe0b0c931435",
+      "size": 7261,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_chronicle_v020",
+      "language_role": "neutral"
+    },
+    {
       "path": "docs/recovery/chronicle/INDEX_KO.md",
-      "sha": "42f26a52e5ab45f30803863243758be2cc6a4a39",
-      "size": 2526,
+      "sha": "67b00569233590814850b02c2d74c87cb76a7d13",
+      "size": 3277,
       "snapshot_relation": "post_snapshot_incremental_not_base",
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
       "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_KO.md",
+      "sha": "dc1c16f2c40e5825ca60fc826c62aafcc5bcbaf8",
+      "size": 4376,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_chronicle_v020",
       "language_role": "ko"
     },
     {
@@ -3635,6 +3655,16 @@
       "primary_class": "PROVENANCE_ARCHIVE",
       "secondary_role": "RECOVERY_OR_HISTORY",
       "classification_basis": "explicit_private_source_archive",
+      "language_role": "ko"
+    },
+    {
+      "path": "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md",
+      "sha": "4980034da38c92121b8dbb32e6548c6525fddf28",
+      "size": 1612,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "PROVENANCE_ARCHIVE",
+      "secondary_role": "RECOVERY_OR_HISTORY",
+      "classification_basis": "explicit_private_chronicle_v020",
       "language_role": "ko"
     },
     {
@@ -12829,8 +12859,8 @@
     },
     {
       "path": "tests/INDEX_KO.md",
-      "sha": "08146047dd0b3851861cb1fdbaf88b87ed1bd222",
-      "size": 2211,
+      "sha": "dae199f33480b121b088906fceaa12117c627008",
+      "size": 2379,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
@@ -12855,6 +12885,16 @@
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "REGRESSION_TEST",
       "classification_basis": "structural_rule",
+      "language_role": "neutral"
+    },
+    {
+      "path": "tests/test_chronicle_audit.py",
+      "sha": "ce0dcea398e508b4b7b0a1949cd55a49487f3e6f",
+      "size": 3634,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "REGRESSION_TEST",
+      "classification_basis": "explicit_private_chronicle_v020",
       "language_role": "neutral"
     },
     {
@@ -15649,8 +15689,8 @@
     },
     {
       "path": "tools/INDEX_KO.md",
-      "sha": "4d141a38b5545106401e94864826656c3bcd0084",
-      "size": 1326,
+      "sha": "0b5d02bdd1285c6f1021ff52e2e6b8e7916e3a67",
+      "size": 1967,
       "snapshot_relation": "source_commit_current",
       "primary_class": "NAVIGATION_CORE",
       "secondary_role": "NAVIGATION_INDEX",
@@ -15685,6 +15725,16 @@
       "primary_class": "EXECUTION_REPRODUCTION",
       "secondary_role": "CODE_OR_TOOL",
       "classification_basis": "structural_rule",
+      "language_role": "neutral"
+    },
+    {
+      "path": "tools/chronicle_audit.py",
+      "sha": "2e3e53c30299cb4155c7931f180718fb3b5857c7",
+      "size": 8633,
+      "snapshot_relation": "post_snapshot_incremental_not_base",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "explicit_private_chronicle_v020",
       "language_role": "neutral"
     },
     {
@@ -15759,37 +15809,31 @@
   },
   "latest_incremental_sync": {
     "date": "2026-10-21",
-    "scope": "PRIVATE_CHRONICLE_ADD_ONLY",
+    "scope": "PRIVATE_CHRONICLE_V020_ADD_ONLY",
     "added_paths": [
-      "docs/recovery/chronicle/EVENTS_v0_1.json",
-      "docs/recovery/chronicle/INDEX_KO.md",
-      "docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md",
-      "docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md",
-      "docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md"
+      "docs/recovery/chronicle/EVENTS_v0_2.json",
+      "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_KO.md",
+      "docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md",
+      "tests/test_chronicle_audit.py",
+      "tools/chronicle_audit.py"
     ],
     "changed_index_paths": [
+      ".github/workflows/research-registry-check.yml",
+      "docs/recovery/chronicle/INDEX_KO.md",
       "docs/recovery/INDEX_KO.md",
       "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
       "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
-      "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
+      "tools/INDEX_KO.md",
+      "tests/INDEX_KO.md"
     ],
-    "registered_paths": 1555,
-    "semantic_scope": "Historical source path classification plus chronicle. Existing source-commit/tree IDs remain historical. CI path equality & semantic verification required.",
+    "registered_paths": 1560,
+    "semantic_scope": "Incremental archive integrity audit. Historical source commit and tree remain historical, not falsely marked current.",
     "missing": "PR_CI_GATE_PENDING",
     "stale": "PR_CI_GATE_PENDING",
     "full_chat_export": "NOT_RETRIEVED",
-    "privacy_boundary": "PRIVATE_ONLY",
-    "previous_metadata_repair": {
-      "date": "2026-10-21",
-      "reason": "GitHub PR #136 registry drift gate found four previously unregistered files already present in repository",
-      "added_paths": [
-        "docs/history/FOUNDER_THEMES_VALUES_EVIDENCE_AUDIT_2026-10-15_KO.md",
-        "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md",
-        "docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md",
-        "research/entity-measurement/UNSAVED_FINDINGS_R22_R35_2026-10-19_KO.md"
-      ],
-      "source_status": "GITHUB_FILE_READBACK_CONFIRMED",
-      "research_content_modified": false
-    }
+    "external_chat_origin_attestation": "NOT_AVAILABLE",
+    "independent_backup_restore": "NOT_TESTED",
+    "privacy_boundary": "GITHUB_PRIVATE_ONLY",
+    "previous_integrity_receipt": "PR136_MAIN_MERGED_PRIVATE_2026-10-21"
   }
 }
