@@ -12649,8 +12649,8 @@
     },
     {
       "path": "state/REPOSITORY_OPERATING_MANIFEST_v1.json",
-      "sha": "a06be031fd64791a5d6afdcc16288cdb5abe339d",
-      "size": 18090,
+      "sha": "2c9291854e0cadd5347f6f7ec49cf3098a652eef",
+      "size": 18604,
       "snapshot_relation": "source_commit_current",
       "primary_class": "STATE_REGISTRY",
       "secondary_role": "REPOSITORY_OPERATING_MANIFEST",
@@ -15770,7 +15770,8 @@
     "changed_index_paths": [
       "docs/recovery/INDEX_KO.md",
       "docs/index/FULL_PATH_INDEX_v0_1_KO.md",
-      "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md"
+      "docs/index/REPOSITORY_ROLE_INDEX_v0_3_KO.md",
+      "state/REPOSITORY_OPERATING_MANIFEST_v1.json"
     ],
     "registered_paths": 1555,
     "semantic_scope": "Historical source path classification plus chronicle. Existing source-commit/tree IDs remain historical. CI path equality & semantic verification required.",
