@@ -16,7 +16,9 @@
 
 ## 별도 비공개 대화실록 (2026-10-21 신규)
 
-- [실록·사료 색인](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
+- [실록·사료 색인 v0.2.0](chronicle/INDEX_KO.md) — 변경·교정·원문 진위 경계·복구시험 진입점
+- [후속 사료의 독립 검증 규약](chronicle/PROVENANCE_AUDIT_v0_2_KO.md)
+- [실록·사료 색인(기존 v0.1.0 경로 보존)](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
 - [보존·교정 규약](chronicle/PROVENANCE_POLICY_v0_1_KO.md)
 - [현재 대화 직접발화 발췌](chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md) — 전체 원문 아님
 - [과거 대화 연표 복원](chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md)
