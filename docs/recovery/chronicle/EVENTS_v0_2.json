@@ -1,0 +1,56 @@
+{
+  "schema": "PI-CHRONICLE/0.2.0",
+  "as_of": "2026-10-21",
+  "release_status": "CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "visibility_confirmed": "private",
+  "privacy_boundary": "PRIVATE_ONLY",
+  "source_snapshot": {
+    "path": "docs/recovery/chronicle/EVENTS_v0_1.json",
+    "git_blob_sha1": "d9fb6248342a8b6e425f8bd5cb318c2446d13b75",
+    "retention": "IMMUTABLE",
+    "preserve_original_events": true
+  },
+  "new_events": [
+    {
+      "id": "S004",
+      "date": "2026-10-21",
+      "actor": "USER",
+      "proof_class": "V1_CURRENT_VERBATIM",
+      "source_pointer": "docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md#s004",
+      "verbatim": "비공개 자료실 실록 명칭 과 버전 매겨 시스템 재귀개산",
+      "summary_ko": "비공개 대화실록 명칭·버전·재귀개선 체계 요청",
+      "privacy": "private_summary",
+      "research_axes": [
+        "provenance",
+        "continuity",
+        "recursive-improvement"
+      ],
+      "observed_outcome": "IMPLEMENTATION_CANDIDATE",
+      "time_precision": "DAY_ONLY"
+    }
+  ],
+  "amendments": [
+    {
+      "change_id": "A001",
+      "target_id": "S003",
+      "field": "observed_outcome",
+      "previous": "PRIVATE_CHRONICLE_CANDIDATE_BEFORE_PR_MERGE",
+      "current": "PRIVATE_CHRONICLE_MAIN_COMMIT_READBACK_CONFIRMED",
+      "proof_class": "V2_REPO_VERIFIED",
+      "source_pointer": "https://github.com/gmodrasa7-rgb/rgbm-lab/commit/d4bb755f88d75e22e3432037773c36c00e620084",
+      "reason_ko": "기존 후보 상태를 실제 비공개 main 커밋 확인 결과로 사후 정정. 원본 불변."
+    }
+  ],
+  "unretrieved": [
+    "ALL_CHATGPT_CONVERSATIONS_RAW_TRANSCRIPTS",
+    "FULL_ASSISTANT_RESPONSES_IN_EARLIER_SESSIONS",
+    "COMPLETE_MESSAGE_TIMESTAMPS",
+    "EDITED_OR_DELETED_USER_CHAT_CONTENT"
+  ],
+  "automatic_ingestion": false,
+  "full_chat_export_available": false,
+  "independent_restore_test": "NOT_PERFORMED",
+  "public_export": false,
+  "audit_scope": "STRUCTURAL_ONLY_NOT_EXHAUSTIVE_OR_INDEPENDENT_VALIDATION"
+}

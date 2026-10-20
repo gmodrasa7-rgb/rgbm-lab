@@ -1,7 +1,17 @@
 # Project Intersection — 비공개 대화실록·사료 출처 색인
-**실록 v0.1.0 · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
+**실록 v0.1.0(병합·보존) / v0.2.0(검증 후보) · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
 
 > 이 저장소는 비공개 `gmodrasa7-rgb/rgbm-lab`임을 GitHub API metadata에서 확인. 이 폴더의 내용을 공개 저장소에 복제·요약 공개하지 않는다. 저장소 협업자·GitHub 서비스 접근까지 차단하는 암호화 공간은 아님.
+
+## PI-CHRONICLE v0.2.0 재귀개선 진입점
+
+- [RCL 재귀개선 규약](RECURSIVE_PROTOCOL_v0_2_KO.md) — 출처·증거·반증·정정·증분 버전 관리.
+- [증분 사건·정정 원장](EVENTS_v0_2.json) — v0.1.0 원장 변경 없이 S004와 A001 추가.
+- [정적 감사 도구](pi_chronicle_validate_v0_2.py) — PRIVATE 여부·이전 Git blob·사료 원전·중복 식별 검사.
+- [결함주입 회귀시험](test_pi_chronicle_validate_v0_2.py) — 오류 조건 8종 + 정상 1종 검증.
+- [.github CI](../../../.github/workflows/pi-chronicle-integrity.yml) — 비공개 저장소 전용. 실행 사실은 별도 확인.
+
+**현재 v0.2.0 상태:** CI/병합 후 재열람까지 CANDIDATE. 전체 대화 자동회수, 독립 복구 미구현.
 
 ## 사용 순서
 1. [보존·증거 경계 규약](PROVENANCE_POLICY_v0_1_KO.md) — 원문·맥락요약·GitHub 원전 분리.
@@ -19,4 +29,4 @@
 
 **완전성:** 현재 대화의 확인된 사용자 원문 3건, 이전 대화와 연구 기록에서 회수된 사건의 **증류본**. ChatGPT 전체 과거 대화의 원본 로그·모든 메시지·모든 시각·AI 전체 답변은 미확보.
 
-**현재 버전:** v0.1.0, 후속 변경은 증분 추가·정정 기록 원칙. GitHub `main`에서의 병합·read-back 완료 전에는 CANDIDATE.
+**버전 원칙:** v0.1.0은 변경 없이 보존; v0.2.0은 별도 증분·재귀 검사 계층. v0.2.0의 상태는 main 병합·read-back 후 확정.

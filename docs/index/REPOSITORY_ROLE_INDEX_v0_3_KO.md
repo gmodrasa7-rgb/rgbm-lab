@@ -16,10 +16,10 @@
 - RESEARCH_DESIGN: 96
 - EVIDENCE_TESTS: 374
 - GOVERNANCE_PROCESS: 144
-- EXECUTION_REPRODUCTION: 126
+- EXECUTION_REPRODUCTION: 127
 - STATE_REGISTRY: 75
 - REVIEW_AUDIT: 174
-- PROVENANCE_ARCHIVE: 274
+- PROVENANCE_ARCHIVE: 278
 - METHODS_SUPPORT: 124
 - PUBLIC_OUTPUT: 13
 
@@ -999,7 +999,7 @@
 - `governance/audits/IVS0R_CONVERSATION_FAILURE_TRIAGE_20261011_KO.md`
 - `governance/receipts/ISHPP_F_R015_BLIND_REPAIR_2026-10-11.json`
 
-## EXECUTION_REPRODUCTION — 126
+## EXECUTION_REPRODUCTION — 127
 
 ### CODE_OR_TOOL — 38
 
@@ -1099,12 +1099,13 @@
 - `tests/test_vis_acs_registry.py`
 - `tests/test_vis_acs_score.py`
 
-### REPOSITORY_AUTOMATION — 5
+### REPOSITORY_AUTOMATION — 6
 
 - `.github/pull_request_template.md`
 - `.github/pull_request_template_EN.md`
 - `.github/pull_request_template_KO.md`
 - `.github/workflows/domain-boundary-ci.yml`
+- `.github/workflows/pi-chronicle-integrity.yml`
 - `.github/workflows/research-ci.yml`
 
 ### REPOSITORY_OPERATION — 2
@@ -1449,7 +1450,7 @@
 
 - `reports/2026-10-10/AI_FINAL_CONVERGENCE_RISK_TOP10_KO.md`
 
-## PROVENANCE_ARCHIVE — 274
+## PROVENANCE_ARCHIVE — 278
 
 ### ARCHIVE_INDEX — 1
 
@@ -1618,7 +1619,7 @@
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
 - `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
 
-### RECOVERY_OR_HISTORY — 38
+### RECOVERY_OR_HISTORY — 42
 
 - `docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md`
 - `docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md`
@@ -1654,10 +1655,14 @@
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
 - `docs/recovery/chronicle/EVENTS_v0_1.json`
+- `docs/recovery/chronicle/EVENTS_v0_2.json`
 - `docs/recovery/chronicle/INDEX_KO.md`
 - `docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md`
+- `docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md`
 - `docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md`
 - `docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md`
+- `docs/recovery/chronicle/pi_chronicle_validate_v0_2.py`
+- `docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py`
 ### RELOCATED_METHOD_COMPATIBILITY_POINTER — 5
 
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md`
