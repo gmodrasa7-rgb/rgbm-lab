@@ -41,10 +41,10 @@
       "change_id": "A002",
       "target_registry": "EVENTS_v0_2.json",
       "target_field": "release_status",
-      "previous": "CANDIDATE_UNTIL_PRIVATE_MAIN_READBACK",
-      "current": "PUBLISHED_TO_PRIVATE_MAIN_WITH_READBACK_CONFIRMED_AT_THIS_REVIEW",
-      "reason_ko": "기존 v0.2 기록을 현재 완료상태로 무음 수정하지 않고 이후 검증된 상태 전이를 독립 기록.",
-      "source_pointer": "https://github.com/gmodrasa7-rgb/rgbm-lab/commit/7b39f677a34ce0ac318acce20cbe4bfaf5daddac",
+      "previous": "ACTIVE_STRUCTURAL_ONLY",
+      "current": "SOURCE_VERIFIED_ACTIVE_STRUCTURAL_ONLY_AT_CURRENT_REVIEW",
+      "reason_ko": "이전 v0.2 파일 SHA 093f...에서 현재 출처원장 SHA ac847...로 상태 표현이 갱신됨. 과거 수집본과 현재 본문을 구분하고 이를 출처 검증 사건으로 기록.",
+      "source_pointer": "https://github.com/gmodrasa7-rgb/rgbm-lab/commit/2539ccd5769fe973554203e1b11f4df96d30cc95",
       "evidence_scope": "GITHUB_MAIN_FILE_READBACK_NOT_CHAT_PLATFORM_PROOF"
     }
   ],
