@@ -8,8 +8,8 @@
 
 ## 네 가지 서로 다른 입증
 1. **원발화 인증**: 공식 플랫폼 메시지 ID/서명된 원문 내보내기가 있어야 가능. 현재 `NOT_ATTESTED`.
-2. **Git 사료 변조 검사**: 기존 v0.1 `d9fb6248342a8b6e425f8bd5cb318c2446d13b75`, v0.2 `093f40a3a78cec1edb33c47859aa3448f68cde06` 고정 SHA와 현재 바이트의 Git blob SHA 비교.
-3. **교정의 기록성**: 과거 `CANDIDATE` 표기를 소급 편집하지 않고 A002로 신설. 다른 사람·다른 모델이 봐도 old/current 둘 다 확인 가능.
+2. **Git 사료 변조 검사**: 기존 v0.1 `d9fb6248342a8b6e425f8bd5cb318c2446d13b75`, v0.2 **현행** `ac8475bb498555853ffbbc7810e2b42bc6e419ab` (이전 확인 지문 `093f40a3a78cec1edb33c47859aa3448f68cde06`은 역사적 사본) 고정 SHA와 현재 바이트의 Git blob SHA 비교.
+3. **교정의 기록성**: v0.2 원장 파일의 release_status가 후속 작업에서 ACTIVE_STRUCTURAL_ONLY로 갱신됨을 확인. 기존 후보판과 현재판은 동일한 경로라도 서로 다른 Git blob이며 A002는 현행 상태 확인을 별도 기록. 다른 사람·다른 모델이 봐도 old/current 둘 다 확인 가능.
 4. **사용 가능한 복구**: 독립 저장소·로컬 백업의 복원시험은 여전히 `NOT_TESTED`. 단일 GitHub private 보관만으로 복구 보장 금지.
 
 ## 감사기 동작과 한계
