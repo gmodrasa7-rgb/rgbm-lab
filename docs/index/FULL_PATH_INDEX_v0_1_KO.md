@@ -13,10 +13,10 @@
 ## 상위 영역별 파일 수
 
 - experiments: 267
-- research: 240
+- research: 241
 - theory: 231
 - governance: 175
-- docs: 165
+- docs: 174
 - audits: 112
 - state: 75
 - tests: 49
@@ -309,7 +309,7 @@
 - `experiments/vis_acs/score.py`
 - `experiments/vis_acs/unblind_results.py`
 
-## research — 240
+## research — 241
 
 - `research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md`
 - `research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md`
@@ -456,6 +456,7 @@
 - `research/checkpoints/INDEX_KO.md`
 - `research/current_human_ai_power_reversal/CASE_001_GITHUB_MAIN_MUTATION_POWER_MATRIX_KO.md`
 - `research/current_human_ai_power_reversal/CURRENT_HUMAN_AI_POWER_REVERSAL_GATE_v0_1_KO.md`
+- `research/entity-measurement/UNSAVED_FINDINGS_R22_R35_2026-10-19_KO.md`
 - `research/external_validation/E009_PUBLIC_PEER_POINTER_2026-10-07_KO.md`
 - `research/generator_loss_prior_art/GENERATOR_LOSS_PRIOR_ART_NARROW_v0_1_KO.md`
 - `research/hidden_causal_leverage/HIDDEN_CAUSAL_LEVERAGE_RESEARCH_v0_1_KO.md`
@@ -551,7 +552,6 @@
 - `research/total_icm_capacity/archive/RESOURCE_POSITIVE_TRANSITION_AND_REINVESTMENT_v0_1_KO.md`
 - `research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_EN.md`
 - `research/total_icm_capacity/archive/TOTAL_ICM_CAPACITY_v0_1_KO.md`
-
 ## theory — 231
 
 - `theory/ABUNDANT_SOVEREIGNTY_FLOOR_v0_1.md`
@@ -964,7 +964,7 @@
 - `governance/rrg_reviews/theory__SELF_INTERESTED_COEXISTENCE_THESIS_v0_2_KO_md__50d2a273__2026-09-20.json`
 - `governance/rrg_reviews/theory__SOVEREIGNTY_FIRST_DEEP_TIME_OPTIONALITY_v0_1_md__finance_boundary_cleanup_2026-09-18.json`
 
-## docs — 166
+## docs — 174
 
 - `docs/BIAS_CONTROL_T2_AGENCY_ABLATION_2026-09-19.md`
 - `docs/CANONICAL_RESEARCH_MEMORY_2026-09-13.md`
@@ -1029,6 +1029,7 @@
 - `docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md`
 - `docs/history/CORE_AFTER_ONTOLOGY_ABLATION_2026-09-18.md`
 - `docs/history/DAILY_RESEARCH_AUDIT_2026-09-16.md`
+- `docs/history/FOUNDER_THEMES_VALUES_EVIDENCE_AUDIT_2026-10-15_KO.md`
 - `docs/history/HISTORICAL_RGBM_HYPOTHESIS_RESERVOIR_2026-09-18.md`
 - `docs/history/INDEX_EN.md`
 - `docs/history/INDEX_KO.md`
@@ -1104,6 +1105,8 @@
 - `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18.md`
 - `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_EN.md`
 - `docs/methods/REAL_WORLD_IMPACT_TRACKING_PROTOCOL_2026-09-18_KO.md`
+- `docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_EN.md`
+- `docs/methods/ROLE_REVERSAL_STAKES_AND_VOLUNTARY_SACRIFICE_IDENTIFICATION_v0_1_KO.md`
 - `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_EN.md`
 - `docs/methods/SURVIVAL_INFRASTRUCTURE_COEVOLUTION_PROTOCOL_v0_2_KO.md`
 - `docs/methods/UNKNOWN_TO_BRANCH_EXPLORATORY_SIMULATION_PROTOCOL_v0_1_EN.md`
@@ -1132,7 +1135,11 @@
 - `docs/recovery/RECOVERED_UNVERIFIED_LEADS_2026-09-18_KO.md`
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
-
+- `docs/recovery/chronicle/EVENTS_v0_1.json`
+- `docs/recovery/chronicle/INDEX_KO.md`
+- `docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md`
+- `docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md`
+- `docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md`
 ## audits — 112
 
 - `audits/BILINGUAL_CANONICAL_INTEGRITY_AUDIT_2026-09-20_EN.md`

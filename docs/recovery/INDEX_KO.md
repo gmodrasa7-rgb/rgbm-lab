@@ -14,6 +14,16 @@
 - machine coverage: `../../state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
 - active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md`
 
+## 별도 비공개 대화실록 (2026-10-21 신규)
+
+- [실록·사료 색인](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
+- [보존·교정 규약](chronicle/PROVENANCE_POLICY_v0_1_KO.md)
+- [현재 대화 직접발화 발췌](chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md) — 전체 원문 아님
+- [과거 대화 연표 복원](chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md)
+- [사건 기계원장](chronicle/EVENTS_v0_1.json) — 요약과 원문 전수 혼동 금지
+
+비공개 저장소의 사료 출처층. 현재 연구 이론 정본/내부 실험/실제 ChatGPT export/전체 대화 로그를 대체하지 않음. 무단 공개 금지.
+
 ## 완전성 경계
 
 이 INDEX는 **현재 정본·중요 흐름을 위한 큐레이션 색인**이며 디렉터리의 모든 파일을 나열하는 전수 목록이 아니다.
