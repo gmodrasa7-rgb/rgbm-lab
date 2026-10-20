@@ -1,7 +1,14 @@
 # Project Intersection — 비공개 대화실록·사료 출처 색인
-**실록 v0.1.0 · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
+**실록 v0.2.0 · 기준일 2026-10-21 · PRIVATE SOURCE ARCHIVE / NOT THE RESEARCH CANON**
 
 > 이 저장소는 비공개 `gmodrasa7-rgb/rgbm-lab`임을 GitHub API metadata에서 확인. 이 폴더의 내용을 공개 저장소에 복제·요약 공개하지 않는다. 저장소 협업자·GitHub 서비스 접근까지 차단하는 암호화 공간은 아님.
+
+## v0.2.0 현재 증분·검증 진입점
+- [사료 무결성·원전 인증 차이 감사](PROVENANCE_AUDIT_v0_2_KO.md) — Git hash ≠ ChatGPT 원문 진위.
+- [증분 사용자 발화 S004](TRANSCRIPT_DELTA_2026-10-21_KO.md) — 동일 문자/별도 발화/원문 ID 미확보.
+- [누적 이벤트 v0.2](EVENTS_v0_2.json) — 기존 7건 변경 없이 S004 추가·S003 상태교정 C001 증분.
+- [사료 감사 코드](../../../tools/chronicle_audit.py) · [반례 검사](../../../tests/test_chronicle_audit.py) — 실제 ChatGPT export나 독립 백업 복원 미검증.
+- **v0.1.0의 EVENTS와 원문 발췌는 당시의 고정 기록으로 보존.** v0.2.0 정정은 이전 행을 소급 변경하지 않고 별도 사료로 기록.
 
 ## 사용 순서
 1. [보존·증거 경계 규약](PROVENANCE_POLICY_v0_1_KO.md) — 원문·맥락요약·GitHub 원전 분리.
@@ -19,4 +26,4 @@
 
 **완전성:** 현재 대화의 확인된 사용자 원문 3건, 이전 대화와 연구 기록에서 회수된 사건의 **증류본**. ChatGPT 전체 과거 대화의 원본 로그·모든 메시지·모든 시각·AI 전체 답변은 미확보.
 
-**현재 버전:** v0.1.0, 후속 변경은 증분 추가·정정 기록 원칙. GitHub `main`에서의 병합·read-back 완료 전에는 CANDIDATE.
+**현재 설계 버전:** v0.2.0. 기존 v0.1.0은 스냅샷으로 보존. 실제 사용자 대화 전수 확보·독립 복원 성공을 뜻하지 않음.
