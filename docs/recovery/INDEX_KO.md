@@ -16,6 +16,7 @@
 
 ## 별도 비공개 대화실록 (PI-CHRONICLE v0.1.0 보존, v0.2.1 정적검증 활성)
 
+- [비공개 실록 누적/변조 감사 v0.2.1](chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md) — 구버전 2개 고정 SHA, 사후 교정, 사용자 직접 발화 추가, 독립 복구 미완료.
 - [실록·사료 색인](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
 - [보존·교정 규약](chronicle/PROVENANCE_POLICY_v0_1_KO.md)
 - [현재 대화 직접발화 발췌](chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md) — 전체 원문 아님
