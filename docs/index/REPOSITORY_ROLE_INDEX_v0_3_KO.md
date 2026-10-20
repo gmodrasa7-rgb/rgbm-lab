@@ -16,10 +16,10 @@
 - RESEARCH_DESIGN: 96
 - EVIDENCE_TESTS: 374
 - GOVERNANCE_PROCESS: 144
-- EXECUTION_REPRODUCTION: 126
+- EXECUTION_REPRODUCTION: 128
 - STATE_REGISTRY: 75
 - REVIEW_AUDIT: 174
-- PROVENANCE_ARCHIVE: 274
+- PROVENANCE_ARCHIVE: 277
 - METHODS_SUPPORT: 124
 - PUBLIC_OUTPUT: 13
 
@@ -999,9 +999,9 @@
 - `governance/audits/IVS0R_CONVERSATION_FAILURE_TRIAGE_20261011_KO.md`
 - `governance/receipts/ISHPP_F_R015_BLIND_REPAIR_2026-10-11.json`
 
-## EXECUTION_REPRODUCTION — 126
+## EXECUTION_REPRODUCTION — 128
 
-### CODE_OR_TOOL — 38
+### CODE_OR_TOOL — 39
 
 - `adapters/openai_compatible_node.py`
 - `engine/README.md`
@@ -1038,20 +1038,21 @@
 - `tools/build_public_e007_bundle.py`
 - `tools/check_bilingual_archive.py`
 - `tools/check_domain_boundary.py`
+- `tools/chronicle_audit.py`
 - `tools/create_rrg_review.py`
 - `tools/run_intersection.py`
 - `tools/validate_repository_structure.py`
-
 ### COMPATIBILITY_POINTER — 3
 
 - `engine/README_EVALUATION_LEDGER.md`
 - `runtime/SECURITY.md`
 - `runtime/SESSION_BOOTSTRAP_v0_1.md`
 
-### REGRESSION_TEST — 48
+### REGRESSION_TEST — 49
 
 - `tests/test_benchmark_registry.py`
 - `tests/test_canonical_context_integrity.py`
+- `tests/test_chronicle_audit.py`
 - `tests/test_completion_gate.py`
 - `tests/test_continuity_checkpoint.py`
 - `tests/test_cross_agent_impact_metrics.py`
@@ -1098,7 +1099,6 @@
 - `tests/test_vis_acs_blinding.py`
 - `tests/test_vis_acs_registry.py`
 - `tests/test_vis_acs_score.py`
-
 ### REPOSITORY_AUTOMATION — 5
 
 - `.github/pull_request_template.md`
@@ -1449,7 +1449,7 @@
 
 - `reports/2026-10-10/AI_FINAL_CONVERGENCE_RISK_TOP10_KO.md`
 
-## PROVENANCE_ARCHIVE — 274
+## PROVENANCE_ARCHIVE — 277
 
 ### ARCHIVE_INDEX — 1
 
@@ -1618,7 +1618,7 @@
 - `theory/RESOURCE_CONSTITUTION_v0_1_RECOVERED.md`
 - `theory/RESOURCE_CONSTITUTION_v0_3_RECOVERED_DELTA.md`
 
-### RECOVERY_OR_HISTORY — 38
+### RECOVERY_OR_HISTORY — 41
 
 - `docs/history/CHAT_2026-10-12_ICM_OCP_INSTITUTIONAL_DESIGN_LINEAGE_KO.md`
 - `docs/history/CONVERSATION_RESEARCH_DELTA_2026-09-18.md`
@@ -1654,10 +1654,13 @@
 - `docs/recovery/SEVEN_DAY_CROSS_CHAT_RECOVERY_2026-09-18.md`
 - `docs/recovery/TAMPER_EVIDENT_CONTINUITY_PROTOCOL_2026-09-15.md`
 - `docs/recovery/chronicle/EVENTS_v0_1.json`
+- `docs/recovery/chronicle/EVENTS_v0_2.json`
 - `docs/recovery/chronicle/INDEX_KO.md`
+- `docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_KO.md`
 - `docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md`
 - `docs/recovery/chronicle/RECONSTRUCTED_TIMELINE_2026-09-13_2026-10-21_KO.md`
 - `docs/recovery/chronicle/TRANSCRIPT_2026-10-21_PARTIAL_KO.md`
+- `docs/recovery/chronicle/TRANSCRIPT_DELTA_2026-10-21_KO.md`
 ### RELOCATED_METHOD_COMPATIBILITY_POINTER — 5
 
 - `theory/CROSS_REASONING_RESONANCE_LOOP_v1_RECOVERED.md`
