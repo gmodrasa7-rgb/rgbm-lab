@@ -8,7 +8,10 @@
     "english": "on_demand_reference_only",
     "legacy_field_scope": "2026-09-30 internal Korean working language; not the current external publication rule",
     "research_working_language": "ko",
-    "publication_original_order": ["en", "ko"],
+    "publication_original_order": [
+      "en",
+      "ko"
+    ],
     "publication_policy_status": "ACTIVE_ON_MAIN_2026-10-13",
     "publication_policy": "governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md",
     "original_contribution_language": "ko",
@@ -308,7 +311,8 @@
       "history": "docs/history/INDEX_KO.md",
       "literature": "docs/literature/INDEX_KO.md",
       "methods": "docs/methods/INDEX_KO.md",
-      "recovery": "docs/recovery/INDEX_KO.md"
+      "recovery": "docs/recovery/INDEX_KO.md",
+      "chronicle": "docs/recovery/chronicle/INDEX_KO.md"
     },
     "research": {
       "atomic": "research/atomic/INDEX_KO.md",
