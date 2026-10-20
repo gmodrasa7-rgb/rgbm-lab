@@ -14,7 +14,7 @@
 - machine coverage: `../../state/RAW_DISCOVERY_RESERVOIR_v0_1.json`
 - active recovery protocol: `../../governance/CONVERSATION_CONTEXT_RECOVERY_PROTOCOL_v0_4_2026-09-21_KO.md`
 
-## 별도 비공개 대화실록 (PI-CHRONICLE v0.1.0 보존, v0.2.0 개선 후보)
+## 별도 비공개 대화실록 (PI-CHRONICLE v0.1.0 보존, v0.2.1 정적검증 활성)
 
 - [실록·사료 색인](chronicle/INDEX_KO.md) — 대화 원문/복원 요약/출처강도 구별
 - [보존·교정 규약](chronicle/PROVENANCE_POLICY_v0_1_KO.md)
