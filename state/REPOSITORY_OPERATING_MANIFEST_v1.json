@@ -39,7 +39,8 @@
     "docs": "docs/INDEX_KO.md",
     "references": "references/INDEX_KO.md",
     "public": "public/INDEX_KO.md",
-    "adapters": "adapters/INDEX_KO.md"
+    "adapters": "adapters/INDEX_KO.md",
+    "chronicle": "docs/recovery/chronicle/INDEX_KO.md"
   },
   "special_registries": {
     "theory_versions": "state/THEORY_VERSION_REGISTRY_v0_1.json",
@@ -421,5 +422,17 @@
       "role reversal does not remove audit/restore capability",
       "no single actor simultaneously monopolizes storage, interpretation, deletion and recovery in practice"
     ]
+  },
+  "external_private_archives": {
+    "chronicle": {
+      "repository": "gmodrasa7-rgb/P-CHRONICLE",
+      "visibility": "PRIVATE_ONLY",
+      "source_root": "docs/recovery/chronicle/",
+      "source_commit": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+      "authority": "DEDICATED_ARCHIVE_CANON",
+      "migration_schema": "PI-CHRONICLE/MIGRATION/0.2.2",
+      "repository_link": "https://github.com/gmodrasa7-rgb/P-CHRONICLE",
+      "history_note": "old repo retains historical Git commits only"
+    }
   }
 }
