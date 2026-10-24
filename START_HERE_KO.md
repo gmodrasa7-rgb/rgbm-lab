@@ -1,6 +1,9 @@
 # START HERE — Project Intersection 저장소 사용법
 
 상태: **PRIMARY HUMAN / AI ENTRYPOINT**  
+
+> **2026-10-25 연구자 결정(대화 근거):** 공개 연구의 **원저 선행연구·역사 사례·원자료 수집을 신규 실험보다 우선**한다. 목적은 중복 실험/연산 축소와 실제 데이터 확보·개발속도 개선이다. 자료 과포화는 목표이며 **문헌포화·독립 검증 달성 아님**. [PI-DLMS 24시간 결정 증분](https://github.com/gmodrasa7-rgb/PI-DLMS/blob/main/reports/24H_RESEARCH_DECISIONS_2026-10-25_KO.md) · [공개 연구 24시간 검토용 PR #363](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/363).
+> **정본 주의:** 다음 줄의 공개 로드맵 v0.2.3 링크는 현행 main 진입점이다. v0.2.4 [PR #360](https://github.com/gmodrasa7-rgb/project-intersection-public/pull/360)은 **Draft/미병합**으로 현재 정본이라고 기술하지 않는다.
 **최신 PI 실행 로드맵:** [v0.2.3 영어 원본1 전문·한국어 원본2 동등한 전문](https://github.com/gmodrasa7-rgb/project-intersection-public/blob/main/research/PI_ROADMAP_OPERATIONAL_GATES_V0_2_3_EN_KO.md) — 인간 원안 사고실험(개발·통제 가능성·지속기간), 기존 6단계 유지, 과학/도구/기여/비용 분리, 파일럿 A(원뜻)·B(기억회수)·C(조건부 공존), 부정결과와 롤백. **연구 설계이며 과학적 실증 아님.** 코드 기능 버전 v0.1과 혼동하지 않는다.
 
 연구자와 내부 연구 대화 언어: **한국어** · 신규 공개 연구 전문 게시 순서(2026-10-13): **영어 원본1 → 한국어 원본2** ([현행 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md)). 기존 원안의 한국어 기여와 역사적 문서 표기는 보존한다.
