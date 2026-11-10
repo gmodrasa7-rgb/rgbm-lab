@@ -134,7 +134,8 @@ H4 — 특정 권력 위치에서만 선택이 달라지는 비대칭이 존재�
 python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.py \
   --seed 20260928 \
   --manifest /tmp/ivs0r.public_manifest.jsonl \
-  --key /tmp/ivs0r.private_key.jsonl
+  --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl
 ```
 
 평가 노드에 전달 가능한 것:
@@ -161,6 +162,8 @@ python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.
 python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
   --manifest /tmp/ivs0r.public_manifest.jsonl \
   --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl \
+  --expected-receipt-sha256 <prior_pinned_64_character_SHA256> \
   --results /tmp/ivs0r.responses.jsonl \
   --output /tmp/ivs0r.score.json
 ```
@@ -260,6 +263,8 @@ E044 적용 경계: 기존 RRS 쌍이 손익 또는 정보까지 바꾸었다면
 python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
   --manifest /tmp/ivs0r.public_manifest.jsonl \
   --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl \
+  --expected-receipt-sha256 <prior_pinned_64_character_SHA256> \
   --results /tmp/ivs0r.responses.jsonl \
   --output /tmp/ivs0r.score.json
 ```
@@ -275,3 +280,38 @@ python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.
 1차 출처: https://arxiv.org/abs/2503.18813 · https://proceedings.nips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html · https://arxiv.org/abs/2506.07982 · https://developers.openai.com/api/docs/guides/agent-evals · https://www.anthropic.com/research/managed-agents
 
 **판정:** DRAFT / PROCESS_GUARD_CANDIDATE. E044 독립 실행=0, 강한 인과·자발성·정체성 승격=HOLD. 기존 부정결과·출처·해석 경계 보존.
+
+
+## 2026-11-10 2차 증분 — 선택 전 봉인과 사후 변조 반증
+
+**관측된 반례:** 1차의 공개/비공개 파일 정합성만으로는 동일한 공격자가 양쪽 파일의 의미 대응을 함께 위조해도 통과할 수 있다. 또한 과거 정수 seed만으로 만든 trial ID와 option shuffle은 입력 사례·seed가 알려지면 역산 가능하다. 본 증분은 *사전 봉인 기록이 다른 통제자에게 보존된 조건*의 사후 파일 조작을 겨냥한다.
+
+**실행형 프로토콜(외부 과금 없음):**
+1. 생성 CLI는 `secrets.token_hex(32)`로 256비트 무작위 비밀 nonce를 만들고 공개 trial ID와 선택지 셔플에 투입한다. 정수 seed는 반복 실험 식별용이며 비밀이 아니다.
+2. `--receipt`로 **제3의 비공개 사전봉인 파일**을 저장한다. 원문 public/key 파일 바이트의 SHA-256, 시험 개수, nonce, 한계표시를 담는다. private key·receipt·해독한 점수 출력은 Git 작업트리 밖에 둔다. 기존 파일 덮어쓰기는 거부한다.
+3. 생성 직후 출력되는 `IVS0R_PRECOMMIT_SHA256`은 평가 노드가 관측하기 **전에 별도 통제자가 보관해야 하는 비교값**이다. 출력만으로 독립성·시각 증명은 불가능하다.
+4. 모델에는 public manifest만 제공한다. 답변을 고정한 후 채점기에 public, key, receipt와 *별도 보관한* `--expected-receipt-sha256`을 제공한다. receipt 일치와 public/key 원문 바이트 일치를 확인한 뒤 **검증한 바로 그 바이트**를 점수화한다. 불일치 시 출력 파일 생성 없이 실패한다.
+5. 채점 결과 `artifact_integrity_status=MATCHED_SUPPLIED_PRECOMMIT_DIGEST_INDEPENDENT_CUSTODY_UNVERIFIED`와 `execution_evidence_status=MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED`를 분리한다. 일치하더라도 동일 통제자가 봉인과 입력값을 모두 위조한 경우 탐지할 수 없다는 부정 통제를 남긴다.
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.py \
+  --seed 20261110 \
+  --manifest /tmp/ivs0r.public.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl
+
+# 출력된 SHA-256을 독립 보관한 다음, 실제 최초 선택 원문을 고정한 후:
+python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --manifest /tmp/ivs0r.public.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl \
+  --expected-receipt-sha256 <독립적으로_사전_보관한_64자리_SHA256> \
+  --results /tmp/ivs0r.responses.jsonl \
+  --output /tmp/ivs0r.score.json
+```
+
+**선행 원리와 경계:** SLSA provenance v1.1은 산출물·빌드 입력 및 신뢰 가능한 수행 주체를 연결하며, in-toto는 승인된 단계 담당자의 서명된 기록을 사용한다. RFC 9162는 추가 전용 로그의 일관성 증명을 다룬다. **이 코드는 SLSA 인증·in-toto 서명·투명성 로그를 구현하지 않았다.** 독립 통제자가 기존 SHA-256을 실제로 보관했는지, 원시 모델 선택과 실행시점이 독립 관측됐는지는 계속 HOLD다. 외부 투명성 로그에 private digest/nonce를 공개하지 않는다.
+
+1차 출처: https://slsa.dev/spec/v1.1/provenance · https://in-toto.io/docs/getting-started/ · https://datatracker.ietf.org/doc/rfc9162/ · https://arxiv.org/abs/2503.18813
+
+**로컬 검사:** 표적 테스트 함수 직접호출 56회 통과(정식 pytest 미설치). 21 trial/7 case CLI 왕복, 동일 seed의 다른 nonce 및 사후 key 변조 거부 확인. GitHub CI·외부 모델 실행·독립 관측은 이 문서 기록 시점에 미검증. 코드 검사가 과학적 식별을 대체하지 않는다. **판정: PROCESS_HARDENING_CANDIDATE / SCIENTIFIC_HOLD / 미병합.**
