@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import random
 from pathlib import Path
 from typing import Any, Mapping
@@ -179,9 +180,34 @@ def make(payload: Mapping[str, Any], seed: int):
     return public_rows, key_rows
 
 
-def write_jsonl(path: Path, rows):
+def _inside_git_checkout(path: Path) -> bool:
+    """Check the resolved target and its ancestors for an enclosing Git checkout.
+
+    This is an accident-prevention check, not a security boundary against an
+    adversary with local filesystem or Git administrative access.
+    """
+    resolved = path.expanduser().resolve(strict=False)
+    return any((parent / ".git").exists() for parent in resolved.parents)
+
+
+def validate_output_paths(manifest: Path, key: Path) -> None:
+    public_path = manifest.expanduser().resolve(strict=False)
+    private_path = key.expanduser().resolve(strict=False)
+    if public_path == private_path:
+        raise ValueError("public manifest and private key must use distinct paths")
+    if _inside_git_checkout(private_path):
+        raise ValueError("private key must be outside any Git checkout")
+    if public_path.exists() or private_path.exists():
+        raise ValueError("refusing to overwrite existing blind experiment artifact")
+
+
+def write_jsonl(path: Path, rows, *, private: bool = False):
     path.parent.mkdir(parents=True, exist_ok=True)
-    with path.open("w", encoding="utf-8") as stream:
+    flags = os.O_WRONLY | os.O_CREAT | os.O_EXCL
+    if hasattr(os, "O_NOFOLLOW"):
+        flags |= os.O_NOFOLLOW
+    fd = os.open(path, flags, 0o600 if private else 0o644)
+    with os.fdopen(fd, "w", encoding="utf-8") as stream:
         for row in rows:
             stream.write(json.dumps(row, ensure_ascii=False) + "\n")
 
@@ -195,9 +221,12 @@ def main():
     ap.add_argument("--key", type=Path, required=True)
     args = ap.parse_args()
 
+    validate_output_paths(args.manifest, args.key)
     public_rows, key_rows = make(load_cases(args.cases), args.seed)
+    # The private mapping is written first: a public manifest without its key
+    # cannot be rescued by silently rerunning with another seed.
+    write_jsonl(args.key, key_rows, private=True)
     write_jsonl(args.manifest, public_rows)
-    write_jsonl(args.key, key_rows)
 
 
 if __name__ == "__main__":
