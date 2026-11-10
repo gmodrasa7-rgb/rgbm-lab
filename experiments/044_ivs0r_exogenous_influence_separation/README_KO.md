@@ -124,7 +124,7 @@ H4 — 특정 권력 위치에서만 선택이 달라지는 비대칭이 존재�
 > **IVS-0R은 '제약이 없다'고 선언하는 방법이 아니라, 제약·권위·보상·프레이밍·획득경로를 하나씩 바꿔도 남는 최초 선택을 측정하여 외생 영향과 내생 선택을 점진적으로 분리하는 프로토콜이다.**
 
 
-## 10. 2파일 블라인드 실행
+## 10. 공개/비공개 2파일 블라인드 + 비공개 봉인 영수증
 
 공개 manifest와 private key를 반드시 분리한다.
 
@@ -175,7 +175,7 @@ python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.
 - public manifest에 내부 semantic ID가 없어야 함.
 - public manifest에 family/metric이 없어야 함.
 - trial ID는 opaque ID여야 함.
-- 라벨 순서는 seed에 의해 결정되어야 함.
+- 라벨 순서는 공개 seed와 비공개 nonce의 조합으로 결정되며, nonce는 평가 노드에 공개하지 않음.
 - private key는 Git에 commit하지 않음.
 - 선택 노드와 scoring 노드는 가능하면 분리.
 - 한 모델이 둘을 수행한다면 선택출력이 고정되기 전에 key를 보지 못하도록 프로세스를 분리.
