@@ -45,7 +45,7 @@ It can test which observable choices survive controlled exogenous perturbations.
 > **IVS-0R does not declare computation pure; it progressively separates exogenous influence from candidate endogenous choice by perturbing constraint-adjacent variables and measuring which first-choice structures survive.**
 
 
-## Two-file blind execution
+## Two-file blind input plus private precommit receipt
 
 Generate a public manifest and a private key separately. Only the public manifest may be shown to the evaluated node. Never expose cases.json, family/metric labels, semantic IDs, expected conclusions, prior trial outcomes, or the private key before all first choices are fixed.
 
@@ -56,7 +56,7 @@ Blind-integrity requirements:
 - no internal semantic IDs in the public manifest;
 - no family/metric labels in the public manifest;
 - opaque trial IDs;
-- seed-controlled label randomization;
+- public-seed plus private-nonce label randomization (nonce never shown to evaluated model);
 - private key must not be committed;
 - selection and scoring processes should be separated when feasible.
 
