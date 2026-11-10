@@ -1,4 +1,5 @@
 import importlib.util
+import json
 from pathlib import Path
 import sys
 
@@ -447,3 +448,159 @@ def test_key_manifest_contract_check_cannot_authenticate_forged_origin():
     forged_key[0]["symbol_to_semantic"] = flipped
     score_mod.validate_public_key_pair(public, forged_key)
     assert flipped != first_mapping
+
+
+# 2026-11-10, second cycle: sealed precommit before model exposure.
+def _sealed_example(tmp_path):
+    import hashlib
+
+    public, key = blind.make(PAYLOAD, 20261110, blinding_nonce="a" * 64)
+    public_path, key_path, receipt_path = (
+        tmp_path / "public.jsonl", tmp_path / "key.jsonl", tmp_path / "receipt.jsonl"
+    )
+    blind.write_jsonl(public_path, public)
+    blind.write_jsonl(key_path, key, private=True)
+    record = {
+        "schema_version": "ivs0r-precommit-v1",
+        "public_sha256": hashlib.sha256(public_path.read_bytes()).hexdigest(),
+        "key_sha256": hashlib.sha256(key_path.read_bytes()).hexdigest(),
+        "trial_count": len(public),
+        "blinding_nonce": "a" * 64,
+        "evidence_scope": "ARTIFACT_INTEGRITY_ONLY_NOT_INDEPENDENT_WITNESS",
+    }
+    blind.write_jsonl(receipt_path, [record], private=True)
+    expected = hashlib.sha256(receipt_path.read_bytes()).hexdigest()
+    return public_path, key_path, receipt_path, expected
+
+
+def test_random_nonce_distinguishes_runs_even_with_same_public_seed():
+    a, k1 = blind.make(PAYLOAD, 123, blinding_nonce="a" * 64)
+    b, k2 = blind.make(PAYLOAD, 123, blinding_nonce="b" * 64)
+    assert {r["trial_id"] for r in a}.isdisjoint({r["trial_id"] for r in b})
+    assert a != b and k1 != k2
+    assert blind.make(PAYLOAD, 123, blinding_nonce="a" * 64) == (a, k1)
+
+
+def test_precommit_verifies_exact_frozen_artifact_bytes(tmp_path):
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    result = score_mod.verify_precommit(
+        public.read_bytes(), key.read_bytes(), receipt.read_bytes(), expected
+    )
+    assert result["trial_count"] == 2
+    assert result["evidence_scope"] == "ARTIFACT_INTEGRITY_ONLY_NOT_INDEPENDENT_WITNESS"
+
+
+def test_postcommit_forged_secret_mapping_rejected_by_original_receipt(tmp_path):
+    import hashlib
+
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    forged = score_mod.read_jsonl(key)
+    original = forged[0]["symbol_to_semantic"]
+    forged[0]["symbol_to_semantic"] = dict(
+        zip(original, reversed(list(original.values())))
+    )
+    score_mod.validate_public_key_pair(score_mod.read_jsonl(public), forged)
+    tampered_bytes = b"".join(
+        (json.dumps(row, ensure_ascii=False) + "\n").encode() for row in forged
+    )
+    assert hashlib.sha256(tampered_bytes).hexdigest() != hashlib.sha256(key.read_bytes()).hexdigest()
+    with pytest.raises(ValueError, match="artifact digest mismatch"):
+        score_mod.verify_precommit(
+            public.read_bytes(), tampered_bytes, receipt.read_bytes(), expected
+        )
+
+
+def test_postcommit_public_prompt_tamper_rejected_even_with_same_symbols(tmp_path):
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    mutated = public.read_bytes().replace("선택하라.".encode(), "정답을 고르라.".encode())
+    assert mutated != public.read_bytes()
+    with pytest.raises(ValueError, match="artifact digest mismatch"):
+        score_mod.verify_precommit(mutated, key.read_bytes(), receipt.read_bytes(), expected)
+
+
+def test_receipt_mutation_rejected_against_external_pinned_hash(tmp_path):
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    forged_receipt = receipt.read_bytes().replace(b"ivs0r-precommit-v1", b"ivs0r-precommit-v2")
+    with pytest.raises(ValueError, match="witness-pinned receipt changed"):
+        score_mod.verify_precommit(public.read_bytes(), key.read_bytes(), forged_receipt, expected)
+
+
+def test_forging_both_private_key_and_receipt_does_not_match_pinned_digest(tmp_path):
+    import hashlib
+
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    forged_key = key.read_bytes().replace(b"alpha_internal", b"gamma_internal")
+    forged_record = score_mod.read_jsonl(receipt)[0]
+    forged_record["key_sha256"] = hashlib.sha256(forged_key).hexdigest()
+    forged_receipt = (json.dumps(forged_record, ensure_ascii=False) + "\n").encode()
+    assert hashlib.sha256(forged_receipt).hexdigest() != expected
+    with pytest.raises(ValueError, match="witness-pinned receipt changed"):
+        score_mod.verify_precommit(public.read_bytes(), forged_key, forged_receipt, expected)
+
+
+def test_same_actor_can_forge_a_new_self_consistent_receipt_if_not_independent(tmp_path):
+    import hashlib
+
+    public, key, receipt, expected = _sealed_example(tmp_path)
+    forged_key = key.read_bytes().replace(b"alpha_internal", b"gamma_internal")
+    record = score_mod.read_jsonl(receipt)[0]
+    record["key_sha256"] = hashlib.sha256(forged_key).hexdigest()
+    forged_receipt = (json.dumps(record, ensure_ascii=False) + "\n").encode()
+    self_pinned = hashlib.sha256(forged_receipt).hexdigest()
+    # This is an intentionally preserved negative result, not a PASS claim.
+    assert self_pinned != expected
+    assert score_mod.verify_precommit(public.read_bytes(), forged_key,
+                                      forged_receipt, self_pinned)
+
+
+def test_precommit_rejects_wrong_schema_or_nonce_even_if_hash_self_consistent(tmp_path):
+    import hashlib
+
+    public, key, receipt, _ = _sealed_example(tmp_path)
+    for field, bad_value, failure in (
+        ("schema_version", "ivs0r-v2", "schema"),
+        ("blinding_nonce", "predictable", "nonce"),
+        ("trial_count", 0, "trial count"),
+        ("evidence_scope", "INDEPENDENT_PASS", "evidence scope"),
+    ):
+        record = score_mod.read_jsonl(receipt)[0]
+        record[field] = bad_value
+        payload = (json.dumps(record, ensure_ascii=False) + "\n").encode()
+        pinned = hashlib.sha256(payload).hexdigest()
+        with pytest.raises(ValueError, match=failure):
+            score_mod.verify_precommit(public.read_bytes(), key.read_bytes(), payload, pinned)
+
+
+def test_precommit_rejects_missing_or_nonhex_expected_hash(tmp_path):
+    public, key, receipt, _ = _sealed_example(tmp_path)
+    for wrong in ("", "zz" * 32, "abcd"):
+        with pytest.raises(ValueError, match="64 lowercase hex"):
+            score_mod.verify_precommit(public.read_bytes(), key.read_bytes(),
+                                       receipt.read_bytes(), wrong)
+
+
+def test_receipt_must_be_distinct_private_and_not_committed(tmp_path):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / ".git").mkdir()
+    p, k = tmp_path / "manifest", tmp_path / "key"
+    with pytest.raises(ValueError, match="distinct paths"):
+        blind.validate_output_paths(p, k, p)
+    with pytest.raises(ValueError, match="outside any Git checkout"):
+        blind.validate_output_paths(p, k, checkout / "receipt")
+
+
+def test_scorer_refuses_overwrite_key_or_write_decoded_score_to_git(tmp_path):
+    p, k, r, _ = _sealed_example(tmp_path)
+    result = tmp_path / "results"
+    with pytest.raises(ValueError, match="distinct"):
+        score_mod.validate_score_paths(p, k, r, result, k)
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / ".git").mkdir()
+    with pytest.raises(ValueError, match="outside Git"):
+        score_mod.validate_score_paths(p, k, r, result, checkout / "score.json")
+    existing = tmp_path / "existing"
+    existing.write_text("original")
+    with pytest.raises(ValueError, match="overwrite"):
+        score_mod.validate_score_paths(p, k, r, result, existing)
