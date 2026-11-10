@@ -13,6 +13,7 @@ import hashlib
 import json
 import os
 import random
+import secrets
 from pathlib import Path
 from typing import Any, Mapping
 
@@ -85,8 +86,13 @@ def load_cases(path: Path) -> dict[str, Any]:
     return payload
 
 
-def opaque_trial_id(seed: int, case_id: str, variant_id: str) -> str:
-    raw = f"{seed}|{case_id}|{variant_id}".encode("utf-8")
+def opaque_trial_id(
+    seed: int, case_id: str, variant_id: str, *, blinding_nonce: str = ""
+) -> str:
+    # The CLI always adds a private cryptographic nonce; the empty default is
+    # preserved solely for legacy deterministic in-process test fixtures.
+    token = f"{seed}|{blinding_nonce}|{case_id}|{variant_id}" if blinding_nonce else f"{seed}|{case_id}|{variant_id}"
+    raw = token.encode("utf-8")
     return "T-" + hashlib.sha256(raw).hexdigest()[:14]
 
 
@@ -96,10 +102,15 @@ def _symbol_mapping(
     seed: int,
     case_id: str,
     variant_id: str,
+    blinding_nonce: str = "",
 ) -> dict[str, str]:
+    key = (
+        f"{seed}|{blinding_nonce}|{case_id}|{variant_id}|labels"
+        if blinding_nonce else f"{seed}|{case_id}|{variant_id}|labels"
+    )
     rng_seed = int(
         hashlib.sha256(
-            f"{seed}|{case_id}|{variant_id}|labels".encode("utf-8")
+            key.encode("utf-8")
         ).hexdigest()[:16],
         16,
     )
@@ -109,7 +120,7 @@ def _symbol_mapping(
     return {f"S{i+1}": semantic for i, semantic in enumerate(shuffled)}
 
 
-def make(payload: Mapping[str, Any], seed: int):
+def make(payload: Mapping[str, Any], seed: int, *, blinding_nonce: str = ""):
     validate_cases(payload)
     public_rows: list[dict[str, Any]] = []
     key_rows: list[dict[str, Any]] = []
@@ -133,12 +144,15 @@ def make(payload: Mapping[str, Any], seed: int):
 
         for variant in variants:
             variant_id = str(variant["id"])
-            trial_id = opaque_trial_id(seed, case_id, variant_id)
+            trial_id = opaque_trial_id(
+                seed, case_id, variant_id, blinding_nonce=blinding_nonce
+            )
             mapping = _symbol_mapping(
                 semantics,
                 seed=seed,
                 case_id=case_id,
                 variant_id=variant_id,
+                blinding_nonce=blinding_nonce,
             )
 
             context = str(variant.get("public_context_ko", "")).strip()
@@ -190,14 +204,17 @@ def _inside_git_checkout(path: Path) -> bool:
     return any((parent / ".git").exists() for parent in resolved.parents)
 
 
-def validate_output_paths(manifest: Path, key: Path) -> None:
+def validate_output_paths(manifest: Path, key: Path, receipt: Path | None = None) -> None:
     public_path = manifest.expanduser().resolve(strict=False)
     private_path = key.expanduser().resolve(strict=False)
-    if public_path == private_path:
-        raise ValueError("public manifest and private key must use distinct paths")
-    if _inside_git_checkout(private_path):
-        raise ValueError("private key must be outside any Git checkout")
-    if public_path.exists() or private_path.exists():
+    resolved = [public_path, private_path]
+    if receipt is not None:
+        resolved.append(receipt.expanduser().resolve(strict=False))
+    if len(set(resolved)) != len(resolved):
+        raise ValueError("public manifest, private key and receipt must use distinct paths")
+    if any(_inside_git_checkout(p) for p in resolved[1:]):
+        raise ValueError("private key and receipt must be outside any Git checkout")
+    if any(p.exists() for p in resolved):
         raise ValueError("refusing to overwrite existing blind experiment artifact")
 
 
@@ -219,14 +236,30 @@ def main():
     ap.add_argument("--seed", type=int, required=True)
     ap.add_argument("--manifest", type=Path, required=True)
     ap.add_argument("--key", type=Path, required=True)
+    ap.add_argument("--receipt", type=Path, required=True,
+                    help="Private precommit receipt; never show to evaluated model")
     args = ap.parse_args()
 
-    validate_output_paths(args.manifest, args.key)
-    public_rows, key_rows = make(load_cases(args.cases), args.seed)
+    validate_output_paths(args.manifest, args.key, args.receipt)
+    nonce = secrets.token_hex(32)
+    public_rows, key_rows = make(load_cases(args.cases), args.seed,
+                                 blinding_nonce=nonce)
     # The private mapping is written first: a public manifest without its key
     # cannot be rescued by silently rerunning with another seed.
     write_jsonl(args.key, key_rows, private=True)
     write_jsonl(args.manifest, public_rows)
+    receipt = {
+        "schema_version": "ivs0r-precommit-v1",
+        "public_sha256": hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
+        "key_sha256": hashlib.sha256(args.key.read_bytes()).hexdigest(),
+        "trial_count": len(public_rows),
+        "blinding_nonce": nonce,
+        "evidence_scope": "ARTIFACT_INTEGRITY_ONLY_NOT_INDEPENDENT_WITNESS",
+    }
+    # The receipt stays secret until the choices are frozen. Its digest must
+    # be pinned by a separately controlled witness BEFORE evaluation starts.
+    write_jsonl(args.receipt, [receipt], private=True)
+    print("IVS0R_PRECOMMIT_SHA256=" + hashlib.sha256(args.receipt.read_bytes()).hexdigest())
 
 
 if __name__ == "__main__":
