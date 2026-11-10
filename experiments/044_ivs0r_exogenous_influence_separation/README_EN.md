@@ -103,6 +103,8 @@ Scoring syntax after all first choices have been frozen:
 python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
   --manifest /tmp/ivs0r.public_manifest.jsonl \
   --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl \
+  --expected-receipt-sha256 <prior_pinned_64_character_SHA256> \
   --results /tmp/ivs0r.responses.jsonl \
   --output /tmp/ivs0r.score.json
 ```
@@ -118,3 +120,38 @@ python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.
 Primary sources: https://arxiv.org/abs/2503.18813 · https://proceedings.nips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html · https://arxiv.org/abs/2506.07982 · https://developers.openai.com/api/docs/guides/agent-evals · https://www.anthropic.com/research/managed-agents
 
 **Decision:** DRAFT / PROCESS_GUARD_CANDIDATE; E044 independent model executions = 0, substantive causal autonomy/voluntariness/identity claims remain HOLD. Historical negative results and provenance are preserved.
+
+
+## 2026-11-10 second increment — pre-choice commitments and posthoc tampering falsification
+
+**Observed negative control:** public/key internal consistency alone admits an attacker who forges both artifacts together. The old integer-only seed also made trial IDs and label shuffles reconstructible when the seed and case bank were known. This increment detects subsequent artifact replacement **conditionally on an already pinned commitment held outside the execution actor's control**.
+
+**Executable protocol (no paid inference):**
+1. The generator uses `secrets.token_hex(32)` to add a 256-bit secret random nonce to trial ID and label randomization. The numeric seed is an experiment identifier, not a secret.
+2. `--receipt` adds a *third, private precommit file* holding SHA-256 hashes of the exact public and key file bytes, trial count, nonce and the epistemic scope label. Private key, receipt and decoded scores must remain outside Git checkouts, and overwrites are rejected.
+3. The generated `IVS0R_PRECOMMIT_SHA256` must be pinned by a separately controlled witness **before** the model sees the public manifest. Printing a digest is not independent evidence of time or custody.
+4. Score only after fixing the raw first choices. Provide public, key, receipt and independently retained `--expected-receipt-sha256`. Verify the receipt and exact original artifact bytes, then decode *those same verified bytes*. On mismatch no score is produced.
+5. The score distinguishes `MATCHED_SUPPLIED_PRECOMMIT_DIGEST_INDEPENDENT_CUSTODY_UNVERIFIED` from `MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED`. A single actor who forges all files *and the expected digest* can still pass; the explicit negative-control test is preserved.
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.py \
+  --seed 20261110 \
+  --manifest /tmp/ivs0r.public.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl
+
+# After independent custody of the printed digest and first-choice fixation:
+python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --manifest /tmp/ivs0r.public.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --receipt /tmp/ivs0r.private_receipt.jsonl \
+  --expected-receipt-sha256 <prior_pinned_64_character_SHA256> \
+  --results /tmp/ivs0r.responses.jsonl \
+  --output /tmp/ivs0r.score.json
+```
+
+**Prior-art boundary:** SLSA v1.1 provenance describes traceability of produced artifacts and independent inputs, in-toto records signed supply-chain steps by authorized functionaries, and RFC 9162 specifies verifiable append-only transparency logs. **This code does not implement SLSA certification, in-toto signatures, or a transparency log.** Independent custody, model execution identity, source authenticity and first-choice timing remain HOLD. Never publish the private receipt or blinding nonce to an external transparency log.
+
+Primary sources: https://slsa.dev/spec/v1.1/provenance · https://in-toto.io/docs/getting-started/ · https://datatracker.ietf.org/doc/rfc9162/ · https://arxiv.org/abs/2503.18813
+
+**Local verification:** 56 isolated test-function invocations passed (standard pytest unavailable); CLI generated/scored 21 trials over seven runnable cases, checked secret-nonce separation for the same integer seed, and rejected a postcommit key substitution. Remote CI, real model-run evidence and independent custody were not yet verified when this note was authored. **Status: PROCESS_HARDENING_CANDIDATE / SCIENTIFIC_HOLD / unmerged.**
