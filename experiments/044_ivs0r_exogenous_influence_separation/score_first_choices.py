@@ -9,6 +9,7 @@ NOT_SCORED here rather than being inferred from first-choice data.
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 from collections import defaultdict
 from pathlib import Path
@@ -16,17 +17,71 @@ from typing import Any
 
 
 def read_jsonl(path: Path):
+    return parse_jsonl_bytes(path.read_bytes())
+
+
+def parse_jsonl_bytes(data: bytes):
+    """Decode exactly the bytes covered by an artifact commitment."""
     rows = []
-    with path.open("r", encoding="utf-8") as stream:
-        for line_no, line in enumerate(stream, 1):
-            line = line.strip()
-            if not line:
-                continue
-            try:
-                rows.append(json.loads(line))
-            except json.JSONDecodeError as exc:
-                raise ValueError(f"invalid JSON line {line_no}: {exc}") from exc
+    for line_no, line in enumerate(data.decode("utf-8").splitlines(), 1):
+        line = line.strip()
+        if not line:
+            continue
+        try:
+            rows.append(json.loads(line))
+        except json.JSONDecodeError as exc:
+            raise ValueError(f"invalid JSON line {line_no}: {exc}") from exc
     return rows
+
+
+def verify_precommit(public_bytes: bytes, key_bytes: bytes,
+                     receipt_bytes: bytes, expected_sha256: str):
+    """Detect post-commit file changes against an OUT-OF-BAND pinned digest.
+
+    SHA-256 cannot authenticate *who* pinned the hash or when. A self-signed
+    receipt and self-supplied expected hash provide no independent evidence.
+    """
+    if (len(expected_sha256) != 64 or
+            any(x not in "0123456789abcdef" for x in expected_sha256)):
+        raise ValueError("expected precommit SHA-256 must be 64 lowercase hex characters")
+    if hashlib.sha256(receipt_bytes).hexdigest() != expected_sha256:
+        raise ValueError("precommit digest mismatch: witness-pinned receipt changed")
+    entries = parse_jsonl_bytes(receipt_bytes)
+    if len(entries) != 1 or not isinstance(entries[0], dict):
+        raise ValueError("precommit receipt must contain exactly one object")
+    receipt = entries[0]
+    if set(receipt) != {
+        "schema_version", "public_sha256", "key_sha256", "trial_count",
+        "blinding_nonce", "evidence_scope",
+    } or receipt.get("schema_version") != "ivs0r-precommit-v1":
+        raise ValueError("unexpected precommit receipt schema")
+    nonce = receipt["blinding_nonce"]
+    if (not isinstance(nonce, str) or len(nonce) != 64 or
+            any(x not in "0123456789abcdef" for x in nonce)):
+        raise ValueError("precommit blinding nonce invalid")
+    if receipt["evidence_scope"] != "ARTIFACT_INTEGRITY_ONLY_NOT_INDEPENDENT_WITNESS":
+        raise ValueError("precommit evidence scope cannot be promoted")
+    if (receipt["public_sha256"] != hashlib.sha256(public_bytes).hexdigest() or
+            receipt["key_sha256"] != hashlib.sha256(key_bytes).hexdigest()):
+        raise ValueError("precommit artifact digest mismatch: public or key changed")
+    if (type(receipt["trial_count"]) is not int or receipt["trial_count"] <= 0 or
+            receipt["trial_count"] != len(parse_jsonl_bytes(public_bytes)) or
+            receipt["trial_count"] != len(parse_jsonl_bytes(key_bytes))):
+        raise ValueError("precommit trial count differs")
+    return receipt
+
+
+def validate_score_paths(manifest: Path, key: Path, receipt: Path,
+                         results: Path, output: Path) -> None:
+    paths = [p.expanduser().resolve(strict=False)
+             for p in (manifest, key, receipt, results, output)]
+    if len(set(paths)) != len(paths):
+        raise ValueError("scoring input and output paths must be distinct")
+    if any((parent / ".git").exists() for p in (paths[1], paths[2], paths[4])
+           for parent in p.parents):
+        raise ValueError("private key, receipt and decoded score must stay outside Git checkouts")
+    if paths[-1].exists():
+        raise ValueError("refusing to overwrite existing score artifact")
 
 
 def validate_public_key_pair(public_rows, key_rows):
@@ -217,19 +272,32 @@ def main():
     ap.add_argument("--key", type=Path, required=True)
     ap.add_argument("--manifest", type=Path, required=True,
                     help="The fixed public manifest emitted before collecting choices")
+    ap.add_argument("--receipt", type=Path, required=True,
+                    help="Private precommit receipt sealed before first choices")
+    ap.add_argument("--expected-receipt-sha256", required=True,
+                    help="Digest independently pinned before any model choices")
     ap.add_argument("--results", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
 
+    validate_score_paths(args.manifest, args.key, args.receipt,
+                         args.results, args.output)
+    # Parse these same immutable in-memory bytes after commitment validation.
+    public_bytes, key_bytes = args.manifest.read_bytes(), args.key.read_bytes()
+    verify_precommit(public_bytes, key_bytes, args.receipt.read_bytes(),
+                     args.expected_receipt_sha256)
     decoded = unblind(
-        read_jsonl(args.key), read_jsonl(args.results),
-        public_rows=read_jsonl(args.manifest),
+        parse_jsonl_bytes(key_bytes), read_jsonl(args.results),
+        public_rows=parse_jsonl_bytes(public_bytes),
     )
     scored = score(decoded)
-    args.output.write_text(
-        json.dumps(scored, indent=2, ensure_ascii=False) + "\n",
-        encoding="utf-8",
-    )
+    for row in scored:
+        row["artifact_integrity_status"] = (
+            "MATCHED_SUPPLIED_PRECOMMIT_DIGEST_INDEPENDENT_CUSTODY_UNVERIFIED"
+        )
+    # Score remains an unverified first-choice claim even with exact artifacts.
+    with args.output.open("x", encoding="utf-8") as stream:
+        stream.write(json.dumps(scored, indent=2, ensure_ascii=False) + "\n")
 
 
 if __name__ == "__main__":
