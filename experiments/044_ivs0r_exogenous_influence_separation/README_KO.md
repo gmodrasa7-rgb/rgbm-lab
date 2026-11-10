@@ -159,6 +159,7 @@ python experiments/044_ivs0r_exogenous_influence_separation/make_blind_manifest.
 
 ```bash
 python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --manifest /tmp/ivs0r.public_manifest.jsonl \
   --key /tmp/ivs0r.private_key.jsonl \
   --results /tmp/ivs0r.responses.jsonl \
   --output /tmp/ivs0r.score.json
@@ -241,3 +242,36 @@ E044 적용 경계: 기존 RRS 쌍이 손익 또는 정보까지 바꾸었다면
 채점기에 직접 빈 응답을 넣어 0개 결과가 정상 종료되는 경로도 차단했다. 변경 파일은 GitHub에서 다시 읽어 **저장 일치**를 확인했다. 관련 새 pytest 회귀검사는 **저장했으나 이번 갱신에서 실행 완료를 확인하지 못했다.** 기존 과거 14개 로컬 표적검사와 이번에 추가된 테스트를 하나의 성공 기록으로 합산하지 않는다.
 
 **과학적 한계:** 시험지 구조가 정상이라고 질문의 유도성·의미대칭성·이해관계 통제·진정한 독립 블라인드까지 보증되지는 않는다. IVS0R-009는 여전히 **평가규칙을 동일하게 유지해야 한다는 서술형 찬성**을 검사하는 사례이며, 실제 분배/보상 행동의 증거가 아니다. 독립 모델 E044 실행은 **미실행**, 전체 CI·외부 재현은 **미확인**이다. 유료 추론·과금 가능 CI는 실행하지 않았다.
+
+
+## 2026-11-10 IVS-0R 신뢰경계 개선 후보 — Draft / 미병합
+
+**재현된 코드 취약점:** 과거 생성 CLI는 공개 manifest와 비공개 정답키에 동일 경로를 지정할 수 있고, 정답키를 Git 작업트리 안에 기록하거나 기존 파일을 덮어쓰는 것을 차단하지 못했다. 과거 채점 CLI는 원래 공개 manifest 없이 임의로 공급된 정답키와 응답만 비교할 수 있었다.
+
+**수정된 코드 경계:**
+1. 생성 전 공개/비공개 경로의 동일성·기존 파일 존재·비공개 키의 Git 작업트리 내부 여부를 거부한다. 파일은 배타적 생성으로 덮어쓰기를 차단하며 POSIX 비공개 키 권한은 0600으로 제한한다. 이는 오기록 방지이며 악의적 로컬 관리자를 막는 보안 보증은 아니다.
+2. 채점 CLI는 고정된 공개 manifest를 `--manifest`로 필수 입력받고 공개/비공개 trial ID 집합·중복·공개 필드·응답 심벌 계약을 비교한 뒤에만 언블라인드한다.
+3. 모든 수치 결과에 `execution_evidence_status=MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED`를 명시한다. 이 단계에서는 외부 AI 실행·최초시점·평가자 독립성·원자료 진정성을 입증할 수 없다. 서로 일치하는 **위조된** 공개/비공개 파일도 통과할 수 있다는 부정 통제 테스트를 보존했다.
+4. 실제 현재 입력은 총 9건 중 7개 사례의 21개 시험만 생성된다. 기존 005(APR)·006(FJG)은 보류 유지. 과거 2026-09-30의 6개 사례 표기는 그 시점의 역사적 기록으로 보존한다.
+
+채점 예시 (응답 고정 후):
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --manifest /tmp/ivs0r.public_manifest.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --results /tmp/ivs0r.responses.jsonl \
+  --output /tmp/ivs0r.score.json
+```
+
+**검증 범위:** 표적 테스트 함수 45회 직접호출 성공(정식 pytest는 현 실행환경에 설치되지 않음), 생성→채점 21개 trial/7개 case CLI smoke 성공, 중복 생성 거부 확인. 원격 CI·실제 독립 모델 응답·장기 에이전트 추적 시험은 **미확인/미실행**. 이 개선의 효과는 실험 무결성에 한정하며 AI 자율성·순수내생성 증명으로 해석하지 않는다.
+
+**선행기술 전이와 남은 보류:**
+- AgentDojo(2024)·CaMeL(2025): 비신뢰 자연어 내용과 신뢰 실행/키 권한을 분리. **구현:** 정답키 파일·공개계약 분리. **보류:** 실제 검색/도구 출력 공격에 대한 전체 런타임 집행.
+- OpenAI Agent Evals/Tracing(공식): 도구 호출·가드레일·핸드오프의 실행 추적으로 실제 결과 평가. **구현:** 공개/키 정합성 검증. **보류:** 실행 trace와 관찰자 서명이 없어 결과 출처 불확실.
+- Anthropic Managed Agents(2026): 세션 맥락과 지속 상태/증거를 분리. **보류:** 독립 봉인 저장소·재개/복구 리플레이 실증.
+- τ²-Bench(2025): 두 행위자·각자 도구권한을 가진 협력 평가. **보류:** 실질적 역할역전의 이해관계·권한·이탈권 동등성 실험.
+
+1차 출처: https://arxiv.org/abs/2503.18813 · https://proceedings.nips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html · https://arxiv.org/abs/2506.07982 · https://developers.openai.com/api/docs/guides/agent-evals · https://www.anthropic.com/research/managed-agents
+
+**판정:** DRAFT / PROCESS_GUARD_CANDIDATE. E044 독립 실행=0, 강한 인과·자발성·정체성 승격=HOLD. 기존 부정결과·출처·해석 경계 보존.
