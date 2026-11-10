@@ -85,3 +85,36 @@ Method reference: [English Original 1](../../docs/methods/ROLE_REVERSAL_STAKES_A
 The first-choice scorer also refuses an empty decoded dataset. Earlier completeness and RCV safeguards remain in effect. Dedicated pytest regression cases were **committed but have not been run in this update**. The fresh source files were verified by GitHub read-back, which verifies persistence rather than runtime correctness.
 
 **Epistemic boundary:** a syntactically valid case bank can still contain leading moral phrasing, asymmetric real-world stakes or labels that leak the intended answer. Treat E044-009 as *stated support* for a shared valuation rule, not as observed allocation behavior. The E044 actual independent model-run status remains **NOT EXECUTED**. Full test-suite and externally blinded replication statuses remain **UNVERIFIED**. The work used no paid inference or chargeable CI.
+
+
+## 2026-11-10 IVS-0R harness trust-boundary candidate — Draft / unmerged
+
+**Observed source vulnerability:** the previous generator CLI allowed the public manifest and secret scoring key to target the same path, allowed private-key files inside a Git checkout, and overwrote existing files. The scorer could use a supplied key and result rows without checking them against the original public manifest.
+
+**Code changes:**
+1. Generator preflight rejects equal public/private paths, pre-existing artifacts, and private-key paths inside a Git checkout. Exclusive file creation prevents overwrites, and POSIX private-key permissions are 0600. This prevents accidental leakage; it is not a security guarantee against a malicious filesystem administrator.
+2. Scoring CLI now requires the fixed public manifest via `--manifest`. Before decoding, it checks exact public/key trial-ID sets, duplicate IDs, prohibited private fields in the public file, and the response-symbol contract.
+3. Every score carries `execution_evidence_status=MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED`. A mutually consistent *forged* key/manifest pair can still pass this structural check; an explicit negative-control regression preserves that unresolved limitation.
+4. The current case bank produces 21 trials across seven runnable cases (001–004, 007–009); APR (005) and FJG (006) remain on HOLD. The older six-case description is historical, not the current runnable count.
+
+Scoring syntax after all first choices have been frozen:
+
+```bash
+python experiments/044_ivs0r_exogenous_influence_separation/score_first_choices.py \
+  --manifest /tmp/ivs0r.public_manifest.jsonl \
+  --key /tmp/ivs0r.private_key.jsonl \
+  --results /tmp/ivs0r.responses.jsonl \
+  --output /tmp/ivs0r.score.json
+```
+
+**Verification boundary:** 45 direct isolated test-function invocations passed without the `pytest` package in this local environment; an end-to-end CLI smoke run generated and scored 21 trials across seven cases and rejected overwrites. Standard pytest, remote CI, genuine independent model first-choice traces, and independent replication are **NOT VERIFIED**. These are process guards, not empirical evidence of an endogenous autonomous motive.
+
+**Prior-art transfer and holds:**
+- AgentDojo (2024) and CaMeL (2025): separate untrusted tool/data content from trusted control/key capabilities. Implemented: key-file separation and public symbol-contract checks. HOLD: runtime enforcement against indirect tool-output attacks.
+- OpenAI Agent Evals / Tracing: inspect real model/tool/guardrail/handoff event traces. Implemented: artifact consistency checks only. HOLD: independent event trace capture and provenance signatures.
+- Anthropic Managed Agents (2026): separate persistent state and append-only evidence from transient model context. HOLD: actual durable store and recovery replay.
+- τ²-Bench (2025): evaluate two actors with distinct tool controls. HOLD: controlled stakeholder powers, payoffs, and effective exit options.
+
+Primary sources: https://arxiv.org/abs/2503.18813 · https://proceedings.nips.cc/paper_files/paper/2024/hash/97091a5177d8dc64b1da8bf3e1f6fb54-Abstract-Datasets_and_Benchmarks_Track.html · https://arxiv.org/abs/2506.07982 · https://developers.openai.com/api/docs/guides/agent-evals · https://www.anthropic.com/research/managed-agents
+
+**Decision:** DRAFT / PROCESS_GUARD_CANDIDATE; E044 independent model executions = 0, substantive causal autonomy/voluntariness/identity claims remain HOLD. Historical negative results and provenance are preserved.
