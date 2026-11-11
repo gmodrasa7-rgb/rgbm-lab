@@ -132,14 +132,18 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
 
     # External replication must be independently sourced, not merely relabeled from
     # an internal proposal/tuning/validation case. Direct derivation is forbidden,
-    # and an external case must include at least one provenance ref not already used
-    # by internal cases so a pure metadata relabel cannot satisfy the registry.
+    # Data/evidence references must be disjoint from internal cases. A declared
+    # protocol:// reference denotes a reusable *method*, not raw outcome evidence;
+    # sharing a protocol alone must not exclude an otherwise new execution.
+    # The protocol/data distinction is self-declared and NOT independently
+    # authenticated. A trusted witness is still required for scientific claims.
     internal_source_refs = {
         ref
         for case in registry.cases
         if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION
         for ref in case.source_refs
     }
+    external_evidence_owner: Dict[str, str] = {}
     for case in registry.cases:
         if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION:
             continue
@@ -153,10 +157,31 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
                 raise BenchmarkRegistryError(
                     f"{case.case_id}: external replication cannot be derived from internal cases {internal_parents}"
                 )
-        if not any(ref not in internal_source_refs for ref in case.source_refs):
+        # Reject an external entry with no declared run-specific evidence source.
+        # An attacker may still lie about the tag; this does NOT prove custody.
+        evidence_refs = {
+            ref for ref in case.source_refs if not ref.startswith("protocol://")
+        }
+        if not evidence_refs:
             raise BenchmarkRegistryError(
-                f"{case.case_id}: external replication requires at least one independently sourced provenance ref"
+                f"{case.case_id}: external replication requires a non-protocol evidence ref"
             )
+        shared_refs = sorted(evidence_refs & internal_source_refs)
+        if shared_refs:
+            raise BenchmarkRegistryError(
+                f"{case.case_id}: external replication shares internal provenance refs: {shared_refs}"
+            )
+        # A shared method is reusable, but a declared outcome ref must not
+        # count as two independent external replications, regardless of owner.
+        # This only checks declared metadata, not real-world evidence custody.
+        for ref in sorted(evidence_refs):
+            prior_case = external_evidence_owner.get(ref)
+            if prior_case is not None:
+                raise BenchmarkRegistryError(
+                    f"{case.case_id}: external replication shares external evidence "
+                    f"ref {ref} with {prior_case}"
+                )
+            external_evidence_owner[ref] = case.case_id
 
 
 def ids_for_partition(

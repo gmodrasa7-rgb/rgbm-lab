@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1551,
+    "total_registered_paths": 1552,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -60,7 +60,7 @@
     "PROVENANCE_ARCHIVE": 270,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 96,
-    "REVIEW_AUDIT": 174,
+    "REVIEW_AUDIT": 175,
     "EVIDENCE_TESTS": 374,
     "METHODS_SUPPORT": 124,
     "PUBLIC_OUTPUT": 13,
@@ -9138,6 +9138,16 @@
       "language_role": "ko"
     },
     {
+      "path": "research/2026-11-12_three_day_independence_audit.md",
+      "sha": "4cdc131fa9ace779dea2854db9fa06fc132ffe2d",
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
       "path": "research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md",
       "sha": "0c29091057b4b490d96af30a75b79c7ff2b62969",
       "size": 11865,
@@ -15839,6 +15849,15 @@
       "independent_offline_restore": "NOT_TESTED",
       "chat_export_full": "NOT_RETRIEVED",
       "destination_blob_comparison": "14_OF_14_MATCHED"
+    },
+    "three_day_20261112": {
+      "date": "2026-11-12",
+      "scope": "DRAFT_NEW_RESEARCH_PATH_REGISTRATION_ONLY",
+      "added_path": "research/2026-11-12_three_day_independence_audit.md",
+      "exact_blob_sha": "4cdc131fa9ace779dea2854db9fa06fc132ffe2d",
+      "scientific_validation": "NOT_PERFORMED",
+      "previous_snapshots": "UNCHANGED",
+      "ci": "PENDING"
     }
   }
 }
