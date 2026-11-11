@@ -132,8 +132,10 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
 
     # External replication must be independently sourced, not merely relabeled from
     # an internal proposal/tuning/validation case. Direct derivation is forbidden,
-    # and an external case must include at least one provenance ref not already used
-    # by internal cases so a pure metadata relabel cannot satisfy the registry.
+    # and declared evidence-origin refs must be disjoint from internal cases.
+    # Adding a new reference must not conceal reuse of an already declared source.
+    # These metadata checks still do NOT authenticate the real-world origin,
+    # owner, or independent execution; external custody requires separate review.
     internal_source_refs = {
         ref
         for case in registry.cases
@@ -153,9 +155,10 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
                 raise BenchmarkRegistryError(
                     f"{case.case_id}: external replication cannot be derived from internal cases {internal_parents}"
                 )
-        if not any(ref not in internal_source_refs for ref in case.source_refs):
+        shared_refs = sorted(set(case.source_refs) & internal_source_refs)
+        if shared_refs:
             raise BenchmarkRegistryError(
-                f"{case.case_id}: external replication requires at least one independently sourced provenance ref"
+                f"{case.case_id}: external replication shares internal provenance refs: {shared_refs}"
             )
 
 
