@@ -88,7 +88,7 @@ def test_external_replication_cannot_be_internal_case_relabel():
 
 
 def test_external_replication_requires_at_least_one_new_provenance_ref():
-    with pytest.raises(BenchmarkRegistryError, match="independently sourced provenance"):
+    with pytest.raises(BenchmarkRegistryError, match="shares internal provenance"):
         make_registry(
             [
                 case(
@@ -197,3 +197,43 @@ def test_external_replication_identical_raw_evidence_with_relabelled_metadata_mu
                 ),
             ]
         )
+
+
+@pytest.mark.parametrize(
+    "internal_partition",
+    [BenchmarkPartition.PROPOSAL, BenchmarkPartition.TUNING, BenchmarkPartition.VALIDATION],
+)
+def test_external_replication_cannot_hide_shared_evidence_behind_extra_decoy_ref(internal_partition):
+    """Any declared internal evidence reuse must be explicit, not masked by a new ref."""
+    with pytest.raises(BenchmarkRegistryError, match="shares internal provenance"):
+        make_registry(
+            [
+                case("internal", internal_partition, "int", source_refs=("evidence://original",)),
+                case(
+                    "external",
+                    BenchmarkPartition.EXTERNAL_REPLICATION,
+                    "ext",
+                    owner="External Group",
+                    source_refs=("evidence://original", "evidence://new-claim"),
+                ),
+            ]
+        )
+
+
+def test_shared_environment_is_allowed_when_declared_evidence_sources_are_disjoint():
+    """Reusing a benchmark setting alone is not proof of exploitation or data reuse."""
+    registry = make_registry(
+        [
+            BenchmarkCase(
+                case_id="internal", partition=BenchmarkPartition.VALIDATION,
+                environment_id="shared-benchmark", lineage_id="int",
+                source_refs=("evidence://internal-run",),
+            ),
+            BenchmarkCase(
+                case_id="external", partition=BenchmarkPartition.EXTERNAL_REPLICATION,
+                environment_id="shared-benchmark", lineage_id="ext",
+                source_refs=("evidence://external-run",), external_owner="External Group",
+            ),
+        ]
+    )
+    assert len(registry.cases) == 2  # metadata validation only; not independent custody
