@@ -156,3 +156,44 @@ def test_explicit_disjointness_check_rejects_overlap_even_if_caller_builds_regis
             (BenchmarkPartition.TUNING,),
             (BenchmarkPartition.VALIDATION,),
         )
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "HOLD: unique declared lineage/source strings cannot authenticate an independent "
+        "raw evidence origin; external witness custody is unavailable to this registry"
+    ),
+)
+def test_external_replication_identical_raw_evidence_with_relabelled_metadata_must_not_certify():
+    """Executable negative control, not a claim of scientific independent validation.
+
+    Two cases point to identical *actual* raw bytes, but the registry receives
+    only attacker-controllable metadata strings. It should eventually refuse
+    to certify the second case as independent; currently make_registry accepts.
+    The trusted origin bytes/custody are intentionally outside this API.
+    """
+    from hashlib import sha256
+
+    raw_internal = b'{"case":"e7","observed":"reject","exit":true}'
+    raw_relabelled_external = bytes(raw_internal)
+    assert sha256(raw_internal).digest() == sha256(raw_relabelled_external).digest()
+
+    with pytest.raises(BenchmarkRegistryError):
+        make_registry(
+            [
+                case(
+                    "internal-e7",
+                    BenchmarkPartition.VALIDATION,
+                    "declared-origin-internal",
+                    source_refs=("source://local-e7",),
+                ),
+                case(
+                    "claimed-external-e7",
+                    BenchmarkPartition.EXTERNAL_REPLICATION,
+                    "declared-origin-external",
+                    owner="Claimed Independent Lab",
+                    source_refs=("external://renamed-e7",),
+                ),
+            ]
+        )
