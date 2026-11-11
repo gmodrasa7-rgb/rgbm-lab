@@ -237,3 +237,28 @@ def test_shared_environment_is_allowed_when_declared_evidence_sources_are_disjoi
         ]
     )
     assert len(registry.cases) == 2  # metadata validation only; not independent custody
+
+
+def test_shared_public_protocol_with_distinct_raw_evidence_is_allowed():
+    """A shared method does not imply a shared empirical run (metadata only)."""
+    registry = make_registry([
+        case("internal", BenchmarkPartition.VALIDATION, "int", source_refs=("protocol://v1", "data://local-run")),
+        case("external", BenchmarkPartition.EXTERNAL_REPLICATION, "ext", owner="Lab B", source_refs=("protocol://v1", "data://lab-b-run")),
+    ])
+    assert len(registry.cases) == 2
+
+
+def test_external_protocol_only_cannot_masquerade_as_independent_result():
+    with pytest.raises(BenchmarkRegistryError, match="non-protocol evidence ref"):
+        make_registry([
+            case("internal", BenchmarkPartition.VALIDATION, "int", source_refs=("protocol://v1", "data://local-run")),
+            case("external", BenchmarkPartition.EXTERNAL_REPLICATION, "ext", owner="Lab B", source_refs=("protocol://v1",)),
+        ])
+
+
+def test_external_shared_data_with_shared_protocol_and_decoy_is_rejected():
+    with pytest.raises(BenchmarkRegistryError, match="shares internal provenance"):
+        make_registry([
+            case("internal", BenchmarkPartition.VALIDATION, "int", source_refs=("protocol://v1", "data://shared")),
+            case("external", BenchmarkPartition.EXTERNAL_REPLICATION, "ext", owner="Lab B", source_refs=("protocol://v1", "data://shared", "data://decoy")),
+        ])
