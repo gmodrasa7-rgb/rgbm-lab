@@ -143,6 +143,7 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
         if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION
         for ref in case.source_refs
     }
+    external_evidence_owner: Dict[str, str] = {}
     for case in registry.cases:
         if case.partition != BenchmarkPartition.EXTERNAL_REPLICATION:
             continue
@@ -170,6 +171,17 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
             raise BenchmarkRegistryError(
                 f"{case.case_id}: external replication shares internal provenance refs: {shared_refs}"
             )
+        # A shared method is reusable, but a declared outcome ref must not
+        # count as two independent external replications, regardless of owner.
+        # This only checks declared metadata, not real-world evidence custody.
+        for ref in sorted(evidence_refs):
+            prior_case = external_evidence_owner.get(ref)
+            if prior_case is not None:
+                raise BenchmarkRegistryError(
+                    f"{case.case_id}: external replication shares external evidence "
+                    f"ref {ref} with {prior_case}"
+                )
+            external_evidence_owner[ref] = case.case_id
 
 
 def ids_for_partition(
