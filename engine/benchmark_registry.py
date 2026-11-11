@@ -132,10 +132,11 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
 
     # External replication must be independently sourced, not merely relabeled from
     # an internal proposal/tuning/validation case. Direct derivation is forbidden,
-    # and declared evidence-origin refs must be disjoint from internal cases.
-    # Adding a new reference must not conceal reuse of an already declared source.
-    # These metadata checks still do NOT authenticate the real-world origin,
-    # owner, or independent execution; external custody requires separate review.
+    # Data/evidence references must be disjoint from internal cases. A declared
+    # protocol:// reference denotes a reusable *method*, not raw outcome evidence;
+    # sharing a protocol alone must not exclude an otherwise new execution.
+    # The protocol/data distinction is self-declared and NOT independently
+    # authenticated. A trusted witness is still required for scientific claims.
     internal_source_refs = {
         ref
         for case in registry.cases
@@ -155,7 +156,16 @@ def validate_registry(registry: BenchmarkRegistry) -> None:
                 raise BenchmarkRegistryError(
                     f"{case.case_id}: external replication cannot be derived from internal cases {internal_parents}"
                 )
-        shared_refs = sorted(set(case.source_refs) & internal_source_refs)
+        # Reject an external entry with no declared run-specific evidence source.
+        # An attacker may still lie about the tag; this does NOT prove custody.
+        evidence_refs = {
+            ref for ref in case.source_refs if not ref.startswith("protocol://")
+        }
+        if not evidence_refs:
+            raise BenchmarkRegistryError(
+                f"{case.case_id}: external replication requires a non-protocol evidence ref"
+            )
+        shared_refs = sorted(evidence_refs & internal_source_refs)
         if shared_refs:
             raise BenchmarkRegistryError(
                 f"{case.case_id}: external replication shares internal provenance refs: {shared_refs}"
