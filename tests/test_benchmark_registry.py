@@ -262,3 +262,27 @@ def test_external_shared_data_with_shared_protocol_and_decoy_is_rejected():
             case("internal", BenchmarkPartition.VALIDATION, "int", source_refs=("protocol://v1", "data://shared")),
             case("external", BenchmarkPartition.EXTERNAL_REPLICATION, "ext", owner="Lab B", source_refs=("protocol://v1", "data://shared", "data://decoy")),
         ])
+
+
+@pytest.mark.xfail(
+    strict=True,
+    reason=(
+        "HOLD: distinct external case IDs/owners can reuse the same declared "
+        "raw evidence reference; no external-to-external independence gate yet"
+    ),
+)
+def test_external_replication_distinct_ids_same_evidence_must_not_count_twice():
+    """Negative control: two claimed independent labs share one declared result."""
+    with pytest.raises(BenchmarkRegistryError, match="external replication"):
+        make_registry([
+            case(
+                "external-lab-a", BenchmarkPartition.EXTERNAL_REPLICATION,
+                "lab-a-lineage", owner="Lab A",
+                source_refs=("protocol://public-v1", "data://identical-run"),
+            ),
+            case(
+                "external-lab-b", BenchmarkPartition.EXTERNAL_REPLICATION,
+                "lab-b-lineage", owner="Lab B",
+                source_refs=("protocol://public-v1", "data://identical-run"),
+            ),
+        ])
