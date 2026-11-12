@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Mapping, Sequence, Tuple
+from typing import Callable, Mapping, Sequence, Tuple
 
 
 LOCKED_ORDER: Tuple[str, str, str] = (
@@ -152,9 +152,33 @@ def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True)
         )
 
 
-def can_unlock(evidence: UnlockEvidence) -> bool:
-    """Unlock requires artifact-backed gates and independent review lineage."""
-    return evidence.complete
+def can_unlock(
+    evidence: UnlockEvidence,
+    *,
+    verify_artifact: Callable[[str, str], bool] | None = None,
+) -> bool:
+    """Authorize only after caller-owned trusted readback of every claimed proof.
+
+    `evidence.complete` is structural consistency, not real artifact existence.
+    The default caller has no external verifier and MUST fail closed. The
+    callback is an explicit trust boundary; this function cannot authenticate
+    whether its implementation or its custodian is independent.
+    """
+    if not evidence.complete or not callable(verify_artifact):
+        return False
+    checks = [
+        (ref, f"gate:{gate}")
+        for gate in REQUIRED_UNLOCK_GATES
+        for ref in evidence.gate_evidence_refs[gate]
+    ]
+    checks.extend((ref, "reviewer_identity") for ref in evidence.independent_reviewer_ids)
+    checks.extend((ref, "reviewer_lineage") for ref in evidence.independent_reviewer_lineage_ids)
+    checks.extend((ref, "independent_review") for ref in evidence.independent_review_refs)
+    checks.extend((ref, "completion_review") for ref in evidence.completion_review_refs)
+    try:
+        return all(verify_artifact(ref, role) is True for ref, role in checks)
+    except Exception:
+        return False
 
 
 def guard_reallocation(
