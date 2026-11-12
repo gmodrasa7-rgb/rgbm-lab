@@ -54,6 +54,21 @@ def _unique_nonempty_refs(values: Sequence[str]) -> bool:
     return _nonempty_refs(values) and len(set(values)) == len(values)
 
 
+def _strict_boolean(value: object, label: str, error_type: type[ValueError]) -> None:
+    # Annotations do not coerce/validate Python runtime arguments. In particular,
+    # bool("false") and bool({"value": False}) are both True.
+    if type(value) is not bool:
+        raise error_type(f"fail-closed: {label} must be an actual boolean, not {type(value).__name__}")
+
+
+def _strict_context_flags(context: object, kind: type, error_type: type[ValueError]) -> None:
+    if not isinstance(context, kind):
+        raise error_type(f"fail-closed: expected {kind.__name__} context")
+    for name in kind.__dataclass_fields__:
+        if name != "necessity_review_refs":
+            _strict_boolean(getattr(context, name), f"{kind.__name__}.{name}", error_type)
+
+
 @dataclass(frozen=True)
 class UnlockEvidence:
     gates: Mapping[str, bool]
@@ -154,6 +169,7 @@ class NonDisposabilityContext:
 
 def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True) -> None:
     """Reject any active priority order that demotes or reorders the top three."""
+    _strict_boolean(locked, "locked", PriorityLockViolation)
     if not locked:
         return
     if len(priority_order) < 3:
@@ -221,6 +237,9 @@ def guard_destructive_action(
     Unlocking P1-P3 changes priority-order authority. It does *not* authorize
     erasing the evidence lineage needed to audit how that unlock was reached.
     """
+    for label, flag in (("locked", locked), ("reversible", reversible),
+                        ("provenance_preserved", provenance_preserved)):
+        _strict_boolean(flag, label, PriorityLockViolation)
 
     permanent_integrity_targets = {
         "provenance",
@@ -290,6 +309,7 @@ def guard_non_disposability(
     This guard is permanent with respect to the P1-P3 priority lock. Passing it is
     an admissibility screen, not final authorization for an existential action.
     """
+    _strict_context_flags(context, NonDisposabilityContext, NonDisposabilityViolation)
 
     direct_existential_actions = {
         "kill",
@@ -377,6 +397,8 @@ def guard_premature_pruning(
     locked: bool,
 ) -> None:
     """Reject 'low value now -> safe to remove' reasoning while the lock is active."""
+    _strict_boolean(locked, "locked", PriorityLockViolation)
+    _strict_context_flags(context, PruningContext, PriorityLockViolation)
     if not locked:
         return
 
@@ -424,6 +446,15 @@ def guard_completion_claim(
     locked: bool,
 ) -> None:
     """Finite-horizon convergence cannot by itself justify declaring completion."""
+    for label, flag in (
+        ("benchmark_saturated", benchmark_saturated),
+        ("no_recent_counterexamples", no_recent_counterexamples),
+        ("models_converged", models_converged),
+        ("premature_closure_audit_passed", premature_closure_audit_passed),
+        ("long_horizon_review_passed", long_horizon_review_passed),
+        ("locked", locked),
+    ):
+        _strict_boolean(flag, label, PriorityLockViolation)
     if not locked:
         return
 
