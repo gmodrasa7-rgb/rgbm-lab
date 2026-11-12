@@ -5,10 +5,10 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Tuple
 
 try:
-    from .core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence
+    from .core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
     from .invariant_errors import CodedInvariantError
 except ImportError:  # pragma: no cover
-    from core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence
+    from core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
     from invariant_errors import CodedInvariantError
 
 
@@ -42,22 +42,6 @@ def _valid_refs(
     if not all(isinstance(v, str) and bool(v.strip()) for v in values):
         return False
     return (not require_unique) or len(values) == len(set(values))
-
-
-def _trusted_artifact_readback(
-    verifier: Callable[[str, str], bool] | None, ref: str, role: str
-) -> bool:
-    """Caller-owned live validation; a string/URL alone is never verified evidence.
-
-    This boundary cannot authenticate the caller. The default CLI provides no
-    verifier, and therefore cannot promote a structural candidate to unlock.
-    """
-    if not callable(verifier):
-        return False
-    try:
-        return verifier(ref, role) is True
-    except Exception:
-        return False
 
 
 def _validate_review_triplet(
@@ -214,22 +198,9 @@ def validate_completion_gate(
         completion_review_refs=tuple(completion_review_refs),
     )
     structural_candidate = evidence.complete
-    # Structure and unique lineage labels are not artifact existence, authenticity,
-    # independent custody, or independent reviewer identity. All evidence classes
-    # need a trusted live verifier before claiming actionable unlock readiness.
-    proof_claims = [
-        (ref, f"gate:{gate}")
-        for gate in REQUIRED_UNLOCK_GATES
-        for ref in normalized_evidence[gate]
-    ]
-    proof_claims.extend((ref, "reviewer_identity") for ref in reviewer_ids)
-    proof_claims.extend((ref, "reviewer_lineage") for ref in reviewer_lineages)
-    proof_claims.extend((ref, "independent_review") for ref in review_refs)
-    proof_claims.extend((ref, "completion_review") for ref in completion_review_refs)
-    unlock_ready = structural_candidate and all(
-        _trusted_artifact_readback(verify_artifact, ref, role)
-        for ref, role in proof_claims
-    )
+    # `evidence.complete` checks shape only; direct core can_unlock also needs
+    # caller-owned trusted readback. No verifier => never unlock in offline CI.
+    unlock_ready = can_unlock(evidence, verify_artifact=verify_artifact)
 
     lock_state = document.get("lock_state")
     _require(
