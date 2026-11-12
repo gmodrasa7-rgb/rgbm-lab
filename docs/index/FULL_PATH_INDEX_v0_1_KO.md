@@ -309,8 +309,9 @@
 - `experiments/vis_acs/score.py`
 - `experiments/vis_acs/unblind_results.py`
 
-## research — 241
+## research — 242
 
+- `research/2026-11-13_completion_proof_readback_gate.md`
 - `research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md`
 - `research/C024_PRIOR_ART_NOVELTY_KILL_ATTACK_v0_1_KO.md`
 - `research/CONTRIBUTION_MEASUREMENT_POWER_PRIOR_ART_ABLATION_v0_1_KO.md`
