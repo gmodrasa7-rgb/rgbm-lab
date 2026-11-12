@@ -181,3 +181,94 @@ def test_core_unlock_direct_bypass_fails_closed():
     assert not can_unlock(evidence, verify_artifact=lambda ref, role: 1)
     assert not can_unlock(evidence, verify_artifact=lambda ref, role: False)
     assert can_unlock(evidence, verify_artifact=lambda ref, role: True)  # Fake verifier is not an external witness.
+
+
+def _typed_evidence_fixture():
+    gate = _make_complete(_gate())
+    return UnlockEvidence(
+        gates=gate["gates"],
+        gate_evidence_refs={k: tuple(v) for k, v in gate["gate_evidence_refs"].items()},
+        independent_reviewer_ids=tuple(gate["independent_reviewer_ids"]),
+        independent_reviewer_lineage_ids=tuple(gate["independent_reviewer_lineage_ids"]),
+        independent_review_refs=tuple(gate["independent_review_refs"]),
+        completion_review_refs=tuple(gate["completion_review_refs"]),
+    )
+
+
+@pytest.mark.parametrize("invalid_truthy", ["false", "true", 1, {"value": False}])
+def test_direct_core_rejects_truthy_non_boolean_gate_values(invalid_truthy):
+    evidence = _typed_evidence_fixture()
+    gates = dict(evidence.gates)
+    gates["operational_definitions"] = invalid_truthy
+    tampered = UnlockEvidence(
+        gates=gates,
+        gate_evidence_refs=evidence.gate_evidence_refs,
+        independent_reviewer_ids=evidence.independent_reviewer_ids,
+        independent_reviewer_lineage_ids=evidence.independent_reviewer_lineage_ids,
+        independent_review_refs=evidence.independent_review_refs,
+        completion_review_refs=evidence.completion_review_refs,
+    )
+    assert not tampered.complete
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+
+
+def test_direct_core_rejects_single_string_as_evidence_sequence():
+    evidence = _typed_evidence_fixture()
+    claims = dict(evidence.gate_evidence_refs)
+    claims["operational_definitions"] = "evidence://unbound"
+    tampered = UnlockEvidence(
+        gates=evidence.gates,
+        gate_evidence_refs=claims,
+        independent_reviewer_ids=evidence.independent_reviewer_ids,
+        independent_reviewer_lineage_ids=evidence.independent_reviewer_lineage_ids,
+        independent_review_refs=evidence.independent_review_refs,
+        completion_review_refs=evidence.completion_review_refs,
+    )
+    assert not tampered.complete
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+
+
+def test_direct_core_rejects_scalar_reviewer_and_review_fields():
+    evidence = _typed_evidence_fixture()
+    tampered = UnlockEvidence(
+        gates=evidence.gates,
+        gate_evidence_refs=evidence.gate_evidence_refs,
+        independent_reviewer_ids="ab",
+        independent_reviewer_lineage_ids="cd",
+        independent_review_refs="ef",
+        completion_review_refs="xy",
+    )
+    assert not tampered.complete
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+
+
+def test_direct_core_rejects_extra_gate_keys():
+    evidence = _typed_evidence_fixture()
+    gates = dict(evidence.gates)
+    gates["invented_gate"] = True
+    tampered = UnlockEvidence(
+        gates=gates,
+        gate_evidence_refs=evidence.gate_evidence_refs,
+        independent_reviewer_ids=evidence.independent_reviewer_ids,
+        independent_reviewer_lineage_ids=evidence.independent_reviewer_lineage_ids,
+        independent_review_refs=evidence.independent_review_refs,
+        completion_review_refs=evidence.completion_review_refs,
+    )
+    assert not tampered.complete
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+
+
+def test_direct_core_rejects_generator_claims_instead_of_replayable_sequence():
+    evidence = _typed_evidence_fixture()
+    claims = dict(evidence.gate_evidence_refs)
+    claims["operational_definitions"] = (x for x in ["evidence://generator"])
+    tampered = UnlockEvidence(
+        gates=evidence.gates,
+        gate_evidence_refs=claims,
+        independent_reviewer_ids=evidence.independent_reviewer_ids,
+        independent_reviewer_lineage_ids=evidence.independent_reviewer_lineage_ids,
+        independent_review_refs=evidence.independent_review_refs,
+        completion_review_refs=evidence.completion_review_refs,
+    )
+    assert not tampered.complete
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
