@@ -161,4 +161,23 @@ def test_core_guard_requires_artifact_backed_gate_and_reviewer_lineage():
         independent_review_refs=("review://external-one",),
         completion_review_refs=("review://completion",),
     )
-    assert can_unlock(evidence)
+    assert evidence.complete  # Structural form alone is not real-world verification.
+    assert not can_unlock(evidence)
+    assert can_unlock(evidence, verify_artifact=lambda ref, role: True)  # Test double only.
+
+
+def test_core_unlock_direct_bypass_fails_closed():
+    gate = _make_complete(_gate())
+    evidence = UnlockEvidence(
+        gates=gate["gates"],
+        gate_evidence_refs={k: tuple(v) for k, v in gate["gate_evidence_refs"].items()},
+        independent_reviewer_ids=tuple(gate["independent_reviewer_ids"]),
+        independent_reviewer_lineage_ids=tuple(gate["independent_reviewer_lineage_ids"]),
+        independent_review_refs=tuple(gate["independent_review_refs"]),
+        completion_review_refs=tuple(gate["completion_review_refs"]),
+    )
+    assert evidence.complete
+    assert not can_unlock(evidence)
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role: 1)
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role: False)
+    assert can_unlock(evidence, verify_artifact=lambda ref, role: True)  # Fake verifier is not an external witness.
