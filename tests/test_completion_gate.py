@@ -364,3 +364,21 @@ def test_pruning_lock_state_rejects_zero_numeric_bypass():
     with pytest.raises(PriorityLockViolation):
         guard_premature_pruning(target="live_independent_research_node",
                               current_marginal_value=0.0, context=context, locked=0)
+
+
+@pytest.mark.xfail(strict=True, reason="No independent witness root; a caller-supplied True callback can self-certify.")
+def test_unsigned_true_callback_must_not_be_independent_unlock_authority():
+    evidence = _typed_evidence_fixture()
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role: True)
+
+
+@pytest.mark.xfail(strict=True, reason="Necessity fields and review:// strings are not signed independent evidence.")
+def test_unsigned_true_necessity_fields_must_not_authorize_existential_exception():
+    context = NonDisposabilityContext(
+        severe_concrete_threat=True,
+        less_destructive_alternatives_exhausted=True,
+        necessity_evidence_reviewed=True,
+        necessity_review_refs=("review://self-attested-and-unverified",),
+    )
+    with pytest.raises(NonDisposabilityViolation):
+        guard_non_disposability(action="kill", current_marginal_value=0.0, context=context)
