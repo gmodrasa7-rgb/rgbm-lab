@@ -101,12 +101,40 @@ def test_unlock_candidate_requires_artifact_backed_complete_evidence():
         validate_completion_gate(gate)
 
 
-def test_complete_artifact_backed_evidence_can_be_unlock_candidate():
+def test_synthetic_references_do_not_unlock_without_trusted_readback():
     gate = _make_complete(_gate())
     gate["lock_state"] = "UNLOCK_CANDIDATE"
-    unlock_ready, missing = validate_completion_gate(gate)
-    assert unlock_ready
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(gate)
+
+
+def test_readback_failure_and_non_boolean_are_fail_closed():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    for verifier in (
+        lambda ref, role: False,
+        lambda ref, role: 1,
+        lambda ref, role: (_ for _ in ()).throw(TimeoutError("unavailable")),
+    ):
+        with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+            validate_completion_gate(gate, verify_artifact=verifier)
+
+
+def test_callback_contract_only_not_independent_attestation():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    seen_roles = []
+    def simulated_verifier(ref, role):
+        seen_roles.append(role)
+        return True
+    unlock_ready, missing = validate_completion_gate(gate, verify_artifact=simulated_verifier)
+    assert unlock_ready  # Validates only the supplied callback contract, NOT proof of independence.
     assert missing == ()
+    assert "reviewer_identity" in seen_roles
+    assert "reviewer_lineage" in seen_roles
+    assert "independent_review" in seen_roles
+    assert "completion_review" in seen_roles
+    assert any(role.startswith("gate:") for role in seen_roles)
 
 
 def test_complete_evidence_cannot_silently_remain_locked():
