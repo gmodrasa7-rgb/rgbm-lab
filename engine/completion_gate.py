@@ -2,13 +2,13 @@ from __future__ import annotations
 
 import json
 from pathlib import Path
-from typing import Any, Mapping, Tuple
+from typing import Any, Callable, Mapping, Tuple
 
 try:
-    from .core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence
+    from .core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
     from .invariant_errors import CodedInvariantError
 except ImportError:  # pragma: no cover
-    from core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence
+    from core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
     from invariant_errors import CodedInvariantError
 
 
@@ -82,7 +82,11 @@ def _validate_review_triplet(
     return tuple(reviewer_ids), tuple(reviewer_lineages), tuple(review_refs)
 
 
-def validate_completion_gate(document: Mapping[str, Any]) -> Tuple[bool, Tuple[str, ...]]:
+def validate_completion_gate(
+    document: Mapping[str, Any],
+    *,
+    verify_artifact: Callable[[str, str], bool] | None = None,
+) -> Tuple[bool, Tuple[str, ...]]:
     _require(
         document.get("schema") == EXPECTED_SCHEMA,
         "unexpected completion-gate schema",
@@ -193,7 +197,10 @@ def validate_completion_gate(document: Mapping[str, Any]) -> Tuple[bool, Tuple[s
         independent_review_refs=review_refs,
         completion_review_refs=tuple(completion_review_refs),
     )
-    unlock_ready = evidence.complete
+    structural_candidate = evidence.complete
+    # `evidence.complete` checks shape only; direct core can_unlock also needs
+    # caller-owned trusted readback. No verifier => never unlock in offline CI.
+    unlock_ready = can_unlock(evidence, verify_artifact=verify_artifact)
 
     lock_state = document.get("lock_state")
     _require(
@@ -204,10 +211,10 @@ def validate_completion_gate(document: Mapping[str, Any]) -> Tuple[bool, Tuple[s
     if lock_state == "UNLOCK_CANDIDATE":
         _require(
             unlock_ready,
-            "UNLOCK_CANDIDATE requires artifact-backed canonical gates, distinct independent reviewer lineage, and completion-review refs",
+            "UNLOCK_CANDIDATE requires trusted artifact readback plus canonical gates, distinct independent reviewer lineage, and completion-review refs",
             code="completion_gate.unlock_candidate_without_complete_evidence",
         )
-    if lock_state == "LOCKED" and unlock_ready:
+    if lock_state == "LOCKED" and structural_candidate:
         _require(
             isinstance(document.get("deliberate_hold_reason"), str)
             and bool(document.get("deliberate_hold_reason", "").strip()),

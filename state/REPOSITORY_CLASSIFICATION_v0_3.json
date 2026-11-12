@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1551,
+    "total_registered_paths": 1552,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -60,7 +60,7 @@
     "PROVENANCE_ARCHIVE": 270,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 96,
-    "REVIEW_AUDIT": 174,
+    "REVIEW_AUDIT": 175,
     "EVIDENCE_TESTS": 374,
     "METHODS_SUPPORT": 124,
     "PUBLIC_OUTPUT": 13,
@@ -9136,6 +9136,16 @@
       "secondary_role": "UNREVIEWED",
       "classification_basis": "path_rule_provisional",
       "language_role": "ko"
+    },
+    {
+      "path": "research/2026-11-13_completion_proof_readback_gate.md",
+      "sha": "5cfd49325db54a8a31ff7a261360910c57406425",
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "REVIEW_AUDIT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
     },
     {
       "path": "research/C024_PRIOR_ART_ABLATION_01_PRACTICAL_EXIT_v0_1_KO.md",

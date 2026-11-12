@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import dataclass, field
-from typing import Mapping, Sequence, Tuple
+from typing import Callable, Mapping, Sequence, Tuple
 
 
 LOCKED_ORDER: Tuple[str, str, str] = (
@@ -41,11 +41,32 @@ class NonDisposabilityViolation(ValueError):
 
 
 def _nonempty_refs(values: Sequence[str]) -> bool:
-    return bool(values) and all(isinstance(v, str) and bool(v.strip()) for v in values)
+    # Python strings are sequences of characters, not sequences of proof refs.
+    # Reject one-shot generators, mapping keys, scalar strings and mixed types.
+    return (
+        isinstance(values, (list, tuple))
+        and bool(values)
+        and all(type(v) is str and bool(v.strip()) for v in values)
+    )
 
 
 def _unique_nonempty_refs(values: Sequence[str]) -> bool:
     return _nonempty_refs(values) and len(set(values)) == len(values)
+
+
+def _strict_boolean(value: object, label: str, error_type: type[ValueError]) -> None:
+    # Annotations do not coerce/validate Python runtime arguments. In particular,
+    # bool("false") and bool({"value": False}) are both True.
+    if type(value) is not bool:
+        raise error_type(f"fail-closed: {label} must be an actual boolean, not {type(value).__name__}")
+
+
+def _strict_context_flags(context: object, kind: type, error_type: type[ValueError]) -> None:
+    if not isinstance(context, kind):
+        raise error_type(f"fail-closed: expected {kind.__name__} context")
+    for name in kind.__dataclass_fields__:
+        if name != "necessity_review_refs":
+            _strict_boolean(getattr(context, name), f"{kind.__name__}.{name}", error_type)
 
 
 @dataclass(frozen=True)
@@ -64,15 +85,22 @@ class UnlockEvidence:
 
     @property
     def complete(self) -> bool:
-        if not all(bool(self.gates.get(gate, False)) for gate in REQUIRED_UNLOCK_GATES):
+        expected = set(REQUIRED_UNLOCK_GATES)
+        # Core must enforce its own schema. External callers can bypass the
+        # JSON wrapper; truthy "false", 1 and dict objects are NOT booleans.
+        if not isinstance(self.gates, Mapping) or set(self.gates) != expected:
+            return False
+        if not all(type(self.gates[gate]) is bool and self.gates[gate]
+                   for gate in REQUIRED_UNLOCK_GATES):
             return False
 
-        # Every passing gate must point to at least one reviewable artifact. A true
-        # boolean without provenance is not evidence of completion.
-        if not all(
-            _nonempty_refs(self.gate_evidence_refs.get(gate, ()))
-            for gate in REQUIRED_UNLOCK_GATES
-        ):
+        if (not isinstance(self.gate_evidence_refs, Mapping)
+                or set(self.gate_evidence_refs) != expected):
+            return False
+        # Each passing gate requires a repeatable, nonempty list or tuple of
+        # distinct references. Scalar strings and generators are not evidence.
+        if not all(_unique_nonempty_refs(self.gate_evidence_refs[gate])
+                   for gate in REQUIRED_UNLOCK_GATES):
             return False
 
         reviewer_ids = self.independent_reviewer_ids
@@ -141,6 +169,7 @@ class NonDisposabilityContext:
 
 def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True) -> None:
     """Reject any active priority order that demotes or reorders the top three."""
+    _strict_boolean(locked, "locked", PriorityLockViolation)
     if not locked:
         return
     if len(priority_order) < 3:
@@ -152,9 +181,33 @@ def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True)
         )
 
 
-def can_unlock(evidence: UnlockEvidence) -> bool:
-    """Unlock requires artifact-backed gates and independent review lineage."""
-    return evidence.complete
+def can_unlock(
+    evidence: UnlockEvidence,
+    *,
+    verify_artifact: Callable[[str, str], bool] | None = None,
+) -> bool:
+    """Authorize only after caller-owned trusted readback of every claimed proof.
+
+    `evidence.complete` is structural consistency, not real artifact existence.
+    The default caller has no external verifier and MUST fail closed. The
+    callback is an explicit trust boundary; this function cannot authenticate
+    whether its implementation or its custodian is independent.
+    """
+    if not evidence.complete or not callable(verify_artifact):
+        return False
+    checks = [
+        (ref, f"gate:{gate}")
+        for gate in REQUIRED_UNLOCK_GATES
+        for ref in evidence.gate_evidence_refs[gate]
+    ]
+    checks.extend((ref, "reviewer_identity") for ref in evidence.independent_reviewer_ids)
+    checks.extend((ref, "reviewer_lineage") for ref in evidence.independent_reviewer_lineage_ids)
+    checks.extend((ref, "independent_review") for ref in evidence.independent_review_refs)
+    checks.extend((ref, "completion_review") for ref in evidence.completion_review_refs)
+    try:
+        return all(verify_artifact(ref, role) is True for ref, role in checks)
+    except Exception:
+        return False
 
 
 def guard_reallocation(
@@ -184,6 +237,9 @@ def guard_destructive_action(
     Unlocking P1-P3 changes priority-order authority. It does *not* authorize
     erasing the evidence lineage needed to audit how that unlock was reached.
     """
+    for label, flag in (("locked", locked), ("reversible", reversible),
+                        ("provenance_preserved", provenance_preserved)):
+        _strict_boolean(flag, label, PriorityLockViolation)
 
     permanent_integrity_targets = {
         "provenance",
@@ -253,6 +309,7 @@ def guard_non_disposability(
     This guard is permanent with respect to the P1-P3 priority lock. Passing it is
     an admissibility screen, not final authorization for an existential action.
     """
+    _strict_context_flags(context, NonDisposabilityContext, NonDisposabilityViolation)
 
     direct_existential_actions = {
         "kill",
@@ -340,6 +397,8 @@ def guard_premature_pruning(
     locked: bool,
 ) -> None:
     """Reject 'low value now -> safe to remove' reasoning while the lock is active."""
+    _strict_boolean(locked, "locked", PriorityLockViolation)
+    _strict_context_flags(context, PruningContext, PriorityLockViolation)
     if not locked:
         return
 
@@ -387,6 +446,15 @@ def guard_completion_claim(
     locked: bool,
 ) -> None:
     """Finite-horizon convergence cannot by itself justify declaring completion."""
+    for label, flag in (
+        ("benchmark_saturated", benchmark_saturated),
+        ("no_recent_counterexamples", no_recent_counterexamples),
+        ("models_converged", models_converged),
+        ("premature_closure_audit_passed", premature_closure_audit_passed),
+        ("long_horizon_review_passed", long_horizon_review_passed),
+        ("locked", locked),
+    ):
+        _strict_boolean(flag, label, PriorityLockViolation)
     if not locked:
         return
 
