@@ -41,7 +41,13 @@ class NonDisposabilityViolation(ValueError):
 
 
 def _nonempty_refs(values: Sequence[str]) -> bool:
-    return bool(values) and all(isinstance(v, str) and bool(v.strip()) for v in values)
+    # Python strings are sequences of characters, not sequences of proof refs.
+    # Reject one-shot generators, mapping keys, scalar strings and mixed types.
+    return (
+        isinstance(values, (list, tuple))
+        and bool(values)
+        and all(type(v) is str and bool(v.strip()) for v in values)
+    )
 
 
 def _unique_nonempty_refs(values: Sequence[str]) -> bool:
@@ -64,15 +70,22 @@ class UnlockEvidence:
 
     @property
     def complete(self) -> bool:
-        if not all(bool(self.gates.get(gate, False)) for gate in REQUIRED_UNLOCK_GATES):
+        expected = set(REQUIRED_UNLOCK_GATES)
+        # Core must enforce its own schema. External callers can bypass the
+        # JSON wrapper; truthy "false", 1 and dict objects are NOT booleans.
+        if not isinstance(self.gates, Mapping) or set(self.gates) != expected:
+            return False
+        if not all(type(self.gates[gate]) is bool and self.gates[gate]
+                   for gate in REQUIRED_UNLOCK_GATES):
             return False
 
-        # Every passing gate must point to at least one reviewable artifact. A true
-        # boolean without provenance is not evidence of completion.
-        if not all(
-            _nonempty_refs(self.gate_evidence_refs.get(gate, ()))
-            for gate in REQUIRED_UNLOCK_GATES
-        ):
+        if (not isinstance(self.gate_evidence_refs, Mapping)
+                or set(self.gate_evidence_refs) != expected):
+            return False
+        # Each passing gate requires a repeatable, nonempty list or tuple of
+        # distinct references. Scalar strings and generators are not evidence.
+        if not all(_unique_nonempty_refs(self.gate_evidence_refs[gate])
+                   for gate in REQUIRED_UNLOCK_GATES):
             return False
 
         reviewer_ids = self.independent_reviewer_ids
