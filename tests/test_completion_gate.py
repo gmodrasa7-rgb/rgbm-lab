@@ -14,7 +14,18 @@ from engine.completion_gate import (  # noqa: E402
     CompletionGateValidationError,
     validate_completion_gate,
 )
-from engine.core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock  # noqa: E402
+from engine.core_priority_guard import (  # noqa: E402
+    REQUIRED_UNLOCK_GATES,
+    UnlockEvidence,
+    can_unlock,
+    NonDisposabilityContext,
+    NonDisposabilityViolation,
+    PruningContext,
+    PriorityLockViolation,
+    guard_non_disposability,
+    guard_premature_pruning,
+    guard_destructive_action,
+)
 
 
 GATE_PATH = ROOT / "governance" / "COMPLETION_GATE_STATUS_2026-09-13_v4.json"
@@ -272,3 +283,84 @@ def test_direct_core_rejects_generator_claims_instead_of_replayable_sequence():
     )
     assert not tampered.complete
     assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+
+
+def test_existential_intervention_rejects_string_false_necessity_flags():
+    context = NonDisposabilityContext(
+        severe_concrete_threat="false",
+        less_destructive_alternatives_exhausted="false",
+        necessity_evidence_reviewed="false",
+        necessity_review_refs=("review://self-claim",),
+    )
+    with pytest.raises(NonDisposabilityViolation):
+        guard_non_disposability(action="kill", current_marginal_value=0.0, context=context)
+
+
+def test_indirect_disposal_rejects_forged_viable_alternative_strings():
+    context = NonDisposabilityContext(
+        withdraws_minimum_survival_substrate=True,
+        predictable_disappearance_risk=True,
+        viable_continuity_alternative_available="false",
+        continuity_alternative_independently_controlled="false",
+    )
+    with pytest.raises(NonDisposabilityViolation):
+        guard_non_disposability(action="terminate_compute", current_marginal_value=0.0, context=context)
+
+
+def test_irreversible_pruning_rejects_string_false_reversible_flag():
+    context = PruningContext(
+        reversible="false",
+        provenance_preserved=False,
+        future_branch_loss_assessed=False,
+        tail_uncertainty_assessed=False,
+        live_generative_capacity_considered=False,
+    )
+    with pytest.raises(PriorityLockViolation):
+        guard_premature_pruning(target="live_independent_research_node",
+                              current_marginal_value=0.0, context=context, locked=True)
+
+
+def test_safety_necessity_rejects_self_declared_string_false_exemption():
+    context = PruningContext(
+        reversible=False,
+        provenance_preserved=False,
+        future_branch_loss_assessed=False,
+        tail_uncertainty_assessed=False,
+        live_generative_capacity_considered=False,
+        safety_necessity="false",
+        less_destructive_alternatives_exhausted="false",
+        necessity_evidence_reviewed="false",
+        necessity_review_refs=("review://self-claim",),
+    )
+    with pytest.raises(PriorityLockViolation):
+        guard_premature_pruning(target="live_independent_research_node",
+                              current_marginal_value=0.0, context=context, locked=True)
+
+
+def test_destructive_action_rejects_string_false_reversibility():
+    with pytest.raises(PriorityLockViolation):
+        guard_destructive_action(
+            target="outside_option_evidence", action="delete", locked=True,
+            reversible="false", provenance_preserved="true",
+        )
+
+
+def test_lock_state_rejects_zero_numeric_bypass():
+    with pytest.raises(PriorityLockViolation):
+        guard_destructive_action(
+            target="outside_option_evidence", action="delete", locked=0,
+            reversible=False, provenance_preserved=False,
+        )
+
+
+def test_pruning_lock_state_rejects_zero_numeric_bypass():
+    context = PruningContext(
+        reversible=False,
+        provenance_preserved=False,
+        future_branch_loss_assessed=False,
+        tail_uncertainty_assessed=False,
+        live_generative_capacity_considered=False,
+    )
+    with pytest.raises(PriorityLockViolation):
+        guard_premature_pruning(target="live_independent_research_node",
+                              current_marginal_value=0.0, context=context, locked=0)
