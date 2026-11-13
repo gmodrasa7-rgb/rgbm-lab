@@ -378,6 +378,7 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - 이 동작은 해당 benchmark의 제한된 task/tool 계약에서 쓰는 **도메인별 matcher**이지 보편적인 action identity 규칙이 아니다. 통화 단위가 의미를 갖는 작업에 일반화하면 서로 다른 효과를 하나로 합치는 false positive가 생길 수 있다.
 - IVS-0R의 test-only restricted digest는 원시 인수 값의 차이를 보존하므로 `$450`와 `€450`를 구별한다. 이는 보수적 바이트/표현 identity일 뿐, 서로 다른 digest가 서로 다른 사용자 의도를 증명하지 않는다. 실제 semantic equivalence는 tool/domain별 계약과 독립된 oracle이 필요하다.
 - 회귀검사는 upstream `world.py`의 관측된 출력만 SHA 고정 test vector로 보존하며, 외부 함수 코드를 복사하거나 upstream 저장소 전체를 실행하지 않는다. upstream `LICENSE`의 저작권 문구는 `[Author name on public release]` placeholder이므로 코드를 재배포하지 않았다. 이는 외부 독립 재현이나 실제 결제 검증이 아니다. 원저자 구현의 기여·범위를 별도 귀속하고, 이 matcher의 통화 단위 한계만 반례로 사용한다.
+- 실제 결제 API의 독립 운영계약 대조: [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)는 API v1에서 동일 key 재시도에 최초 응답을 반환하고, 원 요청 파라미터가 다르면 오류를 내며, 24시간 이상 지난 key는 제거될 수 있다고 명시한다. [Stripe currencies](https://docs.stripe.com/currencies)는 amount를 minor unit 정수로 받고 currency를 별도 ISO 코드로 요구한다. 따라서 같은 45000이라도 `usd`와 `eur`는 같은 효과로 합칠 수 없다. 이 문서는 운영계약 비교이며 IVS-0R의 실결제 테스트나 Stripe 통합 검증은 아니다.
 
 ## Scale ladder
 
