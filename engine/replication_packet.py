@@ -44,7 +44,7 @@ VERIFICATION_STATUSES = {
 PACKET_PHASES = {"PRE_REGISTERED", "RESULT_RECORDED"}
 PRECOMMITMENT_RECORD_STATUSES = {"PROSPECTIVE_PINNED", "LEGACY_RECONSTRUCTED"}
 TRI_STATE = {"YES", "NO", "PARTIAL", "UNRESOLVED"}
-SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}\\Z")
+SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 
 TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
 TOOL_EFFECT_STATUSES = {"CONFIRMED", "NOT_OCCURRED", "PARTIAL", "UNVERIFIED"}
@@ -165,7 +165,7 @@ def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) ->
             _text(inventory_ref)
             and inventory_ref != "UNAVAILABLE"
             and _valid_sha256_integrity(inventory_integrity),
-            "tool inventory requires an explicit ref and valid SHA-256 digest; only UNKNOWN scope may use both UNAVAILABLE",
+            "declared tool scope requires an integrity-pinned tool inventory with a valid SHA-256 digest; only UNKNOWN scope may use both UNAVAILABLE",
             code="replication_packet.tool_inventory_unpinned",
         )
     audits = execution["tool_effect_audits"]
