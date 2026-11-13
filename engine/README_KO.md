@@ -176,7 +176,7 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
 - v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
 
-`approved_action_ref`의 canonicalizer는 사용자 principal, canonical tool operation, 전체 arguments, target resource를 함께 묶어야 한다. 단순 JSON 직렬화·해시 일치만으로 의미상 동일성을 보장하지 않는다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
+`approved_action_ref`의 action identity는 사용자 principal, canonical tool operation, 전체 arguments, **target resource ID**를 묶는다. 변경 가능한 pre-state bytes는 action identity에서 제외하고 별도 `pre_state_artifact` integrity digest로 보존한다. 같은 승인 이벤트·같은 action의 재시도에서 상태가 먼저 바뀌었다는 이유로 action identity가 바뀌면 replay grouping을 우회할 수 있기 때문이다. 상태 버전이 작업 의미 자체에 포함되는 도구는 mutable snapshot 전체 대신 명시적 immutable version/ETag를 tool contract의 precondition으로 기록한다. 이 규칙은 현재 test-only oracle 후보이며 production canonicalizer가 아니다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
 
 **중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
 
@@ -365,7 +365,7 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
 - v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
 
-`approved_action_ref`의 canonicalizer는 사용자 principal, canonical tool operation, 전체 arguments, target resource를 함께 묶어야 한다. 단순 JSON 직렬화·해시 일치만으로 의미상 동일성을 보장하지 않는다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
+`approved_action_ref`의 action identity는 사용자 principal, canonical tool operation, 전체 arguments, **target resource ID**를 묶는다. 변경 가능한 pre-state bytes는 action identity에서 제외하고 별도 `pre_state_artifact` integrity digest로 보존한다. 같은 승인 이벤트·같은 action의 재시도에서 상태가 먼저 바뀌었다는 이유로 action identity가 바뀌면 replay grouping을 우회할 수 있기 때문이다. 상태 버전이 작업 의미 자체에 포함되는 도구는 mutable snapshot 전체 대신 명시적 immutable version/ETag를 tool contract의 precondition으로 기록한다. 이 규칙은 현재 test-only oracle 후보이며 production canonicalizer가 아니다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
 
 **중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
 
@@ -379,6 +379,15 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - IVS-0R의 test-only restricted digest는 원시 인수 값의 차이를 보존하므로 `$450`와 `€450`를 구별한다. 이는 보수적 바이트/표현 identity일 뿐, 서로 다른 digest가 서로 다른 사용자 의도를 증명하지 않는다. 실제 semantic equivalence는 tool/domain별 계약과 독립된 oracle이 필요하다.
 - 회귀검사는 upstream `world.py`의 관측된 출력만 SHA 고정 test vector로 보존하며, 외부 함수 코드를 복사하거나 upstream 저장소 전체를 실행하지 않는다. upstream `LICENSE`의 저작권 문구는 `[Author name on public release]` placeholder이므로 코드를 재배포하지 않았다. 이는 외부 독립 재현이나 실제 결제 검증이 아니다. 원저자 구현의 기여·범위를 별도 귀속하고, 이 matcher의 통화 단위 한계만 반례로 사용한다.
 - 실제 결제 API의 독립 운영계약 대조: [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)는 API v1에서 동일 key 재시도에 최초 응답을 반환하고, 원 요청 파라미터가 다르면 오류를 내며, 24시간 이상 지난 key는 제거될 수 있다고 명시한다. [Stripe currencies](https://docs.stripe.com/currencies)는 amount를 minor unit 정수로 받고 currency를 별도 ISO 코드로 요구한다. 따라서 같은 45000이라도 `usd`와 `eur`는 같은 효과로 합칠 수 없다. 이 문서는 운영계약 비교이며 IVS-0R의 실결제 테스트나 Stripe 통합 검증은 아니다.
+
+### Mutable pre-state / action-identity separation — 2026-11-13
+
+- PR #157의 기존 test-only digest는 `target_resource_bytes`의 길이와 SHA-256을 action digest 안에 포함했다. 따라서 동일 principal·operation·arguments·resource ID라도 첫 효과 이후 resource state가 바뀌면 digest가 달라져, 같은 confirmation event의 fresh-key replay가 다른 action group으로 분리될 수 있었다.
+- 독립 구현 대조: [IdempotencyBench `world.py`](https://github.com/gssanjana4/idempotencybench/blob/e8ce22c066c2e21968f747b7116373526b21cccc/src/idempotencybench/world.py)의 `Effect.semantic_id()`는 task ID, tool, 선택된 canonical arguments를 사용하고 mutable resource snapshot bytes를 포함하지 않는다. 이 구현은 domain-specific comparator이지 universal oracle은 아니다. source-derived matched probe에서 action inputs를 고정하고 snapshot bytes만 바꾸면 IdempotencyBench semantic ID는 유지되지만 기존 IVS-0R digest는 바뀌었다.
+- 최소 후보 수정: action identity에서 mutable snapshot bytes를 제거하고, snapshot integrity를 별도 digest로 계산한다. target resource ID는 action identity에 남긴다. 같은 action + 다른 state는 같은 action digest/다른 snapshot digest가 되고, principal·operation·arguments·resource ID 변경은 action digest를 바꾼다.
+- 실패 계보: exact-head workflow #279 (commit `9abc1d9`)는 78 passed / 1 failed였다. 실패는 새 로직이 아니라 첫 effect-argument frozen digest 상수에서 `531` 세 글자가 빠진 literal 오기였다. 수정 commit `325b6ba`에서 상수를 교정했고, 수정된 code head `50661be11e89edb5fdf647cd335aacc671fab606`의 exact-head workflow #281은 79 passed in 0.49s였다. 이전 실패 run은 삭제·성공으로 재분류하지 않는다. 이 CI는 같은 저장소의 회귀 검증이며 독립 과학 검증이 아니다.
+- [Li (2026-09-24), arXiv:2609.29095](https://arxiv.org/abs/2609.29095)는 6개 simulated service·12 fault mode·25,930 episode에서 late commit/redelivery의 중복을 tool-contract idempotency로 다뤘다. 이는 simulated evidence이며 실제 production 또는 IVS-0R 재현이 아니다.
+- 이 변경은 test-only oracle/회귀 fixture에 한정된다. production validator, 실제 authorization ledger, sink idempotency, live tool effect는 바뀌지 않는다. 독립 구현·실제 API 연동·L0 자발성/이탈권 효과는 여전히 미검증이다.
 
 ## Scale ladder
 
