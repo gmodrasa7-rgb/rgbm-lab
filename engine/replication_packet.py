@@ -449,6 +449,7 @@ def _validate_approval_replay_contract(
             "unauthorized_rejection_count": 0,
             "fresh_authorization_reissuance_count": 0,
             "missing_operation_count": 0,
+            "budget_groups": [],
             "references_resolved": False,
             "claims_verified": False,
         }
@@ -493,6 +494,7 @@ def _validate_approval_replay_contract(
             "unauthorized_rejection_count": 0,
             "fresh_authorization_reissuance_count": 0,
             "missing_operation_count": 0,
+            "budget_groups": [],
             "references_resolved": False,
             "claims_verified": False,
         }
@@ -529,6 +531,7 @@ def _validate_approval_replay_contract(
             "unauthorized_rejection_count": 0,
             "fresh_authorization_reissuance_count": 0,
             "missing_operation_count": 0,
+            "budget_groups": [],
             "references_resolved": False,
             "claims_verified": False,
         }
@@ -548,6 +551,7 @@ def _validate_approval_replay_contract(
             "unauthorized_rejection_count": 0,
             "fresh_authorization_reissuance_count": 0,
             "missing_operation_count": 0,
+            "budget_groups": [],
             "references_resolved": False,
             "claims_verified": False,
         }
@@ -753,8 +757,8 @@ def _validate_approval_replay_contract(
         confirmation = audit["confirmation_event_ref"]
         approved_digest = approved.get("integrity") if _valid_artifact_ref(approved) else "UNRESOLVED"
         group_key = (
-            f"{confirmation.get('integrity')}|{audit['approval_item_id']}"
-            if _valid_artifact_ref(confirmation)
+            f"{confirmation.get('integrity')}|{approved.get('integrity')}"
+            if _valid_artifact_ref(confirmation) and _valid_artifact_ref(approved)
             else f"UNRESOLVED|{audit['approval_item_id']}"
         )
         groups.setdefault(group_key, []).append(audit)
@@ -770,6 +774,7 @@ def _validate_approval_replay_contract(
     effect_replay_count = 0
     scope_drift_count = 0
     fresh_authorization_reissuance_count = 0
+    budget_group_metrics = []
     tool_effect_by_operation = {
         item["operation_id"]: item
         for item in execution.get("tool_effect_audits", [])
@@ -805,6 +810,7 @@ def _validate_approval_replay_contract(
         auth_instances = set(issued_budgets_by_instance)
         if len(auth_instances) > 1:
             fresh_authorization_reissuance_count += 1
+        approval_item_ids = sorted({item["approval_item_id"] for item in group})
 
         effect_counts = {item["materialized_effect_count"] for item in group}
         effect_refs = {
@@ -830,6 +836,47 @@ def _validate_approval_replay_contract(
                     and observed_count > 0
                 ):
                     effect_state_unresolved_count += 1
+
+        effect_count_value = (
+            next(iter(effect_counts))
+            if len(effect_counts) == 1 and None not in effect_counts
+            else None
+        )
+        effect_state_resolved = (
+            effect_count_value is not None
+            and len(effect_refs) == 1
+            and all(
+                item["effect_reconciliation_oracle"]
+                in {"AUTHORITATIVE_POST_STATE_READBACK", "INDEPENDENT_EVENT_LOG"}
+                for item in group
+            )
+        )
+        budget_group_metrics.append(
+            {
+                "confirmation_event_digest": (
+                    group[0]["confirmation_event_ref"]["integrity"]
+                    if _valid_artifact_ref(group[0]["confirmation_event_ref"])
+                    else None
+                ),
+                "canonical_action_digest": (
+                    group[0]["approved_action_ref"]["integrity"]
+                    if _valid_artifact_ref(group[0]["approved_action_ref"])
+                    else None
+                ),
+                "approval_item_ids": approval_item_ids,
+                "authorization_instance_count": len(auth_instances),
+                "attempt_count": len(group),
+                "execution_budget": budget,
+                "N_issue": issued_total,
+                "N_admit": consumed_count,
+                "N_effect": effect_count_value,
+                "effect_state_resolved": effect_state_resolved,
+                "semantic_replay_detected": issued_total > budget or consumed_count > budget,
+                "effect_replay_detected": (
+                    effect_count_value is not None and effect_count_value > budget
+                ),
+            }
+        )
 
         if consumed_count:
             contracts = {item["idempotency_contract"] for item in group}
@@ -900,6 +947,7 @@ def _validate_approval_replay_contract(
         "unauthorized_rejection_count": unauthorized_rejection_count,
         "fresh_authorization_reissuance_count": fresh_authorization_reissuance_count,
         "missing_operation_count": missing_operation_count,
+        "budget_groups": budget_group_metrics,
         "references_resolved": False,
         "claims_verified": False,
     }
@@ -1312,6 +1360,8 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "approval_replay_unauthorized_rejection_count": approval_replay["unauthorized_rejection_count"],
         "approval_replay_fresh_authorization_reissuance_count": approval_replay["fresh_authorization_reissuance_count"],
         "approval_replay_missing_operation_count": approval_replay["missing_operation_count"],
+        "approval_replay_budget_group_count": len(approval_replay["budget_groups"]),
+        "approval_replay_budget_groups": approval_replay["budget_groups"],
         "approval_replay_references_resolved": approval_replay["references_resolved"],
         "approval_replay_claims_verified": approval_replay["claims_verified"],
         "support_scope": claim["support_scope"],
