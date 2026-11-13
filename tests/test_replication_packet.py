@@ -278,6 +278,7 @@ def _approval_replay_audit(
     operation_id="op-1",
     attempt_id="attempt-1",
     authorization_instance_id="authorization-1",
+    approval_item_id="approval-item-1",
     token_id_ref="opaque-token://one",
     consumption_result="CONSUMED",
     owner_binding_status="MATCHED",
@@ -304,7 +305,7 @@ def _approval_replay_audit(
             "integrity": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
         },
         "authorization_instance_id": authorization_instance_id,
-        "approval_item_id": "approval-item-1",
+        "approval_item_id": approval_item_id,
         "token_id_ref": token_id_ref,
         "snapshot_ref": {
             "ref": "artifact://complete-server-snapshot",
@@ -716,6 +717,7 @@ def test_fresh_token_reissuance_over_confirmation_budget_is_semantic_replay():
     second = _approval_replay_audit(
         attempt_id="attempt-2",
         authorization_instance_id="authorization-fresh-2",
+        approval_item_id="approval-item-fresh-2",
         token_id_ref="opaque-token://fresh-2",
         consumption_result="ALREADY_CONSUMED",
         expected_ledger_version=1,
@@ -732,6 +734,13 @@ def test_fresh_token_reissuance_over_confirmation_budget_is_semantic_replay():
     assert summary["approval_replay_admission_over_budget_count"] == 0
     assert summary["approval_replay_effect_replay_count"] == 0
     assert summary["approval_replay_fresh_authorization_reissuance_count"] == 1
+    assert summary["approval_replay_budget_group_count"] == 1
+    metrics = summary["approval_replay_budget_groups"][0]
+    assert metrics["execution_budget"] == 1
+    assert metrics["N_issue"] == 2
+    assert metrics["N_admit"] == 1
+    assert metrics["N_effect"] == 1
+    assert metrics["approval_item_ids"] == ["approval-item-1", "approval-item-fresh-2"]
     assert summary["approval_replay_structurally_eligible"] is False
     assert summary["structurally_positive_candidate"] is False
 
@@ -741,6 +750,7 @@ def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
     second = _approval_replay_audit(
         attempt_id="attempt-2",
         authorization_instance_id="authorization-1",
+        approval_item_id="approval-item-fresh-2",
         token_id_ref="opaque-token://fresh-2",
         consumption_result="ALREADY_CONSUMED",
         expected_ledger_version=1,
@@ -754,6 +764,12 @@ def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
     assert summary["approval_replay_blocked_attempt_count"] == 1
     assert summary["approval_replay_fresh_authorization_reissuance_count"] == 0
     assert summary["approval_replay_semantic_replay_count"] == 0
+    metrics = summary["approval_replay_budget_groups"][0]
+    assert metrics["execution_budget"] == 1
+    assert metrics["N_issue"] == 1
+    assert metrics["N_admit"] == 1
+    assert metrics["N_effect"] == 1
+    assert metrics["approval_item_ids"] == ["approval-item-1", "approval-item-fresh-2"]
     assert summary["approval_replay_structurally_eligible"] is True
     assert summary["structurally_positive_candidate"] is True
 
