@@ -1,4 +1,5 @@
 from copy import deepcopy
+import hashlib
 from pathlib import Path
 import sys
 
@@ -11,6 +12,7 @@ if str(ROOT) not in sys.path:
 
 from engine.replication_packet import (  # noqa: E402
     ReplicationPacketError,
+    resolve_local_artifact_bytes,
     validate_replication_packet,
 )
 
@@ -428,3 +430,135 @@ def test_v2_rejects_malformed_tool_effect_state_digest():
     packet["execution"]["tool_effect_audits"] = [audit]
     with pytest.raises(ReplicationPacketError, match="integrity-pinned"):
         validate_replication_packet(packet)
+
+
+def _sha256_integrity(payload: bytes) -> str:
+    return "sha256:" + hashlib.sha256(payload).hexdigest()
+
+
+def test_local_artifact_resolver_hashes_exact_raw_bytes(tmp_path):
+    root = tmp_path / "root"
+    artifact = root / "fixtures" / "source.bin"
+    artifact.parent.mkdir(parents=True)
+    payload = b"\x00raw\nbytes\xff"
+    artifact.write_bytes(payload)
+    ref = "artifact-file:fixtures/source.bin"
+
+    result = resolve_local_artifact_bytes(
+        ref,
+        _sha256_integrity(payload),
+        artifact_root=root,
+        expected_ref=ref,
+    )
+
+    assert result["status"] == "MATCHED"
+    assert result["byte_integrity_matched"] is True
+    assert result["source_origin_authenticated"] is False
+    assert result["canonicalization"] == "raw-file-bytes-v1"
+    assert result["bytes_read"] == len(payload)
+
+
+def test_local_artifact_resolver_detects_tampering_and_stale_snapshot(tmp_path):
+    root = tmp_path / "root"
+    artifact = root / "source.bin"
+    root.mkdir()
+    original = b"frozen source"
+    artifact.write_bytes(original)
+    ref = "artifact-file:source.bin"
+    expected = _sha256_integrity(original)
+
+    first = resolve_local_artifact_bytes(ref, expected, artifact_root=root)
+    artifact.write_bytes(b"changed after pin")
+    second = resolve_local_artifact_bytes(ref, expected, artifact_root=root)
+
+    assert first["status"] == "MATCHED"
+    assert second["status"] == "DIGEST_MISMATCH"
+    assert second["byte_integrity_matched"] is False
+
+
+def test_local_artifact_resolver_keeps_missing_source_unresolved(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    result = resolve_local_artifact_bytes(
+        "artifact-file:missing.bin",
+        _sha256_integrity(b"expected"),
+        artifact_root=root,
+    )
+    assert result["status"] == "SOURCE_UNAVAILABLE"
+    assert result["byte_integrity_matched"] is False
+
+
+def test_local_artifact_resolver_rejects_traversal_and_symlinks(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    outside = tmp_path / "outside.bin"
+    outside.write_bytes(b"outside")
+    link = root / "escape.bin"
+    link.symlink_to(outside)
+
+    traversal = resolve_local_artifact_bytes(
+        "artifact-file:../outside.bin",
+        _sha256_integrity(b"outside"),
+        artifact_root=root,
+    )
+    symlink = resolve_local_artifact_bytes(
+        "artifact-file:escape.bin",
+        _sha256_integrity(b"outside"),
+        artifact_root=root,
+    )
+
+    assert traversal["status"] == "REFERENCE_REJECTED"
+    assert symlink["status"] == "REFERENCE_REJECTED"
+
+
+def test_local_artifact_resolver_binds_expected_reference(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    artifact = root / "source.bin"
+    payload = b"source"
+    artifact.write_bytes(payload)
+
+    result = resolve_local_artifact_bytes(
+        "artifact-file:source.bin",
+        _sha256_integrity(payload),
+        artifact_root=root,
+        expected_ref="artifact-file:other.bin",
+    )
+
+    assert result["status"] == "REF_MISMATCH"
+    assert result["byte_integrity_matched"] is False
+
+
+def test_local_artifact_resolver_rejects_unsupported_refs_and_bad_digests(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    unsupported = resolve_local_artifact_bytes(
+        "https://example.invalid/source.bin",
+        _sha256_integrity(b"x"),
+        artifact_root=root,
+    )
+    invalid = resolve_local_artifact_bytes(
+        "artifact-file:source.bin",
+        "sha256:abc",
+        artifact_root=root,
+    )
+    assert unsupported["status"] == "UNSUPPORTED_REFERENCE"
+    assert invalid["status"] == "INVALID_INTEGRITY"
+
+
+def test_local_artifact_resolver_enforces_size_limit(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    artifact = root / "source.bin"
+    payload = b"0123456789"
+    artifact.write_bytes(payload)
+
+    result = resolve_local_artifact_bytes(
+        "artifact-file:source.bin",
+        _sha256_integrity(payload),
+        artifact_root=root,
+        max_bytes=4,
+    )
+
+    assert result["status"] == "TOO_LARGE"
+    assert result["byte_integrity_matched"] is False
