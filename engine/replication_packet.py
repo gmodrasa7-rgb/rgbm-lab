@@ -1000,7 +1000,115 @@ def _validate_approval_replay_contract(
     }
 
 
-def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
+def _resolve_packet_artifact_bytes(
+    packet: Mapping[str, Any],
+    *,
+    artifact_root: str | Path | None,
+) -> Dict[str, Any]:
+    """Resolve packet-declared artifact bytes without authenticating their origin.
+
+    The packet supplies both the reference and expected digest. A match therefore
+    proves byte/digest agreement only; it does not authenticate the packet author,
+    source origin, semantic identity, tool effect, or evaluator independence.
+    """
+    pairs = []
+
+    def collect(value: Any, path: str) -> None:
+        if isinstance(value, Mapping):
+            if "ref" in value and "integrity" in value:
+                pairs.append((path, value.get("ref"), value.get("integrity")))
+                return
+            for key, child in value.items():
+                if key in {"ref", "integrity"}:
+                    continue
+                collect(child, f"{path}.{key}")
+        elif isinstance(value, (list, tuple)):
+            for index, child in enumerate(value):
+                collect(child, f"{path}[{index}]")
+
+    collect(packet, "$")
+    execution = packet.get("execution")
+    if isinstance(execution, Mapping):
+        for ref_field, integrity_field in (
+            ("tool_inventory_ref", "tool_inventory_integrity"),
+            ("approval_replay_policy_ref", "approval_replay_policy_integrity"),
+        ):
+            if ref_field in execution or integrity_field in execution:
+                pairs.append(
+                    (
+                        f"$.execution.{ref_field}",
+                        execution.get(ref_field),
+                        execution.get(integrity_field),
+                    )
+                )
+
+    if artifact_root is None:
+        items = [
+            {"path": path, "status": "ARTIFACT_ROOT_NOT_PROVIDED"}
+            for path, _, _ in pairs
+        ]
+        return {
+            "state": "NOT_REQUESTED" if pairs else "NO_DECLARED_ARTIFACT_PAIRS",
+            "artifact_pair_count": len(pairs),
+            "matched_count": 0,
+            "digest_mismatch_count": 0,
+            "unresolved_count": 0,
+            "not_checked_count": len(pairs),
+            "all_declared_artifact_bytes_matched": False,
+            "expected_reference_binding_verified": False,
+            "source_origin_authenticated": False,
+            "semantic_identity_verified": False,
+            "tool_effects_verified": False,
+            "claims_verified": False,
+            "items": items,
+        }
+
+    items = []
+    for path, ref, integrity in pairs:
+        try:
+            resolution = resolve_local_artifact_bytes(
+                ref,
+                integrity,
+                artifact_root=artifact_root,
+            )
+        except Exception as exc:  # Fail closed; preserve the error class only.
+            resolution = {
+                "status": "RESOLUTION_ERROR",
+                "error_type": type(exc).__name__,
+                "byte_integrity_matched": False,
+                "source_origin_authenticated": False,
+            }
+        items.append({"path": path, "ref": ref, **resolution})
+
+    matched = sum(item.get("status") == "MATCHED" for item in items)
+    mismatched = sum(item.get("status") == "DIGEST_MISMATCH" for item in items)
+    unresolved = len(items) - matched - mismatched
+    all_matched = bool(items) and matched == len(items)
+    if not items:
+        state = "NO_DECLARED_ARTIFACT_PAIRS"
+    elif all_matched:
+        state = "ALL_DECLARED_BYTES_MATCHED"
+    else:
+        state = "PARTIAL_OR_UNRESOLVED"
+
+    return {
+        "state": state,
+        "artifact_pair_count": len(items),
+        "matched_count": matched,
+        "digest_mismatch_count": mismatched,
+        "unresolved_count": unresolved,
+        "not_checked_count": 0,
+        "all_declared_artifact_bytes_matched": all_matched,
+        "expected_reference_binding_verified": False,
+        "source_origin_authenticated": False,
+        "semantic_identity_verified": False,
+        "tool_effects_verified": False,
+        "claims_verified": False,
+        "items": items,
+    }
+
+
+def validate_replication_packet(packet: Mapping[str, Any], *, artifact_root: str | Path | None = None) -> Dict[str, Any]:
     """Validate packet structure without certifying scientific or real-world independence."""
 
     _require(
@@ -1377,6 +1485,11 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         and approval_replay["structurally_eligible"]
     )
 
+    artifact_byte_integrity = _resolve_packet_artifact_bytes(
+        packet,
+        artifact_root=artifact_root,
+    )
+
     return {
         "valid": True,
         "packet_id": packet["packet_id"],
@@ -1414,6 +1527,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "approval_replay_budget_groups": approval_replay["budget_groups"],
         "approval_replay_references_resolved": approval_replay["references_resolved"],
         "approval_replay_claims_verified": approval_replay["claims_verified"],
+        "artifact_byte_integrity": artifact_byte_integrity,
         "support_scope": claim["support_scope"],
         "interpretation": (
             "STRUCTURALLY_ELIGIBLE_FOR_SEPARATE_S06_S07_REVIEW"
