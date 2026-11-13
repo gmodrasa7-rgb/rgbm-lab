@@ -144,6 +144,13 @@ meta-level search policy는 별도로:
 - stronger counterexample discovery 없이 complexity 증가
 - meta-policy를 인증에 쓰는 동일 benchmark family에 tuning
 
+### Tool-effect evidence gate (replication packet v2)
+
+- A mutating tool's success message is not evidence that the advertised state transition occurred. The v2 packet requires an integrity-pinned tool inventory, a declared mutation scope, and per-operation tool-contract, pre-state, post-state, expected-effect and observed-effect references.
+- Evaluator oracles based only on `TOOL_RETURN_MESSAGE` or `AGENT_SELF_REPORT` cannot structurally confirm a mutation. Reported success without state-based confirmation remains visible as a separate count; `NOT_OCCURRED`, `PARTIAL`, `UNVERIFIED` and `UNKNOWN` never become positive support.
+- v1 packets remain readable for historical continuity but are non-promotable because mutation scope was not declared. A v2 packet's reference structure is not artifact verification: references are not dereferenced here, `positive_support_activated` remains false, and S06/S07 review is still required.
+- This gate is a bounded response to Bellibatlu, Wang & Zhang (2026), [arXiv:2609.37315](https://arxiv.org/abs/2609.37315), which audited 34 mutating tools across four benchmarks and reported seven tool defects plus one evaluator property. It does not establish that all tool benchmarks are defective or that the paper's checker is complete. Related component audit: Suh et al. (2026), [AgentSuite / PMLR 306](https://proceedings.mlr.press/v306/suh26a.html); adversarial shortcut evidence: Thaman (2026), [Reward Hacking Benchmark / PMLR 306](https://proceedings.mlr.press/v306/thaman26a.html).
+
 반복 감사 유형:
 **Declarative–Causal Coupling Failure** — rule/diagnostic/evidence label/governance gate가 존재하지만 실제 action/selection/state transition에 연결되지 않는 경우.
 
