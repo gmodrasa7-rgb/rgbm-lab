@@ -1270,14 +1270,31 @@ def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path
         approval_item_id="approval-item-1",
     )
 
-    # Two distinct receiver keys are attached to the same canonical action.
-    # A key-local idempotent sink therefore admits both unless the action
-    # identity / authorization ledger independently detects the semantic replay.
+    # Connect the fresh-key replay case to PR #155's restricted-profile
+    # test-only canonical identity oracle instead of injecting a hand-written label.
+    same_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture()
+    )
+    equivalent_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{ "tags": ["a","b"], "value":3, "record_id":"r-17" }'
+        )
+    )
+    different_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"record_id":"r-17","value":4,"tags":["a","b"]}'
+        )
+    )
+    assert equivalent_action_digest == same_action_digest
+    assert different_action_digest != same_action_digest
+
+    # Two distinct receiver keys now carry the same independently computed
+    # action digest. A key-local sink still admits both effects.
     oracle.apply_effect(
-        "fresh-key-1", idempotent=True, semantic_action_id="action://same"
+        "fresh-key-1", idempotent=True, semantic_action_id=same_action_digest
     )
     oracle.apply_effect(
-        "fresh-key-2", idempotent=True, semantic_action_id="action://same"
+        "fresh-key-2", idempotent=True, semantic_action_id=equivalent_action_digest
     )
     oracle_counts = oracle.counts(idempotent=True)
 
@@ -1285,7 +1302,7 @@ def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path
     try:
         same_action_effects = connection.execute(
             "SELECT COUNT(*) FROM idempotent_effects WHERE semantic_action_id = ?",
-            ("action://same",),
+            (same_action_digest,),
         ).fetchone()[0]
     finally:
         connection.close()
