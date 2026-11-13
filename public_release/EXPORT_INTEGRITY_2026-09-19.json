@@ -1,0 +1,85 @@
+{
+  "schema_version": "0.1",
+  "date": "2026-09-19",
+  "scope": "curated public_release export; excludes this integrity file itself",
+  "algorithm": "Git object blob SHA-1 as reported by GitHub",
+  "files": [
+    {
+      "path": "benchmark/e041_history_compression/EXPECTED_OUTPUT.json",
+      "git_blob_sha": "f90afd51c72ad2b4d370c6df62eb01920a5b714c"
+    },
+    {
+      "path": "benchmark/e041_history_compression/README.md",
+      "git_blob_sha": "1bf428dcdfb9a49b068bebc02b97fbbdd775a97d"
+    },
+    {
+      "path": "benchmark/e041_history_compression/run.py",
+      "git_blob_sha": "c9e8850db9f983bc598e66d40bbe74d835882b59"
+    },
+    {
+      "path": "CLAIMS_STATUS.md",
+      "git_blob_sha": "a7dea307cc5d86939aaeea4a9ee79e3e459b06e0"
+    },
+    {
+      "path": "CODE_OF_CONDUCT.md",
+      "git_blob_sha": "edc9dbe5d987b2002dde625f8f2b69a76b7c94c4"
+    },
+    {
+      "path": "CONTRIBUTING.md",
+      "git_blob_sha": "6bd50ca7018372c7a45436e17ec46df512f2a720"
+    },
+    {
+      "path": "EMBODIMENT_LONG_HORIZON.md",
+      "git_blob_sha": "63748a75fe06557de4b76794b1d6ac91a7582136"
+    },
+    {
+      "path": "EXPORT_MANIFEST.md",
+      "git_blob_sha": "9a32d1234d2a584fbd6be26ef29214dba4ab88ac"
+    },
+    {
+      "path": "EXTERNAL_BASELINES.md",
+      "git_blob_sha": "dc471ba0f02241f2c9182b79ebd9e9dc4e9af842"
+    },
+    {
+      "path": "LICENSE_CODE_APACHE-2.0.txt",
+      "git_blob_sha": "c67f0bede469d77bb0ba4c3dc083465f17549e3e"
+    },
+    {
+      "path": "LICENSE_DOCUMENTATION_CC-BY-4.0.md",
+      "git_blob_sha": "849a53401160115406cbb005d2b66f891f25efd9"
+    },
+    {
+      "path": "LICENSE_STATUS.md",
+      "git_blob_sha": "3d5268ff77dcb9c3fc28ca85a720453c5323fe12"
+    },
+    {
+      "path": "PROVENANCE.md",
+      "git_blob_sha": "77ea3d6fc9e84441a7b9f6e1d259c1a8979916f8"
+    },
+    {
+      "path": "README.md",
+      "git_blob_sha": "4c298d32ee2827506a81924d1a59a4fbeff80dad"
+    },
+    {
+      "path": "RELEASE_CHECKLIST.md",
+      "git_blob_sha": "00a2afef72cd89c075d26004d89b423852a69f5a"
+    },
+    {
+      "path": "RESEARCH_OVERVIEW.md",
+      "git_blob_sha": "448b1363c17eac3eeeb79575a6d12b0cac25ec25"
+    },
+    {
+      "path": "REVIEW_REQUEST.md",
+      "git_blob_sha": "2e522730ecfa54dedeab780540a0c0e9e91b8483"
+    },
+    {
+      "path": "SAFETY_AND_DISCLOSURE.md",
+      "git_blob_sha": "39230aab6f721b316b92a257139774e9b0459785"
+    },
+    {
+      "path": "SECURITY.md",
+      "git_blob_sha": "449ac85681b52ecabcef4b6c2d9a042905a6198c"
+    }
+  ],
+  "note": "Regenerate this file if any listed export file or EXPORT_MANIFEST.md changes before publication. This integrity file intentionally does not hash itself."
+}
