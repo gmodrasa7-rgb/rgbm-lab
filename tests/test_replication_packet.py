@@ -42,12 +42,12 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             ),
             "post_result_change_policy": "create a new packet/version",
             "record_status": "PROSPECTIVE_PINNED",
-            "integrity_ref": "sha256:precommitment-v1",
+            "integrity_ref": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
         },
         "artifact_boundary": {
             "source_commit_or_snapshot": "commit://abc123",
             "input_artifacts": [
-                {"ref": "artifact://input", "integrity": "sha256:input"}
+                {"ref": "artifact://input", "integrity": "sha256:2222222222222222222222222222222222222222222222222222222222222222"}
             ],
             "implementation_origin": (
                 "PROJECT_SUPPLIED"
@@ -62,7 +62,7 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             "commands": ["python -m pytest -q"],
             "randomness_policy": "fixed preregistered seeds",
             "tool_inventory_ref": "artifact://tool-inventory",
-            "tool_inventory_integrity": "sha256:tool-inventory",
+            "tool_inventory_integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
             "tool_effect_scope": "NO_MUTATING_TOOLS",
             "tool_effect_audits": [],
         },
@@ -91,7 +91,7 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             "output_artifacts": [],
             "deviations": [],
             "negative_null_preserved": True,
-            "precommitment_integrity_ref": "sha256:precommitment-v1",
+            "precommitment_integrity_ref": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
         },
         "provenance": {
             "created_at": "2026-09-22T00:00:00Z",
@@ -111,7 +111,7 @@ def _complete_supported(packet):
             "run_status": "COMPLETED",
             "result_class": "SUPPORTED_WITHIN_SCOPE",
             "output_artifacts": [
-                {"ref": "artifact://result", "integrity": "sha256:result"}
+                {"ref": "artifact://result", "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444"}
             ],
         }
     )
@@ -177,7 +177,7 @@ def test_nonpositive_completed_results_are_valid_and_preserved(result_class):
             "run_status": "COMPLETED",
             "result_class": result_class,
             "output_artifacts": [
-                {"ref": "artifact://result", "integrity": "sha256:result"}
+                {"ref": "artifact://result", "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444"}
             ],
         }
     )
@@ -228,7 +228,7 @@ def test_legacy_reconstructed_packet_cannot_be_positive_candidate():
 
 def test_result_record_must_preserve_prospective_precommitment_integrity():
     packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
-    packet["result_record"]["precommitment_integrity_ref"] = "sha256:tampered"
+    packet["result_record"]["precommitment_integrity_ref"] = "sha256:ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
     with pytest.raises(ReplicationPacketError, match="preserve the exact prospective precommitment"):
         validate_replication_packet(packet)
 
@@ -240,7 +240,7 @@ def test_preregistered_packet_cannot_contain_completed_result():
             "run_status": "COMPLETED",
             "result_class": "SUPPORTED_WITHIN_SCOPE",
             "output_artifacts": [
-                {"ref": "artifact://result", "integrity": "sha256:result"}
+                {"ref": "artifact://result", "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444"}
             ],
         }
     )
@@ -257,8 +257,8 @@ def _tool_effect_audit(status="CONFIRMED", oracle="AUTHORITATIVE_POST_STATE_READ
         "tool_reported_success": reported,
         "observed_effect_status": status,
         "evaluator_oracle_source": oracle,
-        "pre_state_artifact": {"ref": "artifact://pre", "integrity": "sha256:pre"},
-        "post_state_artifact": {"ref": "artifact://post", "integrity": "sha256:post"},
+        "pre_state_artifact": {"ref": "artifact://pre", "integrity": "sha256:5555555555555555555555555555555555555555555555555555555555555555"},
+        "post_state_artifact": {"ref": "artifact://post", "integrity": "sha256:6666666666666666666666666666666666666666666666666666666666666666"},
         "expected_effect_ref": "effect://expected",
         "observed_effect_ref": "effect://observed",
     }
@@ -269,6 +269,11 @@ def test_legacy_v1_packet_is_readable_but_not_positive_candidate():
     packet["schema"] = "project-intersection-replication-packet/v1"
     for field in ("tool_inventory_ref", "tool_inventory_integrity", "tool_effect_scope", "tool_effect_audits"):
         packet["execution"].pop(field)
+    # v1 remains readable with historical, non-canonical integrity strings.
+    packet["precommitment"]["integrity_ref"] = "sha256:legacy"
+    packet["result_record"]["precommitment_integrity_ref"] = "sha256:legacy"
+    packet["artifact_boundary"]["input_artifacts"][0]["integrity"] = "sha256:legacy"
+    packet["result_record"]["output_artifacts"][0]["integrity"] = "sha256:legacy"
     summary = validate_replication_packet(packet)
     assert summary["valid"] is True
     assert summary["structurally_positive_candidate"] is False
@@ -315,6 +320,8 @@ def test_state_readback_only_makes_packet_structurally_eligible_for_separate_rev
     packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
     packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
     packet["execution"]["tool_effect_audits"] = [_tool_effect_audit()]
+    # These 64-hex values are syntax fixtures, not computed source-byte hashes.
+    # A reference is still unresolved until its bytes are actually fetched and hashed.
     # A state-readback reference alone is insufficient: the packet still needs
     # an external attestation before it can be routed to separate S06/S07 review.
     summary = validate_replication_packet(packet)
@@ -374,3 +381,50 @@ def test_unknown_scope_preserves_reported_success_without_confirmed_effect():
     assert summary["structurally_positive_candidate"] is False
     assert summary["tool_effect_audit_state"] == "SCOPE_UNKNOWN"
     assert summary["reported_success_without_confirmed_effect_count"] == 1
+
+
+@pytest.mark.parametrize(
+    "bad_integrity",
+    [
+        "sha256:pre",
+        "sha256:" + "a" * 63,
+        "sha256:" + "G" * 64,
+        "sha512:" + "a" * 64,
+    ],
+)
+def test_v2_rejects_malformed_input_artifact_digest(bad_integrity):
+    packet = _packet()
+    packet["artifact_boundary"]["input_artifacts"][0]["integrity"] = bad_integrity
+    with pytest.raises(ReplicationPacketError, match="valid SHA-256 digest"):
+        validate_replication_packet(packet)
+
+
+def test_v2_rejects_malformed_precommitment_digest():
+    packet = _packet()
+    packet["precommitment"]["integrity_ref"] = "sha256:pre"
+    with pytest.raises(ReplicationPacketError, match="valid SHA-256 digest"):
+        validate_replication_packet(packet)
+
+
+def test_v2_rejects_malformed_tool_inventory_digest():
+    packet = _packet()
+    packet["execution"]["tool_inventory_integrity"] = "sha256:inventory"
+    with pytest.raises(ReplicationPacketError, match="valid SHA-256 digest"):
+        validate_replication_packet(packet)
+
+
+def test_v2_rejects_malformed_output_artifact_digest():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["result_record"]["output_artifacts"][0]["integrity"] = "sha256:result"
+    with pytest.raises(ReplicationPacketError, match="valid SHA-256 digest"):
+        validate_replication_packet(packet)
+
+
+def test_v2_rejects_malformed_tool_effect_state_digest():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    audit = _tool_effect_audit()
+    audit["post_state_artifact"]["integrity"] = "sha256:post"
+    packet["execution"]["tool_effect_audits"] = [audit]
+    with pytest.raises(ReplicationPacketError, match="integrity-pinned"):
+        validate_replication_packet(packet)
