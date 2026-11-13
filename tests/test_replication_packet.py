@@ -549,6 +549,93 @@ def _sha256_integrity(payload: bytes) -> str:
     return "sha256:" + hashlib.sha256(payload).hexdigest()
 
 
+def _write_packet_artifact(root, relative, payload):
+    path = root / relative
+    path.parent.mkdir(parents=True, exist_ok=True)
+    path.write_bytes(payload)
+    return {
+        "path": path,
+        "ref": f"artifact-file:{relative}",
+        "integrity": _sha256_integrity(payload),
+    }
+
+
+def _bind_local_packet_artifacts(packet, root):
+    input_artifact = _write_packet_artifact(root, "inputs/input.bin", b"input bytes")
+    inventory = _write_packet_artifact(root, "tools/inventory.json", b"tool inventory")
+    approval_policy = _write_packet_artifact(root, "policies/approval.json", b"approval policy")
+    packet["artifact_boundary"]["input_artifacts"] = [
+        {"ref": input_artifact["ref"], "integrity": input_artifact["integrity"]}
+    ]
+    packet["execution"]["tool_inventory_ref"] = inventory["ref"]
+    packet["execution"]["tool_inventory_integrity"] = inventory["integrity"]
+    packet["execution"]["approval_replay_policy_ref"] = approval_policy["ref"]
+    packet["execution"]["approval_replay_policy_integrity"] = approval_policy["integrity"]
+    return {
+        "input": input_artifact["path"],
+        "inventory": inventory["path"],
+        "approval_policy": approval_policy["path"],
+    }
+
+
+def test_packet_validator_resolves_declared_artifact_bytes_without_promoting_claim(tmp_path):
+    packet = _packet()
+    artifact_paths = _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+
+    summary = validate_replication_packet(packet, artifact_root=tmp_path / "artifacts")
+    integrity = summary["artifact_byte_integrity"]
+
+    assert integrity["state"] == "ALL_DECLARED_BYTES_MATCHED"
+    assert integrity["artifact_pair_count"] == 3
+    assert integrity["matched_count"] == 3
+    assert integrity["digest_mismatch_count"] == 0
+    assert integrity["unresolved_count"] == 0
+    assert integrity["all_declared_artifact_bytes_matched"] is True
+    assert integrity["expected_reference_binding_verified"] is False
+    assert integrity["source_origin_authenticated"] is False
+    assert integrity["semantic_identity_verified"] is False
+    assert integrity["tool_effects_verified"] is False
+    assert integrity["claims_verified"] is False
+    assert summary["positive_support_activated"] is False
+    assert summary["independence_verified"] is False
+    assert all(path.exists() for path in artifact_paths.values())
+
+
+def test_packet_validator_preserves_digest_mismatch_and_missing_artifact(tmp_path):
+    packet = _packet()
+    artifact_paths = _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+    first = validate_replication_packet(packet, artifact_root=tmp_path / "artifacts")
+    assert first["artifact_byte_integrity"]["all_declared_artifact_bytes_matched"] is True
+
+    artifact_paths["input"].write_bytes(b"tampered input")
+    artifact_paths["approval_policy"].unlink()
+    second = validate_replication_packet(packet, artifact_root=tmp_path / "artifacts")
+    integrity = second["artifact_byte_integrity"]
+
+    assert integrity["state"] == "PARTIAL_OR_UNRESOLVED"
+    assert integrity["matched_count"] == 1
+    assert integrity["digest_mismatch_count"] == 1
+    assert integrity["unresolved_count"] == 1
+    assert integrity["all_declared_artifact_bytes_matched"] is False
+    assert second["positive_support_activated"] is False
+    assert second["independence_verified"] is False
+
+
+def test_packet_validator_keeps_resolution_unrequested_or_unsupported_explicit(tmp_path):
+    not_requested = validate_replication_packet(_packet())
+    assert not_requested["artifact_byte_integrity"]["state"] == "NOT_REQUESTED"
+    assert not_requested["artifact_byte_integrity"]["not_checked_count"] == 3
+
+    unsupported = validate_replication_packet(_packet(), artifact_root=tmp_path)
+    integrity = unsupported["artifact_byte_integrity"]
+    assert integrity["state"] == "PARTIAL_OR_UNRESOLVED"
+    assert integrity["matched_count"] == 0
+    assert integrity["unresolved_count"] == 3
+    assert all(item["status"] == "UNSUPPORTED_REFERENCE" for item in integrity["items"])
+    assert unsupported["positive_support_activated"] is False
+    assert unsupported["independence_verified"] is False
+
+
 def _resolve_fifo_artifact_in_child(result_queue, artifact_root):
     result_queue.put(
         resolve_local_artifact_bytes(
