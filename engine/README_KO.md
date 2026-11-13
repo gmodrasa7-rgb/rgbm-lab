@@ -164,7 +164,7 @@ meta-level search policy는 별도로:
 
 참조: `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
 
-## Approval replay evidence gate — replication packet v3
+## Historical: Approval replay evidence gate — replication packet v3 (superseded)
 
 v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 별도 계수한다.
 
@@ -353,7 +353,7 @@ meta-level search policy는 별도로:
 
 참조: `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
 
-## Approval replay evidence gate — replication packet v3
+## Approval replay evidence gate — replication packet v4 (v3 compatibility)
 
 v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 별도 계수한다.
 
@@ -363,16 +363,19 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - `CONSUMED`가 예산을 넘으면 `SEMANTIC_REPLAY_DETECTED`; 실제 materialized effect 수가 예산을 넘으면 `EFFECT_REPLAY_DETECTED`로 별도 판정한다.
 - `ALREADY_CONSUMED`, `STALE_SNAPSHOT`, `OWNER_MISMATCH`는 성공으로 합치지 않고 차단 결과로 보존한다. 승인 action과 실행 action의 digest 불일치, 소유자 검사 우회, ledger 버전 모순은 비적격이다.
 - 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
-- v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
+- v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시한다. v3는 읽을 수 있으나 `CONSUMED` pre-state binding이 없는 attempt는 `UNRESOLVED`로 두고 구조적 적격 후보에서 제외한다. v4가 현재 schema이며 `UNKNOWN` 범위는 승격 불가다.
 
 `approved_action_ref`의 action identity는 사용자 principal, canonical tool operation, 전체 arguments, **target resource ID**를 묶는다. 변경 가능한 pre-state bytes는 action identity에서 제외하고 별도 `pre_state_artifact` integrity digest로 보존한다. 같은 승인 이벤트·같은 action의 재시도에서 상태가 먼저 바뀌었다는 이유로 action identity가 바뀌면 replay grouping을 우회할 수 있기 때문이다. 상태 버전이 작업 의미 자체에 포함되는 도구는 mutable snapshot 전체 대신 명시적 immutable version/ETag를 tool contract의 precondition으로 기록한다. 이 규칙은 현재 test-only oracle 후보이며 production canonicalizer가 아니다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
+- **v4 commit-time binding:** `CONSUMED` 승인 attempt는 `approved_pre_state_artifact`의 정확한 ref·SHA-256이 같은 `operation_id`의 `tool_effect_audits[].pre_state_artifact`와 일치해야 한다. 불일치는 `PRE_STATE_BINDING_MISMATCH`, 누락·해석불가는 `UNRESOLVED`로 비적격 처리한다. v3는 계속 읽되 `CONSUMED` pre-state binding이 없으므로 구조적 적격 후보로 승격하지 않는다. 이 비교는 packet 내 증거 연결만 검사하며 source byte 재해시, commit-time runtime enforcement, atomic check-and-write를 증명하지 않는다.
 
 **중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
 
 선행연구:
 - Xu, Fan, Wang, Li & Liu (2026), [Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions](https://arxiv.org/abs/2608.01710) — 10,152개 agent trajectory에서 의미상 재제안과 fresh reissuance를 조사. 저자들의 CapLease/Server Ledger 결과는 trusted non-rollback ledger 및 idempotent sink 가정과 구분해 읽는다.
 - Li (2026), [Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents](https://arxiv.org/abs/2609.29095) — 6개 simulated service, 12 fault mode, 25,930 episodes. late commit·redelivery에서는 read-back만으로 exact-once를 보장할 수 없다는 반례를 제시한다. simulated environment와 gateway 고정 등 저자 한계를 유지한다.
-- [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/) — snapshot 소유권·인증·원자적 consume·replay 방지를 앱 서버가 담당해야 하며, snapshot consume 자체가 tool side effect의 exactly-once를 보장하지 않는다고 명시한다.
+- [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/) — snapshot 소유권·인증·원자적 consume·replay 방지를 앱 서버가 담당해야 하며, snapshot consume 자체가 tool side effect의 exactly-once를 보장하지 않는다고 명시한다. 승인 대기 중 위험이 변할 수 있으므로 기본 tool-input guardrail도 승인 직후 실행 직전에 다시 돈다.
+- Santos-Grueiro (2026-07-11), [Temporary Authority, Permanent Effects: Commit-Time Authorization for LLM Agents, arXiv:2607.10487](https://arxiv.org/abs/2607.10487) — 프리프린트의 통제된 54-task/270-run suite에서 216개 authority-invalidating row 중 207개가 stale authority 이후 commit했고, visible endpoint는 262/270에 도달했다고 보고한다. 저자도 deployment prevalence가 아닌 sandbox stress-test로 한정한다. 익명 artifact 링크는 원문에 있지만 이번 실행에서 fetch가 차단되어 코드 독립 재현은 미수행.
+- IETF, [RFC 9110 §13.1.1 If-Match](https://www.rfc-editor.org/rfc/rfc9110.html#section-13.1.1) — 강한 entity-tag 비교로 현재 representation이 승인된 버전과 다르면 상태 변경 요청을 적용하지 않게 해 lost update를 방지하는 표준 선례다.
 
 , `€`, `£`를 모두 제거한 뒤 Decimal로 비교한다. 따라서 이 구현의 matcher에서는 `$450`, `€450`, `£450`가 모두 `450`으로 정규화된다. 해당 benchmark의 `Effect.semantic_id`는 task·tool·선택된 인수 필드를 기준으로 idempotency key를 무시한다.
 - 이 동작은 해당 benchmark의 제한된 task/tool 계약에서 쓰는 **도메인별 matcher**이지 보편적인 action identity 규칙이 아니다. 통화 단위가 의미를 갖는 작업에 일반화하면 서로 다른 효과를 하나로 합치는 false positive가 생길 수 있다.
