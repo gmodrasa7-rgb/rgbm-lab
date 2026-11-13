@@ -1573,7 +1573,7 @@ def test_action_identity_preserves_currency_unit_boundary_against_external_match
     [
         (
             {"arguments_json": b'{"record_id":"r-17","value":4,"tags":["a","b"]}'},
-            "sha256:9b1de161bad13aa9ff5534ff7eef4052c2c4a59f3b1ca2d42ca18b463bf19",
+            "sha256:9b1de161bad13aa9ff5534ff7eef4052c2c4a59f3b1ca2d42ca18b463531bf19",
         ),
         (
             {"principal_id": "principal://bob"},
