@@ -1494,7 +1494,7 @@ def test_action_identity_frozen_vectors_separate_security_relevant_fields(overri
         b'{"\\u00e9":1}',
         b'[]',
         b'{"x":1} trailing',
-        b"\\xff",
+        bytes([0xFF]),
     ],
 )
 def test_action_identity_rejects_ambiguous_or_out_of_profile_arguments(arguments_json):
