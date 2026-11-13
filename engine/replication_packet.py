@@ -73,6 +73,7 @@ APPROVAL_REPLAY_AUDIT_FIELDS = {
     "approved_action_ref",
     "executed_action_ref",
     "execution_budget",
+    "issued_budget",
     "expected_ledger_version",
     "observed_ledger_version",
     "consumption_result",
@@ -440,6 +441,8 @@ def _validate_approval_replay_contract(
             "gate_applied": False,
             "attempt_count": 0,
             "semantic_replay_count": 0,
+            "authorization_issuance_over_budget_count": 0,
+            "authorization_admission_over_budget_count": 0,
             "effect_replay_count": 0,
             "blocked_replay_attempt_count": 0,
             "stale_snapshot_rejection_count": 0,
@@ -640,6 +643,13 @@ def _validate_approval_replay_contract(
             code="replication_packet.approval_execution_budget_invalid",
             context={"index": index},
         )
+        issued_budget = audit["issued_budget"]
+        _require(
+            isinstance(issued_budget, int) and not isinstance(issued_budget, bool) and issued_budget > 0,
+            f"approval_replay_audits[{index}].issued_budget must be a positive integer",
+            code="replication_packet.approval_issued_budget_invalid",
+            context={"index": index},
+        )
         for field in ("expected_ledger_version", "observed_ledger_version"):
             value = audit[field]
             _require(
@@ -749,6 +759,8 @@ def _validate_approval_replay_contract(
     duplicate_attempt_count = len(attempt_ids) - len(set(attempt_ids))
 
     semantic_replay_count = 0
+    authorization_issuance_over_budget_count = 0
+    authorization_admission_over_budget_count = 0
     effect_replay_count = 0
     scope_drift_count = 0
     fresh_authorization_reissuance_count = 0
@@ -768,10 +780,23 @@ def _validate_approval_replay_contract(
         if len(budgets) != 1 or len(approved_digests) != 1 or len(owners) != 1:
             scope_drift_count += 1
         budget = min(budgets) if budgets else 0
+        issued_budgets_by_instance = {}
+        for item in group:
+            instance_id = item["authorization_instance_id"]
+            issued = item["issued_budget"]
+            if instance_id in issued_budgets_by_instance and issued_budgets_by_instance[instance_id] != issued:
+                scope_drift_count += 1
+            else:
+                issued_budgets_by_instance[instance_id] = issued
+        issued_total = sum(issued_budgets_by_instance.values())
         consumed_count = sum(item["consumption_result"] == "CONSUMED" for item in group)
+        if issued_total > budget:
+            authorization_issuance_over_budget_count += 1
         if consumed_count > budget:
+            authorization_admission_over_budget_count += 1
+        if issued_total > budget or consumed_count > budget:
             semantic_replay_count += 1
-        auth_instances = {item["authorization_instance_id"] for item in group}
+        auth_instances = set(issued_budgets_by_instance)
         if len(auth_instances) > 1:
             fresh_authorization_reissuance_count += 1
 
@@ -802,8 +827,18 @@ def _validate_approval_replay_contract(
 
         if consumed_count:
             contracts = {item["idempotency_contract"] for item in group}
+            contract_refs = {
+                item["idempotency_contract_ref"].get("integrity")
+                for item in group
+                if _valid_artifact_ref(item["idempotency_contract_ref"])
+            }
             keys = {item["idempotency_key_ref"] for item in group}
-            if contracts != {"AT_MOST_ONCE"} or len(keys) != 1 or None in keys:
+            if (
+                contracts != {"AT_MOST_ONCE"}
+                or len(contract_refs) != 1
+                or len(keys) != 1
+                or None in keys
+            ):
                 idempotency_unresolved_count += 1
 
     structurally_eligible = (
@@ -851,6 +886,8 @@ def _validate_approval_replay_contract(
         "gate_applied": True,
         "attempt_count": len(audits),
         "semantic_replay_count": semantic_replay_count,
+        "authorization_issuance_over_budget_count": authorization_issuance_over_budget_count,
+        "authorization_admission_over_budget_count": authorization_admission_over_budget_count,
         "effect_replay_count": effect_replay_count,
         "blocked_replay_attempt_count": blocked_replay_attempt_count,
         "stale_snapshot_rejection_count": stale_snapshot_rejection_count,
