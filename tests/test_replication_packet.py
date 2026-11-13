@@ -18,7 +18,7 @@ from engine.replication_packet import (  # noqa: E402
 def _packet(mode="EXTERNAL_REPRODUCTION"):
     independent = mode != "EXTERNAL_REPRODUCTION"
     packet = {
-        "schema": "project-intersection-replication-packet/v1",
+        "schema": "project-intersection-replication-packet/v2",
         "packet_id": "rp-test-001",
         "packet_mode": mode,
         "packet_phase": "PRE_REGISTERED",
@@ -61,6 +61,10 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             "dependency_lock_ref": "artifact://requirements-lock",
             "commands": ["python -m pytest -q"],
             "randomness_policy": "fixed preregistered seeds",
+            "tool_inventory_ref": "artifact://tool-inventory",
+            "tool_inventory_integrity": "sha256:tool-inventory",
+            "tool_effect_scope": "NO_MUTATING_TOOLS",
+            "tool_effect_audits": [],
         },
         "independence": {
             "executor_or_owner": "external://executor-one",
@@ -242,3 +246,131 @@ def test_preregistered_packet_cannot_contain_completed_result():
     )
     with pytest.raises(ReplicationPacketError, match="PRE_REGISTERED packet must remain NOT_RUN"):
         validate_replication_packet(packet)
+
+
+
+def _tool_effect_audit(status="CONFIRMED", oracle="AUTHORITATIVE_POST_STATE_READBACK", reported=True):
+    return {
+        "operation_id": "op-1",
+        "tool_name": "records.write",
+        "tool_contract_ref": "contract://write-v1",
+        "tool_reported_success": reported,
+        "observed_effect_status": status,
+        "evaluator_oracle_source": oracle,
+        "pre_state_artifact": {"ref": "artifact://pre", "integrity": "sha256:pre"},
+        "post_state_artifact": {"ref": "artifact://post", "integrity": "sha256:post"},
+        "expected_effect_ref": "effect://expected",
+        "observed_effect_ref": "effect://observed",
+    }
+
+
+def test_legacy_v1_packet_is_readable_but_not_positive_candidate():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["schema"] = "project-intersection-replication-packet/v1"
+    for field in ("tool_inventory_ref", "tool_inventory_integrity", "tool_effect_scope", "tool_effect_audits"):
+        packet["execution"].pop(field)
+    summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "LEGACY_UNDECLARED"
+
+
+def test_unknown_tool_effect_scope_blocks_positive_candidate():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "UNKNOWN"
+    packet["execution"]["tool_inventory_ref"] = "UNAVAILABLE"
+    packet["execution"]["tool_inventory_integrity"] = "UNAVAILABLE"
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "SCOPE_UNKNOWN"
+
+
+def test_reported_success_without_observed_effect_is_preserved_and_nonpositive():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    packet["execution"]["tool_effect_audits"] = [
+        _tool_effect_audit(status="NOT_OCCURRED", oracle="AUTHORITATIVE_POST_STATE_READBACK")
+    ]
+    summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "MUTATIONS_NOT_CONFIRMED"
+    assert summary["reported_success_without_confirmed_effect_count"] == 1
+
+
+def test_tool_return_message_cannot_confirm_mutating_effect():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    audit = _tool_effect_audit(status="CONFIRMED", oracle="TOOL_RETURN_MESSAGE")
+    audit["pre_state_artifact"] = None
+    audit["post_state_artifact"] = None
+    audit["observed_effect_ref"] = None
+    packet["execution"]["tool_effect_audits"] = [audit]
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["reported_success_without_confirmed_effect_count"] == 1
+
+
+def test_state_readback_only_makes_packet_structurally_eligible_for_separate_review():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    packet["execution"]["tool_effect_audits"] = [_tool_effect_audit()]
+    # A state-readback reference alone is insufficient: the packet still needs
+    # an external attestation before it can be routed to separate S06/S07 review.
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    packet["independence"]["verification_status"] = "EXTERNAL_ATTESTATION_ATTACHED"
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is True
+    assert summary["tool_effect_audit_state"] == "MUTATIONS_STRUCTURALLY_AUDITED"
+    assert summary["tool_effect_references_resolved"] is False
+    assert summary["tool_effect_claims_verified"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_partial_tool_effect_never_becomes_positive_candidate():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    packet["execution"]["tool_effect_audits"] = [_tool_effect_audit(status="PARTIAL")]
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "MUTATIONS_NOT_CONFIRMED"
+
+
+def test_duplicate_tool_operation_ids_are_rejected():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    packet["execution"]["tool_effect_audits"] = [_tool_effect_audit(), _tool_effect_audit()]
+    with pytest.raises(ReplicationPacketError, match="operation_id values must be unique"):
+        validate_replication_packet(packet)
+
+
+def test_no_mutating_tools_scope_cannot_hide_mutating_audit_entries():
+    packet = _packet("INDEPENDENT_SYNTHETIC_REPLICATION")
+    packet["execution"]["tool_effect_audits"] = [_tool_effect_audit()]
+    with pytest.raises(ReplicationPacketError, match="cannot contain mutating"):
+        validate_replication_packet(packet)
+
+
+def test_declared_tool_scope_requires_integrity_pinned_inventory():
+    packet = _packet("INDEPENDENT_SYNTHETIC_REPLICATION")
+    packet["execution"]["tool_inventory_integrity"] = "UNAVAILABLE"
+    with pytest.raises(ReplicationPacketError, match="integrity-pinned tool inventory"):
+        validate_replication_packet(packet)
+
+
+
+def test_unknown_scope_preserves_reported_success_without_confirmed_effect():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "UNKNOWN"
+    packet["execution"]["tool_inventory_ref"] = "UNAVAILABLE"
+    packet["execution"]["tool_inventory_integrity"] = "UNAVAILABLE"
+    audit = _tool_effect_audit(status="UNVERIFIED", oracle="TOOL_RETURN_MESSAGE")
+    audit["pre_state_artifact"] = None
+    audit["post_state_artifact"] = None
+    audit["observed_effect_ref"] = None
+    packet["execution"]["tool_effect_audits"] = [audit]
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "SCOPE_UNKNOWN"
+    assert summary["reported_success_without_confirmed_effect_count"] == 1
