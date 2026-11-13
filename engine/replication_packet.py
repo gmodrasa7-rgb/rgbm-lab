@@ -1,7 +1,11 @@
 from __future__ import annotations
 
+import errno
+import hashlib
 import json
+import os
 import re
+import stat
 from pathlib import Path
 from typing import Any, Dict, Mapping
 
@@ -129,6 +133,150 @@ def _require_fields(obj: Mapping[str, Any], fields, *, section: str) -> None:
         code="replication_packet.required_fields_missing",
         context={"section": section, "missing": missing},
     )
+
+
+
+def resolve_local_artifact_bytes(
+    ref: str,
+    integrity: str,
+    *,
+    artifact_root: str | Path,
+    expected_ref: str | None = None,
+    max_bytes: int = 64 * 1024 * 1024,
+) -> Dict[str, Any]:
+    """Resolve one local artifact reference and hash its exact raw bytes.
+
+    This proves byte/digest agreement only. It does not authenticate source origin,
+    semantic identity, snapshot authority, tool effects, or evaluator independence.
+    """
+    def _result(status: str, **extra) -> Dict[str, Any]:
+        return {
+            "status": status,
+            "byte_integrity_matched": status == "MATCHED",
+            "source_origin_authenticated": False,
+            "canonicalization": "raw-file-bytes-v1",
+            **extra,
+        }
+
+    if not _valid_sha256_integrity(integrity):
+        return _result("INVALID_INTEGRITY")
+    if expected_ref is not None and (
+        not isinstance(expected_ref, str) or ref != expected_ref
+    ):
+        return _result("REF_MISMATCH")
+    if not isinstance(ref, str) or not ref.startswith("artifact-file:"):
+        return _result("UNSUPPORTED_REFERENCE")
+
+    relative = ref[len("artifact-file:"):]
+    if (
+        not relative
+        or relative.startswith("/")
+        or "\\" in relative
+        or "\x00" in relative
+        or re.fullmatch(r"[A-Za-z0-9._/-]+", relative) is None
+        or any(part in {"", ".", ".."} for part in relative.split("/"))
+    ):
+        return _result("REFERENCE_REJECTED")
+    if (
+        not isinstance(max_bytes, int)
+        or isinstance(max_bytes, bool)
+        or max_bytes <= 0
+    ):
+        return _result("INVALID_SIZE_LIMIT")
+    if not isinstance(artifact_root, (str, os.PathLike)):
+        return _result("INVALID_ROOT")
+    if (
+        os.open not in getattr(os, "supports_dir_fd", set())
+        or not hasattr(os, "O_NOFOLLOW")
+        or not hasattr(os, "O_DIRECTORY")
+    ):
+        return _result("UNSUPPORTED_PLATFORM")
+
+    root_fd = None
+    opened_dirs = []
+    file_fd = None
+    try:
+        root = Path(artifact_root).resolve(strict=True)
+        root_fd = os.open(
+            str(root), os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+        )
+        parent_fd = root_fd
+        parts = relative.split("/")
+        for part in parts[:-1]:
+            next_fd = os.open(
+                part,
+                os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW,
+                dir_fd=parent_fd,
+            )
+            opened_dirs.append(next_fd)
+            parent_fd = next_fd
+        file_fd = os.open(
+            parts[-1],
+            os.O_RDONLY | os.O_NOFOLLOW,
+            dir_fd=parent_fd,
+        )
+        with os.fdopen(file_fd, "rb", closefd=True) as handle:
+            file_fd = None
+            before = os.fstat(handle.fileno())
+            if not stat.S_ISREG(before.st_mode):
+                return _result("REFERENCE_REJECTED")
+            if before.st_size > max_bytes:
+                return _result("TOO_LARGE", bytes_read=0)
+
+            digest = hashlib.sha256()
+            total = 0
+            while True:
+                chunk = handle.read(1024 * 1024)
+                if not chunk:
+                    break
+                total += len(chunk)
+                if total > max_bytes:
+                    return _result("TOO_LARGE", bytes_read=total)
+                digest.update(chunk)
+
+            after = os.fstat(handle.fileno())
+            stable_fields = (
+                "st_dev", "st_ino", "st_size", "st_mtime_ns", "st_ctime_ns"
+            )
+            if any(
+                getattr(before, field) != getattr(after, field)
+                for field in stable_fields
+            ):
+                return _result("SOURCE_CHANGED_DURING_READ", bytes_read=total)
+
+        observed = "sha256:" + digest.hexdigest()
+        status = "MATCHED" if observed == integrity else "DIGEST_MISMATCH"
+        return _result(
+            status,
+            bytes_read=total,
+            observed_integrity=observed,
+        )
+    except FileNotFoundError:
+        return _result("SOURCE_UNAVAILABLE")
+    except PermissionError:
+        return _result("ACCESS_BLOCKED")
+    except RuntimeError:
+        return _result("REFERENCE_REJECTED")
+    except OSError as exc:
+        if exc.errno in {errno.ELOOP, errno.ENOTDIR, errno.EISDIR}:
+            return _result("REFERENCE_REJECTED")
+        return _result("UNRESOLVED", error_type=type(exc).__name__)
+    finally:
+        if file_fd is not None:
+            try:
+                os.close(file_fd)
+            except OSError:
+                pass
+        for fd in reversed(opened_dirs):
+            try:
+                os.close(fd)
+            except OSError:
+                pass
+        if root_fd is not None:
+            try:
+                os.close(root_fd)
+            except OSError:
+                pass
 
 
 def _valid_artifact_ref(value: Any) -> bool:
