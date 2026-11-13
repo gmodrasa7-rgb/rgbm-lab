@@ -1531,6 +1531,65 @@ def test_action_identity_excludes_mutable_pre_state_but_keeps_snapshot_integrity
     assert before_state != after_state
 
 
+def test_action_and_pre_state_digests_remain_separate_in_replication_packet():
+    fixture = _canonical_action_identity_fixture()
+    changed_state = {
+        **fixture,
+        "target_resource_bytes": b'{"id":"r-17","balance":9}',
+    }
+    action_digest = _independent_action_identity_digest(**fixture)
+    changed_action_digest = _independent_action_identity_digest(**changed_state)
+    pre_state_digest = _target_resource_snapshot_digest(fixture["target_resource_bytes"])
+    changed_pre_state_digest = _target_resource_snapshot_digest(
+        changed_state["target_resource_bytes"]
+    )
+
+    assert action_digest == changed_action_digest
+    assert pre_state_digest != changed_pre_state_digest
+
+    packets = []
+    for suffix, state_digest in (
+        ("before", pre_state_digest),
+        ("after", changed_pre_state_digest),
+    ):
+        packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+        packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+        effect_audit = _tool_effect_audit(operation_id=f"op-{suffix}")
+        effect_audit["pre_state_artifact"] = {
+            "ref": f"artifact://pre-state-{suffix}",
+            "integrity": state_digest,
+        }
+        packet["execution"]["tool_effect_audits"] = [effect_audit]
+
+        packet["execution"]["approval_replay_scope"] = "REQUIRED"
+        action_hex = action_digest.removeprefix("sha256:")
+        replay_audit = _approval_replay_audit(
+            operation_id=f"op-{suffix}",
+            approved_action_integrity=action_hex,
+            executed_action_integrity=action_hex,
+        )
+        packet["execution"]["approval_replay_audits"] = [replay_audit]
+
+        summary = validate_replication_packet(packet)
+        assert summary["valid"] is True
+        assert summary["positive_support_activated"] is False
+        assert summary["tool_effect_references_resolved"] is False
+        assert summary["approval_replay_references_resolved"] is False
+        assert summary["approval_replay_claims_verified"] is False
+        packets.append(packet)
+
+    before = packets[0]["execution"]
+    after = packets[1]["execution"]
+    assert (
+        before["approval_replay_audits"][0]["approved_action_ref"]["integrity"]
+        == after["approval_replay_audits"][0]["approved_action_ref"]["integrity"]
+    )
+    assert (
+        before["tool_effect_audits"][0]["pre_state_artifact"]["integrity"]
+        != after["tool_effect_audits"][0]["pre_state_artifact"]["integrity"]
+    )
+
+
 # Frozen outputs observed from IdempotencyBench world.py at commit
 # e8ce22c066c2e21968f747b7116373526b21cccc; not a copied upstream function.
 _EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS = {"$450": "450", "€450": "450"}
