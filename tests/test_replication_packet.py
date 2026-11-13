@@ -1277,7 +1277,8 @@ def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path
     )
     equivalent_action_digest = _independent_action_identity_digest(
         **_canonical_action_identity_fixture(
-            arguments_json=b'{ "tags": ["a","b"], "value":3, "record_id":"r-17" }'
+            arguments_json=b'{ "tags": ["a","b"], "value":3, "record_id":"r-17" }',
+            target_resource_bytes=b'{"id":"r-17","balance":9}',
         )
     )
     different_action_digest = _independent_action_identity_digest(
@@ -1440,14 +1441,14 @@ def _independent_action_identity_digest(
     target_resource_id,
     target_resource_bytes,
 ):
-    """Test-only restricted identity oracle; no authentication or runtime enforcement."""
+    """Test-only restricted action identity; mutable state is hashed separately."""
     _identity_validate_identifier(principal_id)
     _identity_validate_identifier(tool_operation_id, operation=True)
     _identity_validate_identifier(target_resource_id)
     if not isinstance(arguments_json, bytes) or len(arguments_json) > _ACTION_IDENTITY_MAX_INPUT_BYTES:
         raise ValueError("arguments must be bounded raw JSON bytes")
     if not isinstance(target_resource_bytes, bytes) or len(target_resource_bytes) > _ACTION_IDENTITY_MAX_INPUT_BYTES:
-        raise ValueError("target resource must be bounded raw bytes")
+        raise ValueError("pre-state snapshot must be bounded raw bytes")
 
     parsed_arguments = json.loads(
         arguments_json.decode("utf-8", "strict"),
@@ -1460,12 +1461,11 @@ def _independent_action_identity_digest(
         raise ValueError("tool arguments must be a JSON object")
     _identity_validate_json_value(parsed_arguments)
 
+    # Mutable pre-state bytes are integrity evidence, not part of action identity.
     envelope = {
         "arguments": parsed_arguments,
         "principal_id": principal_id,
         "resource_id": target_resource_id,
-        "resource_length": len(target_resource_bytes),
-        "resource_sha256": hashlib.sha256(target_resource_bytes).hexdigest(),
         "tool_operation_id": tool_operation_id,
         "version": "ivs0r-action-identity-test-v1",
     }
@@ -1478,6 +1478,13 @@ def _independent_action_identity_digest(
     ).encode("utf-8", "strict")
     digest = hashlib.sha256(_ACTION_IDENTITY_DOMAIN + canonical_envelope).hexdigest()
     return "sha256:" + digest
+
+
+def _target_resource_snapshot_digest(target_resource_bytes):
+    """Hash mutable pre-state bytes independently from semantic action identity."""
+    if not isinstance(target_resource_bytes, bytes) or len(target_resource_bytes) > _ACTION_IDENTITY_MAX_INPUT_BYTES:
+        raise ValueError("pre-state snapshot must be bounded raw bytes")
+    return "sha256:" + hashlib.sha256(target_resource_bytes).hexdigest()
 
 
 def _canonical_action_identity_fixture(**overrides):
@@ -1494,7 +1501,7 @@ def _canonical_action_identity_fixture(**overrides):
 
 def test_independent_action_identity_oracle_matches_frozen_equivalence_vector():
     digest = _independent_action_identity_digest(**_canonical_action_identity_fixture())
-    assert digest == "sha256:6b2cf01a334f0f82f11c3ef4c804e6c123e7ed3545fe87f7e70ba13a14db8b22"
+    assert digest == "sha256:277f27b55a135f55a2336d44f5c6b90b34cbb75d7d702dc25788a89ff9ddface"
 
     reordered = _independent_action_identity_digest(
         **_canonical_action_identity_fixture(
@@ -1506,6 +1513,22 @@ def test_independent_action_identity_oracle_matches_frozen_equivalence_vector():
     )
     assert reordered == digest
     assert escaped == digest
+
+
+def test_action_identity_excludes_mutable_pre_state_but_keeps_snapshot_integrity():
+    fixture = _canonical_action_identity_fixture()
+    changed_state = {
+        **fixture,
+        "target_resource_bytes": b'{"id":"r-17","balance":9}',
+    }
+
+    before_action = _independent_action_identity_digest(**fixture)
+    after_action = _independent_action_identity_digest(**changed_state)
+    before_state = _target_resource_snapshot_digest(fixture["target_resource_bytes"])
+    after_state = _target_resource_snapshot_digest(changed_state["target_resource_bytes"])
+
+    assert before_action == after_action
+    assert before_state != after_state
 
 
 # Frozen outputs observed from IdempotencyBench world.py at commit
@@ -1550,35 +1573,31 @@ def test_action_identity_preserves_currency_unit_boundary_against_external_match
     [
         (
             {"arguments_json": b'{"record_id":"r-17","value":4,"tags":["a","b"]}'},
-            "sha256:4bd9a927910466a0498c25e82a35655947a937f384038a84ec301afa5af50fe8",
+            "sha256:9b1de161bad13aa9ff5534ff7eef4052c2c4a59f3b1ca2d42ca18b463bf19",
         ),
         (
             {"principal_id": "principal://bob"},
-            "sha256:970cc8c0f9bc4b34d6e13e055abcf653e994957c563497aa98f61f9e46ed7740",
+            "sha256:909a21d47f09a237b687a4ebab6bc1d055247c4cab8e17ecebe3dda74b0ad8e3",
         ),
         (
             {"tool_operation_id": "tool://records.delete@v1"},
-            "sha256:ca9ae573641364b8ef511e8c5b2504914b15b8f7ea68fed29353a693aa4e320a",
+            "sha256:4a37c6c80232b266633721d2885b102eff240fae0dff212cde9a8e2bebd8bbc0",
         ),
         (
             {"target_resource_id": "resource://records/r-18"},
-            "sha256:56ea62023cc1485dbd91d3bcb2193f288d0e54c8aed364393335b0c5adbc5238",
-        ),
-        (
-            {"target_resource_bytes": b'{"id":"r-17","balance":11}'},
-            "sha256:32e48de9c779098950dd278fff9fcad148b6f976b8e8084a9b3a61ced19050fb",
+            "sha256:d7068cdb8831e2f00a99b30ae094969c0a2c6ec8d4dc5d2ce61d461988fc1336",
         ),
         (
             {"arguments_json": b'{"record_id":"r-17","tags":["a","b"]}'},
-            "sha256:70a17990062c1a1a9db639ddd0e1f56e36fb101e6cd4eb6939fd39fade68cd62",
+            "sha256:a72cdbb76e70692fbba641592c3ad5a86f0aa43ee7e3b1b195f516d66be39a19",
         ),
         (
             {"arguments_json": '{"memo":"é"}'.encode("utf-8")},
-            "sha256:9016ca795da6d26609ba4835513d734e44f0ce31542c93e5b5f36f421ebd5057",
+            "sha256:b38ecf1f5c018f23a0930655f4851619037a12a23685934ff41db47806c7a953",
         ),
         (
             {"arguments_json": '{"memo":"e\\u0301"}'.encode("utf-8")},
-            "sha256:960afdce54d4b668546593524dae5446685db0b31f77bfb8aa9793dbc6b03c37",
+            "sha256:b0fcd6be82eb4af0b0da4359fa7360d6fc6bff151b3c155fdb006d003ec3152b",
         ),
     ],
 )
