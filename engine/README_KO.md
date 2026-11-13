@@ -164,6 +164,24 @@ meta-level search policy는 별도로:
 
 참조: `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
 
+## Approval replay evidence gate — replication packet v3
+
+v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 별도 계수한다.
+
+- 토큰 ID가 아니라 원래 사용자 확인 이벤트(`confirmation_event_ref`)와 승인 항목(`approval_item_id`)을 기준으로 재발급된 토큰·새 authorization instance의 소비 횟수를 묶는다.
+- 전체 snapshot digest, snapshot 소유자와 인증된 검토자, 위임 근거, 승인된 canonical action과 실행 요청 action의 digest, 실행 예산, durable ledger 버전, 원자적 소비 거래를 기록한다.
+- `CONSUMED`가 예산을 넘으면 `SEMANTIC_REPLAY_DETECTED`; 실제 materialized effect 수가 예산을 넘으면 `EFFECT_REPLAY_DETECTED`로 별도 판정한다.
+- `ALREADY_CONSUMED`, `STALE_SNAPSHOT`, `OWNER_MISMATCH`는 성공으로 합치지 않고 차단 결과로 보존한다. 승인 action과 실행 action의 digest 불일치, 소유자 검사 우회, ledger 버전 모순은 비적격이다.
+- 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
+- v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
+
+**중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
+
+선행연구:
+- Xu, Fan, Wang, Li & Liu (2026), [Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions](https://arxiv.org/abs/2608.01710) — 10,152개 agent trajectory에서 의미상 재제안과 fresh reissuance를 조사. 저자들의 CapLease/Server Ledger 결과는 trusted non-rollback ledger 및 idempotent sink 가정과 구분해 읽는다.
+- Li (2026), [Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents](https://arxiv.org/abs/2609.29095) — 6개 simulated service, 12 fault mode, 25,930 episodes. late commit·redelivery에서는 read-back만으로 exact-once를 보장할 수 없다는 반례를 제시한다. simulated environment와 gateway 고정 등 저자 한계를 유지한다.
+- [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/) — snapshot 소유권·인증·원자적 consume·replay 방지를 앱 서버가 담당해야 하며, snapshot consume 자체가 tool side effect의 exactly-once를 보장하지 않는다고 명시한다.
+
 ## Scale ladder
 
 - **S0 — analytic/unit toy:** closed-form, invariant, tiny state space
