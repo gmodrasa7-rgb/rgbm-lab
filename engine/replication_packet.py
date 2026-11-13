@@ -10,7 +10,9 @@ except ImportError:  # pragma: no cover
     from invariant_errors import CodedInvariantError
 
 
-PACKET_SCHEMA = "project-intersection-replication-packet/v1"
+PACKET_SCHEMA_V1 = "project-intersection-replication-packet/v1"
+PACKET_SCHEMA = "project-intersection-replication-packet/v2"
+SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA}
 PACKET_MODES = {
     "EXTERNAL_REPRODUCTION",
     "INDEPENDENT_SYNTHETIC_REPLICATION",
@@ -41,6 +43,32 @@ VERIFICATION_STATUSES = {
 PACKET_PHASES = {"PRE_REGISTERED", "RESULT_RECORDED"}
 PRECOMMITMENT_RECORD_STATUSES = {"PROSPECTIVE_PINNED", "LEGACY_RECONSTRUCTED"}
 TRI_STATE = {"YES", "NO", "PARTIAL", "UNRESOLVED"}
+
+TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
+TOOL_EFFECT_STATUSES = {"CONFIRMED", "NOT_OCCURRED", "PARTIAL", "UNVERIFIED"}
+TOOL_EFFECT_ORACLES = {
+    "AUTHORITATIVE_POST_STATE_READBACK",
+    "INDEPENDENT_EVENT_LOG",
+    "TOOL_RETURN_MESSAGE",
+    "AGENT_SELF_REPORT",
+    "UNAVAILABLE",
+}
+STATE_BASED_TOOL_EFFECT_ORACLES = {
+    "AUTHORITATIVE_POST_STATE_READBACK",
+    "INDEPENDENT_EVENT_LOG",
+}
+TOOL_EFFECT_AUDIT_FIELDS = {
+    "operation_id",
+    "tool_name",
+    "tool_contract_ref",
+    "tool_reported_success",
+    "observed_effect_status",
+    "evaluator_oracle_source",
+    "pre_state_artifact",
+    "post_state_artifact",
+    "expected_effect_ref",
+    "observed_effect_ref",
+}
 
 REQUIRED_TOP_LEVEL = {
     "schema",
@@ -92,6 +120,107 @@ def _require_fields(obj: Mapping[str, Any], fields, *, section: str) -> None:
     )
 
 
+def _valid_artifact_ref(value: Any) -> bool:
+    return isinstance(value, dict) and _text(value.get("ref")) and _text(value.get("integrity"))
+
+
+def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) -> Dict[str, Any]:
+    """Validate tool-effect evidence shape only; referenced artifacts are not resolved here."""
+    if schema == PACKET_SCHEMA_V1:
+        return {
+            "state": "LEGACY_UNDECLARED",
+            "structurally_eligible": False,
+            "reported_success_without_confirmed_effect_count": 0,
+            "audit_count": 0,
+            "references_resolved": False,
+        }
+
+    required = {"tool_inventory_ref", "tool_inventory_integrity", "tool_effect_scope", "tool_effect_audits"}
+    _require_fields(execution, required, section="execution")
+    scope = execution["tool_effect_scope"]
+    _require(isinstance(scope, str) and scope in TOOL_EFFECT_SCOPES,
+             "invalid tool_effect_scope", code="replication_packet.tool_effect_scope_invalid")
+    inventory_ref = execution["tool_inventory_ref"]
+    inventory_integrity = execution["tool_inventory_integrity"]
+    _require(_text(inventory_ref) and _text(inventory_integrity),
+             "tool inventory requires explicit ref and integrity or UNAVAILABLE",
+             code="replication_packet.tool_inventory_missing")
+    audits = execution["tool_effect_audits"]
+    _require(isinstance(audits, list), "tool_effect_audits must be a list",
+             code="replication_packet.tool_effect_audits_invalid")
+    if scope in {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT"}:
+        _require(inventory_ref != "UNAVAILABLE" and inventory_integrity != "UNAVAILABLE",
+                 "declared tool scope requires an integrity-pinned tool inventory",
+                 code="replication_packet.tool_inventory_unpinned")
+
+    operation_ids = []
+    structurally_confirmed = []
+    reported_success_without_confirmed_effect = 0
+    for index, audit in enumerate(audits):
+        _require(isinstance(audit, dict) and set(audit) == TOOL_EFFECT_AUDIT_FIELDS,
+                 f"tool_effect_audits[{index}] must match the exact audit schema",
+                 code="replication_packet.tool_effect_audit_shape", context={"index": index})
+        for field in ("operation_id", "tool_name", "tool_contract_ref", "expected_effect_ref"):
+            _require(_text(audit[field]), f"tool_effect_audits[{index}].{field} must be non-empty",
+                     code="replication_packet.tool_effect_audit_field_invalid",
+                     context={"index": index, "field": field})
+        _require(isinstance(audit["tool_reported_success"], bool),
+                 f"tool_effect_audits[{index}].tool_reported_success must be boolean",
+                 code="replication_packet.tool_effect_report_invalid", context={"index": index})
+        _require(isinstance(audit["observed_effect_status"], str)
+                 and audit["observed_effect_status"] in TOOL_EFFECT_STATUSES,
+                 f"tool_effect_audits[{index}].observed_effect_status is invalid",
+                 code="replication_packet.tool_effect_status_invalid", context={"index": index})
+        _require(isinstance(audit["evaluator_oracle_source"], str)
+                 and audit["evaluator_oracle_source"] in TOOL_EFFECT_ORACLES,
+                 f"tool_effect_audits[{index}].evaluator_oracle_source is invalid",
+                 code="replication_packet.tool_effect_oracle_invalid", context={"index": index})
+        for field in ("pre_state_artifact", "post_state_artifact"):
+            artifact = audit[field]
+            _require(artifact is None or _valid_artifact_ref(artifact),
+                     f"tool_effect_audits[{index}].{field} must be null or integrity-pinned",
+                     code="replication_packet.tool_effect_state_artifact_invalid",
+                     context={"index": index, "field": field})
+        observed_ref = audit["observed_effect_ref"]
+        _require(observed_ref is None or _text(observed_ref),
+                 f"tool_effect_audits[{index}].observed_effect_ref must be null or non-empty",
+                 code="replication_packet.tool_effect_observed_ref_invalid", context={"index": index})
+        eligible = (
+            audit["observed_effect_status"] == "CONFIRMED"
+            and audit["evaluator_oracle_source"] in STATE_BASED_TOOL_EFFECT_ORACLES
+            and _valid_artifact_ref(audit["pre_state_artifact"])
+            and _valid_artifact_ref(audit["post_state_artifact"])
+            and _text(observed_ref)
+        )
+        structurally_confirmed.append(eligible)
+        if audit["tool_reported_success"] and not eligible:
+            reported_success_without_confirmed_effect += 1
+        operation_ids.append(audit["operation_id"])
+
+    _require(len(operation_ids) == len(set(operation_ids)),
+             "tool-effect operation_id values must be unique",
+             code="replication_packet.tool_effect_operation_id_duplicate")
+
+    if scope == "NO_MUTATING_TOOLS":
+        _require(not audits, "NO_MUTATING_TOOLS cannot contain mutating tool-effect audits",
+                 code="replication_packet.no_mutating_tools_has_audits")
+        return {"state": "NO_MUTATIONS_DECLARED", "structurally_eligible": True,
+                "reported_success_without_confirmed_effect_count": 0, "audit_count": 0,
+                "references_resolved": False}
+    if scope == "UNKNOWN":
+        return {"state": "SCOPE_UNKNOWN", "structurally_eligible": False,
+                "reported_success_without_confirmed_effect_count": reported_success_without_confirmed_effect,
+                "audit_count": len(audits), "references_resolved": False}
+
+    _require(bool(audits), "MUTATING_TOOLS_PRESENT requires at least one tool-effect audit",
+             code="replication_packet.mutating_tools_audits_missing")
+    all_confirmed = all(structurally_confirmed)
+    return {"state": "MUTATIONS_STRUCTURALLY_AUDITED" if all_confirmed else "MUTATIONS_NOT_CONFIRMED",
+            "structurally_eligible": all_confirmed,
+            "reported_success_without_confirmed_effect_count": reported_success_without_confirmed_effect,
+            "audit_count": len(audits), "references_resolved": False}
+
+
 def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
     """Validate packet structure without certifying scientific or real-world independence."""
 
@@ -101,8 +230,9 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         code="replication_packet.not_object",
     )
     _require_fields(packet, REQUIRED_TOP_LEVEL, section="packet")
+    schema = packet.get("schema")
     _require(
-        packet.get("schema") == PACKET_SCHEMA,
+        isinstance(schema, str) and schema in SUPPORTED_PACKET_SCHEMAS,
         "unexpected packet schema",
         code="replication_packet.schema_mismatch",
     )
@@ -255,6 +385,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "execution.commands must be a unique non-empty string list",
         code="replication_packet.commands_invalid",
     )
+    tool_effect = _validate_tool_effect_contract(execution, schema)
 
     independence = packet["independence"]
     _require(_mapping(independence), "independence must be an object", code="replication_packet.independence_invalid")
@@ -455,6 +586,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         and independence["implementation_independence"] == "YES"
         and independence["source_lineage_group"] != "PROJECT_INTERSECTION_INTERNAL"
         and independence["verification_status"] != "SELF_DECLARED_UNVERIFIED"
+        and tool_effect["structurally_eligible"]
     )
 
     return {
@@ -469,6 +601,11 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "positive_support_activated": False,
         "independence_verified": False,
         "independence_status": independence["verification_status"],
+        "tool_effect_audit_state": tool_effect["state"],
+        "tool_effect_audit_count": tool_effect["audit_count"],
+        "reported_success_without_confirmed_effect_count": tool_effect["reported_success_without_confirmed_effect_count"],
+        "tool_effect_references_resolved": tool_effect["references_resolved"],
+        "tool_effect_claims_verified": False,
         "support_scope": claim["support_scope"],
         "interpretation": (
             "STRUCTURALLY_ELIGIBLE_FOR_SEPARATE_S06_S07_REVIEW"
