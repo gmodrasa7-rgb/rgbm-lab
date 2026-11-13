@@ -176,6 +176,8 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
 - v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
 
+`approved_action_ref`의 canonicalizer는 사용자 principal, canonical tool operation, 전체 arguments, target resource를 함께 묶어야 한다. 단순 JSON 직렬화·해시 일치만으로 의미상 동일성을 보장하지 않는다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
+
 **중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
 
 선행연구:
