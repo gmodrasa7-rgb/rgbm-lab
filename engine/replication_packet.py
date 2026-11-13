@@ -606,25 +606,29 @@ def _validate_approval_replay_contract(
             )
 
         _require(
-            audit["owner_binding_status"] in APPROVAL_OWNER_BINDING_STATUSES,
+            isinstance(audit["owner_binding_status"], str)
+            and audit["owner_binding_status"] in APPROVAL_OWNER_BINDING_STATUSES,
             f"approval_replay_audits[{index}].owner_binding_status is invalid",
             code="replication_packet.approval_owner_binding_invalid",
             context={"index": index},
         )
         _require(
-            audit["consumption_result"] in APPROVAL_CONSUMPTION_RESULTS,
+            isinstance(audit["consumption_result"], str)
+            and audit["consumption_result"] in APPROVAL_CONSUMPTION_RESULTS,
             f"approval_replay_audits[{index}].consumption_result is invalid",
             code="replication_packet.approval_consumption_result_invalid",
             context={"index": index},
         )
         _require(
-            audit["idempotency_contract"] in APPROVAL_IDEMPOTENCY_CONTRACTS,
+            isinstance(audit["idempotency_contract"], str)
+            and audit["idempotency_contract"] in APPROVAL_IDEMPOTENCY_CONTRACTS,
             f"approval_replay_audits[{index}].idempotency_contract is invalid",
             code="replication_packet.approval_idempotency_contract_invalid",
             context={"index": index},
         )
         _require(
-            audit["effect_reconciliation_oracle"] in APPROVAL_REPLAY_ORACLES,
+            isinstance(audit["effect_reconciliation_oracle"], str)
+            and audit["effect_reconciliation_oracle"] in APPROVAL_REPLAY_ORACLES,
             f"approval_replay_audits[{index}].effect_reconciliation_oracle is invalid",
             code="replication_packet.approval_replay_oracle_invalid",
             context={"index": index},
@@ -707,9 +711,6 @@ def _validate_approval_replay_contract(
             atomic_inconsistency_count += 1
         if result == "ALREADY_CONSUMED":
             blocked_replay_attempt_count += 1
-        if result == "UNKNOWN":
-            atomic_inconsistency_count += 1
-
         approved = audit["approved_action_ref"]
         executed = audit["executed_action_ref"]
         if _valid_artifact_ref(approved) and _valid_artifact_ref(executed):
@@ -751,6 +752,11 @@ def _validate_approval_replay_contract(
     effect_replay_count = 0
     scope_drift_count = 0
     fresh_authorization_reissuance_count = 0
+    tool_effect_by_operation = {
+        item["operation_id"]: item
+        for item in execution.get("tool_effect_audits", [])
+        if isinstance(item, dict) and _text(item.get("operation_id"))
+    }
     for group in groups.values():
         budgets = {item["execution_budget"] for item in group}
         approved_digests = {
@@ -779,6 +785,20 @@ def _validate_approval_replay_contract(
             effect_state_unresolved_count += 1
         elif max(effect_counts) > budget:
             effect_replay_count += 1
+        elif len(effect_counts) == 1:
+            observed_count = next(iter(effect_counts))
+            for operation_id in {item["operation_id"] for item in group}:
+                tool_audit = tool_effect_by_operation.get(operation_id)
+                if tool_audit is None:
+                    effect_state_unresolved_count += 1
+                elif (
+                    tool_audit["observed_effect_status"] == "CONFIRMED"
+                    and observed_count < 1
+                ) or (
+                    tool_audit["observed_effect_status"] == "NOT_OCCURRED"
+                    and observed_count > 0
+                ):
+                    effect_state_unresolved_count += 1
 
         if consumed_count:
             contracts = {item["idempotency_contract"] for item in group}
