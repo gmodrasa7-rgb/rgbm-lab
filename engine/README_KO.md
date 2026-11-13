@@ -185,6 +185,201 @@ v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 �
 - Li (2026), [Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents](https://arxiv.org/abs/2609.29095) — 6개 simulated service, 12 fault mode, 25,930 episodes. late commit·redelivery에서는 read-back만으로 exact-once를 보장할 수 없다는 반례를 제시한다. simulated environment와 gateway 고정 등 저자 한계를 유지한다.
 - [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/) — snapshot 소유권·인증·원자적 consume·replay 방지를 앱 서버가 담당해야 하며, snapshot consume 자체가 tool side effect의 exactly-once를 보장하지 않는다고 명시한다.
 
+## 외부 구현의 의미 정규화 경계 — 2026-11-13
+
+- 독립 작성자의 공개 [IdempotencyBench](https://github.com/gssanjana4/idempotencybench) 현재 원본 계보는 commit `e8ce22c066c2e21968f747b7116373526b21cccc`이며, [world.py](https://github.com/gssanjana4/idempotencybench/blob/e8ce22c066c2e21968f747b7116373526b21cccc/src/idempotencybench/world.py)의 `normalize_value`는 숫자 문자열 앞의 `# Recursive Falsification & Scale-Up Engine — 한글 원본1
+
+상태: **현재 설계/코드 설명 / GitHub 저장 전용 모드**
+현재 실행 경계: GitHub Actions 자동연산은 중지. 이 문서는 코드·검증 절차의 정본 설명이며 실제 실행은 외부 실행 가능 환경에서 수행하고 증거를 저장소에 기록한다.
+
+이 engine은 Project Intersection의 Priority 3을 단순 공유 experiment harness가 아니라 **재귀 연구 시스템**으로 만든다.
+
+목표는 autonomous self-approval이 아니다. 후보 logic/model revision은 parent보다 강한 반증을 견디고 calibration, reproducibility, 명시적 failure record를 유지할 때만 improvement 후보가 된다.
+
+## Constitutional execution boundary
+
+`priority_portfolio_agent.py`는 **저수준 scoring/allocation mechanism**이며 현재 governance authority가 아니다. Core Priority Lock 이전의 unconstrained `rank()`/`cycle()` 동작을 프로젝트 전체 통치에 직접 사용하지 않는다.
+
+프로젝트 수준 경로:
+
+`PriorityImprovementAgent -> ConstitutionalPortfolioController -> core_priority_guard / completion-gate / evaluation-ledger checks`
+
+lock 활성 중:
+- **P1 > P2 > P3 기능 보호는 non-compensatory**다. scalar score는 P4+ 내부 순서에만 사용한다.
+- `dependencies`는 구현/활성화 관계이지 governance precedence가 아니다.
+- 작은 양의 자원배분만으로 continuity가 증명되지 않는다. Minimum Viable Continuity/core floor가 미해결이면 값을 발명하지 않는다.
+- generic allocation controller는 existential action을 승인할 권한이 없다. killing, forced assimilation, substrate denial, state destruction 등은 별도 non-disposability/necessity review와 덜 파괴적인 대안 검토가 필요하다.
+- `minimum_viable_continuity_test`는 completion-gate 정합성 key다.
+- Evaluation Ledger flag는 provenance를 대체하지 않는다.
+- 일반적 claim 승격에는 internal synthetic result를 넘어서는 독립 외부재현과 cross-environment/real-world evidence가 필요하다.
+
+저수준 base module의 과거 문구가 “모든 rank 자유변경”을 암시하면 이 execution boundary보다 우선하지 않는다. 역사적 lineage와 backward compatibility를 위해 base module은 보존할 수 있다.
+
+## 세 재귀 수준
+
+### L0 — claim/model recursion
+
+`claim -> assumptions -> adversarial mutations -> experiments -> kill tests -> selection -> lineage -> scale-up -> repeat`
+
+수정 대상:
+- operational definition
+- assumption
+- payoff structure
+- parameter range
+- safeguard
+- failure mode
+- model complexity
+
+### L1 — research-policy recursion
+
+`mutation operators -> search geometry -> held-out benchmark -> meta-selection -> revised research policy`
+
+`meta_recursive_optimizer.py`는 **research procedure 자체**를 반증 가능한 후보로 취급한다.
+
+변경 가능:
+- operator weight
+- beam width
+- improvement threshold
+- exploration ratio
+- scale-promotion timing
+- compute budget
+- complexity budget
+
+새 search policy는 생성에 사용된 case에만 맞는 것이 아니라 held-out benchmark family에서 정보증분/견고성을 보여야 한다.
+
+meta-level kill rule은 advisory text에 머물지 않고 candidate evaluation에 연결되어야 한다. leakage, 낮은 reproducibility, 과도한 compute/complexity 조건은 실제 선택에 영향을 줘야 한다. `tuned_on_ids`가 held-out evaluation에 재사용되면 kill condition이다.
+
+### L2 — scale recursion
+
+`cheap test -> stronger test -> adaptive agents -> heterogeneous evaluators -> empirical transfer -> external replication`
+
+scale은 큰 model로 일방향 상승하는 과정이 아니다. 상위 stage가 추가 compute/complexity를 정당화할 만큼 held-out robustness, counterexample discovery, transfer, calibration을 늘릴 때만 유지한다.
+
+그렇지 않으면 더 단순한 stage로 돌아가고 failed scale-up branch를 기록한다.
+
+## Core lower-level loop
+
+각 generation:
+1. 하나 이상의 falsifiable claim state에서 시작
+2. explicit mutation operator로 더 어려운 variant 생성
+3. parent/child를 matched test에서 비교
+4. failure 은폐, metric 약화, unsupported complexity 증가로 얻은 개선을 거부
+5. survivor와 killed branch를 lineage에 모두 보존
+6. robust survivor만 더 높은 scale stage 후보로 승격
+
+## 재귀적으로 개선 가능한 것
+
+- operational definition
+- assumption/dependency structure
+- utility/payoff model
+- adversary strength
+- evaluator reliability
+- parameter range/resolution
+- hidden-stakeholder coverage
+- exit/outside-option model
+- metric/kill test
+- experiment family
+- model complexity와 simplification
+- mutation-operator portfolio
+- search breadth/depth
+- exploration/exploitation balance
+- scale-promotion timing
+- complexity/compute budget
+
+다음은 그 자체로 improvement가 아니다.
+- 문장 품질
+- model confidence
+- model size
+- compute 사용량
+- AI 간 합의
+
+## Improvement measurement
+
+저수준 candidate는 다음 component를 볼 수 있다.
+- falsifiability
+- robustness
+- calibration
+- failure coverage
+- transfer
+- stakeholder coverage
+- reproducibility
+- complexity/compute penalty
+
+meta-level search policy는 별도로:
+- held-out robustness
+- counterexample discovery
+- calibration
+- benchmark-family transfer
+- lineage diversity
+- reproducibility
+- complexity cost
+- compute cost
+- train/evaluation leakage
+를 본다.
+
+정확한 weight는 **가설**이며 audit 대상이다. component를 하나의 scalar로 숨기지 않는다. 이 점수는 scientific TruthScore가 아니다.
+
+## Anti-Goodhart rules
+
+다음 방식으로 aggregate score가 오르면 revision을 거부한다.
+- 실패 metric 삭제
+- 정당화 없이 tested parameter range 축소
+- 결과를 본 뒤 success definition 변경
+- 동일 evaluation data로 candidate 생성과 판정을 함께 수행
+- failed claim을 더 모호하고 비반증적인 claim으로 교체
+- harmed agent를 aggregate metric에 숨김
+- negative/null result 폐기
+- held-out robustness 증가 없이 compute 크게 증가
+- stronger counterexample discovery 없이 complexity 증가
+- meta-policy를 인증에 쓰는 동일 benchmark family에 tuning
+
+### Tool-effect evidence gate (replication packet v2)
+
+- A mutating tool's success message is not evidence that the advertised state transition occurred. The v2 packet requires an integrity-pinned tool inventory, a declared mutation scope, and per-operation tool-contract, pre-state, post-state, expected-effect and observed-effect references.
+- Evaluator oracles based only on `TOOL_RETURN_MESSAGE` or `AGENT_SELF_REPORT` cannot structurally confirm a mutation. Reported success without state-based confirmation remains visible as a separate count; `NOT_OCCURRED`, `PARTIAL`, `UNVERIFIED` and `UNKNOWN` never become positive support.
+- v1 packets remain readable for historical continuity but are non-promotable because mutation scope was not declared. A v2 packet's reference structure is not artifact verification: references are not dereferenced here, `positive_support_activated` remains false, and S06/S07 review is still required.
+- This gate is a bounded response to Bellibatlu, Wang & Zhang (2026), [arXiv:2609.37315](https://arxiv.org/abs/2609.37315), which audited 34 mutating tools across four benchmarks and reported seven tool defects plus one evaluator property. It does not establish that all tool benchmarks are defective or that the paper's checker is complete. Related component audit: Suh et al. (2026), [AgentSuite / PMLR 306](https://proceedings.mlr.press/v306/suh26a.html); adversarial shortcut evidence: Thaman (2026), [Reward Hacking Benchmark / PMLR 306](https://proceedings.mlr.press/v306/thaman26a.html).
+
+
+### Tool-effect digest syntax guard — 2026-11-13
+
+- v2의 사전등록 무결성값, 입력·출력 artifact, tool inventory, pre/post-state artifact는 `sha256:<64자리 소문자 16진수>` 형식만 허용한다. 과거 v1 packet은 역사적 연속성을 위해 기존 문자열 형식을 계속 읽되 승격 후보가 되지 않는다.
+- 이 검사는 **형식만** 확인한다. 원본 바이트를 가져와 해시를 재계산하거나 참조를 역조회하지 않으며, 서명·증인·독립성도 인증하지 않는다. 유효한 64자리 토큰이 조작되었을 가능성은 남으므로 `references_resolved=false`, `tool_effect_claims_verified=false`, `positive_support_activated=false`를 유지한다.
+- 원리의 1차 기준은 [NIST FIPS 180-4, Secure Hash Standard](https://doi.org/10.6028/NIST.FIPS.180-4)다. Python `hashlib.sha256`의 digest는 32 bytes이고 `hexdigest`는 64개의 16진수 문자를 반환한다([공식 문서](https://docs.python.org/3/library/hashlib.html)).
+- Chen (2026-10-12), [When Agent Evaluation Becomes Unreliable, arXiv:2610.16067](https://arxiv.org/abs/2610.16067), **프리프린트**: 한 벤치마크 4,320 episode에서 replay correction 후 database-pass label이 4,194→2,883, 성공률이 94.3%→65.5%로 바뀌었다고 보고한다. 동시에 별도 독립 구현 벤치마크는 API-call log만으로 reference terminal state를 재구성할 수 없어 검증하지 못했다고 명시한다. 이는 해당 저자의 제한된 실험 결과이지 IVS-0R의 실증은 아니며, 참조 형식과 실제 상태 검증을 분리해야 한다는 근거로만 사용한다.
+
+반복 감사 유형:
+**Declarative–Causal Coupling Failure** — rule/diagnostic/evidence label/governance gate가 존재하지만 실제 action/selection/state transition에 연결되지 않는 경우.
+
+참조: `docs/INTEGRITY_AUDIT_2026-09-13_EXISTING_SYSTEMS.md`
+
+## Approval replay evidence gate — replication packet v3
+
+v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 별도 계수한다.
+
+- 토큰 ID나 변경 가능한 승인 항목 ID가 아니라 원래 사용자 확인 이벤트(`confirmation_event_ref`)와 승인된 canonical action digest를 기준으로 재발급된 토큰·authorization instance를 묶는다. `approval_item_id`는 추적용으로 보존하되 예산 키로 사용하지 않는다.
+- 동일 확인 이벤트·승인 항목별로 서로 다른 authorization instance의 발급 예산 합계 N_issue, 원자적 소비 성공 수 N_admit, 실제 상태에서 관측한 효과 수 N_effect를 각각 원래 예산 b와 비교한다. N_issue > b는 아직 실행되지 않았더라도 재발급 초과로 잡는다.
+- 전체 snapshot digest, snapshot 소유자와 인증된 검토자, 위임 근거, 승인된 canonical action과 실행 요청 action의 digest, 실행 예산, durable ledger 버전, 원자적 소비 거래를 기록한다.
+- `CONSUMED`가 예산을 넘으면 `SEMANTIC_REPLAY_DETECTED`; 실제 materialized effect 수가 예산을 넘으면 `EFFECT_REPLAY_DETECTED`로 별도 판정한다.
+- `ALREADY_CONSUMED`, `STALE_SNAPSHOT`, `OWNER_MISMATCH`는 성공으로 합치지 않고 차단 결과로 보존한다. 승인 action과 실행 action의 digest 불일치, 소유자 검사 우회, ledger 버전 모순은 비적격이다.
+- 실제 효과는 도구의 성공 메시지가 아니라 권위 있는 상태 재조회 또는 독립 이벤트 로그로 확인한다. 소비된 쓰기에 검증된 `AT_MOST_ONCE` sink 계약·안정 idempotency key가 없거나 효과 상태가 불명확하면 `UNRESOLVED`다.
+- v1/v2는 과거 연속성을 위해 읽되 `LEGACY_UNDECLARED`로 표시하고 v3 승인 replay gate를 적용하지 않는다. `UNKNOWN` 범위는 승격 불가다.
+
+`approved_action_ref`의 canonicalizer는 사용자 principal, canonical tool operation, 전체 arguments, target resource를 함께 묶어야 한다. 단순 JSON 직렬화·해시 일치만으로 의미상 동일성을 보장하지 않는다. 이 validator는 digest를 비교할 뿐 canonicalizer를 구현하거나 독립 검증하지 않는다.
+
+**중요한 한계:** 이 코드는 packet의 증거 구조만 검사한다. artifact 참조를 실제로 역참조하거나 사용자 신원을 인증하지 않고, DB 트랜잭션·원자적 consume·sink idempotency를 실행하지 않는다. 따라서 이 gate의 통과는 권한·실제 실행·exactly-once를 증명하지 않으며 `positive_support_activated`는 계속 `false`다. 원자적 ledger는 admission을 제한할 수 있지만, 물리적 효과의 중복 방지는 sink가 동일 idempotency key를 실제로 보장해야 한다.
+
+선행연구:
+- Xu, Fan, Wang, Li & Liu (2026), [Beyond Single-Use Tokens: Durable Authorization State for Replay-Resistant LLM Agent Actions](https://arxiv.org/abs/2608.01710) — 10,152개 agent trajectory에서 의미상 재제안과 fresh reissuance를 조사. 저자들의 CapLease/Server Ledger 결과는 trusted non-rollback ledger 및 idempotent sink 가정과 구분해 읽는다.
+- Li (2026), [Where Does Exactly-Once Live? Model, Harness, and Tool-Contract Effects on Duplicate Side Effects in LLM Agents](https://arxiv.org/abs/2609.29095) — 6개 simulated service, 12 fault mode, 25,930 episodes. late commit·redelivery에서는 read-back만으로 exact-once를 보장할 수 없다는 반례를 제시한다. simulated environment와 gateway 고정 등 저자 한계를 유지한다.
+- [OpenAI Agents SDK — Human-in-the-loop](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/) — snapshot 소유권·인증·원자적 consume·replay 방지를 앱 서버가 담당해야 하며, snapshot consume 자체가 tool side effect의 exactly-once를 보장하지 않는다고 명시한다.
+
+, `€`, `£`를 모두 제거한 뒤 Decimal로 비교한다. 따라서 이 구현의 matcher에서는 `$450`, `€450`, `£450`가 모두 `450`으로 정규화된다. 해당 benchmark의 `Effect.semantic_id`는 task·tool·선택된 인수 필드를 기준으로 idempotency key를 무시한다.
+- 이 동작은 해당 benchmark의 제한된 task/tool 계약에서 쓰는 **도메인별 matcher**이지 보편적인 action identity 규칙이 아니다. 통화 단위가 의미를 갖는 작업에 일반화하면 서로 다른 효과를 하나로 합치는 false positive가 생길 수 있다.
+- IVS-0R의 test-only restricted digest는 원시 인수 값의 차이를 보존하므로 `$450`와 `€450`를 구별한다. 이는 보수적 바이트/표현 identity일 뿐, 서로 다른 digest가 서로 다른 사용자 의도를 증명하지 않는다. 실제 semantic equivalence는 tool/domain별 계약과 독립된 oracle이 필요하다.
+- 회귀검사는 upstream `world.py`의 관측된 출력만 SHA 고정 test vector로 보존하며, 외부 함수 코드를 복사하거나 upstream 저장소 전체를 실행하지 않는다. upstream `LICENSE`의 저작권 문구는 `[Author name on public release]` placeholder이므로 코드를 재배포하지 않았다. 이는 외부 독립 재현이나 실제 결제 검증이 아니다. 원저자 구현의 기여·범위를 별도 귀속하고, 이 matcher의 통화 단위 한계만 반례로 사용한다.
+- 실제 결제 API의 독립 운영계약 대조: [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)는 API v1에서 동일 key 재시도에 최초 응답을 반환하고, 원 요청 파라미터가 다르면 오류를 내며, 24시간 이상 지난 key는 제거될 수 있다고 명시한다. [Stripe currencies](https://docs.stripe.com/currencies)는 amount를 minor unit 정수로 받고 currency를 별도 ISO 코드로 요구한다. 따라서 같은 45000이라도 `usd`와 `eur`는 같은 효과로 합칠 수 없다. 이 문서는 운영계약 비교이며 IVS-0R의 실결제 테스트나 Stripe 통합 검증은 아니다.
+
 ## Scale ladder
 
 - **S0 — analytic/unit toy:** closed-form, invariant, tiny state space

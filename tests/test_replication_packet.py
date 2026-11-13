@@ -1270,14 +1270,31 @@ def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path
         approval_item_id="approval-item-1",
     )
 
-    # Two distinct receiver keys are attached to the same canonical action.
-    # A key-local idempotent sink therefore admits both unless the action
-    # identity / authorization ledger independently detects the semantic replay.
+    # Connect the fresh-key replay case to PR #155's restricted-profile
+    # test-only canonical identity oracle instead of injecting a hand-written label.
+    same_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture()
+    )
+    equivalent_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{ "tags": ["a","b"], "value":3, "record_id":"r-17" }'
+        )
+    )
+    different_action_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"record_id":"r-17","value":4,"tags":["a","b"]}'
+        )
+    )
+    assert equivalent_action_digest == same_action_digest
+    assert different_action_digest != same_action_digest
+
+    # Two distinct receiver keys now carry the same independently computed
+    # action digest. A key-local sink still admits both effects.
     oracle.apply_effect(
-        "fresh-key-1", idempotent=True, semantic_action_id="action://same"
+        "fresh-key-1", idempotent=True, semantic_action_id=same_action_digest
     )
     oracle.apply_effect(
-        "fresh-key-2", idempotent=True, semantic_action_id="action://same"
+        "fresh-key-2", idempotent=True, semantic_action_id=equivalent_action_digest
     )
     oracle_counts = oracle.counts(idempotent=True)
 
@@ -1285,7 +1302,7 @@ def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path
     try:
         same_action_effects = connection.execute(
             "SELECT COUNT(*) FROM idempotent_effects WHERE semantic_action_id = ?",
-            ("action://same",),
+            (same_action_digest,),
         ).fetchone()[0]
     finally:
         connection.close()
@@ -1489,6 +1506,43 @@ def test_independent_action_identity_oracle_matches_frozen_equivalence_vector():
     )
     assert reordered == digest
     assert escaped == digest
+
+
+# Frozen outputs observed from IdempotencyBench world.py at commit
+# e8ce22c066c2e21968f747b7116373526b21cccc; not a copied upstream function.
+_EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS = {"$450": "450", "€450": "450"}
+
+
+def test_action_identity_preserves_currency_unit_boundary_against_external_matcher():
+    # The upstream matcher strips $/€/£ before Decimal parsing. This frozen
+    # source-derived vector records its behavior without importing or copying code.
+    assert _EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS["$450"] == "450"
+    assert _EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS["€450"] == "450"
+    assert (
+        _EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS["$450"]
+        == _EXTERNAL_IDEMPOTENCYBENCH_CURRENCY_OUTPUTS["€450"]
+    )
+
+    usd_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(arguments_json=b'{"amount":"$450"}')
+    )
+    eur_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(arguments_json='{"amount":"€450"}'.encode("utf-8"))
+    )
+    assert usd_digest != eur_digest
+
+    # Stripe's API models amount in minor units and currency as a separate ISO code.
+    stripe_usd_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"amount":45000,"currency":"usd"}'
+        )
+    )
+    stripe_eur_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"amount":45000,"currency":"eur"}'
+        )
+    )
+    assert stripe_usd_digest != stripe_eur_digest
 
 
 @pytest.mark.parametrize(
