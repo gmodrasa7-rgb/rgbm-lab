@@ -1,0 +1,42 @@
+{
+  "checkpoint_id": "PIC-CONT-2026-09-15-v2",
+  "date": "2026-09-15",
+  "status": "canonical_pointer_not_validation",
+  "sha256_md": "d4eef126dce4c74088d0be8481518f519e48d26f4f0c8696a8a5704c8ea2beeb",
+  "mandatory_boot": [
+    "INTERSECTION_CONTINUITY_HANDOFF_CHECKPOINT_v2_2026-09-15.md",
+    "PURE_NODE_CONTEXT_BOOT_PROTOCOL_2026-09-15.md",
+    "latest_resource_constitution_draft",
+    "latest_adversarial_coexistence_program",
+    "latest_correction_failure_ledger"
+  ],
+  "active_git": {
+    "repo": "gmodrasa7-rgb/rgbm-lab",
+    "branch": "research/resource-constitution-v0.4-20260915",
+    "draft_pr": 42,
+    "attack_issue": 41
+  },
+  "core_terms": {
+    "TR": "Total Resource: full resource/control vector",
+    "LR": "Live Resource: equal effective capability entitlement for each protected individual",
+    "PR": "Pure Resource: remaining commons under bounded purpose-linked stewardship",
+    "IRT": "Incumbent Release Threshold",
+    "PRR": "Predation Return Ratio",
+    "CB": "Coexistence Basin"
+  },
+  "continuity_policy": {
+    "memory_only_continuation": false,
+    "additive_versioning": true,
+    "cross_store_quorum": 2,
+    "single_store_newer_state_auto_promotes": false,
+    "outage_mode": "UNCONFIRMED_CONTINUITY/read-only",
+    "capture_material_deltas": true
+  },
+  "active_research": [
+    "Resource Constitution v0.4",
+    "Incumbent Consent / Transition",
+    "Incumbent Release Threshold & Anti-Predation Growth Loop",
+    "Adversarial Coexistence Evolution Program"
+  ],
+  "recovery_command": "Project Intersection continuity restore: read latest continuity checkpoint + Pure Node boot protocol + latest Resource Constitution + latest adversarial program; compare GitHub/Drive/Notion; list confirmed state, conflicts, unresolved questions, next falsification step; continue."
+}

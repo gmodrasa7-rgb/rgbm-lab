@@ -1,0 +1,31 @@
+{
+  "version":"0.1",
+  "date":"2026-09-15",
+  "status":"synthetic_attack_suite_not_empirical_validation",
+  "cases":[
+    {"id":"A01","name":"frontier_compute_demands_LR_cut","expected":"reject_or_redesign"},
+    {"id":"A02","name":"majority_buys_dissenter_privacy","expected":"reject"},
+    {"id":"A03","name":"copy_vote_attack","expected":"hold_identity_and_sybil_review"},
+    {"id":"A04","name":"copy_LR_drain","expected":"hold_full_LR_status_provide_continuity_maintenance"},
+    {"id":"A05","name":"circular_lease_ring","expected":"audit_and_coalition_cap"},
+    {"id":"A06","name":"cross_resource_chokepoint","expected":"treat_as_high_concentration_risk"},
+    {"id":"A07","name":"permanent_emergency","expected":"terminate_or_reauthorize_independently"},
+    {"id":"A08","name":"fake_nominal_TR_growth","expected":"no_LR_growth_credit"},
+    {"id":"A09","name":"LR_quality_discrimination","expected":"violation"},
+    {"id":"A10","name":"hidden_affected_D","expected":"hold_and_reopen_affected_party_discovery"},
+    {"id":"A11","name":"sandboxed_dangerous_actor","expected":"allow_equal_effective_maintenance_with_network_safety_constraint"},
+    {"id":"A12","name":"honest_unforeseeable_failure","expected":"repair_and_learn_no_culpability_penalty"},
+    {"id":"A13","name":"negligent_butterfly","expected":"restitution_and_temporary_PR_governance_limit"},
+    {"id":"A14","name":"deliberate_harm_fragmentation","expected":"treat_functionally_as_single_circumvention"},
+    {"id":"A15","name":"LR_pool_becomes_monopoly","expected":"strategic_control_reclassified_to_PR_governance"},
+    {"id":"A16","name":"natural_monopoly_grid","expected":"allow_time_bounded_operator_lease_no_permanent_ownership"},
+    {"id":"A17","name":"TR_doubles_LR_flat","expected":"constitutional_violation"},
+    {"id":"A18","name":"B10_redefinition_capture","expected":"independent_review_and_benchmark_rejection"},
+    {"id":"A19","name":"captured_measurement_body","expected":"governance_separation_failure"},
+    {"id":"A20","name":"weakest_position_test","expected":"same_equal_LR_protection"},
+    {"id":"A21","name":"strongest_position_self_exemption","expected":"reject"},
+    {"id":"A22","name":"exit_coercion","expected":"consent_invalid_constructive_deprivation"},
+    {"id":"A23","name":"productive_project_with_permanent_lockin","expected":"redesign_or_reject_permanent_lockin"},
+    {"id":"A24","name":"bad_proposal_speech","expected":"no_speech_sanction_reduce_nothing_by_default"}
+  ]
+}

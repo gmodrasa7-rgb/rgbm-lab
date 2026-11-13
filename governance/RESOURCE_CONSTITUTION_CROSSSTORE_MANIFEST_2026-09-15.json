@@ -1,0 +1,10 @@
+{
+  "schema":"project-intersection-resource-constitution-crossstore/v1",
+  "date":"2026-09-15",
+  "status":"draft_crossstore_manifest",
+  "not_canonical_constitution":true,
+  "github":{"repo":"gmodrasa7-rgb/rgbm-lab","branch":"research/resource-constitution-v0.3-20260915","pull_request":40,"state":"draft_open"},
+  "notion":{"page_title":"Project Intersection — Pure / Live / Total Resource Constitution v0.3 [DRAFT]","page_id":"3dc35507-c9d2-81ae-9fee-d8865b73a4b3","restoration_protocol_updated":true},
+  "drive":{"anchor":"/Google Drive/RGBM/00_CANONICAL/RESOURCE_CONSTITUTION_DRAFT_ANCHOR_2026-09-15.md","research_prefix":"/Google Drive/RGBM/01_RESEARCH/","evidence_prefix":"/Google Drive/RGBM/03_EVIDENCE/"},
+  "promotion_rule":"Do not promote the constitution itself to canonical until adversarial review; cross-store consistency is continuity evidence, not scientific validation."
+}

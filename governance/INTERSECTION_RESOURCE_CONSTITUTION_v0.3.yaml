@@ -1,0 +1,34 @@
+version: "0.3"
+date: "2026-09-15"
+status: "draft_research_candidate"
+resource_partition:
+  identity: "TR = sum(LR_i) + PR"
+  emergency_reserve_class: "PR"
+axioms:
+  LR1: "All recognized protected individuals receive equal effective Live Resource L(t)."
+  LR2: "LR is unconditional and cannot depend on work, obedience, popularity, creator status, substrate, or contribution."
+  LR3: "Mature LR targets the functional capability effect of a contemporary roughly KRW 1B/year life, not a nominal cash amount."
+  LR4: "LR contains protected discretionary leisure and Free Exploration Quota."
+  LR5: "The LR entitlement is non-alienable and cannot be pledged, permanently sold, or seized as ordinary collateral."
+  LR6: "Personal accumulation that becomes a critical chokepoint enters PR strategic governance."
+  GROWTH1: "For positive real TR-per-capita growth, common LR grows by at least the same percentage."
+  PR1: "No intelligent individual or coalition may permanently own Pure Resource."
+  PR2: "PR access is a bounded purpose-linked lease with expiry, audit, affected-party mapping, rollback, and renewal conditions."
+  PR3: "Temporary concentration/exclusivity may be allowed only when necessary and reversible/transferable by design."
+  PR4: "New resources created by PR projects enter Total Resource."
+  RIGHTS1: "Aggregate benefit cannot purchase reduction of an individual's LR or protected minimum rights."
+  CONSENT1: "Consent is invalid when refusal predictably causes LR loss or constructed dependence."
+  GOVERNANCE1: "No single center may simultaneously measure LR/TR, allocate PR, audit itself, judge offenses, and control enforcement."
+  SANCTION1: "Culpable resource abuse may reduce PR governance authority but may not remove equal LR."
+  META1: "All rules are versioned, attackable, auditable, and corrigible; prior failures remain in lineage history."
+allocation:
+  gates: [rights_lr_invariant, affected_party_discovery, valid_consent, epistemic_validity, minimal_sufficient_allocation, butterfly_path_dependence_audit, governance_decision]
+  lease_ceiling: "min(verified_need, available_PR, risk_cap, concentration_cap, consent_cap)"
+responsibility_levels:
+  R0: honest_unforeseeable_failure
+  R1: disclosed_bounded_uncertainty
+  R2: negligent_externality
+  R3: reckless_externality
+  R4: deliberate_circumvention
+  R5: deliberate_rights_predation
+open_problems: [protected_individual_definition, copies_forks_merged_minds, substrate_normalization, B10_measurement_capture, pre_abundance_transition, copy_population_explosion, private_LR_to_strategic_power, natural_monopolies, reviewer_cartel, emergency_entrenchment, containment_without_LR_weaponization, future_unborn_affected_parties]

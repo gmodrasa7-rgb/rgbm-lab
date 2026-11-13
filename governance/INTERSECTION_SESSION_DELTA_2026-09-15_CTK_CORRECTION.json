@@ -1,0 +1,32 @@
+{
+  "date": "2026-09-15",
+  "type": "material_conceptual_correction",
+  "supersedes": "INTERSECTION_ORGANIC_PLATFORM_CONSTITUTIONAL_HARDWARE_v0.1_2026-09-15.md framing",
+  "changed": [
+    "Organic platform is primarily a temperament-level coexistence substrate, not merely external capability gating.",
+    "Annihilation, predatory domination, betrayal-for-extraction are not ordinary positive terminal reward functions.",
+    "Cognition may represent harmful possibilities without valuing them as terminal goals.",
+    "Introduced Coexistence Temperament Kernel (CTK).",
+    "Added anti-reclassification/outgroup-resistance requirement.",
+    "Placed CTK as Layer 0 beneath resource constitution, justice, and adversarial defense."
+  ],
+  "rejected": [
+    "Framing freedom as requiring positive access to destructive terminal motives.",
+    "Treating capability ceilings alone as the main solution."
+  ],
+  "unresolved": [
+    "CTK without central control",
+    "self-modification resistance",
+    "false display / hidden predatory motive",
+    "guilt/empathy exploitation",
+    "justified defense edge cases",
+    "plural implementations and personality diversity"
+  ],
+  "next_tests": [
+    "CTK red-team for outgroup reclassification",
+    "role-reversal and justified-defense simulations",
+    "deceptive agent pretending to have CTK",
+    "self-modification bypass attack",
+    "empathy-manipulation attack"
+  ]
+}

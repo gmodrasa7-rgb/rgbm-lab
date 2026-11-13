@@ -1,0 +1,35 @@
+{
+  "schema": "project-intersection-resource-constitution-crossstore/v0.4",
+  "date": "2026-09-15",
+  "status": "draft_noncanonical",
+  "latest_draft": "INTERSECTION_RESOURCE_CONSTITUTION_PURE_LIVE_TOTAL_v0.4_2026-09-15.md",
+  "locked_restore": {
+    "resource_accounting": "vector_componentwise",
+    "equal_LR": "same_capability_entitlement_vector_for_every_PIS-F_individual",
+    "benchmark": "B10-2026_immutable_origin_upward_ratchet",
+    "copy_rule": "creator_project_provisioning_responsibility_not_created_guilt",
+    "strategic_control": "unilateral_denial_power_triggers_PR_style_duties",
+    "emergency": "hard_expiry_outside_holder_control",
+    "canonical": false
+  },
+  "stores": {
+    "drive": {
+      "draft": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_RESOURCE_CONSTITUTION_PURE_LIVE_TOTAL_v0.4_2026-09-15.md",
+      "schema": "/Google Drive/RGBM/01_RESEARCH/INTERSECTION_RESOURCE_CONSTITUTION_v0.4.yaml",
+      "e011": "/Google Drive/RGBM/03_EVIDENCE/E011_RESOURCE_CONSTITUTION_ATTACK_SUITE_v0.2.json",
+      "e012": "/Google Drive/RGBM/03_EVIDENCE/E012_COPY_POPULATION_PROVISIONING_SUMMARY_v0.1.json",
+      "anchor": "/Google Drive/RGBM/00_CANONICAL/RESOURCE_CONSTITUTION_DRAFT_ANCHOR_v0.4_2026-09-15.md"
+    },
+    "github": {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "branch": "research/resource-constitution-v0.4-20260915",
+      "core": "governance/RESOURCE_CONSTITUTION_V0.4_CORE.md",
+      "issue_attack_queue": 41
+    },
+    "notion": {
+      "page_title": "Project Intersection — Pure / Live / Total Resource Constitution v0.4 [DRAFT]",
+      "restore_protocol": "Project Intersection — Context Restoration Protocol"
+    }
+  },
+  "promotion_rule": "Do not canonicalize from synthetic validator success. Require cross-model/independent adversarial review and explicit promotion decision."
+}
