@@ -1531,6 +1531,19 @@ def test_action_identity_preserves_currency_unit_boundary_against_external_match
     )
     assert usd_digest != eur_digest
 
+    # Stripe's API models amount in minor units and currency as a separate ISO code.
+    stripe_usd_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"amount":45000,"currency":"usd"}'
+        )
+    )
+    stripe_eur_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{"amount":45000,"currency":"eur"}'
+        )
+    )
+    assert stripe_usd_digest != stripe_eur_digest
+
 
 @pytest.mark.parametrize(
     ("overrides", "expected_digest"),
