@@ -25,7 +25,7 @@ from engine.replication_packet import (  # noqa: E402
 def _packet(mode="EXTERNAL_REPRODUCTION"):
     independent = mode != "EXTERNAL_REPRODUCTION"
     packet = {
-        "schema": "project-intersection-replication-packet/v3",
+        "schema": "project-intersection-replication-packet/v4",
         "packet_id": "rp-test-001",
         "packet_mode": mode,
         "packet_phase": "PRE_REGISTERED",
@@ -288,6 +288,8 @@ def _approval_replay_audit(
     snapshot_owner_ref="principal://alice",
     authenticated_reviewer_ref="principal://alice",
     reviewer_authorization_ref=None,
+    approved_pre_state_ref="artifact://pre",
+    approved_pre_state_integrity="5555555555555555555555555555555555555555555555555555555555555555",
     approved_action_integrity="9999999999999999999999999999999999999999999999999999999999999999",
     executed_action_integrity="9999999999999999999999999999999999999999999999999999999999999999",
     expected_ledger_version=1,
@@ -318,6 +320,10 @@ def _approval_replay_audit(
         "authenticated_reviewer_ref": authenticated_reviewer_ref,
         "reviewer_authorization_ref": reviewer_authorization_ref,
         "owner_binding_status": owner_binding_status,
+        "approved_pre_state_artifact": {
+            "ref": approved_pre_state_ref,
+            "integrity": "sha256:" + approved_pre_state_integrity,
+        },
         "approved_action_ref": {
             "ref": "artifact://approved-canonical-action",
             "integrity": "sha256:" + approved_action_integrity,
@@ -1565,6 +1571,8 @@ def test_action_and_pre_state_digests_remain_separate_in_replication_packet():
         action_hex = action_digest.removeprefix("sha256:")
         replay_audit = _approval_replay_audit(
             operation_id=f"op-{suffix}",
+            approved_pre_state_ref=f"artifact://pre-state-{suffix}",
+            approved_pre_state_integrity=state_digest.removeprefix("sha256:"),
             approved_action_integrity=action_hex,
             executed_action_integrity=action_hex,
         )
@@ -1588,6 +1596,60 @@ def test_action_and_pre_state_digests_remain_separate_in_replication_packet():
         before["tool_effect_audits"][0]["pre_state_artifact"]["integrity"]
         != after["tool_effect_audits"][0]["pre_state_artifact"]["integrity"]
     )
+
+
+def test_v4_consumed_approval_requires_exact_pre_state_binding():
+    packet = _approval_required_packet()
+    summary = validate_replication_packet(packet)
+
+    assert summary["approval_replay_pre_state_binding_match_count"] == 1
+    assert summary["approval_replay_pre_state_binding_mismatch_count"] == 0
+    assert summary["approval_replay_pre_state_binding_unresolved_count"] == 0
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["positive_support_activated"] is False
+
+
+def test_v4_consumed_approval_with_changed_pre_state_is_noneligible():
+    packet = _approval_required_packet()
+    packet["execution"]["tool_effect_audits"][0]["pre_state_artifact"] = {
+        "ref": "artifact://pre-after",
+        "integrity": "sha256:" + "b" * 64,
+    }
+
+    summary = validate_replication_packet(packet)
+
+    assert summary["approval_replay_pre_state_binding_match_count"] == 0
+    assert summary["approval_replay_pre_state_binding_mismatch_count"] == 1
+    assert summary["approval_replay_state"] == "PRE_STATE_BINDING_MISMATCH"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_v4_consumed_approval_with_missing_pre_state_is_unresolved():
+    packet = _approval_required_packet()
+    packet["execution"]["tool_effect_audits"][0]["pre_state_artifact"] = None
+
+    summary = validate_replication_packet(packet)
+
+    assert summary["approval_replay_pre_state_binding_unresolved_count"] == 1
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_v3_consumed_approval_remains_readable_but_unbound_state_is_unresolved():
+    packet = _approval_required_packet()
+    packet["schema"] = "project-intersection-replication-packet/v3"
+    packet["execution"]["approval_replay_audits"][0].pop("approved_pre_state_artifact")
+
+    summary = validate_replication_packet(packet)
+
+    assert summary["valid"] is True
+    assert summary["approval_replay_pre_state_binding_match_count"] == 0
+    assert summary["approval_replay_pre_state_binding_unresolved_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
 
 
 # Frozen outputs observed from IdempotencyBench world.py at commit

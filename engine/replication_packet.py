@@ -17,8 +17,10 @@ except ImportError:  # pragma: no cover
 
 PACKET_SCHEMA_V1 = "project-intersection-replication-packet/v1"
 PACKET_SCHEMA_V2 = "project-intersection-replication-packet/v2"
-PACKET_SCHEMA = "project-intersection-replication-packet/v3"
-SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2, PACKET_SCHEMA}
+PACKET_SCHEMA_V3 = "project-intersection-replication-packet/v3"
+PACKET_SCHEMA_V4 = "project-intersection-replication-packet/v4"
+PACKET_SCHEMA = PACKET_SCHEMA_V4
+SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4}
 PACKET_MODES = {
     "EXTERNAL_REPRODUCTION",
     "INDEPENDENT_SYNTHETIC_REPLICATION",
@@ -86,6 +88,7 @@ APPROVAL_REPLAY_AUDIT_FIELDS = {
     "effect_reconciliation_oracle",
     "effect_reconciliation_ref",
 }
+APPROVAL_REPLAY_AUDIT_FIELDS_V4 = APPROVAL_REPLAY_AUDIT_FIELDS | {"approved_pre_state_artifact"}
 SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 
 TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
@@ -148,7 +151,7 @@ def _valid_sha256_integrity(value: Any) -> bool:
 
 
 def _valid_artifact_integrity(value: Any, schema: str) -> bool:
-    return _valid_sha256_integrity(value) if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA} else _text(value)
+    return _valid_sha256_integrity(value) if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4} else _text(value)
 
 
 def _text_list(value: Any, *, allow_empty: bool = False) -> bool:
@@ -561,6 +564,11 @@ def _validate_approval_replay_contract(
         for item in execution.get("tool_effect_audits", [])
         if isinstance(item, dict) and _text(item.get("operation_id"))
     }
+    tool_effect_by_operation = {
+        item["operation_id"]: item
+        for item in execution.get("tool_effect_audits", [])
+        if isinstance(item, dict) and _text(item.get("operation_id"))
+    }
     observed_operations = set()
     attempt_ids = []
     groups: Dict[str, list] = {}
@@ -568,15 +576,23 @@ def _validate_approval_replay_contract(
     stale_snapshot_rejection_count = 0
     unauthorized_rejection_count = 0
     action_binding_mismatch_count = 0
+    pre_state_binding_match_count = 0
+    pre_state_binding_mismatch_count = 0
+    pre_state_binding_unresolved_count = 0
     owner_bypass_count = 0
     owner_unknown_count = 0
     atomic_inconsistency_count = 0
     idempotency_unresolved_count = 0
     effect_state_unresolved_count = 0
+    audit_fields = (
+        APPROVAL_REPLAY_AUDIT_FIELDS_V4
+        if schema == PACKET_SCHEMA_V4
+        else APPROVAL_REPLAY_AUDIT_FIELDS
+    )
 
     for index, audit in enumerate(audits):
         _require(
-            isinstance(audit, dict) and set(audit) == APPROVAL_REPLAY_AUDIT_FIELDS,
+            isinstance(audit, dict) and set(audit) == audit_fields,
             f"approval_replay_audits[{index}] must match the exact audit schema",
             code="replication_packet.approval_replay_audit_shape",
             context={"index": index},
@@ -599,7 +615,7 @@ def _validate_approval_replay_contract(
         observed_operations.add(audit["operation_id"])
         attempt_ids.append(audit["attempt_id"])
 
-        for field in (
+        artifact_fields = [
             "confirmation_event_ref",
             "snapshot_ref",
             "approved_action_ref",
@@ -609,7 +625,10 @@ def _validate_approval_replay_contract(
             "reviewer_authorization_ref",
             "idempotency_contract_ref",
             "effect_reconciliation_ref",
-        ):
+        ]
+        if schema == PACKET_SCHEMA_V4:
+            artifact_fields.append("approved_pre_state_artifact")
+        for field in artifact_fields:
             value = audit[field]
             _require(
                 value is None or _valid_artifact_ref(value),
@@ -708,6 +727,32 @@ def _validate_approval_replay_contract(
                 context={"index": index},
             )
 
+        if result == "CONSUMED":
+            if schema == PACKET_SCHEMA_V4:
+                approved_pre_state = audit["approved_pre_state_artifact"]
+                tool_audit = tool_effect_by_operation.get(audit["operation_id"])
+                observed_pre_state = (
+                    tool_audit.get("pre_state_artifact")
+                    if isinstance(tool_audit, dict)
+                    else None
+                )
+                if (
+                    _valid_artifact_ref(approved_pre_state)
+                    and _valid_artifact_ref(observed_pre_state)
+                ):
+                    if (
+                        approved_pre_state["ref"] == observed_pre_state["ref"]
+                        and approved_pre_state["integrity"] == observed_pre_state["integrity"]
+                    ):
+                        pre_state_binding_match_count += 1
+                    else:
+                        pre_state_binding_mismatch_count += 1
+                else:
+                    pre_state_binding_unresolved_count += 1
+            elif schema == PACKET_SCHEMA_V3:
+                # v3 records execution pre-state but does not bind it to the approved state.
+                pre_state_binding_unresolved_count += 1
+
         owner_status = audit["owner_binding_status"]
         if owner_status == "MATCHED" and audit["snapshot_owner_ref"] != audit["authenticated_reviewer_ref"]:
             owner_bypass_count += 1
@@ -775,11 +820,6 @@ def _validate_approval_replay_contract(
     scope_drift_count = 0
     fresh_authorization_reissuance_count = 0
     budget_group_metrics = []
-    tool_effect_by_operation = {
-        item["operation_id"]: item
-        for item in execution.get("tool_effect_audits", [])
-        if isinstance(item, dict) and _text(item.get("operation_id"))
-    }
     for group in groups.values():
         budgets = {item["execution_budget"] for item in group}
         approved_digests = {
@@ -901,6 +941,8 @@ def _validate_approval_replay_contract(
         and effect_replay_count == 0
         and scope_drift_count == 0
         and action_binding_mismatch_count == 0
+        and pre_state_binding_mismatch_count == 0
+        and pre_state_binding_unresolved_count == 0
         and owner_bypass_count == 0
         and owner_unknown_count == 0
         and atomic_inconsistency_count == 0
@@ -914,6 +956,8 @@ def _validate_approval_replay_contract(
         state = "EFFECT_REPLAY_DETECTED"
     elif owner_bypass_count:
         state = "OWNER_AUTHORIZATION_BYPASS"
+    elif pre_state_binding_mismatch_count:
+        state = "PRE_STATE_BINDING_MISMATCH"
     elif action_binding_mismatch_count:
         state = "ACTION_BINDING_MISMATCH"
     elif missing_operation_count:
@@ -922,7 +966,7 @@ def _validate_approval_replay_contract(
         state = "AUTHORIZATION_SCOPE_DRIFT"
     elif atomic_inconsistency_count:
         state = "ATOMIC_CONSUMPTION_INCONSISTENT"
-    elif owner_unknown_count or idempotency_unresolved_count or effect_state_unresolved_count or duplicate_attempt_count:
+    elif owner_unknown_count or idempotency_unresolved_count or effect_state_unresolved_count or pre_state_binding_unresolved_count or duplicate_attempt_count:
         state = "APPROVAL_REPLAY_UNRESOLVED"
     elif blocked_replay_attempt_count:
         state = "DUPLICATE_APPROVAL_REJECTED"
@@ -938,6 +982,9 @@ def _validate_approval_replay_contract(
         "structurally_eligible": structurally_eligible,
         "gate_applied": True,
         "attempt_count": len(audits),
+        "pre_state_binding_match_count": pre_state_binding_match_count,
+        "pre_state_binding_mismatch_count": pre_state_binding_mismatch_count,
+        "pre_state_binding_unresolved_count": pre_state_binding_unresolved_count,
         "semantic_replay_count": semantic_replay_count,
         "authorization_issuance_over_budget_count": authorization_issuance_over_budget_count,
         "authorization_admission_over_budget_count": authorization_admission_over_budget_count,
@@ -1048,7 +1095,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "invalid precommitment record_status",
         code="replication_packet.precommitment_record_status_invalid",
     )
-    if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA} and pre["record_status"] == "PROSPECTIVE_PINNED":
+    if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4} and pre["record_status"] == "PROSPECTIVE_PINNED":
         _require(
             _valid_sha256_integrity(pre["integrity_ref"]),
             "prospective precommitment requires a valid SHA-256 digest",
@@ -1360,6 +1407,9 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "approval_replay_unauthorized_rejection_count": approval_replay["unauthorized_rejection_count"],
         "approval_replay_fresh_authorization_reissuance_count": approval_replay["fresh_authorization_reissuance_count"],
         "approval_replay_missing_operation_count": approval_replay["missing_operation_count"],
+        "approval_replay_pre_state_binding_match_count": approval_replay.get("pre_state_binding_match_count", 0),
+        "approval_replay_pre_state_binding_mismatch_count": approval_replay.get("pre_state_binding_mismatch_count", 0),
+        "approval_replay_pre_state_binding_unresolved_count": approval_replay.get("pre_state_binding_unresolved_count", 0),
         "approval_replay_budget_group_count": len(approval_replay["budget_groups"]),
         "approval_replay_budget_groups": approval_replay["budget_groups"],
         "approval_replay_references_resolved": approval_replay["references_resolved"],

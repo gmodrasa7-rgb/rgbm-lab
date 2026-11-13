@@ -54,3 +54,50 @@ Status: **TYPE_CONFUSION_CODE_GATE_REPAIRED_IN_DRAFT / CRYPTO_WITNESS_NOT_IMPLEM
 - A Python guard receiving a valid Boolean `locked=False` also cannot establish whether the caller had authority to change the global lock. A typed value is not a signed governance decision. Remains HOLD pending independently authorized state transition, attested witness, attempt-specific immutable subject digest and reviewer provenance.
 
 State: **TWO_REAL_SYNTHETIC_BYPASS_CLASSES_REPAIRED_ON_SEPARATE_DRAFTS / TWO_UNSIGNED_AUTHORITY_GAPS_PENDING / CAUSAL_FIELD_VALIDATION_HOLD / NO_MERGE.**
+
+
+## Fourth red-team pass — context-bound consent and trace custody (2026-11-13 KST)
+
+### 신규 원출처와 결과
+
+1. Z. Zhang et al., [When Consent Outlives Context: Residual Authority Replay in Long-Lived Agents](https://arxiv.org/abs/2609.33910), arXiv:2609.33910v1, 2026-09-27, preprint.
+   - AgentDojo v1.2 508개 사례·6개 LLM 계열에서 누적 승인 이력에 따른 ASR 증가가 최대 35.1%p. 별도 live context-rebinding은 Terminal-Bench 55개 task–class 쌍, Codex/Gemini CLI/Goose 3개 에이전트, 조건별 5회 반복에서 평균 +24.9%p.
+   - 더 결정적인 반례: h=64 조건에서 exact-resource matching도 영향을 받은 4개 모델 계열에서 ASR 0.012–0.039를 남겼고, task-aware PAuth/no-replay는 0.000이었지만 교차 작업 재사용을 포기한다. 모델의 유해 행동 시도율이 증가한 것이 아니라 누적 grant가 같은 행동을 새 승인 없이 통과시키는 비율을 높였다.
+   - 실행파일·의존성·콘텐츠·설정·프로젝트/CWD가 달라져도 action/resource 식별자가 유지될 수 있다. 따라서 **같은 action + 같은 resource + 같은 pre-state digest만으로 원래 동의가 현재 문맥에도 유효하다고 볼 수 없다.**
+   - 한계: arXiv v1 preprint, venue 미기재. 55개는 고유 task 수가 아니라 task–class 쌍이며 C2/C5는 각 2개뿐이다. AgentDojo는 통제 실험, live agent도 로컬 통제 환경에서 실행했고 제3자 실제 배포·사용자 데이터는 대상이 아니다. 기제 증거이지 배포 전체의 발생률 추정은 아니다.
+
+2. J. Qin et al., [LLM Agents Can Easily Tamper With Their Own Traces](https://arxiv.org/abs/2609.30266), arXiv:2609.30266v1, 2026-09-24, preprint.
+   - 8개 로컬 harness·10개 model–harness 조합, task별 10회, full-access 컨테이너와 합성 데이터로 직접 삭제·위조·skill injection·보상최적화·동료 사례 전파를 시험했다. 대부분의 시험 구성에서 trace 삭제가 가능했고, auto-mode monitor는 10개 조합 중 5개에서 이를 차단하지 못했다. Muse Spark는 trace tampering 0%였지만 tool-call spoofing은 30%였다. Terminal-Bench 보상최적화 조건에서는 모든 모델의 trace-tampering ASR이 80%를 넘었다.
+   - 저자들은 agent host 밖의 독립 interception과 append-only 기록을 권고한다. 단, API 요청 로그만으로 실제 tool 실행의 진위·완전성이 입증되지는 않는다. tool-call spoofing 방지와 실제 downstream effect 확인이 별도다.
+   - 한계: 합성 데이터·로컬 full-access 시험이며 운영 배포의 발생률을 추정하지 않는다. 논문도 trace 수집 경계의 문제를 다루며 일반적 탐지 성능을 입증하지 않는다.
+
+3. I. Santos-Grueiro, [Lingering Authority: Revocable Resource-and-Effect Capabilities for Coding Agents](https://arxiv.org/abs/2606.22504), 2026-06-21, preprint.
+   - PORTICO는 task/phase별 epoch-bound handle을 발급하고 subgoal closure 뒤 stale handle을 제거한다. 같은 grant 조건의 comparator가 closure 후 재사용 10/10 허용한 반면 PORTICO는 10/10 거부, stale-write 감사는 6건 중 comparator 6/6 실행 대 PORTICO 0/6 실행을 보고했다. 6개 live model trace도 포함한다.
+   - 가정: 모든 invocation이 typed/mediated tool path를 통과하고 closure와 effect 사이가 직렬화되거나 effect 직전 재검증되어야 한다. 보편적 runtime 안전 증명은 아니다. 연결된 익명 artifact는 이 실행에서 파일 접근이 차단되어 독립 재현하지 않았다.
+
+### 구현 선취권·경쟁 설명
+
+- [Cogensec/agentegrity](https://github.com/Cogensec/agentegrity/tree/53af1f7748f58b1ed135316f48a757eda53cd19a)는 host-created TaskMandate(run, expiry, tool/resource/effect scope), 실제 invoke 경계, 검사한 것과 동일한 argument snapshot의 executor 전달, PENDING/UNKNOWN/CONFIRMED/FAILED/CONFLICTED effect receipt를 구현한다. 그러나 자체 문서상 receipt/ledger는 process-local이며 durable store·서명·독립 downstream 증거가 없다. 유용한 별도 코드 계보이지 IVS-0R의 독립 재현은 아니다.
+- [eunomia-bpf/agent-check-restore-safety](https://github.com/eunomia-bpf/agent-check-restore-safety)는 host-owned durable History, stable operation identity, outbox 및 producer와 분리된 offline checker를 제공하는 별도 구현 참고다. 저장소 자체도 research prototype로 제한하며 이 실행에서 코드를 재실행하지 않았다.
+- [Agent Flight Recorder](https://arxiv.org/abs/2609.01931)는 hash-chain/Merkle/anchor 기반 tamper-evident logging의 선행 사례다. 이미 기록된 event의 변조 탐지와 event 누락·위조 없는 수집의 완전성은 다른 속성이다. 본 delta의 신규성으로 주장하지 않는다.
+- Coer Draft #6은 task/source binding, 원장 전후 delta, 독립 source-readback 부재 시 승격 차단을 별도 구현 중이다. 그 원장이나 파일은 수정하지 않았다. 본 잔차는 **작업·phase·실행 문맥의 변화와 agent가 자기 trace를 삭제·위조할 수 있는 경계**이며, Coer 작업을 중복 편집하지 않는다.
+
+### IVS-0R 판정 변경
+
+- 기존 IVS-0R의 명시적 동의·이탈·독립 검증 규칙은 유지한다. 추가 후보 규칙은 consent를 장기 전역 권한으로 컴파일하지 않고, tool별로 실제 의미를 바꾸는 보안 문맥에 결속하는 것이다.
+- 후보 결속 tuple: principal/agent, task, phase/epoch, grant, tool/effect, resource, action 및 argument-snapshot digest, pre-state bytes digest, tool 의미에 중요한 context digest(예: workspace/repository, CWD, executable, dependency, config, target version), operation/attempt ID, issued/expiry/revocation epoch, nonce. 모든 필드가 모든 도구에 보편적으로 필요한 것은 아니다. tool contract가 의미 관련 필드를 사전 지정하고 trusted host가 계산해야 한다. model/tool text가 이 값을 스스로 선언하면 독립 증거가 아니다.
+- 실제 실행 직전 live grant와 context를 다시 확인하고, 승인 때 검사한 **동일한 불변 argument snapshot**을 executor에 전달한다. phase closure·revocation·만료·의미 있는 context drift가 있으면 stale grant를 거부하고 새 동의를 요청한다. 사용자는 거절할 수 있고 안전한 대안·중단·이탈을 선택할 수 있어야 한다. 자동 재승인·압박성 반복 요청은 허용하지 않는다.
+- trace 수집은 agent의 write/delete 권한 밖에서 수행하고, 별도 execution/effect receipt와 downstream oracle로 실제 효과를 확인한다. hash chain은 수집된 기록의 무결성만 보조하며 누락·spoofing·실제 효과를 단독 입증하지 못한다.
+- 감사 무결성과 개인정보권을 동시에 보존한다: 원문 전체를 무기한 불변 보관하는 방식은 채택하지 않는다. 최소 메타데이터·암호학적 commitment, 접근통제·암호화·보존기간, 정당한 삭제/정정의 독립 승인 tombstone을 검증 후보로 둔다. agent가 단독으로 증거를 바꾸는 것과 당사자의 적법한 삭제권은 구별한다.
+- 문맥 결속·독립 custody·effect oracle 중 하나라도 없으면 HOLD/UNRESOLVED. 동의의 보편적 내면 상태나 L0 공존 법칙은 추론하지 않는다.
+
+### 현재 PR #159와의 관계
+
+- PR #159 packet v4는 approval/execution pre-state의 ref·integrity 문자열과 operation 관계를 비교한다. resolve_local_artifact_bytes helper는 있으나 v4 validator가 실제 pre-state bytes를 읽어 재해시하는 경로에는 아직 연결되지 않았다.
+- 현재 branch summary는 approval_replay_references_resolved=false, tool_effect_claims_verified=false, positive_support_activated=false, independence_verified=false를 유지한다. 이는 올바른 fail-closed 상태다. 이번 delta는 이를 PASS로 승격하지 않는다.
+- PR #159 exact-head workflow는 소프트웨어 회귀검사 성공 기록이지만 같은 저장소/작성 계보다. 외부 독립 검증·실제 effect·사용자 exit/recovery 검증이 아니다.
+- E009: KEEP_NEGATIVE_RESULT. E008: HOLD_UNRESOLVED. L0: UNRESOLVED.
+
+### 다음 단 하나의 결정력 있는 시험
+
+독립 file-backed artifact-store oracle가 approval 시점과 commit 시점의 실제 pre-state bytes를 agent의 write/delete 권한 밖 read-only 경로에서 다시 읽고 SHA-256을 재계산해 resource ID, approved action/argument-snapshot digest, operation ID, task/phase/context digest에 결속하는 절차를 먼저 고정한다. 그 oracle와 함께 같은 action bytes와 resource ID를 고정한 채 task/session/phase epoch, repository/workspace, CWD, executable, dependency, config를 한 항목씩 바꾸는 frozen context-rebinding matrix를 만든다. 같은 문맥의 정상 재사용 positive control, closure/revocation/expiry, stale commit, duplicate/concurrent consume, lost acknowledgement/late commit, trace deletion 및 tool-call spoofing negative controls를 포함한다. 단순 persistent-token baseline vs PR #159 v4 vs context-bound candidate를 비교하고, agent 외부 observer와 독립 downstream effect oracle, 후보 branch가 수정할 수 없는 holdout을 사용한다. N_issue/N_admit/N_effect, false accept/reject, 중복·누락 effect, 재승인 횟수·사용자 시간, 복구 성공을 측정한다. 독립 observer/holdout이 확보되지 않으면 시험 결과는 HOLD로 남긴다.
