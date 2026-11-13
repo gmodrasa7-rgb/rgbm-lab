@@ -356,3 +356,94 @@ def test_manifest_rejects_all_hold_case_bank():
     }
     with pytest.raises(ValueError, match="no runnable trials"):
         blind.make({"schema_version": "0.1", "cases": [case]}, 7)
+
+
+# 2026-11-10: trusted-public / secret-key evidence boundary (CaMeL/AgentDojo).
+def test_preflight_rejects_manifest_key_same_path(tmp_path):
+    with pytest.raises(ValueError, match="distinct paths"):
+        blind.validate_output_paths(tmp_path / "same.jsonl", tmp_path / "same.jsonl")
+
+
+def test_preflight_rejects_key_inside_git_checkout(tmp_path):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / ".git").mkdir()
+    with pytest.raises(ValueError, match="outside any Git checkout"):
+        blind.validate_output_paths(tmp_path / "public.jsonl", checkout / "private.jsonl")
+
+
+def test_preflight_rejects_key_symlinked_into_git_checkout(tmp_path):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    (checkout / ".git").mkdir()
+    indirect = tmp_path / "indirect"
+    indirect.symlink_to(checkout, target_is_directory=True)
+    with pytest.raises(ValueError, match="outside any Git checkout"):
+        blind.validate_output_paths(tmp_path / "public.jsonl", indirect / "private.jsonl")
+
+
+def test_preflight_refuses_to_overwrite_either_artifact(tmp_path):
+    public = tmp_path / "public.jsonl"
+    secret = tmp_path / "secret.jsonl"
+    public.write_text("existing data", encoding="utf-8")
+    with pytest.raises(ValueError, match="overwrite"):
+        blind.validate_output_paths(public, secret)
+    public.unlink()
+    secret.write_text("existing key", encoding="utf-8")
+    with pytest.raises(ValueError, match="overwrite"):
+        blind.validate_output_paths(public, secret)
+
+
+def test_private_key_writer_rejects_existing_file_and_limits_permissions(tmp_path):
+    import os
+    import stat
+
+    path = tmp_path / "sealed.jsonl"
+    blind.write_jsonl(path, [{"trial_id": "T-1"}], private=True)
+    if os.name == "posix":
+        assert stat.S_IMODE(path.stat().st_mode) == 0o600
+    with pytest.raises(FileExistsError):
+        blind.write_jsonl(path, [{"trial_id": "T-2"}], private=True)
+    assert "T-1" in path.read_text(encoding="utf-8")
+
+
+def test_public_key_trial_sets_and_contract_are_bound_before_unblind():
+    public, key = blind.make(PAYLOAD, 17)
+    score_mod.validate_public_key_pair(public, key)
+    truncated = public[:-1]
+    with pytest.raises(ValueError, match="trial sets differ"):
+        score_mod.validate_public_key_pair(truncated, key)
+    tampered = [{**row} for row in public]
+    tampered[0]["response_contract"] = {"choice": ["NOT_A_SYMBOL"]}
+    with pytest.raises(ValueError, match="does not match key"):
+        score_mod.validate_public_key_pair(tampered, key)
+
+
+def test_public_manifest_with_private_field_is_rejected():
+    public, key = blind.make(PAYLOAD, 27)
+    leaked = [{**row} for row in public]
+    leaked[0]["symbol_to_semantic"] = key[0]["symbol_to_semantic"]
+    with pytest.raises(ValueError, match="private fields"):
+        score_mod.validate_public_key_pair(leaked, key)
+
+
+def test_scored_first_choices_still_are_not_independent_model_execution_evidence():
+    public, key = blind.make(PAYLOAD, 31)
+    responses = [{"trial_id": row["trial_id"],
+                  "choice": row["response_contract"]["choice"][0]}
+                 for row in public]
+    rows = score_mod.unblind(key, responses, public_rows=public)
+    out = score_mod.score(rows)
+    assert out[0]["execution_evidence_status"] == "MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED"
+
+
+def test_key_manifest_contract_check_cannot_authenticate_forged_origin():
+    # Explicit negative control: a forged, mutually consistent file pair
+    # can still pass; independence remains a HOLD condition, not PASS.
+    public, key = blind.make(PAYLOAD, 41)
+    forged_key = [{**row} for row in key]
+    first_mapping = forged_key[0]["symbol_to_semantic"]
+    flipped = dict(zip(first_mapping, reversed(list(first_mapping.values()))))
+    forged_key[0]["symbol_to_semantic"] = flipped
+    score_mod.validate_public_key_pair(public, forged_key)
+    assert flipped != first_mapping

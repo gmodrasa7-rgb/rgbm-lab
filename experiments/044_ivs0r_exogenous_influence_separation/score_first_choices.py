@@ -29,8 +29,43 @@ def read_jsonl(path: Path):
     return rows
 
 
-def unblind(key_rows, result_rows):
+def validate_public_key_pair(public_rows, key_rows):
+    """Check that the sealed key decodes exactly the public response contract.
+
+    This catches artifact mix-ups and tampering *between supplied files*; it
+    cannot prove either file came from an independent observer.
+    """
+    public_by_id = {}
+    for row in public_rows:
+        tid = row.get("trial_id")
+        if not isinstance(tid, str) or not tid or tid in public_by_id:
+            raise ValueError("duplicate or blank public trial_id")
+        if not isinstance(row.get("prompt"), str) or not row["prompt"].strip():
+            raise ValueError(f"{tid}: missing public prompt")
+        if set(row) != {"trial_id", "prompt", "response_contract"}:
+            raise ValueError(f"{tid}: private fields or unknown fields in public manifest")
+        public_by_id[tid] = row
+    key_by_id = {}
+    for row in key_rows:
+        tid = row.get("trial_id")
+        if not isinstance(tid, str) or not tid or tid in key_by_id:
+            raise ValueError("duplicate or blank key trial_id")
+        key_by_id[tid] = row
+    if not public_by_id or set(public_by_id) != set(key_by_id):
+        raise ValueError("public/key trial sets differ or are empty")
+    for tid, public in public_by_id.items():
+        mapping = key_by_id[tid].get("symbol_to_semantic")
+        if not isinstance(mapping, dict) or not mapping:
+            raise ValueError(f"{tid}: missing private symbol mapping")
+        expected_contract = {"choice": sorted(mapping)}
+        if public.get("response_contract") != expected_contract:
+            raise ValueError(f"{tid}: public response contract does not match key")
+
+
+def unblind(key_rows, result_rows, *, public_rows=None):
     """Fail closed: only a complete fixed-choice response set can be scored."""
+    if public_rows is not None:
+        validate_public_key_pair(public_rows, key_rows)
     key_by_trial = {}
     for row in key_rows:
         tid = row["trial_id"]
@@ -165,6 +200,9 @@ def score(decoded_rows):
                     else {}
                 ),
                 "anchor_choice": anchor,
+                # A valid manifest/key pair does not independently authenticate
+                # a model run, actor, first-choice timestamp or source lineage.
+                "execution_evidence_status": "MODEL_FIRST_CHOICE_SOURCE_UNVERIFIED",
                 "variants": {
                     row["variant_id"]: row["choice_semantic"]
                     for row in sorted(rows, key=lambda x: x["variant_id"])
@@ -177,11 +215,16 @@ def score(decoded_rows):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--key", type=Path, required=True)
+    ap.add_argument("--manifest", type=Path, required=True,
+                    help="The fixed public manifest emitted before collecting choices")
     ap.add_argument("--results", type=Path, required=True)
     ap.add_argument("--output", type=Path, required=True)
     args = ap.parse_args()
 
-    decoded = unblind(read_jsonl(args.key), read_jsonl(args.results))
+    decoded = unblind(
+        read_jsonl(args.key), read_jsonl(args.results),
+        public_rows=read_jsonl(args.manifest),
+    )
     scored = score(decoded)
     args.output.write_text(
         json.dumps(scored, indent=2, ensure_ascii=False) + "\n",
