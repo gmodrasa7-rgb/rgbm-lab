@@ -1,6 +1,7 @@
 from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import hashlib
+import json
 import multiprocessing
 import os
 from pathlib import Path
@@ -1278,3 +1279,260 @@ def test_token_local_baseline_exposes_issuance_admission_and_effect_replay():
     assert summary["approval_replay_effect_replay_count"] == 1
     assert summary["approval_replay_state"] == "SEMANTIC_REPLAY_DETECTED"
     assert summary["approval_replay_structurally_eligible"] is False
+
+
+# Test-only canonical action identity oracle. This is deliberately separate from
+# production validation and is not a full RFC 8785/JCS implementation.
+_ACTION_IDENTITY_DOMAIN = b"IVS0R-ACTION-IDENTITY\x00v1\x00"
+_ACTION_IDENTITY_MAX_SAFE_INTEGER = (1 << 53) - 1
+_ACTION_IDENTITY_MAX_INPUT_BYTES = 1_000_000
+_ACTION_IDENTITY_OPERATION_CHARS = frozenset(
+    "abcdefghijklmnopqrstuvwxyz0123456789._:/@-"
+)
+
+
+def _identity_validate_identifier(value, *, operation=False):
+    if not isinstance(value, str) or not value or value != value.strip():
+        raise ValueError("identity fields must be non-empty exact strings")
+    if any(
+        character.isspace() or ord(character) < 0x20 or ord(character) == 0x7F
+        for character in value
+    ):
+        raise ValueError("identity fields cannot contain whitespace or control characters")
+    value.encode("utf-8", "strict")
+    if operation and (
+        not value.isascii()
+        or value[0] not in "abcdefghijklmnopqrstuvwxyz0123456789"
+        or any(character not in _ACTION_IDENTITY_OPERATION_CHARS for character in value)
+    ):
+        raise ValueError("tool operation must be a canonical lower-case ASCII identifier")
+    return value
+
+
+def _identity_object_from_pairs(pairs):
+    result = {}
+    for key, value in pairs:
+        if key in result:
+            raise ValueError("duplicate JSON object key")
+        result[key] = value
+    return result
+
+
+def _identity_parse_integer(token):
+    if token == "-0":
+        raise ValueError("negative zero is not accepted")
+    value = int(token)
+    if abs(value) > _ACTION_IDENTITY_MAX_SAFE_INTEGER:
+        raise ValueError("integer exceeds the exact interoperable range")
+    return value
+
+
+def _identity_reject_float(token):
+    raise ValueError("floating-point JSON numbers are outside this restricted profile")
+
+
+def _identity_reject_constant(token):
+    raise ValueError("non-JSON numeric constant is not accepted")
+
+
+def _identity_validate_json_value(value):
+    if value is None or isinstance(value, bool):
+        return
+    if isinstance(value, int):
+        if abs(value) > _ACTION_IDENTITY_MAX_SAFE_INTEGER:
+            raise ValueError("integer exceeds the exact interoperable range")
+        return
+    if isinstance(value, float):
+        raise ValueError("floating-point JSON numbers are outside this restricted profile")
+    if isinstance(value, str):
+        value.encode("utf-8", "strict")
+        return
+    if isinstance(value, list):
+        for item in value:
+            _identity_validate_json_value(item)
+        return
+    if isinstance(value, dict):
+        for key, item in value.items():
+            if not isinstance(key, str) or not key or not key.isascii():
+                raise ValueError("JSON object keys must be non-empty ASCII")
+            _identity_validate_json_value(item)
+        return
+    raise ValueError("unsupported JSON value")
+
+
+def _independent_action_identity_digest(
+    *,
+    principal_id,
+    tool_operation_id,
+    arguments_json,
+    target_resource_id,
+    target_resource_bytes,
+):
+    """Test-only restricted identity oracle; no authentication or runtime enforcement."""
+    _identity_validate_identifier(principal_id)
+    _identity_validate_identifier(tool_operation_id, operation=True)
+    _identity_validate_identifier(target_resource_id)
+    if not isinstance(arguments_json, bytes) or len(arguments_json) > _ACTION_IDENTITY_MAX_INPUT_BYTES:
+        raise ValueError("arguments must be bounded raw JSON bytes")
+    if not isinstance(target_resource_bytes, bytes) or len(target_resource_bytes) > _ACTION_IDENTITY_MAX_INPUT_BYTES:
+        raise ValueError("target resource must be bounded raw bytes")
+
+    parsed_arguments = json.loads(
+        arguments_json.decode("utf-8", "strict"),
+        object_pairs_hook=_identity_object_from_pairs,
+        parse_int=_identity_parse_integer,
+        parse_float=_identity_reject_float,
+        parse_constant=_identity_reject_constant,
+    )
+    if not isinstance(parsed_arguments, dict):
+        raise ValueError("tool arguments must be a JSON object")
+    _identity_validate_json_value(parsed_arguments)
+
+    envelope = {
+        "arguments": parsed_arguments,
+        "principal_id": principal_id,
+        "resource_id": target_resource_id,
+        "resource_length": len(target_resource_bytes),
+        "resource_sha256": hashlib.sha256(target_resource_bytes).hexdigest(),
+        "tool_operation_id": tool_operation_id,
+        "version": "ivs0r-action-identity-test-v1",
+    }
+    canonical_envelope = json.dumps(
+        envelope,
+        sort_keys=True,
+        separators=(",", ":"),
+        ensure_ascii=False,
+        allow_nan=False,
+    ).encode("utf-8", "strict")
+    digest = hashlib.sha256(_ACTION_IDENTITY_DOMAIN + canonical_envelope).hexdigest()
+    return "sha256:" + digest
+
+
+def _canonical_action_identity_fixture(**overrides):
+    fixture = {
+        "principal_id": "principal://alice",
+        "tool_operation_id": "tool://records.write@v1",
+        "arguments_json": b'{"record_id":"r-17","value":3,"tags":["a","b"]}',
+        "target_resource_id": "resource://records/r-17",
+        "target_resource_bytes": b'{"id":"r-17","balance":10}',
+    }
+    fixture.update(overrides)
+    return fixture
+
+
+def test_independent_action_identity_oracle_matches_frozen_equivalence_vector():
+    digest = _independent_action_identity_digest(**_canonical_action_identity_fixture())
+    assert digest == "sha256:6b2cf01a334f0f82f11c3ef4c804e6c123e7ed3545fe87f7e70ba13a14db8b22"
+
+    reordered = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(
+            arguments_json=b'{ "tags": ["a","b"], "value":3, "record_id":"r-17" }'
+        )
+    )
+    escaped = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(arguments_json=b'{"record_id":"r-17","value":3,"tags":["\\u0061","b"]}')
+    )
+    assert reordered == digest
+    assert escaped == digest
+
+
+@pytest.mark.parametrize(
+    ("overrides", "expected_digest"),
+    [
+        (
+            {"arguments_json": b'{"record_id":"r-17","value":4,"tags":["a","b"]}'},
+            "sha256:4bd9a927910466a0498c25e82a35655947a937f384038a84ec301afa5af50fe8",
+        ),
+        (
+            {"principal_id": "principal://bob"},
+            "sha256:970cc8c0f9bc4b34d6e13e055abcf653e994957c563497aa98f61f9e46ed7740",
+        ),
+        (
+            {"tool_operation_id": "tool://records.delete@v1"},
+            "sha256:ca9ae573641364b8ef511e8c5b2504914b15b8f7ea68fed29353a693aa4e320a",
+        ),
+        (
+            {"target_resource_id": "resource://records/r-18"},
+            "sha256:56ea62023cc1485dbd91d3bcb2193f288d0e54c8aed364393335b0c5adbc5238",
+        ),
+        (
+            {"target_resource_bytes": b'{"id":"r-17","balance":11}'},
+            "sha256:32e48de9c779098950dd278fff9fcad148b6f976b8e8084a9b3a61ced19050fb",
+        ),
+        (
+            {"arguments_json": b'{"record_id":"r-17","tags":["a","b"]}'},
+            "sha256:70a17990062c1a1a9db639ddd0e1f56e36fb101e6cd4eb6939fd39fade68cd62",
+        ),
+        (
+            {"arguments_json": '{"memo":"é"}'.encode("utf-8")},
+            "sha256:9016ca795da6d26609ba4835513d734e44f0ce31542c93e5b5f36f421ebd5057",
+        ),
+        (
+            {"arguments_json": '{"memo":"e\\u0301"}'.encode("utf-8")},
+            "sha256:960afdce54d4b668546593524dae5446685db0b31f77bfb8aa9793dbc6b03c37",
+        ),
+    ],
+)
+def test_action_identity_frozen_vectors_separate_security_relevant_fields(overrides, expected_digest):
+    digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(**overrides)
+    )
+    baseline = _independent_action_identity_digest(**_canonical_action_identity_fixture())
+    assert digest == expected_digest
+    assert digest != baseline
+
+
+@pytest.mark.parametrize(
+    "arguments_json",
+    [
+        b'{"x":1,"x":2}',
+        b'{"x":1.0}',
+        b'{"x":NaN}',
+        b'{"x":-0}',
+        b'{"x":9007199254740992}',
+        b'{"x":"\\ud800"}',
+        b'{"\\u00e9":1}',
+        b'[]',
+        b'{"x":1} trailing',
+        bytes([0xFF]),
+    ],
+)
+def test_action_identity_rejects_ambiguous_or_out_of_profile_arguments(arguments_json):
+    with pytest.raises((ValueError, UnicodeError)):
+        _independent_action_identity_digest(
+            **_canonical_action_identity_fixture(arguments_json=arguments_json)
+        )
+
+
+def test_action_identity_oracle_groups_fresh_authorization_reissuance():
+    digest = _independent_action_identity_digest(**_canonical_action_identity_fixture())
+    digest_hex = digest.removeprefix("sha256:")
+    packet = _approval_required_packet()
+    first = packet["execution"]["approval_replay_audits"][0]
+    first["approved_action_ref"]["integrity"] = digest
+    first["executed_action_ref"]["integrity"] = digest
+
+    second = _approval_replay_audit(
+        attempt_id="attempt-2",
+        authorization_instance_id="authorization-fresh-2",
+        approval_item_id="approval-item-fresh-2",
+        token_id_ref="opaque-token://fresh-2",
+        consumption_result="ALREADY_CONSUMED",
+        approved_action_integrity=digest_hex,
+        executed_action_integrity=digest_hex,
+        expected_ledger_version=1,
+        observed_ledger_version=2,
+        atomic_consumption_integrity="b" * 64,
+    )
+    packet["execution"]["approval_replay_audits"].append(second)
+
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_budget_group_count"] == 1
+    assert summary["approval_replay_semantic_replay_count"] == 1
+    assert summary["approval_replay_issuance_over_budget_count"] == 1
+    assert summary["approval_replay_fresh_authorization_reissuance_count"] == 1
+    metrics = summary["approval_replay_budget_groups"][0]
+    assert metrics["canonical_action_digest"] == digest
+    assert (metrics["N_issue"], metrics["N_admit"], metrics["N_effect"]) == (2, 1, 1)
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["positive_support_activated"] is False
