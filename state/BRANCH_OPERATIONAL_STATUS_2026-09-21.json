@@ -1,0 +1,755 @@
+{
+  "schema_version": "0.1",
+  "authority": "DERIVED_NONCANONICAL_OPERATIONAL_INDEX",
+  "generated_at": "2026-09-21",
+  "snapshot_scope": "original 58 branches observed before P0 operational branch creation",
+  "snapshot_branch_count": 58,
+  "source_policy": {
+    "ko": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_KO.md",
+    "en": "docs/methods/LEGACY_BRANCH_POLICY_2026-09-18_EN.md"
+  },
+  "classification_axes": {
+    "lifecycle": [
+      "ACTIVE",
+      "OPEN_REVIEW",
+      "MERGED",
+      "SUPERSEDED",
+      "ARCHIVED",
+      "ABANDONED"
+    ],
+    "domain": [
+      "CORE",
+      "WRONG_DOMAIN",
+      "CROSS_DOMAIN_POINTER",
+      "PRIVATE_R5",
+      "LEGACY",
+      "DOMAIN_SPLIT_REQUIRED"
+    ],
+    "sync": [
+      "CURRENT",
+      "DIVERGED",
+      "REBASE_REQUIRED",
+      "BEHIND_ONLY"
+    ]
+  },
+  "counts": {
+    "lifecycle": {
+      "MERGED": 29,
+      "ARCHIVED": 16,
+      "OPEN_REVIEW": 8,
+      "SUPERSEDED": 4,
+      "ACTIVE": 1
+    },
+    "domain": {
+      "CORE": 34,
+      "LEGACY": 12,
+      "WRONG_DOMAIN": 10,
+      "DOMAIN_SPLIT_REQUIRED": 1,
+      "PRIVATE_R5": 1
+    },
+    "sync": {
+      "DIVERGED": 46,
+      "BEHIND_ONLY": 3,
+      "REBASE_REQUIRED": 8,
+      "CURRENT": 1
+    }
+  },
+  "entries": [
+    {
+      "branch": "ai-epistemic-development-2026-09-18",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 54,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "archive/pre-domain-split-2026-09-18",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "BEHIND_ONLY",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "behind_only"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "bilingual-full-migration-2026-09-20",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 76,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "REAPPLY_BY_SCOPE"
+    },
+    {
+      "branch": "cleanup/full-tree-private-domain-scan-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 60,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "cleanup/strict-finance-boundary-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 59,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "continuity-quorum-2026-09-15",
+      "lifecycle_status": "SUPERSEDED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 36,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "continuity-quorum-v2-2026-09-15",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 37,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "draft/logical-validity-report-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 67,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "CONTENT_REVIEW"
+    },
+    {
+      "branch": "e005-adversarial-frontier",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 5,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "e006-correlated-capture-depletion",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 6,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "e007-executable-baseline",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 15,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "e007-explicit-exit-game",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 9,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "e007-kf002-timing-variants",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 27,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "e007-robustness-audit-v02",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 28,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "experiment/e036-executable-core-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 63,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "experiment/e037-independence-factorial-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 64,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "experiment/e039-agency-ablated-correction",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 66,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "experiment/e040-failure-domain-ablation",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 73,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "funding",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "governance/contributor-labor-compensation-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 62,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "governance/impact-ledger-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 58,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "governance/index-c022-e037-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 56,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "health-routine-app-v1",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 33,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "intersection-runtime-v0-1-2026-09-18",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 53,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "main",
+      "lifecycle_status": "ACTIVE",
+      "domain_status": "CORE",
+      "sync_status": "CURRENT",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "current"
+      },
+      "recommended_action": "KEEP_CANONICAL"
+    },
+    {
+      "branch": "memory-integrity-ci-2026-09-15",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 34,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "memory-platform-2026-09-15",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 32,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "p1-funding-execution-2026-09-15",
+      "lifecycle_status": "MERGED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 35,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "project/hyundai-edge-v0.01",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 45,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "project/hyundai-intelligence-lab",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "pure-node-fundraising-v0",
+      "lifecycle_status": "MERGED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 23,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "release/public-safe-v0.1-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 71,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "REBUILD_PUBLIC_BUNDLE"
+    },
+    {
+      "branch": "research/anti-closure-dual-channel-20260920",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "BEHIND_ONLY",
+      "evidence": {
+        "pr_number": 75,
+        "pr_state": "merged",
+        "main_compare": "behind_only"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "research/conversation-delta-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 48,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "research/core-kernel-clarifications-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 69,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "CONTENT_REVIEW"
+    },
+    {
+      "branch": "research/e005-mutual-option-space",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 2,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/e006-goodhart-mos",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 3,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/embodiment-causal-state-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "DOMAIN_SPLIT_REQUIRED",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 68,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "SPLIT_BY_DOMAIN"
+    },
+    {
+      "branch": "research/independent-continuance-margin-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 72,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "SUPERSEDED_CONTENT_REVIEW"
+    },
+    {
+      "branch": "research/integrate-dialogue-e005-2ce98f9",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 1,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/novelty-gate-refresh-20260919",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 70,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "CONTENT_REVIEW"
+    },
+    {
+      "branch": "research/novelty-kill-gate-2026-09-15",
+      "lifecycle_status": "SUPERSEDED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 43,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/organic-continuity-platform-20260919",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 74,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "research/private-continuity-resonance-20260915",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "PRIVATE_R5",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PRIVATE_PROVENANCE"
+    },
+    {
+      "branch": "research/resource-constitution-v0.3-20260915",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 40,
+        "pr_state": "closed_unmerged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/resource-constitution-v0.4-20260915-copy",
+      "lifecycle_status": "SUPERSEDED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/resource-constitution-v0.4-20260915-stage2",
+      "lifecycle_status": "SUPERSEDED",
+      "domain_status": "LEGACY",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "PROVENANCE_ONLY"
+    },
+    {
+      "branch": "research/resource-constitution-v0.4-20260915",
+      "lifecycle_status": "OPEN_REVIEW",
+      "domain_status": "CORE",
+      "sync_status": "REBASE_REQUIRED",
+      "evidence": {
+        "pr_number": 42,
+        "pr_state": "open",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "CONTENT_REVIEW"
+    },
+    {
+      "branch": "rrg-live-inference-2026-09-18",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 52,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "rrg-main-repair-2026-09-20",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "BEHIND_ONLY",
+      "evidence": {
+        "pr_number": 77,
+        "pr_state": "merged",
+        "main_compare": "behind_only"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "rrg-promotion-protocol-2026-09-18",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 51,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "split/funding-ops",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "split/hyundai-analysis",
+      "lifecycle_status": "ARCHIVED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": null,
+        "pr_state": null,
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "strategy/open-source-funding-feasibility-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "WRONG_DOMAIN",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 61,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "KEEP_PROVENANCE_DO_NOT_RESUME"
+    },
+    {
+      "branch": "theory/conditional-coexistence-core-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 65,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "theory/cross-agent-impact-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 57,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "theory/information-option-value-20260918",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 55,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    },
+    {
+      "branch": "vis-acs-benchmark-v0",
+      "lifecycle_status": "MERGED",
+      "domain_status": "CORE",
+      "sync_status": "DIVERGED",
+      "evidence": {
+        "pr_number": 25,
+        "pr_state": "merged",
+        "main_compare": "diverged"
+      },
+      "recommended_action": "ARCHIVE_WITH_PROVENANCE"
+    }
+  ]
+}

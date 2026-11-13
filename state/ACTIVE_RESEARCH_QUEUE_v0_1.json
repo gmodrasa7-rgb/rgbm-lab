@@ -1,0 +1,89 @@
+{
+  "schema_version": "0.1",
+  "authority": "DERIVED_NONCANONICAL_INDEX",
+  "must_not_override_source_registries": true,
+  "generated_at": "2026-09-21",
+  "repository": "gmodrasa7-rgb/rgbm-lab",
+  "as_of_snapshot": {
+    "date": "2026-09-21",
+    "branches": 58,
+    "open_issues": 18,
+    "open_prs": 8,
+    "counts_are_operational_snapshot": true
+  },
+  "source_snapshot": [
+    {
+      "path": "state/REPOSITORY_NAVIGATION_v0_1.json",
+      "sha": "ab5acf040a53a836dcdf77e63c120f47765b9935"
+    },
+    {
+      "path": "state/EXPERIMENT_REGISTRY_v0_1.json",
+      "sha": "6511ed3b7bf6d9a2d315d4c97e3f9a888752c0d2"
+    },
+    {
+      "path": "state/THEORY_VERSION_REGISTRY_v0_1.json",
+      "sha": "1484708ddeeadc47896588809c9156ce596abe48"
+    }
+  ],
+  "branch_state_model": {
+    "lifecycle_status": [
+      "ACTIVE",
+      "OPEN_REVIEW",
+      "MERGED",
+      "SUPERSEDED",
+      "ARCHIVED",
+      "ABANDONED"
+    ],
+    "domain_status": [
+      "CORE",
+      "WRONG_DOMAIN",
+      "CROSS_DOMAIN_POINTER",
+      "PRIVATE_R5",
+      "LEGACY",
+      "DOMAIN_SPLIT_REQUIRED"
+    ],
+    "sync_status": [
+      "CURRENT",
+      "DIVERGED",
+      "REBASE_REQUIRED",
+      "BEHIND_ONLY"
+    ]
+  },
+  "priority_actions": [
+    {
+      "id": "PR-71",
+      "status": "PUBLICATION_BLOCKED",
+      "reason": "PUBLIC_BUNDLE_E041_IDENTIFIER_COLLISION",
+      "required_action": "REBUILD_PUBLIC_BUNDLE_FROM_CURRENT_MAIN",
+      "verified_pr_state": "open_draft"
+    },
+    {
+      "id": "PR-68",
+      "status": "DIRECT_MERGE_BLOCKED",
+      "reason": "E040_E041_IDENTIFIER_COLLISION_AND_DOMAIN_MIXING",
+      "required_action": "SPLIT_BY_DOMAIN_BEFORE_ANY_NEW_EXPERIMENT_ID"
+    },
+    {
+      "id": "PR-76",
+      "status": "SCOPED_RECOVERY",
+      "reason": "VALID_BILINGUAL_WORK_ON_HIGHLY_DIVERGED_BRANCH_WITH_WORKFLOW_POLICY_CONFLICT",
+      "required_action": "REAPPLY_BY_SCOPE_FROM_CURRENT_MAIN"
+    }
+  ],
+  "p0_order": [
+    "PR-71 publication block and rebuild gate",
+    "PR-68 domain split",
+    "substrate-neutral evaluator/history identifiability residual review",
+    "assign a new E-series ID only if an independent experiment remains necessary",
+    "PR-76 bilingual migration reapply-by-scope",
+    "classify 58 branches on lifecycle/domain/sync axes",
+    "link 18 open issues and 8 open PRs to R0-R5 and claim/experiment/review/decision lineage",
+    "review unique content in PR-72 PR-69 PR-70 PR-67 PR-42"
+  ],
+  "notes": [
+    "This file is an operational queue, not a source of canonical research truth.",
+    "Open PR status does not imply active research status.",
+    "A branch may be MERGED and WRONG_DOMAIN and DIVERGED at the same time.",
+    "E043 and E044 are currently unused, but unused identifiers are not reservations and must not be assigned before experiment necessity is established."
+  ]
+}
