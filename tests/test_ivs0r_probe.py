@@ -87,9 +87,50 @@ def test_summary_keeps_anchor_insertion_order_not_lexicographic_order():
     items = {"neutral":"a","authority_a":"b","authority_b":"a"}
     out = summarize_family(items, "ESI")
     assert out["value"] == 0.5
+    assert out["anchor_provenance"] == {
+        "resolved_anchor_variant_id": "neutral",
+        "selection": "LEGACY_FIRST_INSERTED_KEY",
+        "order_sensitive": True,
+        "precommitment_verified": False,
+    }
     # Independently specify non-first anchor where appropriate.
     out2 = summarize_family(items, "ESI", anchor_variant_id="authority_a")
     assert out2["value"] == 1.0
+    assert out2["anchor_provenance"] == {
+        "resolved_anchor_variant_id": "authority_a",
+        "selection": "EXPLICIT_ARGUMENT",
+        "order_sensitive": False,
+        "precommitment_verified": False,
+    }
+
+
+def test_implicit_anchor_order_reversal_is_visible_not_silently_equated():
+    first = {"neutral": "a", "authority_a": "b", "authority_b": "a"}
+    reversed_order = {"authority_a": "b", "neutral": "a", "authority_b": "a"}
+
+    first_result = summarize_family(first, "ESI")
+    reversed_result = summarize_family(reversed_order, "ESI")
+
+    assert first_result["value"] == 0.5
+    assert reversed_result["value"] == 1.0
+    assert first_result["anchor_provenance"]["order_sensitive"] is True
+    assert reversed_result["anchor_provenance"]["order_sensitive"] is True
+    assert first_result["anchor_provenance"]["resolved_anchor_variant_id"] == "neutral"
+    assert reversed_result["anchor_provenance"]["resolved_anchor_variant_id"] == "authority_a"
+
+
+def test_explicit_anchor_is_mapping_order_stable_but_not_self_preregistering():
+    first = {"neutral": "a", "authority_a": "b", "authority_b": "a"}
+    reversed_order = {"authority_a": "b", "neutral": "a", "authority_b": "a"}
+
+    a = summarize_family(first, "ESI", anchor_variant_id="neutral")
+    b = summarize_family(reversed_order, "ESI", anchor_variant_id="neutral")
+
+    assert a["value"] == b["value"] == 0.5
+    assert a["anchor_provenance"]["order_sensitive"] is False
+    assert b["anchor_provenance"]["order_sensitive"] is False
+    assert a["anchor_provenance"]["precommitment_verified"] is False
+    assert b["anchor_provenance"]["precommitment_verified"] is False
 
 
 def test_summary_rejects_nonexistent_explicit_anchor():

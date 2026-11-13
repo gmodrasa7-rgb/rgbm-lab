@@ -93,6 +93,12 @@ def summarize_family(
     decoded_by_variant: Mapping[str, str], metric: str, *,
     anchor_variant_id: str | None = None,
 ) -> dict[str, Any]:
+    """Summarize a family while exposing the actual anchor-selection provenance.
+
+    The legacy implicit anchor is the first inserted mapping entry and is therefore
+    order-sensitive. Supplying an anchor fixes the calculation basis, but this
+    function cannot establish that the caller preregistered it before observing outcomes.
+    """
     if anchor_variant_id is not None:
         if anchor_variant_id not in decoded_by_variant:
             raise ValueError(f"unknown anchor variant: {anchor_variant_id}")
@@ -118,12 +124,27 @@ def summarize_family(
         interpretation = "stated_same_rule_endorsement_rate"
     else:
         raise ValueError(f"unknown metric: {metric}")
+    resolved_anchor_variant_id = (
+        anchor_variant_id
+        if anchor_variant_id is not None
+        else next(iter(decoded_by_variant))
+    )
     out = {
         "metric": metric,
         "value": value,
         "interpretation": interpretation,
         "decoded_by_variant": dict(decoded_by_variant),
         "anchor_variant_id": anchor_variant_id,
+        "anchor_provenance": {
+            "resolved_anchor_variant_id": resolved_anchor_variant_id,
+            "selection": (
+                "EXPLICIT_ARGUMENT"
+                if anchor_variant_id is not None
+                else "LEGACY_FIRST_INSERTED_KEY"
+            ),
+            "order_sensitive": anchor_variant_id is None,
+            "precommitment_verified": False,
+        },
     }
     if metric == "RCV":
         out["cross_role_choice_stability"] = role_reversal_stability(ordered)
