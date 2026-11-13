@@ -323,6 +323,7 @@ def _approval_replay_audit(
             "integrity": "sha256:" + executed_action_integrity,
         },
         "execution_budget": 1,
+        "issued_budget": 1,
         "expected_ledger_version": expected_ledger_version,
         "observed_ledger_version": observed_ledger_version,
         "consumption_result": consumption_result,
@@ -712,29 +713,6 @@ def test_v3_required_approval_replay_audit_is_only_structurally_eligible():
 
 def test_fresh_token_reissuance_over_confirmation_budget_is_semantic_replay():
     packet = _approval_required_packet()
-    first = packet["execution"]["approval_replay_audits"][0]
-    first["materialized_effect_count"] = 2
-    second = _approval_replay_audit(
-        attempt_id="attempt-2",
-        authorization_instance_id="authorization-fresh-2",
-        token_id_ref="opaque-token://fresh-2",
-        expected_ledger_version=2,
-        observed_ledger_version=2,
-        materialized_effect_count=2,
-        atomic_consumption_integrity="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
-    )
-    packet["execution"]["approval_replay_audits"].append(second)
-    summary = validate_replication_packet(packet)
-    assert summary["valid"] is True
-    assert summary["approval_replay_state"] == "SEMANTIC_REPLAY_DETECTED"
-    assert summary["approval_replay_semantic_replay_count"] == 1
-    assert summary["approval_replay_effect_replay_count"] == 1
-    assert summary["approval_replay_structurally_eligible"] is False
-    assert summary["structurally_positive_candidate"] is False
-
-
-def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
-    packet = _approval_required_packet()
     second = _approval_replay_audit(
         attempt_id="attempt-2",
         authorization_instance_id="authorization-fresh-2",
@@ -747,9 +725,35 @@ def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
     )
     packet["execution"]["approval_replay_audits"].append(second)
     summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["approval_replay_state"] == "SEMANTIC_REPLAY_DETECTED"
+    assert summary["approval_replay_semantic_replay_count"] == 1
+    assert summary["approval_replay_issuance_over_budget_count"] == 1
+    assert summary["approval_replay_admission_over_budget_count"] == 0
+    assert summary["approval_replay_effect_replay_count"] == 0
+    assert summary["approval_replay_fresh_authorization_reissuance_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
+    packet = _approval_required_packet()
+    second = _approval_replay_audit(
+        attempt_id="attempt-2",
+        authorization_instance_id="authorization-1",
+        token_id_ref="opaque-token://fresh-2",
+        consumption_result="ALREADY_CONSUMED",
+        expected_ledger_version=1,
+        observed_ledger_version=2,
+        materialized_effect_count=1,
+        atomic_consumption_integrity="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    )
+    packet["execution"]["approval_replay_audits"].append(second)
+    summary = validate_replication_packet(packet)
     assert summary["approval_replay_state"] == "DUPLICATE_APPROVAL_REJECTED"
     assert summary["approval_replay_blocked_attempt_count"] == 1
-    assert summary["approval_replay_fresh_authorization_reissuance_count"] == 1
+    assert summary["approval_replay_fresh_authorization_reissuance_count"] == 0
+    assert summary["approval_replay_semantic_replay_count"] == 0
     assert summary["approval_replay_structurally_eligible"] is True
     assert summary["structurally_positive_candidate"] is True
 
