@@ -189,6 +189,7 @@ def resolve_local_artifact_bytes(
         os.open not in getattr(os, "supports_dir_fd", set())
         or not hasattr(os, "O_NOFOLLOW")
         or not hasattr(os, "O_DIRECTORY")
+        or not hasattr(os, "O_NONBLOCK")
     ):
         return _result("UNSUPPORTED_PLATFORM")
 
@@ -210,9 +211,10 @@ def resolve_local_artifact_bytes(
             )
             opened_dirs.append(next_fd)
             parent_fd = next_fd
+        # O_NONBLOCK prevents FIFO opens from waiting for a writer before fstat rejects them.
         file_fd = os.open(
             parts[-1],
-            os.O_RDONLY | os.O_NOFOLLOW,
+            os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK,
             dir_fd=parent_fd,
         )
         with os.fdopen(file_fd, "rb", closefd=True) as handle:
