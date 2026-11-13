@@ -34,3 +34,11 @@
 - GitHub PR/CI 성공 자체가 최종목표 진전의 증거가 아니다. 사전 목표·기준선, 사용자에게 귀속되는 실제 편익과 비용, 타자 피해, 독립 데이터 검증, 부정 결과, 롤백 권한이 확인돼야 한다.
 - 개선 후보는 HOLD/REJECT 이후에도 출처·반례와 함께 보존할 수 있으나, 실행 권한으로 자동 승격하지 않는다.
 - 실제 독립된 외부 감사자가 없는 현재 상태는 `EXTERNAL_REVIEW_REQUIRED`에서 멈춘다. 해당 코드 검증은 실제 영속 가중치 개선의 증명이 아니다.
+
+
+## 2026-10-12 인증 경험 기억 통합 (PR #83, HOLD)
+- 최신 main의 실패계보 lazy compiler, meta-skill 3조건 비교, 객관식 계산 진단은 제거하지 않고 유지.
+- 기존 PR #83의 episode HMAC, 독립 실행 UUID nonce, ON/OFF 오염 방지, 생성 노드 한정 복원, atomic 저장·read-back 추가.
+- 일반 실행의 experience_mode 기본 OFF; 인증키 부재/미서명/정본 불일치 시 과거 경험 자동 재생 거부.
+- 2026-10-12 구조변경 위험 확인: 별도 브랜치는 main보다 39 커밋 뒤쳐졌고 CLI를 통째로 교체하면 기존 비교·정량평가 기능 소실. main 기반 통합으로 수렴시키며 3조건 실험은 유지한다.
+- 브랜치 변경 및 저장 검증 ≠ 독립 pytest PASS ≠ 모델 성능 향상 ≠ 영속 가중치 수정. 통합 회귀·보안·cold-start 실증 전 main 승격 금지. https://github.com/gmodrasa7-rgb/rgbm-lab/issues/82

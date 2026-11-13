@@ -27,3 +27,8 @@ secrets.*
 .DS_Store
 .idea/
 .vscode/
+
+/runtime/runs/
+**/*.events.jsonl
+**/*.hmac
+**/*.hmac.tmp

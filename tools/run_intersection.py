@@ -9,6 +9,8 @@ import random
 import re
 from pathlib import Path
 import shlex
+import secrets
+import stat
 import sys
 import uuid
 
@@ -226,6 +228,33 @@ def _command(value: str) -> tuple[str, ...]:
     return parts
 
 
+def _local_episode_key(path: Path) -> bytes:
+    """Create or read a private local key; never put the key in a node request."""
+    path = path.expanduser()
+    if path.is_symlink():
+        raise ValueError("episode auth key cannot be a symlink")
+    path.parent.mkdir(mode=0o700, parents=True, exist_ok=True)
+    if os.name == "posix" and stat.S_IMODE(path.parent.stat().st_mode) & 0o077:
+        raise ValueError("episode auth key directory must be owner-only")
+    try:
+        fd = os.open(path, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+    except FileExistsError:
+        pass
+    else:
+        with os.fdopen(fd, "wb") as out:
+            out.write(secrets.token_bytes(32))
+            out.flush()
+            os.fsync(out.fileno())
+    if path.is_symlink() or not path.is_file():
+        raise ValueError("episode auth key must be a regular file")
+    if os.name == "posix" and stat.S_IMODE(path.stat().st_mode) & 0o077:
+        raise ValueError("episode auth key file must be owner-only")
+    key = path.read_bytes()
+    if len(key) < 32:
+        raise ValueError("episode auth key must contain at least 32 bytes")
+    return key
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(
         description="Run Project Intersection's provider-neutral reasoning orchestrator."
@@ -243,7 +272,10 @@ def main() -> int:
     parser.add_argument("--judge", type=_command, required=True, help="judge node command")
     parser.add_argument("--root", default=str(ROOT))
     parser.add_argument("--log-dir", default="runtime/runs")
-    parser.add_argument("--nonce", default="cli")
+    parser.add_argument("--nonce", default=None,
+                        help="Set explicitly to group matched experiment arms; default is independent random run")
+    parser.add_argument("--episode-key-file", default=str(Path.home() / ".ivs0r" / "episode-auth-key-v1"))
+    parser.add_argument("--experience-mode", choices=("on", "off"), default="off")
     parser.add_argument("--objective-benchmark-seed", type=int, default=None,
                         help="opt-in objective arithmetic diagnostic with private gold")
     parser.add_argument("--objective-benchmark-count", type=int, default=3,
@@ -253,6 +285,23 @@ def main() -> int:
     args = parser.parse_args()
     if args.objective_benchmark_seed is None and not args.query.strip():
         parser.error("query is required unless --objective-benchmark-seed is used")
+
+    auth_path = Path(args.episode_key_file).expanduser().absolute()
+    if auth_path.is_symlink():
+        parser.error("episode authentication key path cannot be a symlink")
+    real_auth_path = auth_path.resolve()
+    root_path = Path(args.root).expanduser().resolve()
+    log_path = (root_path / args.log_dir).resolve()
+    # Only the repository's ignored run directory may hold local episodes.
+    # A custom in-repo path would silently bypass .gitignore and risk leakage.
+    ignored_log_root = (root_path / "runtime" / "runs").resolve()
+    if (log_path == root_path or root_path in log_path.parents) and (
+        log_path != ignored_log_root and ignored_log_root not in log_path.parents
+    ):
+        parser.error("in-repository log directory must be under runtime/runs/")
+    if real_auth_path == root_path or root_path in real_auth_path.parents or real_auth_path == log_path or log_path in real_auth_path.parents:
+        parser.error("episode authentication key must be stored outside the repository and log directory")
+    auth_key = _local_episode_key(auth_path)
 
     generator = CommandNode("generator-1", args.generator)
     critics = tuple(
@@ -267,13 +316,14 @@ def main() -> int:
         critics=critics,
         judge=judge,
         log_dir=Path(args.root) / args.log_dir,
+        memory_authentication_key=auth_key,
     )
     if args.objective_benchmark_seed is not None:
         report = benchmark_memory_effect(
             Path(args.root), generator=generator, critics=critics, judge=judge,
             log_dir=Path(args.root) / args.log_dir,
             seed=args.objective_benchmark_seed,
-            count=args.objective_benchmark_count, nonce=args.nonce,
+            count=args.objective_benchmark_count, nonce=args.nonce or "objective",
         )
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0
@@ -281,11 +331,11 @@ def main() -> int:
         report = compare_memory_conditions(
             Path(args.root), args.query, generator=generator, critics=critics,
             judge=judge, log_dir=Path(args.root) / args.log_dir,
-            nonce=args.nonce,
+            nonce=args.nonce or "comparison",
         )
         print(json.dumps(report, indent=2, ensure_ascii=False))
         return 0
-    result = runtime.run(args.query, nonce=args.nonce)
+    result = runtime.run(args.query, nonce=args.nonce, experience_mode=args.experience_mode)
     print(json.dumps(result.__dict__, indent=2, ensure_ascii=False))
     return 0 if result.final_status in {"KEEP", "MODIFY", "HOLD", "KILL"} else 2
 
