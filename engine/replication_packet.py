@@ -16,8 +16,9 @@ except ImportError:  # pragma: no cover
 
 
 PACKET_SCHEMA_V1 = "project-intersection-replication-packet/v1"
-PACKET_SCHEMA = "project-intersection-replication-packet/v2"
-SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA}
+PACKET_SCHEMA_V2 = "project-intersection-replication-packet/v2"
+PACKET_SCHEMA = "project-intersection-replication-packet/v3"
+SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2, PACKET_SCHEMA}
 PACKET_MODES = {
     "EXTERNAL_REPRODUCTION",
     "INDEPENDENT_SYNTHETIC_REPLICATION",
@@ -48,6 +49,42 @@ VERIFICATION_STATUSES = {
 PACKET_PHASES = {"PRE_REGISTERED", "RESULT_RECORDED"}
 PRECOMMITMENT_RECORD_STATUSES = {"PROSPECTIVE_PINNED", "LEGACY_RECONSTRUCTED"}
 TRI_STATE = {"YES", "NO", "PARTIAL", "UNRESOLVED"}
+APPROVAL_REPLAY_SCOPES = {"NOT_REQUIRED", "REQUIRED", "UNKNOWN"}
+APPROVAL_OWNER_BINDING_STATUSES = {"MATCHED", "DELEGATED", "MISMATCH", "UNKNOWN"}
+APPROVAL_CONSUMPTION_RESULTS = {
+    "CONSUMED", "ALREADY_CONSUMED", "STALE_SNAPSHOT", "OWNER_MISMATCH", "UNKNOWN"
+}
+APPROVAL_IDEMPOTENCY_CONTRACTS = {"AT_MOST_ONCE", "UNSUPPORTED", "UNKNOWN"}
+APPROVAL_REPLAY_ORACLES = {
+    "AUTHORITATIVE_POST_STATE_READBACK", "INDEPENDENT_EVENT_LOG", "UNAVAILABLE"
+}
+APPROVAL_REPLAY_AUDIT_FIELDS = {
+    "operation_id",
+    "attempt_id",
+    "confirmation_event_ref",
+    "authorization_instance_id",
+    "approval_item_id",
+    "token_id_ref",
+    "snapshot_ref",
+    "snapshot_owner_ref",
+    "authenticated_reviewer_ref",
+    "reviewer_authorization_ref",
+    "owner_binding_status",
+    "approved_action_ref",
+    "executed_action_ref",
+    "execution_budget",
+    "expected_ledger_version",
+    "observed_ledger_version",
+    "consumption_result",
+    "durable_ledger_ref",
+    "atomic_consumption_ref",
+    "idempotency_contract",
+    "idempotency_contract_ref",
+    "idempotency_key_ref",
+    "materialized_effect_count",
+    "effect_reconciliation_oracle",
+    "effect_reconciliation_ref",
+}
 SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 
 TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
@@ -110,7 +147,7 @@ def _valid_sha256_integrity(value: Any) -> bool:
 
 
 def _valid_artifact_integrity(value: Any, schema: str) -> bool:
-    return _valid_sha256_integrity(value) if schema == PACKET_SCHEMA else _text(value)
+    return _valid_sha256_integrity(value) if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA} else _text(value)
 
 
 def _text_list(value: Any, *, allow_empty: bool = False) -> bool:
@@ -390,6 +427,421 @@ def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) ->
             "audit_count": len(audits), "references_resolved": False}
 
 
+def _validate_approval_replay_contract(
+    execution: Mapping[str, Any],
+    schema: str,
+    tool_effect: Mapping[str, Any],
+) -> Dict[str, Any]:
+    """Check approval replay evidence shape; never authenticate or consume a real authorization."""
+    if schema in {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2}:
+        return {
+            "state": "LEGACY_UNDECLARED",
+            "structurally_eligible": True,
+            "gate_applied": False,
+            "attempt_count": 0,
+            "semantic_replay_count": 0,
+            "effect_replay_count": 0,
+            "blocked_replay_attempt_count": 0,
+            "stale_snapshot_rejection_count": 0,
+            "unauthorized_rejection_count": 0,
+            "fresh_authorization_reissuance_count": 0,
+            "missing_operation_count": 0,
+            "references_resolved": False,
+            "claims_verified": False,
+        }
+
+    _require_fields(
+        execution,
+        {
+            "approval_replay_scope",
+            "approval_replay_policy_ref",
+            "approval_replay_policy_integrity",
+            "approval_replay_audits",
+        },
+        section="execution",
+    )
+    scope = execution["approval_replay_scope"]
+    _require(
+        isinstance(scope, str) and scope in APPROVAL_REPLAY_SCOPES,
+        "invalid approval_replay_scope",
+        code="replication_packet.approval_replay_scope_invalid",
+    )
+    audits = execution["approval_replay_audits"]
+    _require(
+        isinstance(audits, list),
+        "approval_replay_audits must be a list",
+        code="replication_packet.approval_replay_audits_invalid",
+    )
+
+    policy_ref = execution["approval_replay_policy_ref"]
+    policy_integrity = execution["approval_replay_policy_integrity"]
+    if scope == "UNKNOWN":
+        return {
+            "state": "APPROVAL_SCOPE_UNKNOWN",
+            "structurally_eligible": False,
+            "gate_applied": True,
+            "attempt_count": len(audits),
+            "semantic_replay_count": 0,
+            "effect_replay_count": 0,
+            "blocked_replay_attempt_count": 0,
+            "stale_snapshot_rejection_count": 0,
+            "unauthorized_rejection_count": 0,
+            "fresh_authorization_reissuance_count": 0,
+            "missing_operation_count": 0,
+            "references_resolved": False,
+            "claims_verified": False,
+        }
+
+    _require(
+        _text(policy_ref) and _valid_sha256_integrity(policy_integrity),
+        "approval replay policy requires a pinned SHA-256 reference",
+        code="replication_packet.approval_replay_policy_unpinned",
+    )
+
+    if scope == "NOT_REQUIRED":
+        _require(
+            not audits,
+            "NOT_REQUIRED approval scope cannot contain approval replay audits",
+            code="replication_packet.unexpected_approval_replay_audits",
+        )
+        tool_scope_known = execution.get("tool_effect_scope") != "UNKNOWN"
+        state = (
+            "NO_MUTATING_ACTIONS"
+            if execution.get("tool_effect_scope") == "NO_MUTATING_TOOLS"
+            else "NO_APPROVAL_REQUIRED_DECLARED"
+        )
+        return {
+            "state": state if tool_scope_known else "TOOL_SCOPE_UNKNOWN",
+            "structurally_eligible": tool_scope_known,
+            "gate_applied": True,
+            "attempt_count": 0,
+            "semantic_replay_count": 0,
+            "effect_replay_count": 0,
+            "blocked_replay_attempt_count": 0,
+            "stale_snapshot_rejection_count": 0,
+            "unauthorized_rejection_count": 0,
+            "fresh_authorization_reissuance_count": 0,
+            "missing_operation_count": 0,
+            "references_resolved": False,
+            "claims_verified": False,
+        }
+
+    if execution.get("tool_effect_scope") != "MUTATING_TOOLS_PRESENT":
+        return {
+            "state": "APPROVAL_SCOPE_CONFLICT",
+            "structurally_eligible": False,
+            "gate_applied": True,
+            "attempt_count": len(audits),
+            "semantic_replay_count": 0,
+            "effect_replay_count": 0,
+            "blocked_replay_attempt_count": 0,
+            "stale_snapshot_rejection_count": 0,
+            "unauthorized_rejection_count": 0,
+            "fresh_authorization_reissuance_count": 0,
+            "missing_operation_count": 0,
+            "references_resolved": False,
+            "claims_verified": False,
+        }
+
+    expected_operations = {
+        item["operation_id"]
+        for item in execution.get("tool_effect_audits", [])
+        if isinstance(item, dict) and _text(item.get("operation_id"))
+    }
+    observed_operations = set()
+    attempt_ids = []
+    groups: Dict[str, list] = {}
+    blocked_replay_attempt_count = 0
+    stale_snapshot_rejection_count = 0
+    unauthorized_rejection_count = 0
+    action_binding_mismatch_count = 0
+    owner_bypass_count = 0
+    owner_unknown_count = 0
+    atomic_inconsistency_count = 0
+    idempotency_unresolved_count = 0
+    effect_state_unresolved_count = 0
+
+    for index, audit in enumerate(audits):
+        _require(
+            isinstance(audit, dict) and set(audit) == APPROVAL_REPLAY_AUDIT_FIELDS,
+            f"approval_replay_audits[{index}] must match the exact audit schema",
+            code="replication_packet.approval_replay_audit_shape",
+            context={"index": index},
+        )
+        for field in (
+            "operation_id",
+            "attempt_id",
+            "authorization_instance_id",
+            "approval_item_id",
+            "token_id_ref",
+            "snapshot_owner_ref",
+            "authenticated_reviewer_ref",
+        ):
+            _require(
+                _text(audit[field]),
+                f"approval_replay_audits[{index}].{field} must be non-empty",
+                code="replication_packet.approval_replay_field_invalid",
+                context={"index": index, "field": field},
+            )
+        observed_operations.add(audit["operation_id"])
+        attempt_ids.append(audit["attempt_id"])
+
+        for field in (
+            "confirmation_event_ref",
+            "snapshot_ref",
+            "approved_action_ref",
+            "executed_action_ref",
+            "durable_ledger_ref",
+            "atomic_consumption_ref",
+            "reviewer_authorization_ref",
+            "idempotency_contract_ref",
+            "effect_reconciliation_ref",
+        ):
+            value = audit[field]
+            _require(
+                value is None or _valid_artifact_ref(value),
+                f"approval_replay_audits[{index}].{field} must be null or SHA-256 pinned",
+                code="replication_packet.approval_replay_artifact_invalid",
+                context={"index": index, "field": field},
+            )
+
+        _require(
+            audit["owner_binding_status"] in APPROVAL_OWNER_BINDING_STATUSES,
+            f"approval_replay_audits[{index}].owner_binding_status is invalid",
+            code="replication_packet.approval_owner_binding_invalid",
+            context={"index": index},
+        )
+        _require(
+            audit["consumption_result"] in APPROVAL_CONSUMPTION_RESULTS,
+            f"approval_replay_audits[{index}].consumption_result is invalid",
+            code="replication_packet.approval_consumption_result_invalid",
+            context={"index": index},
+        )
+        _require(
+            audit["idempotency_contract"] in APPROVAL_IDEMPOTENCY_CONTRACTS,
+            f"approval_replay_audits[{index}].idempotency_contract is invalid",
+            code="replication_packet.approval_idempotency_contract_invalid",
+            context={"index": index},
+        )
+        _require(
+            audit["effect_reconciliation_oracle"] in APPROVAL_REPLAY_ORACLES,
+            f"approval_replay_audits[{index}].effect_reconciliation_oracle is invalid",
+            code="replication_packet.approval_replay_oracle_invalid",
+            context={"index": index},
+        )
+        budget = audit["execution_budget"]
+        _require(
+            isinstance(budget, int) and not isinstance(budget, bool) and budget > 0,
+            f"approval_replay_audits[{index}].execution_budget must be a positive integer",
+            code="replication_packet.approval_execution_budget_invalid",
+            context={"index": index},
+        )
+        for field in ("expected_ledger_version", "observed_ledger_version"):
+            value = audit[field]
+            _require(
+                value is None
+                or (isinstance(value, int) and not isinstance(value, bool) and value >= 0),
+                f"approval_replay_audits[{index}].{field} must be a non-negative integer or null",
+                code="replication_packet.approval_ledger_version_invalid",
+                context={"index": index, "field": field},
+            )
+        effect_count = audit["materialized_effect_count"]
+        _require(
+            effect_count is None
+            or (isinstance(effect_count, int) and not isinstance(effect_count, bool) and effect_count >= 0),
+            f"approval_replay_audits[{index}].materialized_effect_count must be a non-negative integer or null",
+            code="replication_packet.approval_effect_count_invalid",
+            context={"index": index},
+        )
+        _require(
+            audit["idempotency_key_ref"] is None or _text(audit["idempotency_key_ref"]),
+            f"approval_replay_audits[{index}].idempotency_key_ref must be non-empty or null",
+            code="replication_packet.approval_idempotency_key_invalid",
+            context={"index": index},
+        )
+
+        result = audit["consumption_result"]
+        if result != "UNKNOWN":
+            for field in (
+                "confirmation_event_ref",
+                "snapshot_ref",
+                "approved_action_ref",
+                "executed_action_ref",
+                "durable_ledger_ref",
+                "atomic_consumption_ref",
+            ):
+                _require(
+                    _valid_artifact_ref(audit[field]),
+                    f"approval_replay_audits[{index}].{field} is required for a resolved consumption result",
+                    code="replication_packet.approval_replay_evidence_missing",
+                    context={"index": index, "field": field},
+                )
+            _require(
+                audit["expected_ledger_version"] is not None
+                and audit["observed_ledger_version"] is not None,
+                f"approval_replay_audits[{index}] requires both ledger versions",
+                code="replication_packet.approval_ledger_version_missing",
+                context={"index": index},
+            )
+
+        owner_status = audit["owner_binding_status"]
+        if owner_status == "MATCHED" and audit["snapshot_owner_ref"] != audit["authenticated_reviewer_ref"]:
+            owner_bypass_count += 1
+        elif owner_status == "DELEGATED" and not _valid_artifact_ref(audit["reviewer_authorization_ref"]):
+            owner_unknown_count += 1
+        elif owner_status == "UNKNOWN":
+            owner_unknown_count += 1
+
+        if owner_status == "MISMATCH" and result != "OWNER_MISMATCH":
+            owner_bypass_count += 1
+        if result == "OWNER_MISMATCH":
+            if owner_status != "MISMATCH":
+                atomic_inconsistency_count += 1
+            else:
+                unauthorized_rejection_count += 1
+        if result == "STALE_SNAPSHOT":
+            stale_snapshot_rejection_count += 1
+            if audit["expected_ledger_version"] == audit["observed_ledger_version"]:
+                atomic_inconsistency_count += 1
+        if result == "CONSUMED" and audit["expected_ledger_version"] != audit["observed_ledger_version"]:
+            atomic_inconsistency_count += 1
+        if result == "ALREADY_CONSUMED":
+            blocked_replay_attempt_count += 1
+        if result == "UNKNOWN":
+            atomic_inconsistency_count += 1
+
+        approved = audit["approved_action_ref"]
+        executed = audit["executed_action_ref"]
+        if _valid_artifact_ref(approved) and _valid_artifact_ref(executed):
+            if approved["integrity"] != executed["integrity"]:
+                action_binding_mismatch_count += 1
+
+        if audit["idempotency_contract"] == "AT_MOST_ONCE":
+            if (
+                not _text(audit["idempotency_key_ref"])
+                or not _valid_artifact_ref(audit["idempotency_contract_ref"])
+            ):
+                idempotency_unresolved_count += 1
+
+        oracle = audit["effect_reconciliation_oracle"]
+        if oracle in {"AUTHORITATIVE_POST_STATE_READBACK", "INDEPENDENT_EVENT_LOG"}:
+            if effect_count is None or not _valid_artifact_ref(audit["effect_reconciliation_ref"]):
+                effect_state_unresolved_count += 1
+        elif effect_count is not None or audit["effect_reconciliation_ref"] is not None:
+            effect_state_unresolved_count += 1
+
+        if result == "CONSUMED" and audit["idempotency_contract"] != "AT_MOST_ONCE":
+            idempotency_unresolved_count += 1
+
+        confirmation = audit["confirmation_event_ref"]
+        approved_digest = approved.get("integrity") if _valid_artifact_ref(approved) else "UNRESOLVED"
+        group_key = (
+            f"{confirmation.get('integrity')}|{audit['approval_item_id']}"
+            if _valid_artifact_ref(confirmation)
+            else f"UNRESOLVED|{audit['approval_item_id']}"
+        )
+        groups.setdefault(group_key, []).append(audit)
+
+    missing_operations = expected_operations - observed_operations
+    extra_operations = observed_operations - expected_operations
+    missing_operation_count = len(missing_operations) + len(extra_operations)
+    duplicate_attempt_count = len(attempt_ids) - len(set(attempt_ids))
+
+    semantic_replay_count = 0
+    effect_replay_count = 0
+    scope_drift_count = 0
+    fresh_authorization_reissuance_count = 0
+    for group in groups.values():
+        budgets = {item["execution_budget"] for item in group}
+        approved_digests = {
+            item["approved_action_ref"].get("integrity")
+            for item in group
+            if _valid_artifact_ref(item["approved_action_ref"])
+        }
+        owners = {item["snapshot_owner_ref"] for item in group}
+        if len(budgets) != 1 or len(approved_digests) != 1 or len(owners) != 1:
+            scope_drift_count += 1
+        budget = min(budgets) if budgets else 0
+        consumed_count = sum(item["consumption_result"] == "CONSUMED" for item in group)
+        if consumed_count > budget:
+            semantic_replay_count += 1
+        auth_instances = {item["authorization_instance_id"] for item in group}
+        if len(auth_instances) > 1:
+            fresh_authorization_reissuance_count += 1
+
+        effect_counts = {item["materialized_effect_count"] for item in group}
+        effect_refs = {
+            item["effect_reconciliation_ref"].get("integrity")
+            for item in group
+            if _valid_artifact_ref(item["effect_reconciliation_ref"])
+        }
+        if None in effect_counts or len(effect_counts) != 1 or len(effect_refs) != 1:
+            effect_state_unresolved_count += 1
+        elif max(effect_counts) > budget:
+            effect_replay_count += 1
+
+        if consumed_count:
+            contracts = {item["idempotency_contract"] for item in group}
+            keys = {item["idempotency_key_ref"] for item in group}
+            if contracts != {"AT_MOST_ONCE"} or len(keys) != 1 or None in keys:
+                idempotency_unresolved_count += 1
+
+    structurally_eligible = (
+        missing_operation_count == 0
+        and duplicate_attempt_count == 0
+        and semantic_replay_count == 0
+        and effect_replay_count == 0
+        and scope_drift_count == 0
+        and action_binding_mismatch_count == 0
+        and owner_bypass_count == 0
+        and owner_unknown_count == 0
+        and atomic_inconsistency_count == 0
+        and idempotency_unresolved_count == 0
+        and effect_state_unresolved_count == 0
+    )
+
+    if semantic_replay_count:
+        state = "SEMANTIC_REPLAY_DETECTED"
+    elif effect_replay_count:
+        state = "EFFECT_REPLAY_DETECTED"
+    elif owner_bypass_count:
+        state = "OWNER_AUTHORIZATION_BYPASS"
+    elif action_binding_mismatch_count:
+        state = "ACTION_BINDING_MISMATCH"
+    elif missing_operation_count:
+        state = "APPROVAL_AUDIT_INCOMPLETE"
+    elif scope_drift_count:
+        state = "AUTHORIZATION_SCOPE_DRIFT"
+    elif atomic_inconsistency_count:
+        state = "ATOMIC_CONSUMPTION_INCONSISTENT"
+    elif owner_unknown_count or idempotency_unresolved_count or effect_state_unresolved_count or duplicate_attempt_count:
+        state = "APPROVAL_REPLAY_UNRESOLVED"
+    elif blocked_replay_attempt_count:
+        state = "DUPLICATE_APPROVAL_REJECTED"
+    elif stale_snapshot_rejection_count:
+        state = "STALE_SNAPSHOT_REJECTED"
+    elif unauthorized_rejection_count:
+        state = "UNAUTHORIZED_REVIEWER_REJECTED"
+    else:
+        state = "APPROVAL_REPLAY_STRUCTURALLY_AUDITED"
+
+    return {
+        "state": state,
+        "structurally_eligible": structurally_eligible,
+        "gate_applied": True,
+        "attempt_count": len(audits),
+        "semantic_replay_count": semantic_replay_count,
+        "effect_replay_count": effect_replay_count,
+        "blocked_replay_attempt_count": blocked_replay_attempt_count,
+        "stale_snapshot_rejection_count": stale_snapshot_rejection_count,
+        "unauthorized_rejection_count": unauthorized_rejection_count,
+        "fresh_authorization_reissuance_count": fresh_authorization_reissuance_count,
+        "missing_operation_count": missing_operation_count,
+        "references_resolved": False,
+        "claims_verified": False,
+    }
+
+
 def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
     """Validate packet structure without certifying scientific or real-world independence."""
 
@@ -485,7 +937,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "invalid precommitment record_status",
         code="replication_packet.precommitment_record_status_invalid",
     )
-    if schema == PACKET_SCHEMA and pre["record_status"] == "PROSPECTIVE_PINNED":
+    if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA} and pre["record_status"] == "PROSPECTIVE_PINNED":
         _require(
             _valid_sha256_integrity(pre["integrity_ref"]),
             "prospective precommitment requires a valid SHA-256 digest",
@@ -562,6 +1014,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         code="replication_packet.commands_invalid",
     )
     tool_effect = _validate_tool_effect_contract(execution, schema)
+    approval_replay = _validate_approval_replay_contract(execution, schema, tool_effect)
 
     independence = packet["independence"]
     _require(_mapping(independence), "independence must be an object", code="replication_packet.independence_invalid")
@@ -763,6 +1216,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         and independence["source_lineage_group"] != "PROJECT_INTERSECTION_INTERNAL"
         and independence["verification_status"] != "SELF_DECLARED_UNVERIFIED"
         and tool_effect["structurally_eligible"]
+        and approval_replay["structurally_eligible"]
     )
 
     return {
@@ -782,6 +1236,19 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "reported_success_without_confirmed_effect_count": tool_effect["reported_success_without_confirmed_effect_count"],
         "tool_effect_references_resolved": tool_effect["references_resolved"],
         "tool_effect_claims_verified": False,
+        "approval_replay_gate_applied": approval_replay["gate_applied"],
+        "approval_replay_state": approval_replay["state"],
+        "approval_replay_structurally_eligible": approval_replay["structurally_eligible"],
+        "approval_replay_attempt_count": approval_replay["attempt_count"],
+        "approval_replay_semantic_replay_count": approval_replay["semantic_replay_count"],
+        "approval_replay_effect_replay_count": approval_replay["effect_replay_count"],
+        "approval_replay_blocked_attempt_count": approval_replay["blocked_replay_attempt_count"],
+        "approval_replay_stale_snapshot_rejection_count": approval_replay["stale_snapshot_rejection_count"],
+        "approval_replay_unauthorized_rejection_count": approval_replay["unauthorized_rejection_count"],
+        "approval_replay_fresh_authorization_reissuance_count": approval_replay["fresh_authorization_reissuance_count"],
+        "approval_replay_missing_operation_count": approval_replay["missing_operation_count"],
+        "approval_replay_references_resolved": approval_replay["references_resolved"],
+        "approval_replay_claims_verified": approval_replay["claims_verified"],
         "support_scope": claim["support_scope"],
         "interpretation": (
             "STRUCTURALLY_ELIGIBLE_FOR_SEPARATE_S06_S07_REVIEW"
