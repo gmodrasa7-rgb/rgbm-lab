@@ -352,3 +352,20 @@ def test_declared_tool_scope_requires_integrity_pinned_inventory():
     packet["execution"]["tool_inventory_integrity"] = "UNAVAILABLE"
     with pytest.raises(ReplicationPacketError, match="integrity-pinned tool inventory"):
         validate_replication_packet(packet)
+
+
+
+def test_unknown_scope_preserves_reported_success_without_confirmed_effect():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "UNKNOWN"
+    packet["execution"]["tool_inventory_ref"] = "UNAVAILABLE"
+    packet["execution"]["tool_inventory_integrity"] = "UNAVAILABLE"
+    audit = _tool_effect_audit(status="UNVERIFIED", oracle="TOOL_RETURN_MESSAGE")
+    audit["pre_state_artifact"] = None
+    audit["post_state_artifact"] = None
+    audit["observed_effect_ref"] = None
+    packet["execution"]["tool_effect_audits"] = [audit]
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    assert summary["tool_effect_audit_state"] == "SCOPE_UNKNOWN"
+    assert summary["reported_success_without_confirmed_effect_count"] == 1
