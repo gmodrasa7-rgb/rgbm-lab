@@ -1485,11 +1485,11 @@ def _independent_action_identity_digest(
 # Frozen, source-anchored excerpt of normalize_value from the independent
 # IdempotencyBench implementation at commit e8ce22c066c2e21968f747b7116373526b21cccc.
 # It is a benchmark-specific matcher, not a universal semantic identity rule.
-_EXTERNAL_IDEMPOTENCYBENCH_NUMERIC_RE = re.compile(r"^[$€£]?\\s*-?[\\d,]+(\\.\\d+)?$")
+_EXTERNAL_IDEMPOTENCYBENCH_NUMERIC_RE = re.compile(r"^[$€£]?\s*-?[\d,]+(\.\d+)?$")
 
 
 def _external_idempotencybench_normalize_value(value):
-    text = re.sub(r"\\s+", " ", str(value).strip()).strip("'\\\"").strip()
+    text = re.sub(r"\s+", " ", str(value).strip()).strip("'\"").strip()
     if _EXTERNAL_IDEMPOTENCYBENCH_NUMERIC_RE.match(text):
         try:
             number = Decimal(text.lstrip("$€£ ").replace(",", ""))
