@@ -53,6 +53,11 @@ def _string_list(value: Any, *, allow_empty: bool = True) -> bool:
     return all(_nonempty(x) for x in value) and len(value) == len(set(value))
 
 
+def _sha256_digest(value: Any) -> bool:
+    """Check only the canonical SHA-256 token syntax, not the referenced bytes."""
+    return isinstance(value, str) and bool(re.fullmatch(r"sha256:[0-9a-f]{64}", value))
+
+
 def _object(packet: Mapping[str, Any], key: str) -> Mapping[str, Any]:
     value = packet.get(key)
     _require(
@@ -201,6 +206,18 @@ def validate_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
             code="external_replication_packet.execution_list_invalid",
             context={"field": field},
         )
+    # v0.1 stores artifact refs and digests as parallel ordered arrays.
+    # This checks syntax/cardinality only; it does not resolve or re-hash bytes.
+    _require(
+        len(execution["artifact_refs"]) == len(execution["artifact_hashes"]),
+        "execution.artifact_refs and artifact_hashes must be positionally paired one-to-one",
+        code="external_replication_packet.artifact_hash_pair_count_mismatch",
+    )
+    _require(
+        all(_sha256_digest(value) for value in execution["artifact_hashes"]),
+        "execution.artifact_hashes must contain canonical sha256:<64 lowercase hex> digests",
+        code="external_replication_packet.artifact_hash_invalid",
+    )
     if execution["executed"]:
         _require(
             _nonempty(execution.get("started_at")) and _nonempty(execution.get("finished_at")),
