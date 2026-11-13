@@ -4,6 +4,8 @@ import hashlib
 import json
 import multiprocessing
 import os
+import re
+from decimal import Decimal, InvalidOperation
 from pathlib import Path
 import sqlite3
 import sys
@@ -1480,6 +1482,23 @@ def _independent_action_identity_digest(
     return "sha256:" + digest
 
 
+# Frozen, source-anchored excerpt of normalize_value from the independent
+# IdempotencyBench implementation at commit e8ce22c066c2e21968f747b7116373526b21cccc.
+# It is a benchmark-specific matcher, not a universal semantic identity rule.
+_EXTERNAL_IDEMPOTENCYBENCH_NUMERIC_RE = re.compile(r"^[$€£]?\\s*-?[\\d,]+(\\.\\d+)?$")
+
+
+def _external_idempotencybench_normalize_value(value):
+    text = re.sub(r"\\s+", " ", str(value).strip()).strip("'\\\"").strip()
+    if _EXTERNAL_IDEMPOTENCYBENCH_NUMERIC_RE.match(text):
+        try:
+            number = Decimal(text.lstrip("$€£ ").replace(",", ""))
+            return format(number.normalize(), "f")
+        except InvalidOperation:
+            pass
+    return text.casefold()
+
+
 def _canonical_action_identity_fixture(**overrides):
     fixture = {
         "principal_id": "principal://alice",
@@ -1506,6 +1525,23 @@ def test_independent_action_identity_oracle_matches_frozen_equivalence_vector():
     )
     assert reordered == digest
     assert escaped == digest
+
+
+def test_action_identity_preserves_currency_unit_boundary_against_external_matcher():
+    # IdempotencyBench's benchmark-specific matcher strips all three currency
+    # symbols before Decimal parsing, so this upstream fixture maps USD and EUR
+    # 450 to the same normalized value. Do not generalize that rule to all tools.
+    assert _external_idempotencybench_normalize_value("$450") == "450"
+    assert _external_idempotencybench_normalize_value("€450") == "450"
+    assert _external_idempotencybench_normalize_value("$450") == _external_idempotencybench_normalize_value("€450")
+
+    usd_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(arguments_json=b'{"amount":"$450"}')
+    )
+    eur_digest = _independent_action_identity_digest(
+        **_canonical_action_identity_fixture(arguments_json='{"amount":"€450"}'.encode("utf-8"))
+    )
+    assert usd_digest != eur_digest
 
 
 @pytest.mark.parametrize(
