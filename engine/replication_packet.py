@@ -1298,6 +1298,8 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "approval_replay_structurally_eligible": approval_replay["structurally_eligible"],
         "approval_replay_attempt_count": approval_replay["attempt_count"],
         "approval_replay_semantic_replay_count": approval_replay["semantic_replay_count"],
+        "approval_replay_issuance_over_budget_count": approval_replay["authorization_issuance_over_budget_count"],
+        "approval_replay_admission_over_budget_count": approval_replay["authorization_admission_over_budget_count"],
         "approval_replay_effect_replay_count": approval_replay["effect_replay_count"],
         "approval_replay_blocked_attempt_count": approval_replay["blocked_replay_attempt_count"],
         "approval_replay_stale_snapshot_rejection_count": approval_replay["stale_snapshot_rejection_count"],
