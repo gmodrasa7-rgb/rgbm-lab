@@ -151,6 +151,14 @@ meta-level search policy는 별도로:
 - v1 packets remain readable for historical continuity but are non-promotable because mutation scope was not declared. A v2 packet's reference structure is not artifact verification: references are not dereferenced here, `positive_support_activated` remains false, and S06/S07 review is still required.
 - This gate is a bounded response to Bellibatlu, Wang & Zhang (2026), [arXiv:2609.37315](https://arxiv.org/abs/2609.37315), which audited 34 mutating tools across four benchmarks and reported seven tool defects plus one evaluator property. It does not establish that all tool benchmarks are defective or that the paper's checker is complete. Related component audit: Suh et al. (2026), [AgentSuite / PMLR 306](https://proceedings.mlr.press/v306/suh26a.html); adversarial shortcut evidence: Thaman (2026), [Reward Hacking Benchmark / PMLR 306](https://proceedings.mlr.press/v306/thaman26a.html).
 
+
+### Tool-effect digest syntax guard — 2026-11-13
+
+- v2의 사전등록 무결성값, 입력·출력 artifact, tool inventory, pre/post-state artifact는 `sha256:<64자리 소문자 16진수>` 형식만 허용한다. 과거 v1 packet은 역사적 연속성을 위해 기존 문자열 형식을 계속 읽되 승격 후보가 되지 않는다.
+- 이 검사는 **형식만** 확인한다. 원본 바이트를 가져와 해시를 재계산하거나 참조를 역조회하지 않으며, 서명·증인·독립성도 인증하지 않는다. 유효한 64자리 토큰이 조작되었을 가능성은 남으므로 `references_resolved=false`, `tool_effect_claims_verified=false`, `positive_support_activated=false`를 유지한다.
+- 원리의 1차 기준은 [NIST FIPS 180-4, Secure Hash Standard](https://doi.org/10.6028/NIST.FIPS.180-4)다. Python `hashlib.sha256`의 digest는 32 bytes이고 `hexdigest`는 64개의 16진수 문자를 반환한다([공식 문서](https://docs.python.org/3/library/hashlib.html)).
+- Chen (2026-10-12), [When Agent Evaluation Becomes Unreliable, arXiv:2610.16067](https://arxiv.org/abs/2610.16067), **프리프린트**: 한 벤치마크 4,320 episode에서 replay correction 후 database-pass label이 4,194→2,883, 성공률이 94.3%→65.5%로 바뀌었다고 보고한다. 동시에 별도 독립 구현 벤치마크는 API-call log만으로 reference terminal state를 재구성할 수 없어 검증하지 못했다고 명시한다. 이는 해당 저자의 제한된 실험 결과이지 IVS-0R의 실증은 아니며, 참조 형식과 실제 상태 검증을 분리해야 한다는 근거로만 사용한다.
+
 반복 감사 유형:
 **Declarative–Causal Coupling Failure** — rule/diagnostic/evidence label/governance gate가 존재하지만 실제 action/selection/state transition에 연결되지 않는 경우.
 

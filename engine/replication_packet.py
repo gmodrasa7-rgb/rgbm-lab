@@ -1,6 +1,7 @@
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any, Dict, Mapping
 
@@ -43,6 +44,7 @@ VERIFICATION_STATUSES = {
 PACKET_PHASES = {"PRE_REGISTERED", "RESULT_RECORDED"}
 PRECOMMITMENT_RECORD_STATUSES = {"PROSPECTIVE_PINNED", "LEGACY_RECONSTRUCTED"}
 TRI_STATE = {"YES", "NO", "PARTIAL", "UNRESOLVED"}
+SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 
 TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
 TOOL_EFFECT_STATUSES = {"CONFIRMED", "NOT_OCCURRED", "PARTIAL", "UNVERIFIED"}
@@ -98,6 +100,15 @@ def _text(value: Any) -> bool:
     return isinstance(value, str) and bool(value.strip())
 
 
+def _valid_sha256_integrity(value: Any) -> bool:
+    """Check canonical SHA-256 token syntax only; this does not hash or resolve source bytes."""
+    return isinstance(value, str) and SHA256_INTEGRITY_PATTERN.fullmatch(value) is not None
+
+
+def _valid_artifact_integrity(value: Any, schema: str) -> bool:
+    return _valid_sha256_integrity(value) if schema == PACKET_SCHEMA else _text(value)
+
+
 def _text_list(value: Any, *, allow_empty: bool = False) -> bool:
     if not isinstance(value, list):
         return False
@@ -121,7 +132,11 @@ def _require_fields(obj: Mapping[str, Any], fields, *, section: str) -> None:
 
 
 def _valid_artifact_ref(value: Any) -> bool:
-    return isinstance(value, dict) and _text(value.get("ref")) and _text(value.get("integrity"))
+    return (
+        isinstance(value, dict)
+        and _text(value.get("ref"))
+        and _valid_sha256_integrity(value.get("integrity"))
+    )
 
 
 def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) -> Dict[str, Any]:
@@ -142,16 +157,20 @@ def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) ->
              "invalid tool_effect_scope", code="replication_packet.tool_effect_scope_invalid")
     inventory_ref = execution["tool_inventory_ref"]
     inventory_integrity = execution["tool_inventory_integrity"]
-    _require(_text(inventory_ref) and _text(inventory_integrity),
-             "tool inventory requires explicit ref and integrity or UNAVAILABLE",
-             code="replication_packet.tool_inventory_missing")
+    unavailable_inventory = inventory_ref == "UNAVAILABLE" and inventory_integrity == "UNAVAILABLE"
+    if scope == "UNKNOWN" and unavailable_inventory:
+        pass
+    else:
+        _require(
+            _text(inventory_ref)
+            and inventory_ref != "UNAVAILABLE"
+            and _valid_sha256_integrity(inventory_integrity),
+            "declared tool scope requires an integrity-pinned tool inventory with a valid SHA-256 digest; only UNKNOWN scope may use both UNAVAILABLE",
+            code="replication_packet.tool_inventory_unpinned",
+        )
     audits = execution["tool_effect_audits"]
     _require(isinstance(audits, list), "tool_effect_audits must be a list",
              code="replication_packet.tool_effect_audits_invalid")
-    if scope in {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT"}:
-        _require(inventory_ref != "UNAVAILABLE" and inventory_integrity != "UNAVAILABLE",
-                 "declared tool scope requires an integrity-pinned tool inventory",
-                 code="replication_packet.tool_inventory_unpinned")
 
     operation_ids = []
     structurally_confirmed = []
@@ -316,11 +335,18 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "invalid precommitment record_status",
         code="replication_packet.precommitment_record_status_invalid",
     )
-    _require(
-        _text(pre["integrity_ref"]),
-        "precommitment.integrity_ref must be non-empty",
-        code="replication_packet.precommitment_integrity_missing",
-    )
+    if schema == PACKET_SCHEMA and pre["record_status"] == "PROSPECTIVE_PINNED":
+        _require(
+            _valid_sha256_integrity(pre["integrity_ref"]),
+            "prospective precommitment requires a valid SHA-256 digest",
+            code="replication_packet.precommitment_integrity_invalid",
+        )
+    else:
+        _require(
+            _text(pre["integrity_ref"]),
+            "precommitment.integrity_ref must be non-empty",
+            code="replication_packet.precommitment_integrity_missing",
+        )
     if pre["record_status"] == "PROSPECTIVE_PINNED":
         _require(
             pre["integrity_ref"] != "UNAVAILABLE_LEGACY",
@@ -356,9 +382,9 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         _require(
             isinstance(artifact, dict)
             and _text(artifact.get("ref"))
-            and _text(artifact.get("integrity")),
-            "each input artifact requires ref and integrity",
-            code="replication_packet.artifact_integrity_missing",
+            and _valid_artifact_integrity(artifact.get("integrity"), schema),
+            "each input artifact requires ref and a valid SHA-256 digest",
+            code="replication_packet.artifact_integrity_invalid",
         )
     _require(
         _text(boundary["implementation_origin"]),
@@ -472,9 +498,9 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         _require(
             isinstance(artifact, dict)
             and _text(artifact.get("ref"))
-            and _text(artifact.get("integrity")),
-            "each output artifact requires ref and integrity",
-            code="replication_packet.output_integrity_missing",
+            and _valid_artifact_integrity(artifact.get("integrity"), schema),
+            "each output artifact requires ref and a valid SHA-256 digest",
+            code="replication_packet.output_integrity_invalid",
         )
     _require(
         result["negative_null_preserved"] is True,
