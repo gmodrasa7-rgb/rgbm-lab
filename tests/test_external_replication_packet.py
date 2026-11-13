@@ -111,7 +111,7 @@ def _reviewed_replication():
             "started_at": "2026-09-22T01:00:00Z",
             "finished_at": "2026-09-22T02:00:00Z",
             "artifact_refs": ["artifact://result"],
-            "artifact_hashes": ["sha256:example"],
+            "artifact_hashes": ["sha256:aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"],
         }
     )
     packet["result"].update(
@@ -174,7 +174,7 @@ def test_negative_result_requires_negative_findings_preserved():
             "started_at": "2026-09-22T01:00:00Z",
             "finished_at": "2026-09-22T02:00:00Z",
             "artifact_refs": ["artifact://negative"],
-            "artifact_hashes": ["sha256:negative"],
+            "artifact_hashes": ["sha256:bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"],
         }
     )
     packet["result"]["status"] = "NULL"
@@ -290,3 +290,58 @@ def test_shared_dependency_assessment_must_reference_disclosed_dependency():
     }
     with pytest.raises(ExternalReplicationPacketError, match="undeclared dependencies"):
         validate_packet(packet)
+
+
+@pytest.mark.parametrize(
+    "digest",
+    [
+        "sha256:example",
+        "sha256:" + "a" * 63,
+        "sha256:" + "g" * 64,
+        "SHA256:" + "a" * 64,
+        "sha256:" + "A" * 64,
+    ],
+)
+def test_executed_artifact_hashes_reject_malformed_sha256_tokens(digest):
+    packet = _reviewed_replication()
+    packet["execution"]["artifact_hashes"] = [digest]
+    with pytest.raises(ExternalReplicationPacketError, match="artifact_hashes"):
+        validate_packet(packet)
+
+
+@pytest.mark.parametrize(
+    ("artifact_refs", "artifact_hashes"),
+    [
+        (
+            ["artifact://result", "artifact://trace"],
+            ["sha256:" + "a" * 64],
+        ),
+        (
+            ["artifact://result"],
+            ["sha256:" + "a" * 64, "sha256:" + "b" * 64],
+        ),
+    ],
+)
+def test_executed_artifact_refs_and_hashes_require_one_to_one_pairing(
+    artifact_refs, artifact_hashes
+):
+    packet = _reviewed_replication()
+    packet["execution"]["artifact_refs"] = artifact_refs
+    packet["execution"]["artifact_hashes"] = artifact_hashes
+    with pytest.raises(ExternalReplicationPacketError, match="artifact_refs and artifact_hashes"):
+        validate_packet(packet)
+
+
+def test_valid_looking_digest_pairs_remain_structural_not_byte_verified():
+    packet = _reviewed_replication()
+    packet["execution"]["artifact_refs"] = [
+        "artifact://result",
+        "artifact://trace",
+    ]
+    packet["execution"]["artifact_hashes"] = [
+        "sha256:" + "a" * 64,
+        "sha256:" + "b" * 64,
+    ]
+    result = validate_packet(packet)
+    assert result["positive_edge_structurally_eligible"] is True
+    assert "not proof" in result["note"]
