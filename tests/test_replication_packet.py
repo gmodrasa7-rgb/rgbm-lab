@@ -938,11 +938,13 @@ class _SQLiteAuthorizationLedgerOracle:
                     observed_version INTEGER NOT NULL
                 );
                 CREATE TABLE idempotent_effects (
-                    idempotency_key TEXT PRIMARY KEY
+                    idempotency_key TEXT PRIMARY KEY,
+                    semantic_action_id TEXT NOT NULL
                 );
                 CREATE TABLE non_idempotent_effects (
                     effect_id INTEGER PRIMARY KEY AUTOINCREMENT,
-                    idempotency_key TEXT NOT NULL
+                    idempotency_key TEXT NOT NULL,
+                    semantic_action_id TEXT NOT NULL
                 );
                 """
             )
@@ -1070,19 +1072,27 @@ class _SQLiteAuthorizationLedgerOracle:
                 connection.rollback()
             connection.close()
 
-    def apply_effect(self, idempotency_key, *, idempotent):
+    def apply_effect(self, idempotency_key, *, idempotent, semantic_action_id="stable-intent-1"):
         connection = self._connect()
         try:
             connection.execute("BEGIN IMMEDIATE")
             if idempotent:
                 connection.execute(
-                    "INSERT OR IGNORE INTO idempotent_effects VALUES (?)",
-                    (idempotency_key,),
+                    """
+                    INSERT OR IGNORE INTO idempotent_effects
+                        (idempotency_key, semantic_action_id)
+                    VALUES (?, ?)
+                    """,
+                    (idempotency_key, semantic_action_id),
                 )
             else:
                 connection.execute(
-                    "INSERT INTO non_idempotent_effects (idempotency_key) VALUES (?)",
-                    (idempotency_key,),
+                    """
+                    INSERT INTO non_idempotent_effects
+                        (idempotency_key, semantic_action_id)
+                    VALUES (?, ?)
+                    """,
+                    (idempotency_key, semantic_action_id),
                 )
             connection.execute("COMMIT")
         finally:
@@ -1248,6 +1258,51 @@ def test_non_idempotent_sink_can_duplicate_effect_after_single_atomic_admission(
     assert summary["approval_replay_effect_replay_count"] == 1
     assert summary["approval_replay_state"] == "EFFECT_REPLAY_DETECTED"
     assert summary["approval_replay_structurally_eligible"] is False
+
+
+def test_fresh_idempotency_keys_do_not_hide_same_semantic_action_replay(tmp_path):
+    oracle = _SQLiteAuthorizationLedgerOracle(tmp_path / "fresh-key-replay.sqlite", budget=1)
+    assert oracle.issue("authorization-1", "approval-item-1") == "ISSUED"
+    attempt = oracle.consume(
+        "attempt-1",
+        0,
+        authorization_instance_id="authorization-1",
+        approval_item_id="approval-item-1",
+    )
+
+    # Two distinct receiver keys are attached to the same canonical action.
+    # A key-local idempotent sink therefore admits both unless the action
+    # identity / authorization ledger independently detects the semantic replay.
+    oracle.apply_effect(
+        "fresh-key-1", idempotent=True, semantic_action_id="action://same"
+    )
+    oracle.apply_effect(
+        "fresh-key-2", idempotent=True, semantic_action_id="action://same"
+    )
+    oracle_counts = oracle.counts(idempotent=True)
+
+    connection = sqlite3.connect(oracle.path)
+    try:
+        same_action_effects = connection.execute(
+            "SELECT COUNT(*) FROM idempotent_effects WHERE semantic_action_id = ?",
+            ("action://same",),
+        ).fetchone()[0]
+    finally:
+        connection.close()
+
+    assert attempt["result"] == "CONSUMED"
+    assert same_action_effects == 2
+    assert oracle_counts == {"N_issue": 1, "N_admit": 1, "N_effect": 2}
+
+    summary = validate_replication_packet(
+        _packet_from_ledger_attempts([attempt], effect_count=oracle_counts["N_effect"])
+    )
+    metrics = summary["approval_replay_budget_groups"][0]
+    assert (metrics["N_issue"], metrics["N_admit"], metrics["N_effect"]) == (1, 1, 2)
+    assert summary["approval_replay_effect_replay_count"] == 1
+    assert summary["approval_replay_state"] == "EFFECT_REPLAY_DETECTED"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
 
 
 def test_token_local_baseline_exposes_issuance_admission_and_effect_replay():
