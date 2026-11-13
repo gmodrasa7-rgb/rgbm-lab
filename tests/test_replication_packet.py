@@ -1,5 +1,7 @@
 from copy import deepcopy
 import hashlib
+import multiprocessing
+import os
 from pathlib import Path
 import sys
 
@@ -436,6 +438,16 @@ def _sha256_integrity(payload: bytes) -> str:
     return "sha256:" + hashlib.sha256(payload).hexdigest()
 
 
+def _resolve_fifo_artifact_in_child(result_queue, artifact_root):
+    result_queue.put(
+        resolve_local_artifact_bytes(
+            "artifact-file:pipe",
+            _sha256_integrity(b""),
+            artifact_root=artifact_root,
+        )
+    )
+
+
 def test_local_artifact_resolver_hashes_exact_raw_bytes(tmp_path):
     root = tmp_path / "root"
     artifact = root / "fixtures" / "source.bin"
@@ -562,3 +574,32 @@ def test_local_artifact_resolver_enforces_size_limit(tmp_path):
 
     assert result["status"] == "TOO_LARGE"
     assert result["byte_integrity_matched"] is False
+
+
+@pytest.mark.skipif(
+    os.name != "posix" or not hasattr(os, "mkfifo"),
+    reason="POSIX FIFO behavior is required",
+)
+def test_local_artifact_resolver_rejects_fifo_without_blocking(tmp_path):
+    root = tmp_path / "root"
+    root.mkdir()
+    os.mkfifo(root / "pipe")
+
+    context = multiprocessing.get_context("fork")
+    result_queue = context.Queue()
+    worker = context.Process(
+        target=_resolve_fifo_artifact_in_child,
+        args=(result_queue, str(root)),
+    )
+    worker.start()
+    try:
+        worker.join(timeout=2)
+        if worker.is_alive():
+            worker.terminate()
+            worker.join(timeout=2)
+            pytest.fail("resolver blocked while opening a FIFO without a writer")
+        assert worker.exitcode == 0
+        assert result_queue.get(timeout=1)["status"] == "REFERENCE_REJECTED"
+    finally:
+        result_queue.close()
+        result_queue.join_thread()
