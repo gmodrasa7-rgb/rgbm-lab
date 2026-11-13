@@ -1,8 +1,10 @@
+from concurrent.futures import ThreadPoolExecutor
 from copy import deepcopy
 import hashlib
 import multiprocessing
 import os
 from pathlib import Path
+import sqlite3
 import sys
 
 import pytest
@@ -896,3 +898,383 @@ def test_local_artifact_resolver_rejects_fifo_without_blocking(tmp_path):
     finally:
         result_queue.close()
         result_queue.join_thread()
+
+
+class _SQLiteAuthorizationLedgerOracle:
+    """Independent test-only SQLite oracle; not production enforcement or external reproduction."""
+
+    def __init__(self, path, budget=1):
+        self.path = Path(path)
+        self.budget = budget
+        connection = sqlite3.connect(self.path)
+        try:
+            connection.execute("PRAGMA journal_mode=WAL")
+            connection.executescript(
+                """
+                CREATE TABLE budget_state (
+                    confirmation_digest TEXT NOT NULL,
+                    action_digest TEXT NOT NULL,
+                    execution_budget INTEGER NOT NULL,
+                    admitted_count INTEGER NOT NULL DEFAULT 0,
+                    ledger_version INTEGER NOT NULL DEFAULT 0,
+                    PRIMARY KEY (confirmation_digest, action_digest)
+                );
+                CREATE TABLE authorization_instances (
+                    authorization_instance_id TEXT PRIMARY KEY,
+                    issued_budget INTEGER NOT NULL
+                );
+                CREATE TABLE issuance_attempts (
+                    authorization_instance_id TEXT NOT NULL,
+                    approval_item_id TEXT NOT NULL,
+                    result TEXT NOT NULL
+                );
+                CREATE TABLE attempts (
+                    attempt_id TEXT PRIMARY KEY,
+                    authorization_instance_id TEXT NOT NULL,
+                    approval_item_id TEXT NOT NULL,
+                    result TEXT NOT NULL,
+                    expected_version INTEGER NOT NULL,
+                    observed_version INTEGER NOT NULL
+                );
+                CREATE TABLE idempotent_effects (
+                    idempotency_key TEXT PRIMARY KEY
+                );
+                CREATE TABLE non_idempotent_effects (
+                    effect_id INTEGER PRIMARY KEY AUTOINCREMENT,
+                    idempotency_key TEXT NOT NULL
+                );
+                """
+            )
+            connection.execute(
+                """
+                INSERT INTO budget_state
+                    (confirmation_digest, action_digest, execution_budget)
+                VALUES (?, ?, ?)
+                """,
+                ("sha256:confirmation", "sha256:canonical-action", budget),
+            )
+            connection.commit()
+        finally:
+            connection.close()
+
+    def _connect(self):
+        connection = sqlite3.connect(self.path, timeout=10, isolation_level=None)
+        connection.execute("PRAGMA busy_timeout=10000")
+        return connection
+
+    def issue(self, authorization_instance_id, approval_item_id):
+        connection = self._connect()
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            existing = connection.execute(
+                "SELECT 1 FROM authorization_instances WHERE authorization_instance_id = ?",
+                (authorization_instance_id,),
+            ).fetchone()
+            issued = connection.execute(
+                "SELECT COALESCE(SUM(issued_budget), 0) FROM authorization_instances"
+            ).fetchone()[0]
+            if existing:
+                result = "SAME_INSTANCE_REISSUE"
+            elif issued + self.budget > self.budget:
+                result = "ISSUANCE_OVER_BUDGET"
+            else:
+                connection.execute(
+                    "INSERT INTO authorization_instances VALUES (?, ?)",
+                    (authorization_instance_id, self.budget),
+                )
+                result = "ISSUED"
+            connection.execute(
+                "INSERT INTO issuance_attempts VALUES (?, ?, ?)",
+                (authorization_instance_id, approval_item_id, result),
+            )
+            connection.execute("COMMIT")
+            return result
+        finally:
+            if connection.in_transaction:
+                connection.rollback()
+            connection.close()
+
+    def consume(
+        self,
+        attempt_id,
+        expected_version,
+        *,
+        authorization_instance_id,
+        approval_item_id,
+        owner_ok=True,
+    ):
+        connection = self._connect()
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            state = connection.execute(
+                """
+                SELECT execution_budget, admitted_count, ledger_version
+                FROM budget_state
+                WHERE confirmation_digest = ? AND action_digest = ?
+                """,
+                ("sha256:confirmation", "sha256:canonical-action"),
+            ).fetchone()
+            issued = connection.execute(
+                "SELECT 1 FROM authorization_instances WHERE authorization_instance_id = ?",
+                (authorization_instance_id,),
+            ).fetchone()
+            budget, admitted_count, ledger_version = state
+            if not issued:
+                result = "NO_AUTHORIZATION"
+                observed_version = ledger_version
+            elif not owner_ok:
+                result = "OWNER_MISMATCH"
+                observed_version = ledger_version
+            elif expected_version != ledger_version:
+                result = "STALE_SNAPSHOT"
+                observed_version = ledger_version
+            elif admitted_count >= budget:
+                result = "ALREADY_CONSUMED"
+                observed_version = ledger_version
+            else:
+                result = "CONSUMED"
+                observed_version = ledger_version
+                connection.execute(
+                    """
+                    UPDATE budget_state
+                    SET admitted_count = admitted_count + 1,
+                        ledger_version = ledger_version + 1
+                    WHERE confirmation_digest = ? AND action_digest = ?
+                    """,
+                    ("sha256:confirmation", "sha256:canonical-action"),
+                )
+            connection.execute(
+                "INSERT INTO attempts VALUES (?, ?, ?, ?, ?, ?)",
+                (
+                    attempt_id,
+                    authorization_instance_id,
+                    approval_item_id,
+                    result,
+                    expected_version,
+                    observed_version,
+                ),
+            )
+            connection.execute("COMMIT")
+            return {
+                "attempt_id": attempt_id,
+                "authorization_instance_id": authorization_instance_id,
+                "approval_item_id": approval_item_id,
+                "result": result,
+                "expected_version": expected_version,
+                "observed_version": observed_version,
+                "owner_ok": owner_ok,
+            }
+        finally:
+            if connection.in_transaction:
+                connection.rollback()
+            connection.close()
+
+    def apply_effect(self, idempotency_key, *, idempotent):
+        connection = self._connect()
+        try:
+            connection.execute("BEGIN IMMEDIATE")
+            if idempotent:
+                connection.execute(
+                    "INSERT OR IGNORE INTO idempotent_effects VALUES (?)",
+                    (idempotency_key,),
+                )
+            else:
+                connection.execute(
+                    "INSERT INTO non_idempotent_effects (idempotency_key) VALUES (?)",
+                    (idempotency_key,),
+                )
+            connection.execute("COMMIT")
+        finally:
+            if connection.in_transaction:
+                connection.rollback()
+            connection.close()
+
+    def counts(self, *, idempotent):
+        connection = self._connect()
+        try:
+            issued = connection.execute(
+                "SELECT COALESCE(SUM(issued_budget), 0) FROM authorization_instances"
+            ).fetchone()[0]
+            admitted = connection.execute(
+                "SELECT COUNT(*) FROM attempts WHERE result = 'CONSUMED'"
+            ).fetchone()[0]
+            effect_table = "idempotent_effects" if idempotent else "non_idempotent_effects"
+            effects = connection.execute(f"SELECT COUNT(*) FROM {effect_table}").fetchone()[0]
+            return {"N_issue": issued, "N_admit": admitted, "N_effect": effects}
+        finally:
+            connection.close()
+
+    def issuance_results(self):
+        connection = self._connect()
+        try:
+            return [
+                row[0]
+                for row in connection.execute(
+                    "SELECT result FROM issuance_attempts ORDER BY rowid"
+                ).fetchall()
+            ]
+        finally:
+            connection.close()
+
+
+def _packet_from_ledger_attempts(attempts, effect_count):
+    packet = _approval_required_packet()
+    audits = []
+    for index, attempt in enumerate(attempts):
+        owner_mismatch = not attempt.get("owner_ok", True)
+        audits.append(
+            _approval_replay_audit(
+                attempt_id=attempt["attempt_id"],
+                authorization_instance_id=attempt["authorization_instance_id"],
+                approval_item_id=attempt["approval_item_id"],
+                token_id_ref=f"opaque-token://{attempt['attempt_id']}",
+                consumption_result=attempt["result"],
+                owner_binding_status="MISMATCH" if owner_mismatch else "MATCHED",
+                authenticated_reviewer_ref=(
+                    "principal://mallory" if owner_mismatch else "principal://alice"
+                ),
+                expected_ledger_version=attempt["expected_version"],
+                observed_ledger_version=attempt["observed_version"],
+                materialized_effect_count=effect_count,
+                atomic_consumption_integrity=hashlib.sha256(
+                    f"atomic:{attempt['attempt_id']}:{index}".encode()
+                ).hexdigest(),
+            )
+        )
+    packet["execution"]["approval_replay_audits"] = audits
+    return packet
+
+
+def test_sqlite_ledger_oracle_matches_packet_metrics_under_replay_and_concurrency(tmp_path):
+    oracle = _SQLiteAuthorizationLedgerOracle(tmp_path / "durable-ledger.sqlite", budget=1)
+    assert oracle.issue("authorization-1", "approval-item-1") == "ISSUED"
+    assert oracle.issue("authorization-1", "approval-item-2") == "SAME_INSTANCE_REISSUE"
+    assert oracle.issue("authorization-2", "approval-item-3") == "ISSUANCE_OVER_BUDGET"
+
+    def submit(attempt_id):
+        return oracle.consume(
+            attempt_id,
+            0,
+            authorization_instance_id="authorization-1",
+            approval_item_id=f"approval-{attempt_id}",
+        )
+
+    with ThreadPoolExecutor(max_workers=2) as executor:
+        concurrent_attempts = list(executor.map(submit, ("attempt-1", "attempt-2")))
+
+    retry = oracle.consume(
+        "attempt-3",
+        1,
+        authorization_instance_id="authorization-1",
+        approval_item_id="approval-after-lost-ack",
+    )
+    wrong_owner = oracle.consume(
+        "attempt-4",
+        1,
+        authorization_instance_id="authorization-1",
+        approval_item_id="approval-wrong-owner",
+        owner_ok=False,
+    )
+    # First write committed but its acknowledgement is treated as lost; redelivery
+    # uses the same idempotency key. The sink, not the ledger receipt, deduplicates it.
+    oracle.apply_effect("stable-intent-1", idempotent=True)
+    oracle.apply_effect("stable-intent-1", idempotent=True)
+    oracle_counts = oracle.counts(idempotent=True)
+
+    assert oracle.issuance_results() == [
+        "ISSUED",
+        "SAME_INSTANCE_REISSUE",
+        "ISSUANCE_OVER_BUDGET",
+    ]
+    assert sorted(item["result"] for item in concurrent_attempts) == [
+        "CONSUMED",
+        "STALE_SNAPSHOT",
+    ]
+    assert retry["result"] == "ALREADY_CONSUMED"
+    assert wrong_owner["result"] == "OWNER_MISMATCH"
+    assert oracle_counts == {"N_issue": 1, "N_admit": 1, "N_effect": 1}
+
+    attempts = sorted(
+        concurrent_attempts,
+        key=lambda item: (item["result"] != "CONSUMED", item["attempt_id"]),
+    ) + [retry, wrong_owner]
+    summary = validate_replication_packet(
+        _packet_from_ledger_attempts(attempts, effect_count=oracle_counts["N_effect"])
+    )
+    metrics = summary["approval_replay_budget_groups"][0]
+
+    assert (metrics["N_issue"], metrics["N_admit"], metrics["N_effect"]) == (
+        oracle_counts["N_issue"],
+        oracle_counts["N_admit"],
+        oracle_counts["N_effect"],
+    )
+    assert metrics["authorization_instance_count"] == 1
+    assert metrics["attempt_count"] == 4
+    assert metrics["approval_item_ids"] == sorted(item["approval_item_id"] for item in attempts)
+    assert summary["approval_replay_semantic_replay_count"] == 0
+    assert summary["approval_replay_effect_replay_count"] == 0
+    assert summary["approval_replay_blocked_attempt_count"] == 1
+    assert summary["approval_replay_stale_snapshot_rejection_count"] == 1
+    assert summary["approval_replay_unauthorized_rejection_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["approval_replay_references_resolved"] is False
+    assert summary["approval_replay_claims_verified"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_non_idempotent_sink_can_duplicate_effect_after_single_atomic_admission(tmp_path):
+    oracle = _SQLiteAuthorizationLedgerOracle(tmp_path / "non-idempotent-ledger.sqlite", budget=1)
+    assert oracle.issue("authorization-1", "approval-item-1") == "ISSUED"
+    attempt = oracle.consume(
+        "attempt-1",
+        0,
+        authorization_instance_id="authorization-1",
+        approval_item_id="approval-item-1",
+    )
+    oracle.apply_effect("stable-intent-1", idempotent=False)
+    oracle.apply_effect("stable-intent-1", idempotent=False)
+    oracle_counts = oracle.counts(idempotent=False)
+
+    assert attempt["result"] == "CONSUMED"
+    assert oracle_counts == {"N_issue": 1, "N_admit": 1, "N_effect": 2}
+
+    summary = validate_replication_packet(
+        _packet_from_ledger_attempts([attempt], effect_count=oracle_counts["N_effect"])
+    )
+    metrics = summary["approval_replay_budget_groups"][0]
+    assert (metrics["N_issue"], metrics["N_admit"], metrics["N_effect"]) == (1, 1, 2)
+    assert summary["approval_replay_semantic_replay_count"] == 0
+    assert summary["approval_replay_effect_replay_count"] == 1
+    assert summary["approval_replay_state"] == "EFFECT_REPLAY_DETECTED"
+    assert summary["approval_replay_structurally_eligible"] is False
+
+
+def test_token_local_baseline_exposes_issuance_admission_and_effect_replay():
+    attempts = [
+        {
+            "attempt_id": "baseline-attempt-1",
+            "authorization_instance_id": "token-local-instance-1",
+            "approval_item_id": "approval-item-1",
+            "result": "CONSUMED",
+            "expected_version": 0,
+            "observed_version": 0,
+        },
+        {
+            "attempt_id": "baseline-attempt-2",
+            "authorization_instance_id": "token-local-instance-2",
+            "approval_item_id": "approval-item-2",
+            "result": "CONSUMED",
+            "expected_version": 1,
+            "observed_version": 1,
+        },
+    ]
+    summary = validate_replication_packet(_packet_from_ledger_attempts(attempts, effect_count=2))
+    metrics = summary["approval_replay_budget_groups"][0]
+
+    assert (metrics["N_issue"], metrics["N_admit"], metrics["N_effect"]) == (2, 2, 2)
+    assert summary["approval_replay_issuance_over_budget_count"] == 1
+    assert summary["approval_replay_admission_over_budget_count"] == 1
+    assert summary["approval_replay_semantic_replay_count"] == 1
+    assert summary["approval_replay_effect_replay_count"] == 1
+    assert summary["approval_replay_state"] == "SEMANTIC_REPLAY_DETECTED"
+    assert summary["approval_replay_structurally_eligible"] is False
