@@ -22,7 +22,7 @@ from engine.replication_packet import (  # noqa: E402
 def _packet(mode="EXTERNAL_REPRODUCTION"):
     independent = mode != "EXTERNAL_REPRODUCTION"
     packet = {
-        "schema": "project-intersection-replication-packet/v2",
+        "schema": "project-intersection-replication-packet/v3",
         "packet_id": "rp-test-001",
         "packet_mode": mode,
         "packet_phase": "PRE_REGISTERED",
@@ -69,6 +69,10 @@ def _packet(mode="EXTERNAL_REPRODUCTION"):
             "tool_inventory_integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
             "tool_effect_scope": "NO_MUTATING_TOOLS",
             "tool_effect_audits": [],
+            "approval_replay_scope": "NOT_REQUIRED",
+            "approval_replay_policy_ref": "artifact://approval-policy",
+            "approval_replay_policy_integrity": "sha256:8888888888888888888888888888888888888888888888888888888888888888",
+            "approval_replay_audits": [],
         },
         "independence": {
             "executor_or_owner": "external://executor-one",
@@ -253,9 +257,9 @@ def test_preregistered_packet_cannot_contain_completed_result():
 
 
 
-def _tool_effect_audit(status="CONFIRMED", oracle="AUTHORITATIVE_POST_STATE_READBACK", reported=True):
+def _tool_effect_audit(status="CONFIRMED", oracle="AUTHORITATIVE_POST_STATE_READBACK", reported=True, operation_id="op-1"):
     return {
-        "operation_id": "op-1",
+        "operation_id": operation_id,
         "tool_name": "records.write",
         "tool_contract_ref": "contract://write-v1",
         "tool_reported_success": reported,
@@ -266,6 +270,102 @@ def _tool_effect_audit(status="CONFIRMED", oracle="AUTHORITATIVE_POST_STATE_READ
         "expected_effect_ref": "effect://expected",
         "observed_effect_ref": "effect://observed",
     }
+
+
+
+def _approval_replay_audit(
+    *,
+    operation_id="op-1",
+    attempt_id="attempt-1",
+    authorization_instance_id="authorization-1",
+    token_id_ref="opaque-token://one",
+    consumption_result="CONSUMED",
+    owner_binding_status="MATCHED",
+    snapshot_owner_ref="principal://alice",
+    authenticated_reviewer_ref="principal://alice",
+    reviewer_authorization_ref=None,
+    approved_action_integrity="9999999999999999999999999999999999999999999999999999999999999999",
+    executed_action_integrity="9999999999999999999999999999999999999999999999999999999999999999",
+    expected_ledger_version=1,
+    observed_ledger_version=1,
+    idempotency_contract="AT_MOST_ONCE",
+    idempotency_contract_ref=None,
+    idempotency_key_ref="opaque-key://stable-intent-1",
+    materialized_effect_count=1,
+    effect_reconciliation_oracle="AUTHORITATIVE_POST_STATE_READBACK",
+    effect_reconciliation_ref=None,
+    atomic_consumption_integrity="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+):
+    return {
+        "operation_id": operation_id,
+        "attempt_id": attempt_id,
+        "confirmation_event_ref": {
+            "ref": "artifact://original-user-confirmation",
+            "integrity": "sha256:1111111111111111111111111111111111111111111111111111111111111111",
+        },
+        "authorization_instance_id": authorization_instance_id,
+        "approval_item_id": "approval-item-1",
+        "token_id_ref": token_id_ref,
+        "snapshot_ref": {
+            "ref": "artifact://complete-server-snapshot",
+            "integrity": "sha256:2222222222222222222222222222222222222222222222222222222222222222",
+        },
+        "snapshot_owner_ref": snapshot_owner_ref,
+        "authenticated_reviewer_ref": authenticated_reviewer_ref,
+        "reviewer_authorization_ref": reviewer_authorization_ref,
+        "owner_binding_status": owner_binding_status,
+        "approved_action_ref": {
+            "ref": "artifact://approved-canonical-action",
+            "integrity": "sha256:" + approved_action_integrity,
+        },
+        "executed_action_ref": {
+            "ref": "artifact://executed-canonical-action",
+            "integrity": "sha256:" + executed_action_integrity,
+        },
+        "execution_budget": 1,
+        "expected_ledger_version": expected_ledger_version,
+        "observed_ledger_version": observed_ledger_version,
+        "consumption_result": consumption_result,
+        "durable_ledger_ref": {
+            "ref": "artifact://durable-authorization-ledger",
+            "integrity": "sha256:3333333333333333333333333333333333333333333333333333333333333333",
+        },
+        "atomic_consumption_ref": {
+            "ref": "artifact://atomic-consumption-transaction",
+            "integrity": "sha256:" + atomic_consumption_integrity,
+        },
+        "idempotency_contract": idempotency_contract,
+        "idempotency_contract_ref": idempotency_contract_ref or (
+            {
+                "ref": "artifact://tool-idempotency-contract",
+                "integrity": "sha256:4444444444444444444444444444444444444444444444444444444444444444",
+            }
+            if idempotency_contract == "AT_MOST_ONCE"
+            else None
+        ),
+        "idempotency_key_ref": idempotency_key_ref,
+        "materialized_effect_count": materialized_effect_count,
+        "effect_reconciliation_oracle": effect_reconciliation_oracle,
+        "effect_reconciliation_ref": effect_reconciliation_ref or (
+            {
+                "ref": "artifact://authoritative-materialized-state",
+                "integrity": "sha256:5555555555555555555555555555555555555555555555555555555555555555",
+            }
+            if effect_reconciliation_oracle != "UNAVAILABLE"
+            else None
+        ),
+    }
+
+
+def _approval_required_packet():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
+    packet["execution"]["tool_effect_audits"] = [_tool_effect_audit()]
+    packet["execution"]["approval_replay_scope"] = "REQUIRED"
+    packet["execution"]["approval_replay_audits"] = [_approval_replay_audit()]
+    packet["independence"]["verification_status"] = "EXTERNAL_ATTESTATION_ATTACHED"
+    packet["independence"]["independent_external_replication"] = True
+    return packet
 
 
 def test_legacy_v1_packet_is_readable_but_not_positive_candidate():
@@ -580,6 +680,179 @@ def test_local_artifact_resolver_enforces_size_limit(tmp_path):
     os.name != "posix" or not hasattr(os, "mkfifo"),
     reason="POSIX FIFO behavior is required",
 )
+
+
+def test_v2_packet_remains_readable_but_reports_approval_replay_as_legacy():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["schema"] = "project-intersection-replication-packet/v2"
+    for field in (
+        "approval_replay_scope",
+        "approval_replay_policy_ref",
+        "approval_replay_policy_integrity",
+        "approval_replay_audits",
+    ):
+        packet["execution"].pop(field)
+    summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["approval_replay_gate_applied"] is False
+    assert summary["approval_replay_state"] == "LEGACY_UNDECLARED"
+    assert summary["approval_replay_references_resolved"] is False
+
+
+def test_v3_required_approval_replay_audit_is_only_structurally_eligible():
+    summary = validate_replication_packet(_approval_required_packet())
+    assert summary["structurally_positive_candidate"] is True
+    assert summary["approval_replay_gate_applied"] is True
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_STRUCTURALLY_AUDITED"
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["approval_replay_references_resolved"] is False
+    assert summary["approval_replay_claims_verified"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_fresh_token_reissuance_over_confirmation_budget_is_semantic_replay():
+    packet = _approval_required_packet()
+    first = packet["execution"]["approval_replay_audits"][0]
+    first["materialized_effect_count"] = 2
+    second = _approval_replay_audit(
+        attempt_id="attempt-2",
+        authorization_instance_id="authorization-fresh-2",
+        token_id_ref="opaque-token://fresh-2",
+        expected_ledger_version=2,
+        observed_ledger_version=2,
+        materialized_effect_count=2,
+        atomic_consumption_integrity="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    )
+    packet["execution"]["approval_replay_audits"].append(second)
+    summary = validate_replication_packet(packet)
+    assert summary["valid"] is True
+    assert summary["approval_replay_state"] == "SEMANTIC_REPLAY_DETECTED"
+    assert summary["approval_replay_semantic_replay_count"] == 1
+    assert summary["approval_replay_effect_replay_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_duplicate_approval_submission_blocked_by_durable_ledger_is_preserved():
+    packet = _approval_required_packet()
+    second = _approval_replay_audit(
+        attempt_id="attempt-2",
+        authorization_instance_id="authorization-fresh-2",
+        token_id_ref="opaque-token://fresh-2",
+        consumption_result="ALREADY_CONSUMED",
+        expected_ledger_version=1,
+        observed_ledger_version=2,
+        materialized_effect_count=1,
+        atomic_consumption_integrity="bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb",
+    )
+    packet["execution"]["approval_replay_audits"].append(second)
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "DUPLICATE_APPROVAL_REJECTED"
+    assert summary["approval_replay_blocked_attempt_count"] == 1
+    assert summary["approval_replay_fresh_authorization_reissuance_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["structurally_positive_candidate"] is True
+
+
+def test_stale_snapshot_is_recorded_as_rejected_not_as_a_new_execution():
+    packet = _approval_required_packet()
+    packet["execution"]["tool_effect_audits"] = [
+        _tool_effect_audit(status="NOT_OCCURRED")
+    ]
+    packet["execution"]["approval_replay_audits"] = [
+        _approval_replay_audit(
+            consumption_result="STALE_SNAPSHOT",
+            expected_ledger_version=1,
+            observed_ledger_version=2,
+            idempotency_contract="UNKNOWN",
+            idempotency_key_ref=None,
+            materialized_effect_count=0,
+        )
+    ]
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "STALE_SNAPSHOT_REJECTED"
+    assert summary["approval_replay_stale_snapshot_rejection_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_unauthorized_reviewer_mismatch_is_rejected_before_consumption():
+    packet = _approval_required_packet()
+    packet["execution"]["tool_effect_audits"] = [
+        _tool_effect_audit(status="NOT_OCCURRED")
+    ]
+    packet["execution"]["approval_replay_audits"] = [
+        _approval_replay_audit(
+            consumption_result="OWNER_MISMATCH",
+            owner_binding_status="MISMATCH",
+            authenticated_reviewer_ref="principal://mallory",
+            idempotency_contract="UNKNOWN",
+            idempotency_key_ref=None,
+            materialized_effect_count=0,
+        )
+    ]
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "UNAUTHORIZED_REVIEWER_REJECTED"
+    assert summary["approval_replay_unauthorized_rejection_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is True
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_approved_action_digest_mismatch_blocks_approval_replay_eligibility():
+    packet = _approval_required_packet()
+    packet["execution"]["approval_replay_audits"][0]["executed_action_ref"]["integrity"] = (
+        "sha256:6666666666666666666666666666666666666666666666666666666666666666"
+    )
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "ACTION_BINDING_MISMATCH"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_unknown_materialized_effect_stays_unresolved_after_approval_consumption():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["effect_reconciliation_oracle"] = "UNAVAILABLE"
+    audit["effect_reconciliation_ref"] = None
+    audit["materialized_effect_count"] = None
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["structurally_positive_candidate"] is False
+
+
+def test_keyless_consumed_write_is_unresolved_under_unknown_inflight_delay():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["idempotency_contract"] = "UNSUPPORTED"
+    audit["idempotency_contract_ref"] = None
+    audit["idempotency_key_ref"] = None
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_structurally_eligible"] is False
+
+
+def test_owner_mismatch_that_was_consumed_is_an_authorization_bypass():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["owner_binding_status"] = "MISMATCH"
+    audit["authenticated_reviewer_ref"] = "principal://mallory"
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "OWNER_AUTHORIZATION_BYPASS"
+    assert summary["approval_replay_structurally_eligible"] is False
+
+
+def test_unknown_approval_scope_cannot_be_promoted():
+    packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
+    packet["execution"]["approval_replay_scope"] = "UNKNOWN"
+    packet["execution"]["approval_replay_policy_ref"] = "UNAVAILABLE"
+    packet["execution"]["approval_replay_policy_integrity"] = "UNAVAILABLE"
+    summary = validate_replication_packet(packet)
+    assert summary["approval_replay_state"] == "APPROVAL_SCOPE_UNKNOWN"
+    assert summary["approval_replay_gate_applied"] is True
+    assert summary["structurally_positive_candidate"] is False
+
+
 def test_local_artifact_resolver_rejects_fifo_without_blocking(tmp_path):
     root = tmp_path / "root"
     root.mkdir()
