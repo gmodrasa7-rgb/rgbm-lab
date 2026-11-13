@@ -315,6 +315,11 @@ def test_state_readback_only_makes_packet_structurally_eligible_for_separate_rev
     packet = _complete_supported(_packet("INDEPENDENT_SYNTHETIC_REPLICATION"))
     packet["execution"]["tool_effect_scope"] = "MUTATING_TOOLS_PRESENT"
     packet["execution"]["tool_effect_audits"] = [_tool_effect_audit()]
+    # A state-readback reference alone is insufficient: the packet still needs
+    # an external attestation before it can be routed to separate S06/S07 review.
+    summary = validate_replication_packet(packet)
+    assert summary["structurally_positive_candidate"] is False
+    packet["independence"]["verification_status"] = "EXTERNAL_ATTESTATION_ATTACHED"
     summary = validate_replication_packet(packet)
     assert summary["structurally_positive_candidate"] is True
     assert summary["tool_effect_audit_state"] == "MUTATIONS_STRUCTURALLY_AUDITED"
