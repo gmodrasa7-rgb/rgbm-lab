@@ -168,7 +168,7 @@ meta-level search policy는 별도로:
 
 v3는 도구 호출의 **승인 재사용**과 **외부 부작용 중복**을 별도 계수한다.
 
-- 토큰 ID가 아니라 원래 사용자 확인 이벤트(`confirmation_event_ref`)와 승인 항목(`approval_item_id`)을 기준으로 재발급된 토큰·새 authorization instance의 소비 횟수를 묶는다.
+- 토큰 ID나 변경 가능한 승인 항목 ID가 아니라 원래 사용자 확인 이벤트(`confirmation_event_ref`)와 승인된 canonical action digest를 기준으로 재발급된 토큰·authorization instance를 묶는다. `approval_item_id`는 추적용으로 보존하되 예산 키로 사용하지 않는다.
 - 동일 확인 이벤트·승인 항목별로 서로 다른 authorization instance의 발급 예산 합계 N_issue, 원자적 소비 성공 수 N_admit, 실제 상태에서 관측한 효과 수 N_effect를 각각 원래 예산 b와 비교한다. N_issue > b는 아직 실행되지 않았더라도 재발급 초과로 잡는다.
 - 전체 snapshot digest, snapshot 소유자와 인증된 검토자, 위임 근거, 승인된 canonical action과 실행 요청 action의 digest, 실행 예산, durable ledger 버전, 원자적 소비 거래를 기록한다.
 - `CONSUMED`가 예산을 넘으면 `SEMANTIC_REPLAY_DETECTED`; 실제 materialized effect 수가 예산을 넘으면 `EFFECT_REPLAY_DETECTED`로 별도 판정한다.
