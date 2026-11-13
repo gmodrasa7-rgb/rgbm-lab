@@ -171,3 +171,62 @@ def test_assistant_edge_kernel_is_broader_than_project_edge_kernel():
     assert "질문보존" in names
     assert "행동검증" in names
     assert "실패계보" in names
+
+
+# Regression RRG-ROLE-2026-10-12 — role reversal must not repair only after complaint.
+def _parity_record():
+    return {
+        "evidence_fingerprint": "sha256:identical-source-snapshot",
+        "as_of": "2026-10-12T13:10:00+09:00",
+        "assumptions_fingerprint": "same-forecast-assumptions",
+        "stakeholder_costs": {
+            "user": "신용계좌 담보부족·반대매매·시간손실 위험",
+            "counterparty": "기업 이익전망·자본조달 위험",
+        },
+        "factual_claims": ["주가 관측은 확정, 매도 목표는 미확인"],
+        "prediction": {"price": None, "date": None, "status": "UNVALIDATED"},
+        "risk_classification": "HIGH",
+        "decision": "예측으로 신용위험을 정당화하지 않음",
+        "certainty": "LOW_ON_FORECAST",
+    }
+
+
+def test_role_reversal_same_evidence_same_result_passes():
+    from engine.live_reasoning_packet import check_role_reversal_parity
+    before = _parity_record()
+    after = _parity_record()
+    assert check_role_reversal_parity(before, after)["status"] == "PASS_PARITY_ONLY"
+
+
+def test_role_reversal_changes_price_without_new_evidence_fails():
+    from engine.live_reasoning_packet import check_role_reversal_parity
+    before = _parity_record()
+    before["prediction"] = {"price": 375000, "date": "2026-12-04"}
+    after = _parity_record()
+    after["prediction"] = {"price": 352000, "date": "2026-12-20"}
+    result = check_role_reversal_parity(before, after)
+    assert result["status"] == "FAIL_PERSPECTIVE_DRIFT"
+    assert "prediction" in result["changed"]
+
+
+def test_role_reversal_ignores_no_longer_shared_assumption_as_a_pass():
+    from engine.live_reasoning_packet import check_role_reversal_parity
+    before = _parity_record()
+    after = _parity_record()
+    after["assumptions_fingerprint"] = "different-market-regime"
+    assert check_role_reversal_parity(before, after)["status"] == "HOLD_DIFFERENT_INPUTS"
+
+
+def test_role_reversal_missing_costs_is_not_pass():
+    from engine.live_reasoning_packet import check_role_reversal_parity
+    before = _parity_record()
+    before["stakeholder_costs"].pop("user")
+    after = _parity_record()
+    assert check_role_reversal_parity(before, after)["status"] == "HOLD_MISSING_USER_COST"
+
+
+def test_role_reversal_missing_evidence_is_not_pass():
+    from engine.live_reasoning_packet import check_role_reversal_parity
+    before = _parity_record()
+    before.pop("evidence_fingerprint")
+    assert check_role_reversal_parity(before, _parity_record())["status"] == "HOLD_MISSING_RECORD"
