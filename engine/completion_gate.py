@@ -6,12 +6,20 @@ from typing import Any, Callable, Mapping, Tuple
 
 try:
     from .core_priority_guard import (
-        REQUIRED_UNLOCK_GATES, SignedArtifactProof, TrustedWitnessRoot, UnlockEvidence, can_unlock
+        REQUIRED_UNLOCK_GATES,
+        SignedArtifactProof,
+        TrustedWitnessRoot,
+        UnlockEvidence,
+        can_unlock,
     )
     from .invariant_errors import CodedInvariantError
 except ImportError:  # pragma: no cover
     from core_priority_guard import (
-        REQUIRED_UNLOCK_GATES, SignedArtifactProof, TrustedWitnessRoot, UnlockEvidence, can_unlock
+        REQUIRED_UNLOCK_GATES,
+        SignedArtifactProof,
+        TrustedWitnessRoot,
+        UnlockEvidence,
+        can_unlock,
     )
     from invariant_errors import CodedInvariantError
 
@@ -203,8 +211,8 @@ def validate_completion_gate(
         completion_review_refs=tuple(completion_review_refs),
     )
     structural_candidate = evidence.complete
-    # `evidence.complete` checks shape only; direct core can_unlock also needs
-    # caller-owned trusted readback. No verifier => never unlock in offline CI.
+    # Structural completeness is not artifact existence. Signed readback must
+    # verify against externally provisioned roots; no roots => remain locked.
     unlock_ready = can_unlock(
         evidence,
         verify_artifact=verify_artifact,
