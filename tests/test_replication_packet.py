@@ -625,6 +625,8 @@ def test_packet_validator_keeps_resolution_unrequested_or_unsupported_explicit(t
     not_requested = validate_replication_packet(_packet())
     assert not_requested["artifact_byte_integrity"]["state"] == "NOT_REQUESTED"
     assert not_requested["artifact_byte_integrity"]["not_checked_count"] == 3
+    assert not_requested["artifact_byte_integrity"]["expected_reference_binding_state"] == "NOT_REQUESTED"
+    assert not_requested["artifact_byte_integrity"]["expected_reference_binding_verified"] is False
 
     unsupported = validate_replication_packet(_packet(), artifact_root=tmp_path)
     integrity = unsupported["artifact_byte_integrity"]
@@ -634,6 +636,139 @@ def test_packet_validator_keeps_resolution_unrequested_or_unsupported_explicit(t
     assert all(item["status"] == "UNSUPPORTED_REFERENCE" for item in integrity["items"])
     assert unsupported["positive_support_activated"] is False
     assert unsupported["independence_verified"] is False
+
+
+
+def _expected_packet_artifact_refs():
+    return {
+        "$.artifact_boundary.input_artifacts[0]": "artifact-file:inputs/input.bin",
+        "$.execution.tool_inventory_ref": "artifact-file:tools/inventory.json",
+        "$.execution.approval_replay_policy_ref": "artifact-file:policies/approval.json",
+    }
+
+
+def test_packet_validator_matches_out_of_band_expected_refs_without_authenticating_manifest(tmp_path):
+    packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+
+    summary = validate_replication_packet(
+        packet,
+        artifact_root=tmp_path / "artifacts",
+        expected_artifact_refs=_expected_packet_artifact_refs(),
+    )
+    integrity = summary["artifact_byte_integrity"]
+
+    assert integrity["state"] == "ALL_DECLARED_BYTES_MATCHED"
+    assert integrity["matched_count"] == 3
+    assert integrity["expected_reference_binding_state"] == "ALL_DECLARED_REFS_MATCH"
+    assert integrity["expected_reference_match_count"] == 3
+    assert integrity["expected_reference_mismatch_count"] == 0
+    assert integrity["expected_reference_missing_count"] == 0
+    assert integrity["expected_reference_unused_count"] == 0
+    assert integrity["expected_reference_bindings_match"] is True
+    assert integrity["expected_reference_binding_verified"] is False
+    assert integrity["expected_reference_map_authenticated"] is False
+    assert integrity["source_origin_authenticated"] is False
+    assert integrity["claims_verified"] is False
+    assert summary["positive_support_activated"] is False
+    assert summary["independence_verified"] is False
+
+
+def test_packet_validator_blocks_packet_selected_ref_when_out_of_band_ref_differs(tmp_path):
+    packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+    expected = _expected_packet_artifact_refs()
+    expected["$.artifact_boundary.input_artifacts[0]"] = "artifact-file:inputs/other.bin"
+
+    summary = validate_replication_packet(
+        packet,
+        artifact_root=tmp_path / "artifacts",
+        expected_artifact_refs=expected,
+    )
+    integrity = summary["artifact_byte_integrity"]
+    item = next(
+        item for item in integrity["items"]
+        if item["path"] == "$.artifact_boundary.input_artifacts[0]"
+    )
+
+    assert item["expected_reference_status"] == "REF_MISMATCH"
+    assert item["status"] == "REF_MISMATCH"
+    assert "observed_integrity" not in item
+    assert integrity["expected_reference_mismatch_count"] == 1
+    assert integrity["expected_reference_binding_state"] == "PARTIAL_OR_UNRESOLVED"
+    assert integrity["matched_count"] == 2
+    assert integrity["unresolved_count"] == 1
+    assert summary["positive_support_activated"] is False
+    assert summary["independence_verified"] is False
+
+
+def test_packet_validator_preserves_missing_and_unused_expected_refs(tmp_path):
+    packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+    expected = {
+        "$.artifact_boundary.input_artifacts[0]": "artifact-file:inputs/input.bin",
+        "$.unrelated.expected": "artifact-file:unused.bin",
+    }
+
+    summary = validate_replication_packet(
+        packet,
+        artifact_root=tmp_path / "artifacts",
+        expected_artifact_refs=expected,
+    )
+    integrity = summary["artifact_byte_integrity"]
+
+    assert integrity["expected_reference_match_count"] == 1
+    assert integrity["expected_reference_missing_count"] == 2
+    assert integrity["expected_reference_unused_count"] == 1
+    assert integrity["expected_reference_unused_paths"] == ["$.unrelated.expected"]
+    assert integrity["expected_reference_binding_state"] == "PARTIAL_OR_UNRESOLVED"
+    assert integrity["matched_count"] == 1
+    assert integrity["unresolved_count"] == 2
+    assert summary["positive_support_activated"] is False
+
+
+def test_packet_validator_rejects_invalid_expected_reference_map_values(tmp_path):
+    packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+    expected = _expected_packet_artifact_refs()
+    expected["$.artifact_boundary.input_artifacts[0]"] = 123
+
+    summary = validate_replication_packet(
+        packet,
+        artifact_root=tmp_path / "artifacts",
+        expected_artifact_refs=expected,
+    )
+    integrity = summary["artifact_byte_integrity"]
+    item = next(
+        item for item in integrity["items"]
+        if item["path"] == "$.artifact_boundary.input_artifacts[0]"
+    )
+
+    assert item["expected_reference_status"] == "INVALID_EXPECTED_REFERENCE"
+    assert item["status"] == "INVALID_EXPECTED_REFERENCE"
+    assert integrity["expected_reference_invalid_count"] == 1
+    assert integrity["expected_reference_binding_state"] == "PARTIAL_OR_UNRESOLVED"
+    assert integrity["expected_reference_binding_verified"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_packet_validator_checks_expected_refs_even_when_byte_resolution_is_not_requested():
+    packet = _packet()
+    summary = validate_replication_packet(
+        packet,
+        expected_artifact_refs=_expected_packet_artifact_refs(),
+    )
+    integrity = summary["artifact_byte_integrity"]
+
+    assert integrity["state"] == "NOT_REQUESTED"
+    assert integrity["not_checked_count"] == 3
+    assert integrity["expected_reference_binding_state"] == "ALL_DECLARED_REFS_MATCH"
+    assert integrity["expected_reference_bindings_match"] is True
+    assert integrity["expected_reference_binding_verified"] is False
+    assert integrity["expected_reference_map_authenticated"] is False
+    assert integrity["all_declared_artifact_bytes_matched"] is False
+    assert summary["positive_support_activated"] is False
+    assert summary["independence_verified"] is False
 
 
 def _resolve_fifo_artifact_in_child(result_queue, artifact_root):
