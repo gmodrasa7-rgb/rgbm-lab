@@ -483,3 +483,61 @@ def test_unsigned_true_necessity_fields_must_not_authorize_existential_exception
     )
     with pytest.raises(NonDisposabilityViolation):
         guard_non_disposability(action="kill", current_marginal_value=0.0, context=context)
+
+
+def test_same_ed25519_key_cannot_claim_source_and_reviewer_lineages():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+
+    # Adversarial fixture: two asserted identities/lineages, one actual private key.
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+    shared_key = Ed25519PrivateKey.generate()
+    public_key_bytes = shared_key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw)
+    roots = {
+        "source-root": TrustedWitnessRoot(
+            public_key_bytes=public_key_bytes,
+            identity_ref="source://evidence-authority",
+            lineage_id="lineage://source-authority",
+            allowed_roles=("gate:*",),
+        ),
+        "reviewer-root": TrustedWitnessRoot(
+            public_key_bytes=public_key_bytes,
+            identity_ref="reviewer://one",
+            lineage_id="lineage://external-one",
+            allowed_roles=(
+                "reviewer_identity", "reviewer_lineage",
+                "independent_review", "completion_review",
+            ),
+        ),
+    }
+
+    def verifier(ref, role, context_digest):
+        signer_key_id = "source-root" if role.startswith("gate:") else "reviewer-root"
+        content = f"{ref}\\n{role}\\n{context_digest}".encode("utf-8")
+        payload = json.dumps(
+            {
+                "schema": "ivs0r-artifact-witness/v1",
+                "ref": ref,
+                "role": role,
+                "evidence_context_sha256": context_digest,
+                "content_sha256": hashlib.sha256(content).hexdigest(),
+                "signer_key_id": signer_key_id,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+        return SignedArtifactProof(
+            content=content,
+            signer_key_id=signer_key_id,
+            signature=shared_key.sign(payload),
+        )
+
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(
+            gate,
+            verify_artifact=verifier,
+            trusted_witness_roots=roots,
+        )
