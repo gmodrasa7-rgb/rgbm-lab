@@ -1004,12 +1004,13 @@ def _resolve_packet_artifact_bytes(
     packet: Mapping[str, Any],
     *,
     artifact_root: str | Path | None,
+    expected_artifact_refs: Mapping[str, str] | None,
 ) -> Dict[str, Any]:
-    """Resolve packet-declared artifact bytes without authenticating their origin.
+    """Resolve local bytes and optionally compare refs with a caller-supplied map.
 
-    The packet supplies both the reference and expected digest. A match therefore
-    proves byte/digest agreement only; it does not authenticate the packet author,
-    source origin, semantic identity, tool effect, or evaluator independence.
+    The expected map must be supplied out of band by the caller. This function
+    checks exact reference equality only; it does not authenticate the map's
+    author, custody, signature, source origin, or independence.
     """
     pairs = []
 
@@ -1042,34 +1043,81 @@ def _resolve_packet_artifact_bytes(
                     )
                 )
 
-    if artifact_root is None:
-        items = [
-            {"path": path, "status": "ARTIFACT_ROOT_NOT_PROVIDED"}
-            for path, _, _ in pairs
-        ]
-        return {
-            "state": "NOT_REQUESTED" if pairs else "NO_DECLARED_ARTIFACT_PAIRS",
-            "artifact_pair_count": len(pairs),
-            "matched_count": 0,
-            "digest_mismatch_count": 0,
-            "unresolved_count": 0,
-            "not_checked_count": len(pairs),
-            "all_declared_artifact_bytes_matched": False,
-            "expected_reference_binding_verified": False,
-            "source_origin_authenticated": False,
-            "semantic_identity_verified": False,
-            "tool_effects_verified": False,
-            "claims_verified": False,
-            "items": items,
-        }
+    expected_map_provided = expected_artifact_refs is not None
+    expected_map_valid = (
+        not expected_map_provided or isinstance(expected_artifact_refs, Mapping)
+    )
+    expected_map = (
+        expected_artifact_refs
+        if expected_map_provided and expected_map_valid
+        else {}
+    )
+    observed_paths = {path for path, _, _ in pairs}
+    unused_expected_paths = sorted(
+        key
+        for key in expected_map
+        if isinstance(key, str) and key not in observed_paths
+    )
+    invalid_expected_key_count = sum(
+        not isinstance(key, str) for key in expected_map
+    )
 
     items = []
     for path, ref, integrity in pairs:
+        item = {"path": path, "ref": ref}
+        expected_ref = None
+        if not expected_map_provided:
+            reference_status = "NOT_REQUESTED"
+        elif not expected_map_valid:
+            reference_status = "INVALID_EXPECTED_REFERENCE_MAP"
+        elif path not in expected_map:
+            reference_status = "EXPECTED_REFERENCE_MISSING"
+        else:
+            expected_ref = expected_map[path]
+            if not isinstance(expected_ref, str) or not expected_ref:
+                reference_status = "INVALID_EXPECTED_REFERENCE"
+            elif ref != expected_ref:
+                reference_status = "REF_MISMATCH"
+            else:
+                reference_status = "MATCH"
+
+        item["expected_reference_status"] = reference_status
+        if isinstance(expected_ref, str):
+            item["expected_ref"] = expected_ref
+
+        if reference_status in {
+            "INVALID_EXPECTED_REFERENCE_MAP",
+            "EXPECTED_REFERENCE_MISSING",
+            "INVALID_EXPECTED_REFERENCE",
+            "REF_MISMATCH",
+        }:
+            item.update(
+                {
+                    "status": reference_status,
+                    "byte_integrity_matched": False,
+                    "source_origin_authenticated": False,
+                }
+            )
+            items.append(item)
+            continue
+
+        if artifact_root is None:
+            item.update(
+                {
+                    "status": "ARTIFACT_ROOT_NOT_PROVIDED",
+                    "byte_integrity_matched": False,
+                    "source_origin_authenticated": False,
+                }
+            )
+            items.append(item)
+            continue
+
         try:
             resolution = resolve_local_artifact_bytes(
                 ref,
                 integrity,
                 artifact_root=artifact_root,
+                expected_ref=expected_ref if expected_map_provided else None,
             )
         except Exception as exc:  # Fail closed; preserve the error class only.
             resolution = {
@@ -1078,18 +1126,57 @@ def _resolve_packet_artifact_bytes(
                 "byte_integrity_matched": False,
                 "source_origin_authenticated": False,
             }
-        items.append({"path": path, "ref": ref, **resolution})
+        item.update(resolution)
+        items.append(item)
 
     matched = sum(item.get("status") == "MATCHED" for item in items)
     mismatched = sum(item.get("status") == "DIGEST_MISMATCH" for item in items)
-    unresolved = len(items) - matched - mismatched
+    not_checked = sum(
+        item.get("status") == "ARTIFACT_ROOT_NOT_PROVIDED" for item in items
+    )
+    unresolved = len(items) - matched - mismatched - not_checked
     all_matched = bool(items) and matched == len(items)
     if not items:
         state = "NO_DECLARED_ARTIFACT_PAIRS"
     elif all_matched:
         state = "ALL_DECLARED_BYTES_MATCHED"
+    elif not_checked == len(items) and unresolved == 0 and mismatched == 0:
+        state = "NOT_REQUESTED"
     else:
         state = "PARTIAL_OR_UNRESOLVED"
+
+    reference_match_count = sum(
+        item.get("expected_reference_status") == "MATCH" for item in items
+    )
+    reference_mismatch_count = sum(
+        item.get("expected_reference_status") == "REF_MISMATCH" for item in items
+    )
+    reference_missing_count = sum(
+        item.get("expected_reference_status") == "EXPECTED_REFERENCE_MISSING"
+        for item in items
+    )
+    reference_invalid_count = sum(
+        item.get("expected_reference_status") == "INVALID_EXPECTED_REFERENCE"
+        for item in items
+    )
+    reference_bindings_match = (
+        expected_map_provided
+        and expected_map_valid
+        and bool(items)
+        and reference_match_count == len(items)
+        and not unused_expected_paths
+        and invalid_expected_key_count == 0
+    )
+    if not expected_map_provided:
+        reference_state = "NOT_REQUESTED"
+    elif not expected_map_valid:
+        reference_state = "INVALID_EXPECTED_REFERENCE_MAP"
+    elif not items and not expected_map:
+        reference_state = "NO_DECLARED_ARTIFACT_PAIRS"
+    elif reference_bindings_match:
+        reference_state = "ALL_DECLARED_REFS_MATCH"
+    else:
+        reference_state = "PARTIAL_OR_UNRESOLVED"
 
     return {
         "state": state,
@@ -1097,9 +1184,19 @@ def _resolve_packet_artifact_bytes(
         "matched_count": matched,
         "digest_mismatch_count": mismatched,
         "unresolved_count": unresolved,
-        "not_checked_count": 0,
+        "not_checked_count": not_checked,
         "all_declared_artifact_bytes_matched": all_matched,
+        "expected_reference_binding_state": reference_state,
+        "expected_reference_match_count": reference_match_count,
+        "expected_reference_mismatch_count": reference_mismatch_count,
+        "expected_reference_missing_count": reference_missing_count,
+        "expected_reference_invalid_count": reference_invalid_count,
+        "expected_reference_unused_count": len(unused_expected_paths)
+        + invalid_expected_key_count,
+        "expected_reference_unused_paths": unused_expected_paths,
+        "expected_reference_bindings_match": bool(reference_bindings_match),
         "expected_reference_binding_verified": False,
+        "expected_reference_map_authenticated": False,
         "source_origin_authenticated": False,
         "semantic_identity_verified": False,
         "tool_effects_verified": False,
@@ -1107,8 +1204,12 @@ def _resolve_packet_artifact_bytes(
         "items": items,
     }
 
-
-def validate_replication_packet(packet: Mapping[str, Any], *, artifact_root: str | Path | None = None) -> Dict[str, Any]:
+def validate_replication_packet(
+    packet: Mapping[str, Any],
+    *,
+    artifact_root: str | Path | None = None,
+    expected_artifact_refs: Mapping[str, str] | None = None,
+) -> Dict[str, Any]:
     """Validate packet structure without certifying scientific or real-world independence."""
 
     _require(
@@ -1488,6 +1589,7 @@ def validate_replication_packet(packet: Mapping[str, Any], *, artifact_root: str
     artifact_byte_integrity = _resolve_packet_artifact_bytes(
         packet,
         artifact_root=artifact_root,
+        expected_artifact_refs=expected_artifact_refs,
     )
 
     return {
