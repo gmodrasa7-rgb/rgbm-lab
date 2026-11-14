@@ -254,7 +254,7 @@ def _verify_signed_artifact_proof(
     proof: object,
     trusted_witness_roots: Mapping[str, TrustedWitnessRoot],
 ) -> bool:
-    if not isinstance(proof, SignedArtifactProof):
+    if type(proof) is not SignedArtifactProof:
         return False
     if (
         type(proof.content) is not bytes
@@ -266,7 +266,7 @@ def _verify_signed_artifact_proof(
         return False
 
     root = trusted_witness_roots.get(proof.signer_key_id)
-    if not isinstance(root, TrustedWitnessRoot):
+    if type(root) is not TrustedWitnessRoot:
         return False
     if (
         type(root.public_key_bytes) is not bytes
