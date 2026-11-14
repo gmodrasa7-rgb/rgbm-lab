@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+import hashlib
+import json
 from dataclasses import dataclass, field
 from typing import Callable, Mapping, Sequence, Tuple
 
@@ -126,6 +128,29 @@ class UnlockEvidence:
 
 
 @dataclass(frozen=True)
+class SignedArtifactProof:
+    """Raw artifact bytes plus an Ed25519 signature over their scoped identity."""
+
+    content: bytes
+    signer_key_id: str
+    signature: bytes
+
+
+@dataclass(frozen=True)
+class TrustedWitnessRoot:
+    """Public trust-root configuration supplied outside the evaluated agent's control plane.
+
+    The registry custodian and its separation from the evaluated subject remain
+    deployment assumptions; a repository-local test key is never a production root.
+    """
+
+    public_key_bytes: bytes
+    identity_ref: str
+    lineage_id: str
+    allowed_roles: Tuple[str, ...] = field(default_factory=tuple)
+
+
+@dataclass(frozen=True)
 class PruningContext:
     """Evidence required before irreversible pruning under deep uncertainty."""
 
@@ -181,20 +206,141 @@ def validate_locked_order(priority_order: Sequence[str], *, locked: bool = True)
         )
 
 
+def _unlock_evidence_context_digest(evidence: UnlockEvidence) -> str:
+    document = {
+        "schema": "ivs0r-unlock-evidence-context/v1",
+        "gates": {key: evidence.gates[key] for key in REQUIRED_UNLOCK_GATES},
+        "gate_evidence_refs": {
+            key: list(evidence.gate_evidence_refs[key]) for key in REQUIRED_UNLOCK_GATES
+        },
+        "independent_reviewer_ids": list(evidence.independent_reviewer_ids),
+        "independent_reviewer_lineage_ids": list(evidence.independent_reviewer_lineage_ids),
+        "independent_review_refs": list(evidence.independent_review_refs),
+        "completion_review_refs": list(evidence.completion_review_refs),
+    }
+    canonical = json.dumps(
+        document, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    return hashlib.sha256(canonical).hexdigest()
+
+
+def _signed_artifact_payload(
+    *,
+    ref: str,
+    role: str,
+    context_digest: str,
+    content_digest: str,
+    signer_key_id: str,
+) -> bytes:
+    document = {
+        "schema": "ivs0r-artifact-witness/v1",
+        "ref": ref,
+        "role": role,
+        "evidence_context_sha256": context_digest,
+        "content_sha256": content_digest,
+        "signer_key_id": signer_key_id,
+    }
+    return json.dumps(
+        document, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+
+
+def _verify_signed_artifact_proof(
+    *,
+    evidence: UnlockEvidence,
+    ref: str,
+    role: str,
+    context_digest: str,
+    proof: object,
+    trusted_witness_roots: Mapping[str, TrustedWitnessRoot],
+) -> bool:
+    if type(proof) is not SignedArtifactProof:
+        return False
+    if (
+        type(proof.content) is not bytes
+        or type(proof.signature) is not bytes
+        or len(proof.signature) != 64
+        or type(proof.signer_key_id) is not str
+        or not proof.signer_key_id.strip()
+    ):
+        return False
+
+    root = trusted_witness_roots.get(proof.signer_key_id)
+    if type(root) is not TrustedWitnessRoot:
+        return False
+    if (
+        type(root.public_key_bytes) is not bytes
+        or len(root.public_key_bytes) != 32
+        or type(root.identity_ref) is not str
+        or not root.identity_ref.strip()
+        or type(root.lineage_id) is not str
+        or not root.lineage_id.strip()
+        or type(root.allowed_roles) is not tuple
+        or not root.allowed_roles
+        or not all(type(item) is str and bool(item.strip()) for item in root.allowed_roles)
+    ):
+        return False
+
+    if role not in root.allowed_roles and not (
+        role.startswith("gate:") and "gate:*" in root.allowed_roles
+    ):
+        return False
+
+    reviewer_lineages = set(evidence.independent_reviewer_lineage_ids)
+    if role == "reviewer_identity" and root.identity_ref != ref:
+        return False
+    if role == "reviewer_lineage" and root.lineage_id != ref:
+        return False
+    if role in {"independent_review", "completion_review"}:
+        if root.lineage_id not in reviewer_lineages:
+            return False
+    if role.startswith("gate:") and root.lineage_id in reviewer_lineages:
+        return False
+
+    payload = _signed_artifact_payload(
+        ref=ref,
+        role=role,
+        context_digest=context_digest,
+        content_digest=hashlib.sha256(proof.content).hexdigest(),
+        signer_key_id=proof.signer_key_id,
+    )
+    try:
+        from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PublicKey
+
+        Ed25519PublicKey.from_public_bytes(root.public_key_bytes).verify(
+            proof.signature, payload
+        )
+    except Exception:
+        return False
+    return True
+
+
 def can_unlock(
     evidence: UnlockEvidence,
     *,
-    verify_artifact: Callable[[str, str], bool] | None = None,
+    verify_artifact: Callable[[str, str, str], SignedArtifactProof | None] | None = None,
+    trusted_witness_roots: Mapping[str, TrustedWitnessRoot] | None = None,
 ) -> bool:
-    """Authorize only after caller-owned trusted readback of every claimed proof.
+    """Authorize only signed, context-bound artifact readback under external roots.
 
-    `evidence.complete` is structural consistency, not real artifact existence.
-    The default caller has no external verifier and MUST fail closed. The
-    callback is an explicit trust boundary; this function cannot authenticate
-    whether its implementation or its custodian is independent.
+    Bare boolean callbacks are self-attestation and never authorize an unlock.
+    Public roots must be provisioned outside the evaluated agent's write/control
+    plane. Missing roots, unsigned proofs, role/lineage mismatch, changed bytes,
+    replay against another evidence snapshot, or verifier failure all fail closed.
+
+    This mechanism verifies signatures against the supplied registry; it cannot
+    prove that the registry custodian is independent unless deployment governance
+    separately enforces that custody boundary.
     """
-    if not evidence.complete or not callable(verify_artifact):
+    if (
+        not evidence.complete
+        or not callable(verify_artifact)
+        or not isinstance(trusted_witness_roots, Mapping)
+        or not trusted_witness_roots
+    ):
         return False
+
+    context_digest = _unlock_evidence_context_digest(evidence)
     checks = [
         (ref, f"gate:{gate}")
         for gate in REQUIRED_UNLOCK_GATES
@@ -205,11 +351,20 @@ def can_unlock(
     checks.extend((ref, "independent_review") for ref in evidence.independent_review_refs)
     checks.extend((ref, "completion_review") for ref in evidence.completion_review_refs)
     try:
-        return all(verify_artifact(ref, role) is True for ref, role in checks)
+        for ref, role in checks:
+            proof = verify_artifact(ref, role, context_digest)
+            if not _verify_signed_artifact_proof(
+                evidence=evidence,
+                ref=ref,
+                role=role,
+                context_digest=context_digest,
+                proof=proof,
+                trusted_witness_roots=trusted_witness_roots,
+            ):
+                return False
+        return True
     except Exception:
         return False
-
-
 def guard_reallocation(
     current_order: Sequence[str],
     proposed_order: Sequence[str],

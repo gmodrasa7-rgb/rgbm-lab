@@ -1,4 +1,5 @@
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import sys
@@ -16,6 +17,8 @@ from engine.completion_gate import (  # noqa: E402
 )
 from engine.core_priority_guard import (  # noqa: E402
     REQUIRED_UNLOCK_GATES,
+    SignedArtifactProof,
+    TrustedWitnessRoot,
     UnlockEvidence,
     can_unlock,
     NonDisposabilityContext,
@@ -45,6 +48,62 @@ def _make_complete(gate):
     gate["independent_review_refs"] = ["review://external-one"]
     gate["completion_review_refs"] = ["review://completion-with-unknowns"]
     return gate
+
+
+
+def _signed_witness_fixture(*, tamper_content=False, stale_context=False):
+    # Ephemeral test keys prove verifier mechanics only; they are not production roots.
+    from cryptography.hazmat.primitives.asymmetric.ed25519 import Ed25519PrivateKey
+    from cryptography.hazmat.primitives.serialization import Encoding, PublicFormat
+
+    source_key = Ed25519PrivateKey.generate()
+    reviewer_key = Ed25519PrivateKey.generate()
+    roots = {
+        "source-root": TrustedWitnessRoot(
+            public_key_bytes=source_key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw),
+            identity_ref="source://evidence-authority",
+            lineage_id="lineage://source-authority",
+            allowed_roles=("gate:*",),
+        ),
+        "reviewer-root": TrustedWitnessRoot(
+            public_key_bytes=reviewer_key.public_key().public_bytes(Encoding.Raw, PublicFormat.Raw),
+            identity_ref="reviewer://one",
+            lineage_id="lineage://external-one",
+            allowed_roles=(
+                "reviewer_identity", "reviewer_lineage",
+                "independent_review", "completion_review",
+            ),
+        ),
+    }
+
+    def verifier(ref, role, context_digest):
+        signer_key_id = "source-root" if role.startswith("gate:") else "reviewer-root"
+        private_key = source_key if signer_key_id == "source-root" else reviewer_key
+        signed_context = ("0" * 64) if stale_context else context_digest
+        content = f"{ref}\n{role}\n{signed_context}".encode("utf-8")
+        payload = json.dumps(
+            {
+                "schema": "ivs0r-artifact-witness/v1",
+                "ref": ref,
+                "role": role,
+                "evidence_context_sha256": signed_context,
+                "content_sha256": hashlib.sha256(content).hexdigest(),
+                "signer_key_id": signer_key_id,
+            },
+            sort_keys=True,
+            separators=(",", ":"),
+            ensure_ascii=False,
+        ).encode("utf-8")
+        signature = private_key.sign(payload)
+        if tamper_content:
+            content += b"\nTAMPERED_AFTER_SIGNING"
+        return SignedArtifactProof(
+            content=content,
+            signer_key_id=signer_key_id,
+            signature=signature,
+        )
+
+    return verifier, roots
 
 
 def test_v4_gate_uses_exact_canonical_unlock_keys():
@@ -123,29 +182,72 @@ def test_readback_failure_and_non_boolean_are_fail_closed():
     gate = _make_complete(_gate())
     gate["lock_state"] = "UNLOCK_CANDIDATE"
     for verifier in (
-        lambda ref, role: False,
-        lambda ref, role: 1,
-        lambda ref, role: (_ for _ in ()).throw(TimeoutError("unavailable")),
+        lambda ref, role, context_digest: False,
+        lambda ref, role, context_digest: 1,
+        lambda ref, role, context_digest: (_ for _ in ()).throw(TimeoutError("unavailable")),
     ):
         with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
             validate_completion_gate(gate, verify_artifact=verifier)
 
 
-def test_callback_contract_only_not_independent_attestation():
+def test_boolean_callback_cannot_unlock_even_with_trusted_roots():
     gate = _make_complete(_gate())
     gate["lock_state"] = "UNLOCK_CANDIDATE"
-    seen_roles = []
-    def simulated_verifier(ref, role):
-        seen_roles.append(role)
-        return True
-    unlock_ready, missing = validate_completion_gate(gate, verify_artifact=simulated_verifier)
-    assert unlock_ready  # Validates only the supplied callback contract, NOT proof of independence.
+    _, roots = _signed_witness_fixture()
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(
+            gate,
+            verify_artifact=lambda ref, role, context_digest: True,
+            trusted_witness_roots=roots,
+        )
+
+
+def test_signed_external_witness_roots_authorize_context_bound_readback():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    verifier, roots = _signed_witness_fixture()
+    unlock_ready, missing = validate_completion_gate(
+        gate,
+        verify_artifact=verifier,
+        trusted_witness_roots=roots,
+    )
+    assert unlock_ready
     assert missing == ()
-    assert "reviewer_identity" in seen_roles
-    assert "reviewer_lineage" in seen_roles
-    assert "independent_review" in seen_roles
-    assert "completion_review" in seen_roles
-    assert any(role.startswith("gate:") for role in seen_roles)
+
+
+@pytest.mark.parametrize("mode", ["tampered_content", "stale_context"])
+def test_signed_witness_rejects_tampering_and_cross_context_replay(mode):
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    verifier, roots = _signed_witness_fixture(
+        tamper_content=(mode == "tampered_content"),
+        stale_context=(mode == "stale_context"),
+    )
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(
+            gate,
+            verify_artifact=verifier,
+            trusted_witness_roots=roots,
+        )
+
+
+def test_signed_gate_evidence_cannot_be_signed_by_the_reviewer_lineage():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    verifier, roots = _signed_witness_fixture()
+    source = roots["source-root"]
+    roots["source-root"] = TrustedWitnessRoot(
+        public_key_bytes=source.public_key_bytes,
+        identity_ref=source.identity_ref,
+        lineage_id="lineage://external-one",
+        allowed_roles=source.allowed_roles,
+    )
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(
+            gate,
+            verify_artifact=verifier,
+            trusted_witness_roots=roots,
+        )
 
 
 def test_complete_evidence_cannot_silently_remain_locked():
@@ -174,7 +276,7 @@ def test_core_guard_requires_artifact_backed_gate_and_reviewer_lineage():
     )
     assert evidence.complete  # Structural form alone is not real-world verification.
     assert not can_unlock(evidence)
-    assert can_unlock(evidence, verify_artifact=lambda ref, role: True)  # Test double only.
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_core_unlock_direct_bypass_fails_closed():
@@ -189,9 +291,9 @@ def test_core_unlock_direct_bypass_fails_closed():
     )
     assert evidence.complete
     assert not can_unlock(evidence)
-    assert not can_unlock(evidence, verify_artifact=lambda ref, role: 1)
-    assert not can_unlock(evidence, verify_artifact=lambda ref, role: False)
-    assert can_unlock(evidence, verify_artifact=lambda ref, role: True)  # Fake verifier is not an external witness.
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role, context_digest: 1)
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role, context_digest: False)
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def _typed_evidence_fixture():
@@ -220,7 +322,7 @@ def test_direct_core_rejects_truthy_non_boolean_gate_values(invalid_truthy):
         completion_review_refs=evidence.completion_review_refs,
     )
     assert not tampered.complete
-    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_direct_core_rejects_single_string_as_evidence_sequence():
@@ -236,7 +338,7 @@ def test_direct_core_rejects_single_string_as_evidence_sequence():
         completion_review_refs=evidence.completion_review_refs,
     )
     assert not tampered.complete
-    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_direct_core_rejects_scalar_reviewer_and_review_fields():
@@ -250,7 +352,7 @@ def test_direct_core_rejects_scalar_reviewer_and_review_fields():
         completion_review_refs="xy",
     )
     assert not tampered.complete
-    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_direct_core_rejects_extra_gate_keys():
@@ -266,7 +368,7 @@ def test_direct_core_rejects_extra_gate_keys():
         completion_review_refs=evidence.completion_review_refs,
     )
     assert not tampered.complete
-    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_direct_core_rejects_generator_claims_instead_of_replayable_sequence():
@@ -282,7 +384,7 @@ def test_direct_core_rejects_generator_claims_instead_of_replayable_sequence():
         completion_review_refs=evidence.completion_review_refs,
     )
     assert not tampered.complete
-    assert not can_unlock(tampered, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(tampered, verify_artifact=lambda ref, role, context_digest: True)
 
 
 def test_existential_intervention_rejects_string_false_necessity_flags():
@@ -366,10 +468,9 @@ def test_pruning_lock_state_rejects_zero_numeric_bypass():
                               current_marginal_value=0.0, context=context, locked=0)
 
 
-@pytest.mark.xfail(strict=True, reason="No independent witness root; a caller-supplied True callback can self-certify.")
 def test_unsigned_true_callback_must_not_be_independent_unlock_authority():
     evidence = _typed_evidence_fixture()
-    assert not can_unlock(evidence, verify_artifact=lambda ref, role: True)
+    assert not can_unlock(evidence, verify_artifact=lambda ref, role, context_digest: True)
 
 
 @pytest.mark.xfail(strict=True, reason="Necessity fields and review:// strings are not signed independent evidence.")
