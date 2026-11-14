@@ -245,6 +245,26 @@ def _signed_artifact_payload(
     ).encode("utf-8")
 
 
+def _witness_roots_have_unique_public_keys(
+    trusted_witness_roots: Mapping[str, TrustedWitnessRoot],
+) -> bool:
+    """Reject key-ID aliases that let one Ed25519 key impersonate multiple lineages."""
+    seen_public_keys: set[bytes] = set()
+    try:
+        for root in trusted_witness_roots.values():
+            if type(root) is not TrustedWitnessRoot:
+                return False
+            public_key = root.public_key_bytes
+            if type(public_key) is not bytes or len(public_key) != 32:
+                return False
+            if public_key in seen_public_keys:
+                return False
+            seen_public_keys.add(public_key)
+    except Exception:
+        return False
+    return True
+
+
 def _verify_signed_artifact_proof(
     *,
     evidence: UnlockEvidence,
@@ -337,6 +357,7 @@ def can_unlock(
         or not callable(verify_artifact)
         or not isinstance(trusted_witness_roots, Mapping)
         or not trusted_witness_roots
+        or not _witness_roots_have_unique_public_keys(trusted_witness_roots)
     ):
         return False
 
