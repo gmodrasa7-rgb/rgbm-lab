@@ -357,6 +357,7 @@ def can_unlock(
         or not callable(verify_artifact)
         or not isinstance(trusted_witness_roots, Mapping)
         or not trusted_witness_roots
+        or not _witness_roots_have_unique_public_keys(trusted_witness_roots)
     ):
         return False
 
