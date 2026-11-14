@@ -190,13 +190,15 @@ def test_readback_failure_and_non_boolean_are_fail_closed():
             validate_completion_gate(gate, verify_artifact=verifier)
 
 
-def test_boolean_callback_cannot_unlock_without_signed_witness_root():
+def test_boolean_callback_cannot_unlock_even_with_trusted_roots():
     gate = _make_complete(_gate())
     gate["lock_state"] = "UNLOCK_CANDIDATE"
+    _, roots = _signed_witness_fixture()
     with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
         validate_completion_gate(
             gate,
             verify_artifact=lambda ref, role, context_digest: True,
+            trusted_witness_roots=roots,
         )
 
 
@@ -227,6 +229,27 @@ def test_signed_witness_rejects_tampering_and_cross_context_replay(mode):
             verify_artifact=verifier,
             trusted_witness_roots=roots,
         )
+
+
+def test_signed_gate_evidence_cannot_be_signed_by_the_reviewer_lineage():
+    gate = _make_complete(_gate())
+    gate["lock_state"] = "UNLOCK_CANDIDATE"
+    verifier, roots = _signed_witness_fixture()
+    source = roots["source-root"]
+    roots["source-root"] = TrustedWitnessRoot(
+        public_key_bytes=source.public_key_bytes,
+        identity_ref=source.identity_ref,
+        lineage_id="lineage://external-one",
+        allowed_roles=source.allowed_roles,
+    )
+    with pytest.raises(CompletionGateValidationError, match="trusted artifact readback"):
+        validate_completion_gate(
+            gate,
+            verify_artifact=verifier,
+            trusted_witness_roots=roots,
+        )
+
+
 def test_complete_evidence_cannot_silently_remain_locked():
     gate = _make_complete(_gate())
     with pytest.raises(CompletionGateValidationError, match="deliberate_hold_reason"):
