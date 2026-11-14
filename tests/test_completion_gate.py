@@ -515,7 +515,7 @@ def test_same_ed25519_key_cannot_claim_source_and_reviewer_lineages():
 
     def verifier(ref, role, context_digest):
         signer_key_id = "source-root" if role.startswith("gate:") else "reviewer-root"
-        content = f"{ref}\\n{role}\\n{context_digest}".encode("utf-8")
+        content = f"{ref}\n{role}\n{context_digest}".encode("utf-8")
         payload = json.dumps(
             {
                 "schema": "ivs0r-artifact-witness/v1",
