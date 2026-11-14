@@ -772,6 +772,31 @@ def test_packet_validator_checks_expected_refs_even_when_byte_resolution_is_not_
     assert summary["independence_verified"] is False
 
 
+
+def test_packet_validator_rejects_non_mapping_expected_reference_map(tmp_path):
+    packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
+
+    summary = validate_replication_packet(
+        packet,
+        artifact_root=tmp_path / "artifacts",
+        expected_artifact_refs=["not", "a", "mapping"],
+    )
+    integrity = summary["artifact_byte_integrity"]
+
+    assert integrity["expected_reference_binding_state"] == "INVALID_EXPECTED_REFERENCE_MAP"
+    assert integrity["expected_reference_match_count"] == 0
+    assert integrity["expected_reference_binding_verified"] is False
+    assert integrity["expected_reference_map_authenticated"] is False
+    assert integrity["unresolved_count"] == 3
+    assert all(
+        item["status"] == "INVALID_EXPECTED_REFERENCE_MAP"
+        for item in integrity["items"]
+    )
+    assert summary["positive_support_activated"] is False
+    assert summary["independence_verified"] is False
+
+
 def _resolve_fifo_artifact_in_child(result_queue, artifact_root):
     result_queue.put(
         resolve_local_artifact_bytes(
