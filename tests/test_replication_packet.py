@@ -752,8 +752,9 @@ def test_packet_validator_rejects_invalid_expected_reference_map_values(tmp_path
     assert summary["positive_support_activated"] is False
 
 
-def test_packet_validator_checks_expected_refs_even_when_byte_resolution_is_not_requested():
+def test_packet_validator_checks_expected_refs_even_when_byte_resolution_is_not_requested(tmp_path):
     packet = _packet()
+    _bind_local_packet_artifacts(packet, tmp_path / "artifacts")
     summary = validate_replication_packet(
         packet,
         expected_artifact_refs=_expected_packet_artifact_refs(),
