@@ -5,10 +5,14 @@ from pathlib import Path
 from typing import Any, Callable, Mapping, Tuple
 
 try:
-    from .core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
+    from .core_priority_guard import (
+        REQUIRED_UNLOCK_GATES, SignedArtifactProof, TrustedWitnessRoot, UnlockEvidence, can_unlock
+    )
     from .invariant_errors import CodedInvariantError
 except ImportError:  # pragma: no cover
-    from core_priority_guard import REQUIRED_UNLOCK_GATES, UnlockEvidence, can_unlock
+    from core_priority_guard import (
+        REQUIRED_UNLOCK_GATES, SignedArtifactProof, TrustedWitnessRoot, UnlockEvidence, can_unlock
+    )
     from invariant_errors import CodedInvariantError
 
 
@@ -85,7 +89,8 @@ def _validate_review_triplet(
 def validate_completion_gate(
     document: Mapping[str, Any],
     *,
-    verify_artifact: Callable[[str, str], bool] | None = None,
+    verify_artifact: Callable[[str, str, str], SignedArtifactProof | None] | None = None,
+    trusted_witness_roots: Mapping[str, TrustedWitnessRoot] | None = None,
 ) -> Tuple[bool, Tuple[str, ...]]:
     _require(
         document.get("schema") == EXPECTED_SCHEMA,
@@ -200,7 +205,11 @@ def validate_completion_gate(
     structural_candidate = evidence.complete
     # `evidence.complete` checks shape only; direct core can_unlock also needs
     # caller-owned trusted readback. No verifier => never unlock in offline CI.
-    unlock_ready = can_unlock(evidence, verify_artifact=verify_artifact)
+    unlock_ready = can_unlock(
+        evidence,
+        verify_artifact=verify_artifact,
+        trusted_witness_roots=trusted_witness_roots,
+    )
 
     lock_state = document.get("lock_state")
     _require(
@@ -211,7 +220,7 @@ def validate_completion_gate(
     if lock_state == "UNLOCK_CANDIDATE":
         _require(
             unlock_ready,
-            "UNLOCK_CANDIDATE requires trusted artifact readback plus canonical gates, distinct independent reviewer lineage, and completion-review refs",
+            "UNLOCK_CANDIDATE requires trusted artifact readback signed under an externally provisioned witness-root registry, plus canonical gates, distinct independent reviewer lineage, and completion-review refs",
             code="completion_gate.unlock_candidate_without_complete_evidence",
         )
     if lock_state == "LOCKED" and structural_candidate:
