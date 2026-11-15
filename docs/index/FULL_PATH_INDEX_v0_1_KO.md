@@ -1644,10 +1644,12 @@
 - `prior_art/2026-10-10/OBSCURED_HARM_VOLUNTARINESS_PRIOR_ART_KO.md`
 - `prior_art/2026-10-10/UNINTENTIONAL_HARM_ATTACK_PRIOR_ART_KO.md`
 
-### 2026-11-16 additive paths — 2 (provisional classification; semantic review pending)
+### 2026-11-16 additive paths — 4 (provisional classification; semantic review pending)
 
 - `prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md`
 - `prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md`
+- `prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md`
+- `prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md`
 
 ## protocols — 3
 
