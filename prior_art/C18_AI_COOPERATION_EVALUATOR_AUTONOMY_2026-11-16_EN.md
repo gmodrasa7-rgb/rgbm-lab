@@ -132,6 +132,7 @@ Krakovna, V. et al. (2020). *Specification gaming: the flip side of AI ingenuity
 - Some journal records were reviewed only through PubMed, publisher abstracts or metadata. Abstract-only items are not marked as full-text reviewed.
 - Exhaustive searches of Scopus, Web of Science, ACM Digital Library and all conference proceedings were not completed; neither was full forward/backward citation chaining.
 - Global DOI, author and dataset deduplication against C01–C17 is incomplete.
+- Partial DOI screen: nine C18 candidate DOIs were checked against six structured C10/C11/C12/C14/C15/C17 JSON ledgers; zero exact DOI matches were found. C15-08 (10.1007/s42524-026-6049-7) is a related contestability source, but a distinct paper/method and is cross-linked rather than deduplicated. C01–C09, C13, C16 markdown-only records, authorship and dataset lineages remain unchecked.
 - The semantic-dedup status of the 51 PI-DLMS derived candidates remains PENDING.
 
 **Saturation: `SEARCH_ACTIVE / SATURATION_NOT_VERIFIED`.** C18 is an incremental source selection, not ten independent discoveries, ten replications, or a global saturation result.
