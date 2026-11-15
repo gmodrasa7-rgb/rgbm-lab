@@ -96,6 +96,7 @@ Veluwenkamp, H. & Buijsman, S. (2025). *Design for operator contestability: cont
 
 - Contribution: a design framework using undercutting defeaters to challenge input justification and rebutting defeaters to challenge conclusions.
 - Limits: operator accountability is not the same as affected-person veto, exit, or independent recovery.
+- Prior-cycle cross-reference: PI-C15-08, *Why human–AI collaboration fails: An operational contestability framework* (DOI 10.1007/s42524-026-6049-7), is a closely related but distinct publication and framework. Do not merge it with C18-07's citizen interviews or this paper's defeater design; cross-link only.
 - PI links: I-08, I-14.
 - Design implication: map observation, challenge, correction and withdrawal rights separately for operators, users and affected parties.
 
