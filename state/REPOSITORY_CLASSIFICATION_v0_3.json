@@ -8888,6 +8888,26 @@
       "language_role": "ko"
     },
     {
+      "path": "prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "en"
+    },
+    {
+      "path": "prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "ko"
+    },
+    {
       "path": "protocols/INTERSECTION_SYMMETRIC_HARM_POWER_PROTOCOL_v0_1_KO.md",
       "sha": null,
       "size": null,
