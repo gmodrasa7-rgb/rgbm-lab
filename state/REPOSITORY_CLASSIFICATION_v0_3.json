@@ -62,7 +62,7 @@
     "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 175,
     "EVIDENCE_TESTS": 374,
-    "METHODS_SUPPORT": 126,
+    "METHODS_SUPPORT": 128,
     "PUBLIC_OUTPUT": 13,
     "STATE_REGISTRY": 75,
     "THEORY_ACTIVE": 107
@@ -15902,7 +15902,8 @@
       "registered_paths": 1567,
       "semantic_status": "UNREVIEWED",
       "evidence_status": "LITERATURE_POINTERS_ONLY",
-      "scientific_promotion": false
+      "scientific_promotion": false,
+      "note": "The historical coverage block remains unchanged; this additive count includes the two C18 and two C19 provisional METHODS_SUPPORT paths."
     }
   }
 }
