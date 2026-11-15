@@ -133,6 +133,7 @@ Krakovna, V. et al. (2020). *Specification gaming: the flip side of AI ingenuity
 - 일부 저널 자료는 PubMed·출판사 초록·메타데이터만 확인했다. 초록만 읽은 항목을 전문 검토 완료로 표시하지 않는다.
 - Scopus, Web of Science, ACM Digital Library, 모든 학회 프로시딩의 전수검색과 전체 인용망 순회는 아직 실행하지 않았다.
 - C01–C17의 모든 DOI·저자·데이터셋과 전역 중복 검사를 완료하지 않았다.
+- 부분 DOI 대조: C18 후보 9개 DOI를 C10/C11/C12/C14/C15/C17 구조화 JSON 원장 6개와 비교해 정확 일치 0건을 확인했다. C15-08(10.1007/s42524-026-6049-7)는 contestability 근접 선행연구로 확인했으나 별도 논문·방법이므로 중복이 아닌 교차참조다. C01–C09, C13, C16 markdown-only 자료와 저자·데이터셋 계보는 미검사다.
 - PI-DLMS 51개 파생 후보의 의미 중복 상태를 완료로 바꾸지 않는다.
 
 **포화 판정: `SEARCH_ACTIVE / SATURATION_NOT_VERIFIED`.**
