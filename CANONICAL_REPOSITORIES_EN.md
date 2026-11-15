@@ -32,8 +32,8 @@ Store here only:
 - OCP adoption, deployment, and anti-ladder-kicking design
 
 Current canonical pair:
-- Original 1 / Korean Primary: `OCP_v0_14_KO.md`
-- Original 2 / English Secondary: `OCP_v0_14_EN.md`
+- Original 1 / Korean Primary (historical v0.15 edition labels): `OCP_v0_15_KO.md`
+- Original 2 / English Secondary (historical v0.15 edition labels): `OCP_v0_15_EN.md`
 
 Current OCP state files:
 - `state/CLAIM_STATE.json`
@@ -84,13 +84,10 @@ One artifact has one canonical home.
 If material touches multiple domains, place the full artifact in the domain that owns its primary purpose and link to it from the others.
 
 
-## 6. Canonical language invariant
+## 6. Canonical language and version invariant
 
-For human-readable canonical research across Project Intersection / RGBM and OCP:
+For newly published human-readable Project Intersection / RGBM research, the active v0.3 policy adopted on 2026-10-13 requires **English Original 1 followed by a complete Korean Original 2**. Both editions must carry the same substantive claims, assumptions, prior-art attribution, counterexamples, results, negative findings, evidence states and version. See [English v0.3 policy](governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md) and [Korean v0.3 policy](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md).
 
-- Korean = Original 1 / Primary Canonical Original.
-- English = Original 2 / Secondary Canonical Original.
-- Both carry the same semantic version.
-- If meanings diverge, Korean governs and English is synchronized.
-- Unsuffixed older prose may remain only as a legacy/provenance pointer.
-- JSON, CSV, Python, binary outputs and raw experiment data may remain language-neutral; any human-readable interpretation promoted to canon must have a KO/EN pair.
+This rule is not retroactive. Existing OCP v0.15 documents retain their historical edition labels: Korean Original 1 and English Original 2. The OCP manifest identifies v0.15 and `OCP_v0_15_KO.md` as its canonical source file; the older v0.14 pair remains historical. The original language of an idea and the publication edition order are separate provenance fields.
+
+If editions diverge, preserve the conflicting history and HOLD promotion until the source record and independent review resolve the discrepancy; do not automatically privilege a language label. Unsuffixed older prose may remain only as a legacy/provenance pointer. JSON, CSV, Python, binary outputs and raw experiment data may remain language-neutral.

@@ -1,4 +1,4 @@
-# 정본 저장소 — 한글 원본1
+# 정본 저장소 — 한국어 안내
 
 ## 1. Project Intersection / RGBM 본연구
 
@@ -84,7 +84,7 @@ Repository: `gmodrasa7-rgb/Hyundai-`
 
 ## 6. 정본 언어·버전 규칙 (현재 라우팅)
 
-- **RGBM 본연구:** 한국어가 최신 유일 정본이다. 영어판은 기존 참고·역사본 또는 실제 외부 용도의 선택적 번역이며 모든 신규문서에 KO/EN 동시 작성을 강제하지 않는다. [현재 정본 언어 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_2_KO.md)을 따른다.
+- **RGBM 본연구:** 2026-10-13 채택된 v0.3 정책에 따라 신규 사람이 읽는 연구 정본은 `*_EN.md` Original 1 → `*_KO.md` Original 2의 완전 대응 전문으로 작성한다. 과거 문서·정책·Git 이력은 당시 유효했던 형식 그대로 보존하며 소급 변경하지 않는다. [영어 원본1 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_EN.md) · [한국어 원본2 정책](governance/CANONICAL_LANGUAGE_POLICY_v0_3_KO.md).
 - **OCP 별도 정본:** 한국어 OCP v0.15가 제1원본, 영어 OCP v0.15는 해당 저장소가 명시한 동반 정본이다. OCP 언어·버전 정책은 OCP 저장소 [정본색인](https://github.com/gmodrasa7-rgb/rgbm-lab-improvements/blob/main/CANONICAL_INDEX_KO.md) 및 `manifest.json`에 따른다.
 - 무접미사 문서는 기존 링크의 호환·provenance 포인터일 수 있다.
 - JSON/CSV/Python/실험 원자료는 언어중립이 가능하며, 주장·검증 상태는 파일별 evidence 표기를 따른다.

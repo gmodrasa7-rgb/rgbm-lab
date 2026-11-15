@@ -62,7 +62,7 @@
     "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 175,
     "EVIDENCE_TESTS": 374,
-    "METHODS_SUPPORT": 124,
+    "METHODS_SUPPORT": 128,
     "PUBLIC_OUTPUT": 13,
     "STATE_REGISTRY": 75,
     "THEORY_ACTIVE": 107
@@ -174,7 +174,9 @@
     "theory/TRANSITION_POWER_MINIMAL_KILL_TEST_v0_1_KO.md",
     "theory/WHO_IS_WE_AI_POWER_BENEFIT_ASYMMETRY_REPORT_v0_1_KO.md",
     "theory/archive/superseded/RECURSIVE_COEVOLUTION_LOOP_v0_1.md",
-    "tools/INDEX_KO.md"
+    "tools/INDEX_KO.md",
+    "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
+    "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md"
   ],
   "entries": [
     {
@@ -8888,6 +8890,26 @@
       "language_role": "ko"
     },
     {
+      "path": "prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "en"
+    },
+    {
+      "path": "prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_KO.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "ko"
+    },
+    {
       "path": "protocols/INTERSECTION_SYMMETRIC_HARM_POWER_PROTOCOL_v0_1_KO.md",
       "sha": null,
       "size": null,
@@ -15716,6 +15738,26 @@
       "secondary_role": "CODE_OR_TOOL",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "en"
+    },
+    {
+      "path": "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "ko"
     }
   ],
   "metadata_sync": {
@@ -15849,6 +15891,19 @@
       "independent_offline_restore": "NOT_TESTED",
       "chat_export_full": "NOT_RETRIEVED",
       "destination_blob_comparison": "14_OF_14_MATCHED"
+    },
+    "c19_prior_art_increment": {
+      "date": "2026-11-16",
+      "scope": "C19_SELECTED_PRIOR_ART_INCREMENT",
+      "added_paths": [
+        "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_EN.md",
+        "prior_art/C19_AGENTIC_REWARD_HACKING_NORMS_CONTESTABILITY_2026-11-16_KO.md"
+      ],
+      "registered_paths": 1567,
+      "semantic_status": "UNREVIEWED",
+      "evidence_status": "LITERATURE_POINTERS_ONLY",
+      "scientific_promotion": false,
+      "note": "The historical coverage block remains unchanged; this additive count includes the two C18 and two C19 provisional METHODS_SUPPORT paths."
     }
   }
 }
