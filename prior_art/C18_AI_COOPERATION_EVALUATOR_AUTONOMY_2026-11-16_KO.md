@@ -97,6 +97,7 @@ Veluwenkamp, H. & Buijsman, S. (2025). *Design for operator contestability: cont
 
 - 기여: 입력 자료의 근거를 흔드는 undercutting defeater와 결론을 반박하는 rebutting defeater를 통해 운영자 이의제기 통제권을 설계하는 틀.
 - 제한: 운영자 책임성 설계와 영향당사자의 실효 veto/exit는 동일 개념이 아니다.
+- 기존 회차 교차참조: PI-C15-08 *Why human–AI collaboration fails: An operational contestability framework* (DOI 10.1007/s42524-026-6049-7)는 주제가 근접하지만 별도 저자·논문·프레임워크다. C18-07의 시민 인터뷰 및 본 연구의 defeater 설계와 중복 논문으로 합치지 않고 연결만 한다.
 - PI 연결: I-08, I-14.
 - 적용: 운영자·사용자·영향당사자 각각의 관측·반박·정정·철회 권한을 별도 맵핑한다.
 
