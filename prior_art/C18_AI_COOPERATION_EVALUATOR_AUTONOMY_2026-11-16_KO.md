@@ -1,5 +1,8 @@
 # C18 — 인간-AI 협력·평가자 독립성·실효 contestability 선행연구 감사
 
+<!-- PI-LANGUAGE: ko -->
+<!-- PI-MIRROR: prior_art/C18_AI_COOPERATION_EVALUATOR_AUTONOMY_2026-11-16_EN.md -->
+
 - 날짜: 2026-11-16
 - 소유 정본: `gmodrasa7-rgb/rgbm-lab`
 - 상태: `SELECTED_PRIOR_ART / SEARCH_ACTIVE / SATURATION_NOT_VERIFIED`
