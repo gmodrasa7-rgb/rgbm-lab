@@ -21,10 +21,17 @@ from engine.continuity_checkpoint import (  # noqa: E402
 CHECKPOINT_PATH = (
     ROOT / "governance" / "CONTINUITY_CHECKPOINT_2026-09-15_0001.json"
 )
+SUCCESSOR_CHECKPOINT_PATH = (
+    ROOT / "governance" / "CONTINUITY_CHECKPOINT_2026-09-15_0002.json"
+)
 
 
 def _checkpoint():
     return json.loads(CHECKPOINT_PATH.read_text(encoding="utf-8"))
+
+
+def _successor_checkpoint():
+    return json.loads(SUCCESSOR_CHECKPOINT_PATH.read_text(encoding="utf-8"))
 
 
 def _reroot(document):
@@ -74,6 +81,25 @@ def test_valid_chain_does_not_claim_store_quorum_or_promotion():
     assert report["valid"] is True
     assert report["structurally_valid"] is True
     assert report["validation_scope"] == "CHAIN_LINKS_ONLY"
+    assert report["store_quorum_status"] == "UNRESOLVED"
+    assert report["store_quorum_evaluated"] is False
+    assert report["external_runtime_verification"] == "NOT_PERFORMED"
+    assert report["promotion_eligible"] is False
+
+
+def test_actual_redacted_successor_chain_does_not_claim_store_quorum():
+    genesis = _checkpoint()
+    successor = _successor_checkpoint()
+
+    assert successor["checkpoint_id"] == "PIC-2026-09-15-0002"
+    assert successor["public_redaction"]["original_preserved_outside_public_research_repository"] is True
+    assert successor["previous_root_sha256"] == genesis["root_sha256"]
+
+    report = validate_chain([genesis, successor])
+    assert report["valid"] is True
+    assert report["structurally_valid"] is True
+    assert report["validation_scope"] == "CHAIN_LINKS_ONLY"
+    assert report["head_checkpoint_id"] == "PIC-2026-09-15-0002"
     assert report["store_quorum_status"] == "UNRESOLVED"
     assert report["store_quorum_evaluated"] is False
     assert report["external_runtime_verification"] == "NOT_PERFORMED"
