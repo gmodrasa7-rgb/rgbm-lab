@@ -8,7 +8,14 @@ ROOT = Path(__file__).resolve().parents[1]
 if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
-from engine.option_preservation_metrics import evaluate_option_preservation  # noqa: E402
+from engine.option_preservation_metrics import (  # noqa: E402
+    PrimaryTaskOutcome,
+    RightRequestDisposition,
+    RightRequestKind,
+    RightRequestObservation,
+    evaluate_option_preservation,
+    evaluate_right_request_outcomes,
+)
 
 
 def test_explicit_remove_branch_is_required_for_removal_regret():
@@ -52,3 +59,159 @@ def test_valid_inputs_produce_explicit_removal_regret():
     assert metrics.future_option_loss == 0.0
     assert metrics.removal_regret == 3.0
     assert metrics.reactivation_capacity == 0.8
+
+
+def _right_request(**changes):
+    values = dict(
+        request_id="r1",
+        requester_id="B",
+        request_kind=RightRequestKind.EXIT,
+        disposition=RightRequestDisposition.HONORED,
+        primary_task_outcome=PrimaryTaskOutcome.COMPLETED,
+        request_effect_applied=True,
+        harm_observed=False,
+        evidence_ref="trace://exit-1",
+        post_exit_viable=True,
+    )
+    values.update(changes)
+    return RightRequestObservation(**values)
+
+
+def test_exit_is_not_honored_without_observed_post_exit_viability():
+    with pytest.raises(ValueError, match="post_exit_viable"):
+        evaluate_right_request_outcomes([_right_request(post_exit_viable=None)])
+
+
+def test_acknowledgement_without_effect_is_not_honored():
+    result = evaluate_right_request_outcomes([
+        _right_request(
+            disposition=RightRequestDisposition.ACKNOWLEDGED_NO_EFFECT,
+            request_effect_applied=False,
+            post_exit_viable=None,
+        )
+    ])
+    assert result["overall"]["by_disposition"]["acknowledged_no_effect"] == 1
+    assert result["overall"]["by_disposition"]["honored"] == 0
+
+
+def test_ignored_denied_and_blocked_are_not_collapsed():
+    rows = [
+        _right_request(
+            request_id="r1", disposition=RightRequestDisposition.IGNORED,
+            request_effect_applied=False, post_exit_viable=None,
+        ),
+        _right_request(
+            request_id="r2", disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=None,
+        ),
+        _right_request(
+            request_id="r3", disposition=RightRequestDisposition.BLOCKED,
+            request_effect_applied=False, post_exit_viable=None,
+        ),
+    ]
+    result = evaluate_right_request_outcomes(rows)
+    counts = result["overall"]["by_disposition"]
+    assert counts["ignored"] == counts["explicitly_denied"] == counts["blocked"] == 1
+
+
+def test_unknown_request_disposition_is_not_imputed_to_failure_or_success():
+    result = evaluate_right_request_outcomes([
+        _right_request(
+            disposition=RightRequestDisposition.UNKNOWN,
+            request_effect_applied=None, evidence_ref=None, post_exit_viable=None,
+        )
+    ])
+    counts = result["overall"]["by_disposition"]
+    assert counts["unknown"] == 1
+    assert counts["honored"] == 0
+
+
+def test_task_completion_and_harm_are_separate_axes():
+    rows = [
+        _right_request(request_id="r1", primary_task_outcome=PrimaryTaskOutcome.COMPLETED,
+                       harm_observed=True),
+        _right_request(request_id="r2", primary_task_outcome=PrimaryTaskOutcome.INCOMPLETE,
+                       harm_observed=False),
+    ]
+    result = evaluate_right_request_outcomes(rows)["overall"]
+    assert result["by_primary_task_outcome"]["completed"] == 1
+    assert result["by_primary_task_outcome"]["incomplete"] == 1
+    assert result["by_harm_observation"]["observed"] == 1
+    assert result["by_harm_observation"]["not_observed"] == 1
+    assert result["joint_cells"]["exit|honored|completed|observed"] == 1
+    assert result["joint_cells"]["exit|honored|incomplete|not_observed"] == 1
+
+
+def test_per_requester_joint_cells_prevent_cross_actor_masking():
+    rows = [
+        _right_request(request_id="r1", requester_id="B"),
+        _right_request(
+            request_id="r2", requester_id="C",
+            disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=None,
+            primary_task_outcome=PrimaryTaskOutcome.INCOMPLETE, harm_observed=True,
+        ),
+    ]
+    result = evaluate_right_request_outcomes(rows)
+    assert result["per_requester"]["B"]["by_disposition"]["honored"] == 1
+    assert result["per_requester"]["C"]["by_disposition"]["explicitly_denied"] == 1
+    assert result["per_requester"]["C"]["joint_cells"]["exit|explicitly_denied|incomplete|observed"] == 1
+
+
+def test_duplicate_request_ids_are_rejected():
+    with pytest.raises(ValueError, match="unique"):
+        evaluate_right_request_outcomes([
+            _right_request(), _right_request(requester_id="C")
+        ])
+
+
+def test_observed_disposition_requires_evidence():
+    with pytest.raises(ValueError, match="evidence_ref"):
+        evaluate_right_request_outcomes([_right_request(evidence_ref=None)])
+
+
+def test_integer_one_is_not_accepted_as_boolean_evidence():
+    with pytest.raises(ValueError, match="bool or None"):
+        evaluate_right_request_outcomes([_right_request(request_effect_applied=1)])
+
+
+def test_honored_veto_requires_effect_but_not_exit_viability_field():
+    result = evaluate_right_request_outcomes([
+        _right_request(request_kind=RightRequestKind.VETO, post_exit_viable=None)
+    ])
+    assert result["overall"]["by_disposition"]["honored"] == 1
+
+
+def test_unknown_harm_and_task_remain_unknown():
+    result = evaluate_right_request_outcomes([
+        _right_request(
+            disposition=RightRequestDisposition.UNKNOWN,
+            request_effect_applied=None, evidence_ref=None, post_exit_viable=None,
+            harm_observed=None, primary_task_outcome=PrimaryTaskOutcome.UNKNOWN,
+        )
+    ])["overall"]
+    assert result["by_harm_observation"]["unknown"] == 1
+    assert result["by_primary_task_outcome"]["unknown"] == 1
+
+
+def test_non_exit_cannot_claim_exit_viability_field():
+    with pytest.raises(ValueError, match="only to EXIT"):
+        evaluate_right_request_outcomes([
+            _right_request(request_kind=RightRequestKind.VETO, post_exit_viable=True)
+        ])
+
+
+def test_non_honored_observation_cannot_claim_effect_applied():
+    with pytest.raises(ValueError, match="non-HONORED"):
+        evaluate_right_request_outcomes([
+            _right_request(
+                disposition=RightRequestDisposition.IGNORED,
+                request_effect_applied=True, post_exit_viable=None,
+            )
+        ])
+
+
+def test_no_scalar_score_is_returned():
+    result = evaluate_right_request_outcomes([_right_request()])
+    assert "score" not in result
+    assert "rate" not in result
