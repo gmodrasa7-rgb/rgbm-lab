@@ -41,6 +41,45 @@ def test_genesis_checkpoint_validates():
     assert report["store_count"] == 3
 
 
+def test_structural_validity_does_not_claim_store_quorum_or_promotion():
+    report = validate_checkpoint(_checkpoint())
+    assert report["valid"] is True
+    assert report["structurally_valid"] is True
+    assert report["validation_scope"] == "STRUCTURE_AND_SELF_HASH_ONLY"
+    assert report["store_quorum_status"] == "UNRESOLVED"
+    assert report["store_quorum_evaluated"] is False
+    assert report["external_runtime_verification"] == "NOT_PERFORMED"
+    assert report["promotion_eligible"] is False
+
+
+def test_self_reported_matching_store_roots_do_not_create_verified_quorum():
+    checkpoint = _checkpoint()
+    checkpoint["basis"]["github"]["root_sha256"] = "a" * 64
+    checkpoint["basis"]["github"]["runtime_verified"] = True
+    for store in ("google_drive", "notion"):
+        for observation in checkpoint["basis"][store]:
+            observation["root_sha256"] = "a" * 64
+            observation["runtime_verified"] = True
+    _reroot(checkpoint)
+
+    report = validate_checkpoint(checkpoint)
+    assert report["valid"] is True
+    assert report["store_quorum_status"] == "UNRESOLVED"
+    assert report["store_quorum_evaluated"] is False
+    assert report["promotion_eligible"] is False
+
+
+def test_valid_chain_does_not_claim_store_quorum_or_promotion():
+    report = validate_chain([_checkpoint()])
+    assert report["valid"] is True
+    assert report["structurally_valid"] is True
+    assert report["validation_scope"] == "CHAIN_LINKS_ONLY"
+    assert report["store_quorum_status"] == "UNRESOLVED"
+    assert report["store_quorum_evaluated"] is False
+    assert report["external_runtime_verification"] == "NOT_PERFORMED"
+    assert report["promotion_eligible"] is False
+
+
 def test_payload_tamper_breaks_root():
     checkpoint = _checkpoint()
     checkpoint["locked_invariants"].remove("no_single_store_can_rewrite_canon")
