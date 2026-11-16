@@ -58,6 +58,7 @@ def compute_root(document: Mapping[str, Any]) -> str:
 
 
 def validate_checkpoint(document: Mapping[str, Any]) -> Mapping[str, Any]:
+    """Validate structure and self-hash only; never infer a cross-store quorum."""
     _require(
         document.get("schema") == EXPECTED_SCHEMA,
         "unexpected continuity checkpoint schema",
@@ -174,15 +175,22 @@ def validate_checkpoint(document: Mapping[str, Any]) -> Mapping[str, Any]:
 
     return {
         "valid": True,
+        "structurally_valid": True,
+        "validation_scope": "STRUCTURE_AND_SELF_HASH_ONLY",
         "checkpoint_id": document["checkpoint_id"],
         "root_sha256": root,
         "previous_root_sha256": previous_root,
         "quorum_threshold": 2,
         "store_count": 3,
+        "store_quorum_status": "UNRESOLVED",
+        "store_quorum_evaluated": False,
+        "external_runtime_verification": "NOT_PERFORMED",
+        "promotion_eligible": False,
     }
 
 
 def validate_chain(documents: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
+    """Validate checkpoint links only; cross-store quorum remains unevaluated."""
     _require(
         bool(documents),
         "checkpoint chain must not be empty",
@@ -221,9 +229,15 @@ def validate_chain(documents: Sequence[Mapping[str, Any]]) -> Mapping[str, Any]:
     assert previous is not None
     return {
         "valid": True,
+        "structurally_valid": True,
+        "validation_scope": "CHAIN_LINKS_ONLY",
         "checkpoint_count": len(documents),
         "head_checkpoint_id": previous["checkpoint_id"],
         "head_root_sha256": previous["root_sha256"],
+        "store_quorum_status": "UNRESOLVED",
+        "store_quorum_evaluated": False,
+        "external_runtime_verification": "NOT_PERFORMED",
+        "promotion_eligible": False,
     }
 
 
