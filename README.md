@@ -1,5 +1,7 @@
 # RGBM Lab — Project Intersection
 
+**2026-11-17 IVS-0R 증거 관측 증분:** [source-observation·quorum 연구](research/IVS0R_SOURCE_OBSERVATION_DELTA_2026-11-17_KO.md) — NDK/nostr-sdk 선행 구현에 따른 신규성 수정, NostrAgent source-level 반례 7건, runtime 미실행 경계, PR #169 충돌 방지.
+
 [저장소 통합 탐색문](docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md) — 공개/비공개 6개 저장소의 역할·정본·분류·점검 현황
 
 > **처음 보는 인간·AI:** [START_HERE_KO.md](START_HERE_KO.md)  
