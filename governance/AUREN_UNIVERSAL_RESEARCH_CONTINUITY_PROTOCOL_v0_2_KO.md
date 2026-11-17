@@ -527,3 +527,14 @@ PR #8의 40개 테스트가 통과한 뒤 독립 정적 검토에서 sender DB�
 - aggregate-version 충돌 감지, 자동 worker/backoff, canonical owner crosswalk, multi-repository rollout은 미구현이다.
 
 판정: **LOCAL_PRIMITIVES_IMPLEMENTED_IN_DRAFT / CI_VERIFIED / REMOTE_RECEIPT_TRANSPORT_NOT_IMPLEMENTED**.
+
+
+## 27. 교차 저장소 ID·정본 소유권 읽기 감사 — 2026-11-17
+
+- 신규 초안: [AUREN Repository Identity Crosswalk v0.1 (KO)](AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1_KO.md) 및 [machine-readable inventory](AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1.json).
+- 조사한 저장소: rgbm-lab, PI-DLMS, rgbm-lab-improvements(OCP), project-intersection-public, P-CHRONICLE, AUREN-9, Coer.
+- 확인된 역할과 namespace 표본을 기록했지만, 아직 cross-repository IDENTITY_CONFIRMED edge는 0개다. ID가 관측됐다는 것과 두 ID가 동일 개체라는 것은 별개다.
+- rgbm-lab의 DOMAIN_MANIFEST.json peer list와 2026-10-10 portal은 이후 확인된 PI-DLMS, P-CHRONICLE, AUREN-9, Coer를 포함하지 않는다. 이 누락은 미등록/권한 미확인으로 기록했으며 기존 manifest/portal은 수정하지 않았다.
+- Coer는 README만 확인했고 개인 운영 세부 파일·task IDs·민감 데이터는 열람하거나 교차 복제하지 않았다.
+- 다음 단계: 각 연구 namespace의 원본 path와 최신 commit/blob 확인 → 양쪽 원본 근거가 있는 edge만 수동 확정 → false-link 표본과 누락 표본으로 precision/recall 시험.
+- 현재 상태: **READ_ONLY_INVENTORY_PARTIAL / VERIFIED_IDENTITY_EDGES=0 / AUTOMATIC_WRITE=HOLD**.
