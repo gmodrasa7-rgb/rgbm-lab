@@ -56,6 +56,133 @@ def _valid_review(artifact: str, sha: str):
     }
 
 
+
+def _write_rrg_oracle_fixture(root: Path):
+    """Build a frozen-shape positive control with one current theory review."""
+    kernel_target = root / "governance" / KERNEL_PATH.name
+    kernel_target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(KERNEL_PATH, kernel_target)
+
+    challenge_source = (
+        ROOT / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
+    )
+    challenge_target = (
+        root / "experiments" / "035_reasoning_regression_gate" / "challenge_cases.json"
+    )
+    challenge_target.parent.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(challenge_source, challenge_target)
+
+    baseline = {
+        "policy": {
+            "theory_directory": "theory",
+            "all_new_theory_requires_current_review": True,
+            "changed_guarded_artifact_requires_current_review": True,
+            "review_directory": "governance/rrg_reviews",
+        },
+        "guarded_blobs": {},
+    }
+    baseline_target = root / "governance" / BASELINE_PATH.name
+    baseline_target.write_text(
+        json.dumps(baseline, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+
+    theory_target = root / "theory" / "ORACLE_FIXTURE.md"
+    theory_target.parent.mkdir(parents=True, exist_ok=True)
+    theory_target.write_text(
+        "# Frozen RRG oracle fixture\\n\\nNot a research claim.\\n",
+        encoding="utf-8",
+    )
+
+    review_dir = root / "governance" / "rrg_reviews"
+    review_dir.mkdir(parents=True, exist_ok=True)
+    review_target = review_dir / "oracle_fixture.json"
+    review_target.write_text(
+        json.dumps(
+            _valid_review(
+                "theory/ORACLE_FIXTURE.md",
+                git_blob_sha(theory_target),
+            ),
+            indent=2,
+            sort_keys=True,
+        )
+        + "\\n",
+        encoding="utf-8",
+    )
+    return {
+        "challenge": challenge_target,
+        "review": review_target,
+        "theory": theory_target,
+    }
+
+
+def _rrg_fixture_snapshot(root: Path):
+    return {
+        str(path.relative_to(root)): path.read_bytes()
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    }
+
+
+def test_repository_validator_known_answers_are_read_only_repeatable_and_order_independent(
+    tmp_path,
+):
+    # Prior-art-inspired adaptation of Chen (2026), arXiv:2610.16067:
+    # this static repository validator is not a mutable benchmark reward oracle.
+    # The scoped checks are read-only/idempotent/error-path invariants plus
+    # positive and negative known-answer controls, not a replication of that study.
+    root = tmp_path / "rrg-oracle"
+    files = _write_rrg_oracle_fixture(root)
+    original = _rrg_fixture_snapshot(root)
+
+    expected = validate_repository(root)
+    assert expected["status"] == "PASS"
+    assert expected["artifacts_requiring_current_review"] == [
+        "theory/ORACLE_FIXTURE.md"
+    ]
+    assert expected["review_records"] == 1
+    assert validate_repository(root) == expected
+    assert _rrg_fixture_snapshot(root) == original
+
+    # Negative control 1: a stale artifact digest must not satisfy the current review.
+    review_bytes = files["review"].read_bytes()
+    review = json.loads(review_bytes)
+    review["artifact_git_blob_sha"] = "0" * 40
+    files["review"].write_text(
+        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+    failed_snapshot = _rrg_fixture_snapshot(root)
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="current promotable RRG review required",
+    ):
+        validate_repository(root)
+    assert _rrg_fixture_snapshot(root) == failed_snapshot
+
+    # Negative control 2: an unknown challenge alias must not be accepted.
+    files["review"].write_bytes(review_bytes)
+    challenge_bytes = files["challenge"].read_bytes()
+    challenge = json.loads(challenge_bytes)
+    challenge["cases"][0]["expected_invariants"] = ["UNKNOWN_ORACLE_LABEL"]
+    files["challenge"].write_text(
+        json.dumps(challenge, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+    failed_snapshot = _rrg_fixture_snapshot(root)
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="unknown invariant labels",
+    ):
+        validate_repository(root)
+    assert _rrg_fixture_snapshot(root) == failed_snapshot
+
+    # A failed call must not poison a later valid call or alter its verdict.
+    files["challenge"].write_bytes(challenge_bytes)
+    assert validate_repository(root) == expected
+    assert _rrg_fixture_snapshot(root) == original
+
+
 def test_repository_rrg_currently_passes():
     report = validate_repository(ROOT)
     assert report["status"] == "PASS"
