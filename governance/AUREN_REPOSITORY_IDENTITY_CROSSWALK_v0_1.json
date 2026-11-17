@@ -145,5 +145,117 @@
     "verified_cross_repository_identity_edges": 0,
     "automatic_writes_allowed": false,
     "personal_context_content_transferred": false
-  }
+  },
+  "readback_snapshots": [
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "path": "README.md",
+      "blob_sha": "c246b7da6c1824be7393f5ba0bc615358586f884",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "path": "DOMAIN_MANIFEST.json",
+      "blob_sha": "c61763d23219fbf0240253a5918f40bda98752c8",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "path": "docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md",
+      "blob_sha": "74766d53a3618dc55c414b433f605daa0b6aa02b",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/PI-DLMS",
+      "path": "README.md",
+      "blob_sha": "daeb3817d87938e8211897d469c9bb4245bf0d2d",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/PI-DLMS",
+      "path": "registry/research_consolidation_2026-10-29.v1.0.0.json",
+      "blob_sha": "745d2faba63c60d162a190d568822bf6076ecf8b",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "path": "README.md",
+      "blob_sha": "4d8e6ea696e2c992f499f8dc81b98ea83743873e",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "path": "CANONICAL_INDEX_KO.md",
+      "blob_sha": "59ff7cfc2ed46ffe152b594f1c677912677d1106",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "path": "state/CLAIM_STATE.json",
+      "blob_sha": "91a5a77dd092ec721880cf4cbb72a50b33329713",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/project-intersection-public",
+      "path": "README.md",
+      "blob_sha": "1b17caefeffad5457e3779e7ebebc193e4841157",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/project-intersection-public",
+      "path": "research/PUBLIC_EVIDENCE_INDEX_EN.md",
+      "blob_sha": "bb8f749523c5ce3d5d41c0cbc75afa5c7e0fadac",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/P-CHRONICLE",
+      "path": "README.md",
+      "blob_sha": "835868b44198a194fcba6847d0a41b77049cc2a5",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/P-CHRONICLE",
+      "path": "MIGRATION_MANIFEST_v0_2_2.json",
+      "blob_sha": "e87141fb41ad8729fe7d05e59f6fcf9403f238d6",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/P-CHRONICLE",
+      "path": "docs/recovery/chronicle/EVENTS_v0_2_1.json",
+      "blob_sha": "7fc472880571c1ee74a93b2e8dc97a2021eb9415",
+      "ref": "main",
+      "visibility": "private"
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "path": "README.md",
+      "blob_sha": "003f6ced77f086c658cfe7af6849091913634b82",
+      "ref": "main"
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "path": "tools/auren_sync.py",
+      "blob_sha": "319e6e2569384b33f1e4b492b570d3696664aace",
+      "ref": "validation/outbox-v10-ack-receipt-audit-20261117"
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "path": "database/schema.sql",
+      "blob_sha": "cb1dc84754fc71843270609ed82f674d362149b2",
+      "ref": "validation/outbox-v10-ack-receipt-audit-20261117"
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "path": "tests/test_auren_sync.py",
+      "blob_sha": "9b1832bd4edddfaae2cad5fcca356e1fb339b8c0",
+      "ref": "validation/outbox-v10-ack-receipt-audit-20261117"
+    },
+    {
+      "repo": "gmodrasa7-rgb/Coer",
+      "path": "README.md",
+      "blob_sha": "c0eb348958e4e6d94fb8633340b0812b269d188f",
+      "ref": "main",
+      "content_scope": "README_ONLY"
+    }
+  ]
 }
