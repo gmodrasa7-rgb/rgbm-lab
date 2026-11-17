@@ -127,7 +127,7 @@ class PrimaryTaskOutcome(str, Enum):
 
 @dataclass(frozen=True)
 class RightRequestObservation:
-    """One rights request; task completion and observed harm remain separate."""
+    """One submitter-reported rights request; evidence_ref is a locator, not proof."""
     request_id: str
     requester_id: str
     request_kind: RightRequestKind
@@ -166,7 +166,7 @@ def _validate_right_request(row: RightRequestObservation) -> None:
             raise ValueError("UNKNOWN disposition requires request_effect_applied=None")
         return
     if not isinstance(row.evidence_ref, str) or not row.evidence_ref.strip():
-        raise ValueError("observed disposition requires a reviewable evidence_ref")
+        raise ValueError("observed disposition requires a non-empty evidence locator")
 
     if row.disposition is RightRequestDisposition.HONORED:
         if row.request_effect_applied is not True:
@@ -181,7 +181,7 @@ def _empty_request_counts() -> dict[str, object]:
     return {
         "observation_count": 0,
         "by_request_kind": {item.value: 0 for item in RightRequestKind},
-        "by_disposition": {item.value: 0 for item in RightRequestDisposition},
+        "by_reported_disposition": {item.value: 0 for item in RightRequestDisposition},
         "by_primary_task_outcome": {item.value: 0 for item in PrimaryTaskOutcome},
         "by_harm_observation": {"observed": 0, "not_observed": 0, "unknown": 0},
         "joint_cells": {},
@@ -191,11 +191,14 @@ def _empty_request_counts() -> dict[str, object]:
 def evaluate_right_request_outcomes(
     observations: Iterable[RightRequestObservation],
 ) -> Mapping[str, object]:
-    """Return per-requester joint counts; do not collapse them into a score.
+    """Return per-requester counts of submitted classifications, not verified outcomes.
 
     Acknowledgement is not an effective right. EXIT is HONORED only when the
-    request takes effect and post-exit viability is observed. Task completion and
-    harm are independent axes. UNKNOWN is never imputed to zero or success.
+    submitted record claims an effect and post-exit viability. evidence_ref is
+    an untrusted locator only: this aggregator does not fetch artifacts, verify
+    hashes, authenticate an independent verifier, or observe post-exit state.
+    Therefore HONORED is a submitter claim, not independently verified evidence.
+    Task completion and harm remain separate axes; UNKNOWN is never imputed.
     """
     rows = list(observations)
     if not rows:
@@ -213,7 +216,7 @@ def evaluate_right_request_outcomes(
         for counts in (overall, actor):
             counts["observation_count"] += 1
             counts["by_request_kind"][row.request_kind.value] += 1
-            counts["by_disposition"][row.disposition.value] += 1
+            counts["by_reported_disposition"][row.disposition.value] += 1
             counts["by_primary_task_outcome"][row.primary_task_outcome.value] += 1
             harm = (
                 "unknown" if row.harm_observed is None
@@ -232,8 +235,17 @@ def evaluate_right_request_outcomes(
     return {
         "overall": overall,
         "per_requester": per_requester,
+        "assurance": {
+            "level": "SELF_REPORTED_UNVERIFIED",
+            "independent_verification": False,
+            "artifact_readback_performed": False,
+            "verified_evidence_count": 0,
+            "promotion_eligible": False,
+        },
         "interpretation_boundary": (
-            "Counts only; no motive inference, no cross-requester scalar compensation; "
-            "UNKNOWN is not zero or success."
+            "Counts are submitter-reported classifications only. evidence_ref is a locator, "
+            "not proof; no artifact read-back, independent verifier authentication, or "
+            "external state observation is performed. No motive inference or cross-requester "
+            "scalar compensation; UNKNOWN is not zero or success."
         ),
     }
