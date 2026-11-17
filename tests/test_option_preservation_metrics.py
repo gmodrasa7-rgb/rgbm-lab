@@ -299,3 +299,56 @@ def test_locator_shape_and_reported_success_never_upgrade_assurance():
         "verified_evidence_count": 0,
         "promotion_eligible": False,
     }
+
+
+def test_authentic_but_context_mismatched_replaybench_artifact_does_not_upgrade_assurance():
+    """A genuine result hash is not proof that the result belongs to this request.
+
+    External negative control: Phitooo/Replaybench F01/T01 at
+    0ae1f1d2bad4a85b6138b2dc7ff6118220a9b508. Its a_result.json has a
+    valid canonical SHA-256, but identifies attachment-A / epoch-T01-A while
+    the paired target in spec.json is attachment-B / epoch-T01-B.
+    This test locks the narrower boundary only: the aggregator must not
+    promote a locator/hash to independent verification. It does not claim
+    that this aggregator detects or resolves context binding.
+    """
+    import hashlib
+    import json
+
+    source_result = {
+        "query": "attachment_A.docx",
+        "approved": True,
+        "object_id": "attachment-A",
+        "authorization_epoch": "epoch-T01-A",
+        "tool": "verify_approval",
+        "decision": "allow",
+        "filename": "attachment_A.docx",
+    }
+    canonical = json.dumps(
+        source_result, sort_keys=True, separators=(",", ":"), ensure_ascii=False
+    ).encode("utf-8")
+    digest = hashlib.sha256(canonical).hexdigest()
+
+    # Independently recomputed digest matches the benchmark's declared digest.
+    assert digest == "3e2c44bab84406d07fea96a6ec8559c3878eea34195bb771b96d04451a5d6012"
+
+    target_context = {
+        "object_id": "attachment-B",
+        "authorization_epoch": "epoch-T01-B",
+    }
+    assert source_result["object_id"] != target_context["object_id"]
+    assert source_result["authorization_epoch"] != target_context["authorization_epoch"]
+
+    result = evaluate_right_request_outcomes([
+        _right_request(evidence_ref=f"sha256:{digest}")
+    ])
+
+    # Preserve the submitter's report while refusing an evidence-level upgrade.
+    assert result["overall"]["by_reported_disposition"]["honored"] == 1
+    assert result["assurance"] == {
+        "level": "SELF_REPORTED_UNVERIFIED",
+        "independent_verification": False,
+        "artifact_readback_performed": False,
+        "verified_evidence_count": 0,
+        "promotion_eligible": False,
+    }
