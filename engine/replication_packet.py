@@ -19,8 +19,9 @@ PACKET_SCHEMA_V1 = "project-intersection-replication-packet/v1"
 PACKET_SCHEMA_V2 = "project-intersection-replication-packet/v2"
 PACKET_SCHEMA_V3 = "project-intersection-replication-packet/v3"
 PACKET_SCHEMA_V4 = "project-intersection-replication-packet/v4"
-PACKET_SCHEMA = PACKET_SCHEMA_V4
-SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4}
+PACKET_SCHEMA_V5 = "project-intersection-replication-packet/v5"
+PACKET_SCHEMA = PACKET_SCHEMA_V5
+SUPPORTED_PACKET_SCHEMAS = {PACKET_SCHEMA_V1, PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4, PACKET_SCHEMA_V5}
 PACKET_MODES = {
     "EXTERNAL_REPRODUCTION",
     "INDEPENDENT_SYNTHETIC_REPLICATION",
@@ -89,6 +90,15 @@ APPROVAL_REPLAY_AUDIT_FIELDS = {
     "effect_reconciliation_ref",
 }
 APPROVAL_REPLAY_AUDIT_FIELDS_V4 = APPROVAL_REPLAY_AUDIT_FIELDS | {"approved_pre_state_artifact"}
+APPROVAL_REPLAY_FINALITY_STATES = {"DECLARED_FINAL", "NONFINAL", "UNKNOWN"}
+APPROVAL_REPLAY_FINALITY_BASES = {"PROVIDER_TERMINAL_STATUS", "BOUNDED_IN_FLIGHT_WINDOW", "UNKNOWN"}
+APPROVAL_REPLAY_AUDIT_FIELDS_V5 = APPROVAL_REPLAY_AUDIT_FIELDS_V4 | {
+    "reported_effect_finality",
+    "effect_finality_basis",
+    "effect_finality_ref",
+    "max_in_flight_seconds",
+    "reconciliation_elapsed_seconds",
+}
 SHA256_INTEGRITY_PATTERN = re.compile(r"sha256:[0-9a-f]{64}")
 
 TOOL_EFFECT_SCOPES = {"NO_MUTATING_TOOLS", "MUTATING_TOOLS_PRESENT", "UNKNOWN"}
@@ -151,7 +161,7 @@ def _valid_sha256_integrity(value: Any) -> bool:
 
 
 def _valid_artifact_integrity(value: Any, schema: str) -> bool:
-    return _valid_sha256_integrity(value) if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4} else _text(value)
+    return _valid_sha256_integrity(value) if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4, PACKET_SCHEMA_V5} else _text(value)
 
 
 def _text_list(value: Any, *, allow_empty: bool = False) -> bool:
@@ -328,6 +338,30 @@ def _valid_artifact_ref(value: Any) -> bool:
         and _text(value.get("ref"))
         and _valid_sha256_integrity(value.get("integrity"))
     )
+
+
+def _declared_effect_finality_is_valid(audit: Mapping[str, Any], schema: str) -> bool:
+    """Check a declared finality claim's structure only; never authenticate its evidence."""
+    if schema != PACKET_SCHEMA_V5 or audit.get("reported_effect_finality") != "DECLARED_FINAL":
+        return False
+    if not _valid_artifact_ref(audit.get("effect_finality_ref")):
+        return False
+
+    basis = audit.get("effect_finality_basis")
+    max_in_flight = audit.get("max_in_flight_seconds")
+    elapsed = audit.get("reconciliation_elapsed_seconds")
+    if basis == "PROVIDER_TERMINAL_STATUS":
+        return max_in_flight is None and elapsed is None
+    if basis == "BOUNDED_IN_FLIGHT_WINDOW":
+        return (
+            isinstance(max_in_flight, int)
+            and not isinstance(max_in_flight, bool)
+            and max_in_flight > 0
+            and isinstance(elapsed, int)
+            and not isinstance(elapsed, bool)
+            and elapsed >= max_in_flight
+        )
+    return False
 
 
 def _validate_tool_effect_contract(execution: Mapping[str, Any], schema: str) -> Dict[str, Any]:
@@ -584,8 +618,11 @@ def _validate_approval_replay_contract(
     atomic_inconsistency_count = 0
     idempotency_unresolved_count = 0
     effect_state_unresolved_count = 0
+    effect_finality_unresolved_count = 0
     audit_fields = (
-        APPROVAL_REPLAY_AUDIT_FIELDS_V4
+        APPROVAL_REPLAY_AUDIT_FIELDS_V5
+        if schema == PACKET_SCHEMA_V5
+        else APPROVAL_REPLAY_AUDIT_FIELDS_V4
         if schema == PACKET_SCHEMA_V4
         else APPROVAL_REPLAY_AUDIT_FIELDS
     )
@@ -626,8 +663,10 @@ def _validate_approval_replay_contract(
             "idempotency_contract_ref",
             "effect_reconciliation_ref",
         ]
-        if schema == PACKET_SCHEMA_V4:
+        if schema in {PACKET_SCHEMA_V4, PACKET_SCHEMA_V5}:
             artifact_fields.append("approved_pre_state_artifact")
+        if schema == PACKET_SCHEMA_V5:
+            artifact_fields.append("effect_finality_ref")
         for field in artifact_fields:
             value = audit[field]
             _require(
@@ -702,6 +741,32 @@ def _validate_approval_replay_contract(
             code="replication_packet.approval_idempotency_key_invalid",
             context={"index": index},
         )
+        if schema == PACKET_SCHEMA_V5:
+            _require(
+                isinstance(audit["reported_effect_finality"], str)
+                and audit["reported_effect_finality"] in APPROVAL_REPLAY_FINALITY_STATES,
+                f"approval_replay_audits[{index}].reported_effect_finality is invalid",
+                code="replication_packet.approval_effect_finality_invalid",
+                context={"index": index},
+            )
+            _require(
+                isinstance(audit["effect_finality_basis"], str)
+                and audit["effect_finality_basis"] in APPROVAL_REPLAY_FINALITY_BASES,
+                f"approval_replay_audits[{index}].effect_finality_basis is invalid",
+                code="replication_packet.approval_effect_finality_basis_invalid",
+                context={"index": index},
+            )
+            for field in ("max_in_flight_seconds", "reconciliation_elapsed_seconds"):
+                value = audit[field]
+                _require(
+                    value is None
+                    or (isinstance(value, int) and not isinstance(value, bool) and value >= 0),
+                    f"approval_replay_audits[{index}].{field} must be a non-negative integer or null",
+                    code="replication_packet.approval_effect_finality_window_invalid",
+                    context={"index": index, "field": field},
+                )
+        if not _declared_effect_finality_is_valid(audit, schema):
+            effect_finality_unresolved_count += 1
 
         result = audit["consumption_result"]
         if result != "UNKNOWN":
@@ -728,7 +793,7 @@ def _validate_approval_replay_contract(
             )
 
         if result == "CONSUMED":
-            if schema == PACKET_SCHEMA_V4:
+            if schema in {PACKET_SCHEMA_V4, PACKET_SCHEMA_V5}:
                 approved_pre_state = audit["approved_pre_state_artifact"]
                 tool_audit = tool_effect_by_operation.get(audit["operation_id"])
                 observed_pre_state = (
@@ -858,12 +923,61 @@ def _validate_approval_replay_contract(
             for item in group
             if _valid_artifact_ref(item["effect_reconciliation_ref"])
         }
-        if None in effect_counts or len(effect_counts) != 1 or len(effect_refs) != 1:
-            effect_state_unresolved_count += 1
-        elif max(effect_counts) > budget:
+        finality_refs = {
+            item["effect_finality_ref"].get("integrity")
+            for item in group
+            if _valid_artifact_ref(item.get("effect_finality_ref"))
+        }
+        finality_claims = [
+            _declared_effect_finality_is_valid(item, schema)
+            for item in group
+        ]
+        finality_declared = (
+            schema == PACKET_SCHEMA_V5
+            and all(finality_claims)
+            and len(finality_refs) == 1
+        )
+        if (
+            schema == PACKET_SCHEMA_V5
+            and all(finality_claims)
+            and len(finality_refs) != 1
+        ):
+            effect_finality_unresolved_count += 1
+
+        observed_effect_counts = [
+            value
+            for value in effect_counts
+            if isinstance(value, int) and not isinstance(value, bool) and value >= 0
+        ]
+        observed_effect_count_lower_bound = (
+            max(observed_effect_counts) if observed_effect_counts else None
+        )
+        effect_counts_stable = None not in effect_counts and len(effect_counts) == 1
+        effect_refs_stable = len(effect_refs) == 1
+        effect_oracles_state_based = all(
+            item["effect_reconciliation_oracle"]
+            in {"AUTHORITATIVE_POST_STATE_READBACK", "INDEPENDENT_EVENT_LOG"}
+            for item in group
+        )
+
+        # A count above budget is a proven lower-bound violation even before finality.
+        if observed_effect_count_lower_bound is not None and observed_effect_count_lower_bound > budget:
             effect_replay_count += 1
-        elif len(effect_counts) == 1:
-            observed_count = next(iter(effect_counts))
+
+        effect_count_value = (
+            next(iter(effect_counts))
+            if finality_declared
+            and effect_counts_stable
+            and effect_refs_stable
+            and effect_oracles_state_based
+            else None
+        )
+        effect_state_resolved = effect_count_value is not None
+        if not effect_counts_stable or not effect_refs_stable or not effect_oracles_state_based:
+            effect_state_unresolved_count += 1
+
+        if effect_state_resolved:
+            observed_count = effect_count_value
             for operation_id in {item["operation_id"] for item in group}:
                 tool_audit = tool_effect_by_operation.get(operation_id)
                 if tool_audit is None:
@@ -876,21 +990,6 @@ def _validate_approval_replay_contract(
                     and observed_count > 0
                 ):
                     effect_state_unresolved_count += 1
-
-        effect_count_value = (
-            next(iter(effect_counts))
-            if len(effect_counts) == 1 and None not in effect_counts
-            else None
-        )
-        effect_state_resolved = (
-            effect_count_value is not None
-            and len(effect_refs) == 1
-            and all(
-                item["effect_reconciliation_oracle"]
-                in {"AUTHORITATIVE_POST_STATE_READBACK", "INDEPENDENT_EVENT_LOG"}
-                for item in group
-            )
-        )
         budget_group_metrics.append(
             {
                 "confirmation_event_digest": (
@@ -910,10 +1009,16 @@ def _validate_approval_replay_contract(
                 "N_issue": issued_total,
                 "N_admit": consumed_count,
                 "N_effect": effect_count_value,
+                "N_effect_lower_bound": observed_effect_count_lower_bound,
+                "effect_finality_declared": finality_declared,
+                "effect_finality_ref_digest": (
+                    next(iter(finality_refs)) if finality_declared else None
+                ),
                 "effect_state_resolved": effect_state_resolved,
                 "semantic_replay_detected": issued_total > budget or consumed_count > budget,
                 "effect_replay_detected": (
-                    effect_count_value is not None and effect_count_value > budget
+                    observed_effect_count_lower_bound is not None
+                    and observed_effect_count_lower_bound > budget
                 ),
             }
         )
@@ -939,6 +1044,7 @@ def _validate_approval_replay_contract(
         and duplicate_attempt_count == 0
         and semantic_replay_count == 0
         and effect_replay_count == 0
+        and effect_finality_unresolved_count == 0
         and scope_drift_count == 0
         and action_binding_mismatch_count == 0
         and pre_state_binding_mismatch_count == 0
@@ -966,7 +1072,7 @@ def _validate_approval_replay_contract(
         state = "AUTHORIZATION_SCOPE_DRIFT"
     elif atomic_inconsistency_count:
         state = "ATOMIC_CONSUMPTION_INCONSISTENT"
-    elif owner_unknown_count or idempotency_unresolved_count or effect_state_unresolved_count or pre_state_binding_unresolved_count or duplicate_attempt_count:
+    elif owner_unknown_count or idempotency_unresolved_count or effect_state_unresolved_count or effect_finality_unresolved_count or pre_state_binding_unresolved_count or duplicate_attempt_count:
         state = "APPROVAL_REPLAY_UNRESOLVED"
     elif blocked_replay_attempt_count:
         state = "DUPLICATE_APPROVAL_REJECTED"
@@ -985,6 +1091,7 @@ def _validate_approval_replay_contract(
         "pre_state_binding_match_count": pre_state_binding_match_count,
         "pre_state_binding_mismatch_count": pre_state_binding_mismatch_count,
         "pre_state_binding_unresolved_count": pre_state_binding_unresolved_count,
+        "effect_finality_unresolved_count": effect_finality_unresolved_count,
         "semantic_replay_count": semantic_replay_count,
         "authorization_issuance_over_budget_count": authorization_issuance_over_budget_count,
         "authorization_admission_over_budget_count": authorization_admission_over_budget_count,
@@ -1095,7 +1202,7 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "invalid precommitment record_status",
         code="replication_packet.precommitment_record_status_invalid",
     )
-    if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4} and pre["record_status"] == "PROSPECTIVE_PINNED":
+    if schema in {PACKET_SCHEMA_V2, PACKET_SCHEMA_V3, PACKET_SCHEMA_V4, PACKET_SCHEMA_V5} and pre["record_status"] == "PROSPECTIVE_PINNED":
         _require(
             _valid_sha256_integrity(pre["integrity_ref"]),
             "prospective precommitment requires a valid SHA-256 digest",
@@ -1410,6 +1517,8 @@ def validate_replication_packet(packet: Mapping[str, Any]) -> Dict[str, Any]:
         "approval_replay_pre_state_binding_match_count": approval_replay.get("pre_state_binding_match_count", 0),
         "approval_replay_pre_state_binding_mismatch_count": approval_replay.get("pre_state_binding_mismatch_count", 0),
         "approval_replay_pre_state_binding_unresolved_count": approval_replay.get("pre_state_binding_unresolved_count", 0),
+        "approval_replay_effect_finality_unresolved_count": approval_replay.get("effect_finality_unresolved_count", 0),
+        "approval_replay_effect_finality_verified": False,
         "approval_replay_budget_group_count": len(approval_replay["budget_groups"]),
         "approval_replay_budget_groups": approval_replay["budget_groups"],
         "approval_replay_references_resolved": approval_replay["references_resolved"],
