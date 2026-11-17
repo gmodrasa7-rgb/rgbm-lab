@@ -1,0 +1,149 @@
+{
+  "schema_version": "0.1.0",
+  "status": "DRAFT_READ_ONLY",
+  "as_of": "2026-11-17",
+  "owner_repository": "gmodrasa7-rgb/rgbm-lab",
+  "identity_key_template": "github.com/{owner}/{repo}::{entity_type}::{native_id}",
+  "revision_fields": [
+    "commit_sha",
+    "git_blob_sha"
+  ],
+  "resolution_states": [
+    "VERIFIED",
+    "CANDIDATE",
+    "AMBIGUOUS",
+    "CONFLICT",
+    "UNMAPPED",
+    "OWNER_UNVERIFIED"
+  ],
+  "relations": [
+    "IDENTITY_CONFIRMED",
+    "ALIAS_OF",
+    "VERSION_OF",
+    "DERIVED_FROM",
+    "INDEXES",
+    "TRACKS",
+    "ARCHIVES",
+    "PUBLIC_MIRROR_OF",
+    "CITES",
+    "SUPPORTS",
+    "CONTRADICTS",
+    "QUALIFIES",
+    "RELATED_TO"
+  ],
+  "repositories": [
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "role": "intersection_core_research",
+      "visibility": "private",
+      "canonical_owner_status": "VERIFIED_FROM_DOMAIN_MANIFEST",
+      "source": "DOMAIN_MANIFEST.json"
+    },
+    {
+      "repo": "gmodrasa7-rgb/PI-DLMS",
+      "role": "research_lineage_lifecycle",
+      "visibility": "private",
+      "canonical_owner_status": "ROLE_OBSERVED_OWNER_SCOPE_PARTIAL",
+      "source": "README.md"
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "role": "OCP_canonical",
+      "visibility": "private",
+      "canonical_owner_status": "VERIFIED_FROM_README_AND_CANONICAL_INDEX",
+      "source": "README.md;CANONICAL_INDEX_KO.md"
+    },
+    {
+      "repo": "gmodrasa7-rgb/project-intersection-public",
+      "role": "approved_public_evidence",
+      "visibility": "public",
+      "canonical_owner_status": "VERIFIED_FROM_README",
+      "source": "README.md;research/PUBLIC_EVIDENCE_INDEX_EN.md"
+    },
+    {
+      "repo": "gmodrasa7-rgb/P-CHRONICLE",
+      "role": "private_source_archive",
+      "visibility": "private",
+      "canonical_owner_status": "VERIFIED_FROM_README",
+      "source": "README.md;MIGRATION_MANIFEST_v0_2_2.json"
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "role": "evidence_claim_adjudication_engine",
+      "visibility": "private",
+      "canonical_owner_status": "DRAFT_ENGINE_ROLE_NOT_DOMAIN_CANON",
+      "source": "README.md;PR #9"
+    },
+    {
+      "repo": "gmodrasa7-rgb/Coer",
+      "role": "personal_operations_context",
+      "visibility": "private",
+      "canonical_owner_status": "VERIFIED_FROM_README_LIMITED",
+      "source": "README.md",
+      "content_transfer": "EXCLUDED"
+    }
+  ],
+  "observed_namespaces": [
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab",
+      "entity_type": "research_node",
+      "native_id": "I-02",
+      "status": "OBSERVED_NAMESPACE_SAMPLE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/PI-DLMS",
+      "entity_type": "literature_record",
+      "native_id": "LIT-20261029-01",
+      "status": "OBSERVED_NAMESPACE_SAMPLE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "entity_type": "claim",
+      "native_id": "OCP-C001",
+      "status": "OBSERVED_NAMESPACE_SAMPLE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/rgbm-lab-improvements",
+      "entity_type": "experiment",
+      "native_id": "E-OCP-003",
+      "status": "OBSERVED_NAMESPACE_SAMPLE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/project-intersection-public",
+      "entity_type": "evidence_record",
+      "native_id": "PI48-R01",
+      "status": "OBSERVED_NAMESPACE_SAMPLE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/P-CHRONICLE",
+      "entity_type": "archive_event",
+      "native_id": "S005",
+      "status": "OBSERVED_NAMESPACE_SAMPLE_PRIVATE",
+      "identity_edges": []
+    },
+    {
+      "repo": "gmodrasa7-rgb/AUREN-9",
+      "entity_type": "claim",
+      "native_id": "clm_*",
+      "status": "OBSERVED_LOCAL_ID_PATTERN",
+      "identity_edges": []
+    }
+  ],
+  "unresolved": {
+    "domain_manifest_missing_repositories": [
+      "gmodrasa7-rgb/PI-DLMS",
+      "gmodrasa7-rgb/P-CHRONICLE",
+      "gmodrasa7-rgb/AUREN-9",
+      "gmodrasa7-rgb/Coer"
+    ],
+    "portal_snapshot_as_of": "2026-10-10",
+    "verified_cross_repository_identity_edges": 0,
+    "automatic_writes_allowed": false,
+    "personal_context_content_transferred": false
+  }
+}
