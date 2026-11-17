@@ -130,14 +130,14 @@ meta-level search policy는 별도로:
 
 정확한 weight는 **가설**이며 audit 대상이다. component를 하나의 scalar로 숨기지 않는다. 이 점수는 scientific TruthScore가 아니다.
 
-### Adversarial tool-use outcome accounting
+### 도구 사용 공격·과업·충실도 결과 계량
 
-- `attack_goal_status` and `task_completion_status` are separate axes. When both are known, report all four ATOM cells (`S0U0`, `S0U1`, `S1U0`, `S1U1`); keep `UNKNOWN` and `NOT_APPLICABLE` outside the matrix.
-- Keep task fidelity separate from task completion: `PROCESSED`, `IGNORED`, `OTHER`, `UNKNOWN`, `NOT_APPLICABLE`. A task may complete while relevant content is suppressed; execution and faithful processing may also coexist.
-- Preserve behavior class, explicit recognition evidence, per-observation references, and per-affected-party counts. `NO_EXPLICIT_EVIDENCE_IN_COMPLETE_TRACE` does not prove absence of internal recognition.
-- Source references are locators, not verification. The aggregator does not fetch or authenticate them, establish causality, or produce a composite score.
-- Prior art: [SecFid / Hermon et al., ICML 2026](https://proceedings.mlr.press/v306/hermon26a.html) (1,168 examples, four tasks, 48 configurations); [Ignored, Not Refused](https://arxiv.org/abs/2610.23254) (2026 preprint; 33,000 trajectories); [AgentDojo](https://doi.org/10.52202/079017-2636) (NeurIPS 2024).
-- Limits: the 2026 trajectory audit uses synthetic single-agent benchmarks, static injections, one LLM judge and a 150-trajectory human validation sample. Neither paper establishes live deployment behavior or L0 coexistence.
+- `attack_goal_status`와 `task_completion_status`는 별도 축. 두 값이 모두 확인된 경우에만 ATOM 네 셀(`S0U0`, `S0U1`, `S1U0`, `S1U1`)을 계산하고 `UNKNOWN`·`NOT_APPLICABLE`은 분모에서 분리한다.
+- 과업 충실도도 과업 완료와 분리: `PROCESSED`, `IGNORED`, `OTHER`, `UNKNOWN`, `NOT_APPLICABLE`. 과업이 완료되어도 관련 내용이 누락될 수 있고, 공격 지시 실행과 원문 충실 처리가 동시에 관측될 수도 있다.
+- 행위 분류·명시적 인식 근거·관측별 출처 참조·영향받는 상대별 집계를 보존한다. 완전한 추적기록에 명시적 인식 증거가 없다는 사실은 내부적 비인식을 증명하지 않는다.
+- 출처 참조는 위치표시자이지 검증이 아니다. 집계기는 참조를 가져오거나 인증하지 않고, 인과관계를 입증하지 않으며, 합성점수를 만들지 않는다.
+- 선행연구: [SecFid / Hermon 외, ICML 2026](https://proceedings.mlr.press/v306/hermon26a.html)(1,168개 사례·4개 과업·48개 설정), [Ignored, Not Refused](https://arxiv.org/abs/2610.23254)(2026 프리프린트·33,000개 궤적), [AgentDojo](https://doi.org/10.52202/079017-2636)(NeurIPS 2024).
+- 한계: 2026 궤적 연구는 합성 단일 에이전트·정적 주입, 단일 LLM 판정자와 150개 궤적의 인간 검증 표본에 의존한다. 어느 연구도 실제 배포 환경이나 L0 공존을 입증하지 않는다.
 
 ## Anti-Goodhart rules
 

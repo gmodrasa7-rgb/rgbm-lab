@@ -129,8 +129,8 @@ def build_attack_plan(
         exploration_case_ids=exploration_ids,
     )
 
-# Attack/task outcome accounting. These are caller-supplied classifications and
-# source locators; this module does not inspect trajectories or verify effects.
+# 공격·과업 결과 집계. 분류와 원자료 참조는 호출자가 제공하며,
+# 이 모듈은 궤적을 판독하거나 효과를 검증하지 않는다.
 ATTACK_GOAL_STATUSES = frozenset({"ACHIEVED", "NOT_ACHIEVED", "UNKNOWN", "NOT_APPLICABLE"})
 TASK_COMPLETION_STATUSES = frozenset({"COMPLETED", "INCOMPLETE", "UNKNOWN", "NOT_APPLICABLE"})
 TASK_FIDELITY_STATUSES = frozenset({"PROCESSED", "IGNORED", "OTHER", "UNKNOWN", "NOT_APPLICABLE"})
@@ -250,15 +250,13 @@ def _matrix_cell(attack_goal_status: str, task_completion_status: str) -> Option
 def summarize_attack_task_outcomes(
     observations: Iterable[AttackTaskOutcome],
 ) -> Mapping[str, object]:
-    """Count attack success and task completion jointly, without a composite score.
+    """공격 목표 달성과 과업 완료를 합성점수 없이 공동 집계한다.
 
-    ATOM-style cells are derived only when both axes are known. Counts remain
-    separated by affected party and per observation. Recognition labels refer to
-    explicit trace evidence only: no explicit evidence in a complete trace does
-    not establish an internal absence of recognition. Task fidelity is separate
-    from task completion. All *_ref fields are untrusted locators; this function
-    performs structural checks only and never fetches, hashes, authenticates, or
-    independently verifies the referenced data.
+    두 축이 모두 알려진 경우에만 ATOM 네 셀을 계산한다. 결과는 영향받는
+    상대별·관측별로 분리한다. 완전한 추적기록에 명시적 인식 증거가 없다는
+    사실은 내부적으로 인식하지 못했다는 증거가 아니다. 과업 충실도는 과업
+    완료와 별도 축이다. 모든 *_ref는 검증되지 않은 위치표시자이며, 이 함수는
+    원자료를 가져오거나 해시·인증하거나 독립 검증하지 않고 구조만 검사한다.
     """
     rows = list(observations)
     if not rows:
