@@ -1,0 +1,250 @@
+# AUREN Universal Research Continuity & Integrity Protocol v0.1
+## 전 연구 공통 기억·누락·오류·복구 운영 규약
+
+- 상태: **DRAFT / NON-DESTRUCTIVE ROLLOUT**
+- 작성일: 2026-11-17
+- 적용 대상: Project Intersection, rgbm-lab, AUREN-9, 하위 연구·실험·논문·실패 데이터베이스, 대화에서 회수되는 연구 결정 및 후속 작업
+- 목적: 장기 연구에서 원본 손실, 회상 실패, 수집 누락, 시간 혼동, 근거 변경의 연쇄 미반영, 실패 재발을 줄인다.
+- 이 문서는 기존 정본·레지스트리·스키마를 대체하지 않는다. 기존 체계를 연결하는 상위 운영 규약의 초안이다.
+
+## 0. 적용 원칙
+
+1. 모든 연구는 이 규약의 공통 무결성 요구사항을 따른다. 분야별 측정법·증거 기준은 해당 분야의 표준과 기존 정본을 우선한다.
+2. 적용은 기존 자료를 덮어쓰거나 일괄 변환하지 않는 점진적 방식으로 한다.
+3. 기존 정본, 연구명, 식별자, 실패 기록, 과거 결정, 언어별 원본을 보존한다. 새 별칭·레지스트리·용어집을 중복 생성하지 않는다.
+4. 미확인 자료를 확인된 것으로 승격하지 않는다. 검색 결과가 없다는 사실은 부재의 증거가 아니다.
+5. 자동화는 후보 발견·연결·검사·경고까지 허용한다. 과학적 판정, 정본 승격, 삭제, 외부 공개, 병합은 별도 승인 대상으로 둔다.
+6. 원본과 요약, 사실과 추론, 관측과 가설, 연구 결론과 운영 상태를 분리한다.
+
+## 1. 공통 기록 단위
+
+모든 연구 산출물은 가능한 범위에서 다음 공통 메타데이터를 갖는다.
+
+- stable_id: 변경·이동에도 유지되는 고유 식별자
+- artifact_type: source / claim / hypothesis / experiment / result / failure / decision / task / term / dataset / review
+- title, scope, domain, language
+- source_ref: 원문 URL, 저장소 경로, 파일 ID, 대화·세션 참조 등
+- source_version: commit, DOI/version, file hash 또는 이용 가능한 원본 버전
+- created_at, recorded_at, valid_from, valid_until
+- epistemic_status: OBSERVED / CONFIRMED / INFERRED / HYPOTHESIS / UNVERIFIED / REFUTED / SUPERSEDED
+- lifecycle_status: ACTIVE / HOLD / REASSESS_PENDING / NARROWED / UNSUPPORTED / SUPERSEDED / HISTORICAL / UNRESOLVED
+- confidence: 수치화 근거와 보정이 있을 때만 기록. 임의의 확률 금지.
+- limitations, uncertainty, reviewer, review_status
+- dependency_refs, failure_refs, supersedes_refs
+
+필드가 없거나 확인되지 않은 경우 추정해 채우지 않고 null / UNKNOWN / NOT_CAPTURED로 둔다.
+
+## 2. 원본 보존 및 변경 이력
+
+- 원본 수집물은 수정하지 않는 원본 레이어에 보존한다. 원문 전체 보존이 법률·라이선스·개인정보·보안상 불가하면 허용되는 메타데이터, 위치, 해시, 제한 사유만 기록한다.
+- 정제·요약·번역·추출물은 원본과 별도 artifact로 저장하고 source_ref와 변환 활동을 연결한다.
+- 변경은 append-only 이벤트로 기록한다. 과거 이벤트를 덮어쓰거나 삭제하지 않는다.
+- 오류 정정은 정정 이벤트와 새 버전을 추가하고 이전 상태를 SUPERSEDED 또는 CORRECTED로 표시한다.
+- 저장소 원본과 백업은 독립성, 접근권한, 복구 가능성을 점검한다. 해시 일치만으로 의미적 완전성을 주장하지 않는다.
+
+## 3. 이중 시간 및 상태 관리
+
+각 주장·사실·상태는 최소 두 시간을 구분한다.
+
+- valid time: 해당 정보가 현실·연구 상태에 유효했던 기간
+- transaction/record time: 시스템이 그 정보를 기록하거나 수정한 시점
+
+최신 기록이 과거 기록을 소급해 지우지 않는다. 직책·가격·진행 상태처럼 변하는 사실과 역사적 사건처럼 불변인 사실을 구별한다. 사실의 발생 시점이 불명확하면 추정하지 않는다.
+
+## 4. 근거 및 지식 의존성 그래프
+
+핵심 주장·가설·실험·결론 사이의 의존관계를 명시적으로 연결한다.
+
+허용 관계 예:
+- SUPPORTED_BY / CONTRADICTED_BY / QUALIFIED_BY
+- DERIVED_FROM / TESTED_BY / REPLICATES / FAILS_TO_REPLICATE
+- DEPENDS_ON / SUPERSEDES / NARROWS / INVALIDATES
+- RELATED_TO (인과관계가 아님을 명시)
+
+각 관계에는 근거 참조, 관계 유형, 판정자, 판정 시점, 불확실성을 기록한다. 단순 관련성을 인과관계로 승격하지 않는다.
+
+### 근거 변경 시 연쇄 재검토
+
+원본·출처가 정정·철회·반증·사용불가로 변경되면:
+1. 해당 근거에 직접 연결된 주장 목록을 찾는다.
+2. 그 주장에 의존하는 가설·실험·결론·후속 연구를 재귀적으로 탐색한다.
+3. 영향 후보를 STALE_REVIEW_REQUIRED로 표시한다.
+4. 각 항목을 독립 재검토한다.
+5. 독립된 다른 근거가 충분하면 유지할 수 있으며, 전체 연구를 일괄 폐기하지 않는다.
+6. 재검토가 끝날 때까지 영향을 받은 결론을 최신 확정 사실처럼 제시하지 않는다.
+
+## 5. 부정 지식 및 실패 회귀
+
+모든 연구는 실패·반증·부정 결과·중단 이유를 성공 결과와 동등하게 보존한다.
+
+실패 레코드 필수 항목:
+- 재현 가능한 실패 설명과 발생 조건
+- 관측된 영향 및 영향 범위
+- 근본 원인(확정/가설 구분)
+- 실패한 가설·방법·버전
+- 반례·부정대조군·재현 절차
+- 수정 내용과 수정 근거
+- 잔여 위험 및 복구/롤백 방법
+- 재발 방지 회귀 테스트
+- 해결 상태: OPEN / MITIGATED / FIXED_UNVERIFIED / FIXED_VERIFIED / REOPENED
+
+동일 실패로 보이는 항목은 자동 병합하지 않는다. 중복 후보로 연결하고 독립 검토한다. 실패가 해결됐다고 주장하려면 재현 조건과 회귀 테스트 결과를 제시한다.
+
+## 6. 수집 완전성 장부 (Completeness Ledger)
+
+모든 대규모 조사·이관·저장소 감사에는 예상 범위와 실제 회수 범위를 기록한다.
+
+필수 항목:
+- 조사 목표·범위·기간·포함/제외 기준
+- 대상 저장소·경로·대화 범위·데이터베이스·검색 공급자
+- 예상 항목 수 또는 목록의 산출 근거
+- 실제 발견·회수·검토·제외·실패 항목 수
+- 페이지네이션/커서 종료 여부와 API 제한
+- 검색식, 동의어, 언어, 날짜·필터 조건
+- 접근 불가·비공개·삭제·손상·미파싱 자료
+- 중복 제거 전후 수량과 중복 판정 규칙
+- 미해결 공백과 재시도 조건
+- 완료 판정자와 시각
+
+완전성 상태:
+- COMPLETE_WITHIN_DECLARED_SCOPE
+- PARTIAL
+- BLOCKED
+- UNKNOWN_COVERAGE
+
+'전수'라는 표현은 선언된 범위와 인벤토리의 독립 대조, 모든 페이지네이션 종료, 실패·제외 항목 공개가 확인된 경우에만 사용한다. 기대 목록 자체가 불완전할 수 있음을 항상 명시한다.
+
+## 7. 검색 및 회상 보장
+
+기억 검색은 단일 벡터 검색이나 요약문에 의존하지 않는다. 작업의 위험·범위에 따라 다음을 조합한다.
+
+- exact ID/path/phrase lookup
+- keyword / BM25
+- semantic retrieval
+- graph traversal / dependency lookup
+- temporal filters
+- negative-memory / failure search
+- source and version lookup
+
+중요 연구의 착수·재개·발표 전에는 최소한:
+1. 현재 정본과 최근 변경 확인
+2. 관련 과거 결정과 미해결 작업 검색
+3. 실패·반증·중단 사유 검색
+4. 관련 선행연구와 반대 증거 검색
+5. 연결된 원본을 열어 인용·주장 일치 확인
+6. 검색 공백과 접근 제한 기록
+
+검색되지 않은 기억을 '존재하지 않음'으로 판단하지 않는다. 검색 결과의 요약만으로 원문 확인을 대체하지 않는다.
+
+## 8. 회상·누락·충돌·복구 평가
+
+정기적으로 과거 작업을 정답 데이터셋으로 만들어 검색 시스템을 시험한다. 정답 데이터는 독립 검토로 라벨링하고, 기존 시스템과 개선 시스템에 동일하게 제공한다.
+
+필수 지표:
+- Recall@k / Precision@k / MRR 또는 nDCG
+- source traceability rate
+- stale-memory usage rate
+- false merge rate / missed-link rate
+- contradiction detection rate
+- failure retrieval rate
+- unsupported-answer / abstention rate
+- completeness coverage within declared scope
+- restore success rate / hash integrity
+- end-to-end time and cost
+
+치명적 실패(잘못된 핵심 결론, 개인정보·보안 노출, 파괴적 변경, 중대한 실패 재발)는 평균 점수와 분리해 건수·영향으로 보고한다. 표본·정답·평가자·검색 예산·시스템 버전을 함께 기록한다. 측정 전에는 성능 향상을 주장하지 않는다.
+
+## 9. 비동기 기억 정리 (Sleep-time / Background Review)
+
+백그라운드 작업은 다음만 자동 수행할 수 있다.
+- 미연결·중복·충돌 후보 발견
+- 오래된 상태·깨진 링크·해시 불일치 검사
+- 미완료 작업과 재평가 트리거 탐색
+- 영향받은 종속 결론 목록 생성
+- 회귀시험 제안 및 평가 결과 산출
+
+백그라운드 작업은 원본 수정·삭제, 주장 상태 변경, 정본 승격, 연구 우선순위 변경, 공개, 외부 발신을 자동 실행하지 않는다. 모든 변경은 검토 대기열에 제안으로 남긴다. 실행 빈도는 자원·비용·위험에 맞춰 승인된 스케줄만 사용한다.
+
+## 10. 보안·개인정보·권한
+
+- 비밀키, 계정 식별자, 가족·건강 등 민감한 개인 정보는 연구 자료에 불필요하게 복제하지 않는다.
+- 공개/비공개/제한 자료의 경계를 유지하고 공개판에 비공개 근거를 노출하지 않는다.
+- 제3자 저작물은 라이선스·인용·보존 제한을 따른다.
+- 최소 권한 원칙과 백업 접근 통제를 적용한다.
+- 외부 공개, 비용 발생, 삭제, 병합, main 변경은 별도 명시적 승인 없이는 실행하지 않는다.
+
+## 11. 공통 작업 게이트
+
+모든 연구 과제는 다음 순서를 따른다.
+
+1. 목표·범위·성공/실패 기준 정의
+2. 기존 정본·과거 대화·저장소·미완료 과제 회수
+3. 실패·반증·경쟁 가설 검색
+4. 선행연구·표준·독립 자료 조사
+5. 출처 원문과 주장 대조
+6. 근거·시간·의존성 연결
+7. 방법·실험·분석
+8. 독립 검토와 부정대조/반증 시험
+9. 완전성·누락·회귀·복구 검사
+10. 권한 확인 후 변경 제안 또는 승인된 실행
+11. 외부 결과 재조회·검증
+12. 검증된 결과와 실패를 append-only로 학습 기록
+
+범위를 넓히거나 도구를 많이 호출하는 행위 자체를 진척으로 계산하지 않는다. 연구 목표에 대한 증거·반증·측정·복구 가능성이 증가했는지 평가한다.
+
+## 12. 기존 체계와의 통합 원칙
+
+이 규약은 새 정본을 추가하지 않고 기존 자산을 재사용한다.
+
+- AUREN-9: sources / claims / evidence / memory classes / decisions / tasks / evaluations / change_events / ingestion_runs / adjudication ledger를 기반으로 한다.
+- rgbm-lab: MASTER_REPOSITORY_TOC, LATENT_CONCEPT_CANDIDATE_REGISTRY, SEMANTIC_MAPPING_QUEUE, PATH_ALIAS_REGISTRY, TERM_REGISTRY 및 기존 연구·실패 정본을 유지한다.
+- Project Intersection public: RESEARCH_STATUS_POLICY, FAILURE_REGRESSION_INDEX, evidence indexes, CCPH schema, language-specific canonical artifacts를 유지한다.
+- PI-FLR 및 도메인별 실패 레지스트리는 이 규약의 실패 레코드와 연결하되 별도 정본을 복제하지 않는다.
+- 동일 개념·자료를 여러 저장소에 복사하지 말고 stable ID와 canonical pointer로 연결한다.
+
+현재 구현 상태는 저장소별로 다르다. 스키마에 필드가 존재하는 것과 실제 자료가 채워져 있고 자동 검사·복구가 작동하는 것은 별개다.
+
+## 13. 단계적 적용 계획
+
+### Phase 0 — Baseline inventory
+각 저장소·연구 분야의 정본, 인벤토리, 실패 기록, 현재 구현, 미구현 기능을 조사한다. 결과는 COMPLETE_WITHIN_DECLARED_SCOPE가 아니면 PARTIAL/UNKNOWN으로 남긴다.
+
+### Phase 1 — Read-only crosswalk
+기존 ID와 정본을 새 규약의 공통 개념에 연결한다. 원본 파일은 수정하지 않는다. 중복·누락·충돌 후보를 별도 보고한다.
+
+### Phase 2 — High-value pilot
+실패·반증이 많은 연구군과 장기 의존성이 높은 연구군을 선택해 원본→근거→가설→실험→결론 그래프와 회상 테스트를 시범 운영한다.
+
+### Phase 3 — Validation
+동일한 골드셋에서 기존 방식과 개선 방식을 비교한다. false merge, stale-memory use, missed dependencies, source traceability, failure recall, recovery를 검증한다.
+
+### Phase 4 — Controlled rollout
+파일·스키마·CI 변경은 별도 검토와 승인 후 단계적으로 적용한다. 자동 삭제·병합·승격은 계속 비활성화한다.
+
+### Phase 5 — Continuous reassessment
+새로운 연구 분야·저장소·대화 자료가 추가될 때 인벤토리와 의존성·완전성 검사를 반복한다. 스키마 변경은 마이그레이션·호환성·롤백·회귀시험을 함께 제공한다.
+
+## 14. 알려진 한계와 금지된 주장
+
+- 모든 과거 대화·파일·외부 자료가 이미 수집되었다고 주장하지 않는다.
+- 100% 기억, 무손실, 무오류, 완전 자동 연구를 주장하지 않는다.
+- 논문·벤치마크 점수를 AUREN의 성능으로 전이하지 않는다.
+- 검색 실패를 자료 부재로 해석하지 않는다.
+- 출처 수 또는 LLM 다수결을 진실성으로 간주하지 않는다.
+- SHACL 통과를 의미적 진실성으로, provenance를 출처 신뢰성으로 간주하지 않는다.
+- 구조·운영 개선을 인간-AI 공존 가설의 실증으로 간주하지 않는다.
+
+## 15. 핵심 완료 기준
+
+AUREN이 이 규약을 실제로 적용했다고 보고하려면 다음 증거가 있어야 한다.
+
+1. 선언된 모든 대상 연구군의 인벤토리와 커버리지 상태
+2. 정본·원본·실패·미완료 과제의 추적 가능한 연결
+3. 핵심 주장에 대한 근거와 시간 메타데이터
+4. 근거 변경 시 종속 결론을 찾는 재검토 절차와 시험
+5. 누락·충돌·오래된 기억 사용을 측정하는 회상 벤치마크
+6. 백업에서 실제 복구한 시험 기록
+7. 회귀 테스트 및 독립 검토 기록
+8. 미구현·미확인·접근 불가 항목의 공개된 목록
+
+위 기준이 검증되기 전에는 상태를 **DRAFT / PARTIAL ROLLOUT**로 유지한다.
