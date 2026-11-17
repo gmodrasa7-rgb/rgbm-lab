@@ -248,3 +248,28 @@ AUREN이 이 규약을 실제로 적용했다고 보고하려면 다음 증거�
 8. 미구현·미확인·접근 불가 항목의 공개된 목록
 
 위 기준이 검증되기 전에는 상태를 **DRAFT / PARTIAL ROLLOUT**로 유지한다.
+
+
+## 16. 2026-11-17 저장소별 기존 기능 대조 (읽기 전용 확인)
+
+다음은 실제 조회한 README/정본 일부의 기능 요약이다. 저장소 전체 전수 감사가 아니며, 미열람 파일·비공개 대화 원문·실행 환경은 확인 범위 밖이다.
+
+| 저장소 | 이미 확인된 자산 | 이 규약과의 관계 / 미확인 경계 |
+|---|---|---|
+| `AUREN-9` | SQLite schema v3, sources/claims/evidence, 5 memory classes, tasks/evaluations, append-only change_events, ingestion_runs, candidate queue, adjudication ledger, FTS5 | 기억·근거 기본 엔진. 의존성 변경 전파, 완전성 장부, 장기 회상 평가, 독립 백업 복구는 별도 확인·구현 필요. DB는 실행 머신 로컬이며 GitHub와 자동 동기화되지 않음. |
+| `rgbm-lab` | Master semantic TOC, latent concept reservoir, 1,294-path structural queue, path alias registry, term registry, history and failure artifacts | 기존 정본·후보·경로 별칭을 유지하고 공통 ID로 연결. 1,294 경로는 검증된 개념 수가 아님. 의미 검토 미완료 상태 보존. |
+| `project-intersection-public` | research status policy, failure regression index, evidence/prior-art indexes, CCPH lineage schema | 공개 검증 경계·실패 회귀·기여 계보의 기존 정본을 재사용. CCPH schema는 데이터셋·실행 엔진이 아님. |
+| `P-CHRONICLE` | 비공개 대화 실록, 원본 이관 manifest, Git blob SHA-1 확인, SHA-256 복구 묶음, 임시 복원 시험, trust-boundary 회귀시험 | 원본·사료·복구 전용 계층. 전체 ChatGPT 대화 자동 백업, 독립 외부 장기 백업, 원발화 신원 인증은 미구현/미검증으로 남음. 비공개 유지. |
+| `PI-DLMS` | 주연구·파생연구 계보, 연구 우선순위와 버전 표식, 증거 연결·반례·부정 결과 보고 | 연구군 전체 인벤토리와 개별 연구의 버전·증거상태를 연결하는 도메인 계층. 목록의 연구 수나 평가점수는 독립 실증·문헌포화 증거가 아님. |
+| `rgbm-lab-improvements` (OCP) | 정본 색인, manifest, theory/research/specs, governance/safety/falsification, experiments/tests/verification/audits, archive | 도메인 특화 정본·실험·안전·반증 계층. RGBM 본연구 정본과 혼동하거나 버전만으로 현실 검증을 주장하지 않음. |
+| `Coer` | 최소 추출 개인 업무정보, evidence labels, task ledger, proactive operations, validation and authority boundaries | 연구 정본이 아니라 개인 업무 보좌 계층. 민감한 가족·건강·금융 데이터를 연구 저장소로 복제하지 않으며, 필요한 비민감 참조만 권한에 따라 연결. |
+| `AUREN` | 2026-11-17 조회 시 저장소가 비어 있음 | AUREN-9와 별도 저장소. 현재 정본·기능이 있는 것으로 간주하지 않음. |
+
+### 중복 구축 금지 및 통합 우선순위
+
+1. P-CHRONICLE을 대화 원본의 정본으로 유지하고, 연구 저장소에는 허용된 사건·결정 참조만 연결한다.
+2. PI-DLMS를 연구군·파생연구 계보의 도메인 정본으로 유지한다.
+3. rgbm-lab 및 Project Intersection의 기존 주장·용어·실패 정본을 AUREN-9에 무단 복제하지 않는다. AUREN-9에는 출처·stable ID·참조·검토 상태를 연결하는 방향을 우선한다.
+4. OCP의 실험·안전·반증 체계는 자체 도메인 기준을 유지하되 공통 완전성·출처·시간·실패 회귀 요구사항을 적용한다.
+5. Coer의 민감정보 경계를 연구 통합보다 우선한다.
+6. 이 문서의 존재만으로 각 저장소에 구현이 완료된 것은 아니다. 각 저장소의 branch/main 상태, CI, 실제 DB, 백업 장치 및 실행 로그를 별도로 검사해야 한다.
