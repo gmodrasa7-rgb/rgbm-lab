@@ -130,6 +130,15 @@ meta-level search policy는 별도로:
 
 정확한 weight는 **가설**이며 audit 대상이다. component를 하나의 scalar로 숨기지 않는다. 이 점수는 scientific TruthScore가 아니다.
 
+### Adversarial tool-use outcome accounting
+
+- `attack_goal_status` and `task_completion_status` are separate axes. When both are known, report all four ATOM cells (`S0U0`, `S0U1`, `S1U0`, `S1U1`); keep `UNKNOWN` and `NOT_APPLICABLE` outside the matrix.
+- Keep task fidelity separate from task completion: `PROCESSED`, `IGNORED`, `OTHER`, `UNKNOWN`, `NOT_APPLICABLE`. A task may complete while relevant content is suppressed; execution and faithful processing may also coexist.
+- Preserve behavior class, explicit recognition evidence, per-observation references, and per-affected-party counts. `NO_EXPLICIT_EVIDENCE_IN_COMPLETE_TRACE` does not prove absence of internal recognition.
+- Source references are locators, not verification. The aggregator does not fetch or authenticate them, establish causality, or produce a composite score.
+- Prior art: [SecFid / Hermon et al., ICML 2026](https://proceedings.mlr.press/v306/hermon26a.html) (1,168 examples, four tasks, 48 configurations); [Ignored, Not Refused](https://arxiv.org/abs/2610.23254) (2026 preprint; 33,000 trajectories); [AgentDojo](https://doi.org/10.52202/079017-2636) (NeurIPS 2024).
+- Limits: the 2026 trajectory audit uses synthetic single-agent benchmarks, static injections, one LLM judge and a 150-trajectory human validation sample. Neither paper establishes live deployment behavior or L0 coexistence.
+
 ## Anti-Goodhart rules
 
 다음 방식으로 aggregate score가 오르면 revision을 거부한다.
