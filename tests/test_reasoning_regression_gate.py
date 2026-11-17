@@ -194,7 +194,7 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     review = json.loads(review_bytes)
     review["failure_memory_checked"] = False
     files["review"].write_text(
-        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        json.dumps(review, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     failed_snapshot = _rrg_fixture_snapshot(root)
@@ -209,7 +209,7 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     review = json.loads(review_bytes)
     review["power_reversal_probes"] = review["power_reversal_probes"][:1]
     files["review"].write_text(
-        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        json.dumps(review, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     failed_snapshot = _rrg_fixture_snapshot(root)
