@@ -10,10 +10,19 @@
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
 - [의미 목차](MASTER_REPOSITORY_TOC_v1_KO.md) · [교차저장소 진입점](CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md)
 
+## 현재 경로 재검증 체크포인트 — 2026-11-17
+
+- 검증 기준 `main` commit: `30ee9f1f53cfe84a5862b10c43f0b6e557cdd2ac`
+- recursive Git tree: `f75587432f5427faa396999d831a7272bf40ad1b`, `truncated=false`
+- 실제 blob 1,552개 / 분류 레지스트리 1,552개 / 전체 경로 색인 1,552개 / 역할 색인 1,552개
+- 레지스트리·두 색인 각각의 누락 0 / 초과 0 / 중복 0
+- 역할별 경로 배정과 분류 레지스트리 일치 1,552/1,552
+- 이 체크포인트는 경로·역할 구조만 검증. 문서 의미, 연구 주장, 실증 타당성의 완전성을 뜻하지 않음.
+
 ## 상위 영역별 파일 수
 
 - experiments: 267
-- research: 241
+- research: 242
 - theory: 231
 - governance: 175
 - docs: 170
