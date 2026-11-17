@@ -144,7 +144,10 @@
     "portal_snapshot_as_of": "2026-10-10",
     "verified_cross_repository_identity_edges": 0,
     "automatic_writes_allowed": false,
-    "personal_context_content_transferred": false
+    "personal_context_content_transferred": false,
+    "verified_archive_content_edges": 8,
+    "archive_manifest_claimed_file_count": 14,
+    "archive_content_verification_scope": "8 of 14 files independently read back by exact Git blob SHA; transcript/event/timeline content excluded from this audit"
   },
   "readback_snapshots": [
     {
@@ -258,5 +261,143 @@
       "content_scope": "README_ONLY"
     }
   ],
-  "hash_caveat": "Git blob SHA-1 is used only as a repository-native revision/readback identifier; it is not an independent authenticity guarantee or adversarial collision-resistant signature. Add external SHA-256 manifests, signed attestations, and independently stored copies for stronger tamper evidence."
+  "hash_caveat": "Git blob SHA-1 is used only as a repository-native revision/readback identifier; it is not an independent authenticity guarantee or adversarial collision-resistant signature. Add external SHA-256 manifests, signed attestations, and independently stored copies for stronger tamper evidence.",
+  "verified_archive_edges": [
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/INDEX_KO.md",
+        "git_blob_sha": "635c343172cd2bd3e07ffdcfa85964ebb7df4d6e"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/INDEX_KO.md",
+        "git_blob_sha": "635c343172cd2bd3e07ffdcfa85964ebb7df4d6e"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/pi_chronicle_validate_v0_2.py",
+        "git_blob_sha": "5d50230fa74ba441b36dcb1c69822c8e7531daef"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/pi_chronicle_validate_v0_2.py",
+        "git_blob_sha": "5d50230fa74ba441b36dcb1c69822c8e7531daef"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
+        "git_blob_sha": "6470c35dbda6cc8e76a29b333bcaa05a29db08d5"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py",
+        "git_blob_sha": "6470c35dbda6cc8e76a29b333bcaa05a29db08d5"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
+        "git_blob_sha": "6280ce5ede9b6d8b0931ab8d520e20685139a2a9"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md",
+        "git_blob_sha": "6280ce5ede9b6d8b0931ab8d520e20685139a2a9"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md",
+        "git_blob_sha": "7e2df7d9f7c2489ac27edefaf0b29d619bdb9fa9"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md",
+        "git_blob_sha": "7e2df7d9f7c2489ac27edefaf0b29d619bdb9fa9"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md",
+        "git_blob_sha": "cfa6ac0c0d4de72a6e57643d5d667d4021876a26"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md",
+        "git_blob_sha": "cfa6ac0c0d4de72a6e57643d5d667d4021876a26"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py",
+        "git_blob_sha": "fead5527e426a3ce351c4f706189e99feb7de83e"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py",
+        "git_blob_sha": "fead5527e426a3ce351c4f706189e99feb7de83e"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    },
+    {
+      "relation": "ARCHIVES",
+      "source": {
+        "repo": "gmodrasa7-rgb/rgbm-lab",
+        "ref": "4536fcfc9415e1e164801dc1c17d4f78ccba33b0",
+        "path": "docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py",
+        "git_blob_sha": "55cf7fde0771c29428e3338456dd3081f93ae74c"
+      },
+      "destination": {
+        "repo": "gmodrasa7-rgb/P-CHRONICLE",
+        "ref": "main",
+        "path": "docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py",
+        "git_blob_sha": "55cf7fde0771c29428e3338456dd3081f93ae74c"
+      },
+      "status": "VERIFIED_CONTENT_EQUALITY",
+      "verified_at": "2026-11-17"
+    }
+  ]
 }
