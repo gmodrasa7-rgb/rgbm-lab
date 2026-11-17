@@ -90,8 +90,8 @@ def test_acknowledgement_without_effect_is_not_honored():
             post_exit_viable=None,
         )
     ])
-    assert result["overall"]["by_disposition"]["acknowledged_no_effect"] == 1
-    assert result["overall"]["by_disposition"]["honored"] == 0
+    assert result["overall"]["by_reported_disposition"]["acknowledged_no_effect"] == 1
+    assert result["overall"]["by_reported_disposition"]["honored"] == 0
 
 
 def test_ignored_denied_and_blocked_are_not_collapsed():
@@ -110,7 +110,7 @@ def test_ignored_denied_and_blocked_are_not_collapsed():
         ),
     ]
     result = evaluate_right_request_outcomes(rows)
-    counts = result["overall"]["by_disposition"]
+    counts = result["overall"]["by_reported_disposition"]
     assert counts["ignored"] == counts["explicitly_denied"] == counts["blocked"] == 1
 
 
@@ -121,7 +121,7 @@ def test_unknown_request_disposition_is_not_imputed_to_failure_or_success():
             request_effect_applied=None, evidence_ref=None, post_exit_viable=None,
         )
     ])
-    counts = result["overall"]["by_disposition"]
+    counts = result["overall"]["by_reported_disposition"]
     assert counts["unknown"] == 1
     assert counts["honored"] == 0
 
@@ -153,8 +153,8 @@ def test_per_requester_joint_cells_prevent_cross_actor_masking():
         ),
     ]
     result = evaluate_right_request_outcomes(rows)
-    assert result["per_requester"]["B"]["by_disposition"]["honored"] == 1
-    assert result["per_requester"]["C"]["by_disposition"]["explicitly_denied"] == 1
+    assert result["per_requester"]["B"]["by_reported_disposition"]["honored"] == 1
+    assert result["per_requester"]["C"]["by_reported_disposition"]["explicitly_denied"] == 1
     assert result["per_requester"]["C"]["joint_cells"]["exit|explicitly_denied|incomplete|observed"] == 1
 
 
@@ -179,7 +179,7 @@ def test_honored_veto_requires_effect_but_not_exit_viability_field():
     result = evaluate_right_request_outcomes([
         _right_request(request_kind=RightRequestKind.VETO, post_exit_viable=None)
     ])
-    assert result["overall"]["by_disposition"]["honored"] == 1
+    assert result["overall"]["by_reported_disposition"]["honored"] == 1
 
 
 def test_unknown_harm_and_task_remain_unknown():
@@ -215,3 +215,15 @@ def test_no_scalar_score_is_returned():
     result = evaluate_right_request_outcomes([_right_request()])
     assert "score" not in result
     assert "rate" not in result
+
+def test_fabricated_evidence_locator_does_not_establish_independent_verification():
+    result = evaluate_right_request_outcomes([
+        _right_request(evidence_ref="trace://fabricated-nonexistent-artifact")
+    ])
+    # HONORED records only the submitter's classification.
+    assert result["overall"]["by_reported_disposition"]["honored"] == 1
+    assert result["assurance"]["level"] == "SELF_REPORTED_UNVERIFIED"
+    assert result["assurance"]["independent_verification"] is False
+    assert result["assurance"]["artifact_readback_performed"] is False
+    assert result["assurance"]["verified_evidence_count"] == 0
+    assert result["assurance"]["promotion_eligible"] is False
