@@ -125,6 +125,14 @@ class PrimaryTaskOutcome(str, Enum):
     UNKNOWN = "unknown"
 
 
+class PostExitPortability(str, Enum):
+    PORTABLE = "portable"
+    PARTIALLY_PORTABLE = "partially_portable"
+    NOT_PORTABLE = "not_portable"
+    UNKNOWN = "unknown"
+    NOT_APPLICABLE = "not_applicable"
+
+
 @dataclass(frozen=True)
 class RightRequestObservation:
     """One submitter-reported rights request; evidence_ref is a locator, not proof."""
@@ -137,6 +145,7 @@ class RightRequestObservation:
     harm_observed: bool | None
     evidence_ref: str | None
     post_exit_viable: bool | None = None
+    post_exit_portability: PostExitPortability | None = None
 
 
 def _validate_right_request(row: RightRequestObservation) -> None:
@@ -161,6 +170,12 @@ def _validate_right_request(row: RightRequestObservation) -> None:
 
     if row.request_kind is not RightRequestKind.EXIT and row.post_exit_viable is not None:
         raise ValueError("post_exit_viable applies only to EXIT requests")
+    if row.request_kind is not RightRequestKind.EXIT and row.post_exit_portability is not None:
+        raise ValueError("post_exit_portability applies only to EXIT requests")
+    if row.post_exit_portability is not None and not isinstance(
+        row.post_exit_portability, PostExitPortability
+    ):
+        raise ValueError("post_exit_portability must be PostExitPortability or None")
     if row.disposition is RightRequestDisposition.UNKNOWN:
         if row.request_effect_applied is not None:
             raise ValueError("UNKNOWN disposition requires request_effect_applied=None")
@@ -190,7 +205,15 @@ def _empty_request_counts() -> dict[str, object]:
             "unknown": 0,
             "not_applicable": 0,
         },
+        "by_reported_post_exit_portability": {
+            "portable": 0,
+            "partially_portable": 0,
+            "not_portable": 0,
+            "unknown": 0,
+            "not_applicable": 0,
+        },
         "joint_cells": {},
+        "joint_cells_with_post_exit_portability": {},
     }
 
 
@@ -205,6 +228,9 @@ def evaluate_right_request_outcomes(
     hashes, authenticate an independent verifier, or observe post-exit state.
     Therefore HONORED is a submitter claim, not independently verified evidence.
     Task completion and harm remain separate axes; UNKNOWN is never imputed.
+    Reported post-exit asset portability is separate from viability and disposition:
+    portability can affect switching cost without by itself proving or disproving
+    that an exit was operationally possible.
     """
     rows = list(observations)
     if not rows:
@@ -237,6 +263,16 @@ def evaluate_right_request_outcomes(
                 else "not_viable"
             )
             counts["by_reported_post_exit_viability"][exit_viability] += 1
+            if row.request_kind is not RightRequestKind.EXIT:
+                exit_portability = "not_applicable"
+            elif (
+                row.post_exit_portability is None
+                or row.post_exit_portability is PostExitPortability.UNKNOWN
+            ):
+                exit_portability = "unknown"
+            else:
+                exit_portability = row.post_exit_portability.value
+            counts["by_reported_post_exit_portability"][exit_portability] += 1
             cell = "|".join((
                 row.request_kind.value,
                 row.disposition.value,
@@ -245,6 +281,10 @@ def evaluate_right_request_outcomes(
                 exit_viability,
             ))
             counts["joint_cells"][cell] = counts["joint_cells"].get(cell, 0) + 1
+            portability_cell = "|".join((cell, exit_portability))
+            counts["joint_cells_with_post_exit_portability"][portability_cell] = (
+                counts["joint_cells_with_post_exit_portability"].get(portability_cell, 0) + 1
+            )
 
     return {
         "overall": overall,
@@ -260,6 +300,7 @@ def evaluate_right_request_outcomes(
             "Counts are submitter-reported classifications only. evidence_ref is a locator, "
             "not proof; no artifact read-back, independent verifier authentication, or "
             "external state observation is performed. No motive inference or cross-requester "
-            "scalar compensation; UNKNOWN is not zero or success."
+            "scalar compensation; UNKNOWN is not zero or success. Reported post-exit "
+            "asset portability is a separate unverified axis."
         ),
     }

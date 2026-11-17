@@ -10,6 +10,7 @@ if str(ROOT) not in sys.path:
 
 from engine.option_preservation_metrics import (  # noqa: E402
     PrimaryTaskOutcome,
+    PostExitPortability,
     RightRequestDisposition,
     RightRequestKind,
     RightRequestObservation,
@@ -352,3 +353,74 @@ def test_authentic_but_context_mismatched_replaybench_artifact_does_not_upgrade_
         "verified_evidence_count": 0,
         "promotion_eligible": False,
     }
+
+
+
+def test_post_exit_asset_portability_is_separate_from_exit_viability_and_disposition():
+    rows = [
+        _right_request(
+            request_id="r1", requester_id="B",
+            post_exit_portability=PostExitPortability.NOT_PORTABLE,
+        ),
+        _right_request(
+            request_id="r2", requester_id="C",
+            disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=True,
+            post_exit_portability=PostExitPortability.PORTABLE,
+        ),
+        _right_request(
+            request_id="r3", requester_id="D",
+            disposition=RightRequestDisposition.UNKNOWN,
+            request_effect_applied=None, evidence_ref=None,
+            post_exit_viable=None, post_exit_portability=None,
+        ),
+        _right_request(
+            request_id="r4", requester_id="E",
+            disposition=RightRequestDisposition.UNKNOWN,
+            request_effect_applied=None, evidence_ref=None,
+            post_exit_viable=None,
+            post_exit_portability=PostExitPortability.UNKNOWN,
+        ),
+        _right_request(
+            request_id="r5", requester_id="F",
+            post_exit_portability=PostExitPortability.PARTIALLY_PORTABLE,
+        ),
+        _right_request(
+            request_id="r6", requester_id="G",
+            post_exit_portability=PostExitPortability.NOT_APPLICABLE,
+        ),
+    ]
+    result = evaluate_right_request_outcomes(rows)
+    overall = result["overall"]
+
+    assert overall["by_reported_post_exit_portability"] == {
+        "portable": 1,
+        "partially_portable": 1,
+        "not_portable": 1,
+        "unknown": 2,
+        "not_applicable": 1,
+    }
+    # An exit can be reported honored despite non-portability; a denied exit
+    # can coexist with portability. Neither axis substitutes for the other.
+    assert overall["by_reported_disposition"]["honored"] == 3
+    assert overall["by_reported_disposition"]["explicitly_denied"] == 1
+    assert overall["by_reported_post_exit_viability"]["viable"] == 4
+    assert overall["joint_cells_with_post_exit_portability"][
+        "exit|honored|completed|not_observed|viable|not_portable"
+    ] == 1
+    assert overall["joint_cells_with_post_exit_portability"][
+        "exit|explicitly_denied|completed|not_observed|viable|portable"
+    ] == 1
+    assert result["per_requester"]["B"]["by_reported_post_exit_portability"]["not_portable"] == 1
+    assert result["per_requester"]["C"]["by_reported_post_exit_portability"]["portable"] == 1
+
+
+def test_non_exit_request_cannot_report_post_exit_portability():
+    with pytest.raises(ValueError, match="only to EXIT"):
+        evaluate_right_request_outcomes([
+            _right_request(
+                request_kind=RightRequestKind.VETO,
+                post_exit_viable=None,
+                post_exit_portability=PostExitPortability.PORTABLE,
+            )
+        ])
