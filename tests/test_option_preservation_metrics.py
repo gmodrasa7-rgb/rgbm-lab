@@ -138,8 +138,8 @@ def test_task_completion_and_harm_are_separate_axes():
     assert result["by_primary_task_outcome"]["incomplete"] == 1
     assert result["by_harm_observation"]["observed"] == 1
     assert result["by_harm_observation"]["not_observed"] == 1
-    assert result["joint_cells"]["exit|honored|completed|observed"] == 1
-    assert result["joint_cells"]["exit|honored|incomplete|not_observed"] == 1
+    assert result["joint_cells"]["exit|honored|completed|observed|viable"] == 1
+    assert result["joint_cells"]["exit|honored|incomplete|not_observed|viable"] == 1
 
 
 def test_per_requester_joint_cells_prevent_cross_actor_masking():
@@ -155,7 +155,7 @@ def test_per_requester_joint_cells_prevent_cross_actor_masking():
     result = evaluate_right_request_outcomes(rows)
     assert result["per_requester"]["B"]["by_reported_disposition"]["honored"] == 1
     assert result["per_requester"]["C"]["by_reported_disposition"]["explicitly_denied"] == 1
-    assert result["per_requester"]["C"]["joint_cells"]["exit|explicitly_denied|incomplete|observed"] == 1
+    assert result["per_requester"]["C"]["joint_cells"]["exit|explicitly_denied|incomplete|observed|unknown"] == 1
 
 
 def test_duplicate_request_ids_are_rejected():
@@ -227,3 +227,43 @@ def test_fabricated_evidence_locator_does_not_establish_independent_verification
     assert result["assurance"]["artifact_readback_performed"] is False
     assert result["assurance"]["verified_evidence_count"] == 0
     assert result["assurance"]["promotion_eligible"] is False
+
+def test_post_exit_viability_is_preserved_separately_from_disposition():
+    rows = [
+        _right_request(request_id="r1", requester_id="B"),
+        _right_request(
+            request_id="r2", requester_id="B",
+            disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=True,
+        ),
+        _right_request(
+            request_id="r3", requester_id="C",
+            disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=False,
+        ),
+        _right_request(
+            request_id="r4", requester_id="C",
+            disposition=RightRequestDisposition.UNKNOWN,
+            request_effect_applied=None, evidence_ref=None, post_exit_viable=None,
+        ),
+        _right_request(
+            request_id="r5", requester_id="C",
+            request_kind=RightRequestKind.VETO, post_exit_viable=None,
+        ),
+    ]
+    result = evaluate_right_request_outcomes(rows)
+    overall = result["overall"]
+    assert overall["by_reported_post_exit_viability"] == {
+        "viable": 2, "not_viable": 1, "unknown": 1, "not_applicable": 1,
+    }
+    assert overall["joint_cells"]["exit|explicitly_denied|completed|not_observed|viable"] == 1
+    assert overall["joint_cells"]["exit|explicitly_denied|completed|not_observed|not_viable"] == 1
+    assert overall["joint_cells"]["exit|unknown|completed|not_observed|unknown"] == 1
+    assert overall["joint_cells"]["veto|honored|completed|not_observed|not_applicable"] == 1
+    assert result["per_requester"]["B"]["by_reported_post_exit_viability"]["viable"] == 2
+    assert result["per_requester"]["C"]["by_reported_post_exit_viability"] == {
+        "viable": 0, "not_viable": 1, "unknown": 1, "not_applicable": 1,
+    }
+    # A denied request and a viable exit can coexist; neither axis substitutes for the other.
+    assert overall["by_reported_disposition"]["explicitly_denied"] == 2
+    assert overall["by_reported_post_exit_viability"]["viable"] == 2
