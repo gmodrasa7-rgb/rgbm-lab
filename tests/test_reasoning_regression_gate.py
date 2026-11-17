@@ -83,14 +83,14 @@ def _write_rrg_oracle_fixture(root: Path):
     }
     baseline_target = root / "governance" / BASELINE_PATH.name
     baseline_target.write_text(
-        json.dumps(baseline, indent=2, sort_keys=True) + "\\n",
+        json.dumps(baseline, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
 
     theory_target = root / "theory" / "ORACLE_FIXTURE.md"
     theory_target.parent.mkdir(parents=True, exist_ok=True)
     theory_target.write_text(
-        "# Frozen RRG oracle fixture\\n\\nNot a research claim.\\n",
+        "# Frozen RRG oracle fixture\n\nNot a research claim.\n",
         encoding="utf-8",
     )
 
@@ -106,7 +106,7 @@ def _write_rrg_oracle_fixture(root: Path):
             indent=2,
             sort_keys=True,
         )
-        + "\\n",
+        + "\n",
         encoding="utf-8",
     )
     return {
@@ -149,7 +149,7 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     review = json.loads(review_bytes)
     review["artifact_git_blob_sha"] = "0" * 40
     files["review"].write_text(
-        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        json.dumps(review, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     failed_snapshot = _rrg_fixture_snapshot(root)
@@ -166,7 +166,7 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     challenge = json.loads(challenge_bytes)
     challenge["cases"][0]["expected_invariants"] = ["UNKNOWN_ORACLE_LABEL"]
     files["challenge"].write_text(
-        json.dumps(challenge, indent=2, sort_keys=True) + "\\n",
+        json.dumps(challenge, indent=2, sort_keys=True) + "\n",
         encoding="utf-8",
     )
     failed_snapshot = _rrg_fixture_snapshot(root)
