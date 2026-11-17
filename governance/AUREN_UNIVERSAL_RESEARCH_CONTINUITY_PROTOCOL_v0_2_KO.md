@@ -457,7 +457,7 @@ v0.2는 v0.1의 공통 기억·근거·실패·완전성 규약을 보존하면�
 - 동기화·회상·완전성 벤치마크
 - 실제 구현과 규약 문서 존재를 분리하는 상태 보고
 
-**구현 상태:** 이 문서의 v0.2 규약은 DRAFT다. AUREN-9 PR #8 Draft branch에는 Schema v10 로컬 outbox/inbox/receipt/quarantine 후보 구현이 있으며 exact-head CI에서 전체 40개 테스트와 Python 컴파일이 통과했다. 이 코드는 아직 main에 병합되지 않았고 PR #6의 선행 통합 후보에 의존한다. 네트워크 전송, 원격 receipt 전달, 자동 worker, exponential backoff, aggregate-version 충돌 해결, canonical ID crosswalk, cross-repository/multi-device rollout, dependency propagation, 독립 백업 복구는 미구현 또는 미검증이다. 저장소 간 일괄 적용을 완료했다고 주장하지 않는다.
+**구현 상태:** 이 문서의 v0.2 규약은 DRAFT다. AUREN-9 PR #9 Draft branch에는 Schema v10 로컬 outbox/inbox/receipt/quarantine 후보 구현이 있으며 exact-head CI run #136에서 전체 40개 테스트와 Python 컴파일이 통과했다. 이 코드는 아직 main에 병합되지 않았고 PR #6의 선행 통합 후보에 의존한다. 네트워크 전송, 원격 receipt 전달, 자동 worker, exponential backoff, aggregate-version 충돌 해결, canonical ID crosswalk, cross-repository/multi-device rollout, dependency propagation, 독립 백업 복구는 미구현 또는 미검증이다. 저장소 간 일괄 적용을 완료했다고 주장하지 않는다.
 
 ## 24. 선행 표준·설계 근거
 
@@ -501,3 +501,29 @@ v0.2는 v0.1의 공통 기억·근거·실패·완전성 규약을 보존하면�
 - 장애 복구, 백업 복원, replay 및 RPO/RTO 시험
 
 따라서 현재 판정은 **LOCAL_PRIMITIVES_IMPLEMENTED_IN_DRAFT / CI_VERIFIED / DISTRIBUTED_SYNC_NOT_IMPLEMENTED**다. 이 상태는 main 반영이나 운영 배포를 뜻하지 않는다.
+
+
+## 26. 2026-11-17 sender/receiver receipt 경계 재검토
+
+PR #8의 40개 테스트가 통과한 뒤 독립 정적 검토에서 sender DB와 receiver DB를 구분하지 않는 감사 결함을 발견했다. receiver-local inbox/receipt를 sender DB에도 복제해야만 ACK를 검증하는 기존 구조는 실제 분리 DB 경계와 맞지 않았다.
+
+수정 후보(PR #9):
+- Receiver DB: inbox, domain apply callback, durable receipt를 동일 트랜잭션으로 기록.
+- Receiver receipt: get_receipt()로 원본 수신 DB에서 읽어 전달 가능한 envelope로 반환.
+- Sender DB: 반환된 receipt envelope와 digest를 해당 outbox row에 별도 저장하고 event_id, payload hash, target, outcome을 대조한 뒤 ACK.
+- Sync audit: receiver의 inbox↔receipt와 sender의 outbox↔returned receipt를 각각 검증.
+- 동일 receipt로 ACK를 재호출해도 결과가 바뀌지 않도록 멱등 처리.
+
+검증:
+- PR #9: https://github.com/gmodrasa7-rgb/AUREN-9/pull/9 (OPEN / DRAFT / UNMERGED)
+- Exact head: `e76c66ec2390be168e9681342cc6e1821805648a`
+- GitHub Actions run #136 / ID `44076054592`: SUCCESS
+- 전체 40 tests, 그중 동기화 전용 17 tests; Python compilation 통과.
+- PR #8의 선행 40-test 통과 결과는 당시 테스트가 발견하지 못한 결함을 포함한 역사적 결과로 보존한다.
+
+남은 한계:
+- receipt envelope의 실제 네트워크 전송·인증은 구현되지 않았다. 현재는 API 경계와 로컬 DB 동작만 검증했다.
+- SHA-256은 receipt content consistency 확인이지 발신자 인증 또는 전자서명이 아니다.
+- aggregate-version 충돌 감지, 자동 worker/backoff, canonical owner crosswalk, multi-repository rollout은 미구현이다.
+
+판정: **LOCAL_PRIMITIVES_IMPLEMENTED_IN_DRAFT / CI_VERIFIED / REMOTE_RECEIPT_TRANSPORT_NOT_IMPLEMENTED**.
