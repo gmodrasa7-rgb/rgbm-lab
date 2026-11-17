@@ -137,3 +137,31 @@ DOI는 검증된 논문 출처의 식별자로 사용하고, PI-DLMS의 LIT-... 
 - GitHub REST Git Blobs: https://docs.github.com/en/rest/git/blobs
 
 위 표준은 표현·출처·버전 연결의 설계 근거다. AUREN 또는 Project Intersection에서 자동 연결의 정밀도·재현율이 실증됐다는 뜻이 아니다.
+
+
+## 10. 읽기 증거 스냅샷
+
+아래는 2026-11-17에 실제 read-back한 Git blob SHA다. 이는 각 파일 내용의 버전 지문이며 repository HEAD commit SHA나 원저자 진위의 독립 인증을 뜻하지 않는다. private 자료는 비공개 저장소 내부 참조로만 유지한다.
+
+| 저장소 | 경로 | ref | Git blob SHA |
+|---|---|---|---|
+| rgbm-lab | README.md | main | c246b7da6c1824be7393f5ba0bc615358586f884 |
+| rgbm-lab | DOMAIN_MANIFEST.json | main | c61763d23219fbf0240253a5918f40bda98752c8 |
+| rgbm-lab | docs/index/CROSS_REPOSITORY_PORTAL_2026-10-10_KO.md | main | 74766d53a3618dc55c414b433f605daa0b6aa02b |
+| PI-DLMS | README.md | main | daeb3817d87938e8211897d469c9bb4245bf0d2d |
+| PI-DLMS | registry/research_consolidation_2026-10-29.v1.0.0.json | main | 745d2faba63c60d162a190d568822bf6076ecf8b |
+| rgbm-lab-improvements | README.md | main | 4d8e6ea696e2c992f499f8dc81b98ea83743873e |
+| rgbm-lab-improvements | CANONICAL_INDEX_KO.md | main | 59ff7cfc2ed46ffe152b594f1c677912677d1106 |
+| rgbm-lab-improvements | state/CLAIM_STATE.json | main | 91a5a77dd092ec721880cf4cbb72a50b33329713 |
+| project-intersection-public | README.md | main | 1b17caefeffad5457e3779e7ebebc193e4841157 |
+| project-intersection-public | research/PUBLIC_EVIDENCE_INDEX_EN.md | main | bb8f749523c5ce3d5d41c0cbc75afa5c7e0fadac |
+| P-CHRONICLE | README.md | main | 835868b44198a194fcba6847d0a41b77049cc2a5 |
+| P-CHRONICLE | MIGRATION_MANIFEST_v0_2_2.json | main | e87141fb41ad8729fe7d05e59f6fcf9403f238d6 |
+| P-CHRONICLE | docs/recovery/chronicle/EVENTS_v0_2_1.json | main | 7fc472880571c1ee74a93b2e8dc97a2021eb9415 |
+| AUREN-9 | README.md | main | 003f6ced77f086c658cfe7af6849091913634b82 |
+| AUREN-9 | tools/auren_sync.py | validation/outbox-v10-ack-receipt-audit-20261117 | 319e6e2569384b33f1e4b492b570d3696664aace |
+| AUREN-9 | database/schema.sql | validation/outbox-v10-ack-receipt-audit-20261117 | cb1dc84754fc71843270609ed82f674d362149b2 |
+| AUREN-9 | tests/test_auren_sync.py | validation/outbox-v10-ack-receipt-audit-20261117 | 9b1832bd4edddfaae2cad5fcca356e1fb339b8c0 |
+| Coer | README.md | main | c0eb348958e4e6d94fb8633340b0812b269d188f |
+
+Coer는 README 역할·경계 확인만 했다. 개인 운영 세부 파일·task IDs·민감 데이터는 이 목록에 포함하지 않았다.
