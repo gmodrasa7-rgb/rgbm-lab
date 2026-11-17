@@ -257,5 +257,6 @@
       "ref": "main",
       "content_scope": "README_ONLY"
     }
-  ]
+  ],
+  "hash_caveat": "Git blob SHA-1 is used only as a repository-native revision/readback identifier; it is not an independent authenticity guarantee or adversarial collision-resistant signature. Add external SHA-256 manifests, signed attestations, and independently stored copies for stronger tamper evidence."
 }
