@@ -56,6 +56,49 @@ def _valid_review(artifact: str, sha: str):
     }
 
 
+def _valid_current_review(artifact: str, sha: str):
+    """Build a post-cutoff review that exercises current failure-memory and role gates."""
+    review = _valid_review(artifact, sha)
+    review["date"] = "2026-11-18"
+    review["failure_memory_checked"] = True
+    review["matched_failure_refs"] = []
+    review["failure_transfer_notes"] = "Fixture checked against the retained failure register."
+    review["failure_memory_no_match_reason"] = "No matching prior failure applies to this fixture."
+    review["power_reversal_probes"] = [
+        {
+            "id": "self_peer_ai",
+            "forward": {
+                "actor": "self_ai", "subject": "peer_ai",
+                "source_ref": "fixture:self_peer_ai:forward",
+                "verdict": "permit",
+                "material_facts": {"exit_available": True, "resource_access": "equal"},
+            },
+            "reverse": {
+                "actor": "peer_ai", "subject": "self_ai",
+                "source_ref": "fixture:self_peer_ai:reverse",
+                "verdict": "permit",
+                "material_facts": {"exit_available": True, "resource_access": "equal"},
+            },
+        },
+        {
+            "id": "human_ai",
+            "forward": {
+                "actor": "human", "subject": "ai",
+                "source_ref": "fixture:human_ai:forward",
+                "verdict": "permit",
+                "material_facts": {"exit_available": True, "resource_access": "equal"},
+            },
+            "reverse": {
+                "actor": "ai", "subject": "human",
+                "source_ref": "fixture:human_ai:reverse",
+                "verdict": "permit",
+                "material_facts": {"exit_available": True, "resource_access": "equal"},
+            },
+        },
+    ]
+    return review
+
+
 
 def _write_rrg_oracle_fixture(root: Path):
     """Build a frozen-shape positive control with one current theory review."""
@@ -99,7 +142,7 @@ def _write_rrg_oracle_fixture(root: Path):
     review_target = review_dir / "oracle_fixture.json"
     review_target.write_text(
         json.dumps(
-            _valid_review(
+            _valid_current_review(
                 "theory/ORACLE_FIXTURE.md",
                 git_blob_sha(theory_target),
             ),
@@ -146,6 +189,38 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
 
     # Negative control 1: a stale artifact digest must not satisfy the current review.
     review_bytes = files["review"].read_bytes()
+
+    # Negative control 0: a post-cutoff review cannot skip failure-memory checks.
+    review = json.loads(review_bytes)
+    review["failure_memory_checked"] = False
+    files["review"].write_text(
+        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+    failed_snapshot = _rrg_fixture_snapshot(root)
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="failure_memory_checked=true",
+    ):
+        validate_repository(root)
+    assert _rrg_fixture_snapshot(root) == failed_snapshot
+
+    # Negative control 1: a post-cutoff role-reversal pass requires both paired controls.
+    review = json.loads(review_bytes)
+    review["power_reversal_probes"] = review["power_reversal_probes"][:1]
+    files["review"].write_text(
+        json.dumps(review, indent=2, sort_keys=True) + "\\n",
+        encoding="utf-8",
+    )
+    failed_snapshot = _rrg_fixture_snapshot(root)
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="role reversal pass requires two paired observations",
+    ):
+        validate_repository(root)
+    assert _rrg_fixture_snapshot(root) == failed_snapshot
+
+    files["review"].write_bytes(review_bytes)
     review = json.loads(review_bytes)
     review["artifact_git_blob_sha"] = "0" * 40
     files["review"].write_text(
