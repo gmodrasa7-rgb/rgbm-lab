@@ -28,6 +28,15 @@
 
 G0는 연구결론을 증명하지 않는다. 연구가 결론을 조작·과장·분실하지 않게 하는 운영규칙이다.
 
+## G0-A — AUREN 통합 연속성·교차 저장소 정체성 (DRAFT)
+
+- [AUREN Universal Research Continuity Protocol v0.2](AUREN_UNIVERSAL_RESEARCH_CONTINUITY_PROTOCOL_v0_2_KO.md) — 최신 초안. 기존 정본을 대체하지 않는 비파괴 적용 후보
+- [AUREN Universal Research Continuity Protocol v0.1](AUREN_UNIVERSAL_RESEARCH_CONTINUITY_PROTOCOL_v0_1_KO.md) — v0.2의 변경 전 계보 보존
+- [AUREN Repository Identity Crosswalk v0.1](AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1_KO.md) — 저장소·자료·주장 ID를 합치지 않고 연결하는 읽기 전용 감사 초안
+- [기계판독 교차 저장소 정체성 레지스트리](AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1.json) — 위 초안의 기계판독 대응본
+
+**권위 경계:** 네 파일 모두 Draft다. 이 색인 등재는 정본 승격·자동 동기화·타 저장소 권한 부여를 의미하지 않는다.
+
 ## G1 — 거버넌스 연구·헌법 후보
 
 - `FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md` — current founder-null·독립복구·snapshot/hash·저장권력 역할반전 프로토콜

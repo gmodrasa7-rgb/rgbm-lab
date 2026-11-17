@@ -4,7 +4,8 @@
 - 기준 main commit: `51800632f6cfad691a549f321a7e112dd62e4bd8`
 - 기준 Git tree: `1477230d69922d72d449202790b1a39b1ea47f70`, `truncated=false`
 - **2026-10-13 증분 경로 갱신:** 기존 1542 + 발견 누락 3 = **1545개**. 아래 2026-10-12 source commit/tree SHA는 역사적 스냅샷이며 새 커밋을 검증했다는 뜻이 아니다. 현재 PR의 경로집합은 GitHub CI로 별도 검사.
-- **2026-10-13 기여자 존속 적용 경로 +1:** 현재 PR 기준 역할 경로 1546개로 CI 재대조 예정, 이전 스냅샷 이력 유지.
+- **2026-10-13 기여자 존속 적용 경로 +1:** 당시 PR 기준 1546개 역할 경로의 CI 재대조를 기록한 역사적 문구다.
+- **2026-11-17 PR #173 branch-only delta:** 4개 governance 경로를 분류·색인에 추가해 총 1556개 경로를 나열한다. Draft branch only; main unchanged; exact-head path equality remains subject to CI.
 - 경로 존재만 검증. 주장·유전자·의도·인과·독립 복제의 증거가 아님.
 - 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
@@ -15,9 +16,9 @@
 - THEORY_ACTIVE: 107
 - RESEARCH_DESIGN: 96
 - EVIDENCE_TESTS: 374
-- GOVERNANCE_PROCESS: 144
+- GOVERNANCE_PROCESS: 147
 - EXECUTION_REPRODUCTION: 126
-- STATE_REGISTRY: 75
+- STATE_REGISTRY: 76
 - REVIEW_AUDIT: 174
 - PROVENANCE_ARCHIVE: 270
 - METHODS_SUPPORT: 124
@@ -808,7 +809,7 @@
 - `evidence/2026-10-12/ISHPP_REMOTE_ROBOT_PROCUREMENT_20261012T0328KST_CASE_KO.md`
 - `evidence/2026-10-12/ISHPP_REMOTE_ROBOT_PROCUREMENT_CANDIDATE_20261012T0328KST_KO.md`
 
-## GOVERNANCE_PROCESS — 144
+## GOVERNANCE_PROCESS — 147
 
 ### AUTHORSHIP_CITATION_METADATA — 2
 
@@ -849,8 +850,11 @@
 
 - `governance/FOUNDER_NULL_OPEN_CONTINUITY_PROTOCOL_v0_2_KO.md`
 
-### GOVERNANCE_ARTIFACT — 105
+### GOVERNANCE_ARTIFACT — 108
 
+- `governance/AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1_KO.md`
+- `governance/AUREN_UNIVERSAL_RESEARCH_CONTINUITY_PROTOCOL_v0_1_KO.md`
+- `governance/AUREN_UNIVERSAL_RESEARCH_CONTINUITY_PROTOCOL_v0_2_KO.md`
 - `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_EN.md`
 - `governance/AUTOMATION_CAPACITY_GOVERNOR_2026-09-15_KO.md`
 - `governance/BIAS_CONTROL_PROTOCOL_2026-09-18_EN.md`
@@ -1148,7 +1152,11 @@
 - `tools/research_architecture/inspect_registry.py`
 - `tools/research_architecture/test_build_index.py`
 
-## STATE_REGISTRY — 75
+## STATE_REGISTRY — 76
+
+### CROSS_REPOSITORY_IDENTITY_MAP — 1
+
+- `governance/AUREN_REPOSITORY_IDENTITY_CROSSWALK_v0_1.json`
 
 ### INCREMENTAL_UNREVIEWED — 3
 
