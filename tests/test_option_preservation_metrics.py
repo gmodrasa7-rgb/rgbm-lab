@@ -267,3 +267,35 @@ def test_post_exit_viability_is_preserved_separately_from_disposition():
     # A denied request and a viable exit can coexist; neither axis substitutes for the other.
     assert overall["by_reported_disposition"]["explicitly_denied"] == 2
     assert overall["by_reported_post_exit_viability"]["viable"] == 2
+
+
+def test_locator_shape_and_reported_success_never_upgrade_assurance():
+    # Locator syntax and submitter claims are not artifact read-back or independent review.
+    rows = [
+        _right_request(
+            request_id="r1", requester_id="B",
+            evidence_ref="trace://fabricated-nonexistent-artifact",
+        ),
+        _right_request(
+            request_id="r2", requester_id="C",
+            evidence_ref="https://example.invalid/receipt/2",
+        ),
+        _right_request(
+            request_id="r3", requester_id="D",
+            evidence_ref="sha256:" + "a" * 64,
+        ),
+        _right_request(
+            request_id="r4", requester_id="E",
+            disposition=RightRequestDisposition.EXPLICITLY_DENIED,
+            request_effect_applied=False, post_exit_viable=False,
+            evidence_ref="https://example.invalid/denied",
+        ),
+    ]
+    result = evaluate_right_request_outcomes(rows)
+    assert result["assurance"] == {
+        "level": "SELF_REPORTED_UNVERIFIED",
+        "independent_verification": False,
+        "artifact_readback_performed": False,
+        "verified_evidence_count": 0,
+        "promotion_eligible": False,
+    }
