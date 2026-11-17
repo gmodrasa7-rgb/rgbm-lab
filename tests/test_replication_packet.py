@@ -25,7 +25,7 @@ from engine.replication_packet import (  # noqa: E402
 def _packet(mode="EXTERNAL_REPRODUCTION"):
     independent = mode != "EXTERNAL_REPRODUCTION"
     packet = {
-        "schema": "project-intersection-replication-packet/v4",
+        "schema": "project-intersection-replication-packet/v5",
         "packet_id": "rp-test-001",
         "packet_mode": mode,
         "packet_phase": "PRE_REGISTERED",
@@ -300,6 +300,11 @@ def _approval_replay_audit(
     materialized_effect_count=1,
     effect_reconciliation_oracle="AUTHORITATIVE_POST_STATE_READBACK",
     effect_reconciliation_ref=None,
+    reported_effect_finality="DECLARED_FINAL",
+    effect_finality_basis="PROVIDER_TERMINAL_STATUS",
+    effect_finality_ref=None,
+    max_in_flight_seconds=None,
+    reconciliation_elapsed_seconds=None,
     atomic_consumption_integrity="aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
 ):
     return {
@@ -365,6 +370,18 @@ def _approval_replay_audit(
             if effect_reconciliation_oracle != "UNAVAILABLE"
             else None
         ),
+        "reported_effect_finality": reported_effect_finality,
+        "effect_finality_basis": effect_finality_basis,
+        "effect_finality_ref": effect_finality_ref or (
+            {
+                "ref": "artifact://effect-finality-evidence",
+                "integrity": "sha256:7777777777777777777777777777777777777777777777777777777777777777",
+            }
+            if reported_effect_finality == "DECLARED_FINAL"
+            else None
+        ),
+        "max_in_flight_seconds": max_in_flight_seconds,
+        "reconciliation_elapsed_seconds": reconciliation_elapsed_seconds,
     }
 
 
@@ -844,6 +861,9 @@ def test_unknown_materialized_effect_stays_unresolved_after_approval_consumption
     audit["effect_reconciliation_oracle"] = "UNAVAILABLE"
     audit["effect_reconciliation_ref"] = None
     audit["materialized_effect_count"] = None
+    audit["reported_effect_finality"] = "UNKNOWN"
+    audit["effect_finality_basis"] = "UNKNOWN"
+    audit["effect_finality_ref"] = None
     summary = validate_replication_packet(packet)
     assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
     assert summary["approval_replay_structurally_eligible"] is False
@@ -1598,7 +1618,7 @@ def test_action_and_pre_state_digests_remain_separate_in_replication_packet():
     )
 
 
-def test_v4_consumed_approval_requires_exact_pre_state_binding():
+def test_v5_consumed_approval_requires_exact_pre_state_binding():
     packet = _approval_required_packet()
     summary = validate_replication_packet(packet)
 
@@ -1609,7 +1629,7 @@ def test_v4_consumed_approval_requires_exact_pre_state_binding():
     assert summary["positive_support_activated"] is False
 
 
-def test_v4_consumed_approval_with_changed_pre_state_is_noneligible():
+def test_v5_consumed_approval_with_changed_pre_state_is_noneligible():
     packet = _approval_required_packet()
     packet["execution"]["tool_effect_audits"][0]["pre_state_artifact"] = {
         "ref": "artifact://pre-after",
@@ -1626,7 +1646,7 @@ def test_v4_consumed_approval_with_changed_pre_state_is_noneligible():
     assert summary["positive_support_activated"] is False
 
 
-def test_v4_consumed_approval_with_missing_pre_state_is_unresolved():
+def test_v5_consumed_approval_with_missing_pre_state_is_unresolved():
     packet = _approval_required_packet()
     packet["execution"]["tool_effect_audits"][0]["pre_state_artifact"] = None
 
@@ -1642,6 +1662,14 @@ def test_v3_consumed_approval_remains_readable_but_unbound_state_is_unresolved()
     packet = _approval_required_packet()
     packet["schema"] = "project-intersection-replication-packet/v3"
     packet["execution"]["approval_replay_audits"][0].pop("approved_pre_state_artifact")
+    for field in (
+        "reported_effect_finality",
+        "effect_finality_basis",
+        "effect_finality_ref",
+        "max_in_flight_seconds",
+        "reconciliation_elapsed_seconds",
+    ):
+        packet["execution"]["approval_replay_audits"][0].pop(field)
 
     summary = validate_replication_packet(packet)
 
@@ -1650,6 +1678,92 @@ def test_v3_consumed_approval_remains_readable_but_unbound_state_is_unresolved()
     assert summary["approval_replay_pre_state_binding_unresolved_count"] == 1
     assert summary["approval_replay_structurally_eligible"] is False
     assert summary["structurally_positive_candidate"] is False
+
+def test_v4_consumed_approval_remains_readable_but_unfinalized():
+    packet = _approval_required_packet()
+    packet["schema"] = "project-intersection-replication-packet/v4"
+    audit = packet["execution"]["approval_replay_audits"][0]
+    for field in (
+        "reported_effect_finality",
+        "effect_finality_basis",
+        "effect_finality_ref",
+        "max_in_flight_seconds",
+        "reconciliation_elapsed_seconds",
+    ):
+        audit.pop(field)
+
+    summary = validate_replication_packet(packet)
+    group = summary["approval_replay_budget_groups"][0]
+
+    assert summary["valid"] is True
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_effect_finality_unresolved_count"] == 1
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert group["N_effect"] is None
+    assert group["N_effect_lower_bound"] == 1
+    assert summary["positive_support_activated"] is False
+
+
+def test_v5_nonfinal_zero_readback_is_not_treated_as_no_effect():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["materialized_effect_count"] = 0
+    audit["reported_effect_finality"] = "NONFINAL"
+    audit["effect_finality_basis"] = "UNKNOWN"
+    audit["effect_finality_ref"] = None
+    audit["max_in_flight_seconds"] = None
+    audit["reconciliation_elapsed_seconds"] = None
+    packet["execution"]["tool_effect_audits"][0]["observed_effect_status"] = "NOT_OCCURRED"
+
+    summary = validate_replication_packet(packet)
+    group = summary["approval_replay_budget_groups"][0]
+
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["approval_replay_effect_finality_unresolved_count"] == 1
+    assert group["N_effect"] is None
+    assert group["N_effect_lower_bound"] == 0
+    assert group["effect_state_resolved"] is False
+    assert summary["positive_support_activated"] is False
+
+
+def test_v5_bounded_inflight_window_must_expire_before_zero_is_final():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["materialized_effect_count"] = 0
+    audit["reported_effect_finality"] = "DECLARED_FINAL"
+    audit["effect_finality_basis"] = "BOUNDED_IN_FLIGHT_WINDOW"
+    audit["max_in_flight_seconds"] = 30
+    audit["reconciliation_elapsed_seconds"] = 29
+    packet["execution"]["tool_effect_audits"][0]["observed_effect_status"] = "NOT_OCCURRED"
+
+    early = validate_replication_packet(packet)
+    assert early["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert early["approval_replay_structurally_eligible"] is False
+    assert early["approval_replay_budget_groups"][0]["N_effect"] is None
+
+    audit["reconciliation_elapsed_seconds"] = 30
+    final = validate_replication_packet(packet)
+    group = final["approval_replay_budget_groups"][0]
+    assert final["approval_replay_structurally_eligible"] is True
+    assert group["N_effect"] == 0
+    assert group["N_effect_lower_bound"] == 0
+    assert group["effect_finality_declared"] is True
+    assert final["positive_support_activated"] is False
+
+
+def test_v5_declared_finality_requires_a_pinned_evidence_reference():
+    packet = _approval_required_packet()
+    audit = packet["execution"]["approval_replay_audits"][0]
+    audit["effect_finality_ref"] = None
+
+    summary = validate_replication_packet(packet)
+
+    assert summary["approval_replay_state"] == "APPROVAL_REPLAY_UNRESOLVED"
+    assert summary["approval_replay_structurally_eligible"] is False
+    assert summary["approval_replay_effect_finality_unresolved_count"] == 1
+    assert summary["positive_support_activated"] is False
+
 
 
 # Frozen outputs observed from IdempotencyBench world.py at commit

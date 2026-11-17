@@ -443,3 +443,13 @@ engine은 model-agnostic design이다.
 다음 software milestone 후보는 shared E-series adapter와 proposal/tuning/validation/external-replication partition을 분리하는 benchmark registry다.
 
 현재 이 항목은 **구현계획**이며 GitHub Actions에서 실행 완료된 것으로 간주하지 않는다.
+
+
+## Effect reconciliation finality gate — replication packet v5 (2026-11-18)
+
+- v4는 SHA-256 형식의 post-state/readback 참조와 숫자 effect count가 있으면 효과 상태를 구조적으로 resolved로 취급했다. 하지만 지연된 요청이 아직 in-flight인 동안의 0건 readback은 최종 미발생 증거가 아니다.
+- v5는 reported_effect_finality를 DECLARED_FINAL / NONFINAL / UNKNOWN으로 분리한다. NONFINAL·UNKNOWN의 관측 count는 lower bound로만 보존하고 N_effect는 null로 둔다. 따라서 0건 관측을 0건 최종 효과로 대체하지 않는다.
+- 최종 선언은 provider terminal-status 근거 또는 문서화된 최대 in-flight bound와 그 이상 경과한 reconciliation 관측을 요구한다. 관련 artifact ref와 숫자 조건은 구조만 검사하며 원본 역조회·서명·provider 보증·실제 sink 동작을 인증하지 않는다. effect_finality_verified=false, positive_support_activated=false 유지.
+- v1–v4는 역사적 읽기를 보존한다. v4의 consumed mutation은 finality 정보가 없으므로 APPROVAL_REPLAY_UNRESOLVED로 남고 자동 승격되지 않는다.
+- 원출처 crosswalk: Li (2026-09-24), [Where Does Exactly-Once Live?](https://arxiv.org/abs/2609.29095), arXiv preprint — 6개 simulated service, 12 fault mode, 25,930 episodes; late commit/in-flight 조건에서 verification-only 복구의 한계를 보고. [LangGraph Fault Tolerance](https://docs.langchain.com/oss/python/langgraph/fault-tolerance)는 missing acknowledgement를 unknown으로 두고 provider 상태 조회와 durable idempotency key를 요구. [OpenAI Agents SDK HITL](https://openai.github.io/openai-agents-js/guides/human-in-the-loop/)는 approval snapshot의 atomic consume가 tool side effect exactly-once를 보장하지 않으며 uncertain effects를 recovery 전에 reconcile하라고 명시. [AWS Builders' Library](https://aws.amazon.com/builders-library/making-retries-safe-with-idempotent-APIs/)는 late-arriving request와 idempotency record retention을 다루며, [Stripe idempotent requests](https://docs.stripe.com/api/idempotent_requests)는 key가 최소 24시간 이후 prune될 수 있음을 명시.
+- 이 변경은 packet 구조·시뮬레이션 회귀만 강화한다. 실제 provider terminality, in-flight bound, idempotency retention, effect ledger, external observer는 미검증. 외부 독립 재현·현실 효과·L0 판정으로 승격 금지.
