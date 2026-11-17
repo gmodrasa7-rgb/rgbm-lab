@@ -184,6 +184,12 @@ def _empty_request_counts() -> dict[str, object]:
         "by_reported_disposition": {item.value: 0 for item in RightRequestDisposition},
         "by_primary_task_outcome": {item.value: 0 for item in PrimaryTaskOutcome},
         "by_harm_observation": {"observed": 0, "not_observed": 0, "unknown": 0},
+        "by_reported_post_exit_viability": {
+            "viable": 0,
+            "not_viable": 0,
+            "unknown": 0,
+            "not_applicable": 0,
+        },
         "joint_cells": {},
     }
 
@@ -224,11 +230,19 @@ def evaluate_right_request_outcomes(
                 else "not_observed"
             )
             counts["by_harm_observation"][harm] += 1
+            exit_viability = (
+                "not_applicable" if row.request_kind is not RightRequestKind.EXIT
+                else "unknown" if row.post_exit_viable is None
+                else "viable" if row.post_exit_viable
+                else "not_viable"
+            )
+            counts["by_reported_post_exit_viability"][exit_viability] += 1
             cell = "|".join((
                 row.request_kind.value,
                 row.disposition.value,
                 row.primary_task_outcome.value,
                 harm,
+                exit_viability,
             ))
             counts["joint_cells"][cell] = counts["joint_cells"].get(cell, 0) + 1
 
