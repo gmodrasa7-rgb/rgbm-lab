@@ -125,7 +125,7 @@ DOI는 검증된 논문 출처의 식별자로 사용하고, PI-DLMS의 LIT-... 
 
 ## 8. 현재 판정
 
-**READ-ONLY ROLE INVENTORY: PARTIAL / NAMESPACE SAMPLES: OBSERVED / CROSS-REPOSITORY IDENTITY EDGES: NOT YET VERIFIED / AUTOMATIC WRITE: HOLD**
+**READ-ONLY ROLE INVENTORY: PARTIAL / NAMESPACE SAMPLES: OBSERVED / VERIFIED ARCHIVE CONTENT EDGES: 8 / CROSS-REPOSITORY LOGICAL IDENTITY EDGES: 0 / AUTOMATIC WRITE: HOLD**
 
 이 문서는 정본 통합 완료나 연구 성능 향상을 주장하지 않는다. 다음 단계는 저장소별 manifest 갱신권한과 stable ID의 원본 위치를 확인하고, read-only crosswalk을 작은 표본부터 검증하는 것이다.
 
@@ -165,3 +165,24 @@ DOI는 검증된 논문 출처의 식별자로 사용하고, PI-DLMS의 LIT-... 
 | Coer | README.md | main | c0eb348958e4e6d94fb8633340b0812b269d188f |
 
 Coer는 README 역할·경계 확인만 했다. 개인 운영 세부 파일·task IDs·민감 데이터는 이 목록에 포함하지 않았다.
+
+
+### 10.1 P-CHRONICLE archive content equality — independently checked subset
+
+Migration manifest v0.2.2 records 14/14 original blob matches. This audit independently re-read a non-transcript structural subset at the source historical commit and destination main. **8/8 checked files had identical Git blob SHA**. This verifies byte-level content equality for this subset, not the completeness of all 14 files or authenticity of the original conversation.
+
+Source: rgbm-lab commit 4536fcfc9415e1e164801dc1c17d4f78ccba33b0  
+Destination: P-CHRONICLE main
+
+| Path | Matching Git blob SHA |
+|---|---|
+| docs/recovery/chronicle/INDEX_KO.md | 635c343172cd2bd3e07ffdcfa85964ebb7df4d6e |
+| docs/recovery/chronicle/pi_chronicle_validate_v0_2.py | 5d50230fa74ba441b36dcb1c69822c8e7531daef |
+| docs/recovery/chronicle/pi_chronicle_verify_v0_2_1.py | 6470c35dbda6cc8e76a29b333bcaa05a29db08d5 |
+| docs/recovery/chronicle/PROVENANCE_AUDIT_v0_2_1_KO.md | 6280ce5ede9b6d8b0931ab8d520e20685139a2a9 |
+| docs/recovery/chronicle/PROVENANCE_POLICY_v0_1_KO.md | 7e2df7d9f7c2489ac27edefaf0b29d619bdb9fa9 |
+| docs/recovery/chronicle/RECURSIVE_PROTOCOL_v0_2_KO.md | cfa6ac0c0d4de72a6e57643d5d667d4021876a26 |
+| docs/recovery/chronicle/test_pi_chronicle_validate_v0_2.py | fead5527e426a3ce351c4f706189e99feb7de83e |
+| docs/recovery/chronicle/test_pi_chronicle_verify_v0_2_1.py | 55cf7fde0771c29428e3338456dd3081f93ae74c |
+
+Excluded from this targeted re-read: transcript, event payload, and reconstructed timeline contents. The remaining 6/14 files are therefore not independently checked in this pass. The relationship is ARCHIVES + VERIFIED_CONTENT_EQUALITY, not an assertion that source and archive have identical governance ownership or scientific meaning.
