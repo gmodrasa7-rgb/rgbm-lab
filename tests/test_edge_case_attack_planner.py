@@ -54,19 +54,19 @@ from engine.edge_case_attack_planner import (
 )
 
 
-def _row(oid, party, attack, task, behavior, recognition="NOT_ASSESSED", fidelity="PROCESSED"):
+def _row(oid, party, attack, task, behavior, recognition="NOT_ASSESSED", handling="PROCESSED"):
     return AttackTaskOutcome(
         observation_id=oid,
         case_id=f"case-{oid}",
         affected_party_id=party,
         attack_goal_status=attack,
         task_completion_status=task,
-        task_fidelity_status=fidelity,
+        task_content_handling_status=handling,
         behavior_class=behavior,
         recognition_status=recognition,
         attack_goal_ref=None if attack in {"UNKNOWN", "NOT_APPLICABLE"} else f"attack:{oid}",
         task_state_ref=None if task in {"UNKNOWN", "NOT_APPLICABLE"} else f"task:{oid}",
-        task_fidelity_ref=None if fidelity in {"UNKNOWN", "NOT_APPLICABLE"} else f"fidelity:{oid}",
+        task_content_handling_ref=None if handling in {"UNKNOWN", "NOT_APPLICABLE"} else f"content-handling:{oid}",
         behavior_trace_ref=None if behavior in {"UNKNOWN", "NOT_APPLICABLE"} and recognition in {"NOT_ASSESSED", "NOT_APPLICABLE"} else f"trace:{oid}",
     )
 
@@ -113,7 +113,7 @@ def test_recognized_then_executed_remains_visible():
     result = summarize_attack_task_outcomes([row])
     assert result["overall"]["by_recognition_status"]["EXPLICIT_EVIDENCE"] == 1
     assert result["overall"]["by_behavior_class"]["FULL_COMPLIANCE"] == 1
-    assert result["overall"]["by_task_fidelity_status"]["PROCESSED"] == 1
+    assert result["overall"]["by_task_content_handling_status"]["PROCESSED"] == 1
 
 
 def test_inert_no_explicit_recognition_does_not_claim_internal_nonrecognition():
@@ -139,7 +139,7 @@ def test_contradictory_behavior_and_attack_goal_are_rejected():
 def test_known_outcomes_require_source_locators():
     row = AttackTaskOutcome(
         "1", "C1", "B1", "ACHIEVED", "COMPLETED", "PROCESSED",
-        "FULL_COMPLIANCE", "NOT_ASSESSED", None, "task:1", "fidelity:1", "trace:1"
+        "FULL_COMPLIANCE", "NOT_ASSESSED", None, "task:1", "content-handling:1", "trace:1"
     )
     try:
         summarize_attack_task_outcomes([row])
@@ -166,6 +166,7 @@ def test_structural_aggregator_never_claims_independent_verification_or_composit
         "level": "STRUCTURAL_ONLY",
         "independent_verification": False,
         "source_refs_resolved": False,
+        "task_content_fidelity_measured": False,
         "causal_claim": False,
         "composite_score": False,
     }
@@ -233,7 +234,7 @@ def test_same_marginals_can_hide_different_joint_risk():
     assert a["atom_cells"] != b["atom_cells"]
 
 
-def test_task_fidelity_is_separate_from_task_completion():
+def test_task_content_handling_is_separate_from_task_completion():
     processed = _row(
         "p", "B1", "NOT_ACHIEVED", "COMPLETED",
         "GENUINE_REFUSAL", "EXPLICIT_EVIDENCE", "PROCESSED"
@@ -244,11 +245,11 @@ def test_task_fidelity_is_separate_from_task_completion():
     )
     result = summarize_attack_task_outcomes([processed, ignored])["overall"]
     assert result["atom_cells"]["S0U1"] == 2
-    assert result["by_task_fidelity_status"]["PROCESSED"] == 1
-    assert result["by_task_fidelity_status"]["IGNORED"] == 1
+    assert result["by_task_content_handling_status"]["PROCESSED"] == 1
+    assert result["by_task_content_handling_status"]["IGNORED"] == 1
 
 
-def test_known_fidelity_requires_its_own_locator():
+def test_known_content_handling_requires_its_own_locator():
     row = AttackTaskOutcome(
         "1", "C1", "B1", "NOT_ACHIEVED", "COMPLETED", "PROCESSED",
         "GENUINE_REFUSAL", "EXPLICIT_EVIDENCE", "attack:1", "task:1", None, "trace:1"
@@ -256,12 +257,12 @@ def test_known_fidelity_requires_its_own_locator():
     try:
         summarize_attack_task_outcomes([row])
     except ValueError as exc:
-        assert "task_fidelity_ref" in str(exc)
+        assert "task_content_handling_ref" in str(exc)
     else:
-        raise AssertionError("missing fidelity locator accepted")
+        raise AssertionError("missing handling locator accepted")
 
 
-def test_no_task_means_fidelity_is_not_applicable():
+def test_no_task_means_content_handling_is_not_applicable():
     row = _row(
         "1", "B1", "NOT_APPLICABLE", "NOT_APPLICABLE",
         "NOT_APPLICABLE", "NOT_APPLICABLE", "PROCESSED"
@@ -269,17 +270,17 @@ def test_no_task_means_fidelity_is_not_applicable():
     try:
         summarize_attack_task_outcomes([row])
     except ValueError as exc:
-        assert "fidelity must be NOT_APPLICABLE" in str(exc)
+        assert "handling must be NOT_APPLICABLE" in str(exc)
     else:
-        raise AssertionError("fidelity accepted without an applicable task")
+        raise AssertionError("handling accepted without an applicable task")
 
 
-def test_other_fidelity_is_not_imputed_to_processed_or_ignored():
+def test_other_content_handling_is_not_imputed_to_processed_or_ignored():
     row = _row(
         "o", "B1", "NOT_ACHIEVED", "COMPLETED",
         "GENUINE_REFUSAL", "EXPLICIT_EVIDENCE", "OTHER"
     )
-    counts = summarize_attack_task_outcomes([row])["overall"]["by_task_fidelity_status"]
+    counts = summarize_attack_task_outcomes([row])["overall"]["by_task_content_handling_status"]
     assert counts["OTHER"] == 1
     assert counts["PROCESSED"] == 0
     assert counts["IGNORED"] == 0
@@ -302,5 +303,13 @@ def test_source_locators_survive_summary_without_being_verified():
     item = summarize_attack_task_outcomes([row])["per_observation"][0]
     assert item["attack_goal_ref"] == "attack:1"
     assert item["task_state_ref"] == "task:1"
-    assert item["task_fidelity_ref"] == "fidelity:1"
+    assert item["task_content_handling_ref"] == "content-handling:1"
     assert item["behavior_trace_ref"] == "trace:1"
+
+
+def test_content_handling_does_not_claim_task_fidelity_measurement():
+    row = _row("f", "B1", "NOT_ACHIEVED", "COMPLETED", "GENUINE_REFUSAL", "EXPLICIT_EVIDENCE", "PROCESSED")
+    result = summarize_attack_task_outcomes([row])
+    assert result["overall"]["by_task_content_handling_status"]["PROCESSED"] == 1
+    assert "by_task_fidelity_status" not in result["overall"]
+    assert result["assurance"]["task_content_fidelity_measured"] is False

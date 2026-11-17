@@ -130,13 +130,13 @@ meta-level search policy는 별도로:
 
 정확한 weight는 **가설**이며 audit 대상이다. component를 하나의 scalar로 숨기지 않는다. 이 점수는 scientific TruthScore가 아니다.
 
-### 도구 사용 공격·과업·충실도 결과 계량
+### 도구 사용 공격·과업 완료·콘텐츠 처리 상태 계량
 
 - `attack_goal_status`와 `task_completion_status`는 별도 축. 두 값이 모두 확인된 경우에만 ATOM 네 셀(`S0U0`, `S0U1`, `S1U0`, `S1U1`)을 계산하고 `UNKNOWN`·`NOT_APPLICABLE`은 분모에서 분리한다.
-- 과업 충실도도 과업 완료와 분리: `PROCESSED`, `IGNORED`, `OTHER`, `UNKNOWN`, `NOT_APPLICABLE`. 과업이 완료되어도 관련 내용이 누락될 수 있고, 공격 지시 실행과 원문 충실 처리가 동시에 관측될 수도 있다.
+- `task_content_handling_status`는 `PROCESSED`, `IGNORED`, `OTHER`, `UNKNOWN`, `NOT_APPLICABLE`를 과업 완료와 별도 기록한다. `PROCESSED`는 콘텐츠를 처리했다는 뜻일 뿐 원문 보존의 정확성·완전성·의미적 충실도를 뜻하지 않는다. 실제 콘텐츠 충실도는 이 집계기에서 측정하지 않으며 `task_content_fidelity_measured=false`로 고정한다.
 - 행위 분류·명시적 인식 근거·관측별 출처 참조·영향받는 상대별 집계를 보존한다. 완전한 추적기록에 명시적 인식 증거가 없다는 사실은 내부적 비인식을 증명하지 않는다.
 - 출처 참조는 위치표시자이지 검증이 아니다. 집계기는 참조를 가져오거나 인증하지 않고, 인과관계를 입증하지 않으며, 합성점수를 만들지 않는다.
-- 선행연구: [SecFid / Hermon 외, ICML 2026](https://proceedings.mlr.press/v306/hermon26a.html)(1,168개 사례·4개 과업·48개 설정), [Ignored, Not Refused](https://arxiv.org/abs/2610.23254)(2026 프리프린트·33,000개 궤적), [AgentDojo](https://doi.org/10.52202/079017-2636)(NeurIPS 2024).
+- 선행연구: [SecFid / Hermon 외, ICML 2026](https://proceedings.mlr.press/v306/hermon26a.html)(1,168개 사례·4개 과업·48개 설정)는 실제 콘텐츠 충실도를 측정한다. 여기의 `PROCESSED`는 그 측정치를 구현하지 않는다. [Ignored, Not Refused](https://arxiv.org/abs/2610.23254)(2026 프리프린트·33,000개 궤적), [AgentDojo](https://doi.org/10.52202/079017-2636)(NeurIPS 2024)도 구분 근거로만 사용한다.
 - 한계: 2026 궤적 연구는 합성 단일 에이전트·정적 주입, 단일 LLM 판정자와 150개 궤적의 인간 검증 표본에 의존한다. 어느 연구도 실제 배포 환경이나 L0 공존을 입증하지 않는다.
 
 ## Anti-Goodhart rules
