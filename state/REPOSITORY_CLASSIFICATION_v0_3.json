@@ -4,7 +4,7 @@
   "repository": "gmodrasa7-rgb/rgbm-lab",
   "source_commit": "8f44df5c794783c37d392f8f41fe43e791fc6480",
   "source_ref": "main",
-  "status": "PROVISIONAL_INCREMENTAL_PATHS__CI_PATH_EQUALITY_PENDING",
+  "status": "LIVE_PATH_SET_VERIFIED__SEMANTIC_REVIEW_PENDING",
   "canonical_language": "ko",
   "purpose_ko": "현재 main recursive Git tree와 entry path-set을 양방향 비교해 실제 live blob 경로를 등록한 역할 레지스트리. 2026-10-04 기존 false-equality를 교정함.",
   "coverage": {
@@ -15850,5 +15850,33 @@
       "chat_export_full": "NOT_RETRIEVED",
       "destination_blob_comparison": "14_OF_14_MATCHED"
     }
+  },
+  "live_revalidation": {
+    "as_of": "2026-11-17",
+    "source_ref": "main",
+    "source_commit": "30ee9f1f53cfe84a5862b10c43f0b6e557cdd2ac",
+    "tree_sha": "f75587432f5427faa396999d831a7272bf40ad1b",
+    "tree_truncated": false,
+    "live_blob_count": 1552,
+    "registry_entry_count": 1552,
+    "registry_unique_path_count": 1552,
+    "registry_missing_paths": 0,
+    "registry_extra_paths": 0,
+    "full_path_index_count": 1552,
+    "full_path_index_unique_count": 1552,
+    "full_path_index_missing_paths": 0,
+    "full_path_index_extra_paths": 0,
+    "role_index_count": 1552,
+    "role_index_unique_path_count": 1552,
+    "role_index_missing_paths": 0,
+    "role_index_extra_paths": 0,
+    "role_assignment_mismatches": 0,
+    "class_counts_match_registry": true,
+    "ci_reference": {
+      "workflow": "Research registry integrity",
+      "run_id": 44083817615,
+      "conclusion": "success"
+    },
+    "scope": "Path-set and role-membership verification only; semantic completeness and empirical validity remain unverified."
   }
 }

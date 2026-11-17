@@ -9,6 +9,8 @@
 - 임시 분류/보류 상태는 역할 색인의 나열만으로 승격되지 않음.
 - 분류 정본: [REPOSITORY_CLASSIFICATION_v0_3.json](../../state/REPOSITORY_CLASSIFICATION_v0_3.json)
 
+**현재 경로 재검증 — 2026-11-17:** `main` commit `30ee9f1f53cfe84a5862b10c43f0b6e557cdd2ac` / tree `f75587432f5427faa396999d831a7272bf40ad1b`. 1,552개 live blob과 역할 색인 1,552개를 양방향 대조해 누락·초과·중복·역할 배정 불일치 0건. 의미적 검증과 실증 완전성은 별도 과제.
+
 ## 역할별 개수
 
 - NAVIGATION_CORE: 48
@@ -18,7 +20,7 @@
 - GOVERNANCE_PROCESS: 144
 - EXECUTION_REPRODUCTION: 126
 - STATE_REGISTRY: 75
-- REVIEW_AUDIT: 174
+- REVIEW_AUDIT: 175
 - PROVENANCE_ARCHIVE: 270
 - METHODS_SUPPORT: 124
 - PUBLIC_OUTPUT: 13
