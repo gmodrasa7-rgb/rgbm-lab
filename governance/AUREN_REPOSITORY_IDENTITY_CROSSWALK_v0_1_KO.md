@@ -45,7 +45,7 @@ github.com/{owner}/{repo}::{entity_type}::{native_id}
 - visibility
 - readback_status
 
-파일 경로는 locator다. 같은 경로의 내용이 바뀌면 새 blob revision이며, 파일이 이동하면 명시적 alias/rename lineage가 확인되기 전까지 동일 아티팩트라고 추정하지 않는다.
+파일 경로는 locator다. 같은 경로의 내용이 바뀌면 새 blob revision이며, 파일이 이동하면 명시적 alias/rename lineage가 확인되기 전까지 동일 아티팩트라고 추정하지 않는다. GitHub의 현재 blob SHA는 저장소 내부 버전 재조회 지문으로 사용하되, Git SHA-1 자체를 악의적 충돌에 대한 독립 암호학적 인증으로 취급하지 않는다. 강한 무결성 보증이 필요한 경우 별도 SHA-256 manifest, 서명된 attestation, 독립 보관본을 함께 사용한다.
 
 ### 2.3 외부 출처
 
@@ -141,7 +141,7 @@ DOI는 검증된 논문 출처의 식별자로 사용하고, PI-DLMS의 LIT-... 
 
 ## 10. 읽기 증거 스냅샷
 
-아래는 2026-11-17에 실제 read-back한 Git blob SHA다. 이는 각 파일 내용의 버전 지문이며 repository HEAD commit SHA나 원저자 진위의 독립 인증을 뜻하지 않는다. private 자료는 비공개 저장소 내부 참조로만 유지한다.
+아래는 2026-11-17에 실제 read-back한 Git blob SHA다. 이는 각 파일 내용의 Git object 버전 지문이며 repository HEAD commit SHA나 원저자 진위의 독립 인증을 뜻하지 않는다. Git SHA-1 blob ID는 read-back 식별자이지 서명·발신자 인증·충돌저항성 보증이 아니다. private 자료는 비공개 저장소 내부 참조로만 유지한다.
 
 | 저장소 | 경로 | ref | Git blob SHA |
 |---|---|---|---|
