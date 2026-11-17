@@ -356,7 +356,7 @@ AUREN이 이 규약을 실제로 적용했다고 보고하려면 다음 증거�
 
 원본 DB 변경과 동기화 이벤트 생성은 동일한 로컬 트랜잭션에 기록한다(transactional outbox). 별도 worker는 outbox를 전달하고 대상은 수신 이벤트와 receipt를 원자적으로 기록한다. 원본은 receipt를 확인한 뒤에만 동기화 완료로 표시한다.
 
-현재 AUREN-9의 Schema v9 adjudication seal은 단일 SQLite DB 안의 판정 입력/출력 완결성을 강화한다. 이것만으로 저장소 간 outbox, receipt, 재시도, 충돌 해결, 다중 기기 동기화가 구현된 것은 아니다.
+기존 AUREN-9 Schema v9 adjudication seal은 단일 SQLite DB 안의 판정 입력/출력 완결성을 강화한다. 추가로 2026-11-17 작성된 미병합 Draft PR #8은 Schema v10 로컬 동기화 원시 기능을 후보 구현했다: transactional outbox, 수신 inbox, durable receipt, 만료 lease 재시도, 동일 event_id의 payload 변경 격리, receipt 확인 후 ACK, sync integrity audit. exact-head GitHub Actions run #131/#132에서 전체 40개 시험과 Python 컴파일이 통과했다. 그러나 PR #8은 Draft이며 PR #6의 선행 변경 위에 쌓인 상태다. 실제 네트워크 전송, 원격 receipt 전달 채널, 자동 worker/스케줄러, exponential backoff, aggregate-version 충돌 해결, canonical owner crosswalk, cross-repository·multi-device 동기화는 구현되지 않았다. 따라서 'outbox 기반 로컬 원시 기능 후보가 시험 통과'라고만 기록하고, 저장소 간 동기화 완료로 간주하지 않는다.
 
 ## 19. 변경 전파 및 종속 연구 재검토
 
@@ -457,7 +457,7 @@ v0.2는 v0.1의 공통 기억·근거·실패·완전성 규약을 보존하면�
 - 동기화·회상·완전성 벤치마크
 - 실제 구현과 규약 문서 존재를 분리하는 상태 보고
 
-**구현 상태:** 이 문서의 v0.2 규약은 DRAFT다. AUREN-9의 v9는 단일 DB adjudication seal 일부를 구현하고 CI 검증했지만, 범용 outbox·cross-repository receipt·다중 기기 동기화·자동 dependency propagation은 아직 구현/검증되지 않았다. 저장소 간 일괄 적용을 완료했다고 주장하지 않는다.
+**구현 상태:** 이 문서의 v0.2 규약은 DRAFT다. AUREN-9 PR #8 Draft branch에는 Schema v10 로컬 outbox/inbox/receipt/quarantine 후보 구현이 있으며 exact-head CI에서 전체 40개 테스트와 Python 컴파일이 통과했다. 이 코드는 아직 main에 병합되지 않았고 PR #6의 선행 통합 후보에 의존한다. 네트워크 전송, 원격 receipt 전달, 자동 worker, exponential backoff, aggregate-version 충돌 해결, canonical ID crosswalk, cross-repository/multi-device rollout, dependency propagation, 독립 백업 복구는 미구현 또는 미검증이다. 저장소 간 일괄 적용을 완료했다고 주장하지 않는다.
 
 ## 24. 선행 표준·설계 근거
 
@@ -468,3 +468,36 @@ v0.2는 v0.1의 공통 기억·근거·실패·완전성 규약을 보존하면�
 - Microsoft Azure Architecture Center, Event Sourcing: event stream, compensating events, optimistic concurrency 및 projection 재생의 주의점: https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing
 
 위 표준·설계 지침은 아키텍처 근거이지 AUREN에서 성능 향상이 실증되었다는 증거가 아니다.
+
+
+## 25. 2026-11-17 구현 후보 상태 갱신
+
+### AUREN-9 Schema v10 — 로컬 outbox/inbox 원시 기능
+
+- PR: https://github.com/gmodrasa7-rgb/AUREN-9/pull/8 (OPEN / DRAFT / UNMERGED)
+- 검증 branch: `validation/outbox-v10-final-20261117`
+- exact head: `e78cd1ebf22534673b60dd8c31e2576735f6347e`
+- GitHub Actions #131 / #132: SUCCESS; 전체 40개 테스트 및 Python compile 통과
+- 추가된 동기화 시험: 17개
+- 보존된 실패: 최초 PR #7 run #126에서 기존 마이그레이션 시험 3개가 v9를 기대해 실패. v10으로 기대값을 고친 뒤 후속 exact-head CI가 통과했다. 실패 이력은 삭제하지 않았다.
+
+### 구현 범위
+- Outbox 이벤트 본문·해시 불변성
+- 호출자 도메인 트랜잭션에 outbox 기록을 함께 넣는 API
+- Receiver inbox + apply callback + receipt의 단일 대상 DB 트랜잭션
+- 중복 수신의 멱등 처리
+- 동일 event_id / 다른 payload hash의 격리
+- 만료 lease 회수와 제한 재시도 상태
+- durable receipt 확인 이후 ACK, 동일 ACK 반복 호출의 멱등성
+- `auren_kb.py check`의 sync 상태 감사
+
+### 미구현·검증 공백
+- 실제 네트워크 transport와 원격 receipt 반환 채널
+- 자동 delivery worker, exponential backoff/jitter 스케줄러
+- aggregate_version 순서 역전·동시 갱신의 receiver-side conflict resolver
+- 저장소별 canonical owner 및 stable ID crosswalk
+- 개인정보/접근 범위별 실제 전송 정책 검증
+- cross-repository / multi-device 배포
+- 장애 복구, 백업 복원, replay 및 RPO/RTO 시험
+
+따라서 현재 판정은 **LOCAL_PRIMITIVES_IMPLEMENTED_IN_DRAFT / CI_VERIFIED / DISTRIBUTED_SYNC_NOT_IMPLEMENTED**다. 이 상태는 main 반영이나 운영 배포를 뜻하지 않는다.
