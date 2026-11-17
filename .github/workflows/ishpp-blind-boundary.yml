@@ -23,7 +23,7 @@ jobs:
   blind-source-boundary:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
       - name: Check source-link isolation and unchanged public case lineage
         run: python benchmarks/validate_ishpp_blind.py
       - name: Exercise leakage and cherry-picking negative controls
