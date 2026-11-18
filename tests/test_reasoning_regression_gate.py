@@ -12,6 +12,8 @@ if str(ROOT) not in sys.path:
 
 from engine.reasoning_regression_gate import (  # noqa: E402
     ReasoningRegressionGateError,
+    FAILURE_MEMORY_ENFORCEMENT_DATE,
+    ROLE_REVERSAL_EVIDENCE_DATE,
     git_blob_sha,
     invariant_label_map,
     required_current_reviews,
@@ -19,6 +21,8 @@ from engine.reasoning_regression_gate import (  # noqa: E402
     validate_review,
     validate_role_reversal_evidence,
 )
+
+from tools import create_rrg_review as review_generator  # noqa: E402
 
 
 KERNEL_PATH = ROOT / "governance" / "RRG_CANONICAL_KERNEL_v0_1_2026-09-18.json"
@@ -527,3 +531,47 @@ def test_role_reversal_keeps_historical_records_compatible():
         "failure_transfer_notes": "Historical record, no paired proof retroactively inferred.",
     })
     _validate_new(review)
+
+def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(monkeypatch):
+    monkeypatch.setattr(review_generator, "_current_utc_date", lambda: "2026-11-18")
+    kernel = _kernel()
+    review = review_generator.build_review_record(
+        "theory/example.md", "4" * 40, kernel
+    )
+
+    assert review["date"] == "2026-11-18"
+    assert review["date"] >= FAILURE_MEMORY_ENFORCEMENT_DATE
+    assert review["date"] >= ROLE_REVERSAL_EVIDENCE_DATE
+    assert review["decision"] == "HOLD"
+    assert all(review["blockers"].values())
+
+    candidate = dict(review)
+    candidate.update({
+        "relevant_invariants": ["I06", "I07"],
+        "strongest_contradiction": "The strongest competing explanation is not excluded.",
+        "affected_independent_branches": "Independent branches may disagree.",
+        "evaluator_conflict_status": "managed",
+        "evaluator_conflict_notes": "Conflict management evidence must be supplied.",
+        "weakest_node_result": "pass",
+        "weakest_node_notes": "The weakest affected party is explicitly considered.",
+        "power_reversal_result": "unclear",
+        "power_reversal_notes": "Actual power reversal remains unresolved.",
+        "blockers": {key: False for key in kernel["hard_blockers"]},
+        "decision": "MODIFY",
+    })
+
+    # A generated review dated today must not skip the post-2026-10-01 failure gate.
+    with pytest.raises(ReasoningRegressionGateError, match="failure_memory_checked"):
+        validate_review(candidate, kernel=kernel, label_map=invariant_label_map(kernel))
+
+    candidate.update({
+        "failure_memory_checked": True,
+        "matched_failure_refs": ["RRG-021"],
+        "failure_transfer_notes": "The historical failure lineage was checked.",
+        "power_reversal_result": "pass",
+    })
+
+    # Once the failure-memory gate is satisfied, the post-2026-10-14 paired-evidence
+    # gate must still reject a promotion that has no actual paired observations.
+    with pytest.raises(ReasoningRegressionGateError, match="paired observations"):
+        validate_review(candidate, kernel=kernel, label_map=invariant_label_map(kernel))
