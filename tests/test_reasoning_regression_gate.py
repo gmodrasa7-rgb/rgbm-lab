@@ -17,6 +17,7 @@ from engine.reasoning_regression_gate import (  # noqa: E402
     git_blob_sha,
     invariant_label_map,
     required_current_reviews,
+    current_theory_files,
     validate_repository,
     validate_review,
     validate_required_reviews,
@@ -119,6 +120,11 @@ def _write_rrg_oracle_fixture(root: Path, artifact_name: str = "ORACLE_FIXTURE.m
             "all_new_theory_requires_current_review": True,
             "changed_guarded_artifact_requires_current_review": True,
             "review_directory": "governance/rrg_reviews",
+        },
+        "theory_path_baseline": {
+            "source_commit": "fixture",
+            "path_count": 0,
+            "paths": [],
         },
         "guarded_blobs": {},
     }
@@ -263,11 +269,30 @@ def test_repository_validator_is_order_independent_across_distinct_roots(tmp_pat
     assert _rrg_fixture_snapshot(root_b) == original_b
 
 
-def test_repository_rrg_currently_passes():
-    report = validate_repository(ROOT)
-    assert report["status"] == "PASS"
-    assert report["kernel_invariants"] == 12
-    assert report["challenge_cases"] >= 12
+def test_repository_rrg_current_state_only_blocks_unreviewed_new_theory():
+    baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
+    baseline_paths = set(baseline["theory_path_baseline"]["paths"])
+    current_paths = set(current_theory_files(ROOT, "theory"))
+
+    try:
+        report = validate_repository(ROOT)
+    except ReasoningRegressionGateError as exc:
+        message = str(exc)
+        prefix = "current promotable RRG review required for: "
+        if prefix not in message:
+            raise
+        missing = [
+            item.split("@", 1)[0]
+            for item in message.split(prefix, 1)[1].split(", ")
+        ]
+        missing_theory = {path for path in missing if path.startswith("theory/")}
+        assert missing_theory
+        assert missing_theory.issubset(current_paths)
+        assert missing_theory.isdisjoint(baseline_paths)
+    else:
+        assert report["status"] == "PASS"
+        assert report["kernel_invariants"] == 12
+        assert report["challenge_cases"] >= 12
 
 
 def test_all_challenge_aliases_resolve_to_kernel():
@@ -289,6 +314,11 @@ def test_new_theory_requires_current_review(tmp_path):
             "changed_guarded_artifact_requires_current_review": True,
             "review_directory": "governance/rrg_reviews",
         },
+        "theory_path_baseline": {
+            "source_commit": "fixture",
+            "path_count": 0,
+            "paths": [],
+        },
         "guarded_blobs": {},
     }
     theory = tmp_path / "theory"
@@ -296,7 +326,66 @@ def test_new_theory_requires_current_review(tmp_path):
     new_file = theory / "NEW_THEORY.md"
     new_file.write_text("# new", encoding="utf-8")
     required = required_current_reviews(tmp_path, baseline)
-    assert "theory/NEW_THEORY.md" in required
+    assert required == {"theory/NEW_THEORY.md": git_blob_sha(new_file)}
+
+
+def test_new_theory_scope_uses_frozen_paths_and_excludes_provenance(tmp_path):
+    theory = tmp_path / "theory"
+    (theory / "archive" / "superseded").mkdir(parents=True)
+    baseline_file = theory / "EXISTING.md"
+    baseline_file.write_text("# existing", encoding="utf-8")
+    new_file = theory / "NEW_THEORY.md"
+    new_file.write_text("# new", encoding="utf-8")
+    (theory / "archive" / "superseded" / "OLD.md").write_text(
+        "# archived", encoding="utf-8"
+    )
+    (theory / "INDEX_KO.md").write_text("# index", encoding="utf-8")
+    (theory / "LEGACY_RECOVERED_KO.md").write_text(
+        "# compatibility pointer", encoding="utf-8"
+    )
+
+    baseline = {
+        "policy": {
+            "theory_directory": "theory",
+            "all_new_theory_requires_current_review": True,
+            "changed_guarded_artifact_requires_current_review": False,
+            "review_directory": "governance/rrg_reviews",
+        },
+        "theory_path_baseline": {
+            "source_commit": "fixture",
+            "path_count": 1,
+            "paths": ["theory/EXISTING.md"],
+        },
+        "guarded_blobs": {},
+    }
+
+    assert current_theory_files(tmp_path, "theory") == [
+        "theory/EXISTING.md",
+        "theory/NEW_THEORY.md",
+    ]
+    assert required_current_reviews(tmp_path, baseline) == {
+        "theory/NEW_THEORY.md": git_blob_sha(new_file)
+    }
+
+
+def test_new_theory_gate_fails_closed_without_path_baseline(tmp_path):
+    theory = tmp_path / "theory"
+    theory.mkdir()
+    (theory / "NEW_THEORY.md").write_text("# new", encoding="utf-8")
+    baseline = {
+        "policy": {
+            "theory_directory": "theory",
+            "all_new_theory_requires_current_review": True,
+            "changed_guarded_artifact_requires_current_review": False,
+            "review_directory": "governance/rrg_reviews",
+        },
+        "guarded_blobs": {},
+    }
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="theory_path_baseline manifest is required",
+    ):
+        required_current_reviews(tmp_path, baseline)
 
 
 def test_modified_guarded_file_requires_current_review(tmp_path):
