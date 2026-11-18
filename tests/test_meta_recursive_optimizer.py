@@ -1,4 +1,5 @@
 from pathlib import Path
+from dataclasses import replace
 import json
 import sys
 
@@ -21,6 +22,14 @@ from engine.meta_recursive_optimizer import (  # noqa: E402
     MetaRecursiveOptimizer,
     SearchPolicy,
     score_meta,
+)
+from engine.recursive_research_engine import (  # noqa: E402
+    EvaluationValidationError,
+    FailureModeTestEvidence,
+    RecursiveResearchEngine,
+    detect_goodhart,
+    example_evaluator,
+    example_seed,
 )
 
 
@@ -590,3 +599,145 @@ def test_signed_activation_cli_commits_only_with_external_pin_and_real_quorum(tm
     retry = subprocess.run(args, cwd=ROOT, env=env, capture_output=True, text=True)
     assert retry.returncode != 0
     assert state.read_bytes() == once
+
+
+def _failure_test_evidence(
+    failure_mode,
+    *,
+    claimed_mechanism_id="mechanism:test",
+    tested_mechanism_id=None,
+    execution_status="PASS",
+    execution_ref="https://example.invalid/actions/runs/1",
+    execution_commit_sha="a" * 40,
+    test_ref="tests/test_failure_mode.py::test_case",
+    attack_fixture_ref="fixtures/failure_mode.json",
+    oracle_ref="oracles/expected.json",
+):
+    if execution_status == "NOT_RUN":
+        execution_ref = None
+        execution_commit_sha = None
+    return FailureModeTestEvidence(
+        failure_mode=failure_mode,
+        claimed_mechanism_id=claimed_mechanism_id,
+        tested_mechanism_id=tested_mechanism_id or claimed_mechanism_id,
+        test_ref=test_ref,
+        attack_fixture_ref=attack_fixture_ref,
+        oracle_ref=oracle_ref,
+        execution_status=execution_status,
+        execution_ref=execution_ref,
+        execution_commit_sha=execution_commit_sha,
+    )
+
+
+def test_failure_mode_labels_alone_do_not_count_as_test_coverage():
+    evaluation = example_evaluator(example_seed())
+    assert evaluation.failure_coverage == 0.0
+    assert evaluation.raw_metrics["failure_mode_label_count"] == 1.0
+    assert evaluation.raw_metrics["failure_mode_tested_count"] == 0.0
+
+
+def test_failure_mode_mechanism_mismatch_is_rejected():
+    # NostrAgent FM-18 claims cross-operator shared identity, while the cited
+    # test only counts random-key collisions in a generated batch.
+    state = replace(
+        example_seed(),
+        failure_modes=("FM-18",),
+        failure_mode_test_evidence=(
+            _failure_test_evidence(
+                "FM-18",
+                claimed_mechanism_id="shared_identity_across_operators",
+                tested_mechanism_id="random_key_collision_in_1000_generated_keys",
+                execution_status="NOT_RUN",
+                test_ref="https://github.com/Oliver1703dk/agentics2026-replication-package/blob/82858683968cb99a6cb71bb594a921b75b06a9c6/code/eval/run_full_evaluation.py#L995-L1007",
+                attack_fixture_ref="missing://cross-operator-shared-identity-scenario",
+                oracle_ref="collisions == 0",
+            ),
+        ),
+    )
+    with pytest.raises(EvaluationValidationError, match="mechanism mismatch"):
+        example_evaluator(state)
+
+
+def test_failure_mode_test_coverage_requires_run_bound_commit_and_oracle():
+    state = replace(
+        example_seed(),
+        failure_mode_test_evidence=(
+            _failure_test_evidence(
+                example_seed().failure_modes[0],
+                execution_commit_sha="not-a-commit-sha",
+            ),
+        ),
+    )
+    with pytest.raises(EvaluationValidationError, match="40-character execution_commit_sha"):
+        example_evaluator(state)
+
+
+def test_failed_test_counts_as_coverage_but_not_as_robustness_success():
+    seed = example_seed()
+    passed = replace(
+        seed,
+        failure_mode_test_evidence=(
+            _failure_test_evidence(seed.failure_modes[0], execution_status="PASS"),
+        ),
+    )
+    failed = replace(
+        seed,
+        failure_mode_test_evidence=(
+            _failure_test_evidence(seed.failure_modes[0], execution_status="FAIL"),
+        ),
+    )
+    pass_eval = example_evaluator(passed)
+    fail_eval = example_evaluator(failed)
+    assert pass_eval.failure_coverage == 1.0
+    assert fail_eval.failure_coverage == 1.0
+    assert pass_eval.raw_metrics["failure_mode_pass_count"] == 1.0
+    assert fail_eval.raw_metrics["failure_mode_fail_count"] == 1.0
+    assert pass_eval.robustness > fail_eval.robustness
+
+
+def test_unresolved_and_not_run_tests_do_not_count_as_resolved_coverage():
+    state = replace(
+        example_seed(),
+        failure_modes=("mode-a", "mode-b"),
+        failure_mode_test_evidence=(
+            _failure_test_evidence("mode-a", execution_status="UNRESOLVED"),
+            _failure_test_evidence("mode-b", execution_status="NOT_RUN"),
+        ),
+    )
+    evaluation = example_evaluator(state)
+    assert evaluation.failure_coverage == 0.0
+    assert evaluation.raw_metrics["failure_mode_attempted_count"] == 1.0
+    assert evaluation.raw_metrics["failure_mode_unresolved_count"] == 1.0
+    assert evaluation.raw_metrics["failure_mode_not_run_count"] == 1.0
+
+
+def test_engine_rejects_custom_evaluator_failure_coverage_overclaim():
+    def overclaim(state):
+        return replace(example_evaluator(state), failure_coverage=1.0)
+
+    engine = RecursiveResearchEngine(overclaim)
+    with pytest.raises(EvaluationValidationError, match="exceeds run-bound"):
+        engine.evaluate(example_seed())
+
+
+def test_goodhart_detects_removal_of_failure_mode_test_evidence():
+    seed = example_seed()
+    parent = replace(
+        seed,
+        failure_mode_test_evidence=(
+            _failure_test_evidence(seed.failure_modes[0]),
+        ),
+    )
+    child = replace(parent, failure_mode_test_evidence=(), mutation="hostile")
+    assert "failure-mode test evidence" in detect_goodhart(parent, child)
+
+
+def test_state_id_binds_failure_mode_test_evidence():
+    seed = example_seed()
+    with_evidence = replace(
+        seed,
+        failure_mode_test_evidence=(
+            _failure_test_evidence(seed.failure_modes[0], execution_status="NOT_RUN"),
+        ),
+    )
+    assert seed.state_id != with_evidence.state_id
