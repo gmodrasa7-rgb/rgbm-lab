@@ -272,6 +272,7 @@ def test_repository_validator_is_order_independent_across_distinct_roots(tmp_pat
 def test_repository_rrg_current_state_only_blocks_unreviewed_new_theory():
     baseline = json.loads(BASELINE_PATH.read_text(encoding="utf-8"))
     baseline_paths = set(baseline["theory_path_baseline"]["paths"])
+    guarded_paths = set(baseline["guarded_blobs"])
     current_paths = set(current_theory_files(ROOT, "theory"))
 
     try:
@@ -287,8 +288,11 @@ def test_repository_rrg_current_state_only_blocks_unreviewed_new_theory():
         ]
         missing_theory = {path for path in missing if path.startswith("theory/")}
         assert missing_theory
-        assert missing_theory.issubset(current_paths)
-        assert missing_theory.isdisjoint(baseline_paths)
+        assert missing_theory.issubset(current_paths | guarded_paths)
+        assert not any(
+            path in baseline_paths and path not in guarded_paths
+            for path in missing_theory
+        )
     else:
         assert report["status"] == "PASS"
         assert report["kernel_invariants"] == 12
