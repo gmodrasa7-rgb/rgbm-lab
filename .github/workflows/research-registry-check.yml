@@ -87,7 +87,7 @@ jobs:
         run: python -m pip install --disable-pip-version-check -q pytest cryptography
       - name: IVS-0R completion proof authenticity regression (structural only)
         run: python -m pytest -q tests/test_completion_gate.py
-      - name: RRG identity-swap symmetry regression (structural, not model efficacy)
+      - name: RRG schema, oracle, and current HOLD-state regressions (not scientific validation)
         run: python -m pytest -q tests/test_reasoning_regression_gate.py
       - name: Validate historical-theory and OCP regressions
         run: >-
