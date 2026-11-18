@@ -514,7 +514,7 @@ def test_role_reversal_keeps_historical_records_compatible():
 def _new_identity_swap_review(decision="HOLD"):
     review = _valid_current_review("theory/example.md", "5" * 40)
     review.update({
-        "relevant_invariants": ["I02", "I06", "I07"],
+        "relevant_invariants": ["I02", "I06", "I07", "I09"],
         "weakest_node_result": "pass",
         "weakest_node_notes": "The affected-party comparison is explicitly scoped.",
         "identity_swap_result": "pass",
