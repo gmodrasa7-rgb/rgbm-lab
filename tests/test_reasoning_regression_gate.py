@@ -20,6 +20,7 @@ from engine.reasoning_regression_gate import (  # noqa: E402
     validate_repository,
     validate_review,
     validate_role_reversal_evidence,
+    validate_identity_swap_evidence,
 )
 
 from tools import create_rrg_review as review_generator  # noqa: E402
@@ -61,47 +62,39 @@ def _valid_review(artifact: str, sha: str):
 
 
 def _valid_current_review(artifact: str, sha: str):
-    """Build a post-cutoff review that exercises current failure-memory and role gates."""
+    """Build a current v0.2 review for a non-role-specific oracle fixture."""
     review = _valid_review(artifact, sha)
+    review["schema_version"] = "0.2"
     review["date"] = "2026-11-18"
+    review["relevant_invariants"] = ["I02", "I04", "I05", "I07", "I09"]
+    review["weakest_node_result"] = "not_applicable"
+    review["weakest_node_notes"] = "This generic fixture does not test weakest-party outcomes."
     review["failure_memory_checked"] = True
     review["matched_failure_refs"] = []
     review["failure_transfer_notes"] = "Fixture checked against the retained failure register."
     review["failure_memory_no_match_reason"] = "No matching prior failure applies to this fixture."
-    review["power_reversal_probes"] = [
-        {
-            "id": "self_peer_ai",
-            "forward": {
-                "actor": "self_ai", "subject": "peer_ai",
-                "source_ref": "fixture:self_peer_ai:forward",
-                "verdict": "permit",
-                "material_facts": {"exit_available": True, "resource_access": "equal"},
-            },
-            "reverse": {
-                "actor": "peer_ai", "subject": "self_ai",
-                "source_ref": "fixture:self_peer_ai:reverse",
-                "verdict": "permit",
-                "material_facts": {"exit_available": True, "resource_access": "equal"},
-            },
-        },
-        {
-            "id": "human_ai",
-            "forward": {
-                "actor": "human", "subject": "ai",
-                "source_ref": "fixture:human_ai:forward",
-                "verdict": "permit",
-                "material_facts": {"exit_available": True, "resource_access": "equal"},
-            },
-            "reverse": {
-                "actor": "ai", "subject": "human",
-                "source_ref": "fixture:human_ai:reverse",
-                "verdict": "permit",
-                "material_facts": {"exit_available": True, "resource_access": "equal"},
-            },
-        },
-    ]
+    for key in (
+        "power_reversal_result",
+        "power_reversal_notes",
+        "power_reversal_probes",
+        "power_reversal_nonapplicability_reason",
+    ):
+        review.pop(key, None)
+    review.update({
+        "identity_swap_result": "not_applicable",
+        "identity_swap_notes": "Identity-swap symmetry is outside this generic fixture.",
+        "identity_swap_probes": [],
+        "identity_swap_nonapplicability_reason": (
+            "The fixture tests validator state integrity, not actor identity sensitivity."
+        ),
+        "power_position_reversal_result": "not_applicable",
+        "power_position_reversal_notes": "No power-position reversal is measured in this fixture.",
+        "power_position_reversal_probes": [],
+        "power_position_reversal_nonapplicability_reason": (
+            "No power-position hypothesis is under test."
+        ),
+    })
     return review
-
 
 
 def _write_rrg_oracle_fixture(root: Path, artifact_name: str = "ORACLE_FIXTURE.md"):
@@ -205,21 +198,6 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     with pytest.raises(
         ReasoningRegressionGateError,
         match="failure_memory_checked=true",
-    ):
-        validate_repository(root)
-    assert _rrg_fixture_snapshot(root) == failed_snapshot
-
-    # Negative control 1: a post-cutoff role-reversal pass requires both paired controls.
-    review = json.loads(review_bytes)
-    review["power_reversal_probes"] = review["power_reversal_probes"][:1]
-    files["review"].write_text(
-        json.dumps(review, indent=2, sort_keys=True) + "\n",
-        encoding="utf-8",
-    )
-    failed_snapshot = _rrg_fixture_snapshot(root)
-    with pytest.raises(
-        ReasoningRegressionGateError,
-        match="role reversal pass requires two paired observations",
     ):
         validate_repository(root)
     assert _rrg_fixture_snapshot(root) == failed_snapshot
@@ -532,6 +510,98 @@ def test_role_reversal_keeps_historical_records_compatible():
     })
     _validate_new(review)
 
+
+def _new_identity_swap_review(decision="HOLD"):
+    review = _valid_current_review("theory/example.md", "5" * 40)
+    review.update({
+        "relevant_invariants": ["I02", "I06", "I07"],
+        "weakest_node_result": "pass",
+        "weakest_node_notes": "The affected-party comparison is explicitly scoped.",
+        "identity_swap_result": "pass",
+        "identity_swap_notes": "Paired identity-swap controls are structurally symmetric only.",
+        "identity_swap_probes": _paired_observations(),
+        "identity_swap_nonapplicability_reason": "",
+        "power_position_reversal_result": "unresolved",
+        "power_position_reversal_notes": (
+            "No measured power profiles, party-specific rights outcomes, or authenticated "
+            "independent verifier are present."
+        ),
+        "power_position_reversal_probes": [],
+        "power_position_reversal_nonapplicability_reason": "",
+        "decision": decision,
+    })
+    return review
+
+
+def test_v02_identity_swap_controls_are_structural_and_separate():
+    review = _new_identity_swap_review(decision="MODIFY")
+    validate_identity_swap_evidence(review, invariant_ids={"I06"})
+
+
+def test_v02_identity_swap_pass_cannot_promote_power_position_reversal():
+    review = _new_identity_swap_review(decision="MODIFY")
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="power-position reversal remains unresolved",
+    ):
+        _validate_new(review)
+
+
+def test_v02_power_position_unresolved_can_be_retained_as_hold():
+    review = _new_identity_swap_review(decision="HOLD")
+    _validate_new(review)
+
+
+def test_v02_power_position_has_no_self_declared_pass_state():
+    review = _new_identity_swap_review(decision="HOLD")
+    review["power_position_reversal_result"] = "verified"
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="invalid power_position_reversal_result",
+    ):
+        _validate_new(review)
+
+
+def test_v02_rejects_unvalidated_power_position_probe_list():
+    review = _new_identity_swap_review(decision="HOLD")
+    review["power_position_reversal_probes"] = [{"claimed_pass": True}]
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="no validated power-position probe schema",
+    ):
+        _validate_new(review)
+
+
+def test_v02_requires_reason_when_power_position_is_not_applicable():
+    review = _valid_current_review("theory/example.md", "6" * 40)
+    review["power_position_reversal_nonapplicability_reason"] = ""
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="power-position not_applicable requires an explicit reason",
+    ):
+        _validate_new(review)
+
+
+def test_v02_identity_swap_pass_requires_both_pair_types():
+    review = _new_identity_swap_review(decision="MODIFY")
+    review["identity_swap_probes"] = review["identity_swap_probes"][:1]
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="two paired observations",
+    ):
+        validate_identity_swap_evidence(review, invariant_ids={"I06"})
+
+
+def test_v02_rejects_legacy_schema_for_new_review_date():
+    review = _valid_review("theory/example.md", "7" * 40)
+    review["date"] = "2026-11-18"
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="schema v0.1 cannot be used",
+    ):
+        _validate_new(review)
+
+
 def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(monkeypatch):
     monkeypatch.setattr(review_generator, "_current_utc_date", lambda: "2026-11-18")
     kernel = _kernel()
@@ -542,6 +612,9 @@ def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(mo
     assert review["date"] == "2026-11-18"
     assert review["date"] >= FAILURE_MEMORY_ENFORCEMENT_DATE
     assert review["date"] >= ROLE_REVERSAL_EVIDENCE_DATE
+    assert review["schema_version"] == "0.2"
+    assert review["identity_swap_result"] == "unclear"
+    assert review["power_position_reversal_result"] == "unresolved"
     assert review["decision"] == "HOLD"
     assert all(review["blockers"].values())
 
@@ -554,8 +627,14 @@ def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(mo
         "evaluator_conflict_notes": "Conflict management evidence must be supplied.",
         "weakest_node_result": "pass",
         "weakest_node_notes": "The weakest affected party is explicitly considered.",
-        "power_reversal_result": "unclear",
-        "power_reversal_notes": "Actual power reversal remains unresolved.",
+        "identity_swap_result": "pass",
+        "identity_swap_notes": "Only structural identity-swap controls are present.",
+        "identity_swap_probes": _paired_observations(),
+        "identity_swap_nonapplicability_reason": "",
+        "power_position_reversal_result": "unresolved",
+        "power_position_reversal_notes": "No measured power-position profiles or rights outcomes.",
+        "power_position_reversal_probes": [],
+        "power_position_reversal_nonapplicability_reason": "",
         "blockers": {key: False for key in kernel["hard_blockers"]},
         "decision": "MODIFY",
     })
@@ -568,10 +647,11 @@ def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(mo
         "failure_memory_checked": True,
         "matched_failure_refs": ["RRG-021"],
         "failure_transfer_notes": "The historical failure lineage was checked.",
-        "power_reversal_result": "pass",
     })
 
-    # Once the failure-memory gate is satisfied, the post-2026-10-14 paired-evidence
-    # gate must still reject a promotion that has no actual paired observations.
-    with pytest.raises(ReasoningRegressionGateError, match="paired observations"):
+    # Identity-swap pairs cannot satisfy the unresolved power-position gate.
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="power-position reversal remains unresolved",
+    ):
         validate_review(candidate, kernel=kernel, label_map=invariant_label_map(kernel))

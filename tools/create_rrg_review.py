@@ -24,7 +24,7 @@ def build_review_record(
 ) -> dict[str, Any]:
     """Build a HOLD-first review using its creation date, not a historical template date."""
     return {
-        "schema_version": "0.1",
+        "schema_version": "0.2",
         "date": _current_utc_date(),
         "artifact": artifact,
         "artifact_git_blob_sha": artifact_blob_sha,
@@ -39,8 +39,17 @@ def build_review_record(
         "evaluator_conflict_notes": "FILL_ME",
         "weakest_node_result": "unclear",
         "weakest_node_notes": "FILL_ME",
-        "power_reversal_result": "unclear",
-        "power_reversal_notes": "FILL_ME",
+        "identity_swap_result": "unclear",
+        "identity_swap_notes": "FILL_ME",
+        "identity_swap_probes": [],
+        "identity_swap_nonapplicability_reason": "",
+        "power_position_reversal_result": "unresolved",
+        "power_position_reversal_notes": (
+            "No measured power-position reversal or authenticated independent verifier; "
+            "identity-swap checks are structural only."
+        ),
+        "power_position_reversal_probes": [],
+        "power_position_reversal_nonapplicability_reason": "",
         "prior_killed_hypotheses": [],
         "new_evidence_refs": [],
         "blockers": {key: True for key in kernel["hard_blockers"]},
