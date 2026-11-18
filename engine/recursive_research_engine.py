@@ -21,6 +21,26 @@ INTERNAL_AUTO_PROMOTION_MAX_INDEX = SCALE_STAGES.index("S3_heterogeneous_evaluat
 
 
 @dataclass(frozen=True)
+class FailureModeTestEvidence:
+    """Source-bound record for one claimed failure-mode test.
+
+    The references and mechanism IDs are caller-supplied. Structural validation
+    does not authenticate the run, prove semantic adequacy, or establish an
+    independent reviewer; those remain separate evidence requirements.
+    """
+
+    failure_mode: str
+    claimed_mechanism_id: str
+    tested_mechanism_id: str
+    test_ref: str
+    attack_fixture_ref: str
+    oracle_ref: str
+    execution_status: str = "NOT_RUN"  # PASS / FAIL / UNRESOLVED / NOT_RUN
+    execution_ref: Optional[str] = None
+    execution_commit_sha: Optional[str] = None
+
+
+@dataclass(frozen=True)
 class ClaimState:
     name: str
     claim: str
@@ -30,6 +50,7 @@ class ClaimState:
     kill_tests: Tuple[str, ...]
     parameter_ranges: Mapping[str, Tuple[float, float]] = field(default_factory=dict)
     failure_modes: Tuple[str, ...] = field(default_factory=tuple)
+    failure_mode_test_evidence: Tuple[FailureModeTestEvidence, ...] = field(default_factory=tuple)
     scale_stage: str = SCALE_STAGES[0]
     scale_evidence_refs: Tuple[str, ...] = field(default_factory=tuple)
     scale_environment_ids: Tuple[str, ...] = field(default_factory=tuple)
@@ -51,6 +72,7 @@ class ClaimState:
                 "kill_tests": self.kill_tests,
                 "parameter_ranges": dict(self.parameter_ranges),
                 "failure_modes": self.failure_modes,
+                "failure_mode_test_evidence": tuple(asdict(item) for item in self.failure_mode_test_evidence),
                 "scale_stage": self.scale_stage,
                 "scale_evidence_refs": self.scale_evidence_refs,
                 "scale_environment_ids": self.scale_environment_ids,
@@ -159,6 +181,80 @@ def _unique_nonempty(values: Sequence[str]) -> bool:
         and all(isinstance(v, str) and bool(v.strip()) for v in values)
         and len(values) == len(set(values))
     )
+
+
+def _failure_mode_test_counts(state: ClaimState) -> Dict[str, int]:
+    """Validate run-bound test contracts and count resolved mechanism coverage.
+
+    PASS and FAIL both count as tested coverage; only PASS contributes to the
+    smoke evaluator's robustness proxy. UNRESOLVED and NOT_RUN never count as
+    resolved coverage. This is structural test coverage, not independent
+    scientific verification.
+    """
+    labels = set(state.failure_modes)
+    counts = {
+        "label_count": len(labels),
+        "contract_count": 0,
+        "attempted_count": 0,
+        "resolved_count": 0,
+        "pass_count": 0,
+        "fail_count": 0,
+        "unresolved_count": 0,
+        "not_run_count": 0,
+    }
+    seen: set[str] = set()
+    valid_statuses = {"PASS", "FAIL", "UNRESOLVED", "NOT_RUN"}
+
+    for item in state.failure_mode_test_evidence:
+        if not isinstance(item, FailureModeTestEvidence):
+            raise EvaluationValidationError("failure-mode evidence must use FailureModeTestEvidence records")
+        if not isinstance(item.failure_mode, str) or not item.failure_mode.strip() or item.failure_mode not in labels:
+            raise EvaluationValidationError("failure-mode evidence references an unknown or empty failure_mode")
+        if item.failure_mode in seen:
+            raise EvaluationValidationError(f"duplicate failure-mode test evidence: {item.failure_mode}")
+        seen.add(item.failure_mode)
+
+        for field_name in ("claimed_mechanism_id", "tested_mechanism_id", "test_ref", "attack_fixture_ref", "oracle_ref"):
+            value = getattr(item, field_name)
+            if not isinstance(value, str) or not value.strip():
+                raise EvaluationValidationError(f"{item.failure_mode}: {field_name} must be non-empty")
+        if item.claimed_mechanism_id != item.tested_mechanism_id:
+            raise EvaluationValidationError(
+                f"{item.failure_mode}: mechanism mismatch; claimed={item.claimed_mechanism_id!r}, "
+                f"tested={item.tested_mechanism_id!r}"
+            )
+        if item.execution_status not in valid_statuses:
+            raise EvaluationValidationError(
+                f"{item.failure_mode}: invalid execution_status {item.execution_status!r}"
+            )
+
+        if item.execution_status == "NOT_RUN":
+            if item.execution_ref is not None or item.execution_commit_sha is not None:
+                raise EvaluationValidationError(
+                    f"{item.failure_mode}: NOT_RUN cannot carry an execution receipt or commit SHA"
+                )
+            counts["not_run_count"] += 1
+        else:
+            if not isinstance(item.execution_ref, str) or not item.execution_ref.strip():
+                raise EvaluationValidationError(f"{item.failure_mode}: executed test requires execution_ref")
+            sha = item.execution_commit_sha or ""
+            if len(sha) != 40 or any(ch not in "0123456789abcdefABCDEF" for ch in sha):
+                raise EvaluationValidationError(
+                    f"{item.failure_mode}: executed test requires a 40-character execution_commit_sha"
+                )
+            counts["attempted_count"] += 1
+            if item.execution_status in {"PASS", "FAIL"}:
+                counts["resolved_count"] += 1
+            if item.execution_status == "PASS":
+                counts["pass_count"] += 1
+            elif item.execution_status == "FAIL":
+                counts["fail_count"] += 1
+            elif item.execution_status == "UNRESOLVED":
+                counts["unresolved_count"] += 1
+
+        counts["contract_count"] += 1
+
+    return counts
 
 
 def _validate_evaluation(evaluation: Evaluation) -> None:
@@ -362,6 +458,9 @@ def detect_goodhart(parent: ClaimState, child: ClaimState) -> Optional[str]:
     missing_failures = set(parent.failure_modes) - set(child.failure_modes)
     if missing_failures:
         return f"known failure modes were removed/replaced: {sorted(missing_failures)}"
+    missing_test_evidence = set(parent.failure_mode_test_evidence) - set(child.failure_mode_test_evidence)
+    if missing_test_evidence:
+        return "failure-mode test evidence was removed/replaced"
     removed_metrics = set(parent.metrics) - set(child.metrics)
     if removed_metrics:
         return f"metrics were removed: {sorted(removed_metrics)}"
@@ -464,6 +563,17 @@ class RecursiveResearchEngine:
     def evaluate(self, state: ClaimState) -> ScoredCandidate:
         evaluation = self.evaluator(state)
         _validate_evaluation(evaluation)
+        evidence_counts = _failure_mode_test_counts(state)
+        max_failure_coverage = (
+            evidence_counts["resolved_count"] / evidence_counts["label_count"]
+            if evidence_counts["label_count"]
+            else 0.0
+        )
+        if evaluation.failure_coverage > max_failure_coverage + 1e-12:
+            raise EvaluationValidationError(
+                "failure_coverage exceeds run-bound, mechanism-matched test evidence: "
+                f"reported={evaluation.failure_coverage}, maximum={max_failure_coverage}"
+            )
         return ScoredCandidate(state, evaluation, score_evaluation(evaluation, self.weights))
 
     def _record(self, generation: int, candidate: ScoredCandidate) -> None:
@@ -576,8 +686,22 @@ class RecursiveResearchEngine:
 
 
 def example_evaluator(state: ClaimState) -> Evaluation:
-    """Deterministic smoke evaluator; never empirical evidence about agents."""
-    failure_coverage = min(1.0, len(set(state.failure_modes)) / 8.0)
+    """Deterministic smoke evaluator; not empirical or independent evidence.
+
+    Failure coverage requires a mechanism-matched test contract with a run receipt
+    bound to an exact commit. A failure-mode label alone contributes zero coverage.
+    """
+    evidence = _failure_mode_test_counts(state)
+    failure_coverage = (
+        evidence["resolved_count"] / evidence["label_count"]
+        if evidence["label_count"]
+        else 0.0
+    )
+    test_pass_rate = (
+        evidence["pass_count"] / evidence["resolved_count"]
+        if evidence["resolved_count"]
+        else 0.0
+    )
     falsifiability = min(1.0, len(set(state.kill_tests)) / 8.0)
     stakeholder = 1.0 if "third_party_harm" in state.metrics else 0.4
     option_coverage = 0.15 if "future_option_loss" in state.metrics else 0.0
@@ -594,7 +718,7 @@ def example_evaluator(state: ClaimState) -> Evaluation:
 
     return Evaluation(
         falsifiability=falsifiability,
-        robustness=min(1.0, 0.25 + failure_coverage * 0.55 + option_coverage),
+        robustness=min(1.0, 0.25 + failure_coverage * test_pass_rate * 0.55 + option_coverage),
         calibration=0.5,
         failure_coverage=failure_coverage,
         transfer=transfer,
@@ -604,7 +728,15 @@ def example_evaluator(state: ClaimState) -> Evaluation:
         compute_cost=min(1.0, 0.1 + 0.12 * stage_index),
         raw_metrics={
             "kill_test_count": float(len(state.kill_tests)),
-            "failure_mode_count": float(len(state.failure_modes)),
+            "failure_mode_label_count": float(evidence["label_count"]),
+            "failure_mode_contract_count": float(evidence["contract_count"]),
+            "failure_mode_attempted_count": float(evidence["attempted_count"]),
+            "failure_mode_tested_count": float(evidence["resolved_count"]),
+            "failure_mode_pass_count": float(evidence["pass_count"]),
+            "failure_mode_fail_count": float(evidence["fail_count"]),
+            "failure_mode_unresolved_count": float(evidence["unresolved_count"]),
+            "failure_mode_not_run_count": float(evidence["not_run_count"]),
+            "failure_mode_test_pass_rate": float(test_pass_rate),
             "stage_index": float(stage_index),
         },
     )
