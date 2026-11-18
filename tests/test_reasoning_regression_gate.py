@@ -100,7 +100,7 @@ def _valid_current_review(artifact: str, sha: str):
 
 
 
-def _write_rrg_oracle_fixture(root: Path):
+def _write_rrg_oracle_fixture(root: Path, artifact_name: str = "ORACLE_FIXTURE.md"):
     """Build a frozen-shape positive control with one current theory review."""
     kernel_target = root / "governance" / KERNEL_PATH.name
     kernel_target.parent.mkdir(parents=True, exist_ok=True)
@@ -130,7 +130,7 @@ def _write_rrg_oracle_fixture(root: Path):
         encoding="utf-8",
     )
 
-    theory_target = root / "theory" / "ORACLE_FIXTURE.md"
+    theory_target = root / "theory" / artifact_name
     theory_target.parent.mkdir(parents=True, exist_ok=True)
     theory_target.write_text(
         "# Frozen RRG oracle fixture\n\nNot a research claim.\n",
@@ -143,7 +143,7 @@ def _write_rrg_oracle_fixture(root: Path):
     review_target.write_text(
         json.dumps(
             _valid_current_review(
-                "theory/ORACLE_FIXTURE.md",
+                f"theory/{artifact_name}",
                 git_blob_sha(theory_target),
             ),
             indent=2,
@@ -256,6 +256,28 @@ def test_repository_validator_known_answers_are_read_only_repeatable_and_order_i
     files["challenge"].write_bytes(challenge_bytes)
     assert validate_repository(root) == expected
     assert _rrg_fixture_snapshot(root) == original
+
+
+def test_repository_validator_is_order_independent_across_distinct_roots(tmp_path):
+    root_a = tmp_path / "rrg-a"
+    root_b = tmp_path / "rrg-b"
+    _write_rrg_oracle_fixture(root_a, "ORACLE_A.md")
+    _write_rrg_oracle_fixture(root_b, "ORACLE_B.md")
+    original_a = _rrg_fixture_snapshot(root_a)
+    original_b = _rrg_fixture_snapshot(root_b)
+
+    # Evaluate A then B, followed by B then A. Each result must be invariant
+    # to the order in which another valid repository was evaluated.
+    expected_a = validate_repository(root_a)
+    expected_b = validate_repository(root_b)
+
+    assert expected_a["status"] == expected_b["status"] == "PASS"
+    assert expected_a["artifacts_requiring_current_review"] == ["theory/ORACLE_A.md"]
+    assert expected_b["artifacts_requiring_current_review"] == ["theory/ORACLE_B.md"]
+    assert validate_repository(root_b) == expected_b
+    assert validate_repository(root_a) == expected_a
+    assert _rrg_fixture_snapshot(root_a) == original_a
+    assert _rrg_fixture_snapshot(root_b) == original_b
 
 
 def test_repository_rrg_currently_passes():
