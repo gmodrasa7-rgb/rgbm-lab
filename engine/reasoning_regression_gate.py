@@ -26,6 +26,7 @@ REVIEW_SCHEMA_LEGACY = "0.1"
 REVIEW_SCHEMA_CURRENT = "0.2"
 REVIEW_SCHEMA_CURRENT_ENFORCEMENT_DATE = "2026-11-18"
 POWER_POSITION_REVERSAL_RESULTS = {"unresolved", "not_applicable"}
+PROVENANCE_ONLY_THEORY_PATH_PARTS = {"archive", "history", "recovered", "superseded", "pointer", "pointers"}
 ROLE_REVERSAL_REQUIRED_PAIRS = {
     "self_peer_ai": {"self_ai", "peer_ai"},
     "human_ai": {"human", "ai"},
@@ -500,14 +501,68 @@ def load_reviews(
 
 
 def current_theory_files(root: Path, theory_directory: str) -> list[str]:
+    """Return current theory bodies, excluding provenance and navigation paths."""
     base = root / theory_directory
     if not base.exists():
         return []
-    return sorted(
-        str(path.relative_to(root)).replace("\\", "/")
-        for path in base.rglob("*.md")
-        if path.is_file()
-    )
+
+    current: list[str] = []
+    for path in base.rglob("*.md"):
+        if not path.is_file():
+            continue
+        relative_parts = path.relative_to(base).parts
+        if any(
+            part.casefold() in PROVENANCE_ONLY_THEORY_PATH_PARTS
+            for part in relative_parts[:-1]
+        ):
+            continue
+        # Local indexes route readers; recovered root files are compatibility
+        # pointers. Neither is a current theory body requiring a fresh review.
+        if path.name.upper().startswith("INDEX_") or "RECOVERED" in path.stem.upper():
+            continue
+        current.append(str(path.relative_to(root)).replace("\\", "/"))
+    return sorted(current)
+
+
+def theory_paths_at_baseline(
+    baseline: dict[str, Any],
+    theory_directory: str,
+) -> set[str]:
+    """Load the complete, frozen theory path inventory used to detect additions."""
+    manifest = baseline.get("theory_path_baseline")
+    if not isinstance(manifest, dict):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline manifest is required; refusing an unbounded current-file scan"
+        )
+
+    source_commit = manifest.get("source_commit")
+    paths = manifest.get("paths")
+    if not _nonempty(source_commit):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline requires a non-empty source_commit"
+        )
+    if not isinstance(paths, list):
+        raise ReasoningRegressionGateError("theory_path_baseline.paths must be a list")
+    if manifest.get("path_count") != len(paths):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline.path_count does not match its paths"
+        )
+    if any(
+        not _nonempty(path)
+        or "\\" in path
+        or not path.startswith(f"{theory_directory}/")
+        or not path.endswith(".md")
+        or ".." in Path(path).parts
+        for path in paths
+    ):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline contains an invalid repository-relative theory path"
+        )
+    if len(paths) != len(set(paths)):
+        raise ReasoningRegressionGateError("theory_path_baseline contains duplicate paths")
+    if paths != sorted(paths):
+        raise ReasoningRegressionGateError("theory_path_baseline.paths must be sorted")
+    return set(paths)
 
 
 def required_current_reviews(
@@ -519,8 +574,9 @@ def required_current_reviews(
     required: dict[str, str] = {}
 
     if policy.get("all_new_theory_requires_current_review", False):
+        baseline_paths = theory_paths_at_baseline(baseline, policy["theory_directory"])
         for artifact in current_theory_files(root, policy["theory_directory"]):
-            if artifact not in guarded:
+            if artifact not in baseline_paths:
                 required[artifact] = git_blob_sha(root / artifact)
 
     if policy.get("changed_guarded_artifact_requires_current_review", False):
