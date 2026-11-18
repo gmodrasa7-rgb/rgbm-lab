@@ -550,6 +550,7 @@ def validate_required_reviews(
         candidates = [
             r for r in by_artifact.get(artifact, [])
             if r.get("artifact_git_blob_sha") == current_sha
+            and r.get("schema_version") == REVIEW_SCHEMA_CURRENT
             and r.get("decision") in PROMOTABLE
         ]
         if not candidates:

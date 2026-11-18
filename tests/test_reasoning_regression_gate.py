@@ -19,6 +19,7 @@ from engine.reasoning_regression_gate import (  # noqa: E402
     required_current_reviews,
     validate_repository,
     validate_review,
+    validate_required_reviews,
     validate_role_reversal_evidence,
     validate_identity_swap_evidence,
 )
@@ -655,3 +656,28 @@ def test_new_review_skeleton_uses_generation_date_and_activates_current_gates(mo
         match="power-position reversal remains unresolved",
     ):
         validate_review(candidate, kernel=kernel, label_map=invariant_label_map(kernel))
+
+
+def test_current_required_review_rejects_backdated_legacy_schema():
+    artifact = "theory/current_fixture.md"
+    current_sha = "a" * 40
+
+    # The legacy record is valid/readable under its declared pre-v0.2 date,
+    # but it cannot satisfy the new current-review gate.
+    legacy = _new_promotable_review()
+    legacy.update({
+        "artifact": artifact,
+        "artifact_git_blob_sha": current_sha,
+        "date": "2026-11-17",
+    })
+    _validate_new(legacy)
+    with pytest.raises(
+        ReasoningRegressionGateError,
+        match="current promotable RRG review required",
+    ):
+        validate_required_reviews({artifact: current_sha}, [legacy])
+
+    # A valid current-schema review for the same exact artifact blob remains eligible.
+    current = _valid_current_review(artifact, current_sha)
+    _validate_new(current)
+    validate_required_reviews({artifact: current_sha}, [current])
