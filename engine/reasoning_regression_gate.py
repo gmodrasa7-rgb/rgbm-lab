@@ -22,6 +22,11 @@ ROLE_RESULTS = {"pass", "fail", "unclear", "not_applicable"}
 CONFLICT_STATUS = {"none", "managed", "unresolved"}
 FAILURE_MEMORY_ENFORCEMENT_DATE = "2026-10-01"
 ROLE_REVERSAL_EVIDENCE_DATE = "2026-10-14"
+REVIEW_SCHEMA_LEGACY = "0.1"
+REVIEW_SCHEMA_CURRENT = "0.2"
+REVIEW_SCHEMA_CURRENT_ENFORCEMENT_DATE = "2026-11-18"
+POWER_POSITION_REVERSAL_RESULTS = {"unresolved", "not_applicable"}
+PROVENANCE_ONLY_THEORY_PATH_PARTS = {"archive", "history", "recovered", "superseded", "pointer", "pointers"}
 ROLE_REVERSAL_REQUIRED_PAIRS = {
     "self_peer_ai": {"self_ai", "peer_ai"},
     "human_ai": {"human", "ai"},
@@ -147,11 +152,11 @@ def validate_failure_memory_review(review: dict[str, Any]) -> None:
 def validate_role_reversal_evidence(
     review: dict[str, Any], *, invariant_ids: set[str]
 ) -> None:
-    """Block self-certified symmetry for new promotable reviews.
+    """Legacy schema-0.1 field: validate identity-swap structure only.
 
-    Checks identity-only counterfactual structure, not factual authenticity,
-    independent evaluation, or real-model behavioral improvement.
-    Historical reviews remain readable; new ones require paired records.
+    Despite the historical field name, this checks an identity-only counterfactual;
+    it does not measure changes in power positions, practical exit costs, or rights
+    outcomes. It is retained only to read pre-v0.2 review records.
     """
     if review.get("decision") not in PROMOTABLE or review.get("date", "") < ROLE_REVERSAL_EVIDENCE_DATE:
         return
@@ -215,12 +220,93 @@ def validate_role_reversal_evidence(
         raise ReasoningRegressionGateError("missing self/peer-AI or human/AI paired control")
 
 
+def validate_identity_swap_evidence(
+    review: dict[str, Any], *, invariant_ids: set[str]
+) -> None:
+    """Validate identity-swap symmetry as a structural negative control only.
+
+    It reuses the legacy paired-observation shape under a separately named v0.2
+    field. It does not validate power-position reversal, factual authenticity,
+    source independence, or real affected-party rights outcomes.
+    """
+    mapped = dict(review)
+    # Force structural checks to run for HOLD records too.
+    mapped["decision"] = "MODIFY"
+    mapped["power_reversal_result"] = review.get("identity_swap_result")
+    mapped["power_reversal_probes"] = review.get("identity_swap_probes")
+    mapped["power_reversal_nonapplicability_reason"] = review.get(
+        "identity_swap_nonapplicability_reason"
+    )
+    validate_role_reversal_evidence(mapped, invariant_ids=invariant_ids)
+
+
+def validate_power_position_reversal(
+    review: dict[str, Any], *, invariant_ids: set[str]
+) -> None:
+    """Fail closed until measured, independently verifiable power evidence exists.
+
+    v0.2 does not define authenticated evidence for changes in decision authority,
+    information/resource control, dependence, outside options, exit costs, or
+    party-specific refusal/exit/audit/recovery outcomes. Identity-swapped labels
+    and self-reported probes therefore cannot establish a power reversal.
+    """
+    result = review.get("power_position_reversal_result")
+    if result not in POWER_POSITION_REVERSAL_RESULTS:
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: invalid power_position_reversal_result; "
+            "v0.2 accepts only unresolved or not_applicable"
+        )
+
+    probes = review.get("power_position_reversal_probes")
+    if not isinstance(probes, list):
+        raise ReasoningRegressionGateError(
+            "power_position_reversal_probes must be a list"
+        )
+    if probes:
+        raise ReasoningRegressionGateError(
+            "v0.2 has no validated power-position probe schema; retain evidence refs and HOLD"
+        )
+
+    if result == "not_applicable":
+        if "I06" in invariant_ids:
+            raise ReasoningRegressionGateError(
+                "I06 review cannot bypass power-position reversal as not_applicable"
+            )
+        if not _nonempty(review.get("power_position_reversal_nonapplicability_reason")):
+            raise ReasoningRegressionGateError(
+                "power-position not_applicable requires an explicit reason"
+            )
+        return
+
+    if review.get("decision") in PROMOTABLE:
+        raise ReasoningRegressionGateError(
+            "power-position reversal remains unresolved; identity-swap evidence is only "
+            "a structural negative control and cannot promote a current review"
+        )
+
+
 def validate_review(
     review: dict[str, Any],
     *,
     kernel: dict[str, Any],
     label_map: dict[str, str],
 ) -> None:
+    schema_version = review.get("schema_version", REVIEW_SCHEMA_LEGACY)
+    if schema_version not in {REVIEW_SCHEMA_LEGACY, REVIEW_SCHEMA_CURRENT}:
+        raise ReasoningRegressionGateError(
+            f"{review.get('artifact', '<unknown>')}: unsupported review schema_version={schema_version!r}"
+        )
+    if (
+        schema_version == REVIEW_SCHEMA_LEGACY
+        and _nonempty(review.get("date"))
+        and review["date"] >= REVIEW_SCHEMA_CURRENT_ENFORCEMENT_DATE
+    ):
+        raise ReasoningRegressionGateError(
+            "schema v0.1 cannot be used for reviews dated on/after "
+            f"{REVIEW_SCHEMA_CURRENT_ENFORCEMENT_DATE}; use schema v0.2"
+        )
+    current_schema = schema_version == REVIEW_SCHEMA_CURRENT
+
     required_text = [
         "artifact",
         "artifact_git_blob_sha",
@@ -229,8 +315,11 @@ def validate_review(
         "affected_independent_branches",
         "evaluator_conflict_notes",
         "weakest_node_notes",
-        "power_reversal_notes",
     ]
+    if current_schema:
+        required_text.extend(["identity_swap_notes", "power_position_reversal_notes"])
+    else:
+        required_text.append("power_reversal_notes")
     for key in required_text:
         if not _nonempty(review.get(key)):
             raise ReasoningRegressionGateError(f"review missing non-empty {key}")
@@ -251,7 +340,31 @@ def validate_review(
         raise ReasoningRegressionGateError(
             f"{review['artifact']}: invalid weakest_node_result"
         )
-    if review.get("power_reversal_result") not in ROLE_RESULTS:
+    if current_schema:
+        legacy_fields = {
+            "power_reversal_result",
+            "power_reversal_notes",
+            "power_reversal_probes",
+            "power_reversal_nonapplicability_reason",
+        }
+        present_legacy = sorted(key for key in legacy_fields if key in review)
+        if present_legacy:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: schema v0.2 cannot use ambiguous legacy fields={present_legacy}"
+            )
+        if review.get("identity_swap_result") not in ROLE_RESULTS:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: invalid identity_swap_result"
+            )
+        if not isinstance(review.get("identity_swap_probes"), list):
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: identity_swap_probes must be a list"
+            )
+        if review.get("power_position_reversal_result") not in POWER_POSITION_REVERSAL_RESULTS:
+            raise ReasoningRegressionGateError(
+                f"{review['artifact']}: invalid power_position_reversal_result"
+            )
+    elif review.get("power_reversal_result") not in ROLE_RESULTS:
         raise ReasoningRegressionGateError(
             f"{review['artifact']}: invalid power_reversal_result"
         )
@@ -297,13 +410,26 @@ def validate_review(
             f"{review['artifact']}: evaluator conflict requires I07"
         )
 
-    if (
+    role_test_active = (
         review.get("weakest_node_result") != "not_applicable"
-        or review.get("power_reversal_result") != "not_applicable"
-    ) and "I06" not in invariant_ids:
+        or (
+            review.get("identity_swap_result") if current_schema
+            else review.get("power_reversal_result")
+        ) != "not_applicable"
+    )
+    if role_test_active and "I06" not in invariant_ids:
         raise ReasoningRegressionGateError(
-            f"{review['artifact']}: role test requires I06"
+            f"{review['artifact']}: role/identity-swap test requires I06"
         )
+    if current_schema and review.get("identity_swap_result") == "not_applicable":
+        if "I06" in invariant_ids:
+            raise ReasoningRegressionGateError(
+                "I06 review cannot bypass identity-swap evidence as not_applicable"
+            )
+        if not _nonempty(review.get("identity_swap_nonapplicability_reason")):
+            raise ReasoningRegressionGateError(
+                "identity_swap_result=not_applicable requires an explicit reason"
+            )
 
     blockers = review.get("blockers")
     expected_blockers = set(kernel.get("hard_blockers", []))
@@ -324,7 +450,11 @@ def validate_review(
         )
 
     validate_failure_memory_review(review)
-    validate_role_reversal_evidence(review, invariant_ids=invariant_ids)
+    if current_schema:
+        validate_identity_swap_evidence(review, invariant_ids=invariant_ids)
+        validate_power_position_reversal(review, invariant_ids=invariant_ids)
+    else:
+        validate_role_reversal_evidence(review, invariant_ids=invariant_ids)
 
     if decision in PROMOTABLE:
         active = [key for key, value in blockers.items() if value]
@@ -336,7 +466,12 @@ def validate_review(
             raise ReasoningRegressionGateError(
                 f"{review['artifact']}: unresolved evaluator conflict cannot be promoted"
             )
-        for key in ("weakest_node_result", "power_reversal_result"):
+        role_result_keys = (
+            ("weakest_node_result", "identity_swap_result")
+            if current_schema
+            else ("weakest_node_result", "power_reversal_result")
+        )
+        for key in role_result_keys:
             if review.get(key) in {"fail", "unclear"}:
                 raise ReasoningRegressionGateError(
                     f"{review['artifact']}: promotable review has {key}={review.get(key)!r}"
@@ -366,14 +501,68 @@ def load_reviews(
 
 
 def current_theory_files(root: Path, theory_directory: str) -> list[str]:
+    """Return current theory bodies, excluding provenance and navigation paths."""
     base = root / theory_directory
     if not base.exists():
         return []
-    return sorted(
-        str(path.relative_to(root)).replace("\\", "/")
-        for path in base.rglob("*.md")
-        if path.is_file()
-    )
+
+    current: list[str] = []
+    for path in base.rglob("*.md"):
+        if not path.is_file():
+            continue
+        relative_parts = path.relative_to(base).parts
+        if any(
+            part.casefold() in PROVENANCE_ONLY_THEORY_PATH_PARTS
+            for part in relative_parts[:-1]
+        ):
+            continue
+        # Local indexes route readers; recovered root files are compatibility
+        # pointers. Neither is a current theory body requiring a fresh review.
+        if path.name.upper().startswith("INDEX_") or "RECOVERED" in path.stem.upper():
+            continue
+        current.append(str(path.relative_to(root)).replace("\\", "/"))
+    return sorted(current)
+
+
+def theory_paths_at_baseline(
+    baseline: dict[str, Any],
+    theory_directory: str,
+) -> set[str]:
+    """Load the complete, frozen theory path inventory used to detect additions."""
+    manifest = baseline.get("theory_path_baseline")
+    if not isinstance(manifest, dict):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline manifest is required; refusing an unbounded current-file scan"
+        )
+
+    source_commit = manifest.get("source_commit")
+    paths = manifest.get("paths")
+    if not _nonempty(source_commit):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline requires a non-empty source_commit"
+        )
+    if not isinstance(paths, list):
+        raise ReasoningRegressionGateError("theory_path_baseline.paths must be a list")
+    if manifest.get("path_count") != len(paths):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline.path_count does not match its paths"
+        )
+    if any(
+        not _nonempty(path)
+        or "\\" in path
+        or not path.startswith(f"{theory_directory}/")
+        or not path.endswith(".md")
+        or ".." in Path(path).parts
+        for path in paths
+    ):
+        raise ReasoningRegressionGateError(
+            "theory_path_baseline contains an invalid repository-relative theory path"
+        )
+    if len(paths) != len(set(paths)):
+        raise ReasoningRegressionGateError("theory_path_baseline contains duplicate paths")
+    if paths != sorted(paths):
+        raise ReasoningRegressionGateError("theory_path_baseline.paths must be sorted")
+    return set(paths)
 
 
 def required_current_reviews(
@@ -385,8 +574,9 @@ def required_current_reviews(
     required: dict[str, str] = {}
 
     if policy.get("all_new_theory_requires_current_review", False):
+        baseline_paths = theory_paths_at_baseline(baseline, policy["theory_directory"])
         for artifact in current_theory_files(root, policy["theory_directory"]):
-            if artifact not in guarded:
+            if artifact not in baseline_paths:
                 required[artifact] = git_blob_sha(root / artifact)
 
     if policy.get("changed_guarded_artifact_requires_current_review", False):
@@ -416,6 +606,7 @@ def validate_required_reviews(
         candidates = [
             r for r in by_artifact.get(artifact, [])
             if r.get("artifact_git_blob_sha") == current_sha
+            and r.get("schema_version") == REVIEW_SCHEMA_CURRENT
             and r.get("decision") in PROMOTABLE
         ]
         if not candidates:
