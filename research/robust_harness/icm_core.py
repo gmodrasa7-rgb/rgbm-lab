@@ -1,5 +1,6 @@
 """Conservative endpoint-robust interval-core LP; not the 2026 paper's exact model."""
 from itertools import combinations
+import math
 from scipy.optimize import linprog
 
 def all_nonempty_coalitions(players):
@@ -16,6 +17,7 @@ def solve_conservative_interval_core(players,coalition_values):
     for coalition,interval in coalition_values.items():
         if len(interval)!=2: raise ValueError("each coalition value must be [lower, upper]")
         lo,hi=map(float,interval)
+        if not (math.isfinite(lo) and math.isfinite(hi)): raise ValueError("coalition interval endpoints must be finite")
         if lo>hi: raise ValueError("lower worth exceeds upper worth")
         values[frozenset(coalition)]=(lo,hi)
     n=len(players); grand=frozenset(players); grand_lo,grand_hi=values[grand]
@@ -47,6 +49,6 @@ def solve_conservative_interval_core(players,coalition_values):
           "x_upper":dict(zip(players,result.x[n:].tolist())),
           "solver_message":result.message,"scope":"CONSERVATIVE_ENDPOINT_ROBUST_TEST_NOT_GENERAL_ICM_THEOREM"}
     if result.status==2:
-        return {"status":"ROBUST_ENDPOINT_CERTIFICATE_INFEASIBLE","solver_message":result.message,
-          "scope":"DOES_NOT_PROVE_ALL_INTERVAL_CORE_DEFINITIONS_EMPTY"}
+        return {"status":"ROBUST_ENDPOINT_CERTIFICATE_NOT_FOUND","solver_message":result.message,
+          "scope":"SOLVER_STATUS_2_IS_NUMERICAL_EVIDENCE_NOT_A_GENERAL_INTERVAL_CORE_THEOREM"}
     return {"status":"UNKNOWN_NUMERICAL_OR_SOLVER_FAILURE","solver_status":int(result.status),"solver_message":result.message}
