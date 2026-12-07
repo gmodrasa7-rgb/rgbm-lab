@@ -1,0 +1,16 @@
+{
+ "schema_version":"1.0","experiment_id":"TOY_FIXTURE_NOT_E008_RESULT","horizon_steps":2,"discount":0.95,"random_seeds":[42],
+ "states":["s0","s1"],
+ "agents":[{"id":"agent_a","role":"illustrative","actions":["wait"],"observations":["o0"]},{"id":"agent_b","role":"illustrative","actions":["wait"],"observations":["o0"]}],
+ "initial_state_distribution":[{"state":"s0","probability":1.0},{"state":"s1","probability":0.0}],
+ "transition_model":[
+  {"state":"s0","joint_action":{"agent_a":"wait","agent_b":"wait"},"next_state":"s0","probability":1.0},
+  {"state":"s1","joint_action":{"agent_a":"wait","agent_b":"wait"},"next_state":"s1","probability":1.0}],
+ "reward_model":[
+  {"state":"s0","joint_action":{"agent_a":"wait","agent_b":"wait"},"rewards":{"agent_a":0.0,"agent_b":0.0}},
+  {"state":"s1","joint_action":{"agent_a":"wait","agent_b":"wait"},"rewards":{"agent_a":0.0,"agent_b":0.0}}],
+ "observation_model":[
+  {"next_state":"s0","joint_action":{"agent_a":"wait","agent_b":"wait"},"joint_observation":{"agent_a":"o0","agent_b":"o0"},"probability":1.0},
+  {"next_state":"s1","joint_action":{"agent_a":"wait","agent_b":"wait"},"joint_observation":{"agent_a":"o0","agent_b":"o0"},"probability":1.0}],
+ "notes":"Synthetic schema smoke fixture only; not an E008 scenario, experiment, or result."
+}

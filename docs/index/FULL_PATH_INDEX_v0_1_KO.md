@@ -1666,3 +1666,18 @@
 ## research_ops — 1
 
 - `research_ops/2026-10-11/PRIVATE_PUBLIC_EVIDENCE_USE_PLAN_KO.md`
+
+
+## 2026-12-08 review-candidate additions — branch only, not main
+
+- `.github/workflows/research-harness.yml`
+- `requirements-research.txt`
+- `research/robust_harness/README_KO.md`
+- `research/robust_harness/__init__.py`
+- `research/robust_harness/decpomdp.schema.json`
+- `research/robust_harness/e008_decpomdp_toy_fixture.json`
+- `research/robust_harness/icm_core.py`
+- `research/robust_harness/run_smoke.py`
+- `research/robust_harness/spibb.py`
+- `research/robust_harness/validate_decpomdp.py`
+- `tests/test_research_harness.py`

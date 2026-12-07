@@ -11,7 +11,7 @@
     "source_commit_blobs": 1475,
     "inherited_from_previous_registry": 1453,
     "newly_classified_current_paths": 22,
-    "total_registered_paths": 1552,
+    "total_registered_paths": 1563,
     "tree_truncated": false,
     "verified_tree_sha": "fe70456404a838cf10f3826026a2724d60e01624",
     "verified_path_set_equal": false,
@@ -55,16 +55,16 @@
     "PUBLIC_OUTPUT": "공개/재현 배포용 산출물. 정본 이론과 별개."
   },
   "counts": {
-    "EXECUTION_REPRODUCTION": 126,
+    "EXECUTION_REPRODUCTION": 134,
     "NAVIGATION_CORE": 48,
     "PROVENANCE_ARCHIVE": 270,
     "GOVERNANCE_PROCESS": 144,
     "RESEARCH_DESIGN": 96,
     "REVIEW_AUDIT": 175,
-    "EVIDENCE_TESTS": 374,
-    "METHODS_SUPPORT": 124,
+    "EVIDENCE_TESTS": 375,
+    "METHODS_SUPPORT": 125,
     "PUBLIC_OUTPUT": 13,
-    "STATE_REGISTRY": 75,
+    "STATE_REGISTRY": 76,
     "THEORY_ACTIVE": 107
   },
   "rules": [
@@ -15716,6 +15716,116 @@
       "secondary_role": "CODE_OR_TOOL",
       "classification_basis": "structural_rule",
       "language_role": "neutral"
+    },
+    {
+      "path": ".github/workflows/research-harness.yml",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "REPOSITORY_AUTOMATION",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "requirements-research.txt",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/README_KO.md",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "METHODS_SUPPORT",
+      "secondary_role": "METHOD",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "ko"
+    },
+    {
+      "path": "research/robust_harness/__init__.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/decpomdp.schema.json",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "STATE_REGISTRY",
+      "secondary_role": "MACHINE_STATE_OR_REGISTRY",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/e008_decpomdp_toy_fixture.json",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EVIDENCE_TESTS",
+      "secondary_role": "UNREVIEWED",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/icm_core.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/run_smoke.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/spibb.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "research/robust_harness/validate_decpomdp.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "CODE_OR_TOOL",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
+    },
+    {
+      "path": "tests/test_research_harness.py",
+      "sha": null,
+      "size": null,
+      "snapshot_relation": "post_source_commit_provisional",
+      "primary_class": "EXECUTION_REPRODUCTION",
+      "secondary_role": "REGRESSION_TEST",
+      "classification_basis": "path_rule_provisional",
+      "language_role": "neutral"
     }
   ],
   "metadata_sync": {
@@ -15850,5 +15960,25 @@
       "chat_export_full": "NOT_RETRIEVED",
       "destination_blob_comparison": "14_OF_14_MATCHED"
     }
+  },
+  "candidate_branch_additions": {
+    "date": "2026-12-08",
+    "branch": "research/e008-e009-icm-harness-v1-20261208",
+    "status": "REVIEW_CANDIDATE_NOT_MAIN",
+    "scientific_promotion": false,
+    "note": "Eleven research-harness files are registered provisionally for exact path-set CI. Historical source_commit/tree metadata above remains unchanged.",
+    "paths": [
+      ".github/workflows/research-harness.yml",
+      "requirements-research.txt",
+      "research/robust_harness/README_KO.md",
+      "research/robust_harness/__init__.py",
+      "research/robust_harness/decpomdp.schema.json",
+      "research/robust_harness/e008_decpomdp_toy_fixture.json",
+      "research/robust_harness/icm_core.py",
+      "research/robust_harness/run_smoke.py",
+      "research/robust_harness/spibb.py",
+      "research/robust_harness/validate_decpomdp.py",
+      "tests/test_research_harness.py"
+    ]
   }
 }
