@@ -7,7 +7,7 @@ def theoretical_count_threshold(n_states,n_actions,vmax,epsilon,gamma,delta):
     if n_states<1 or n_actions<1 or vmax<=0: raise ValueError("invalid dimensions or vmax")
     if not (epsilon>0 and 0<delta<1 and 0<=gamma<1): raise ValueError("invalid epsilon/delta/gamma")
     return int(math.ceil((8*vmax**2/(epsilon**2*(1-gamma)**2))*math.log(
-        (2*n_states*n_actions*(2**n_states))/delta)))
+        (2*n_states*n_actions)/delta) + n_states*math.log(2)))
 
 def project_q_to_pib(q_values,pi_baseline,counts,n_min):
     q=np.asarray(q_values,dtype=float); base=np.asarray(pi_baseline,dtype=float); n=np.asarray(counts)
