@@ -1971,3 +1971,18 @@
 - `public/REVIEWER_10MIN_PROOF_PACKET_2026-09-14.md`
 - `public/index.html`
 - `public/reviewer_safe_work_sample.md`
+
+
+## 2026-12-08 review-candidate additions — branch only, not main
+
+- `.github/workflows/research-harness.yml`
+- `requirements-research.txt`
+- `research/robust_harness/README_KO.md`
+- `research/robust_harness/__init__.py`
+- `research/robust_harness/decpomdp.schema.json`
+- `research/robust_harness/e008_decpomdp_toy_fixture.json`
+- `research/robust_harness/icm_core.py`
+- `research/robust_harness/run_smoke.py`
+- `research/robust_harness/spibb.py`
+- `research/robust_harness/validate_decpomdp.py`
+- `tests/test_research_harness.py`
