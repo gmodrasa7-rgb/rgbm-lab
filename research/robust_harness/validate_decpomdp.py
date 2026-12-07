@@ -13,8 +13,8 @@ def validate_spec(spec,schema):
     states=spec["states"]; state_set=set(states)
     action_products=list(itertools.product(*(a["actions"] for a in agents)))
     observation_products=list(itertools.product(*(a["observations"] for a in agents)))
-    expected_actions={tuple(zip(ids,joint)) for joint in action_products}
-    expected_observations={tuple(zip(ids,joint)) for joint in observation_products}
+    expected_actions={tuple(sorted(zip(ids,joint))) for joint in action_products}
+    expected_observations={tuple(sorted(zip(ids,joint))) for joint in observation_products}
     canonical=lambda m:tuple(sorted(m.items()))
     initial=spec["initial_state_distribution"]
     if {x["state"] for x in initial}!=state_set or len(initial)!=len(states):
