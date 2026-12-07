@@ -3,7 +3,7 @@ import json
 from pathlib import Path
 import numpy as np
 from research.robust_harness.spibb import spibb_policy_iteration
-from research.robust_harness.icm_core import solve_conservative_interval_core
+from research.robust_harness.icm_core import solve_conservative_interval_core, solve_power_weighted_interval_core
 from research.robust_harness.validate_decpomdp import validate_files
 
 ROOT=Path(__file__).resolve().parent
@@ -22,7 +22,8 @@ report={
  "classification":"STRUCTURAL_AND_TOY_SMOKE_ONLY",
  "E008":{"schema_and_semantic_validation":schema_status,"actual_E008_experiment_executed":False},
  "E009":{"spibb_policy_iteration":spibb_status,"policy":policy.tolist(),"actual_E009_experiment_executed":False},
- "ICM":{"toy_interval_core":icm_status},
+ "ICM":{"conservative_toy_interval_core":icm_status},
+ "ICM_paper_example":solve_power_weighted_interval_core((1,2,3),{(1,):(0,0),(2,):(0,0),(3,):(0,0),(1,2):(22,30),(1,3):(24,28),(2,3):(20,32),(1,2,3):(40,44)},{1:3,2:2,3:1},quota=4,tolerance=1e-5),
  "scientific_claim_promotion":False
 }
 print(json.dumps(report,ensure_ascii=False,indent=2))
