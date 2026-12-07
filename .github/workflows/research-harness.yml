@@ -37,5 +37,7 @@ jobs:
               if ".git" not in path.parts: json.loads(path.read_text(encoding="utf-8"))
           print("Schema and semantic validation passed.")
           PY
+      - name: Run combined toy smoke check
+        run: python -m research.robust_harness.run_smoke
       - name: Run mandatory regression suite
         run: python -m pytest tests/test_research_harness.py -q
