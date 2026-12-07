@@ -1,12 +1,12 @@
 {
   "$schema":"https://json-schema.org/draft/2020-12/schema",
-  "$id":"https://example.invalid/project-intersection/decpomdp.schema.json",
+  "$id":"urn:project-intersection:decpomdp-schema:1.0",
   "title":"Project Intersection tabular finite-horizon Dec-POMDP input",
   "type":"object","additionalProperties":false,
   "required":["schema_version","experiment_id","horizon_steps","discount","random_seeds","states","agents","initial_state_distribution","transition_model","reward_model","observation_model"],
   "properties":{
     "schema_version":{"const":"1.0"},"experiment_id":{"type":"string","minLength":1},
-    "horizon_steps":{"type":"integer","minimum":1},"discount":{"type":"number","minimum":0,"exclusiveMaximum":1},
+    "horizon_steps":{"type":"integer","minimum":1},"discount":{"type":"number","minimum":0,"maximum":1},
     "random_seeds":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"integer","minimum":0}},
     "states":{"type":"array","minItems":1,"uniqueItems":true,"items":{"type":"string","minLength":1}},
     "agents":{"type":"array","minItems":2,"items":{"type":"object","additionalProperties":false,"required":["id","actions","observations"],"properties":{
