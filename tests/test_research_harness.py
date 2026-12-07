@@ -38,3 +38,28 @@ def test_decpomdp_rejects_bad_probability_sum():
     schema=json.loads((ROOT/"research/robust_harness/decpomdp.schema.json").read_text())
     spec["transition_model"][0]["probability"]=.5
     with pytest.raises(ValueError): validate_spec(spec,schema)
+
+
+def test_hong_2026_power_weighted_interval_core_example():
+    from research.robust_harness.icm_core import solve_power_weighted_interval_core
+    players=(1,2,3)
+    values={(1,):(0,0),(2,):(0,0),(3,):(0,0),
+            (1,2):(22,30),(1,3):(24,28),(2,3):(20,32),
+            (1,2,3):(40,44)}
+    result=solve_power_weighted_interval_core(
+        players,values,{1:3,2:2,3:1},quota=4,tolerance=1e-5)
+    assert result["status"]=="FEASIBLE_POWER_WEIGHTED_INTERVAL_CORE"
+    assert result["player_power"]=={1:0.6,2:0.2,3:0.2}
+    assert abs(result["beta_estimate"]-0.2)<1e-5
+    assert result["beta_lower_feasible"]<=0.2<=result["beta_upper_bound"]
+
+def test_hong_2026_singleton_interval_constraints_expose_example_conflict():
+    from research.robust_harness.icm_core import solve_power_weighted_interval_core
+    players=(1,2,3)
+    values={(1,):(0,0),(2,):(0,0),(3,):(0,0),
+            (1,2):(22,30),(1,3):(24,28),(2,3):(20,32),
+            (1,2,3):(40,44)}
+    result=solve_power_weighted_interval_core(
+        players,values,{1:3,2:2,3:1},quota=4,
+        include_singleton_interval_constraints=True)
+    assert result["status"]=="NO_FEASIBLE_SOLUTION_AT_BETA_ZERO"
