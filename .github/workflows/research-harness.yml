@@ -6,9 +6,6 @@ on:
     branches: [main]
 permissions:
   contents: read
-concurrency:
-  group: research-harness-\${{ github.workflow }}-\${{ github.ref }}
-  cancel-in-progress: true
 jobs:
   validate:
     runs-on: ubuntu-latest
