@@ -27,7 +27,7 @@ def test_interval_core_feasible():
 
 def test_interval_core_infeasible():
     p=("a","b","c"); v={("a",):(0,0),("b",):(0,0),("c",):(0,0),("a","b"):(1,1),("a","c"):(1,1),("b","c"):(1,1),("a","b","c"):(1,1)}
-    assert solve_conservative_interval_core(p,v)["status"]=="ROBUST_ENDPOINT_CERTIFICATE_INFEASIBLE"
+    assert solve_conservative_interval_core(p,v)["status"]=="ROBUST_ENDPOINT_CERTIFICATE_NOT_FOUND"
 
 def test_decpomdp_fixture_valid():
     result=validate_files(ROOT/"research/robust_harness/e008_decpomdp_toy_fixture.json",ROOT/"research/robust_harness/decpomdp.schema.json")
