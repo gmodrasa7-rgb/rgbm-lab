@@ -18,14 +18,15 @@ worths={("a",):(0,0),("b",):(0,0),("c",):(0,0),
         ("a","b"):(1,1),("a","c"):(1,1),("b","c"):(1,1),
         ("a","b","c"):(3,3)}
 icm_status=solve_conservative_interval_core(players,worths)
+paper_icm=solve_power_weighted_interval_core((1,2,3),{(1,):(0,0),(2,):(0,0),(3,):(0,0),(1,2):(22,30),(1,3):(24,28),(2,3):(20,32),(1,2,3):(40,44)},{1:3,2:2,3:1},quota=4,tolerance=1e-5)
 report={
  "classification":"STRUCTURAL_AND_TOY_SMOKE_ONLY",
  "E008":{"schema_and_semantic_validation":schema_status,"actual_E008_experiment_executed":False},
  "E009":{"spibb_policy_iteration":spibb_status,"policy":policy.tolist(),"actual_E009_experiment_executed":False},
  "ICM":{"conservative_toy_interval_core":icm_status},
- "ICM_paper_example":solve_power_weighted_interval_core((1,2,3),{(1,):(0,0),(2,):(0,0),(3,):(0,0),(1,2):(22,30),(1,3):(24,28),(2,3):(20,32),(1,2,3):(40,44)},{1:3,2:2,3:1},quota=4,tolerance=1e-5),
+ "ICM_paper_example":paper_icm,
  "scientific_claim_promotion":False
 }
 print(json.dumps(report,ensure_ascii=False,indent=2))
-if schema_status["status"]!="VALID" or spibb_status["status"]!="CONVERGED" or icm_status["status"]!="ROBUST_ENDPOINT_CERTIFICATE_FEASIBLE":
+if schema_status["status"]!="VALID" or spibb_status["status"]!="CONVERGED" or icm_status["status"]!="ROBUST_ENDPOINT_CERTIFICATE_FEASIBLE" or paper_icm["status"]!="FEASIBLE_POWER_WEIGHTED_INTERVAL_CORE" or abs(paper_icm["beta_estimate"]-0.2)>1e-5:
     raise SystemExit(1)
