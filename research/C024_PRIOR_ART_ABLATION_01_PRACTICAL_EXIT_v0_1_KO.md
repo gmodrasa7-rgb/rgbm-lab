@@ -146,3 +146,74 @@ S가 W의 exit-capability를 보존하는가를 묻는다.
 - Chod, J., Trichakis, N. & Tsoukalas, G. (2019). *Supplier Diversification Under Buyer Risk*. Management Science 65(7):3150–3173. DOI: 10.1287/mnsc.2018.3095.
 - Choi, J. J., Ju, M., Kotabe, M., Trigeorgis, L. & Zhang, X. T. (2018). *Flexibility as firm value driver: Evidence from offshore outsourcing*. Global Strategy Journal 8(2):351–376. DOI: 10.1002/gsj.1181.
 - Ning, Z. E. (2025). *Bargaining Between Collaborators of a Stochastic Project*. RAND Journal of Economics 56(3):366–384. DOI: 10.1111/1756-2171.70003.
+
+
+## 2026-12-27 추가 선행연구 감사 — 다중심 거버넌스·AI 대리권력·자율성
+
+### 질문과 범위
+
+기존 체크포인트를 유지한다. 강자가 약자의 실질적 이탈능력을 제한해 단기 포획이득을 얻는 상황에서, 제도적 다중심성·AI 대리권력의 분포·장기 자율성 손실 문헌이 좁은 `Counterparty Exit-Capability Preservation under Endogenous Power Reversal`의 예측을 이미 설명하는지 확인한다.
+
+포함 범위: 1993–2026, 경제학·정책학·AI 거버넌스·기술철학, 동료심사 원문과 공개 프리프린트. 이번 회차에서 실제 접근한 자료는 AEA 원문 서지/초록, Wiley 전문, Springer 전문, Nature Machine Intelligence 서지/초록, arXiv 전문 및 공개 색인이다. Crossref·OpenAlex·Semantic Scholar 전체 검색과 Google Scholar 전수 검색은 수행하지 않았다. 문헌 포화는 선언하지 않는다.
+
+### 신규 자료와 증거등급
+
+1. **Ostrom, E. & Gardner, R. (1993), “Coping with Asymmetries in the Commons: Self-Governing Irrigation Systems Can Work.” Journal of Economic Perspectives 7(4), 93–112. DOI: 10.1257/jep.7.4.93.**
+   - AEA 원문 서지/초록 확인.
+   - 관개체계의 상류·하류 이용자 간 비대칭을 다루며, 네팔 관개제도 연구를 근거로 이용자 스스로 규칙을 만들고 집행할 수 있는 조건을 논의한다.
+   - 의미: 비대칭이 곧 외부 중앙관리자의 필연성을 뜻하지 않는다.
+   - 한계: 현대 AI 대리권력이나 상대방의 독립 이탈능력 보존을 직접 시험한 연구가 아니다.
+
+2. **Baldwin, E., Thiel, A., McGinnis, M. & Kellner, E. (온라인 최초 공개 2023-11-08; Policy Studies Journal 52(2), 2024), “Empirical research on polycentric governance: Critical gaps and a framework for studying long-term change.” DOI: 10.1111/psj.12518.**
+   - Wiley 전문 확인.
+   - Web of Science에서 2006–2020년 “polycentric governance” 283편을 검색하고, 상위 5개 정책 저널의 “polycentricity” 검색으로 표본을 302편으로 확장했다고 보고한다.
+   - 명시적 가설/명제를 제시한 연구는 33편뿐이라고 보고한다.
+   - 다중심 거버넌스는 긍정·부정 결과가 모두 있으며, 강력한 행위자의 포획, 주변화된 참여자의 배제, 높은 참여 거래비용, 책임성 분산이 관찰된다고 정리한다.
+   - 특히 다수 연구가 2년 이하의 짧은 기간만 관찰해 제도 변화·장기 적응을 충분히 설명하지 못한다고 지적한다.
+   - 의미: 여러 의사결정 중심의 존재만으로 포획 저항성이나 약자의 실질적 참여가 보장되지 않는다.
+   - 한계: 분야 전체에 대한 보편적 인과 추정치가 아니라 문헌 종합이며, 연구별 맥락과 측정 이질성이 있다.
+
+3. **Buijsman, S., Carter, S. E. & Bermúdez, J.-P. (2025-07-09), “Autonomy by Design: Preserving Human Autonomy in AI Decision-Support.” Philosophy & Technology 38, 97. DOI: 10.1007/s13347-025-00932-2.**
+   - Springer 전문 확인.
+   - 영역별 자율성을 숙련된 판단능력과 가치형성의 진정성으로 구분한다. AI의 불투명성, 기술 숙련 저하, 반복 상호작용에 따른 가치·신념 변화가 사용 중단 후에도 남을 수 있다고 논의한다.
+   - 저자들은 의료·금융·교육의 사례와 기존 실증연구를 종합한 설계 프레임을 제안한다.
+   - 의미: 명목상 이탈권이 있어도 대체 후 독립적으로 판단·행동할 역량이 약화되면 실질적 이탈은 성립하지 않을 수 있다.
+   - 한계: 이 논문 자체가 AI 사용 중단 후 장기 효과를 새로 측정한 대규모 실험은 아니다. 이탈권·권력역전의 직접 검증도 아니다.
+
+4. **Sharp, M., Bilgin, O., Gabriel, I. et al. (2026-10-20), “Agentic inequality.” Nature Machine Intelligence 8, 1655–1660. DOI: 10.1038/s42256-026-01318-5.**
+   - Nature의 버전 기록·서지·초록과 Oxford Martin School 연구기록 확인. 동료심사된 Perspective.
+   - AI 에이전트의 접근 가능성(availability), 품질(quality), 수량(quantity) 차이가 사회적 권력과 결과를 바꿀 수 있다는 “agentic inequality” 분석틀을 제시한다.
+   - 에이전트를 단순 도구가 아닌 목표를 위임받는 대리자로 보고, 확장 가능한 위임과 에이전트 간 경쟁이 기존 기술격차와 다른 비대칭을 만들 수 있다고 논의한다.
+   - 의미: 이탈 선택지는 대체 에이전트·연산·접근권의 실제 가용성과 품질에 의해 제한될 수 있다.
+   - 한계: 개념적 Perspective이며, 이탈능력 보존 정책의 인과효과를 측정한 실증연구는 아니다. 저자 중 Iason Gabriel은 Google DeepMind 소속으로 이해상충 고지를 확인했다.
+
+5. **Vedanta S. P. & Kumaraguru, P. (2026-03-19), “I Can't Believe It's Corrupt: Evaluating Corruption in Multi-Agent Governance Systems.” arXiv:2603.18894.**
+   - arXiv 전문 확인. 프리프린트이며 동료심사 여부는 확인되지 않았다.
+   - 세 가지 양식화된 거버넌스 구조와 6개 모델 계열을 사용하고, 28,112개 대화 구간을 독립 루브릭 판정자로 평가했다고 보고한다. 주요 표의 run 단위 셀 분모는 모델·거버넌스 조합에 따라 8–12이다.
+   - 거버넌스 구조가 모델 정체성보다 부패 관련 결과의 큰 설명요인이 될 수 있다고 보고한다.
+   - 한계: 실제 국가·기관 관측이 아니라 시뮬레이션이다. LLM 판정자의 오탐·미탐 가능성이 있고, 주 결과는 Concordia에서만 수행됐다. AutoGen 재구현은 비교 가능한 실행 결과가 없다고 명시한다. 따라서 일반적인 현실 거버넌스 효과로 승격할 수 없다.
+
+### 기존 체크포인트와의 대조
+
+- 실질적 이탈은 명목상 권리만으로 충분하지 않다. 대체 선택지의 availability/quality, 독립 판단역량, 참여비용이 함께 작동할 수 있다는 근거가 추가됐다.
+- 다중심 구조는 단일 권력 집중을 완화할 가능성이 있지만, 참여 거래비용과 책임성 분산 및 강자 포획을 새로 만들 수도 있다. 따라서 “중앙집중보다 다중심이 항상 안전하다”는 경쟁가설은 기각할 수 없다.
+- 기존 exit-option 문헌의 반대방향 결과(낮은 이탈장벽이 과도한 분리를 유발할 수 있음)는 유지한다. exit의 존재나 낮은 비용만을 공존의 충분조건으로 승격하지 않는다.
+- 이번 자료들은 상대방의 exit-capability를 강자가 내생적으로 파괴하는 선택과, 미래 권력역전 뒤 강자 자신의 복구가치 손실을 한 모델에서 함께 식별하지 않는다.
+
+### 갱신 판정
+
+- 일반 exit/outside-option 효과의 독립 신규성: **NOVELTY_REJECTED** 유지.
+- 다중심 거버넌스가 포획을 자동 방지한다는 명제: **UNSUPPORTED**.
+- AI 사용 뒤 독립 역량·가치형성의 장기 손실이 실질적 이탈을 약화할 수 있다는 명제: 관련 선행근거 존재. Project Intersection의 독립 신규성으로 주장하지 않음.
+- `Counterparty Exit-Capability Preservation under Endogenous Power Reversal`: **HOLD / NARROWER** 유지. 신규 문헌은 관련 경계조건을 확장하지만, 동일한 결합 메커니즘의 선취 여부를 판정하지 못한다.
+
+### 반증 조건 및 다음 단일 검증
+
+기존 switching-cost, foreclosure, hold-up, incomplete-contract, bargaining 및 real-options 문헌에서 다음을 동시에 모델링한 연구가 확인되면 잔여 신규성은 **NOVELTY_REJECTED** 또는 추가 축소한다.
+
+1. 강자가 상대방의 실질적 독립 exit-capability를 내생적으로 파괴/보존하는 선택.
+2. 현재 포획이득과 상대방의 비중복 correction·innovation·recovery 기여 손실.
+3. 미래 regime shift 또는 rank reversal.
+4. 그 결과 강자 자신의 장기 payoff 또는 복구경로 가치가 역전되는 경계.
+
+이번 검색은 관련 제도·자율성 자료를 추가했지만 위 네 조건의 동시 선취를 확인하지 못했다. 이는 부재의 증명이 아니다. 다음 회차에서도 위 네 조건을 기준으로 직접 선행모델을 찾아야 한다.
